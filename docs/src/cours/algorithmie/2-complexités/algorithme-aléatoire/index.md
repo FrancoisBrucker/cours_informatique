@@ -440,8 +440,8 @@ Les [Linear Congruential Generator](https://en.wikipedia.org/wiki/Linear_congrue
 
 <div>
 $$
-\begin{case}
-x_0\text{graine}\\
+\begin{cases}
+x_0&\text{graine}\\
 x_{i+1} = a \cdot x_i + b \bmod m
 \end{cases}
 $$
