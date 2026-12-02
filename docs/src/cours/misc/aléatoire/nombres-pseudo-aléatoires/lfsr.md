@@ -10,6 +10,13 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
+
+
+LGC -> registre à décalage -> Mersenne twister.
+
+- [mersenne twister et LCG](https://cs.stackexchange.com/questions/154287/what-is-the-connection-between-the-mersenne-twister-and-linear-congruential-gene)
+- [twisted generalized feedback shift register](https://cs.au.dk/~ivan/PRGPract)
+
 ## LGC
 
 > retrouver le suivant à partir d'un nombre ? Retrouver les paramètres à partir d'une suite de nombres

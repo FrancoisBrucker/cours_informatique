@@ -430,34 +430,33 @@ Le but de ces modèles est toujours même :
 Le but des modèles PRNG est donner l'"_impression_" que les nombres donnés sont uniformément réparti et aléatoires (ce qu'ils ne peuvent être puisque déterministe).
 {% endretenir %}
 
+On vérifie les propriétés attendus via des [tests statistiques](https://fr.wikipedia.org/wiki/Test_statistique) qui vont nous garantir que les suites de nombres obtenues ne peuvent être distinguées de suites aléatoires.
 
-> TBD quelle garanti ? [test statistique](https://fr.wikipedia.org/wiki/Test_statistique).
-> Voir si facile pour modulo. Genre période et uniforme. Et proba xi+1 pr rapport a xi ?
-
-> 
 > TBD validité : <http://math.univ-lyon1.fr/~jberard/genunif-www.pdf>
 
-#### Linear Congruential Method
+#### LCG
 
-> TBD longueur période garantie l'impression d'aléatoire
-Pour générer une suite de nombres entre 0 et $m-1$, on a coutume d'utiliser la formule :
+Les [Linear Congruential Generator](https://en.wikipedia.org/wiki/Linear_congruential_generator) sont la façon la plus simple de générer des nombres pseudo-aléatoires :
 
 <div>
 $$
-x_{i+1} = a \cdot x_i + c \mathbin{\small\\%}{m}
+\begin{case}
+x_0\text{graine}\\
+x_{i+1} = a \cdot x_i + b \bmod m
+\end{cases}
 $$
 </div>
 
-La graine est le nombre $x_0$.
 
-{% note "**proposition**" %}
-Montrer que la suite $(x_i)_{i \geq 0}$ telle que $x_{i+1} = a \cdot x_i + c \mathbin{\small\\%}{m}$ est périodique quelque soient $a$, $c$, $m$ et $x_0$ et que sa période est au plus $m$
+{% note "**Proposition**" %}
+La suite $(x_i)_{i \geq 0}$ telle que $x_{i+1} = a \cdot x_i + b \bmod{m}$ est périodique quelque soient $a$, $b$, $m$ et $x_0$. Sa période est au plus $m$.
 {% endnote %}
 {% details "preuve", "open" %}
-
+La valeur $x_{i+1}$ ne dépend que de $x_i$ et comme il y a au plus $m$ valeurs différentes la suite est bien périodique de période au plus $m$.
 {% enddetails %}
 
- > avec le modulo
+
+ > TBD longueur période garantie l'impression d'aléatoire modulo
 
 - théoriques :
   - choix de a,c , m pour une longue séquence
@@ -467,8 +466,6 @@ Ne pas faire n'importe quoi. A écrit dans the art of computer programming (vol 
 
 > Random numbers should not be generated with a method chosen at random.
 
-> $x_{i+1} = ax_i + c mod m$
-
 - propriétés théoriques :
   - une longue séquence
   - pr(xi > xi+1)
@@ -477,27 +474,24 @@ Ne pas faire n'importe quoi. A écrit dans the art of computer programming (vol 
 
 > TBD uniforme pas suffisant : 0000000111111111 est bien uniforme
 > TBD xi > x(i+1) : théorique
-
-> 1. faire avec des modulo [LCG](https://en.wikipedia.org/wiki/Linear_congruential_generator). Voir aussi <https://www.staff.uni-mainz.de/pommeren/Cryptology/Bitstream/1_Classic/>
-> Utiliser des merserne prime pour les [Lehmer LCG](https://en.wikipedia.org/wiki/Lehmer_random_number_generator)
-
+> TBD permutation. On rend soit un réel, soit le bit de poids fort 1/2 de valoir 0 ou 1.
+> TBD uniforme, thm de Dobell
+> TBD test spectral
 
 #### En python
 
-> TBD : Mersenne twister
-> TBD fonctionne avec un seed = heure par défaut
+Le générateur aléatoire de python est un [Mersenne twister](https://fr.wikipedia.org/wiki/Mersenne_Twister) qui est une amélioration d'une autre méthode classique de génération de nombres aléatoires : [les registres à décalage](https://fr.wikipedia.org/wiki/Registre_%C3%A0_d%C3%A9calage).
 
-LGC -> registre à décalage -> Mersenne twister.
-
-- [mersenne twister et LCG](https://cs.stackexchange.com/questions/154287/what-is-the-connection-between-the-mersenne-twister-and-linear-congruential-gene)
-- [twisted generalized feedback shift register](https://cs.au.dk/~ivan/PRGPract)
 
 La fonction `random.random()`{.language-} génère un nombre pseudo-aléatoire. Si vous exécutez deux fois cette fonction, elle doit donner deux réels différents avec une énorme probabilité :
 
 ```python
-import random
-print(random.random())
-print(random.random())
+>>> import random
+>>> print(random.random())
+0.8719264772330397
+>>> print(random.random())
+0.3672889676696106
+>>>
 ```
 
 La graine du générateur de nombres pseudo-aléatoire est déterminée lors de l'import. Chaque appel à la fonction random rend le nombre suivant de la suite de nombres générée par cette graine.
@@ -507,10 +501,16 @@ On peut la réinitialiser avec la fonction [`random.seed`{.language-}](https://d
 Le code suivant doit donner deux fois le même rel :
 
 ```python
-random.seed(0)
-print(random.random())
-random.seed(0)
-print(random.random())
+>>> random.seed(0)
+>>> print(random.random())
+0.8444218515250481
+>>> print(random.random())
+0.7579544029403025
+>>> random.seed(0)
+>>> print(random.random())
+0.8444218515250481
+>>> print(random.random())
+0.7579544029403025
 ```
 
 Par défaut, la graine est initialisée avec l'heure courante, ce qui fait que lorsque vous relancer le programme, les résultats vont être différents. Lorsque l'on veut corriger un programme utilisant de l'aléatoire il peut être intéressant d'utiliser une graine donnée pour obtenir le mêe résultats à chaque lancement :
@@ -518,17 +518,16 @@ Par défaut, la graine est initialisée avec l'heure courante, ce qui fait que l
 1. lorsque l'on relancera le programme on aura les même valeurs
 2. au cours du programme les valeurs ont l'air aléatoires
 
-
 ### CPRNG
 
 > TBD [CPRNG](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator)
 
-> TBD crypto. On cherche la non-prédictabilité
+> TBD crypto. On cherche la non-prédictabilité > et c'est un problème en crypto. On ne veut pas que ce soit uniforme on veut que ce soit non prédictible.
 
-> TBD shum shum. 
-> TBD attention à ce qu'on prend comme seed ex. netscape
+
 > TBD soucis c'est que c'est uniforme mais prévisible : le montrer avec le modulo et du gauss. Et ça, même si on ne prend que quelques bit.
-> et c'est un problème en crypto. On ne veut pas que ce soit uniforme on veut que ce soit non prédictible.
+
+#### Blum-blum Shum
 
 > TBD : pour ça pas linéaire. Ex du blum-blum sum.
 > Lui aussi Pas utilisé en pratique car lent. On fait du chacha20 plutôt.
@@ -538,13 +537,13 @@ Par défaut, la graine est initialisée avec l'heure courante, ce qui fait que l
 Python utilise deux générateurs de nombres différents selon que l'on veuille faire une simulation physique (usage courant) ou de la cryptographie.
 
 > TBD module [secrets](https://docs.python.org/fr/3/library/secrets.html#module-secrets)
+
 ## Approche mixte
 
 > Avec entropie
 
 > TBD 2 sortes selon ce que l'on veut.
 > genre /dev/random sous unix qui prend des paramètre extérieur pour générer de l'entropie.
-
 
 ## Permutation et Tableaux aléatoires
 

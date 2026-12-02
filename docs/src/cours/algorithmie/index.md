@@ -687,6 +687,7 @@ Nous allons dans cette partie approfondir et démontrer proprement des choses qu
 
 > Refaire.
 > pseudo-assembleur.
+> <https://www.youtube.com/watch?v=7O6z0xicnBU> une seule instruction pour tout faire.
 > Permet deux choses :
 >
 > 1. exécuter du code. modèle de von Neumann pour . Ici taille fixe

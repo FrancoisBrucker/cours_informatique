@@ -10,6 +10,10 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
+> TBD faire plus que dans le cours de complexité.
+> Utiliser des merserne prime pour les [Lehmer LCG](https://en.wikipedia.org/wiki/Lehmer_random_number_generator)
+
+
 Pour générer une suite de nombres entre 0 et $m-1$, on a coutume d'utiliser la formule :
 
 <div>
