@@ -651,32 +651,28 @@ $$
 <p>Le but des modèles PRNG est donner l'&quot;<em>impression</em>&quot; que les nombres donnés sont uniformément réparti et aléatoires (ce qu'ils ne peuvent être puisque déterministe).</p>
 </div>
 </div>
-<blockquote>
-<p>TBD quelle garanti ? <a href="https://fr.wikipedia.org/wiki/Test_statistique">test statistique</a>.
-Voir si facile pour modulo. Genre période et uniforme. Et proba xi+1 pr rapport a xi ?</p>
-</blockquote>
+<p>On vérifie les propriétés attendus via des <a href="https://fr.wikipedia.org/wiki/Test_statistique">tests statistiques</a> qui vont nous garantir que les suites de nombres obtenues ne peuvent être distinguées de suites aléatoires.</p>
 <blockquote>
 <p>TBD validité : <a href="http://math.univ-lyon1.fr/~jberard/genunif-www.pdf">http://math.univ-lyon1.fr/~jberard/genunif-www.pdf</a></p>
 </blockquote>
-<h4 id="linear-congruential-method">Linear Congruential Method</h4>
-<blockquote>
-<p>TBD longueur période garantie l'impression d'aléatoire
-Pour générer une suite de nombres entre 0 et $m-1$, on a coutume d'utiliser la formule :</p>
-</blockquote>
+<h4 id="lcg">LCG</h4>
+<p>Les <a href="https://en.wikipedia.org/wiki/Linear_congruential_generator">Linear Congruential Generator</a> sont la façon la plus simple de générer des nombres pseudo-aléatoires :</p>
 <div>
 $$
-x_{i+1} = a \cdot x_i + c \mathbin{\small\\%}{m}
+\begin{case}
+x_0\text{graine}\\
+x_{i+1} = a \cdot x_i + b \bmod m
+\end{cases}
 $$
 </div>
-<p>La graine est le nombre $x_0$.</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
 </svg>
 <div class="pl-8 mb-2 mr-8">
-<p><strong>proposition</strong></p>
+<p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Montrer que la suite $(x_i)<em i+1="">{i \geq 0}$ telle que $x</em> = a \cdot x_i + c \mathbin{\small\%}{m}$ est périodique quelque soient $a$, $c$, $m$ et $x_0$ et que sa période est au plus $m$</p>
+<p>La suite $(x_i)<em i+1="">{i \geq 0}$ telle que $x</em> = a \cdot x_i + b \bmod{m}$ est périodique quelque soient $a$, $b$, $m$ et $x_0$. Sa période est au plus $m$.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -696,11 +692,12 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
+<p>La valeur $x_{i+1}$ ne dépend que de $x_i$ et comme il y a au plus $m$ valeurs différentes la suite est bien périodique de période au plus $m$.</p>
 </div>
 </details>     
 </div>
 <blockquote>
-<p>avec le modulo</p>
+<p>TBD longueur période garantie l'impression d'aléatoire modulo</p>
 </blockquote>
 <ul>
 <li>théoriques :
@@ -713,9 +710,6 @@ $$
 <p>Ne pas faire n'importe quoi. A écrit dans the art of computer programming (vol 2.) :</p>
 <blockquote>
 <p>Random numbers should not be generated with a method chosen at random.</p>
-</blockquote>
-<blockquote>
-<p>$x_{i+1} = ax_i + c mod m$</p>
 </blockquote>
 <ul>
 <li>propriétés théoriques :
@@ -732,35 +726,33 @@ $$
 </ul>
 <blockquote>
 <p>TBD uniforme pas suffisant : 0000000111111111 est bien uniforme
-TBD xi &gt; x(i+1) : théorique</p>
-</blockquote>
-<blockquote>
-<ol>
-<li>faire avec des modulo <a href="https://en.wikipedia.org/wiki/Linear_congruential_generator">LCG</a>. Voir aussi <a href="https://www.staff.uni-mainz.de/pommeren/Cryptology/Bitstream/1_Classic/">https://www.staff.uni-mainz.de/pommeren/Cryptology/Bitstream/1_Classic/</a>
-Utiliser des merserne prime pour les <a href="https://en.wikipedia.org/wiki/Lehmer_random_number_generator">Lehmer LCG</a></li>
-</ol>
+TBD xi &gt; x(i+1) : théorique
+TBD permutation. On rend soit un réel, soit le bit de poids fort 1/2 de valoir 0 ou 1.
+TBD uniforme, thm de Dobell
+TBD test spectral</p>
 </blockquote>
 <h4 id="en-python">En python</h4>
-<blockquote>
-<p>TBD : Mersenne twister
-TBD fonctionne avec un seed = heure par défaut</p>
-</blockquote>
-<p>LGC -&gt; registre à décalage -&gt; Mersenne twister.</p>
-<ul>
-<li><a href="https://cs.stackexchange.com/questions/154287/what-is-the-connection-between-the-mersenne-twister-and-linear-congruential-gene">mersenne twister et LCG</a></li>
-<li><a href="https://cs.au.dk/~ivan/PRGPract">twisted generalized feedback shift register</a></li>
-</ul>
+<p>Le générateur aléatoire de python est un <a href="https://fr.wikipedia.org/wiki/Mersenne_Twister">Mersenne twister</a> qui est une amélioration d'une autre méthode classique de génération de nombres aléatoires : <a href="https://fr.wikipedia.org/wiki/Registre_%C3%A0_d%C3%A9calage">les registres à décalage</a>.</p>
 <p>La fonction <code class="language-">random.random()</code> génère un nombre pseudo-aléatoire. Si vous exécutez deux fois cette fonction, elle doit donner deux réels différents avec une énorme probabilité :</p>
-<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token keyword">import</span> random
-<span class="token keyword">print</span><span class="token punctuation">(</span>random<span class="token punctuation">.</span>random<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
-<span class="token keyword">print</span><span class="token punctuation">(</span>random<span class="token punctuation">.</span>random<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
+<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token operator">>></span><span class="token operator">></span> <span class="token keyword">import</span> random
+<span class="token operator">>></span><span class="token operator">></span> <span class="token keyword">print</span><span class="token punctuation">(</span>random<span class="token punctuation">.</span>random<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token number">0.8719264772330397</span>
+<span class="token operator">>></span><span class="token operator">></span> <span class="token keyword">print</span><span class="token punctuation">(</span>random<span class="token punctuation">.</span>random<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token number">0.3672889676696106</span>
+<span class="token operator">>></span><span class="token operator">></span></code></pre>
 <p>La graine du générateur de nombres pseudo-aléatoire est déterminée lors de l'import. Chaque appel à la fonction random rend le nombre suivant de la suite de nombres générée par cette graine.</p>
 <p>On peut la réinitialiser avec la fonction <a href="https://docs.python.org/fr/3/library/random.html#random.seed"><code class="language-">random.seed</code></a>.</p>
 <p>Le code suivant doit donner deux fois le même rel :</p>
-<pre class="language-python" tabindex="0" data-language="python"><code class="language-python">random<span class="token punctuation">.</span>seed<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span>
-<span class="token keyword">print</span><span class="token punctuation">(</span>random<span class="token punctuation">.</span>random<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
-random<span class="token punctuation">.</span>seed<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span>
-<span class="token keyword">print</span><span class="token punctuation">(</span>random<span class="token punctuation">.</span>random<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
+<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token operator">>></span><span class="token operator">></span> random<span class="token punctuation">.</span>seed<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span>
+<span class="token operator">>></span><span class="token operator">></span> <span class="token keyword">print</span><span class="token punctuation">(</span>random<span class="token punctuation">.</span>random<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token number">0.8444218515250481</span>
+<span class="token operator">>></span><span class="token operator">></span> <span class="token keyword">print</span><span class="token punctuation">(</span>random<span class="token punctuation">.</span>random<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token number">0.7579544029403025</span>
+<span class="token operator">>></span><span class="token operator">></span> random<span class="token punctuation">.</span>seed<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span>
+<span class="token operator">>></span><span class="token operator">></span> <span class="token keyword">print</span><span class="token punctuation">(</span>random<span class="token punctuation">.</span>random<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token number">0.8444218515250481</span>
+<span class="token operator">>></span><span class="token operator">></span> <span class="token keyword">print</span><span class="token punctuation">(</span>random<span class="token punctuation">.</span>random<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+<span class="token number">0.7579544029403025</span></code></pre>
 <p>Par défaut, la graine est initialisée avec l'heure courante, ce qui fait que lorsque vous relancer le programme, les résultats vont être différents. Lorsque l'on veut corriger un programme utilisant de l'aléatoire il peut être intéressant d'utiliser une graine donnée pour obtenir le mêe résultats à chaque lancement :</p>
 <ol>
 <li>lorsque l'on relancera le programme on aura les même valeurs</li>
@@ -771,14 +763,12 @@ random<span class="token punctuation">.</span>seed<span class="token punctuation
 <p>TBD <a href="https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator">CPRNG</a></p>
 </blockquote>
 <blockquote>
-<p>TBD crypto. On cherche la non-prédictabilité</p>
+<p>TBD crypto. On cherche la non-prédictabilité &gt; et c'est un problème en crypto. On ne veut pas que ce soit uniforme on veut que ce soit non prédictible.</p>
 </blockquote>
 <blockquote>
-<p>TBD shum shum.
-TBD attention à ce qu'on prend comme seed ex. netscape
-TBD soucis c'est que c'est uniforme mais prévisible : le montrer avec le modulo et du gauss. Et ça, même si on ne prend que quelques bit.
-et c'est un problème en crypto. On ne veut pas que ce soit uniforme on veut que ce soit non prédictible.</p>
+<p>TBD soucis c'est que c'est uniforme mais prévisible : le montrer avec le modulo et du gauss. Et ça, même si on ne prend que quelques bit.</p>
 </blockquote>
+<h4 id="blum-blum-shum">Blum-blum Shum</h4>
 <blockquote>
 <p>TBD : pour ça pas linéaire. Ex du blum-blum sum.
 Lui aussi Pas utilisé en pratique car lent. On fait du chacha20 plutôt.</p>
