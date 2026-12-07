@@ -482,7 +482,7 @@ $$
 
 <div id="utilisation-Hn-équivalent"></div>
 
-On peut maintenant utiliser le résultat classique suivant ([démontré ici](../../intermède-1/sommes-classiques/#Hn-équivalent)) pour conclure :
+On peut maintenant utiliser le résultat classique suivant ([que l'on démontre ici](../../intermède-1/sommes-classiques/#Hn-équivalent)) pour conclure :
 
 
 

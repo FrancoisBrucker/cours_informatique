@@ -22,5 +22,5 @@ Calculer l'exponentiation $x^n$ de deux entiers $x$ et $n$ est un problème qui 
 ## Implémentation et mesure de complexité
 
 {% aller %}
-[Projet : implémentation des algorithmes](./implémentation-code)
+[Projet (code) : implémentation des algorithmes](./implémentation-code)
 {% endaller %}

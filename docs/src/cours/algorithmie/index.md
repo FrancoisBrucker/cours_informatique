@@ -58,7 +58,7 @@ Briques de base que toute personne créant ou codant des algorithmes devrait con
 ### <span id="partie-3"></span>Intermède I
 
 {% aller %}
-[Intermède](./intermède-1/)
+[Intermède I](./intermède-1/)
 {% endaller %}
 
 ### <span id="partie-3"></span>Partie III : Problèmes algorithmiques
@@ -67,13 +67,13 @@ Briques de base que toute personne créant ou codant des algorithmes devrait con
 [Problèmes algorithmiques](./3-problèmes-algorithmiques/)
 {% endaller %}
 
-
 ### <span id="partie-4"></span>Partie IV : Aléatoire en algorithmie
 
 {% aller %}
 [Aléatoire en algorithmie](./4-algorithme-aléatoire/)
 {% endaller %}
 
+> TBD ajouter permutations ET MPCI 2025
 
 ### <span id="partie-5"></span>Intermède II
 

@@ -38,4 +38,5 @@ On va illustrer la recherche de la complexité d'un problème via deux exemples 
 
 ## On s'entraîne
 
-> TBD
+> TBD somme croissantes
+> TBD permutations ET MPCI 2025

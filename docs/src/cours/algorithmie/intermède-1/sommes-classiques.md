@@ -271,9 +271,6 @@ Si $H(n)$ converge, alors toute suite extraite également. Cela n'est donc pas p
 
 Si la série harmonique arrive dans le calcul des complexités c'est que l'on cherche à montrer que cette dernière va se comporter comme une fonction logarithmique (ou plus généralement [polylogarithmique](https://fr.wikipedia.org/wiki/Polylogarithmique)).
 
-
-[On a déjà utilisé ce résultat](#Hn-équivalent). On le remet ici pour référence.
-
 <div id="Hn-équivalent"></div>
 
 {% note "**Proposition**" %}
@@ -455,7 +452,7 @@ La série est croissante et bornée, elle converge.
 
 On va donner la preuve du lien ci-dessus, que l'on doit à Papadimitriou (1973). Son intérêt est qu'elle n'a pas besoin d'intégrale ou de méthodes d'analyse, juste un petit polynôme et l'utilisation de fonction trigonométriques simple.
 
-{% note "proposition" %}
+{% note "**Proposition**" %}
 
 Pour tout $0 < x < \frac{\pi}{2}$ on a :
 <div>
@@ -517,7 +514,7 @@ $$
 
 On utilise alors le fait que :
 
-{% note "proposition" %}
+{% note "**Proposition**" %}
 
 <div>
 $$
@@ -581,7 +578,7 @@ $$
 
 Comme : $\lim\limits_{n\to +\infty} \frac{2n(2n-1)}{(2n+1)^2} = 1$ et $\lim\limits_{n\to +\infty} \frac{n}{(2n+1)^2} = 0$ on a bien le résultat attendu :
 
-{% note "Théorème" %}
+{% note "**Théorème**" %}
 <div>
 $$
 \lim\limits_{n\to +\infty} \frac{1}{k^2} = \frac{\pi^2}{6}

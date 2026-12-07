@@ -22,14 +22,219 @@ Ces exercices sont plus durs que ceux précédemment vus et sont de difficulté 
 3. ajoutez à votre besace de techniques et méthodes de calcul de complexité les différentes astuces et outils utilisés ici.
 {% endattention %}
 
-## Col de tableau
+## Col de tableaux
 
-> TBD : corrigé quelque part
+Le but de cet exercice est d'étudier les **_cols_** d'un tableau.
+
+{% definition %}
+Un **_col_** d'un tableau d'entiers $T$ de taille $n > 1$ est un indice $0 \leq i < n$ tel que :
+
+- soit $i = 0$ et $T[i] \leq T[1]$
+- soit $i = n-1$ et $T[i] \leq T[n-2]$
+- soit $0 < i < n-1$ et $T[i] \leq \min(T[i-1], T[i+1])$
+
+{% enddefinition %}
+
+### Existence
+
+{% exercice %}
+Montrer que tout tableau d'entiers $T$ de taille $n > 1$ contient au moins 1 col.
+{% endexercice %}
+{% details "corrigé" %}
+
+On donne trois preuves possibles.
+
+#### En reprenant la définition
+
+Si la première condition ($i=0$) est vérifiée, le tableau contient un col. On la suppose donc non vérifiée : $T[0] > T[1]$. De même, si la seconde condition ($i=n-1$) est vérifiée, le tableau contient également un col. Supposons la donc également non vérifiée : $T[n-2] < T[n-1]$.
+
+Les deux conditions précédentes montrent qu'il existe $n-1 > i^\star > 0$ le plus petit indice tel que $T[i^\star] \leq T[i^\star +1]$. On a alors : $T[i^\star -1] > T[i^\star ] \leq T[i^\star +1]$ et $i^\star$ est un col.
+
+#### On utilise une astuce
+
+Un tableau d'entier possède forcément un élément minimum. Il existe donc $i^\star$ tel que $T[i^\star] \leq T[i]$ pour tout $0 \leq i < n$. De là :
+
+- soit $i^\star = 0$ et $T[i^\star] \leq T[1]$
+- soit $i^\star = n-1$ et $T[i^\star] \leq T[n-2]$
+- soit $0 < i^\star < n-1$ et $T[i^\star] \leq \min(T[i^\star-1], T[i^\star+1])$
+
+Simple et efficace, non ?
+
+#### Par récurrence
+
+On montre par récurrence sur la taille $n$ du tableau qu'il existe toujours un col.
+
+1. Initialisation. Si $n=2$ soit $T[0] \leq T[1]$ soit $T[0] \geq T[1]$ (ce qui est équivalent pour $n=2$ à $T[n-1] \leq T[n-2]$). Ces deux cas correspondent aux deux premières possibilités pour un col
+2. on suppose la propriété vrai pour $n \geq 2$. Et on se donne un tableau $T$ de taille $n+1$.
+3. l'hypothèse de récurrence stipule que le tableau $T'$ constitué des $n$ premières cases de $T$ ($T'= T[:-1]$) possède un col, disons à l'indice $i^\star$. 3 cas sont possibles :
+   1. $i^\star = 0$ et $T'[0] \leq T'[1]$ ce qui implique $T[0] \leq T[1]$ : $i^\star$ est aussi un col pour $T$
+   2. $0 < i^\star < n-1$ et $T'[i^\star] \leq \min(T'[i-1], T'[i+1])$ ce qui implique $T[i^\star] \leq \min(T[i^\star-1], T[i^\star+1])$ : $i^\star$ est aussi un col pour $T$
+   3. $i^\star = n-1$ et $T'[n-1] \leq T'[n-2]$ ce qui implique $T[n-1] \leq T[n-2]$. On conclut en remarquant que :
+      1. soit $T[n] \geq T[n-1]$ et $T[i^\star] \leq \min(T[i^\star-1], T[i^\star+1])$ : $i^\star$ est aussi un col pour $T$
+      2. soit $T[n] < T[n-1]$ et $n$ est un col pour $T$.
 
 
-## Point fixe
 
-> TBD : corrigé quelque part
+{% enddetails %}
+
+### Découverte
+
+{% exercice %}
+Donnez un algorithme nommé `trouve(T)`{.language-} permettant de trouver un col d'un tableau d'entiers $T$ de taille $n > 1$ passé en paramètre en $\mathcal{O}(n)$ opérations.
+
+Vous expliciterez :
+
+- que la complexité de votre algorithme est bien celle demandée,
+- qu'il trouve bien un col.
+
+{% endexercice %}
+{% details "corrigé" %}
+
+La preuve de la 1ère question montrant qu'il existe forcément un col, l'algorithme suivant qui mime directement la définition (lignes 2-3 : 1ère condition, lignes 5-6 : 2ème condition et lignes 8-10 la troisième condition) trouvera forcément un col :
+
+```pseudocode/
+algorithme trouve(T: []int) → int:  # T.longueur > 1
+    si T[0] ≤ T[1]:
+        rend 0
+
+    si T[-1] ≤ T[-2]:
+        rendre T.longueur - 1
+
+    pour chaque i de [1 .. T.longueur - 1[:
+        si T[i] ≤ min(T[i-1], T[i + 1]):
+            rendre i
+```
+
+Sa complexité dans le cas le pire a lieu pour les tableaux dont le premier et seul col se trouve à l'avant dernier indice (comme pour la liste $[5, 4, 3, 2, 1, 2]$ par exemple), forçant l'algorithme à :
+
+- faire échouer le 1er test de la ligne 2 en $\mathcal{O}(1)$ opérations
+- faire échouer le 2er test de la ligne 5 en $\mathcal{O}(1)$ opérations
+- faire les $\mathcal{O}(n)$ itérations de la boucle for en :
+  - faisant échouer tous les tests sauf le dernier $\mathcal{O}(1)$ opérations
+  - réussissant le dernier test et en faisant un retour de fonction en $\mathcal{O}(1)$ opérations
+
+La complexité totale maximale est alors :
+
+$$
+C(n) = \mathcal{O}(1) + \mathcal{O}(1) + \mathcal{O}(n) \cdot (\mathcal{O}(1) + \mathcal{O}(1)) = \mathcal{O}(n)
+$$
+
+On peut aussi utiliser la preuve précédente et _simplifier_ la boucle `pour chaque`{.language-} en gardant la même complexité :
+
+```pseudocode
+algorithme trouve(T: []int) → int:  # T.longueur > 1
+    si T[0] ≤ T[1]:
+        rend 0
+
+    si T[-1] ≤ T[-2]:
+        rendre T.longueur - 1
+
+    pour chaque i de [1 .. T.longueur - 1[:
+        si T[i] ≤ T[i + 1]:
+            rendre i
+
+```
+
+{% enddetails %}
+
+### Rapidité
+
+{% exercice %}
+Donnez (et prouvez) un algorithme en $\mathcal{O}(\log(n))$ pour résoudre le problème.
+{% endexercice %}
+{% info %}
+Qui dit $\log$ dans un tableau dit souvent dichotomie.
+{% endinfo %}
+{% details "corrigé" %}
+
+L'algorithme suivant fonctionne :
+
+```pseudocode
+algorithme trouve_vite(T: []int) → int:    # T.longueur > 1
+    si T[0] ≤ T[1]:
+        rendre 0
+
+    si T[-1] ≤ T[-2]:
+        rendre T.longueur - 1
+
+    ref début ← 0
+    ref fin ← T.longueur - 1
+
+    tant que Vrai:
+        milieu ← (fin + début) // 2
+        si T[milieu] ≤ min(T[milieu - 1], T[milieu + 1]):
+            rendre milieu
+
+        si T[milieu] > T[milieu - 1]:
+            fin ← milieu
+        sinon:
+            début ← milieu
+```
+
+{% details "code python" %}
+
+```python/
+def trouve_vite(T):
+    if T[0] <= T[1]:
+        return 0
+
+    if T[-1] <= T[-2]:
+        return len(T) - 1
+
+    début = 0
+    fin = len(T) - 1
+
+    while True:
+        milieu = (fin + début) // 2
+        if T[milieu] <= min(T[milieu - 1], T[milieu + 1]):
+            return milieu
+
+        if T[milieu] > T[milieu - 1]:
+            fin = milieu
+        else:
+            début = milieu
+
+```
+
+{% enddetails %}
+
+La preuve d'existence du 1 montre que pour tout $i + 1 < j$, si $T[i] > T[i+1]$ et $T[j] > T[j-1]$, alors il existe un indice $i < k < j$ tel que $k$ soit un col de la matrice.
+
+L'invariant de boucle de la boucle `tant que`{.language-} est alors :
+
+> **Invariant de boucle :** A la fin de chaque itération de la boucle `tant que`{.language-}, soit :
+>
+> - `T[milieu]`{.language-} est un col
+> - `T[milieu]`{.language-} n'est pas un col et :
+> - `début + 1 < fin`{.language-}
+> - `T[début] > T[début+1]`{.language-} et `T[fin] > T[fin-1]`{.language-}
+
+A la fin de la première itération, on a soit :
+
+- `T[milieu] <= min(T[milieu - 1], T[milieu + 1])`{.language-} et `milieu`{.language-} est un col
+- `fin' = milieu`{.language-} et `début' = début`{.language-} si `T[milieu] > T[milieu -1]`{.language-}. Comme initialement `0 = début + 1 < fin = len(T) - 1`{.language-} on a également `milieu - 1 > début`{.language-} puisque `T[0] > T[1]`{.language-} et l'invariant est vérifié.
+- `fin' = fin`{.language-} et `début' = milieu`{.language-} si `T[milieu] <= T[milieu -1]`{.language-} et `T[milieu] > T[milieu + 1]`{.language-}. Comme `0 = début + 1 < fin = len(T) - 1`{.language-} on a également `milieu + 1 < fin`{.language-} puisque `T[-1] > T[-2]`{.language-} et l'invariant est vérifié.
+
+La même démonstration fonctionne à l'identique à la fin de l'itération $i+1$ si l'invariant est vrai à la fin de l'itération $i$.
+
+Comme `fin - début >= 0` et diminue strictement à chaque itération de la boucle `tant que`{.language-}, il arrivera **forcément** un moment où `milieu`{.language-} sera un col.
+
+
+La procédure de la boucle `tant que`{.language-} est identique à la recherche dichotomique puisque l'on se place toujours au milieu de l'espace de recherche. Le cours nous indiquant que la complexité de la recherche dichotomique est $\mathcal{O}(\log_2(n)) = \mathcal{O}(\ln(n))$, on en conclut que l'algorithme `trouve_vite(T)`{.language-} est également en $\mathcal{O}(\ln(n))$ opérations.
+
+{% enddetails %}
+
+{% exercice %}
+Donnez un cas où cette complexité est atteinte.
+{% endexercice %}
+{% details "corrigé" %}
+
+Il existe des tableaux ayant tous un unique col en position $i$ pour tout $0 \leq i < n$, les tableaux $[0, -1, \dots, -i, -i+1, -i +2, \dots, -i + (n - i - 1)]$. On peut donc s'arranger pour qu'il force l'algorithme à pousser les itérations au maximum.
+
+Pour l'algorithme du corrigé on peut le mettre en première ou en dernière position.
+
+{% enddetails %}
+
 
 ## <span id="sous-mot"></span> Recherche de sous-mots
 

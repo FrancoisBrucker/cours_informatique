@@ -11,7 +11,19 @@ eleventyComputed:
 ---
 
 > TBD plan
->
+> avec problème à résoudre classique.
+
+> TBD projet aléatoire
+<!-- et 1 L1 25-26
+
+## {2, 3}-SUM
+
+> - **Utilité** : un classique des concours, sans aucune indications bien sur !
+> - **Difficulté** : dur
+
+{% aller %}
+[{2, 3}-SUM](./2_3-SUM)
+{% endaller %} -->
 
 ## Tris spéciaux
 

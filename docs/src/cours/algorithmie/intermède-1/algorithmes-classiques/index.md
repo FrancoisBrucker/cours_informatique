@@ -12,10 +12,112 @@ eleventyComputed:
 
 Algorithmes classiques dont l'intérêt est à la fois esthétique (ce sont de jolis algorithmes),pratiques (ils mettent en oeuvre des techniques facilement réutilisables) et didactiques (trouver et prouver leurs fonctionnement vous fera progresser).
 
+## Tours de Hanoï à piquets alignés
 
-## Tours de Hamoï à piquets alignés
+> - **Utilité** : à connaître car :
+>   - une variation d'un problème connu
+>   - il permet de vérifier que vous avez compris le problème originel
+> - **Difficulté** : facile
 
-> TBD 
+Le problème à résoudre est le même que celui [des tours de Hanoï](../../complexité-algorithmes#tours-Hanoï) **mais** on ne peut déplacer de disque que vers une tour adjacente (`A`{.language-} et `B`{.language-} ou `B`{.language-} et `C`{.language-}).
+
+{% exercice %}
+Adaptez l'algorithme du cours pour résoudre ce nouveau problème.
+{% endexercice %}
+{% details "corrigé" %}
+On adapte l'algorithme connu en gardant le nom des piquets. On doit prendre en compte uniquement les déplacements :
+
+```pseudocode/
+fonction déplace(départ: []int, arrivée: []int):
+    ref disque ← départ[départ[0]]
+    départ[0] ← départ[0] - 1 
+    arrivée[0] ← arrivée[0] + 1 
+    arrivée[arrivée[0]] ← disque
+
+algorithme Hanoï(nombre: int, départ: []int, arrivée: []int, intermédiaire: []int)
+    si nombre > 0:
+        Hanoï(nombre - 1, départ, arrivée, intermédiaire)  # déplace n-1 à arrivée
+        déplace(départ, intermédiaire)                     # place le premier disque
+        affiche A, B, C                                    # affichage après chaque déplacement
+        Hanoï(nombre - 1, arrivée, départ, intermédiaire)  # déplace n-1 au départ
+        déplace(intermédiaire, départ)                     # place le premier disque
+        affiche A, B, C                                    # affichage après chaque déplacement
+        Hanoï(nombre - 1, départ, arrivée, intermédiaire)  # déplace n-1 à arrivée
+
+ref n ← donne int
+
+ref A ← [n] + [n-i pour chaque i de [0 .. n[]
+ref B ← [0] + [0 pour chaque _ de [1 .. n]]
+ref C ← [0] + [0 pour chaque _ de [1 .. n]]
+
+affiche A, B, C
+Hanoï(n, A, B, C)
+```
+
+{% details "code python" %}
+
+On a pas besoin d'utiliser le premier indice comme longueur de tableau, on utilise directement la fonction `len`{.language-}
+
+```python
+def déplace(départ, arrivée):
+    disque = départ.pop()
+    arrivée.append(disque)
+
+def Hanoi(n, départ, arrivée, intermédiaire):
+    if n == 0:
+        return
+    Hanoi(n-1, départ, arrivée, intermédiaire)
+    déplace(départ, intermédiaire)
+    print(A, B, C)
+    Hanoi(n-1, arrivée, départ, intermédiaire)
+    déplace(intermédiaire, arrivée)
+    print(A, B, C)
+    Hanoi(n-1, départ, arrivée, intermédiaire)
+
+
+n = int(input("Taille de la tour : "))
+
+A = list(range(n, 0, -1))
+B = []
+C = []
+
+print(A, B, C)
+Hanoi(len(A), A, C, B)
+```
+{% enddetails %}
+{% enddetails %}
+{% exercice %}
+Quelle est sa complexité ?
+{% endexercice %}
+{% info %}
+Vous devez trouver une complexité de $\Theta(3^n)$. Si ce n'est pas le cas c'est que votre algorithme n'est pas le bon...
+{% endinfo %}
+{% details "corrigé" %}
+
+L'équation de récurrence donne :
+<div>
+$$
+N(n) = 
+\begin{cases}
+2 + 3 \cdot N(n-1) & \text{si } n > 0\\
+0 & \text{sinon}
+\end{cases}
+$$
+</div>
+
+Ce qui donne une complexité de $N(n) = 3^n-1$.
+
+{% enddetails %}
+{% exercice %}
+Est-ce optimal ?
+{% endexercice %}
+{% details "corrigé" %}
+Le même raisonnement que pour le cours montre que c'est optimal : pour déplacer le disque de diamètre maximal de `A`{.language-} vers `C`{.language-} il faut :
+
+- le déplacer de `A`{.language-} vers `B`{.language-} puis de `B`{.language-} vers `C`{.language-}
+- pour le 1er déplacement, il est nécessaire que les $n-1$ autres soient en `C`{.language-},
+- pour le 2nd déplacement, il est nécessaire que les $n-1$ autres soient en `A`{.language-}.
+{% enddetails %}
 
 ## Fibonacci
 
@@ -230,10 +332,11 @@ Sa correction est claire puisque c'est la transcription de l'algorithme récursi
 
 {% enddetails %}
 
+
 ## $X$ marks the spot
 
 > - **Utilité** : crucial à comprendre
-> - **Difficulté** : dur
+> - **Difficulté** : difficile
 
 Un robot se déplace sur une droite à la vitesse de 1 mètre par seconde. Il doit chercher un endroit particulier sur cette droite à $X$ mètres de 0, $X$ pouvant être **positif ou négatif** mais est entier. Cette endroit est inconnu pour le robot, mais s'il passe sur cet endroit il le reconnaîtra.
 
@@ -548,11 +651,11 @@ tous(5)
 > - **Utilité** : classique mais pas indispensable
 > - **Difficulté** : facile avec les indications données
 
-Le but de cet série d'exercices est d'étudier les modifications d'une chaîne de caractères. 
+Le but de cet série d'exercices est d'étudier les modifications d'une chaîne de caractères.
 
 ### Sous-séquence
 
-Soient deux chaînes de caractères $S_1$ et $S_2$ de longueurs $n_1$ et $n_2$ respectivement.
+Commençons par une variante d'[un exercice que l'on a déjà résolu](../../2-complexités/projet-recherche-élément/#sous-mot). Soient deux chaînes de caractères $S_1$ et $S_2$ de longueurs $n_1$ et $n_2$ respectivement.
 
 {% definition %}
 La chaîne $S_2$ est **_une sous-séquence_** de $S_1$ si il existe une fonction strictement croissante $f: [0, n_2[ \to [0, n_1[$ telle que $S_1[f(j)] = S_2[j]$ pour tout $j$ de $[0, n_2[$.
@@ -578,69 +681,6 @@ Comme `i1`{,language-} augmente à chaque itération, la boucle va forcément s'
 Enfin l'algorithme fonctionne car `i2`{,language-} est incrémenté à la première occurrence possible.
 
 Sa complexité est en $\mathcal{O}(\max(n_1, n_2))$. Cet algorithme est linéaire il est optimal.
-
-{% enddetails %}
-
-### Sous-mot
-
-Soient deux chaînes de caractères $S_1$ et $S_2$ de longueurs $n_1$ et $n_2$ respectivement.
-
-{% definition %}
-La chaîne $S_2$ est un **_sous-mot_** de $S_1$ s'il existe un indice $i$ tel que $S_2[j] = S_1[i + j]$ pour tout $j$ de $[0, n_2[$.
-
-{% enddefinition %}
-
-Être un sous-mot est plus restrictif qu'être une sous-séquence.
-
-{% exercice %}
-
-- Proposez, prouver et donner la complexité d'un algorithme simple qui détermine si $S_2$ est un sous-mot de $S_1$.
-- Si toutes les lettres de $S_2$ sont deux à deux différentes, donnez un algorithme en $\mathcal{O}(n_1)$ pour résoudre ce problème.
-
-{% endexercice %}
-{% details "corrigé" %}
-L'algorithme suivant regrade toutes les possibilités pour $S_2$ d'être un sous-mot de $S_1$. Il s'arrête à la première possibilité. Dans le pire des cas, il va effectuer $\mathcal{O}(n_1 \cdot n_2)$ opérations.
-
-```pseudocode
-algorithme sous_mot(S1: str, S2: str) → bool:
-    
-    pour chaque i1 de [0 .. S1.longueur[:
-        ref i2 ← 0
-        ref stop ← Faux
-        tant que (stop == Faux) et (i2 < S2.longueur):
-            si S2[i2] == S1[i1 + i2]:
-                i2 ← i2 + 1
-            sinon:
-                stop ← Vrai
-        
-        si i2 == S2.longueur:
-            rendre Vrai
-
-    rendre Faux
-```
-
-Si tous les caractères de $S_2$ sont différents, il n'est pas nécessaire de tout recommencer. On peut utiliser l'optimisation suivante, qui donne la complexité voulue :
-
-```pseudocode
-algorithme sous_mot(S1: str, S2: str) → bool:
-    ref i1, i2 ← 0, 0
-    ref stop bool
-
-    tant que i1 < S1.longueur:
-        i2 ← 0        
-        stop ← Faux
-        tant que (stop == Faux) et (i2 < S2.longueur):
-            si S2[i2] == S1[i1 + i2]:
-                i2 ← i2 + 1
-            sinon:
-                stop ← Vrai
-        
-        si i2 == S2.longueur:
-            rendre Vrai
-        i1 ← i1 + i2
-
-    rendre Faux
-```
 
 {% enddetails %}
 
@@ -735,13 +775,6 @@ Et sa complexité est bien $\mathcal{O}(n-k) + \mathcal{O}(k) + \mathcal{O}(n) =
 > - **Utilité** : des résultats sympathiques mais pas indispensable
 > - **Difficulté** : moyen à dur
 
-
-
-> TBD ici
-
-
-## Exemple 3 : calcul du pgcd
-
 On ne peut pas toujours trouver une équation de récurrence fonctionnant pour toutes les entrées. Mais comme le calcul de complexité ne s'intéresse qu'au cas le pire, il suffit de trouver une relation pour des données engendrant le plus d'instructions. Pour illustrer cela, nous allons considérer deux algorithmes permettant de calculer le pgcd de deux nombres.
 
 ### Itératif
@@ -754,6 +787,18 @@ algorithme pgcd(a: int, b: int) → int:  # a, b ≥ 0
         a, b ← max(a, b) - min(a, b), min(a, b)
     rendre max(a, b)
 ```
+
+{% exercice %}
+Montrez que la complexité de l'algorithme itératif précédent est :
+
+<div>
+$$
+C(a, b) = \mathcal{O}(\max(a, b))
+$$
+</div>
+
+{% endexercice %}
+{% details "corrigé" %}
 
 En notant $K$ le nombre d'itérations de la boucle tant que, comme toutes les lignes sont en $\mathcal{O}(1)$ opérations, la complexité $C(a, b)$ de l'algorithme vaut :
 
@@ -773,6 +818,9 @@ C(a, b) = \mathcal{O}(\max(a, b))
 $$
 </div>
 
+{% enddetails %}
+
+
 ### Récursif
 
 Reprenons l'exemple de [l'algorithme du pgcd récursif](../../1-algorithme/pseudo-code/récursifs-itératifs/#algorithme-pgcd-rec) :
@@ -784,6 +832,18 @@ algorithme pgcd(a: int, b: int) → int:  # a, b ≥ 0
     sinon:
         rendre pgcd(max(a, b) - min(a, b), min(a, b))
 ```
+
+{% exercice %}
+Montrez que la complexité de l'algorithme récursif précédent est :
+
+<div>
+$$
+C(a, b) = \mathcal{O}(\max(a, b))
+$$
+</div>
+
+{% endexercice %}
+{% details "corrigé" %}
 
 La complexité de cet algorithme dépend de ses paramètres, notons-la : $C(a, b)$. Comme toutes les opérations hors récursion sont en $\mathcal{O}(1)$ opérations on obtient l'équation de récurrence :
 
@@ -812,32 +872,12 @@ $$
 Comme les $\mathcal{O}$ sont des majorants, on a donc également $C(a, b) = \mathcal{O}(\max(a, b))$.
 
 
+{% enddetails %}
 
 
+### Avec un modulo
 
-
-
-
-
-
-
-
-
-On a déjà vu une version de l'algorithme du pgcd. Rappelons -là :
-
-```pseudocode
-algorithme pgcd(a: int, b: int) → int:  # a, b ≥ 0
-    ref a', b' int
-
-    tant que min(a, b) > 0:
-        a' ← max(a, b) - min(a, b)
-        b' ← min(a, b)
-        a, b ← a', b'
-    
-    rendre max(a, b)
-```
-
-La version couramment utilisée est celle utilisant un modulo (opérateur `%`{.language-} ou `mod`{.language-} en algorithmie) qui converge plus vite.
+La version couramment utilisée est celle utilisant un modulo qui converge plus vite.
 
 Cet algorithme est basé sur le fait que si la division euclidienne de $a$ par $b$ vaut $a = qb + r$ (avec $q$ et $r$ entiers et $r < b$) on a `pgcd(a, b) = pgcd(b, r)`{.language-}.
 
@@ -862,8 +902,6 @@ algorithme pgcd_mod(a: int, b: int) → int:  # a, b ≥ 0
 
 
 Knuth analyse en détails cet algorithme dans le tome 2 (partie 3.5.2) de [the art of computer programming](https://fr.wikipedia.org/wiki/The_Art_of_Computer_Programming). Comme à chaque fois avec Knuth : les résultats sont précis, intéressants et très bien écrits. Je ne peux que vous conseiller d'allez y jeter un coup d'œil nous ne ferons en effet ici qu'effleurer le sujet.
-
-### Complexité
 
 Avant de prouver sa complexité, commencez par :
 
@@ -897,7 +935,7 @@ Si le calcul du modulo s'effectue en $\mathcal{O}(1)$ opérations, la complexit�
 
 ### Pgcd et Fibonacci
 
-On va maintenant montrer que cette complexité est atteinte. Pour cela, exhibons d'étranges propriétés des éléments de [la suite de Fibonacci](../fibonacci/).
+On va maintenant montrer que la complexité de la version avec le modulo  est atteinte. Pour cela, exhibons d'étranges propriétés des éléments de [la suite de Fibonacci](../fibonacci/).
 
 {% exercice %}
 Si $F(n)$ est le $n$ème nombre de la suite de Fibonacci, montrez que $F(n) \bmod F(n-1) = F(n-2)$.
@@ -992,25 +1030,20 @@ Quelle est la complexité de cet algorithme ?
 {% endexercice %}
 {% details "corrigé" %}
 
-Le calcul de sa complexité se fait comme pour [l'exponentiation indienne](../3-problèmes-algorithmiques/exponentiation/étude-algorithmique/#complexité-rapide) et permet de prouver qu'elle est en $\mathcal{O}(\max(a, b))$. L'intérêt de cette version est qu'elle se fait tres simplement en machine où les entiers sont codés par des tableaux de bits et où la multiplication et la division d'un nombre par 2 revient à décaler sa représentation binaire d'un bit vers la droite ou la gauche respectivement.
+Si $a$ et $b$ sont impair alors $a-b$ sera pair et la prochaine récursion aura un premier paramètre pair : il y a au plus autant de récursion avec les 2 paramètres impairs qu'il n'y a de récursion avec au moins un des paramètre pair.
 
-Il n'y a pas à calculer le modulo, opération plus complexe.
+Comme le nombre maximum de récursion pair pour un des paramètre est de l'ordre de $\mathcal{O}(\max(\log_2(a), \log_2(b)))$ (c'est le même argument que l'on a utilisé pour la dichotomie), la complexité totale de l'algorithme vaut : $\mathcal{O}(\ln(\max(a, b)))$
 
 {% enddetails %}
 
+L'intérêt de cette version est qu'elle se fait tres simplement en machine où les entiers sont codés par des tableaux de bits et où la multiplication et la division d'un nombre par 2 revient à décaler sa représentation binaire d'un bit vers la droite ou la gauche respectivement.
+
+Il n'y a pas à calculer le modulo, opération plus complexe.
 
 
 
 
 
 
-<!-- et 1 L1 25-26
 
-## {2, 3}-SUM
 
-> - **Utilité** : un classique des concours, sans aucune indications bien sur !
-> - **Difficulté** : dur
-
-{% aller %}
-[{2, 3}-SUM](./2_3-SUM)
-{% endaller %} -->

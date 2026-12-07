@@ -915,7 +915,7 @@ Elle va se résoudre comme l'équation $C_r(n) = \mathcal{O}(1) + C_r(n-1)$ puis
 
 {% enddetails %}
 
-## Exemple 3 : Les tours de Hanoï
+## <span id="tours-Hanoï"></span>Exemple 3 : Les tours de Hanoï
 
 [Les _tours de Hanoï_](https://fr.wikipedia.org/wiki/Tours_de_Hano%C3%AF) sont un célèbre casse tête inventé par Édouard Lucas.
 
@@ -1014,11 +1014,19 @@ N(n) =
 $$
 </div>
 
-Qui se résout par une récurrence triviale en :
+Qui se résout facilement. Avec un peut d'entraînement vous verrez qu'une formule de récurrence qui se multiplie par 2 donne habituellement quelque chose en puissance de 2. Ici on va montrer par récurrence que :
 
 <div>
 $$
 N(n) = 2^n-1
+$$
+</div>
+
+On a bien $N(0) = 2^0-1$ et si la propriété est vraie pour $n$ on a :
+
+<div>
+$$
+N(n+1) = 1 + 2 \cdot N(n) = 1 + 2 \cdot (2^n-1) = 1+ 2^{n+1}-2 = 2^{n+1}-1
 $$
 </div>
 

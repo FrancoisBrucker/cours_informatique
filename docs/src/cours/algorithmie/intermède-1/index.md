@@ -16,8 +16,6 @@ Utilisation des parties précédentes pour aller plus loin, faire des exercices,
 
 Comme exercice et pour référence, calcul de sommes classiques et utiles en complexité :
 
-
-
 ### <span id="sommes-classiques"></span>Pour le calcul d'algorithmes itératifs
 
 {% aller %}
@@ -35,8 +33,3 @@ Comme exercice et pour référence, calcul de sommes classiques et utiles en com
 {% aller %}
 [Algorithmes classiques](./algorithmes-classiques)
 {% endaller %}
-
-## On vérifie qu'on sait faire
-
-> TBD ajouter permutations ET MPCI 2025
-> TBD projet aléatoire
