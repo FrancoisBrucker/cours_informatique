@@ -53,7 +53,7 @@ Démon de Laplace : <https://fr.wikipedia.org/wiki/D%C3%A9mon_de_Laplace>
 
 #### pseudo-aléatoire
 
-- entropie Shanon : <https://www.youtube.com/watch?v=ErfnhcEV1O8>
+- entropie Shannon : <https://www.youtube.com/watch?v=ErfnhcEV1O8>
 - xorshift :
   - <https://en.wikipedia.org/wiki/Xorshift>
   - <https://www.codeproject.com/Articles/5264513/XorShift-Jump-101-Part-1-Matrix-Multiplication>

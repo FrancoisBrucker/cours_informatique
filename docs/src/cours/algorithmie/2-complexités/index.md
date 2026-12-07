@@ -39,8 +39,7 @@ Utilisation pour calculer théoriquement et en pratique la complexité d'algorit
 Enfin, comment mesurer la complexité en pratique (et en python) :
 
 {% aller %}
-1. [Algorithmie et aléatoire](./algorithme-aléatoire)
-2. [Mesurer la complexité d'un code](./complexité-code)
+[Mesurer la complexité d'un code](./complexité-code)
 {% endaller %}
 
 ## On s'entraîne
@@ -50,7 +49,7 @@ Enfin, comment mesurer la complexité en pratique (et en python) :
 Deux séries d'exercices simples pour vérifier que le cours est acquis :
 
 {% aller %}
-1. [Projet : mesurer des complexités](projet-complexité-code)
+1. [Projet (code) : mesurer des complexités](projet-complexité-code)
 2. [Projet : calcul de complexités min et max](projet-calcul-max-min)
 {% endaller %}
 

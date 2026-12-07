@@ -490,7 +490,8 @@ Ce nombre existe mais n'est évidemment pas calculable car si on pouvait le fair
 ### <span id="complexité-Kolmogorov"></span> Une fonction non calculable : la complexité de Kolmogorov
 
 {% lien %}
-[Complexité de Kolmogorov](https://fr.wikipedia.org/wiki/Complexit%C3%A9_de_Kolmogorov)
+- [Complexité de Kolmogorov](https://fr.wikipedia.org/wiki/Complexit%C3%A9_de_Kolmogorov)
+- [Paradoxe de Berry](https://www.youtube.com/watch?v=FDXf1XxCXAk)
 {% endlien %}
 
 La complexité de Kolmogorov est un exemple classique de fonction non calculable.

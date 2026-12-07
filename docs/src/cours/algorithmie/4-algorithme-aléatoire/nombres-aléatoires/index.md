@@ -10,27 +10,6 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-Un ordinateur et encore plus un algorithme est forcément déterministe : répéter un algorithme avec les mêmes entrées doit rendre la même sortie. Alors comment expliquer que python fournisse [le module random](https://docs.python.org/fr/3.15/library/random.html) qui génère des nombres aléatoires ([`random.random`{.language-}](https://docs.python.org/fr/3.15/library/random.html#random.random)) ou mélange des tableaux ([`random.shuffle`{.language-}](https://docs.python.org/fr/3.15/library/random.html#random.shuffle)) ?
-
-Il y a trois techniques qu'utilise un ordinateur peut proposer de l'aléatoire :
-
-- il demande de l'aide extérieure,
-- il fait semblant,
-- il relâche des conditions.
-
-On va montrer le principe des trois techniques dans ce qui suit. Ce ne sera cependant qu'une introduction le sujet est vaste et peut devenir vite (très) compliqué et contre intuitif. 
-
-{% info %}
-"_Random numbers should not be generated with a method chosen at random. Some theory
-should be used._" (Donald Knuth, 1969)
-{% endinfo %}
-
-Donc dans le doute :
-
-{% retenir %}
-Ne recodez pas vos propres algorithmes pour gérer l'aléatoire : utilisez des bibliothèques ou modules développés par des professionnels.
-{% endretenir %}
-
 En informatique la seule quantité que l'on peut manipuler est le bit. Commençons donc par voir comment créer un générateur de bit uniforme `random() → bit`
 
 ## Bit aléatoire
@@ -64,7 +43,6 @@ Il ne fonctionne que si le temps de transition est inférieur à l'horloge ce qu
 On suppose donc ici que l'on possède une fonction `random() → bit`{.language-} qui rend 0 ou 1 avec une probabilité 1/2. On considérera pas la suite que cette instruction est élémentaire.  
 
 Utiliser directement le flux de bit aléatoire sortant de notre générateur est malaisé car en pratique on va toujours manipuler les manipuler par paquet de multiple de 8 bits (1 Byte, qui correspond à un emplacement mémoire), le plus souvent 64b (8 bytes) qui est la taille des [registres du processeur](https://fr.wikipedia.org/wiki/Registre_de_processeur). Le problème revient alors à utiliser `random() → bit`{.language-} pour générer des entiers tenant sur un no,bre fixé de bits.
-
 
 ### Puissance de 2
 
@@ -162,7 +140,6 @@ L'algorithme `uniforme(n: int) → int`{.language-} s'arrête presque sûrement 
  quelque soit l'entrée $n$ puisque $\lim\limits_{k\to +\infty}\Pr[K_n > k] = 0$.
 {% endretenir %}
 
-
 On peut maintenant démontrer sa véracité :
 
 {% note "Proposition" %}
@@ -175,11 +152,11 @@ Toutes les sorties sont resté un nombre fini de fois dans la boucle `tant que`{
 
 <div>
 $$
-\begin{array}{lcl}
+\begin{array}{lclr}
 Pr[\mathtt{uniforme}(n) = m] &=& \lim\limits_{k\to +\infty} \Pr[K_n \leq k]\cdot \Pr[(x = m) \mid (x < n)]\\
 &=&  \lim\limits_{k\to +\infty} \Pr[K_n \leq k]\cdot \frac{\Pr[x = m, x < n]}{\Pr[x < n]}\\
 &=& \lim\limits_{k\to +\infty} (\frac{1}{n} \cdot (1-\beta^k)) \\
-&=& \frac{1}{n}
+&=& \frac{1}{n}& \text{puisque }\beta <1\\
 \end{array}
 $$
 </div>
@@ -244,7 +221,7 @@ Un algorithme utilisant `random()`{.language-} générant des entiers de de $[0 
 
 Pour pallier ce problème on est donc obligé de se contenter d'une approximation (mais cela ne va pas aller sans mal).
 
-### Approximation bornée
+## Approximation bornée
 
 La façon la plus simple de trouver un entier entre $[0 .. n[$ à partir d'un entier dans $[0 .. 2^p[$ avec $n < 2^p$ est d'utiliser le modulo :
 
@@ -385,186 +362,6 @@ La complexité de notre algorithme approché, $\Theta(p)$ est donc plus grande q
 
 Enfin, ce qui prend du temps c'est la génération aléatoire des bits car elle dépend de phénomènes physique dont les constantes de temps sont souvent supérieures à l'horloge interne de l'ordinateur. Donc utiliser notre méthode, qu'elle soit exacte ou approchée à chaque fois que l'on veut un nombre aléatoire serait bien trop coûteuse, il faut ruser et ne générer que très peu d'entiers réellement aléatoires.
 
-## Nombres pseudo-aléatoires
-
-La plupart des algorithme générant des nombre "_aléatoires_" en informatique sont en fait seulement [pseudo-aléatoire](https://fr.wikipedia.org/wiki/Pseudo-al%C3%A9atoire) :
-
-{% definition %}
-Une séquence finie $(x_i)_{0 \leq i < n}$ de $n$ entiers positifs inférieur strictement à $m$ d'entiers est **_pseudo-aléatoire_** si elle :
-
-- est générée par un algorithme `pseudo_random(x: int) → int`{.language-} de complexité polynomiale à un paramètre telle que :
-  - $x_0$ est donné. On l'appelle la **_graine_** (**_seed_** en anglais)
-  - $x_{i+1} = \mathtt{PRNG}(x_i)$ pour tout $i\geq 0$.
-- elle ne peut être distinguée d'une suite aléatoire via un ensemble de [tests statistiques](https://fr.wikipedia.org/wiki/Test_statistique).
-{% enddefinition %}
-{% info %}
-On laisse à dessein le soin à l'utilisateur de déterminer quels tests doit satisfaire les suites, ils seront différents selon les applications souhaitées.
-{% endinfo %}
-
-Seule la graine est réellement aléatoire, tous les autres éléments de la suite sont déterministes et calculé la plupart du temps par des algorithmes de complexité $\mathcal{O}(\log_2(x))$, c'est à dire linéaire dans le nombre de bits nécessaire pour encoder le paramètre. Ceci garanti la rapidité de la génération.
-
-Enfin, comme on ne dépend que d'une seule graine aléatoire on peut répéter tout le processus si on sauvegarde la graine. C'est ce principe qui est utilisé dans les jeux vidéo pour sauvegarder toute une carte via un unique nombre ou sauvegarder une partie sans retenir tout ce qui s'est passé.
-
-{% info %}
-Si vous chercher à déboguer un programme aléatoire utilisez tout le temps la même seed pour qu'il soit déterministe.
-{% endinfo %}
-
-Selon l'usage que l'on veut faire on utilisera un algorithme ou l'autre. On va distinguer deux usages principaux des générateurs de nombres aléatoires :
-
-- simulation physique : on s'attachera à l'uniformité des résultats selon de nombreux critères testables. Correspond à la grande majorité des générateurs utilisés
-- cryptographie : on s'attachera à rendre non prédictible le résultat. Ce sont des générateurs spécialisés.
-
-N'utilisez pas de générateurs non prévus pour l'usage que vous en ferez : si vous faites de la cryptographie utilisez des générateurs fait pour ça.
-
-### PRNG
-
-{% lien %}
-[Intro, exemples et tests pour la validité de PRNG](https://www.mi.fu-berlin.de/inf/groups/ag-tech/teaching/2012_SS/L_19540_Modeling_and_Performance_Analysis_with_Simulation/06.pdf)
-{% endlien %}
-
-Les [PRNG](https://fr.wikipedia.org/wiki/G%C3%A9n%C3%A9rateur_de_nombres_pseudo-al%C3%A9atoires), ou générateur de no,bre pseudo-aléatoire regroupent une vaste gamme d'algorithmes, allant du plus simple (le modula qu'on va voir) au plus compliqué (le [Mersenne Twister](https://fr.wikipedia.org/wiki/Mersenne_Twister) utilisé par python).
-
-Le but de ces modèles est toujours même :
-
-{% retenir %}
-Le but des modèles PRNG est donner l'"_impression_" que les nombres donnés sont uniformément réparti et aléatoires (ce qu'ils ne peuvent être puisque déterministe).
-{% endretenir %}
-
-On vérifie les propriétés attendus via des [tests statistiques](https://fr.wikipedia.org/wiki/Test_statistique) qui vont nous garantir que les suites de nombres obtenues ne peuvent être distinguées de suites aléatoires.
-
-> TBD validité : <http://math.univ-lyon1.fr/~jberard/genunif-www.pdf>
-
-#### LCG
-
-Les [Linear Congruential Generator](https://en.wikipedia.org/wiki/Linear_congruential_generator) sont la façon la plus simple de générer des nombres pseudo-aléatoires :
-
-<div>
-$$
-\begin{cases}
-x_0&\text{graine}\\
-x_{i+1} = a \cdot x_i + b \bmod m
-\end{cases}
-$$
-</div>
-
-
-{% note "**Proposition**" %}
-La suite $(x_i)_{i \geq 0}$ telle que $x_{i+1} = a \cdot x_i + b \bmod{m}$ est périodique quelque soient $a$, $b$, $m$ et $x_0$. Sa période est au plus $m$.
-{% endnote %}
-{% details "preuve", "open" %}
-La valeur $x_{i+1}$ ne dépend que de $x_i$ et comme il y a au plus $m$ valeurs différentes la suite est bien périodique de période au plus $m$.
-{% enddetails %}
-
-
- > TBD longueur période garantie l'impression d'aléatoire modulo
-
-- théoriques :
-  - choix de a,c , m pour une longue séquence
-  - pr(xi > xi+1)
-
-Ne pas faire n'importe quoi. A écrit dans the art of computer programming (vol 2.) :
-
-> Random numbers should not be generated with a method chosen at random.
-
-- propriétés théoriques :
-  - une longue séquence
-  - pr(xi > xi+1)
-- pratiques :
-  - chi 2 : proba et indépendance séquences.
-
-> TBD uniforme pas suffisant : 0000000111111111 est bien uniforme
-> TBD xi > x(i+1) : théorique
-> TBD permutation. On rend soit un réel, soit le bit de poids fort 1/2 de valoir 0 ou 1.
-> TBD uniforme, thm de Dobell
-> TBD test spectral
-
-#### En python
-
-Le générateur aléatoire de python est un [Mersenne twister](https://fr.wikipedia.org/wiki/Mersenne_Twister) qui est une amélioration d'une autre méthode classique de génération de nombres aléatoires : [les registres à décalage](https://fr.wikipedia.org/wiki/Registre_%C3%A0_d%C3%A9calage).
-
-
-La fonction `random.random()`{.language-} génère un nombre pseudo-aléatoire. Si vous exécutez deux fois cette fonction, elle doit donner deux réels différents avec une énorme probabilité :
-
-```python
->>> import random
->>> print(random.random())
-0.8719264772330397
->>> print(random.random())
-0.3672889676696106
->>>
-```
-
-La graine du générateur de nombres pseudo-aléatoire est déterminée lors de l'import. Chaque appel à la fonction random rend le nombre suivant de la suite de nombres générée par cette graine.
-
-On peut la réinitialiser avec la fonction [`random.seed`{.language-}](https://docs.python.org/fr/3/library/random.html#random.seed).
-
-Le code suivant doit donner deux fois le même rel :
-
-```python
->>> random.seed(0)
->>> print(random.random())
-0.8444218515250481
->>> print(random.random())
-0.7579544029403025
->>> random.seed(0)
->>> print(random.random())
-0.8444218515250481
->>> print(random.random())
-0.7579544029403025
-```
-
-Par défaut, la graine est initialisée avec l'heure courante, ce qui fait que lorsque vous relancer le programme, les résultats vont être différents. Lorsque l'on veut corriger un programme utilisant de l'aléatoire il peut être intéressant d'utiliser une graine donnée pour obtenir le mêe résultats à chaque lancement :
-
-1. lorsque l'on relancera le programme on aura les même valeurs
-2. au cours du programme les valeurs ont l'air aléatoires
-
-### CPRNG
-
-> TBD [CPRNG](https://en.wikipedia.org/wiki/Cryptographically_secure_pseudorandom_number_generator)
-
-> TBD crypto. On cherche la non-prédictabilité > et c'est un problème en crypto. On ne veut pas que ce soit uniforme on veut que ce soit non prédictible.
-
-
-> TBD soucis c'est que c'est uniforme mais prévisible : le montrer avec le modulo et du gauss. Et ça, même si on ne prend que quelques bit.
-
-#### Blum-blum Shum
-
-> TBD : pour ça pas linéaire. Ex du blum-blum sum.
-> Lui aussi Pas utilisé en pratique car lent. On fait du chacha20 plutôt.
-
-#### En python
-
-Python utilise deux générateurs de nombres différents selon que l'on veuille faire une simulation physique (usage courant) ou de la cryptographie.
-
-> TBD module [secrets](https://docs.python.org/fr/3/library/secrets.html#module-secrets)
-
-## Approche mixte
-
-> Avec entropie
-
-> TBD 2 sortes selon ce que l'on veut.
-> genre /dev/random sous unix qui prend des paramètre extérieur pour générer de l'entropie.
-
-## Permutation et Tableaux aléatoires
-
-> Tableau aléatoire parler de fisher-yates et du moyen de trouver des choses aléatoires en informatique. Notion de pseudo-aléatoire et de process physique pour l'aléatoire trouver des ref.
-
-> TBD Fisher-Yates
-
-La complexité en moyenne est également un moyen rapide et simple d'estimer la complexité d'un code. Pour estimer la complexité en moyenne d'un algorithme codé, on mesure le temps pris par l'algorithme pour s'exécuter avec des données aléatoires et on en fait la moyenne (c'est [un estimateur sans biais de la moyenne théorique](<https://fr.wikipedia.org/wiki/Estimateur_(statistique)#Estimateur_de_la_moyenne_de_Y>)).
-
-Linux/mac :
-
-```shell
-> shuf -i 1-10
-```
-
-Powershell :
-
-```shell
-1..10 | Get-Random -Shuffle
-```
-
 ## Complexité et aléatoire
 
 Terminons cette partie par un résultat qui démontre lorsqu'un algorithme utilisant l'aléatoire est borné.
@@ -575,3 +372,8 @@ on est allé un peut vite
 > donc ici juste complexité en moyenne qui est utile + proba que ça prenne plus que K opérations.
 
 > enfin, il n'existe pas d'algo qui marche avec une complexité sauf pour les puissance de 2. Si on veut ce genre de chose il faut soit tricher soit ruser. Commençons par tricher, ie. presque équiprobable.
+
+## Humain et aléatoire
+
+> TBD les home n'aiment pas l'aléatoire parfait (ex cartes) et si on leur demande de générer des nombre aléatoires ils ne le seront pas.
+> TBD si aléatoire pour les humains alors ce n'est pas uniforme qu'on cherche c'est même proportions.

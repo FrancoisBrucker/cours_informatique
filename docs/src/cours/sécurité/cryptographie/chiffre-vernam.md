@@ -111,6 +111,9 @@ $$
 </div>
 
 {% enddefinition %}
+{% lien %}
+[Entropie de Shannon](https://seminaire-poincare.pages.math.cnrs.fr/rioul.pdf)
+{% endlien %}
 
 Un code assurant une confidentialité parfaite ne doit donner aucune information sur $k$ ou $m$ en ne sachant que $E(k, m)$, ce qui se traduit par le fait que :
 

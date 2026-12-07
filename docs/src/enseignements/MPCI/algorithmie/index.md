@@ -64,6 +64,9 @@ Ce cours est composée de plusieurs parties :
 
 <!-- TBD 2026/27
 
+
+Remplacer les DM par de la lecture / compréhension de cours. Puis 30min exam de vérification une semaine plus tard. Ex : aléatoire avant projet code.
+
 Cours en 4 parties et 4 DM :
 
 1. mettre 4h de rappel du semestre précédent pour le code
@@ -162,7 +165,6 @@ prog sur l'année en 4 séquences alternée :
 -->
 
 ### Semaine 2
-
 
 {% prerequis %}
 

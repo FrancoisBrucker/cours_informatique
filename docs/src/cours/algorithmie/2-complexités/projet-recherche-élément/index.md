@@ -22,9 +22,14 @@ Ces exercices sont plus durs que ceux précédemment vus et sont de difficulté 
 3. ajoutez à votre besace de techniques et méthodes de calcul de complexité les différentes astuces et outils utilisés ici.
 {% endattention %}
 
-## col de tableau
+## Col de tableau
 
-> TBD
+> TBD : corrigé quelque part
+
+
+## Point fixe
+
+> TBD : corrigé quelque part
 
 ## <span id="sous-mot"></span> Recherche de sous-mots
 

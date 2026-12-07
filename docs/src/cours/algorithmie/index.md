@@ -55,6 +55,12 @@ Briques de base que toute personne créant ou codant des algorithmes devrait con
 [Calculs de complexités](./2-complexités/)
 {% endaller %}
 
+### <span id="partie-3"></span>Intermède I
+
+{% aller %}
+[Intermède](./intermède-1/)
+{% endaller %}
+
 ### <span id="partie-3"></span>Partie III : Problèmes algorithmiques
 
 {% aller %}
@@ -62,29 +68,45 @@ Briques de base que toute personne créant ou codant des algorithmes devrait con
 {% endaller %}
 
 
-### <span id="partie-3"></span>Intermède I
+### <span id="partie-4"></span>Partie IV : Aléatoire en algorithmie
 
 {% aller %}
-[Intermède](./intermède-1/)
+[Aléatoire en algorithmie](./4-algorithme-aléatoire/)
 {% endaller %}
 
+
+### <span id="partie-5"></span>Intermède II
+
+> Chaines de caractères ? On a en a déjà vu quelques uns
+> projet mélange
+
+> Partie V : structure de données linéaires. Matrices, tableaux de tableaux
+> pile file et listes chaînées
+
+
+### <span id="partie-3"></span>Intermède III
+
+> TBD algo dur avec listes
+> > - col de matrices
+> 
+> TBD ici enveloppe convexe
+
+> - ajouter [suites additive](./projet-suite-additive/) comme projet sur les matrices et les listes de listes.
+
+> Partie V : listes ensembles et dictionnaire
+> > TBD filtre de XXXX pour les bases de données
 > TBD IV structure de données :
 >   ne pas parler de complexité amortie. Juste faire calcul avec augmentation
 
-> Partie IV : structure de données linéaires
-> - ajouter [suites additive](./projet-suite-additive/) comme projet sur les matrices et les listes de listes.
-> - col de tableaux.
-> 
-> Partie V : complexité amortie
+> Partie VI : complexité amortie
 > - complexité amortie
 > - exercice amortie (compteur/ permuation lexico-graphique)
 > - liste ajout et suppression
 > - KMP avec analyse amortie (dire hypothèse de la complexité en moyenne de l'algorithme fait partie II pas réaliste pour des mots d'une langue humaine (mots pas équiprobables !). Plein de mots commencent pareil. Donc on doit trouver un algo linéaire au max)
 
-> Partie VI : structure arborées
-> TBD : huffman
-> 
-> Intermède II : problèmes classiques (mais dur)
+> TBD intermède 3
+> > 
+> Intermède III : problèmes classiques (mais dur)
 > - médiane en temps linéaire
 > - col de matrices
 > - union-find
@@ -94,6 +116,10 @@ Briques de base que toute personne créant ou codant des algorithmes devrait con
 
 > Partie B
 > pointeurs.
+
+> Partie VI : structures arborées
+> TBD : huffman
+
 > Partie VIII : Structure des problèmes algorithmique
 > TBD en chantier : les parties I et II migrent vers les liens ci-dessus
 
@@ -819,10 +845,10 @@ Ce qu'il faut retenir de tout ça, c'est qu'il est très facile d'être Turing C
 > TBD universal hashing et compagnie : <https://www.youtube.com/watch?v=D9btHIAk4ac&list=PL278F9gM5aZYa0uH0uOmYLLYUJWegjlI->
 > 
 > TBD méthode probabiliste. premier exemple : <https://www.youtube.com/watch?v=4weMmFZSBtI>
-<!-- 
+
 {% aller %}
 [Mélanger un tableau](./projet-mélange)
-{% endaller %} -->
+{% endaller %}
 
 > TBD vérification probabiliste de la multiplication de 2 matrices : <https://fr.wikipedia.org/wiki/Algorithme_de_Freivalds>
 > 

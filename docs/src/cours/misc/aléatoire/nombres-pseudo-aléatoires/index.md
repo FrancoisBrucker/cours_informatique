@@ -28,7 +28,6 @@ En tant qu'informaticien, nous ne nous intéresserons qu'à la génération d'en
 
 > TBD dire aléatoire à k=seed fixé. p61 intro modern crypto.
 
-
 Un suite finie ne peut être considérée aléatoire qu'à l'aune d'un ensemble déterminé de tests qu'elle satisfait. De plus, on veut pouvoir générer des suite avec des algorithmes efficaces (_ie._ polynomiaux). On obtient alors la définition générale suivante :
 
 {% definition %}

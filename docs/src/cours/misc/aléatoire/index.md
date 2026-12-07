@@ -54,9 +54,9 @@ Et les lsfr il faut travailler.
 >
 > - lsfr avec python etc.
 > - les décimales de pi :
->   - <https://www.youtube.com/watch?v=FDXf1XxCXAk>
 >   - sont aléatoires si tu ne sais pas que c'est elles.
 >   - prendre les bits de la représentation binaire des décimales de pi et leur faire passer des tests d'aléatoire. 
+> - humain (alternance de 0 et de 1) vs uniforme (meme proba 11110000 que 0101010) vs non predictable (crypto. Très non uniforme.)
 > -->
 > 
 ## Aléatoire
@@ -116,7 +116,7 @@ O utilise alors un test comme suit :
    - supérieure au risque acceptable, on ne rejette pas le test car le risque de rejeter le test alors que l'hypothèse est vérifiée est supérieure au risque acceptable
    - inférieure au risque acceptable, on rejette le test car le risque de rejeter le test alors que l'hypothèse est vérifiée est inférieure au risque acceptable
 
-L'outil principal utilisé pour vérifier l'adéquation d'une siute de nombres fini à une loi est le test du $\chi^2$ (lettre grecque chi, qui se dit "ki").
+L'outil principal utilisé pour vérifier l'adéquation d'une suite de nombres fini à une loi est le test du $\chi^2$ (lettre grecque chi, qui se dit "ki").
 
 #### Test du chi2
 

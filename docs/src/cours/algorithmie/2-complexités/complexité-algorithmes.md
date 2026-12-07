@@ -915,81 +915,127 @@ Elle va se résoudre comme l'équation $C_r(n) = \mathcal{O}(1) + C_r(n-1)$ puis
 
 {% enddetails %}
 
-## Exemple 3 : calcul du pgcd
+## Exemple 3 : Les tours de Hanoï
 
-On ne peut pas toujours trouver une équation de récurrence fonctionnant pour toutes les entrées. Mais comme le calcul de complexité ne s'intéresse qu'au cas le pire, il suffit de trouver une relation pour des données engendrant le plus d'instructions. Pour illustrer cela, nous allons considérer deux algorithmes permettant de calculer le pgcd de deux nombres.
+[Les _tours de Hanoï_](https://fr.wikipedia.org/wiki/Tours_de_Hano%C3%AF) sont un célèbre casse tête inventé par Édouard Lucas.
 
-### Itératif
+Il consiste à déplacer $n$ disques de diamètres différents d'une tour de _"départ"_ à une tour d' _"arrivée"_ en passant par une tour _"intermédiaire"_, tout en respectant les règles suivantes :
 
-Reprenons un de nos algorithmes fil rouge, [l'algorithme du pgcd itératif](../../1-algorithme/pseudo-code/récursifs-itératifs/#algorithme-pgcd) :
+- on ne peut déplacer qu'un disque à la fois
+- on ne peut placer un disque sur un disque plus petit que lui.
+
+On suppose que cette dernière règle est également respectée dans la configuration de départ.
+
+{% lien %}
+[Une interface pour jouer aux tours de Hanoï](https://www.mathsisfun.com/games/towerofhanoi.html)
+{% endlien %}
+
+On pourra supposer que : 
+
+- les disques sont des entiers de diamètres allant de 1 à $n$
+- les 3 tours, nommées $A$, $B$ et $C$, seront des tableaux de longueur $n+1$ contenant :
+  - en 1er élément (indice 0) le nombre de disques de la tour
+  - les diamètres de ses disques dans l'ordre à partir de l'élément d'indice 1 (le plus petit de la tour)
+
+On pourra supposer qu'on a un algorithme `Hanoï(nombre, départ, arrivée, intermédiaire)`{.language-} permettant de déplacer les $n$ disques supérieurs d'une tour de départ à une tour d'arrivée avec la dernière tour comme tour de transit.
+
+
+Le programme suivant permet de résoudre le problème consistant à déplacer $n$ disques de la tour `A`{.language-} à la tour `C`{.language-}
 
 ```pseudocode/
-algorithme pgcd(a: int, b: int) → int:  # a, b ≥ 0
-    tant que min(a, b) > 0:
-        a, b ← max(a, b) - min(a, b), min(a, b)
-    rendre max(a, b)
+fonction déplace(départ: []int, arrivée: []int):
+    ref disque ← départ[départ[0]]
+    départ[0] ← départ[0] - 1 
+    arrivée[0] ← arrivée[0] + 1 
+    arrivée[arrivée[0]] ← disque
+
+algorithme Hanoï(nombre: int, départ: []int, arrivée: []int, intermédiaire: []int):
+    si nombre > 0:
+        Hanoï(nombre - 1, départ, intermédiaire, arrivée)  # déplace n-1 à intermédiaire
+        déplace(départ, arrivée)                           # place le premier disque
+        affiche A, B, C                                    # affichage après chaque déplacement
+        Hanoï(nombre - 1, intermédiaire, arrivée, départ)  # déplace n-1 de intermédiaire à arrivée
+
+ref n ← donne int
+
+ref A ← [n] + [n-i pour chaque i de [0 .. n[]
+ref B ← [0] + [0 pour chaque _ de [1 .. n]]
+ref C ← [0] + [0 pour chaque _ de [1 .. n]]
+
+affiche A, B, C
+Hanoï(n, A, C, B)
 ```
+{% details "code python" %}
 
-En notant $K$ le nombre d'itérations de la boucle tant que, comme toutes les lignes sont en $\mathcal{O}(1)$ opérations, la complexité $C(a, b)$ de l'algorithme vaut :
+On a pas besoin d'utiliser le premier indice comme longueur de tableau, on utilise directement la fonction `len`{.language-}
 
-<div>
-$$
-C(a, b) = K \cdot \mathcal{O}(1)
-$$
-</div>
+```python
+def déplace(départ, arrivée):
+    disque = départ.pop()
+    arrivée.append(disque)
 
-On ne peut pas simplifier car $K$ dépend de $a$ et de $b$. À chaque itération soit $a$ soit $b$ va décroître strictement jusqu'à ce que $\min(a, b) = 0$ ce qui stoppera la boucle.
+def Hanoi(n, départ, arrivée, intermédiaire):
+    if n == 0:
+        return
+    Hanoi(n-1, départ, intermédiaire, arrivée)
+    déplace(départ, arrivée)
+    print(A, B, C)
+    Hanoi(n-1, intermédiaire, arrivée, départ)
 
-Donc au bout de $K = \mathcal{O}(\max(a, b))$ itérations on aura forcément soit $a$ soit $b$ qui vaudra 0 (pas la peine d'être plus précis que cela) :
 
-<div>
-$$
-C(a, b) = \mathcal{O}(\max(a, b))
-$$
-</div>
+n = int(input("Taille de la tour : "))
 
-### Récursif
+A = list(range(n, 0, -1))
+B = []
+C = []
 
-Reprenons l'exemple de [l'algorithme du pgcd récursif](../../1-algorithme/pseudo-code/récursifs-itératifs/#algorithme-pgcd-rec) :
-
-```pseudocode
-algorithme pgcd(a: int, b: int) → int:  # a, b ≥ 0
-    si min(a, b) == 0:
-        rendre max(a, b)
-    sinon:
-        rendre pgcd(max(a, b) - min(a, b), min(a, b))
+print(A, B, C)
+Hanoi(len(A), A, C, B)
 ```
+{% enddetails %}
 
-La complexité de cet algorithme dépend de ses paramètres, notons-la : $C(a, b)$. Comme toutes les opérations hors récursion sont en $\mathcal{O}(1)$ opérations on obtient l'équation de récurrence :
+L'algorithme `déplace(départ: []int, arrivée: []int)`{.language-} va bien déplacer le dernier élément de la tour `départ`{.language-} (le premier élément d'une tour est son nombre d'éléments qui est également son indice dans le tableau).
 
-<div>
-$$
-C(a, b) = \mathcal{O}(1) + C(\max(a, b) - \min(a, b), \min(a, b))
-$$
-</div>
+L'algorithme Hanoï procède de façon récursive :
 
-En itérant sur cette équation comme on l'a fait précédemment avec le calcul de la complexité de l'algorithme factorielle récursif on obtient :
+1. Si l'on veut déplacer le plus grand disque de la tour `A`{.language-}, il faut avoir déplacé tous les disques au-dessus de lui (ligne 9) sur la tour `B`{.language-}. 
+2. une fois le plus grand disque seul sur sa tour, il faut le déplacer en `C`{.language-}
+3. une fois le plus grand disque à sa place, il convient de déplacer la tour `B`{.language-} formée des autres disques sur la tour `C`{.language-}.
 
-<div>
-$$
-C(a, b) = K(a, b) \cdot \mathcal{O}(1)
-$$
-</div>
-
-Où $K(a, b)$ est le nombre de récursions de l'algorithme avec les paramètres $a$ et $b$. De même que pour l'algorithme itératif soit $a$ soit $b$ va décroître strictement à chaque récursion, donc $K(a, b) \leq \max(a, b)$, ce qui implique :
+Le nombre de déplacement de disques est facile à calculer. Il satisfait en effet l'équation de récurrence suivante :
 
 <div>
 $$
-C(a, b) = K(a, b) \cdot \mathcal{O}(1) \leq \max(a, b) \cdot \mathcal{O}(1) = \mathcal{O}(\max(a, b))
+N(n) = 
+\begin{cases}
+1 + 2 \cdot N(n-1) & \text{si } n > 0\\
+0 & \text{sinon}
+\end{cases}
 $$
 </div>
 
-Comme les $\mathcal{O}$ sont des majorants, on a donc également $C(a, b) = \mathcal{O}(\max(a, b))$.
+Qui se résout par une récurrence triviale en :
 
+<div>
+$$
+N(n) = 2^n-1
+$$
+</div>
 
+Comme, hors déplacement, l'algorithme effectue $\Theta(1)$ opérations, la complexité $C(n)$ de l'algorithme vaut $C(n) = \Theta(1) \cdot N(n) + \Theta(1)$ (le dernier $\mathcal{O}(1)$ vient du fait que pour $n =0$ il n'y a pas de déplacement mais tout de même $\Theta(1)$ opérations).
 
+On a donc au final une complexité valant :
 
+<div>
+$$
+C(n) = \Theta(2^n)
+$$
+</div>
 
+De plus, on ne pas faire mieux. Si $D(n)$ est le nombre de déplacements pour résoudre le problème de la tour de Hanoï, il faut au moins :
 
+1. déplacer une tour de $n-1$ éléments pour pouvoir déplacer le dernier disque  : nombre de déplacement $D(n-1)$
+2. déplacer le dernier disque 
+3. re-déplacer une tour de $n-1$ éléments sur le dernier disque : nombre de déplacement  $D(n-1)$
 
-
+Donc $D(n) \geq 1 + 2 \cdot D(n-1)$ pour tout algorithme. Comme on a l'égalité pour notre algorithme, il est optimal.
