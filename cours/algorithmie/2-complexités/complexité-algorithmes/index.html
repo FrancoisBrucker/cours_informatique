@@ -1169,7 +1169,7 @@ $$
 </div>
 </details>     
 </div>
-<h2 id="exemple-3-les-tours-de-hanoi">Exemple 3 : Les tours de Hanoï</h2>
+<h2 id="exemple-3-les-tours-de-hanoi"><span id="tours-Hanoï"></span>Exemple 3 : Les tours de Hanoï</h2>
 <p><a href="https://fr.wikipedia.org/wiki/Tours_de_Hano%C3%AF">Les <em>tours de Hanoï</em></a> sont un célèbre casse tête inventé par Édouard Lucas.</p>
 <p>Il consiste à déplacer $n$ disques de diamètres différents d'une tour de <em>&quot;départ&quot;</em> à une tour d' <em>&quot;arrivée&quot;</em> en passant par une tour <em>&quot;intermédiaire&quot;</em>, tout en respectant les règles suivantes :</p>
 <ul>
@@ -1277,10 +1277,16 @@ N(n) =
 \end{cases}
 $$
 </div>
-<p>Qui se résout par une récurrence triviale en :</p>
+<p>Qui se résout facilement. Avec un peut d'entraînement vous verrez qu'une formule de récurrence qui se multiplie par 2 donne habituellement quelque chose en puissance de 2. Ici on va montrer par récurrence que :</p>
 <div>
 $$
 N(n) = 2^n-1
+$$
+</div>
+<p>On a bien $N(0) = 2^0-1$ et si la propriété est vraie pour $n$ on a :</p>
+<div>
+$$
+N(n+1) = 1 + 2 \cdot N(n) = 1 + 2 \cdot (2^n-1) = 1+ 2^{n+1}-2 = 2^{n+1}-1
 $$
 </div>
 <p>Comme, hors déplacement, l'algorithme effectue $\Theta(1)$ opérations, la complexité $C(n)$ de l'algorithme vaut $C(n) = \Theta(1) \cdot N(n) + \Theta(1)$ (le dernier $\mathcal{O}(1)$ vient du fait que pour $n =0$ il n'y a pas de déplacement mais tout de même $\Theta(1)$ opérations).</p>
