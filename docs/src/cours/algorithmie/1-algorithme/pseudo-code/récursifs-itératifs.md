@@ -46,7 +46,7 @@ Pour le calcul du $\operatorname{pgcd}$, l'algorithme itératif va tester tous l
 <span id="algorithme-pgcd-naif"></span>
 
 ```pseudocode
-algorithme pgcd(a: int, b: int) → int:  # a, b ≥ 0
+algorithme pgcd(a: int, b: int) → int:  # a, b > 0
     ref pgcd int
 
     pour chaque k de [1 .. min(a, b)]:
@@ -133,7 +133,7 @@ pgcd(8, 6) = 2 * pgcd(4, 3)
                                                                      pgcd(1, 1) = 1
 ```
 
-Pour comprendre comment cela fonctionne il faut se rappeler qu'un algorithme passe à la ligne suivante **que** si l'instruction est terminée : lors d'une récursion l'algorithme attend que la récursion se termine pour continuer. Ainsi lors du 5e appel de récursion, il y a 5 algorithmes qui attendent :
+Pour comprendre comment cela fonctionne il faut se rappeler qu'un algorithme ne passe à la ligne suivante **que** si l'instruction est terminée : lors d'une récursion l'algorithme attend que la récursion se termine pour continuer. Ainsi lors du 5e appel de récursion, il y a 5 algorithmes qui attendent :
 
 - `pgcd(1, 2)`{.language-} attend en ligne 11 que la fonction `pgcd(1, 1)`{.language-} se termine pour continuer
 - `pgcd(1, 3)`{.language-} attend en ligne 15 que la fonction `pgcd(1, 2)`{.language-} se termine pour continuer
@@ -154,8 +154,8 @@ L'algorithme effectue plusieurs cas que nous allons examiner :
 
 - si `min(a, b) == 0`{.language-} : le $\operatorname{pgcd}$ est clairement $\max(a, b)$,
 - si `min(a, b) > 0`{.language-} et `a == b`{.language-} : le $\operatorname{pgcd}$ est clairement $a$,
-- si `a`{.language-} et `b`{.language-} sont pairs, 2 est un diviseur commun
-- si seul `a`{.language-} ou `b`{.language-} est pair, 2 n'est pas un diviseur commun
+- si `a`{.language-} et `b`{.language-} sont pairs, 2 est un diviseur commun et donc $\operatorname{pgcd}(a, b) = 2 \cdot \operatorname{pgcd}(a/2, b/2)$
+- si seul `a`{.language-} (respectivement `b`{.language-}) est pair, 2 n'est pas un diviseur commun et donc $\operatorname{pgcd}(a, b) = \operatorname{pgcd}(a/2, b)$ (respectivement $\operatorname{pgcd}(a, b/2)$)
 - sinon, on retrouve [l'algorithme d'Euclide](../../bases-théoriques/calculabilité/#algorithme-euclide) que l'on a démontré correct.
 {% enddetails %}
 
@@ -273,15 +273,15 @@ Vous pourrez utiliser le fait que `pair(0)`{.language-} est `Vrai`{.language-pse
 {% details "corrigé" %}
 
 ```pseudocode
-algorithme pair(n: int) → bool
+algorithme pair(n: int) → bool:  # n ≥ 0
     si n == 0:
         rendre Vrai
-    rendre NON impair(n - 1)
+    rendre impair(n - 1)
 
-algorithme impair(n: int) → bool
+algorithme impair(n: int) → bool:  # n ≥ 0
     si n == 0:
         rendre Faux
-    rendre NON pair(n - 1)
+    rendre pair(n - 1)
 
 ```
 
@@ -290,6 +290,6 @@ La finitude est claire puisque :
 1. il n'y a qu'un appel récursif
 2. chaque appel se rapproche strictement de la condition d'arrêt
 
-La correction est évidente par définition de la parité.
+La correction est évidente par définition de la parité : $n$ est pair si et seulement si $n-1$ est impair.
 
 {% enddetails %}

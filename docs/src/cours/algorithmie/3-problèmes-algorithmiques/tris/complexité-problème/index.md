@@ -1,6 +1,6 @@
 ---
 layout: layout/post.njk 
-title: "Bornes théorique de la complexité du problème du tri"
+title: "Bornes théoriques de la complexité du problème du tri"
 
 eleventyComputed:
   eleventyNavigation:
@@ -26,7 +26,7 @@ Par exemple, pour un tableau à trois éléments :
 5. $[3, 1, 2]$
 6. $[3, 2, 1]$
 
-Quelque soit la forme de l'entrée (de 1 à 6), l'algorithme de tri doit rendre la forme 1 : un algorithme de tri doit pouvoir distinguer parmi toutes les permutations d'un tableau où toutes ses valeurs sont deux à deux différentes.
+Quelle que soit la forme de l'entrée (de 1 à 6), l'algorithme de tri doit rendre la forme 1 : un algorithme de tri doit pouvoir distinguer parmi toutes les permutations d'un tableau où toutes ses valeurs sont deux à deux différentes.
 
 {% note "**Proposition**" %}
 
@@ -35,21 +35,28 @@ Tout algorithme de tri doit pouvoir distinguer parmi $n!$ choix.
 {% endnote %}
 {% details "preuve", "open" %}
 
-Il y a $n!$  permutations différentes pour un tableau de taille $n$ dont les éléments sont deux à deux différents et une seule de ces permutation est triée.
+Il y a $n!$  permutations différentes pour un tableau de taille $n$ dont les éléments sont deux à deux différents et une seule de ces permutations est triée.
 
 {% enddetails %}
 
 ## Borne maximum
 
-Une première borne simple consiste à créer un algorithme qui calcule toutes les $n!$ permutations d'un tableau et vérifie (avec [notre algorithme `est_trié`{.language-}](../reconnaissance/#algorithme-est-trie)) pour chacune d'elle si elle est triée. 
+Classiquement, pour trouver une borne maximum à un problème algorithmique dont on connaît un algorithme de vérification efficace (c'est notre cas avec [l'algorithme `est_trie`{.language-}](../reconnaissance/#algorithme-est-trie) qui est de complexité linéaire) on parcourt toutes les possibilités jusqu'à en trouver une qui vérifie l'algorithme de vérification.
 
-> TBD dire que c;est classique. On énumère toutes les possibilités esi on a un moyen de vérifier rapide.
+Mettons en œuvre cette stratégie en utilisant notre [algorithme `successeur`{.language-}](../../../intermède-1/algorithmes-classiques/#algorithme-successeur)
+
+
+> TBD ici
+
+
+Une première borne simple consiste à créer un algorithme qui calcule toutes les $n!$ permutations d'un tableau et vérifie (avec [notre algorithme `est_trie`{.language-}](../reconnaissance/#algorithme-est-trie)) pour chacune d'elles si elle est triée. 
+
 ### Permutations
 
 Commençons par trouver toutes les permutations en utilisant l'algorithme suivant :
 
 ```pseudocode/
-algorithme permutations_rec(T: []int, i: int):
+algorithme permutations_rec(T: []int, i: int) → ∅:
     si i ≥ T.longueur - 1:
         affiche T
         rendre ∅
@@ -58,8 +65,8 @@ algorithme permutations_rec(T: []int, i: int):
         permutations_rec(T, i + 1)
         T[i], T[j] ← T[j], T[i]
 
-algorithme permutations(T: []int):
-    mélange_rec(T, 0)
+algorithme permutations(T: []int) → ∅:
+    permutations_rec(T, 0)
 ```
 {% details "code python" %}
 
@@ -109,13 +116,13 @@ Si j'exécute le code python de l'algorithme avec le tableau `[0, 1, 2, 3]`{.lan
 [3, 0, 1, 2]
 ```
 
-Qui correspond bien à toutes les permutation du tableau en entrée. Maintenant que nous sommes convaincu que l'algorithme fonctionne, essayons de le prouver.
+Qui correspond bien à toutes les permutations du tableau en entrée. Maintenant que nous sommes convaincus que l'algorithme fonctionne, essayons de le prouver.
 
 > TBD à écrire plus précisément
 
 1. on prouve que le tableau est inchangé.
 2. il ne modifie pas T[:i]
-3. qu'il affiche toutes les permutation de T[i:]
+3. qu'il affiche toutes les permutations de T[i:]
 
 
 On peut maintenant ajouter notre :
@@ -131,7 +138,7 @@ algorithme permutations_rec(T: []int, i: int):
         T[i], T[j] ← T[j], T[i]
 
 algorithme permutations(T: []int):
-    mélange_rec(T, 0)
+    permutations_rec(T, 0)
 ```
 {% details "code python" %}
 
@@ -161,11 +168,11 @@ Une borne maximum de la complexité du problème du tri d'un tableau à $n$ él�
 
 
 
-Il existe des algorithmes simple de tri que vous avez sûrement déjà vu au cours de votre vie, comme par exemple [le tri par selection](./#tri-sélection) (que l'on analysera plus tard) dont la complexité est en $\mathcal{O}(n^2)$ opérations avec $n$ la taille du tableau à trier. On en conclut :
+Il existe des algorithmes simples de tri que vous avez sûrement déjà vus au cours de votre vie, comme par exemple [le tri par sélection](../algorithme-sélection/) (que l'on analysera plus tard) dont la complexité est en $\mathcal{O}(n^2)$ opérations avec $n$ la taille du tableau à trier. On en conclut qu'une meilleure borne maximum de la complexité du problème du tri est $\mathcal{O}(n^2)$.
 
 ## Borne minimum
 
-En utilisant la propriété [du nombre de cas à distinguer](./#n-test-2n), on en déduit que comme tout algorithme de tri d'un tableau à $n$ élément doit distinguer parmi $n!$ cas :
+En utilisant la propriété [du nombre de cas à distinguer](../../définitions/#n-test-2n), on en déduit que comme tout algorithme de tri d'un tableau à $n$ éléments doit distinguer parmi $n!$ cas :
 
 {% note "**Proposition**" %}
 Une borne minimum de la complexité du problème du tri d'un tableau à $n$ éléments est $\Omega(\ln(n!))$.
@@ -216,32 +223,32 @@ $$
 $$
 </div>
 
-Poursuivons en remarquant que puisque  $\ln(a\cdot x) = \ln(a) + \ln(x)$, on a $\ln(ax) \geq a\cdot \ln(x)$ si $\frac{\ln(a)}{a-1} \geq \ln(x)$, et donc $\ln(n/2) \geq \ln(n)/2$ pour $n \geq 2\ln(2)$. On combine cette inégalité à notre encadrement précédent pour trouver (pour $n \geq 2\ln(2)$) :
+Poursuivons en remarquant que $\ln(n/2) = \ln(n) - \ln(2) \geq \ln(n)/2$ dès que $\ln(n) \geq 2\ln(2)$, c'est-à-dire pour $n \geq 4$. On combine cette inégalité à notre encadrement précédent pour trouver (pour $n \geq 4$) :
 
 $$
 \frac{n}{2}(\frac{1}{2}(\ln(n))) \leq \ln(n!) \leq n\ln(n)
 $$
 
-Ce qui se dérive directement, pour $n \geq 4 \geq 2\ln(2)$, en :
+Ce qui se dérive directement, pour $n \geq 4$, en :
 
 $$\frac{1}{4} \leq \frac{\ln(n!)}{n\ln(n)} \leq 1$$
 
 Enfin, on peut montrer les équivalences de $\mathcal{O}$ :
 
-- si $g(n)$ est en $\mathcal{O}(\ln(n!))$ il existe $N_0$ et $C$ tel que : $g(n) < C \cdot \ln(n!)$ pour n > $N_0$. On a donc $g(n) < C \cdot \ln(n!) < C \cdot n\ln(n)$ : $g(n)$ est en $\mathcal{O}(n\ln(n))$.
-- si $g(n)$ est en $\mathcal{O}(n\ln(n))$ il existe $N_0$ et $C$ tel que : $g(n) < C \cdot n\ln(n)$ pour n > $N_0$. Pour $N_1 = \max(N_0, 4)$ on a donc $g(n) < C \cdot \ln(n!) < C \cdot 4 \cdot \ln(n!)$ : $g(n)$ est en $\mathcal{O}(\ln(n!))$.
+- si $g(n)$ est en $\mathcal{O}(\ln(n!))$ il existe $N_0$ et $C$ tels que : $g(n) < C \cdot \ln(n!)$ pour n > $N_0$. On a donc $g(n) < C \cdot \ln(n!) < C \cdot n\ln(n)$ : $g(n)$ est en $\mathcal{O}(n\ln(n))$.
+- si $g(n)$ est en $\mathcal{O}(n\ln(n))$ il existe $N_0$ et $C$ tels que : $g(n) < C \cdot n\ln(n)$ pour n > $N_0$. Pour $n > N_1 = \max(N_0, 4)$ on a donc $g(n) < C \cdot n\ln(n) \leq 4 \cdot C \cdot \ln(n!)$ : $g(n)$ est en $\mathcal{O}(\ln(n!))$.
 
 {% enddetails %}
 
-Cet equivalence nous donne finalement la borne minimum courante :
+Cette équivalence nous donne finalement la borne minimum courante :
 
 {% note "**Proposition**" %}
 Tout algorithme de tri d'une liste à $n$ éléments est en $\Omega(n\ln(n))$ opérations.
 {% endnote %}
 
-Une borne min du problème du *"tri"* est donc $\mathcal{O}(n\ln(n))$ où $n$ est la taille du tableau en entrée. La partie suivante montrera qu'il existe des algorithmes de tri complexité $\mathcal{O}(n\ln(n))$ ([le tri fusion par exemple](../algorithme-fusion/)), on en conclut donc un peu en avance que :
+Une borne min du problème du *"tri"* est donc $\Omega(n\ln(n))$ où $n$ est la taille du tableau en entrée. La partie suivante montrera qu'il existe des algorithmes de tri de complexité $\mathcal{O}(n\ln(n))$ ([le tri fusion par exemple](../algorithme-fusion/)), on en conclut donc un peu en avance que :
 
 <div id="complexité-problème"></div>
 {% note "**Proposition**" %}
-La complexité du problème du tri est n $\Theta(n\ln(n))$ opérations.
+La complexité du problème du tri est en $\Theta(n\ln(n))$ opérations.
 {% endnote %}

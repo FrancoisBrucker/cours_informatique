@@ -20,25 +20,25 @@ Les comparaisons asymptotiques servent à comparer l'_allure_ de deux fonctions 
 C'est le grand informaticien D. Knuth qui a popularisé l'usage de ces fonctions dans le calcul de la complexité avec son célèbre article [BIG OMICRON AND BIG OMEGA AND BIG THETA](https://danluu.com/knuth-big-o.pdf){.fichier}
 {% endinfo %}
 
-Comme on utilise les fonctions asymptotique dans le cadre de la complexité on se restreindra aux fonctions issues de la complexité. En particulier :
+Comme on utilise les fonctions asymptotiques dans le cadre de la complexité on se restreindra aux fonctions issues de la complexité. En particulier :
 
 {% attention %}
-On considérera dans la suite de ce cours uniquement des fonctions plus grande que 1 à partir d'un certain rang.
+On considérera dans la suite de ce cours uniquement des fonctions plus grandes que 1 à partir d'un certain rang.
 {% endattention %}
 
-On utilise en algorithmie 3 _fonctions_ asymptotiques différentes , la plus utilisée étant la fonction $\mathcal{O}()$ :
+On utilise en algorithmie 3 _fonctions_ asymptotiques différentes, la plus utilisée étant la fonction $\mathcal{O}()$ :
 
 {% definition %}
 - Une fonction <span>$f(n)$</span> est en $\mathcal{O}(g(n))$ s'il existe 2 constantes $C_0$ et $N_0$ telles que $f(n) \leq C_0 \cdot g(n)$ pour tout $n > N_0$,
-- une fonction <span>$f(n)$</span> est en $\Omega(g(N))$ s'il existe 2 constantes $C_0$ et $N_0$ telles que $f(n) \geq C_0 \cdot g(n)$ pour tout $n > N_0$,
-- une fonction <span>$f(n)$</span> est en $\Theta(g(N))$ si $f(n)$ est en $\mathcal{O}(g(N))$ et $f(n)$ est en $\Omega(g(N))$.
+- une fonction <span>$f(n)$</span> est en $\Omega(g(n))$ s'il existe 2 constantes $C_0 > 0$ et $N_0$ telles que $f(n) \geq C_0 \cdot g(n)$ pour tout $n > N_0$,
+- une fonction <span>$f(n)$</span> est en $\Theta(g(n))$ si $f(n)$ est en $\mathcal{O}(g(n))$ et $f(n)$ est en $\Omega(g(n))$.
 {% enddefinition %}
 
 {% definition "**Abus de notation**" %}
 Par abus de langage on associera $\mathcal{O}(f(N))$ à une fonction en $\mathcal{O}(f(N))$ ce qui nous permettra d'écrire $f(N) = \mathcal{O}(g(N))$ plutôt que : "la fonction $f(N)$ est en $\mathcal{O}(g(N))$"
 {% enddefinition %}
 
-Ces trois fonctions partagent nombre de propriétés, ce qui les rend facile à manipuler. Par exemple la transitivité :
+Ces trois fonctions partagent nombre de propriétés, ce qui les rend faciles à manipuler. Par exemple la transitivité :
 
 {% note "**Proposition**" %}
 - Si $f(n) = \mathcal{O}(g(n))$ et $g(n) = \mathcal{O}(h(n))$ alors $f(n) = \mathcal{O}(h(n))$,
@@ -53,7 +53,7 @@ On ne va faire la preuve que pour les $\mathcal{O}$, la preuve étant identique 
 - Si $f(n)$ est en $\mathcal{O}(g(n))$ il existe $C_0$ et $N_0$ tels que pour tout $n\geq N_0$ on ait $f(n) \leq C_0 g(n)$
 - Si $g(n)$ est en $\mathcal{O}(h(n))$ il existe $C'_0$ et $N'_0$ tels que pour tout $n\geq N'_0$ on ait $g(n) \leq C'_0 h(n)$
 
-Donc pour tout $n \geq \max(N_0, N'_0)$ on a $f(n) \leq C_0 \cot C'_0 h(n)$ : $f(N)$ est en $\mathcal{O}(h(n))$
+Donc pour tout $n \geq \max(N_0, N'_0)$ on a $f(n) \leq C_0 \cdot C'_0 h(n)$ : $f(n)$ est en $\mathcal{O}(h(n))$
 
 {% enddetails %}
 
@@ -67,22 +67,22 @@ Montrez que :
 {% endexercice %}
 {% details  "corrigé" %}
 
-Si $f(n) = \mathcal{O}(g(n))$ il existe $C_0$ et $N_0$ tels que $f(n) \leq C_0 \cdot g(n)$ pour $n > N_0$ et si $f'(n) = \mathcal{O}(f(n) + g(n) + h(n))$ il existe $C'_0$ et $N'_0$ tels que $f'(n) \leq C'_0(f(n) + g(n) + h(n))$ pour $N > N'_0$.
+Si $f(n) = \mathcal{O}(g(n))$ il existe $C_0$ et $N_0$ tels que $f(n) \leq C_0 \cdot g(n)$ pour $n > N_0$ et si $f'(n) = \mathcal{O}(f(n) + g(n) + h(n))$ il existe $C'_0$ et $N'_0$ tels que $f'(n) \leq C'_0(f(n) + g(n) + h(n))$ pour $n > N'_0$.
 
-De là, $f'(n) \leq C'_0 \cdot C_0 g(n) + C'_0 g(n) + C'_0 h(n)$ pour $n > \max( N_0, N'_0)$ ce qui implique $f'(n) \leq C'_0 \cdot (V_0 + 1) g(n) + C'_0h(n) \leq C'_0 \cdot (C_0 + 1) (g(n) + h(n))$ pour $n > \max(N_0, N'_0)$ : $f'(n) = \mathcal{O}(g(n) + h(n))$
+De là, $f'(n) \leq C'_0 \cdot C_0 g(n) + C'_0 g(n) + C'_0 h(n)$ pour $n > \max( N_0, N'_0)$ ce qui implique $f'(n) \leq C'_0 \cdot (C_0 + 1) g(n) + C'_0h(n) \leq C'_0 \cdot (C_0 + 1) (g(n) + h(n))$ pour $n > \max(N_0, N'_0)$ : $f'(n) = \mathcal{O}(g(n) + h(n))$
 
 La seconde implication se résout de façon similaire.
 {% enddetails %}
 
 {% exercice %}
-Montrez que si $f(n) = \mathcal{O}(g(n))$ alors une fonction en $\mathcal{O}(f(n) \cdot g(n) \cdot h(n) + h'(n))$ est également en $\mathcal{O}((g(N))^2 \cdot h(N)+ h'(N))$.
+Montrez que si $f(n) = \mathcal{O}(g(n))$ alors une fonction en $\mathcal{O}(f(n) \cdot g(n) \cdot h(n) + h'(n))$ est également en $\mathcal{O}((g(n))^2 \cdot h(n)+ h'(n))$.
 
 {% endexercice %}
 {% details  "corrigé" %}
 
 Soit $f(n) = \mathcal{O}(g(n))$. Il existe donc $C_0$ et $N_0$ tels que $f(n) \leq C_0 \cdot g(n)$ pour $n > N_0$. Les fonctions étant positives à partir d'un certain rang, on peut considérer sans perte de généralité que $C_0 > 1$
 
-Si $f'(n) = \mathcal{O}(f(n)\cdot g(n) \cdot h(n) + h'(n))$ il existe $C'_0$ et $N'_0$ tels que $f'(n) \leq C'_0(f(n) \cdot g(n) \cdot h(n) + h'(n))$ pour $n > N_0$.
+Si $f'(n) = \mathcal{O}(f(n)\cdot g(n) \cdot h(n) + h'(n))$ il existe $C'_0$ et $N'_0$ tels que $f'(n) \leq C'_0(f(n) \cdot g(n) \cdot h(n) + h'(n))$ pour $n > N'_0$.
 
 De là, $f'(n) \leq C'_0 (C_0 g(n) \cdot g(n) \cdot h(n) + h'(n))$ pour $n > \max(N_0, N'_0)$ ce qui implique $f'(n) \leq C'_0C_0 g^2(n) \cdot h(n) + C'_0 h'(n) \leq C'_0C_0 g^2(n) \cdot h(n) + C'_0\cdot C_0\cdot h'(n) \leq C'_0C_0 \cdot (g(n)^2 \cdot h(n) + h'(n))$ pour $n > \max( N_0, N'_0)$.
 
@@ -95,7 +95,7 @@ Les trois fonctions vont avoir des utilités différentes lors du calcul de comp
 ## Les $\mathcal{O}()$ pour majorer
 
 Le but du calcul de complexité est d'être le plus proche possible du compte exact sans que ce soit pénible. 
-Il existe plusieurs comparateur asymptotique, celui qui est le plus utilisé en algorithmie est le $\mathcal{O}$ :
+Il existe plusieurs comparateurs asymptotiques, celui qui est le plus utilisé en algorithmie est le $\mathcal{O}$ :
 
 ### Nombres constants d'opérations
 
@@ -115,7 +115,7 @@ $$
 {% details  "preuve", "open" %}
 
 - Comme $\alpha = \alpha\cdot 1$ on a $\alpha = \mathcal{O}(1)$.
-- Si $f(n) = \mathcal{O}(\beta)$ il existe $C_0$ et $N_0$ tels que pour tout $n > N_0$ on ait $\alpha \cdot f(n) \leq \alpha \cdot C_0 \cdot \beta$, donc  $f(n) \leq (\alpha \cdot C_0 \cdot \beta) \cdot 1$ : $\alpha \cdot f(n) = \mathcal{O}(1)$.
+- Si $f(n) = \mathcal{O}(\beta)$ il existe $C_0$ et $N_0$ tels que pour tout $n > N_0$ on ait $\alpha \cdot f(n) \leq \alpha \cdot C_0 \cdot \beta$, donc  $\alpha \cdot f(n) \leq (\alpha \cdot C_0 \cdot \beta) \cdot 1$ : $\alpha \cdot f(n) = \mathcal{O}(1)$.
 
 {% enddetails %}
 
@@ -124,15 +124,16 @@ Ceci est pratique, car cela permet de ne pas compter toutes les opérations basi
 ```pseudocode/
 ref age int
 age ← 16
-si ((age ≥ 12) et (age < 18)):
-    personne ← "adolescent"
+si ((age ≥ 12) ET (age < 18)):
+    affiche "Tu es un adolescent."
 ```
 
-- première ligne : 2 instructions donc $\mathcal{O}(1)$ instructions.
-- deuxième ligne : 8 instructions donc $\mathcal{O}(1)$ instructions.
-- troisième ligne : 2 instructions donc $\mathcal{O}(1)$ instructions.
+- première ligne : 1 instruction donc $\mathcal{O}(1)$ instructions.
+- deuxième ligne : 2 instructions donc $\mathcal{O}(1)$ instructions.
+- troisième ligne : 8 instructions donc $\mathcal{O}(1)$ instructions.
+- quatrième ligne : 2 instructions donc $\mathcal{O}(1)$ instructions.
 
-Un nombre total d'instructions de $3 \cdot \mathcal{O}(1) = \mathcal{O}(1)$ instructions.
+Un nombre total d'instructions de $4 \cdot \mathcal{O}(1) = \mathcal{O}(1)$ instructions.
 
 ### Nombre linéaire d'opérations
 
@@ -177,7 +178,7 @@ Si $1 \leq \alpha \cdot f'(n) \leq C_0 \cdot f(n)$ pour $n \geq N_0$ et $1\leq \
 
 {% enddetails %}
 
-La proposition précédente permet de résoudre les problèmes de comptages. Les pseudo-code suivant ayant même complexité, $\mathcal{O}(n)$ :
+La proposition précédente permet de résoudre les problèmes de comptages. Les pseudo-codes suivants ont en effet même complexité, $\mathcal{O}(n)$ :
 
 
 ```pseudocode/
@@ -208,8 +209,8 @@ Tout devient plus simple !
 
 {% retenir %}
 
-- si le nombre d'itération est $n$ plus ou moins une constante, il est en $\mathcal{O}(n)$,
-- si la condition de répétition d'une boucle tant que est en $\mathcal{O}(1)$, seul, le no,bre d'itération va compter dans le calcul de la complexité.
+- si le nombre d'itérations est $n$ plus ou moins une constante, il est en $\mathcal{O}(n)$,
+- si la condition de répétition d'une boucle tant que est en $\mathcal{O}(1)$, seul le nombre d'itérations va compter dans le calcul de la complexité.
 {% endretenir %}
 
 On ne peut cependant appliquer la règle que pour des constantes ! Si $f(n) = \mathcal{O}(g(n))$ on a $n \cdot f(n) = \mathcal{O}(n\cdot g(n))$ puisque $n$ est une fonction en $\mathcal{O}(n)$ pas du tout en $\mathcal{O}(1)$.
@@ -217,12 +218,12 @@ On ne peut cependant appliquer la règle que pour des constantes ! Si $f(n) = \m
 {% attention %}
 **On ne peut pas simplifier les éléments variables**
 
-Si le nombre d'opérations élémentaires est variable on a : $n \cdot \mathcal{O}(1) = \mathcal{O}(n)$.
+Si un bloc en $\mathcal{O}(1)$ est répété un nombre variable $n$ de fois on a : $n \cdot \mathcal{O}(1) = \mathcal{O}(n)$ (et pas $\mathcal{O}(1)$).
 {% endattention %}
 
 ### <span id="complexité-max"></span>Calcul de complexité max
 
-Enfin, pour le calcul de complexité maximale le $\mathcal{O}$ se trouver être très adapté. Prenons par exemple [notre algorithme recherche](../../../1-algorithme/bases-théoriques/définition/#algorithme-recherche) :
+Enfin, pour le calcul de complexité maximale le $\mathcal{O}$ se trouve être très adapté. Prenons par exemple [notre algorithme recherche](../../../1-algorithme/bases-théoriques/définition/#algorithme-recherche) :
 
 ```pseudocode/
 algorithme recherche(T: []int, x: int) → bool:
@@ -247,20 +248,20 @@ $$
 \begin{array}{lclr}
 C(T, x) 
 &=& \mathcal{O}(1) + & \text{ligne 1}\\
-&& k \cdot ( & \text{nombre d'exécution de boucle}\\
+&& k \cdot ( & \text{nombre d'exécutions de la boucle}\\
 && \mathcal{O}(1) + & \text{affectation de la ligne 2}\\
 && \mathcal{O}(1)) + & \text{test de la ligne 3}\\
-&& \mathcal{O}(1) + & \text{retour de la ligne 3 ou 4}\\
+&& \mathcal{O}(1) & \text{retour de la ligne 4 ou 5}\\
 \end{array}
 $$
 </div>
 
 Pour ce calcul on a compté :
 
-- l'affectation des paramètre au début de l'exécution (qui est toujours en $\mathcal{O}(1)$, on ne le comptera plus dans la suite de ce cours),
-- le retour de la ligne 3 est sortie de la boucle puisque s'il est exécuté c'est la dernière instruction de l'algorithme.
+- l'affectation des paramètres au début de l'exécution (qui est toujours en $\mathcal{O}(1)$, on ne le comptera plus dans la suite de ce cours),
+- le retour de la ligne 4 est sorti de la boucle puisque s'il est exécuté c'est la dernière instruction de l'algorithme.
 
-La complexité totale de l'algorithme est donc égale au nombre $k$ de fois où ou la boucle tant que est exécutée. Comme elle est exécutée au maximum $n$ fois où $n$ est la longueur du tableau on en conclut que :
+La complexité totale de l'algorithme est donc égale au nombre $k$ de fois où la boucle `pour chaque`{.language-} est exécutée. Comme elle est exécutée au maximum $n$ fois où $n$ est la longueur du tableau on en conclut que :
 
 - on peut prendre la longueur $n$ du tableau comme paramètre de la complexité,
 - $C(n) = \mathcal{O}(n)$.
@@ -282,7 +283,7 @@ Réciproquement, si $g(N) = \Omega(f(N))$, il existe $c_0$ et $N_0$ tels que $c_
 
 Les propositions précédentes démontrées pour les $\mathcal{O}$ fonctionnent également pour les $\Omega$ (on change le signe de l'inégalité dans la démonstration).
 
-### linéarité de la comparaison
+### Linéarité de la comparaison
 
 {% note "**Proposition**" %}
 Pour tous réels strictement positifs $\alpha$ et $\beta$ : 
@@ -303,7 +304,7 @@ $$
 
 ### <span id="complexité-min"></span>Calcul de complexité min
 
-Les $\Omega$ sont utilisés pour minorer des complexité et donc très utiles pour des calculs de complexité min. En reprenant l'algorithme recherche, l'algorithme va forcément rentrer au moins une fois dans la boucle `tant que`{.language-}, on en conclut donc que :
+Les $\Omega$ sont utilisés pour minorer des complexités et donc très utiles pour des calculs de complexité min. En reprenant l'algorithme recherche, l'algorithme va forcément effectuer au moins une instruction, on en conclut donc que :
 
 <div>
 $$
@@ -311,11 +312,11 @@ C(n) = \Omega(1)
 $$
 </div>
 
-Cela ne veut pas (encore) dire qu'il existe des tableaux et des entiers pour lesquels l'exécution de l'algorithme ne va pas dépendre de la longueur du tableau, juste qu'il prendra au moins un temps constant quelque soient les entrées (ce qui n'es pas très informatif pour cet algorithme, je vous l'accorde).
+Cela ne veut pas (encore) dire qu'il existe des tableaux et des entiers pour lesquels l'exécution de l'algorithme ne va pas dépendre de la longueur du tableau, juste qu'il prendra au moins un temps constant quelles que soient les entrées (ce qui n'est pas très informatif pour cet algorithme, je vous l'accorde).
 
 ## Les $\Theta()$ pour les équivalences
 
-Enfin, la dernière comparaison asymptotique utilisée en algorithme est _le grand theta_. Elle rend compte de fonctions aux allures similaires :
+Enfin, la dernière comparaison asymptotique utilisée en algorithmie est _le grand theta_. Elle rend compte de fonctions aux allures similaires :
 
 {% note "**Proposition**" %}
 $f(n) = \Theta(g(n)) \Rightarrow g(n) = \Theta(f(n))$
@@ -323,8 +324,8 @@ $f(n) = \Theta(g(n)) \Rightarrow g(n) = \Theta(f(n))$
 {% details  "preuve", "open" %}
 si $f(n)$ est en $\Theta(g(n))$, alors :
 
-- $f(n) = \Theta(g(n))$ donc $g(n)$ est en $\Omega(f(n))$
-- $f(n) = \mathcal{O}(g(n))$ donc $g(n)$ est en $\mathcal{O}(f(n))$
+- $f(n) = \mathcal{O}(g(n))$ donc $g(n)$ est en $\Omega(f(n))$
+- $f(n) = \Omega(g(n))$ donc $g(n)$ est en $\mathcal{O}(f(n))$
 
 {% enddetails  %}
 
@@ -347,7 +348,7 @@ $$
 
 {% endnote %}
 
-Enfin, la proposition suivante (triviale) lies les 3 fonctions :
+Enfin, la proposition suivante (triviale) lie les 3 fonctions :
 
 {% note "**Proposition**" %}
 
@@ -362,18 +363,18 @@ $$
 
 {% endnote %}
 
-Les $\Theta$ sont utilisés pour calculer la meilleure estimation possible (à un facteur multiplicatif et additif prêt) d'une complexité.
+Les $\Theta$ sont utilisés pour calculer la meilleure estimation possible (à un facteur multiplicatif et additif près) d'une complexité.
 
 Ainsi, pour l'algorithme recherche, on sait que si $n$ est la longueur du tableau en entrée :
 
 - sa complexité maximale est en $\mathcal{O}(n)$. Comme cette complexité est atteinte pour des tableaux ne contenant pas la valeur recherchée (la complexité est en $\Omega(n)$ pour eux) on en conclut que la complexité max vaut $C_{\max}(n) = \Theta(n)$
-- sa complexité minimale est en $\Omega(n)$. Comme cette complexité est atteinte pour des tableaux ne contenant la valeur recherchée en première position (la complexité est en $\mathcal{O}(1)$ pour eux) on en conclut que la complexité max vaut $C_{\min}(n) = \Theta(1)$.
+- sa complexité minimale est en $\Omega(1)$. Comme cette complexité est atteinte pour des tableaux contenant la valeur recherchée en première position (la complexité est en $\mathcal{O}(1)$ pour eux) on en conclut que la complexité min vaut $C_{\min}(n) = \Theta(1)$.
 
-Ceci est important car on pourrait très bien dire que la complexité de l'algorithme recherche est en $\mathcal{O}(n^2)$, voir en $\mathcal{O}(n!)$ qui est tout aussi exact. 
+Ceci est important car on pourrait très bien dire que la complexité de l'algorithme recherche est en $\mathcal{O}(n^2)$, voire en $\mathcal{O}(n!)$ qui est tout aussi exact. 
 
 {% retenir %}
-Lorsque c'est possible, essayez de trouver des complexités maximale et minimales en $\Theta$ pour vos algorithmes. 
+Lorsque c'est possible, essayez de trouver des complexités maximales et minimales en $\Theta$ pour vos algorithmes. 
 
-Pour cela on commence par trouver un encadrement en $\mathcal{O}$ et en $\Omega$ puis on trouve des instance de l'algorithme pour lesquels ces bornes sont atteintes.
+Pour cela on commence par trouver un encadrement en $\mathcal{O}$ et en $\Omega$ puis on trouve des instances de l'algorithme pour lesquelles ces bornes sont atteintes.
 
 {% endretenir %}

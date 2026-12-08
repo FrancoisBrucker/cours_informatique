@@ -43,8 +43,6 @@ Programme :
 
 Alors que celui-ci ne s'arrête jamais :
 
-<div id="syracuse"></div>
-
 ```text
 Nom : vérité
 Entrée :
@@ -55,6 +53,8 @@ Programme :
 ```
 
 Mais si on prend le programme suivant qui implémente [la célèbre conjecture de Syracuse](https://fr.wikipedia.org/wiki/Conjecture_de_Syracuse), on ne sait pas vraiment (on n'a pas de démonstration) s'il s'arrête tout le temps :
+
+<div id="syracuse"></div>
 
 ```text
 Nom : syracuse
@@ -79,7 +79,7 @@ De nombreux travaux ont été faits pour mieux comprendre ce problème. Vous pou
 {% endlien %}
 
 {% faire %}
-Testez le programme suivant écrit en python pour quelques entrées. Vous verrez que très rapidement $n$ va être égal à 1.
+Testez le programme suivant écrit en python pour quelques entrées. Vous verrez que très rapidement $x$ va être égal à 1.
 
 
 ```python
@@ -175,8 +175,8 @@ Un algorithme $A$ **_satisfait la propriété_** $P$ s'il existe $A'\in P$ tel q
 La notion de propriété permet de rendre compte du sens des algorithmes, de ce qu'ils font : les programmes faisant la même chose font partie de la même propriété.  Par exemple :
 
 - l'ensemble des algorithmes calculant le double d'un entier passé en paramètre est une propriété :
-  - il existe des algorithmes permettant de le faire (on peut utiliser [l'algorithme de l'addition posée](https://fr.wikipedia.org/wiki/Technique_de_l%27addition) des cours de primaire en additionnant deux fois le même nombre)
-  - il existe des algorithmes qui ne calculent pas le double de leur entrée (on peut utiliser [un de ces algorithmes](https://fr.wikipedia.org/wiki/Algorithme_de_multiplication_d%27entiers) avec 2 et le nombre comme paramètres)
+  - il existe des algorithmes permettant de le faire (on peut utiliser [l'algorithme de l'addition posée](https://fr.wikipedia.org/wiki/Technique_de_l%27addition) des cours de primaire en additionnant deux fois le même nombre, ou [un de ces algorithmes](https://fr.wikipedia.org/wiki/Algorithme_de_multiplication_d%27entiers) avec 2 et le nombre comme paramètres)
+  - il existe des algorithmes qui ne calculent pas le double de leur entrée (l'algorithme constant rendant 0 par exemple)
 - l'ensemble des algorithmes de valeurs de retour bornées par $K$ est une propriété :
   - l'algorithme constant rendant $K$ satisfait la propriété
   - l'algorithme constant rendant $K+1$ ne satisfait pas la propriété

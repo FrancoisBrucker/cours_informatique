@@ -16,6 +16,8 @@ Nous allons illustrer chaque méthode en utilisant l'algorithme `tous`{.language
 
 ## Exemple du compteur binaire
 
+> TBD dire qu'on l'a vu en intermède I et qu'on a calculé la complexité en moyenne. Un calcul fin de complexité montre que c'est pareil.
+
 Dans ce problème on encode un nombre binaire de $n$ bits par un tableau $N$ de taille $n$. Pour $n=3$ par exemple, $N = [0, 0, 1]$ correspondra à $n=1$ et $N = [1, 1, 0]$ à $n=6$. L'algorithme suivant est la variante itérative de [l'algorithme vu en exercice](../../projet-algorithmes-classiques/#algorithme-compteur-binaire-rec)
 
 <span id="algorithme-compteur-binaire"></span>

@@ -36,7 +36,7 @@ Remarquez que si $n$ représente la taille des données, un algorithme de comple
 Notez bien que la complexité logarithmique est la même quelle que soit la base utilisée puisque $\log_k(n) = \frac{\ln (n)}{\ln (k)}$ et donc $\log_k(n) = K\cdot \ln(n)$ avec $K = \frac{1}{\ln (k)}$ constant.
 {% endinfo %}
 
-Il est crucial de chercher la meilleure complexité pour un algorithme car ses performances seront drastiquement différentes selon le type de complexité qu'il possède, comme le montrent les deux tableaux ci-dessous, repris du livre [Computer and intractability](https://en.wikipedia.org/wiki/Computers_and_Intractability). Comme on va le voir :
+Il est crucial de chercher la meilleure complexité pour un algorithme car ses performances seront drastiquement différentes selon le type de complexité qu'il possède, comme le montrent les deux tableaux ci-dessous, repris du livre [Computers and Intractability](https://en.wikipedia.org/wiki/Computers_and_Intractability). Comme on va le voir :
 
 {% retenir %}
 
@@ -58,7 +58,7 @@ En colonnes le nombre $n$ de données, en lignes les complexités des algorithme
 | $n$        | 0.01 ms   | 0.02 ms   | 0.03 ms   | 0.04 ms    | 0.05 ms                  | 0.06 ms                    |
 | $n^2$      | 0.1 ms    | 0.4 ms    | 0.9 ms    | 1.6 ms     | 2.5 ms                   | 3.6 ms                     |
 | $n^3$      | 1 ms      | 8 ms      | 27 ms     | 64 ms      | 125 ms                   | 216 ms                     |
-| $n^5$      | 1s        | 3.2 s     | 24.3 s    | 1.7 min    | 5.2 min                  | 13 min                     |
+| $n^5$      | 0.1 s     | 3.2 s     | 24.3 s    | 1.7 min    | 5.2 min                  | 13 min                     |
 | $2^n$      | 1 ms      | 1s        | 17.9 min  | 12.7 jours | 35.7 ans                 | 36600 ans                  |
 | $3^n$      | 59 ms     | 58 min    | 6.5 ans   | 385500 ans | $2.27\cdot 10^8$ siècles | $1.3\cdot 10^{13}$ siècles |
 
@@ -74,7 +74,7 @@ En colonne la rapidité de la machine, en ligne la taille maximale d'un problèm
 
 | complexité | machine actuelle | 100x plus rapide   | 1000x plus rapide   |
 | ---------- | ---------------- | ------------------ | ------------------- |
-| $\ln(n)$   | $N0$             | $e^{100} \cdot N0$ | $e^{1000} \cdot N0$ |
+| $\ln(n)$   | $N0$             | $N0^{100}$         | $N0^{1000}$         |
 | $n$        | $N1$             | $100 \cdot N1$     | $1000 \cdot N1$     |
 | $n^2$      | $N2$             | $10 \cdot N2$      | $31.6 \cdot N2$     |
 | $n^3$      | $N3$             | $4.64 \cdot N3$    | $10 \cdot N3$       |
@@ -100,7 +100,7 @@ $$
 [une preuve de la formule](https://www.youtube.com/watch?v=Dgh8673ymdo)
 {% endinfo %}
 
-On a donc que $n!$ est de l'ordre de $n^{n+1/2}$, qui est vachement plus grand que $2^{n}$ qui est déjà gigantesque.
+On a donc que $n!$ est de l'ordre de $n^{n+1/2}e^{-n}$, qui est vachement plus grand que $2^{n}$ qui est déjà gigantesque.
 
 Par exemple :
 

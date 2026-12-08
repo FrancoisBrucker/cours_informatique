@@ -18,7 +18,7 @@ def puissance_rapide(nombre, exposant):
             compteur -= 1
         else:
             nombre *= nombre
-            compteur /= 2
+            compteur //= 2
 
     return résultat
 

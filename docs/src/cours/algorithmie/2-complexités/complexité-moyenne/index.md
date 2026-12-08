@@ -33,12 +33,12 @@ Soit $A$ un algorithme dont on veut calculer la complexité par rapport au param
 
 Fixons nous les idées en supposant que l'on possède un algorithme $A(e)$ dont on connaît la complexité $C(n)$. Ceci signifie que : $C(n) = \max_{\mathcal{E}_n}(N(e))$ avec :
 
-- $\mathcal{E}_n$ l'ensemble des entrées $p$ associées au paramètre $n$,
-- $N(e)$ le nombre d'opérations effectuée lors de l'exécution de $A(e)$.
+- $\mathcal{E}_n$ l'ensemble des entrées $e$ associées au paramètre $n$,
+- $N(e)$ le nombre d'opérations effectuées lors de l'exécution de $A(e)$.
  
-La complexité en moyenne de l'algorithme est alors l'espérance de $\mathbb{E}[N]$ où $N(e)$ est la variable aléatoire qui à chaque entrée $e$ associée au paramètre $n$ de la complexité.
+La complexité en moyenne de l'algorithme est alors l'espérance $\mathbb{E}[N]$ où $N$ est la variable aléatoire qui à chaque entrée $e \in \mathcal{E}_n$ associe le nombre d'opérations $N(e)$.
 
-On pour calculer une espérance il faut connaître la probabilité d'apparition de chaque valeur, on a alors la définition formelle suivante :
+Or, pour calculer une espérance il faut connaître la probabilité d'apparition de chaque valeur, on a alors la définition formelle suivante :
 
 {% definition %}
 La **_complexité en moyenne_** de l'algorithme $A$ pour une entrée de paramètre $n$ est :
@@ -67,7 +67,7 @@ $$
 
 {% endinfo %}
 
-Si l'ensemble $\mathcal{E}_n$ des entrées de paramètre $n$ est infini (mais tout de même dénombrable puisqu'on est en informatique), on utilise le fait que $N: \mathcal{E}_n \rightarrow \mathbb{N}$ est une variable aléatoire discrète et peut donc s'écrire pour une somme d'indicatrices :
+Si l'ensemble $\mathcal{E}_n$ des entrées de paramètre $n$ est infini (mais tout de même dénombrable puisqu'on est en informatique), on utilise le fait que $N: \mathcal{E}_n \rightarrow \mathbb{N}$ est une variable aléatoire discrète et peut donc s'écrire comme une somme d'indicatrices :
 
 <div>
 $$
@@ -82,7 +82,7 @@ $$
 \begin{array}{lcl}
 C_{\text{moyenne}}(n) 
 &=& \mathbb{E}[N] = \sum\limits_{i} i\cdot\Pr[N =i]\\
-&=& \mathbb{E}[N] = \sum\limits_{i} \Pr[N \geq i]\\
+&=& \mathbb{E}[N] = \sum\limits_{i \geq 1} \Pr[N \geq i]\\
 \end{array}
 $$
 </div>
@@ -128,7 +128,7 @@ algorithme recherche(T: []int, x: int) → bool:
     rendre Faux
 ```
 
-Dont on a déjà calculé les complexités ([max](../définitions-et-mesure/comparaisons-asymptotiques/#complexité-max) et [min](../définitions-et-mesure/comparaisons-asymptotiques/#complexité-max)). Pour le calcul de sa complexité en moyenne il faut estimer le nombre moyen de fois où l'algorithme va rentrer dans la boucle `pour chaque`{.language-}.
+Dont on a déjà calculé les complexités ([max](../définitions-et-mesure/comparaisons-asymptotiques/#complexité-max) et [min](../définitions-et-mesure/comparaisons-asymptotiques/#complexité-min)). Pour le calcul de sa complexité en moyenne il faut estimer le nombre moyen de fois où l'algorithme va rentrer dans la boucle `pour chaque`{.language-}.
 
 Si l'on note $\mathcal{E}_n$ l'ensemble de tous les tableaux de longueur $n$, il y en a une infinité. Notre calcul de la complexité en moyenne est donc ardu car il est impossible de trouver la probabilité de choisir 1 élément parmi une infinité. Pour résoudre ce problème il faut partitionner $\mathcal{E}_n$ en un nombre fini de classes dont les valeurs de complexités sont les mêmes :
 
@@ -314,7 +314,7 @@ plt.show()
 
 Pour trouver la complexité en moyenne d'un algorithme il faut associer un modèle probabiliste à nos données. Il faut que ce modèle soit assez large pour être réaliste tout en restant assez simple pour être calculable.
 
-Lorsque le paramètre d'un algorithme est un tableau d'entier très souvent seul l'ordre et l'égalité entre ses valeurs est important, pas les valeurs en elle même. Le modèle du tableau aléatoire est alors un modèle très utilisé pour le calcul de complexité en moyenne :
+Lorsque le paramètre d'un algorithme est un tableau d'entiers, très souvent seuls l'ordre et l'égalité entre ses valeurs sont importants, pas les valeurs en elles-mêmes. Le modèle du tableau aléatoire est alors un modèle très utilisé pour le calcul de complexité en moyenne :
 
 <span id="définition-modèle-tableau-aléatoire"></span>
 
@@ -323,7 +323,7 @@ Lorsque le paramètre d'un algorithme est un tableau d'entier très souvent seul
 Un tableau $T$ d'entiers de longueur $n$ est **_un tableau aléatoire_** s'il résulte de la procédure suivante :
 
 - on tire [une permutation](https://fr.wikipedia.org/wiki/Permutation) $\sigma$ de $[0 \\, ..\\, n-1]$ de façon équiprobable (la probabilité de choisir $\sigma$ est $\frac{1}{n!}$)
-- $T[i] = \sigma(i)$ pour tout $[0 \\, ..\\, n-1]$
+- $T[i] = \sigma(i)$ pour tout $i \in [0 \\, ..\\, n-1]$
 {% enddefinition %}
 {% info %}
 Dans un tableau aléatoire, toutes les valeurs sont différentes.
@@ -352,7 +352,7 @@ La deuxième égalité s'obtient avec le calcul :
 <div>
 $$
 \begin{array}{lcl}
-{\Pr}[T[i] > k] &=& \sum\limits_{u > k}{\Pr}[[T[i] = u]\\
+{\Pr}[T[i] > k] &=& \sum\limits_{u > k}{\Pr}[T[i] = u]\\
 &=& \sum\limits_{u > k}\frac{1}{n}\\
 &=& \frac{n-1-k}{n}\\
 \end{array}
@@ -361,20 +361,20 @@ $$
 
 {% enddetails %}
 
-Comme les valeurs d'un tableau aléatoires sont deux à deux différentes, la proposition précédente peut s'interpréter aussi comme :
+Comme les valeurs d'un tableau aléatoire sont deux à deux différentes, la proposition précédente peut s'interpréter aussi comme :
 
 <div id="proba-k-tableau-aléatoire"></div>
 
 {% note "**Corollaire**" %}
 
-La probabilité que $T[i]$ soit le $k$ plus petit élément d'un tableau aléatoire de longueur $n$  vaut $\frac{1}{n}$, quelque soit $k$.
+La probabilité que $T[i]$ soit le $k$-ème plus petit élément d'un tableau aléatoire de longueur $n$  vaut $\frac{1}{n}$, quel que soit $k$.
 
 {% endnote %}
 
 Enfin, l'ordre entre les valeurs est également équiprobable :
 
 {% note "**Proposition**" %}
-Montrez que si $T$ est un tableau aléatoire on a pour tout $u \neq v$ :
+Si $T$ est un tableau aléatoire on a pour tout $u \neq v$ :
 
 <div>
 $$
@@ -393,7 +393,7 @@ Des deux conditions précédentes on en déduit ${\Pr}[T[u] > T[v]] = {\Pr}[T[u]
 Les différentes propriétés du tableau aléatoire permettent, on va le voir avec le second exemple, de traiter indépendamment les valeurs du tableau et leurs positions et permettent de calculer efficacement la complexité en moyenne.
 
 {% retenir %}
-Si on a aucune information sur la répartition des nombres, on utilise par défaut le modèle du tableau aléatoire pour calculer des complexités en moyenne d'algorithmes manipulant des tableaux d'entiers tableaux d'entiers.
+Si on n'a aucune information sur la répartition des nombres, on utilise par défaut le modèle du tableau aléatoire pour calculer des complexités en moyenne d'algorithmes manipulant des tableaux d'entiers.
 {% endretenir %}
 
 ## <span id="max-tableau"></span>Exemple 2 : Maximum d'un tableau
@@ -429,7 +429,7 @@ Maintenant regardons combien de fois la variable `m`{.language-} est affectée. 
 - si le tableau est trié par ordre décroissant, elle n'est plus jamais affectée ensuite,
 - si le tableau est trié par ordre croissant, elle est réaffectée à chaque itération.
 
-Ce différentiel important nous amène à nous intéresser à la complexité en moyenne de ce nombre d'affectations. Pour cela il faut se fixer un modèle probabiliste. On a a priori aucune restriction sur les valeurs du tableau mais comme ils ne sont utilisés qu'en comparaisons des autres valeurs du tableau on a pas besoin de considérer une infinité de valeurs. Ceci justifie d'utiliser le modèle du tableau aléatoire pour notre calcul de complexité en moyenne.
+Ce différentiel important nous amène à nous intéresser à la complexité en moyenne de ce nombre d'affectations. Pour cela il faut se fixer un modèle probabiliste. On n'a a priori aucune restriction sur les valeurs du tableau mais comme elles ne sont utilisées qu'en comparaison des autres valeurs du tableau on n'a pas besoin de considérer une infinité de valeurs. Ceci justifie d'utiliser le modèle du tableau aléatoire pour notre calcul de complexité en moyenne.
 
 Notons $X_i$ la variable aléatoire telle que :
 
@@ -437,7 +437,7 @@ Notons $X_i$ la variable aléatoire telle que :
 $$
 X_i = 
 \begin{cases}
-1 & \text{si }T[i] = \max(T[:i-1])\\
+1 & \text{si }T[i] = \max(T[:i+1])\\
 0 & \text{sinon}
 \end{cases}
 $$
@@ -460,16 +460,16 @@ $$
 Il nous faut maintenant calculer $\Pr[X_i = 1]$. 
 
 
-Pour qu'une permutation $T$ de $[1 .. n]$ soit telle que $T[i] = \max(T[:i])$ il faut :
+Pour qu'une permutation $T$ de $[1 .. n]$ soit telle que $T[i] = \max(T[:i+1])$ il faut :
 
 1. choisir $i+1$ éléments de $\\{1, ..., n\\}$ : il y a $\binom{n}{i+1}$ choix possibles.
 2. placer le plus grand des éléments choisis précédemment à la position $T[i]$ : 1 choix possible
 3. placer les $i$ éléments restants aux $i$ premières places de $T$ : $(i)!$ choix possibles
 4. placer les $n-i-1$ éléments restants aux $n-i-1$ dernières places de $T$: $(n-i-1)!$ choix possibles
 
-Il y a donc : $\binom{n}{i+1} \cdot 1 \cdot (i)! \cdot (n-i-1)! = \frac{n!}{(i+1)! \cdot (n-i-1)!} \cdot i! \cdot (n-i-1)! = \frac{n!}{i+1}$ permutation possibles.
+Il y a donc : $\binom{n}{i+1} \cdot 1 \cdot (i)! \cdot (n-i-1)! = \frac{n!}{(i+1)! \cdot (n-i-1)!} \cdot i! \cdot (n-i-1)! = \frac{n!}{i+1}$ permutations possibles.
 
-On en conclut que la probabilité $\Pr[X_i = 1]$ qu'une permutation $T$ soit telle que $T[i] = \max(T[:i-1])$ vaut $\frac{\frac{n!}{i+1}}{n!} = \frac{1}{i+1}$ et donc :
+On en conclut que la probabilité $\Pr[X_i = 1]$ qu'une permutation $T$ soit telle que $T[i] = \max(T[:i+1])$ vaut $\frac{\frac{n!}{i+1}}{n!} = \frac{1}{i+1}$ et donc :
 
 <div>
 $$
@@ -513,7 +513,7 @@ $$
 
 La complexité en moyenne du nombre d'affectations est en $\Theta(\ln(T.\mbox{\small longueur}))$ (chouette résultat, non ?), ce qui est, [rappelez-vous](../complexité-algorithmes/#importance-log) une excellente complexité !
 
- La figure suivante montre un exemple de mesure des trois complexités :
+La figure suivante montre un exemple de mesure du nombre moyen d'affectations :
 
 ![figure](./Figure_2.png)
 
@@ -574,7 +574,7 @@ fig, ax = plt.subplots(figsize=(20, 5))
 
 ax.set_title("Maximum d'un tableau")
 ax.set_xlabel("taille du tableau")
-ax.set_ylabel("nombre de mise à jour moyenne")
+ax.set_ylabel("nombre moyen de mises à jour")
 
 p1, =  ax.plot(x, n_moy, 'o-', label="moyenne")
 

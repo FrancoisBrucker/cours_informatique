@@ -22,7 +22,7 @@ def puissance_indienne_rec(nombre, exposant):
     elif exposant % 2 != 0:
         return nombre * puissance_indienne_rec(nombre, exposant - 1)
     else:
-        return nombre * nombre * puissance_indienne_rec(nombre, exposant // 2)
+        return puissance_indienne_rec(nombre * nombre, exposant // 2)
 
 
 def puissance_indienne_iter(nombre, exposant):
@@ -35,7 +35,7 @@ def puissance_indienne_iter(nombre, exposant):
             compteur -= 1
         else:
             nombre *= nombre
-            compteur /= 2
+            compteur //= 2
 
     return résultat
 
@@ -64,7 +64,7 @@ def indienne_suite(x, n):
             c = c - 1
         else:
             i = i + 1
-            c = c / 2
+            c = c // 2
     return a
 
 

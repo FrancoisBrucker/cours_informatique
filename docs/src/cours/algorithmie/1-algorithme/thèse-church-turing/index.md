@@ -61,11 +61,11 @@ Une **_machine de Turing_** est composée :
 - d'un **_curseur_** qui est positionné sur une case du ruban (on suppose que le ruban est infini à gauche et à droite du curseur)
 - d'un ensemble fini $Q$ d'**_états possibles_** dont on marque un état comme étant l'**_état initial_**
 - d'un **_état d'acceptation_**, noté `STOP`{.language-} qui n'est pas dans $Q$
-- d'un **_état courant_** $q \in Q$
+- d'un **_état courant_** $q \in Q \cup \\{\text{STOP}\\}$
 - d'une **_fonction de transition_** $\delta(q, r) = (\delta_c(q, r), \delta_d(q, r), \delta_e(q, r))$ dépendant de l'état $q$ de la machine et du caractère $r$ contenu dans la case du ruban pointée par le curseur. Cette fonction définie sur $Q \times \\{0, 1\\}$ permet de modifier :
-  - le caractère à écrire sur la case du ruban pointée par le curseur : $\delta_c : Q \times \\{0, 1\\} \mapsto \\{0, 1\\}$
-  - le déplacement du curseur : $\delta_d : Q \times \\{0, 1\\} \mapsto \\{\leftarrow, \rightarrow\\}$
-  - le nouvel état de la machine : $\delta_e : Q \times \\{0, 1\\} \mapsto Q$
+  - le caractère à écrire sur la case du ruban pointée par le curseur : $\delta_c : Q \times \\{0, 1\\} \rightarrow \\{0, 1\\}$
+  - le déplacement du curseur : $\delta_d : Q \times \\{0, 1\\} \rightarrow \\{\leftarrow, \rightarrow\\}$
+  - le nouvel état de la machine : $\delta_e : Q \times \\{0, 1\\} \rightarrow Q \cup \\{\text{STOP}\\}$
   
 {% enddefinition %}
 
@@ -284,7 +284,7 @@ Soit $\mathcal{V}$ un ensemble infini dénombrable appelé **_variables_**. L'en
 On utilisera les parenthèses pour désambiguïser les $\lambda$-termes, mais :
 
 - par défaut une abstraction ira aussi loin que possible. Ainsi $\lambda x \cdot uv = \lambda x \cdot (uv)$ (et pas $(\lambda x \cdot u)v$),
-- par défaut une association sera parenthésée à gauche $u_1 u_2 \dots u_n = ((u_1u_2) \dots u_{n-1}) u_n$.
+- par défaut une application sera parenthésée à gauche $u_1 u_2 \dots u_n = ((u_1u_2) \dots u_{n-1}) u_n$.
 {% endinfo %}
 
 On peut voir les abstractions $\lambda x \cdot u$ comme des fonctions de paramètre $x$. Le but du lambda calcul est alors de remplacer ces paramètres par des $\lambda$-termes -- remplacer la variable $x$ par le $\lambda$-terme $v$ dans le $\lambda$-terme $u$ -- pour produire soit d'autres abstractions soit des mots formés de variables. 
@@ -417,7 +417,7 @@ $$
 L'abstraction $\operatorname{dbl}$ peut être réduite par des entiers pour recréer d'autres entiers. En lambda calcul un type d'objet est une famille d'abstractions qui peut être appliquée à d'autres abstractions les acceptant. Définir des types, des objets et des algorithmes est donc identique : ce sont des abstractions.
 
 
-Cet exemple avec des entiers se généralise aux boucles, conditions et même à la récursion. On peut ainsi coder tout ce que l'on peut faire avec un pseudo-code, et cela s'implémente en pratique sous forme du paradigme de programmation appelé **_programmation fonctionnelle_**. Le tout premier langage de programmation, [le LISP](https://fr.wikipedia.org/wiki/Lisp) était d'ailleurs de ce type car faire un interpréteur pour ce type de programmation est "facile". Actuellement, les principaux représentants de ce style de programmation sont le [Haskell](https://www.haskell.org/) ou encore le [Ocaml](https://ocaml.org/).
+Cet exemple avec des entiers se généralise aux boucles, conditions et même à la récursion. On peut ainsi coder tout ce que l'on peut faire avec un pseudo-code, et cela s'implémente en pratique sous forme du paradigme de programmation appelé **_programmation fonctionnelle_**. L'un des tout premiers langages de programmation, [le LISP](https://fr.wikipedia.org/wiki/Lisp) (1958), était d'ailleurs de ce type car faire un interpréteur pour ce type de programmation est "facile". Actuellement, les principaux représentants de ce style de programmation sont le [Haskell](https://www.haskell.org/) ou encore le [Ocaml](https://ocaml.org/).
 
 {% lien %}
 
@@ -478,7 +478,7 @@ Le mode de fonctionnement est très proche d'un ordinateur. On a deux générate
 
 ## Langages exotiques
 
-Si la plupart des langages informatiques sont clairement Turing complets, il existe des langages bizarres, nommés [langages de programmation exotiques](https://fr.wikipedia.org/wiki/Langage_de_programmation_exotique), qui sont aussi Turing complets. Ces langages tendent à être minimalistes et cherchent à posséder soit le nombre minimal d'instructions comme le célèbre [Brainfuck](https://www.google.com/search?q=brainfuck), à être marrants comme le [Piet](https://www.dangermouse.net/esoteric/piet.html) dont le but est de créer des programmes sous la forme d'un tableau de [Piet Mondrian](https://fr.wikipedia.org/wiki/Piet_Mondrian) ou encore à faire des ponts entre disciplines comme le [Fractran](https://www.youtube.com/watch?v=GIPtnEIQCBM).
+Si la plupart des langages informatiques sont clairement Turing complets, il existe des langages bizarres, nommés [langages de programmation exotiques](https://fr.wikipedia.org/wiki/Langage_de_programmation_exotique), qui sont aussi Turing complets. Ces langages tendent à être minimalistes et cherchent à posséder soit le nombre minimal d'instructions comme le célèbre [Brainfuck](https://fr.wikipedia.org/wiki/Brainfuck), à être marrants comme le [Piet](https://www.dangermouse.net/esoteric/piet.html) dont le but est de créer des programmes sous la forme d'un tableau de [Piet Mondrian](https://fr.wikipedia.org/wiki/Piet_Mondrian) ou encore à faire des ponts entre disciplines comme le [Fractran](https://www.youtube.com/watch?v=GIPtnEIQCBM).
 
 
 En Fractran par exemple, le doublement de bâtons peut s'écrire avec l'algorithme $[\frac{9}{2}]$. Avec une entrée de type $2^n$, l'algorithme rendra une sortie de type $3^{2n}$.

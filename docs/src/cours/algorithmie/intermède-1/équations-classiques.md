@@ -9,7 +9,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-Lors de calculs récursif de complexité, on va de nombreuses fois avoir les mêmes équations à résoudre. Cette série d'exercices va vous montrer les plus classiques et leur usage dans les calculs de complexité. Quelques équations de récurrences sont à connaître car elles donnent de complexités très différentes.
+Lors de calculs récursifs de complexité, on va de nombreuses fois avoir les mêmes équations à résoudre. Cette série d'exercices va vous montrer les plus classiques et leur usage dans les calculs de complexité. Quelques équations de récurrence sont à connaître car elles donnent des complexités très différentes.
 
 {% exercice %}
 Que vaut $C(n)$ si :
@@ -41,7 +41,7 @@ C(n) &=& \mathcal{O}(1) + C(n - K)\\
 $$
 </div>
 
-La formule ci-dessus est vraie **quelque soit** $p$. On peut donc prendre la valeur qui nous arrange. Comme on connaît $C(1)$, si on prend $p$ tel que $n - p\cdot K = 1$, c'est à dire $p = \frac{n-1}{K}$, on a plus d'inconnue à droite de l'égalité :
+La formule ci-dessus est vraie **quel que soit** $p$. On peut donc prendre la valeur qui nous arrange. Comme on connaît $C(1)$, si on prend $p$ tel que $n - p\cdot K = 1$, c'est-à-dire $p = \frac{n-1}{K}$, on n'a plus d'inconnue à droite de l'égalité :
 
 <div>
 $$
@@ -75,8 +75,8 @@ $$
 \begin{array}{lcl}
 C(n) &=& \mathcal{O}(n) + C(n - K)\\
      &=& \mathcal{O}(n) + \mathcal{O}(n - K) + C(n - 2\cdot K)\\
-     &=& \mathcal{O}(n) + \mathcal{O}(n - K) + (\mathcal{O}(n - 2\cdot K) + \mathcal{O}(n - 2\cdot K - K))\\
-     &=& \mathcal{O}(n) + \mathcal{O}(n - K) + \mathcal{O}(n - 2\cdot K) + \mathcal{O}(n - 3\cdot K)\\
+     &=& \mathcal{O}(n) + \mathcal{O}(n - K) + (\mathcal{O}(n - 2\cdot K) + C(n - 2\cdot K - K))\\
+     &=& \mathcal{O}(n) + \mathcal{O}(n - K) + \mathcal{O}(n - 2\cdot K) + C(n - 3\cdot K)\\
      &=& \dots\\
      &=& \sum\limits_{i=0}^{p-1} \mathcal{O}(n - iK) + C(n - p\cdot K)\\
      &=& \mathcal{O}(n\cdot p- K\sum\limits_{i=0}^{p-1} i) + C(n - p\cdot K)\\
@@ -86,7 +86,7 @@ C(n) &=& \mathcal{O}(n) + C(n - K)\\
 $$
 </div>
 
-Comme on connaît $C(1)$m on prend $p$ tel que $n - p\cdot K = 1$, c'est à dire : $p = \frac{n-1}{K}$ :
+Comme on connaît $C(1)$, on prend $p$ tel que $n - p\cdot K = 1$, c'est-à-dire : $p = \frac{n-1}{K}$ :
 
 <div>
 $$
@@ -273,7 +273,7 @@ Calculer sa complexité via un encadrement et en utilisant les équations préc�
 {% endexercice %}
 {% details "corrigé" %}
 
-Le piège se trouve dans la troisième ligne de l'algorithme. Elle consiste en :
+Le piège se trouve dans la dernière ligne de l'algorithme. Elle consiste en :
 
 - le calcul de $f(n//2)$
 - le calcul de $f(n//4)$
@@ -297,10 +297,18 @@ La complexité est croissante, on peut donc écrire :
 <div>
 $$
 \begin{array}{lcl}
-\mathcal{O}(1) + 2C(\frac{n}{4}) &\leq C(n) \leq& \mathcal{O}(1) + 2C(\frac{n}{2})
+\Theta(1) + 2C(\frac{n}{4}) &\leq C(n) \leq& \Theta(1) + 2C(\frac{n}{2})
 \end{array}
 $$
 </div>
 
-L'équation de gauche se résolvant exactement de la même manière que celle de droite on obtient $\mathcal{O}(n)  \leq C(n) \leq \mathcal{O}(n)$, donc : $C(n) = \mathcal{O}(n)$.
+L'équation de droite a été résolue précédemment et donne $C(n) = \mathcal{O}(n)$. L'équation de gauche se résout de la même manière en prenant $p = \log_4(n)$ : on obtient $\Theta(2^{\log_4(n)}) = \Theta(\sqrt{n})$. On a donc l'encadrement :
+
+<div>
+$$
+C(n) = \Omega(\sqrt{n}) \text{ et } C(n) = \mathcal{O}(n)
+$$
+</div>
+
+Attention, $C(n)$ n'est **pas** en $\Theta(n)$ ! En cherchant une solution de la forme $C(n) = n^\alpha$ on trouve que $\alpha$ doit vérifier $2^{-\alpha} + 4^{-\alpha} = 1$, c'est-à-dire $2^{-\alpha} = \frac{\sqrt{5}-1}{2}$. La complexité est donc en $\Theta(n^{\log_2(\varphi)})$ avec $\varphi = \frac{1+\sqrt{5}}{2}$ le nombre d'or, soit environ $\Theta(n^{0.69})$.
 {% enddetails %}

@@ -61,14 +61,14 @@ Pour cela il faut :
 - utiliser des noms de variables ou de fonctions explicites et utiles à la compréhension,
 - séparer les différentes parties d'un algorithme en fonctions au nom explicite.
 
-Leurs noms importent peu, seules leurs fonctions sont importantes. Vous pouvez donc utiliser les mots qui vous plaisent, du moment qu'ils sont compréhensibles pour vous et — surtout — pour votre lecteur. Le plus souvent, on utilisera un mix de python et de français, ou d'anglais.
+Les noms des instructions du pseudo-code importent peu, seules leurs fonctions sont importantes. Vous pouvez donc utiliser les mots qui vous plaisent, du moment qu'ils sont compréhensibles pour vous et — surtout — pour votre lecteur. Le plus souvent, on utilisera un mix de python et de français, ou d'anglais.
 
 ## Opérateurs utilisés en pseudo-code
 
 Plusieurs opérateurs ressemblant à l'égalité sont utilisés en pseudo-code, attention à bien comprendre leurs différences.
 
 - `ref x T`{.language-} : on définit la variable `x`{.language-} pouvant référencer des objets de type `T`{.language-}
-- `x ← y`{.language-} : on affecte `x`{.language-} à la valeur de `y`{.language-}
+- `x ← y`{.language-} : on affecte la valeur de `y`{.language-} à `x`{.language-}
 - `x == y`{.language-} : on teste l'égalité entre les valeurs de `x`{.language-} et de `y`{.language-}. L'expression est vraie si la valeur de x vaut la valeur de y et fausse sinon. Par exemple ` 2 * x + 2 == 10`{.language-}
 
 Les autres opérateurs possibles en algorithmie sont :

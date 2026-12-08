@@ -9,9 +9,9 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-Lors de calculs de complexité, on va de nombreuses fois avoir les mêmes sommes à estimer, voir à calculer.
+Lors de calculs de complexité, on va de nombreuses fois avoir les mêmes sommes à estimer, voire à calculer.
 
-Cette série d'exercice va vous montrer les plus classiques (on en a d'ailleurs déjà vu certaines) et leur usage dans les calculs de complexité. On aura presque jamais besoin de les calculer explicitement, seul les équivalence en $\Theta$ ou en $\mathcal{O}$ vont nous intéresser.
+Cette série d'exercices va vous montrer les plus classiques (on en a d'ailleurs déjà vu certaines) et leur usage dans les calculs de complexité. On n'aura presque jamais besoin de les calculer explicitement, seules les équivalences en $\Theta$ ou en $\mathcal{O}$ vont nous intéresser.
 
 {% lien %}
 [Séries](https://fr.wikipedia.org/wiki/S%C3%A9rie_(math%C3%A9matiques))
@@ -19,7 +19,7 @@ Cette série d'exercice va vous montrer les plus classiques (on en a d'ailleurs 
 
 ## Séries des premiers entiers
 
-Classiques et se démontrent aisément par récurrence (mais faite tout de même les calculs pour vous en rendre compte). Montrez que :
+Classiques et se démontrent aisément par récurrence (mais faites tout de même les calculs pour vous en rendre compte). Montrez que :
 
 {% exercice %}
 <div>
@@ -98,7 +98,7 @@ $$
 </div>
 {% endexercice %}
 
-En complexité c'est souvent avec des puissance de 2 que l'on va jouer. Por le coup, il est utile de connaître les valeurs des sommes car elles sont souvent des calculs intermédiaires :
+En complexité c'est souvent avec des puissances de 2 que l'on va jouer. Pour le coup, il est utile de connaître les valeurs des sommes car elles sont souvent des calculs intermédiaires :
 
 <div id="problème-1/2^i"></div>
 {% exercice %}
@@ -137,11 +137,11 @@ $$
 </div>
 
 {% exercice %}
-Montrez que :
+Montrez que, si $r \neq 1$ :
 
 <div>
 $$
-S'_n = \sum_{i=1}^{n}i\cdot r^i = \frac{r^{n+1}}{n+2} \cdot \frac{r + (1+1/n)/(1+2/n)}{(1-r)^2} + \frac{r}{(1-r)^2}
+S'_n = \sum_{i=1}^{n}i\cdot r^i = \frac{n\cdot r^{n+2} - (n+1)\cdot r^{n+1} + r}{(1-r)^2}
 $$
 </div>
 
@@ -151,13 +151,13 @@ Vous pourrez utiliser le polynôme $P(x) = \sum_{i=1}^nx^i$ et le dériver.
 {% endinfo %}
 {% details "corrigé" %}
 
-On a : $S'_n = rP'(r)$ et donc e n utilisant [la formule explicite de $P(x) = \frac{1-x^{n+1}}{1-x}$](./#problème-r^i), on a :
+On a : $S'_n = rP'(r)$ et donc en utilisant [la formule explicite](./#problème-r^i) $P(x) = \frac{1-x^{n+1}}{1-x} - 1$ (le $-1$ disparaît en dérivant), on a :
 
 <div>
 $$
 \begin{array}{lcl}
-P'(x) &=& \frac{-(n+1)r^n(1-r)-(1-r^{n+1})}{(1-r)^2}\\
-&=& \frac{(n+2)\cdot r^{n+1} + (n+1)\cdot r^{n} + 1}{(1-r)^2}\\
+P'(x) &=& \frac{-(n+1)x^n(1-x)+(1-x^{n+1})}{(1-x)^2}\\
+&=& \frac{n\cdot x^{n+1} - (n+1)\cdot x^{n} + 1}{(1-x)^2}\\
 \end{array}
 $$
 </div>
@@ -167,7 +167,7 @@ Et donc :
 <div>
 $$
 \begin{array}{lcl}
-S'_n &=& r\cdot \frac{(n+2)\cdot r^{n+1} + (n+1)\cdot r^{n} + 1}{(1-r)^2}\\
+S'_n &=& r\cdot \frac{n\cdot r^{n+1} - (n+1)\cdot r^{n} + 1}{(1-r)^2}\\
 \end{array}
 $$
 </div>
@@ -183,14 +183,14 @@ En déduire que :
 $$
 S'_n = \begin{cases}
 \mathcal{O}(1) \text{ si } |r| < 1\\
-\Theta(r^n) \text{ si } |r| > 1\\
+\Theta(n \cdot r^n) \text{ si } r > 1\\
 \end{cases}
 $$
 </div>
 {% endexercice %}
 {% details "corrigé" %}
 
-Clair car $\frac{r^{n+1}}{n+2}$ tend vers 0 lorsque $n$ tend vers l'infini si $r < 1$
+Si $\vert r \vert < 1$, $n\cdot r^{n+2}$ et $(n+1)\cdot r^{n+1}$ tendent vers 0 lorsque $n$ tend vers l'infini : $S'_n$ converge vers $\frac{r}{(1-r)^2}$. Si $r > 1$, $n\cdot r^{n+2} - (n+1)\cdot r^{n+1} = r^{n+1}(n(r-1) - 1) = \Theta(n\cdot r^{n})$.
 
 {% enddetails %}
 Et pour le cas souvent intéressant en complexité :
@@ -216,7 +216,7 @@ $$
 
 {% endexercice %}
 {% info %}
-Avez vous remarqué que :
+Avez-vous remarqué que :
 
 <div>
 $$
@@ -229,7 +229,7 @@ Surprenant, non ?
 
 ## Série harmonique
 
-On définie [la série harmonique](https://fr.wikipedia.org/wiki/S%C3%A9rie_harmonique) comme :
+On définit [la série harmonique](https://fr.wikipedia.org/wiki/S%C3%A9rie_harmonique) comme :
 
 <div>
 $$
@@ -367,7 +367,7 @@ $$
 [Problème de Bâle](https://fr.wikipedia.org/wiki/Probl%C3%A8me_de_B%C3%A2le)
 {% endlien %}
 
-La somme suivante à un nom car le calcul exact de sa limite elle a résisté pendant plusieurs années avant qu'Euler n'en vienne à bout. Son résultat est diablement surprenant :
+La somme suivante a un nom car le calcul exact de sa limite a résisté pendant près d'un siècle (le problème a été posé par Mengoli en 1650) avant qu'Euler n'en vienne à bout en 1735. Son résultat est diablement surprenant :
 
 <div>
 $$
@@ -411,7 +411,7 @@ $$
 
 {% details "corrigé" %}
 
-Pour $i> 1$ on a clairement $\frac{1}{i(i+1)} \leq \frac{1}{i^2} \leq \frac{1}{i(i-1)}$, et donc en sommant l'indice on obtient :
+Pour $i> 1$ on a clairement $\frac{1}{i(i+1)} \leq \frac{1}{i^2} \leq \frac{1}{i(i-1)}$, et donc en sommant on obtient :
 <div>
 $$
 \sum_{i=1}^{n}\frac{1}{i(i+1)} \leq \sum_{i=1}^{n}\frac{1}{i^2} \leq 1 + \sum_{i=2}^{n}\frac{1}{i(i-1)}
@@ -450,7 +450,7 @@ La série est croissante et bornée, elle converge.
 
 {% endlien %}
 
-On va donner la preuve du lien ci-dessus, que l'on doit à Papadimitriou (1973). Son intérêt est qu'elle n'a pas besoin d'intégrale ou de méthodes d'analyse, juste un petit polynôme et l'utilisation de fonction trigonométriques simple.
+On va donner la preuve du lien ci-dessus, que l'on doit à Papadimitriou (1973). Son intérêt est qu'elle n'a pas besoin d'intégrale ou de méthodes d'analyse, juste un petit polynôme et l'utilisation de fonctions trigonométriques simples.
 
 {% note "**Proposition**" %}
 
@@ -470,8 +470,8 @@ Soient les deux fonctions définies sur $[0, \frac{\pi}{2}[$ :
 
 On a :
 
-- $f'(x) =  1 - cos(x) > 0$ sur $]0, \frac{\pi}{2}[$ donc $f(x) > f(0) = 0$ sur $]0, \frac{\pi}{2}[$
-- $g'(x) =  (1+\tan^2(x)) -1 = \tan^2(x) > 0$ sur $]0, \frac{\pi}{2}[$ $g(x) > g(0)$ = 0 sur $]0, \frac{\pi}{2}[$.
+- $f'(x) =  1 - \cos(x) > 0$ sur $]0, \frac{\pi}{2}[$ donc $f(x) > f(0) = 0$ sur $]0, \frac{\pi}{2}[$
+- $g'(x) =  (1+\tan^2(x)) -1 = \tan^2(x) > 0$ sur $]0, \frac{\pi}{2}[$ donc $g(x) > g(0) = 0$ sur $]0, \frac{\pi}{2}[$.
 
 On en conclut que sur $]0, \frac{\pi}{2}[$ :
 
@@ -492,7 +492,7 @@ $$
 $$
 </div>
 
-Comme $1 + \cot^2(x) = \frac{1}{\sin^2(x)}$ ($\cot(x) = \frac{1}{tan(x)}$) sur $]0, \frac{\pi}{2}[$, l'encadrement précédent s'écrit :
+Comme $1 + \cot^2(x) = \frac{1}{\sin^2(x)}$ ($\cot(x) = \frac{1}{\tan(x)}$) sur $]0, \frac{\pi}{2}[$, l'encadrement précédent s'écrit :
 
 <div>
 $$
@@ -502,12 +502,12 @@ $$
 $$
 </div>
 
-En posant $x_k = \frac{k\pi}{2n+1}$ pour $1\leq k \leq n$, on a $0< x_k <\frac{\pi}{2}$ et on l'injecter dans l'équation précédente :
+En posant $x_k = \frac{k\pi}{2n+1}$ pour $1\leq k \leq n$, on a $0< x_k <\frac{\pi}{2}$ et on peut l'injecter dans l'équation précédente :
 
 <div>
 $$
 \begin{align*}
-\sum\limits_{k=1}^n\cot^2(x_k) < \frac{(2n+1)^2}{\pi^2}\sum\limits_{k=1}^n\frac{1}{k^2} < m + \sum\limits_{k=1}^n\cot^2(x_k)\\
+\sum\limits_{k=1}^n\cot^2(x_k) < \frac{(2n+1)^2}{\pi^2}\sum\limits_{k=1}^n\frac{1}{k^2} < n + \sum\limits_{k=1}^n\cot^2(x_k)\\
 \end{align*}
 $$
 </div>
@@ -533,7 +533,7 @@ $$
 &=& (\cos(\theta) + i\sin(\theta))^m \\
 &=& \sin^m(\theta)\cdot (\cot(\theta) + i)^m\\
 &=& \sin^m(\theta)\cdot (\sum\limits_{k=0}^m(\binom{m}{k}i^k\cot^{m-k}(\theta))
-\end{array}{lcl}
+\end{array}
 $$
 </div>
 
@@ -549,13 +549,13 @@ Et on n'en garde que la partie imaginaire pour obtenir :
 
 <div>
 $$
-\sin((2n+1)\theta) = \sin(\theta)^{2n+1} \cdot (\sum\limits_{k=0}^{n}(\binom{2n+1}{2k + 1}(-1)^k\cot^{k}(\theta))
+\sin((2n+1)\theta) = \sin(\theta)^{2n+1} \cdot (\sum\limits_{k=0}^{n}(\binom{2n+1}{2k + 1}(-1)^k\cot^{2(n-k)}(\theta))
 $$
 </div>
 
-Puisque $\sin(\theta) \neq 0$ pour $0 < \theta < \frac{\pi}{2}$, l'équation précédente prouve que les $n$ racines du polynôme $P(x) = \sum\limits_{i=0}^{n}(\binom{2n+1}{2i + 1}(-1)^ix^{i})$ sont les $n$ valeurs $\cot^2(x_k)$ avec $x_k = \frac{k\pi}{2n + 1}$, $1\leq k \leq n$.
+Puisque $\sin(\theta) \neq 0$ pour $0 < \theta < \frac{\pi}{2}$, l'équation précédente prouve que les $n$ racines du polynôme $P(x) = \sum\limits_{i=0}^{n}(\binom{2n+1}{2i + 1}(-1)^ix^{n-i})$ (de degré $n$, de coefficient dominant $a_n = \binom{2n+1}{1}$ et de coefficient $a_{n-1} = -\binom{2n+1}{3}$) sont les $n$ valeurs $\cot^2(x_k)$ avec $x_k = \frac{k\pi}{2n + 1}$, $1\leq k \leq n$.
 
-La somme des $n$ racines $r_i$ d'un polynôme $\sum\limits_{k=0}^{n}a_kx^k$ valant $-\frac{a_{n-1}}{a_n}$ (puisque $\sum\limits_{k=0}^{n}a_kz^k = \prod\limits_{k=1}^{n}(x-r_i)$) on en déduit la relation demandée :
+La somme des $n$ racines $r_i$ d'un polynôme $\sum\limits_{k=0}^{n}a_kx^k$ valant $-\frac{a_{n-1}}{a_n}$ (puisque $\sum\limits_{k=0}^{n}a_kx^k = a_n\prod\limits_{i=1}^{n}(x-r_i)$) on en déduit la relation demandée, puisque $\frac{1}{2n+1}\binom{2n+1}{3} = \frac{2n(2n-1)}{6}$ :
 
 <div>
 $$
@@ -571,7 +571,7 @@ Pour obtenir :
 $$
 \begin{align*}
 \frac{n(2n-1)}{3} < \frac{(2n+1)^2}{\pi^2}\sum\limits_{k=1}^n\frac{1}{k^2} < n + \frac{n(2n-1)}{3}\\
-\frac{\pi^2}{6}\frac{2n(2n-1)}{(2n+1)^2} < \sum\limits_{k=1}^n\frac{1}{k^2} < \frac{n}{(2n+1)^2} + \frac{\pi^2}{6}\frac{2n(2n-1)}{(2n+1)^2}\\
+\frac{\pi^2}{6}\frac{2n(2n-1)}{(2n+1)^2} < \sum\limits_{k=1}^n\frac{1}{k^2} < \frac{\pi^2 n}{(2n+1)^2} + \frac{\pi^2}{6}\frac{2n(2n-1)}{(2n+1)^2}\\
 \end{align*}
 $$
 </div>
@@ -581,7 +581,7 @@ Comme : $\lim\limits_{n\to +\infty} \frac{2n(2n-1)}{(2n+1)^2} = 1$ et $\lim\limi
 {% note "**Théorème**" %}
 <div>
 $$
-\lim\limits_{n\to +\infty} \frac{1}{k^2} = \frac{\pi^2}{6}
+\lim\limits_{n\to +\infty} \sum\limits_{k=1}^n\frac{1}{k^2} = \frac{\pi^2}{6}
 $$
 </div>
 

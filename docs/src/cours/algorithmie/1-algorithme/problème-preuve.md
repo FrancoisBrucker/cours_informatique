@@ -139,9 +139,9 @@ Un programme récursif est un algorithme si quelles que soient ses entrées il 
 
 Notre programme factorielle est bien un algorithme puisque la récursion va se rapprocher strictement de sa condition d'arrêt ($n = 1$). On peut le prouver rapidement par récurrence sur $n$.
 
-1. **initialisation** de la preuve : si $n=1$, l'algorithme va se finir sans exécuter la ligne 4, il y a un nombre fini de récursions.
-2. **hypothèse de récurrence** : pour tout entier plus petit que $n-1\geq 1$, l'algorithme va avoir un nombre fini de récursions.
-3. **pour $n$** : `factorielle(n)`{.language-} va exécuter la ligne 4 (`ref f ← factorielle(n-1)`{.language-}) qui, par hypothèse de récurrence, va se terminer au bout d'un nombre fini de récursions : le programme `factorielle(n)`{.language-} va également se terminer.
+1. **initialisation** de la preuve : si $n=1$, l'algorithme va se finir sans exécuter la ligne 5, il y a un nombre fini de récursions.
+2. **hypothèse de récurrence** : pour tout entier $k$ tel que $1 \leq k \leq n-1$, l'algorithme va avoir un nombre fini de récursions.
+3. **pour $n$** : `factorielle(n)`{.language-} va exécuter la ligne 5 (`ref f ← factorielle(n-1)`{.language-}) qui, par hypothèse de récurrence, va se terminer au bout d'un nombre fini de récursions : le programme `factorielle(n)`{.language-} va également se terminer.
 
 La preuve précédente donne un moyen simple de prouver qu'un algorithme récursif va s'arrêter :
 
@@ -149,7 +149,7 @@ La preuve précédente donne un moyen simple de prouver qu'un algorithme récurs
 Tout appel récursif doit se rapprocher strictement d'un état de terminaison.
 {% endretenir %}
 
-Ceci fonctionne même s'il y a plus d'un appel récursif. On peut donc simplement écrire pour prouver la convergence :
+Ceci fonctionne même s'il y a plus d'un appel récursif.
 
 ### Correction
 
@@ -396,7 +396,7 @@ Il faut parcourir tous les éléments du tableau pour connaître la plus grande 
 
 ### 3. Voir comment on pourrait prouver l'algorithme
 
-Il faut montrer que la variable `m`{.language-} contient la valeur maximale pour tous les éléments de `t`{.language-} vus jusqu'à présent. Comme à la fin de l'algorithme on aura vu toutes les valeurs de `t`{.language-} on aura prouvé que `m`{.language-} est bien le maximum.
+Il faut montrer que la variable `m`{.language-} contient la valeur maximale pour tous les éléments de `T`{.language-} vus jusqu'à présent. Comme à la fin de l'algorithme on aura vu toutes les valeurs de `T`{.language-} on aura prouvé que `m`{.language-} est bien le maximum.
 
 ### 4. Utiliser cette idée de preuve pour créer un invariant
 
@@ -431,7 +431,7 @@ Ce qui permet d'écrire l'invariant :
 
 > **Invariant de boucle :**  à la fin d'une itération, $m$ vaut le maximum des $i+1$ premiers éléments du tableau.
 
-#### 5. Prouver l'invariant
+### 5. Prouver l'invariant
 
 Après la première itération de la boucle, comme $m$ vaut initialement le premier élément du tableau, on a que $m=T[0]$ qui est bien le maximum des $0+1=1$ premiers éléments du tableau. L'invariant est vérifié à la fin de la première itération où $i=0$.
 
@@ -444,6 +444,6 @@ On en conclut que $m'$ vaut bien le maximum du tableau sur les $i + 2$ premiers 
 
 Notre invariant est vérifié.
 
-#### 6. Prouver la correction de l'algorithme
+### 6. Prouver la correction de l'algorithme
 
 Cette partie-là est facile si on a le bon invariant. Il suffit de regarder la valeur de l'invariant à la fin de la boucle. Dans notre cas $m$ vaut le maximum de tous les éléments du tableau, c'est le maximum.

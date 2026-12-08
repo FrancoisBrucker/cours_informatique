@@ -55,7 +55,7 @@ Briques de base que toute personne créant ou codant des algorithmes devrait con
 [Calculs de complexités](./2-complexités/)
 {% endaller %}
 
-### <span id="partie-3"></span>Intermède I
+### <span id="intermède-1"></span>Intermède I
 
 {% aller %}
 [Intermède I](./intermède-1/)
@@ -75,7 +75,7 @@ Briques de base que toute personne créant ou codant des algorithmes devrait con
 
 > TBD ajouter permutations ET MPCI 2025
 
-### <span id="partie-5"></span>Intermède II
+### <span id="intermède-2"></span>Intermède II
 
 > Chaines de caractères ? On a en a déjà vu quelques uns
 > projet mélange
@@ -84,7 +84,7 @@ Briques de base que toute personne créant ou codant des algorithmes devrait con
 > pile file et listes chaînées
 
 
-### <span id="partie-3"></span>Intermède III
+### <span id="intermède-3"></span>Intermède III
 
 > TBD algo dur avec listes
 > > - col de matrices

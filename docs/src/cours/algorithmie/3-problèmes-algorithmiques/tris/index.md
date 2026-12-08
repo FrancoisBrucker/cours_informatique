@@ -10,26 +10,12 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-<!-- TBD
-
-- Séparer versions naïves + TP des méthodes optimales +  TP
-
-- voir si on ne l'a pas deja : <https://www.youtube.com/watch?v=ixXOUeBOPJw>
-ajouter le bogus sort
-
-- tri par monotonie, voir comment on peut l'améliorer en in place  et finir sur tim sort 
-
-- parler du bogus sort qui ne termine pas forcément, que en probabilité.
-- attention, pas dans le modèle : pas d'aléatoire dans l'informatique.
--->
-
-
-Étude du problème du tri et implémentation de quelques algorithmes pour _voir_ les différentes façon de trier et leurs complexités.
+Étude du problème du tri et implémentation de quelques algorithmes pour _voir_ les différentes façons de trier et leurs complexités.
 
 Les informaticiens adorent [les algorithmes de tri](https://fr.wikipedia.org/wiki/Algorithme_de_tri). Pas parce qu'ils aiment l'ordre — loin de là — mais parce qu'il existe des millions de façons différentes de trier.
 
 {% info %}
-Les algorithmes de tri que nous verrons dans cette partie nous permettrons non seulement de mettre en oeuvre tout ce que nous avons vu sur les techniques de preuves et de calcul de complexités, mais également d'apprendre de nouveaux outils, comme le master theorem.
+Les algorithmes de tri que nous verrons dans cette partie nous permettront non seulement de mettre en œuvre tout ce que nous avons vu sur les techniques de preuves et de calcul de complexités, mais également d'apprendre de nouveaux outils, comme le master theorem.
 {% endinfo %}
 
 Commençons par définir le problème :
@@ -58,9 +44,20 @@ Pouvoir vérifier qu'une solution à un problème en est vraiment une est un poi
 [Complexité du problème](./complexité-problème)
 {% endaller %}
 
-## <span id="tris-simples"></span>Algorithmes Tris simples
+## <span id="tris-simples"></span>Algorithmes de tri simples
 
-Deux Algorithmes simples pour trier un tableau.
+Deux algorithmes simples pour trier un tableau.
+
+<!-- TBD
+
+- Séparer versions naïves + TP des méthodes optimales +  TP
+
+
+- tri par monotonie, voir comment on peut l'améliorer en in place  et finir sur tim sort 
+
+- parler du bogus sort qui ne termine pas forcément, que en probabilité.
+- attention, pas dans le modèle : pas d'aléatoire dans l'informatique.
+-->
 
 ### Tri par sélection
 
@@ -88,12 +85,12 @@ Son implémentation va nécessiter d'utiliser une nouvelle technique, le placeme
 [Le tri à bulles](https://fr.wikipedia.org/wiki/Tri_%C3%A0_bulles)
 {% endlien %}
 
-Le tri à bulles est très aimé des étudiants mais inefficace. Son procédé est similaire au tri par sélection dans le sen où au bout de la $i$ème itération les $i$ plus grandes valeurs du tableaux sont à leur place. C'est un tri **in place**. Pour obtenir cela il va procédé par une série d'inversions :
+Le tri à bulles est très aimé des étudiants mais inefficace. Son procédé est similaire au tri par sélection dans le sens où au bout de la $i$ème itération les $i$ plus grandes valeurs du tableau sont à leur place. C'est un tri **in place**. Pour obtenir cela il va procéder par une série d'inversions :
 
 <span id="algorithme-tr-bulles-naif"></span>
 
 ```pseudocode
-algorithme bulles_naif(T) → ∅:
+algorithme bulles_naif(T: []int) → ∅:
     répéter T.longueur -1 fois:  # boucle principale
         pour chaque i de [0 .. T.longueur -1[:  # boucle intérieure
             si T[i] > T[i+1]:
@@ -101,7 +98,7 @@ algorithme bulles_naif(T) → ∅:
 ```
 
 {% exercice %}
-Montrez au'au bout de la première itération, la plus grande valeur de $T$ est à la dernière place de $T$.
+Montrez qu'au bout de la première itération, la plus grande valeur de $T$ est à la dernière place de $T$.
 {% endexercice %}
 {% details "corrigé" %}
 
@@ -118,43 +115,43 @@ Montrez l'invariant de boucle suivant :
 {% endexercice %}
 {% details "corrigé" %}
 
-La preuve de l'exercice précédent permet d'initialiser la preuve par récurrence. Si on suppose qu'au bout de $k-1$ itérations les $k-1$ plus grandes valeurs de $T$ sont triés et aux $k-1$ dernières places de $T$.
+La preuve de l'exercice précédent permet d'initialiser la preuve par récurrence. Si on suppose qu'au bout de $k-1$ itérations les $k-1$ plus grandes valeurs de $T$ sont triées et aux $k-1$ dernières places de $T$.
 
-Lors de la $k$ème itération, il arrivera une itération de la boucle intérieure telle que $T[i]$ vaut la $k-1$ plus grande valeur de $T$. On ne pourra ensuite avoir $T[i] < T[i+1]$ que si l'on a $i\geq T.\mbox{\small longueur} - k$. La valeur $T[i]$ est ensuite _emmenée_ à la $k$ème dernière place de $T$ par la boucle intérieure.
+Lors de la $k$ème itération, il arrivera une itération de la boucle intérieure telle que $T[i]$ vaut la $k$-ème plus grande valeur de $T$. On ne pourra ensuite avoir $T[i] < T[i+1]$ que si l'on a $i\geq T.\mbox{\small longueur} - k$. La valeur $T[i]$ est ensuite _emmenée_ à la $k$ème dernière place de $T$ par la boucle intérieure.
 
 {% enddetails %}
 {% exercice %}
 En déduire que l'algorithme du tri à bulles est un tri
 {% endexercice %}
 {% details "corrigé" %}
-En utilisant l'invariant, au bout des $T.\mbox{\small longueur} -1$ itérations de la boucle principale les $T.\mbox{\small longueur} -1$ plus grandes valeurs de $T$ sont triées aux $T.\mbox{\small longueur} -1$ dernières places de $T$. La plus petite valeur de $T$ est donc aussi en premières place et le tableau $T$ est trié.
+En utilisant l'invariant, au bout des $T.\mbox{\small longueur} -1$ itérations de la boucle principale les $T.\mbox{\small longueur} -1$ plus grandes valeurs de $T$ sont triées aux $T.\mbox{\small longueur} -1$ dernières places de $T$. La plus petite valeur de $T$ est donc aussi en première place et le tableau $T$ est trié.
 {% enddetails %}
 
-La complexité maximale et minimale de l'algorithme précédent est en $\mathcal{O}(T.\mbox{\small longueur}^2)$.
+Les complexités maximale et minimale de l'algorithme précédent sont en $\Theta(T.\mbox{\small longueur}^2)$.
 
 {% exercice %}
 Proposez une amélioration de l'algorithme du tri à bulles pour que sa complexité minimale soit en $\mathcal{O}(T.\mbox{\small longueur})$.
 {% endexercice %}
 {% details "corrigé" %}
 
-Pour que la complexité minimale soit en $\mathcal{O}(T.\mbox{\small longueur})$ il faut que l'on ne fasse au mieux qu'un nombre constant de fois la boucle intérieure dans le meilleur des cas, qui semble ici le cas où le tableau est déjà trié puisqu'on a pas besoin de fire remonter des valeurs.
+Pour que la complexité minimale soit en $\mathcal{O}(T.\mbox{\small longueur})$ il faut que l'on ne fasse au mieux qu'un nombre constant de fois la boucle intérieure dans le meilleur des cas, qui semble ici le cas où le tableau est déjà trié puisqu'on n'a pas besoin de faire remonter des valeurs.
 
-Ceci est possible car un tableau est trié si et seulement si $T[i] \leq T[i+1]$ pour tout $0\leq i < T.\mbox{\small longueur}$ (on utilisé ceci pour [le problème de la reconnaissance](./reconnaissance)), c'est a dire que le tableau est trié si le test de la boucle intérieure a toujours été faux !
+Ceci est possible car un tableau est trié si et seulement si $T[i] \leq T[i+1]$ pour tout $0\leq i < T.\mbox{\small longueur} - 1$ (on a utilisé ceci pour [le problème de la reconnaissance](./reconnaissance)), c'est-à-dire que le tableau est trié si le test de la boucle intérieure a toujours été faux !
 
 On obtient alors l'algorithme suivant :
 
 <span id="algorithme-tr-bulles"></span>
 
 ```pseudocode
-algorithme bulles_naif(T) → ∅:
+algorithme bulles(T: []int) → ∅:
     ref trié bool
 
     répéter T.longueur -1 fois:  # boucle principale
-        trié ← Faux
+        trié ← Vrai
         pour chaque i de [0 .. T.longueur -1[:  # boucle intérieure
             si T[i] > T[i+1]:
                 T[i], T[i+1] ← T[i+1], T[i]
-                trié ← Vrai
+                trié ← Faux
         si trié:
             rendre ∅
 ```
@@ -174,9 +171,9 @@ Finissons cette partie par une bizarrerie algorithmique comme on les aime.
 
 {% endinfo %}
 
-Vous allez voir quelques variantes surprenante de tris simple.
+Vous allez voir quelques variantes surprenantes de tris simples.
 
-Commençons par un petit échauffement. Sélection est identique à l'algorithme ci-dessous :
+Commençons par un petit échauffement. Le tri par sélection est équivalent à l'algorithme ci-dessous :
 
 ```pseudocode/
 algorithme sélection(T: []int) → ∅:
@@ -190,7 +187,7 @@ algorithme sélection(T: []int) → ∅:
 Pourquoi ?
 {% endexercice %}
 {% details "corrigé" %}
-A chaque fois qu'un nombre `T[j]`{.language-} strictement plus petit que `T[i]`{.language-} est trouvé pour un $j > i$, on échange les deux valeurs. A la fin de l'itération la plus petite valeur de `T[i:]`{.language-} est placé en position `T[i]`{.language-}.
+À chaque fois qu'un nombre `T[j]`{.language-} strictement plus petit que `T[i]`{.language-} est trouvé pour un $j > i$, on échange les deux valeurs. À la fin de l'itération la plus petite valeur de `T[i:]`{.language-} est placée en position `T[i]`{.language-}.
 
 L'invariant de la boucle 2-5 est donc identique à celui de l'algorithme par sélection que nous avons prouvé pour le précédent algorithme.
 {% enddetails %}
@@ -223,7 +220,7 @@ On note le tableau chaque fin de boucle 2-5 :
 
 {% enddetails %}
 
-Comme vous l'avez remarqué, l'algorithme suivant trie aussi, mais dans le sens opposé.
+Comme vous l'avez remarqué, cet algorithme trie aussi, mais dans le sens opposé.
 
 {% exercice %}
 Pourquoi ?
@@ -232,16 +229,16 @@ Pourquoi ?
 
 La première boucle 2-5 (pour i=0) fait comme le tri par sélection : elle place la plus petite valeur en tête de tableau.
 
-A partir de la seconde boucle, on peut montrer que chaque boucle va trier les i+1 premiers éléments du tableau par ordre décroissant. Il se comporte comme le tri par insertion, adaptons son invariant de boucle à cet algorithme.
+À partir de la seconde boucle, on peut montrer que chaque boucle va trier les i+1 premiers éléments du tableau par ordre décroissant. Il se comporte comme le tri par insertion, adaptons son invariant de boucle à cet algorithme.
 
 Par récurrence, on suppose vrai à la fin de l'itération $i$. Au début de l'itération $i+1$, les éléments de 0 à i sont triés par ordre décroissant avec la plus petite valeur du tableau à la position $i$, lorsque j va progresser, il va commencer par placer $T[i+1]$ dans sa position dans le tableau (le plus petit indice i' tel que $T[i'] < T[i+1]$), puis placer l'indice échangé à sa nouvelle place et ainsi de suite jusqu'à placer la plus petite valeur du tableau en position $i+1$.
 
 {% enddetails %}
 
-Et terminons cette partie en montrant que cette dernière itération est bien un algorithme de tri nommé **_tri par permutation_** :
+Et terminons cette partie en montrant que cette dernière variante est bien un algorithme de tri nommé **_tri par permutation_** :
 
 ```pseudocode/
-algorithme sélection_opposé(T: []int) → ∅:
+algorithme tri_permutation(T: []int) → ∅:
     pour chaque i de [0 .. T.longueur[:
         pour chaque j de [0 .. T.longueur[:
             si T[i] < T[j]:
@@ -255,7 +252,7 @@ Pourquoi ?
 
 C'est exactement la même preuve que précédemment en remarquant qu'à la fin de la première boucle 2-5 (pour i=0) l'algorithme place la plus grande valeur en tête de tableau.
 
-A partir de la seconde boucle, chaque boucle va trier les i+1 premiers éléments du tableau par ordre croissant.
+À partir de la seconde boucle, chaque boucle va trier les i+1 premiers éléments du tableau par ordre croissant.
 
 {% enddetails %}
 
@@ -263,7 +260,7 @@ A partir de la seconde boucle, chaque boucle va trier les i+1 premiers élément
 
 ### Tri fusion
 
-Le tri fusion utilise une technique de création d'algorithme classique nommée _diviser pour régner_ et nous utiliserons le très utile master Theorem pour en calculer la complexité.
+Le tri fusion utilise une technique de création d'algorithme classique nommée _diviser pour régner_ et nous utiliserons le très utile _master theorem_ pour en calculer la complexité.
 
 {% aller %}
 [Algorithme du tri fusion](./algorithme-fusion)
@@ -280,13 +277,13 @@ T.sort()
 print(T)
 ```
 
-Ce tri est **in place** et est un mix entre le tri fusion et le tri par insertion. C'est un tri très efficace puisque :
+Ce tri modifie directement la liste (la méthode `sort`{.language-} ne rend rien) mais n'est pas **in place** au sens strict puisqu'il peut utiliser jusqu'à $n/2$ cases mémoire supplémentaires. C'est un mix entre le tri fusion et le tri par insertion. C'est un tri très efficace puisque :
 
 {% note "**Complexités du timsort**" %}
 Pour un tableau de taille $n$, [l'algorithme timsort](https://en.wikipedia.org/wiki/Timsort) a :
 
 - une complexité de $\mathcal{O}(n\ln(n))$
-- une complexité min de $\mathcal{O}(n)$ pour les tableaux (_presque_) trié
+- une complexité min de $\mathcal{O}(n)$ pour les tableaux (_presque_) triés
 - une complexité en moyenne de $\mathcal{O}(n\ln(n))$
 
 {% endnote %}

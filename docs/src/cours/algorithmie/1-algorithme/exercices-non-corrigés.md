@@ -17,7 +17,7 @@ eleventyComputed:
 
 {% faire %}
 
-Écrivez (et prouvez) un algorithme de signature `base10(int) -> []int`{.language-} rendant la forme décimale (un tableau de chiffres allant de 0 à 9) d'un entier. On doit avoir :
+Écrivez (et prouvez) un algorithme de signature `base10(int) → []int`{.language-} rendant la forme décimale (un tableau de chiffres allant de 0 à 9) d'un entier. On doit avoir :
 
 ```pseudocode
 base10(123) = [3, 2, 1]
@@ -29,7 +29,7 @@ base10(123) = [3, 2, 1]
 
 {% faire %}
 
-Écrivez (et prouvez) un algorithme de signature `étendre([]int, n) -> []int`{.language-} qui ajoute n 0 à la fin du tableau. Par exemple :
+Écrivez (et prouvez) un algorithme de signature `étendre([]int, int) → []int`{.language-} qui ajoute n 0 à la fin du tableau. Par exemple :
 
 ```pseudocode
 étendre([3, 2, 1], 4) = [3, 2, 1, 0, 0, 0, 0]
@@ -41,7 +41,7 @@ base10(123) = [3, 2, 1]
 
 {% faire %}
 
-Écrivez (et prouvez) un algorithme de signature `entier([]int) -> int`{.language-} rendant la valeur d'un entier écrit en forme décimale. On doit avoir :
+Écrivez (et prouvez) un algorithme de signature `entier([]int) → int`{.language-} rendant la valeur d'un entier écrit en forme décimale. On doit avoir :
 
 ```pseudocode
 entier([3, 2, 1]) = 123
@@ -54,7 +54,7 @@ entier([3, 2, 1]) = 123
 
 {% faire %}
 
-Écrivez (et prouvez) un algorithme permettant de calculer la somme de 2 nombres donnés sous leur forme décimale (un tableau de chiffres allant de 0 à 9). Cet algorithme devra être de signature : `somme([]int, []int) -> []int`{.language-}
+Écrivez (et prouvez) un algorithme permettant de calculer la somme de 2 nombres donnés sous leur forme décimale (un tableau de chiffres allant de 0 à 9). Cet algorithme devra être de signature : `somme([]int, []int) → []int`{.language-}
 
 {% endfaire %}
 
@@ -62,7 +62,7 @@ entier([3, 2, 1]) = 123
 
 {% faire %}
 
-Écrivez un algorithme permettant de calculer la soustraction de 2 nombres donnés sous leur forme décimale (un tableau de chiffres allant de 0 à 9). Cet algorithme devra être de signature : `soustraction(n: []int, m: []int) -> []int`{.language-} et tel que `soustraction(n, m) = base10(|entier(n) - entier(m)|)`{.language-}
+Écrivez un algorithme permettant de calculer la soustraction de 2 nombres donnés sous leur forme décimale (un tableau de chiffres allant de 0 à 9). Cet algorithme devra être de signature : `soustraction(n: []int, m: []int) → []int`{.language-} et tel que `soustraction(n, m) = base10(|entier(n) - entier(m)|)`{.language-}
 
 {% endfaire %}
 
@@ -85,11 +85,11 @@ entier([3, 2, 1]) = 123
 
 {% faire %}
 
-Si `s`{.language-} est une chaîne de caractères uniquement formée de parenthèses ouvrantes et fermantes, écrivez un algorithme de signature `couple(s: str, i: int) -> int`{.language-} qui rend l'index de la parenthèse associée à celle d'indice `i`{.language-} ou -1 si elle n'existe pas (et `s`{.language-} n'est pas un bon parenthésage). Par exemple :
+Si `s`{.language-} est une chaîne de caractères uniquement formée de parenthèses ouvrantes et fermantes, écrivez un algorithme de signature `couple(s: str, i: int) → int`{.language-} qui rend l'index de la parenthèse associée à celle d'indice `i`{.language-} ou -1 si elle n'existe pas (et `s`{.language-} n'est pas un bon parenthésage). Par exemple :
 
-- `parenthèses("(())()", 0) = 3`{.language-}
-- `parenthèses("(())()(", 5) = 4`{.language-}
-- `parenthèses("()))", 2) = -1`{.language-}
+- `couple("(())()", 0) = 3`{.language-}
+- `couple("(())()(", 5) = 4`{.language-}
+- `couple("()))", 2) = -1`{.language-}
 
 {% endfaire %}
 
@@ -112,8 +112,8 @@ Même question que précédemment mais la chaîne de caractères contient des cr
 Vous pourrez créer un algorithme récursif qui utilise le fait que si les chaînes `s1`{.language-} et `s2`{.language-} sont des parenthésages corrects alors :
 
 - la chaîne  `s1 + s2`{.language-} est un parenthésage correct.
-- la chaîne  `s = "(" + s1 + ")" + s3`{.language-} est un parenthésage correct.
-- la chaîne  `s = "[" + s1 + "]" + s3`{.language-} est un parenthésage correct.
+- la chaîne  `s = "(" + s1 + ")" + s2`{.language-} est un parenthésage correct.
+- la chaîne  `s = "[" + s1 + "]" + s2`{.language-} est un parenthésage correct.
 
 {% endinfo %}
 
@@ -161,6 +161,6 @@ On pourra supposer que la fonction puissance $x^n$ existe pour tout réel $x$ et
 - **paramètres d'entrée** :
   1. une liste de réels $[a_0, \dots, a_n]$
   2. une liste de réels $[b_0, \dots, b_m]$
-- **sortie** (on suppose):
+- **sortie** :
   - une liste $[c_0, \dots, c_{m+n}]$ telle que $c_k = \sum_{i+j=k}a_ib_j$ pour tout $0\leq k \leq m+n$
 {% endfaire %}

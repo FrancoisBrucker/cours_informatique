@@ -13,7 +13,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-On vérifie expérimentalement que nos calculs théoriques sont validés expérimentalement. On codera et testera nos algorithmes, donc vérifiez que vous avez les prérequis.
+On vérifie ici expérimentalement nos calculs théoriques. On codera et testera nos algorithmes, donc vérifiez que vous avez les prérequis.
 
 ## Mise en place
 
@@ -41,13 +41,13 @@ On va utiliser les méthodes d'écriture de code déjà vues. Pour une piqûre d
 
 - on vérifie que python est OK avec le terminal et avec vscode
 - on vérifie que le linter est actif dans vscode
-- on vérifie que les tests fonctionnent (en créant un test bidon dans `tests_exponentiation.py`{.fichier} et en vérifiant que `pytest` et vscode le trouvent)
+- on vérifie que les tests fonctionnent (en créant un test bidon dans `test_exponentiation.py`{.fichier} et en vérifiant que `pytest` et vscode le trouvent)
 
 {% endfaire %}
 
 ## Le code
 
-### Algorithme naif
+### Algorithme naïf
 
 {% faire %}
 
@@ -66,9 +66,9 @@ Pour les tests, on utilisera les règles suivantes :
 
 Organisation des tests :
 
-- un fichier de test par fichier de code. Chaque fichier de test sea nommé : `test_[nom du fichier de code].py`{.fichier} où _[nom du fichier de code]_ sera le nom du fichier (ne mettez pas les _[]_)
+- un fichier de test par fichier de code. Chaque fichier de test sera nommé : `test_[nom du fichier de code].py`{.fichier} où _[nom du fichier de code]_ sera le nom du fichier (ne mettez pas les _[]_)
 - chaque test sera nommé en 3 parties : `test_[nom de la fonction_testée]_[ce que l'on teste]`{.language-} où `[nom de la fonction_testée]`{.language-} est le nom de la fonction testée (ne mettez pas les `[]`) et `[ce que l'on teste]`{.language-} une description succincte (en 1 ou 2 mots max) de ce que l'on teste.
-- un test doit tester **une unique chose**. On peut se permettre d'avoir plusieurs `assert`{.language-} par fonction de test du moment que ce qu'on test peut être qualifié par un nom précis (la partie `[ce que l'on teste]`{.language-} du nom de la fonction de test)
+- un test doit tester **une unique chose**. On peut se permettre d'avoir plusieurs `assert`{.language-} par fonction de test du moment que ce qu'on teste peut être qualifié par un nom précis (la partie `[ce que l'on teste]`{.language-} du nom de la fonction de test)
 
 {% endretenir %}
 
@@ -76,9 +76,9 @@ Terminons cette partie en utilisant le débogueur :
 
 {% faire %}
 
-Dans le programme principal, calculez l'exponentiation d'un entier par un autre (ces entiers pourront être issus de deux variables ou demandées à l'utilisateur), puis rendez la.
+Dans le programme principal, calculez l'exponentiation d'un entier par un autre (ces entiers pourront être issus de deux variables ou demandés à l'utilisateur), puis affichez le résultat.
 
-En utilisant le débogueur, vérifiez l'invariant de boucle (pour pourrez utiliser un espion et un log breakpoint).
+En utilisant le débogueur, vérifiez l'invariant de boucle (vous pourrez utiliser un espion et un log breakpoint).
 
 {% endfaire %}
 
@@ -97,9 +97,9 @@ Terminons cette partie en utilisant le débogueur :
 
 {% faire %}
 
-Dans le programme principal, calculez l'exponentiation d'un entier par un autre (ces entiers pourront être issue de variables ou demandés à l'utilisateur), puis rendez la issue du calcul rapide.
+Dans le programme principal, calculez l'exponentiation d'un entier par un autre (ces entiers pourront être issus de variables ou demandés à l'utilisateur), puis affichez le résultat du calcul rapide.
 
-En utilisant le débogueur, vérifiez que l'invariant de boucle est vérifié (pour pourrez utiliser un espion et un log breakpoint).
+En utilisant le débogueur, vérifiez que l'invariant de boucle est vérifié (vous pourrez utiliser un espion et un log breakpoint).
 
 {% endfaire %}
 
@@ -107,7 +107,7 @@ En utilisant le débogueur, vérifiez que l'invariant de boucle est vérifié (p
 
 {% faire %}
 
-Créer un programme principal (dans le fichier `main.py`{.fichier}) qui demande à l'utilisateur un exposant $n$. Ce programme donne ensuite résultat et le temps mis (utilisez le chronomètre [`time.perf_counter_ns`{.language-}](https://docs.python.org/fr/3.15/library/time.html#time.perf_counter_ns) pour mesurer le temps avant et après exécution du code) pour exécuter $3^n$ avec l'algorithme naïf et avec l'algorithme rapide.
+Créer un programme principal (dans le fichier `main.py`{.fichier}) qui demande à l'utilisateur un exposant $n$. Ce programme donne ensuite le résultat et le temps mis (utilisez le chronomètre [`time.perf_counter_ns`{.language-}](https://docs.python.org/fr/3.15/library/time.html#time.perf_counter_ns) pour mesurer le temps avant et après exécution du code) pour exécuter $3^n$ avec l'algorithme naïf et avec l'algorithme rapide.
 
 {% endfaire %}
 
@@ -144,21 +144,18 @@ On peut maintenant représenter les courbes de complexité :
 {% faire %}
 Dans le fichier `main_temps.py`{.fichier}, procédez comme dans le cours pour afficher la courbe de complexité de l'algorithme naïf (faites 10 mesures).
 {% endfaire %}
-{% info %}
-Je trouve `N_max = 6553`{.language-} sur mon ordinateur.
-{% endinfo %}
 
-La courbe devrait être linéaire alors qu'elle ne l'est pas. [On a déjà vu ce phénomène](../../../2-complexités/projet-complexité-code/#nombres-gigantesques), corrigeons le :
+La courbe devrait être linéaire alors qu'elle ne l'est pas. [On a déjà vu ce phénomène](../../../2-complexités/projet-complexité-code/#nombres-gigantesques), corrigeons-le :
 
 {% faire %}
 
-Dans le fichier `exponentiation.py`{.fichier}, commentez la ligne effectuant la multiplication et refaite le graphique.
+Dans le fichier `exponentiation.py`{.fichier}, commentez la ligne effectuant la multiplication et refaites le graphique.
 {% endfaire %}
 
-Comme les multiplication de nombres gigantesques seront aussi effectués par l'exponentiation rapide et que l'on veut que notre algorithme calcule bien ce qu'il doit faire :
+Comme les multiplications de nombres gigantesques seront aussi effectuées par l'exponentiation rapide et que l'on veut que notre algorithme calcule bien ce qu'il doit faire :
 
 {% faire %}
- Dé-commentez la ligne effectuant la multiplication et assurez vous que les tests passent.
+ Décommentez la ligne effectuant la multiplication et assurez-vous que les tests passent.
 {% endfaire %}
 
 On peut maintenant voir le temps mis pour l'exponentiation rapide :
@@ -167,18 +164,18 @@ On peut maintenant voir le temps mis pour l'exponentiation rapide :
 En gardant le `N_max`{.language-} déterminé en utilisant l'algorithme naïf, procédez comme dans le cours pour afficher la courbe de complexité de l'exponentiation indienne  (faites 10 mesures).
 {% endfaire %}
 
-Maintenant que l'on a les deux graphiques séparé, on peut rassembler les deux graphiques :
+Maintenant que l'on a les deux graphiques séparés, on peut rassembler les deux graphiques :
 
 
 {% faire %}
 Mettez les mesures pour l'algorithme naïf et rapide sur le même graphique 
 {% endfaire %}
 
-Le temps mis par l'exponentiation rapide est très inférieur à celui effectué par l'algorithme d'exponentiation naif, on ne le voit pratiquement pas (la courbe semble toute plate).
+Le temps mis par l'exponentiation rapide est très inférieur à celui effectué par l'algorithme d'exponentiation naïf, on ne le voit pratiquement pas (la courbe semble toute plate).
 
 {% faire %}
-Utilisez le code de [ce lien](https://matplotlib.org/stable/gallery/spines/multiple_yaxis_with_spines.html#multiple-yaxis-with-spines) pour utiliser `ax.twinx`{.language-} qui permet de partager l'axe des abscisse en ayant deux axes des ordonnées et permettre de voir les 2 courbes,chacune ayant son axe des ordonnées.
+Utilisez le code de [ce lien](https://matplotlib.org/stable/gallery/spines/multiple_yaxis_with_spines.html#multiple-yaxis-with-spines) pour utiliser `ax.twinx`{.language-} qui permet de partager l'axe des abscisses en ayant deux axes des ordonnées et permettre de voir les 2 courbes, chacune ayant son axe des ordonnées.
 
-Vous pourrez également changer la couleur d'un des dessins en ajoutant le paramètre `color="orange"`{.language-} d'un des 2 plot par pour dessiner en orange.
+Vous pourrez également changer la couleur d'un des dessins en ajoutant le paramètre `color="orange"`{.language-} à l'un des 2 `plot`{.language-} pour le dessiner en orange.
 
 {% endfaire %}

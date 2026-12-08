@@ -66,14 +66,14 @@ tant que i ≤ 9:
   i ← i + 1
 ```
 
-Qui est de complexité : $2+1+10(1+1+1) + 9(2+4) = 33 + 9 \cdot 6 = 87$ ce qui semble énorme !
+Qui est de complexité : $3 + 9 \cdot 4 + 8 \cdot (2+4) = 87$ (3 instructions pour la première ligne, 9 tests de la boucle à 4 instructions et 8 itérations du bloc à 2 + 4 instructions) ce qui semble énorme !
 
 
 ## Dépend du code/pseudo-code
 
 En écrivant le pseudo-code en code, par exemple en python, il n'est pas garanti du tout que les instructions basiques de mon pseudo-code seront aussi les instructions basiques de l'interpréteur.
 
-L'instruction python `x = 1`{.language-} en python prendra certainement plus que les 2 instructions élémentaires du pseudo-code `x ← 1`{.language-} : l'interpréteur python (il lui faut d'abord créer un objet de type entier, la variable puis les lier) et cela prendra encore plus d'instructions basiques au processeur pour réaliser tout ça. Ah oui, et ça dépend du processeur : un processeur ARM (comme sur les mac) prendra plus d'instructions qu'un processeur INTEL (sur les PC). Sans parler du fait que chaque instruction basique pour un processeur peut prendre plusieurs cycles processeur et que ce n'est pas constant, même pour une instruction donnée (à cause des prédictions).
+L'instruction python `x = 1`{.language-} prendra certainement plus que les 2 instructions élémentaires du pseudo-code `x ← 1`{.language-} : l'interpréteur python (il lui faut d'abord créer un objet de type entier, la variable puis les lier) et cela prendra encore plus d'instructions basiques au processeur pour réaliser tout ça. Ah oui, et ça dépend du processeur : un processeur ARM (comme sur les mac récents) n'a pas le même jeu d'instructions qu'un processeur Intel (sur la plupart des PC). Sans parler du fait que chaque instruction basique pour un processeur peut prendre plusieurs cycles processeur et que ce n'est pas constant, même pour une instruction donnée (à cause des prédictions).
 
 
 ## Beaucoup de calculs pour pas grand-chose
@@ -94,9 +94,9 @@ tant que i ≤ n:
 
 Et reprenons les calculs :
 
-- 1er code, méthode de calcul 1. La complexité devient : $2+ 3\cdot n$
-- 1er code, méthode de calcul 2. La complexité devient : $2 + 6 \cdot n$
-- 2e code. La complexité devient : $6 + 9n$
+- 1er code, méthode de calcul 1. La complexité devient : $2+ 3\cdot (n-1) = 3n - 1$
+- 1er code, méthode de calcul 2. La complexité devient : $2 + 6 \cdot (n-1) = 6n - 4$
+- 2e code. La complexité devient : $3 + 4n + 6 \cdot (n-1) = 10n - 3$
 
 Ces trois codes sont de complexité linéaire en la taille du tableau ce qui suffit largement en algorithmie où c'est l'évolution de la complexité par rapport à la taille des données qui nous intéresse.
 

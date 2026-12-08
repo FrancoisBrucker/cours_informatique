@@ -73,7 +73,7 @@ tant que i ≤ 10000:
 Chaque ligne va prendre :
 
 - 3 instructions pour la première ligne : création de variable, de la chaîne et son affectation
-- 3 instructions pour la deuxième ligne : création de variable, de la chaîne et son affectation
+- 3 instructions pour la deuxième ligne : création de variable, de l'entier et son affectation
 - 4 instructions pour la troisième ligne : recherche de la variable, création de l'entier,  test et saut si nécessaire
 - 2 instructions pour la quatrième ligne : recherche de la variable et affichage
 - 4 instructions pour la cinquième ligne : recherche de la variable, création de l'entier,  addition et affectation
@@ -134,7 +134,7 @@ La plupart du temps on utilise plus que les instructions basiques comme des fonc
 Lorsque l'on calcule la complexité d'un pseudo-code utilisant des fonctions, il faut compter le nombre d'instructions de l'exécution des fonctions !
 {% endretenir %}
 
-Reprenons par exemple [le code de l'algorithme recherche](../../../1-algorithme/pseudo-code/algorithmes-fonctions/#algorithme-recherche) et comptons les instructions utilisées au cours de l'exécution du code suivant :
+Reprenons par exemple [le code de l'algorithme recherche](../../../1-algorithme/bases-théoriques/définition/#algorithme-recherche) et comptons les instructions utilisées au cours de l'exécution du code suivant :
 
 ```pseudocode/
 fonction recherche(T: []int, x: int) → bool:
@@ -145,7 +145,7 @@ fonction recherche(T: []int, x: int) → bool:
 
 ref T []int
 T ← [1, 2, 6]
-ref trouve int
+ref trouve bool
 trouve ← recherche(T, 6)
 affiche trouve
 ```
@@ -161,16 +161,16 @@ affiche trouve
    1. exécution de la fonction recherche (ligne à ligne) :
       1. exécution de la ligne 1 : affectation des paramètres
          1. trouver les objets à mettre en paramètres :
-            - pour le premier paramètre il faut trouver l'objet associé à t : 1 instruction
+            - pour le premier paramètre il faut trouver l'objet associé à `T`{.language-} : 1 instruction
             - pour le second paramètre, l'objet est à créer : 1 instruction
          2. affecter les paramètres aux variables de la fonction :
-            - affectation du premier paramètre à la variable locale `t`{.language-} : 1 instruction
+            - affectation du premier paramètre à la variable locale `T`{.language-} : 1 instruction
             - affectation du second paramètre à la variable locale `x`{.language-} : 1 instruction
       2. exécution de la ligne 2 (3 fois)
          1. uniquement la première fois : on crée la variable `e`{.language-} ; 1 instruction
          2. les 3 fois : trouver l'objet du tableau puis l'affecter à `e`{.language-} ; $2$ instructions 
       3. exécution de la ligne 3 (3 fois) : un test
-         - on trouve les objets associés à `t`{.language-} et `e`{.language-} : 2 instructions
+         - on trouve les objets associés à `x`{.language-} et `e`{.language-} : 2 instructions
          - on teste l'égalité : 1 instruction
          - on fait le `si`{.language-} : 1 instruction
       4. exécution de la ligne 4 (1 fois) : on arrive à cette ligne à la troisième itération : 2 instructions (une pour créer le booléen, l'autre pour le rendre)
@@ -179,12 +179,12 @@ affiche trouve
    - 1 instruction pour trouver l'objet à afficher
    - 1 instruction pour l'afficher
 
-Au total on a eu besoin de $1+10+1+\underbracket{(4 + 1 + 3 \cdot (4+4) + 2)}_{\mbox{recherche(t, 6)}} + 1 + 2$
-instructions c'est-à-dire $46$ instructions.
+Au total on a eu besoin de $1+10+1+\underbracket{(4 + 1 + 3 \cdot (2+4) + 2)}_{\mbox{recherche(T, 6)}} + 1 + 2$
+instructions c'est-à-dire $40$ instructions.
 
 ## Complexité d'un algorithme
 
-Le pseudo-code suivant, qui calcule la dixième valeur de la suite de Fibonacci a une complexité $C = 159$ :
+Le pseudo-code suivant, qui calcule la dixième valeur de la suite de Fibonacci a une complexité $C = 160$ :
 
 ```pseudocode/
 ref F []int
@@ -238,7 +238,7 @@ Comme la ligne 7 est exécutée 9 fois et les lignes 8 et 9 sont exécutées 8 f
 
 <div>
 $$
-1+10+2+2+0+2 + 9 \cdot 4 + 8\cdot(9 + 4) + 0 + 2 =  159
+1+10+2+2+0+3 + 9 \cdot 4 + 8\cdot(9 + 4) + 0 + 2 =  160
 $$
 </div>
 
@@ -269,8 +269,8 @@ Le nombre de fois où l'on rentre dans la boucle va dépendre de l'entrée $n$ e
 <div>
 $$
 \begin{align}
-    C(n) &= 1+n+2+2+0+2 + (n-2 + 1) \cdot 4 +  (n-2)\cdot(9 + 4) + 0 + 2 \\
-         &= 18\cdot n - 21
+    C(n) &= 1+n+2+2+0+3 + (n-2 + 1) \cdot 4 +  (n-2)\cdot(9 + 4) + 0 + 2 \\
+         &= 18\cdot n - 20
 \end{align}
 $$
 </div>
@@ -285,7 +285,7 @@ algorithme recherche(T: []int, x: int) → bool:
     rendre Faux
 ```
 
-La complexité de cet algorithme va dépendre de l'endroit où se trouve la valeur dans le tableau. Si l'on utilise la longueur $n$ du tableau comme paramètre de complexité, sa complexité ira de 11 lorsque la valeur est le premier élément du tableau (les deux affectations des paramètres `T`{.language-} et `x`{.language-} ; la création de `e`{.language-} ; trouver `t[0]`{.language-} puis l'affecter à `e`{.language-} ; deux lectures, une opération booléenne et un test ; une création d'objet puis un retour) à $6\cdot n + 5$ si la valeur n'est pas dans le tableau (les deux affectations des paramètres ; la création de `e`{.language-} ; $2n$ instructions de l'affectation de la boucle `pour chaque`{.language-} ; $2n$ lectures, $n$ opérations booléennes et $n$ tests ; une création d'objet puis un retour). La complexité de l'algorithme est alors $C(i) = 6i + 5$ où $i$ est la position de la valeur dans le tableau.
+La complexité de cet algorithme va dépendre de l'endroit où se trouve la valeur dans le tableau. Si l'on utilise la longueur $n$ du tableau comme paramètre de complexité, sa complexité ira de 11 lorsque la valeur est le premier élément du tableau (les deux affectations des paramètres `T`{.language-} et `x`{.language-} ; la création de `e`{.language-} ; trouver `T[0]`{.language-} puis l'affecter à `e`{.language-} ; deux lectures, une opération booléenne et un test ; une création d'objet puis un retour) à $6\cdot n + 5$ si la valeur n'est pas dans le tableau (les deux affectations des paramètres ; la création de `e`{.language-} ; $2n$ instructions de l'affectation de la boucle `pour chaque`{.language-} ; $2n$ lectures, $n$ opérations booléennes et $n$ tests ; une création d'objet puis un retour). La complexité de l'algorithme est alors $C(i) = 6i + 5$ où $i$ est la position de la valeur dans le tableau.
 
 Lorsque l'on utilise un algorithme on n'a jamais beaucoup de connaissances _a priori_ sur ses entrées. Pour l'algorithme `rechercher`{.language-} on sait que l'on a un tableau et un entier en paramètres mais pas la nature des entiers contenus dans le tableau. Avoir une complexité qui dépend des valeurs contenues dans le tableau est donc inutile en pratique. Il est plus intéressant de connaître la complexité de l'algorithme pour un tableau d'une longueur donnée.
 
@@ -321,7 +321,7 @@ En prenant en compte les connaissances minimales que l'on a sur les entrées d'u
 
 En utilisant la définition ci-dessus, la complexité de l'algorithme `recherche`{.language-} vaut $6N+5$, en utilisant la longueur du tableau passé en entrée comme paramètre : pour tout tableau de longueur $N$ passé en paramètre, la complexité maximale est de $6N+5$ instructions.
 
-Lorsque les données sont de taille fixe, on ne peut pas utiliser la taille prise par les données comme paramètre. C'est le cas de la fonction `fibonacci(n)`{.language-}, puisque pour nous la taille de stockage d'un entier sera toujours de 1. On peut alors souvent utiliser la valeur elle-même des données comme paramètre, ce qui donne : pour des données de valeur $n$ la complexité de l'algorithme est de $18n - 21$.
+Lorsque les données sont de taille fixe, on ne peut pas utiliser la taille prise par les données comme paramètre. C'est le cas de la fonction `fibonacci(n)`{.language-}, puisque pour nous la taille de stockage d'un entier sera toujours de 1. On peut alors souvent utiliser la valeur elle-même des données comme paramètre, ce qui donne : pour des données de valeur $n$ la complexité de l'algorithme est de $18n - 20$.
 
 Il n'y a pas de règle immuable dans le choix des connaissances que l'on s'accorde sur les paramètres, mais ne vous inquiétez pas, cela ressortira immédiatement du calcul. En revanche, comme la nature du paramètre peut changer :
 
@@ -340,7 +340,7 @@ Lorsque l'on parle de complexité d'un algorithme ce sera toujours en utilisant 
 
 ## Complexité min
 
-Lorsqu'à paramètre fixé le nombre d'instructions varie selon les paramètres utilisés (l'algorithme `recherche`{.language-} par exemple), la complexité prend le maximum ($6N+5$ où $N$ est la taille du tableau en entrée pour l'algorithme `recherche`{.language-}) mais il peut être utile de connaître le minimum ($10$ pour l'algorithme `recherche`{.language-}, indépendant de la taille du tableau en entrée) pour voir la variation de ce nombre en fonction des entrées.
+Lorsqu'à paramètre fixé le nombre d'instructions varie selon les paramètres utilisés (l'algorithme `recherche`{.language-} par exemple), la complexité prend le maximum ($6N+5$ où $N$ est la taille du tableau en entrée pour l'algorithme `recherche`{.language-}) mais il peut être utile de connaître le minimum ($11$ pour l'algorithme `recherche`{.language-}, indépendant de la taille du tableau en entrée) pour voir la variation de ce nombre en fonction des entrées.
 
 {% definition %}
 
@@ -378,14 +378,14 @@ On **ne compte pas** dans ce calcul la taille nécessaire pour stocker les diff�
 
 Par exemple notre fonction `fibonacci(n)`{.language-} nécessite $n+2$ cases mémoires, en plus de ses paramètres, pour fonctionner :
 
-- 1 case mémoire pour le stockage du paramètre $n$
+- 1 case mémoire pour la variable $F$
 - $n$ cases pour le tableau
 - 1 case pour le stockage de l'entier $i$
 
 Comparez avec l'algorithme suivant qui calcule aussi le $n$ème élément de la suite de Fibonacci :
 
 ```pseudocode/
-algorithme fibonacci_sobre(n):
+algorithme fibonacci_sobre(n: int) → int:
   ref a ← 1
   ref b ← 1
   ref c int
@@ -421,7 +421,7 @@ Chaque affectation d'une variable prend une instruction.
 On peut même avoir un encadrement plus précis :
 
 {% note "**Proposition**" %}
-Soit `A(p: []bit) → []bit`{.language} un algorithme ne manipulant en interne que des `[]bit`{.language}. Si sa complexité est en $C(N)$ avec $N$ la longueur de son paramètre et $S(N)$ sa complexité spatiale, on a l'encadrement :
+Soit `A(p: []bit) → []bit`{.language-} un algorithme ne manipulant en interne que des `[]bit`{.language-}. Si sa complexité est en $C(N)$ avec $N$ la longueur de son paramètre et $S(N)$ sa complexité spatiale, on a l'encadrement :
 
 <div>
 $$
@@ -439,4 +439,4 @@ Si une même ligne est exécutée deux fois avec la même affectation des variab
 
 {% enddetails %}
 
-La proposition précédente est très générale puisqu'[on a vu](../../../1-algorithme/bases-théoriques/définition/#manipuler-01) que tout algorithme peut être écrit comme n'utilisant que des `[]bit`{.language}.
+La proposition précédente est très générale puisqu'[on a vu](../../../1-algorithme/bases-théoriques/définition/#manipuler-01) que tout algorithme peut être écrit comme n'utilisant que des `[]bit`{.language-}.

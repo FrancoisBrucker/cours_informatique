@@ -12,13 +12,13 @@ eleventyComputed:
 
 Les trois exercices sont des variations d'algorithme cherchant un élément particulier dans un tableau. Ils sont fondamentaux pour le calcul de complexités, en particulier la complexité en moyenne.
 
-Apprenez les car ils sont souvent utilisés comme briques d'algorithmes plus complexes. Apprenez également les méthodes utilisés pour leurs calculs de complexité : elles vous permettront de vous en sortir pour une grande majorité des calculs que vous aurez besoin de faire.
+Apprenez-les car ils sont souvent utilisés comme briques d'algorithmes plus complexes. Apprenez également les méthodes utilisées pour leurs calculs de complexité : elles vous permettront de vous en sortir pour une grande majorité des calculs que vous aurez besoin de faire.
 
 {% attention %}
 Ces exercices sont plus durs que ceux précédemment vus et sont de difficulté croissante. Donc :
 
 1. commencez par faire et intégrer les exercices précédents,
-2. faites ces exercices, quite à regarder les solutions, et comprenez les raisonnements fait. 
+2. faites ces exercices, quitte à regarder les solutions, et comprenez les raisonnements faits.
 3. ajoutez à votre besace de techniques et méthodes de calcul de complexité les différentes astuces et outils utilisés ici.
 {% endattention %}
 
@@ -52,7 +52,7 @@ Les deux conditions précédentes montrent qu'il existe $n-1 > i^\star > 0$ le p
 
 #### On utilise une astuce
 
-Un tableau d'entier possède forcément un élément minimum. Il existe donc $i^\star$ tel que $T[i^\star] \leq T[i]$ pour tout $0 \leq i < n$. De là :
+Un tableau d'entiers possède forcément un élément minimum. Il existe donc $i^\star$ tel que $T[i^\star] \leq T[i]$ pour tout $0 \leq i < n$. De là :
 
 - soit $i^\star = 0$ et $T[i^\star] \leq T[1]$
 - soit $i^\star = n-1$ et $T[i^\star] \leq T[n-2]$
@@ -65,10 +65,10 @@ Simple et efficace, non ?
 On montre par récurrence sur la taille $n$ du tableau qu'il existe toujours un col.
 
 1. Initialisation. Si $n=2$ soit $T[0] \leq T[1]$ soit $T[0] \geq T[1]$ (ce qui est équivalent pour $n=2$ à $T[n-1] \leq T[n-2]$). Ces deux cas correspondent aux deux premières possibilités pour un col
-2. on suppose la propriété vrai pour $n \geq 2$. Et on se donne un tableau $T$ de taille $n+1$.
+2. on suppose la propriété vraie pour $n \geq 2$. Et on se donne un tableau $T$ de taille $n+1$.
 3. l'hypothèse de récurrence stipule que le tableau $T'$ constitué des $n$ premières cases de $T$ ($T'= T[:-1]$) possède un col, disons à l'indice $i^\star$. 3 cas sont possibles :
    1. $i^\star = 0$ et $T'[0] \leq T'[1]$ ce qui implique $T[0] \leq T[1]$ : $i^\star$ est aussi un col pour $T$
-   2. $0 < i^\star < n-1$ et $T'[i^\star] \leq \min(T'[i-1], T'[i+1])$ ce qui implique $T[i^\star] \leq \min(T[i^\star-1], T[i^\star+1])$ : $i^\star$ est aussi un col pour $T$
+   2. $0 < i^\star < n-1$ et $T'[i^\star] \leq \min(T'[i^\star-1], T'[i^\star+1])$ ce qui implique $T[i^\star] \leq \min(T[i^\star-1], T[i^\star+1])$ : $i^\star$ est aussi un col pour $T$
    3. $i^\star = n-1$ et $T'[n-1] \leq T'[n-2]$ ce qui implique $T[n-1] \leq T[n-2]$. On conclut en remarquant que :
       1. soit $T[n] \geq T[n-1]$ et $T[i^\star] \leq \min(T[i^\star-1], T[i^\star+1])$ : $i^\star$ est aussi un col pour $T$
       2. soit $T[n] < T[n-1]$ et $n$ est un col pour $T$.
@@ -95,7 +95,7 @@ La preuve de la 1ère question montrant qu'il existe forcément un col, l'algori
 ```pseudocode/
 algorithme trouve(T: []int) → int:  # T.longueur > 1
     si T[0] ≤ T[1]:
-        rend 0
+        rendre 0
 
     si T[-1] ≤ T[-2]:
         rendre T.longueur - 1
@@ -108,8 +108,8 @@ algorithme trouve(T: []int) → int:  # T.longueur > 1
 Sa complexité dans le cas le pire a lieu pour les tableaux dont le premier et seul col se trouve à l'avant dernier indice (comme pour la liste $[5, 4, 3, 2, 1, 2]$ par exemple), forçant l'algorithme à :
 
 - faire échouer le 1er test de la ligne 2 en $\mathcal{O}(1)$ opérations
-- faire échouer le 2er test de la ligne 5 en $\mathcal{O}(1)$ opérations
-- faire les $\mathcal{O}(n)$ itérations de la boucle for en :
+- faire échouer le 2e test de la ligne 5 en $\mathcal{O}(1)$ opérations
+- faire les $\mathcal{O}(n)$ itérations de la boucle `pour chaque`{.language-} en :
   - faisant échouer tous les tests sauf le dernier $\mathcal{O}(1)$ opérations
   - réussissant le dernier test et en faisant un retour de fonction en $\mathcal{O}(1)$ opérations
 
@@ -124,7 +124,7 @@ On peut aussi utiliser la preuve précédente et _simplifier_ la boucle `pour ch
 ```pseudocode
 algorithme trouve(T: []int) → int:  # T.longueur > 1
     si T[0] ≤ T[1]:
-        rend 0
+        rendre 0
 
     si T[-1] ≤ T[-2]:
         rendre T.longueur - 1
@@ -198,22 +198,22 @@ def trouve_vite(T):
 
 {% enddetails %}
 
-La preuve d'existence du 1 montre que pour tout $i + 1 < j$, si $T[i] > T[i+1]$ et $T[j] > T[j-1]$, alors il existe un indice $i < k < j$ tel que $k$ soit un col de la matrice.
+La preuve d'existence de la première question montre que pour tout $i + 1 < j$, si $T[i] > T[i+1]$ et $T[j] > T[j-1]$, alors il existe un indice $i < k < j$ tel que $k$ soit un col du tableau.
 
 L'invariant de boucle de la boucle `tant que`{.language-} est alors :
 
-> **Invariant de boucle :** A la fin de chaque itération de la boucle `tant que`{.language-}, soit :
+> **Invariant de boucle :** À la fin de chaque itération de la boucle `tant que`{.language-}, soit :
 >
-> - `T[milieu]`{.language-} est un col
-> - `T[milieu]`{.language-} n'est pas un col et :
-> - `début + 1 < fin`{.language-}
-> - `T[début] > T[début+1]`{.language-} et `T[fin] > T[fin-1]`{.language-}
+> - `milieu`{.language-} est un col (et l'algorithme s'est arrêté)
+> - `milieu`{.language-} n'est pas un col et :
+>   - `début + 1 < fin`{.language-}
+>   - `T[début] > T[début+1]`{.language-} et `T[fin] > T[fin-1]`{.language-}
 
-A la fin de la première itération, on a soit :
+Avant la première itération on a `T[début] > T[début+1]`{.language-} et `T[fin] > T[fin-1]`{.language-} (puisque `T[0] > T[1]`{.language-} et `T[-1] > T[-2]`{.language-}), et donc aussi `début + 1 < fin`{.language-} (sinon on aurait à la fois `T[début] > T[fin]`{.language-} et `T[fin] > T[début]`{.language-}). À la fin de la première itération, on a soit :
 
 - `T[milieu] <= min(T[milieu - 1], T[milieu + 1])`{.language-} et `milieu`{.language-} est un col
-- `fin' = milieu`{.language-} et `début' = début`{.language-} si `T[milieu] > T[milieu -1]`{.language-}. Comme initialement `0 = début + 1 < fin = len(T) - 1`{.language-} on a également `milieu - 1 > début`{.language-} puisque `T[0] > T[1]`{.language-} et l'invariant est vérifié.
-- `fin' = fin`{.language-} et `début' = milieu`{.language-} si `T[milieu] <= T[milieu -1]`{.language-} et `T[milieu] > T[milieu + 1]`{.language-}. Comme `0 = début + 1 < fin = len(T) - 1`{.language-} on a également `milieu + 1 < fin`{.language-} puisque `T[-1] > T[-2]`{.language-} et l'invariant est vérifié.
+- `fin' = milieu`{.language-} et `début' = début`{.language-} si `T[milieu] > T[milieu -1]`{.language-}. On a bien `T[fin'] > T[fin'-1]`{.language-} et `T[début'] > T[début'+1]`{.language-}, ce qui implique comme précédemment `début' + 1 < fin'`{.language-} : l'invariant est vérifié.
+- `fin' = fin`{.language-} et `début' = milieu`{.language-} si `T[milieu] <= T[milieu -1]`{.language-} et (comme `milieu`{.language-} n'est pas un col) `T[milieu] > T[milieu + 1]`{.language-}. On a bien `T[début'] > T[début'+1]`{.language-} et `T[fin'] > T[fin'-1]`{.language-}, ce qui implique `début' + 1 < fin'`{.language-} : l'invariant est vérifié.
 
 La même démonstration fonctionne à l'identique à la fin de l'itération $i+1$ si l'invariant est vrai à la fin de l'itération $i$.
 
@@ -231,7 +231,7 @@ Donnez un cas où cette complexité est atteinte.
 
 Il existe des tableaux ayant tous un unique col en position $i$ pour tout $0 \leq i < n$, les tableaux $[0, -1, \dots, -i, -i+1, -i +2, \dots, -i + (n - i - 1)]$. On peut donc s'arranger pour qu'il force l'algorithme à pousser les itérations au maximum.
 
-Pour l'algorithme du corrigé on peut le mettre en première ou en dernière position.
+Pour l'algorithme du corrigé on peut le mettre en deuxième ou en avant-dernière position (indice 1 ou $n-2$) : la dichotomie devra alors aller jusqu'au bout.
 
 {% enddetails %}
 
@@ -317,7 +317,7 @@ $$
 
 {% endexercice %}
 {% info %}
-Vous pourrez utiliser le fait que $\mathbb{E}[Y] = \sum\limits_k P(Y \geq k)$ pour toute variable aléatoire discrète $Y$.
+Vous pourrez utiliser le fait que $\mathbb{E}[Y] = \sum\limits_{k \geq 1} P(Y \geq k)$ pour toute variable aléatoire $Y$ à valeurs entières positives.
 {% endinfo %}
 {% details "corrigé" %}
 Pour calculer la complexité en moyenne de l'algorithme il faut estimer le nombre de fois moyen où la boucle tant que est exécutée. Notre modèle étant uniforme cela ne dépendra pas de $i$ puisque $P(m[i+j] = n[j]) = p$ quels que soient $i$ et $j$. On en conclut que la probabilité que la boucle tant que soit exécutée au moins $j$ fois vaut : $p^j$.
@@ -327,7 +327,7 @@ De là, si $X(m, n)$ est une variable aléatoire qui rend le nombre de fois où 
 <div>
 $$
 \begin{array}{lclr}
-\mathbb{E}[X] &=& \sum\limits_{j=0}^{n.\text{\small longueur}}P(X \geq j) & \text{on a } E[Y] = \sum\limits_k P(Y \geq k) \text{ pour toute variable aléatoire discrète }Y\\
+\mathbb{E}[X] &=& \sum\limits_{j=0}^{n.\text{\small longueur}}P(X \geq j) & \text{on a } E[Y] = \sum\limits_{k\geq 1} P(Y \geq k) \text{ pour toute variable aléatoire à valeurs entières positives }Y\\
 &=&  \sum\limits_{j=0}^{n.\text{\small longueur}} p^j
 \end{array}
 $$
@@ -443,15 +443,15 @@ Par récurrence sur la longueur $n$ du tableau. Si $n=1$, on ne peut avoir que $
 On suppose la propriété vraie pour une longueur de $n$ et on considère un tableau de longueur $n+1$. On a alors 3 cas :
 
 - soit `inf ≥ k`{.language-} et il y a au moins $k$ éléments strictement plus petits que `T[0]`{.language-}, le $k$-ème plus petit élément de `T`{.language-} est le $k$-ème plus petit élément de `[x pour chaque x de T[1:] si x < T[0]]`{.language-} qui est trouvé par la récursion par hypothèse de récurrence,
-- soit `inf < k`{.language-} et `k-inf-1 > 0`{.language-}. `T[0]`{.language-} est alors le `inf + 1`{.language-} ème plus petit élément de $T$ et le $k$-ème plus petit élément de `T`{.language-} est le `k-inf-1{.language-}`-ème plus petit élément de `[x pour chaque x de T[1:] si x ≥ T[0]]`{.language-} qui est trouvé par la récursion par hypothèse de récurrence,
+- soit `inf < k`{.language-} et `k-inf-1 > 0`{.language-}. `T[0]`{.language-} est alors le `inf + 1`{.language-} ème plus petit élément de $T$ et le $k$-ème plus petit élément de `T`{.language-} est le `k-inf-1`{.language-}-ème plus petit élément de `[x pour chaque x de T[1:] si x ≥ T[0]]`{.language-} qui est trouvé par la récursion par hypothèse de récurrence,
 - soit `k = inf + 1`{.language-} et `T[0]`{.language-} est le $k$-ème plus petit élément de `T`{.language-}.
 
 {% enddetails %}
 
-On peut maintenant s'atteler au calcul des complexités min, max et en moyenne de l'algorithme. Pour cela on note $X_k(T)$ le nombre d'opérations élémentaire effectué par l'exécution de `k_select(T, k)`{.language-}. 
+On peut maintenant s'atteler au calcul des complexités min, max et en moyenne de l'algorithme. Pour cela on note $X_k(T)$ le nombre d'opérations élémentaires effectuées par l'exécution de `k_select(T, k)`{.language-}. 
 
 {% exercice %}
-Montrez que pour un tableau $T$ et un en entier $k$, s'il y a une récursion on a :
+Montrez que pour un tableau $T$ et un entier $k$, s'il y a une récursion on a :
 
 <div>
 $$
@@ -467,7 +467,7 @@ La boucle affectant la variable `inf`{.language-} ainsi que la création du tabl
 
 Puis on effectue une récursion sur :
 
-- un tableau de longueur strictement plus petit que $T$ puisque $T[0]$ n'y est pas
+- un tableau de longueur strictement plus petite que celle de $T$ puisque $T[0]$ n'y est pas
 - un entier plus petit ou égal à $k$.
 
 {% enddetails %}
@@ -475,10 +475,10 @@ Puis on effectue une récursion sur :
 Cette équation nous permet de déduire les complexités minimales et maximales de l'algorithme :
 
 {% exercice %}
-Montrez que la complexité minimale de l'algorithme `k_select(T: []int, k: int) → int`{.language-}est en $\Theta(n)$ et donnez un exemple pour lequel elle est réalisée pour un $k$ donné.
+Montrez que la complexité minimale de l'algorithme `k_select(T: []int, k: int) → int`{.language-} est en $\Theta(n)$ et donnez un exemple pour lequel elle est réalisée pour un $k$ donné.
 {% endexercice %}
 {% details "corrigé" %}
-La boucle affectant la variable `inf`{.language-} ainsi que la création du tableau `T'`{.language-} est en $\Theta(n)$ quels que soient `T`{.language-} et `k`{.language-}. La complexité min est ainsi plus grande que $\Theta(n)$.
+La boucle affectant la variable `inf`{.language-} ainsi que la création du tableau `T'`{.language-} est en $\Theta(n)$ quels que soient `T`{.language-} et `k`{.language-}. La complexité min est ainsi en $\Omega(n)$.
 
 De plus si le tableau `T`{.language-} contient exactement $k-1$ éléments strictement plus petits que `T[0]`{.language-} il n'y a pas de récursion, c'est bien la complexité minimale.
 
@@ -489,13 +489,13 @@ Un exemple simple pour lequel cette complexité arrive est lorsque $T[1:] = [2, 
 Montrez que la complexité maximale de l'algorithme `k_select(T: []int, k: int) → int`{.language-} est en $\Theta(n^2)$ et donnez un exemple pour lequel elle est réalisée pour un $k$ donné.
 {% endexercice %}
 {% details "corrigé" %}
-La formule récursive précédente montre que pur un tableau $T$ donné, $X(T, k)$ sera la somme des longueurs des différents tableaux appelés récursivement. Comme cette longueur diminue strictement à chaque appel cette somme est inférieure à $\sum_{i = n-1}^1\Theta(i) = \Theta(n^2)$.
+La formule récursive précédente montre que pour un tableau $T$ donné, $X_k(T)$ sera de l'ordre de la somme des longueurs des différents tableaux appelés récursivement. Comme cette longueur diminue strictement à chaque appel cette somme est inférieure à $\sum_{i = 1}^{n}\Theta(i) = \Theta(n^2)$.
 
 Un exemple simple pour lequel cette complexité arrive est lorsque $T[:-1] = [2p, 2(p-1), ... , 2]$ et que $T[-1] = 2k -1$.
 
 {% enddetails %}
 
-Les complexité maximale et minimale ne dépendent que de la longueur $n$ du tableau, pas de $k$. On va montrer que ceci est aussi vrai lorsque l'on cherche la complexité en moyenne de l'algorithme. Pour les calculs en moyenne, on supposera (comme précédemment) que $T$ est un tableau aléatoire. 
+Les complexités maximale et minimale ne dépendent que de la longueur $n$ du tableau, pas de $k$. On va montrer que ceci est aussi vrai lorsque l'on cherche la complexité en moyenne de l'algorithme. Pour les calculs en moyenne, on supposera (comme précédemment) que $T$ est un tableau aléatoire. 
 
 {% exercice %}
 Lorsque $T$ est un tableau aléatoire, montrez que la moyenne de la longueur $n'$ du tableau de la récursion vaut :
@@ -529,12 +529,12 @@ $$
 
 {% enddetails %}
 
-On déduit de l'exercice précédent que $\mathbb{E}[n']$ est maximum pour $k = n/2$, c'est-à-dire lorsque l'on recherche la médiane, et vaut alors $\frac{3n}{4}$. Ceci nous donne une idée pour calculer la complexité en moyenne de notre algorithme. À $k$ fixé et pour notre modèle probabiliste, si on pose $C(n, k) \coloneqq \mathbb{E}[X_k]$ comme étant la complexité en moyenne à $k$ fixe pour une permutation de $[1 .. n]$. La remarque précédente nous incite à penser que :
+On déduit de l'exercice précédent que $\mathbb{E}[n']$ est maximum pour $k = n/2$, c'est-à-dire lorsque l'on recherche la médiane, et vaut alors $\frac{3n}{4}$. Ceci nous donne une idée pour calculer la complexité en moyenne de notre algorithme. À $k$ fixé et pour notre modèle probabiliste, si on pose $C(n, k) \coloneqq \mathbb{E}[X_k]$ comme étant la complexité en moyenne à $k$ fixé pour une permutation de $[1 .. n]$. La remarque précédente nous incite à penser que :
 
 - $C(n, k)$ va être maximum pour $k = n/2$
 - qu'en moyenne la récursion va conserver un tableau de longueur $3n/4$.
 
-Posons $C(n) \coloneqq \max_k(C(n, k))$ et montrons le.
+Posons $C(n) \coloneqq \max_k(C(n, k))$ et montrons-le.
 
 On va commencer par démontrer deux résultats intermédiaires qui vont nous permettre de conclure rapidement :
 
@@ -584,7 +584,7 @@ Comme il y a $\frac{n}{2}$ possibles, la condition est vérifiée.
 {% enddetails %}
 On peut maintenant montrer l'équation de récurrence principale :
 {% note "**Proposition**" %}
-Montrez que l'on a l'équation :
+On a l'équation :
 
 <div>
 $$
@@ -608,7 +608,7 @@ C(n, k) &=& \mathbb{E}[X_k]\\
 $$
 </div>
 
-Les deux résultats précédant nous montrent alors que :
+Les deux résultats précédents nous montrent alors que :
 
 - plus de la moitié des $n$ valeurs $C(n-i)$ ou $C(i)$ sont inférieures à $C(\frac{3n}{4})$,
 - la moitié restante est inférieure à $C(n)$.
@@ -623,7 +623,7 @@ C(n, k) &\leq& \Theta(n) + \frac{1}{2}\cdot C(\frac{3n}{4}) + \frac{1}{2}\cdot C
 $$
 </div>
 
-Cette équation étant vraie quelque soit $k$ on a :
+Cette équation étant vraie quel que soit $k$ on a :
 
 <div>
 $$
@@ -672,7 +672,7 @@ C(n) &\leq& \Theta(n) + C(\frac{3n}{4})\\
 $$
 </div>
 
-On peut maintenant utiliser [le résultat précédent](./#série-géométrique) qui permet de borner par 4 la somme $\sum_{i = 0}^{\log_{4/3}(n)} (3/4)^i$ pour avoir : $C(n) \leq \Theta(n)$. Comme de plus $C(n) \geq \Theta(n)$ on a bien l'égalité demandée.
+On peut maintenant utiliser [le résultat précédent](./#série-géométrique-limite) qui permet de borner par 4 la somme $\sum_{i = 0}^{\log_{4/3}(n)} (3/4)^i$ pour avoir : $C(n) \leq \Theta(n)$. Comme de plus $C(n) \geq \Theta(n)$ on a bien l'égalité demandée.
 
 {% enddetails %}
 La complexité en moyenne de l'algorithme `k_select(T: []int, k: int) → int`{.language-} est donc linéaire en la longueur du tableau ! C'est optimal.
@@ -688,7 +688,7 @@ La solution d'une équation de la forme suivante (avec $\alpha < 1$) :
 
 <div>
 $$
-C(n) = \theta(n) + C(\alpha \cdot n)
+C(n) = \Theta(n) + C(\alpha \cdot n)
 $$
 </div>
 
@@ -696,9 +696,9 @@ est :
 
 <div>
 $$
-C(n) = \theta(n)
+C(n) = \Theta(n)
 $$
 </div>
 
-Les algorithmes récursifs pour lesquels on peut garantir cette relations pour leurs complexité maximale ou en moyenne sont donc très performant !
+Les algorithmes récursifs pour lesquels on peut garantir cette relation pour leur complexité maximale ou en moyenne sont donc très performants !
 {% endretenir %}

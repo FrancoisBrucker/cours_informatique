@@ -99,7 +99,7 @@ On arrive au `0` qui doit séparer l'entrée de la sortie. On se décale vers la
 ...
 ```
 
-Ceci peut se faire en ajoutant autant d'états que nécessaire :
+Ceci peut se faire en ajoutant un nouvel état :
 
 état | case | nouvel état | écriture | déplacement
 -----|------|-------------|----------|------------
@@ -118,7 +118,7 @@ On arrive au `0` qui doit être remplacé par deux 1 à la suite.
 ...
 ```
 
-On peut faire ça directement avec 1 nouvel état :
+On peut faire ça directement avec 2 nouveaux états :
 
 état | case | nouvel état | écriture | déplacement
 -----|------|-------------|----------|------------

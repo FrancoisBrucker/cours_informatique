@@ -34,11 +34,11 @@ Commençons par décrire les objets que l'on peut manipuler en pseudo-code et le
 
 ### Objets
 
-Les objets sont ce que l'on manipule en algorithmie. [On a vu](../../bases-théoriques/définition/#manipuler-01) qu'a priori on peut n'utiliser que des suites finies de `0` et de `1` (ou de façon équivalente des entiers), mais cela nuirait grandement à la lisibilité. En pseudo code on se permet d'utiliser d'autres formes d'objets appartenant à 6 types fondamentaux. 
+Les objets sont ce que l'on manipule en algorithmie. [On a vu](../../bases-théoriques/définition/#manipuler-01) qu'a priori on peut n'utiliser que des suites finies de `0` et de `1` (ou de façon équivalente des entiers), mais cela nuirait grandement à la lisibilité. En pseudo code on se permet d'utiliser d'autres formes d'objets appartenant à 5 types fondamentaux. 
 
 #### <span id="objets-basiques"></span> Objets basiques
 
-Les objets que nous aurons directement à notre disposition sans avoir besoin de les définir sont appelés **_objets basiques_** et correspondent aux six **_types_** suivants :
+Les objets que nous aurons directement à notre disposition sans avoir besoin de les définir sont appelés **_objets basiques_** et correspondent aux cinq **_types_** suivants :
 
 {% definition %}
 
@@ -56,7 +56,7 @@ Un type peut être vu comme un ensemble d'objets : le type entier contient tous 
 
 #### Chaîne de caractères
 
-Le type `str`{.language-} (chaîne de caractères) représente contient l'[ensemble des mots](../../bases-théoriques/définition/#définition-mot) dont l'alphabet est l'ensemble des caractères. Ce n'est pas un type basique en tant que tel mais est tellement utilisé qu'il fait parti des types toujours présent.
+Le type `str`{.language-} (chaîne de caractères) contient l'[ensemble des mots](../../bases-théoriques/définition/#définition-mot) dont l'alphabet est l'ensemble des caractères. Ce n'est pas un type basique en tant que tel mais est tellement utilisé qu'il fait partie des types toujours présents.
 
 #### Le vide
 
@@ -195,7 +195,7 @@ En algorithmie, tout comme pour les objets on ne se préoccupe pas vraiment de l
 
 {% info "**Implémentation**" %}
 
-En python, elles sont stockées dans une partie de la mémoire nommée **pile** et contiennent l'indice de la mémoire du tas où commence l'objet qu'elles référencent. Chaque variable est de taille fixe, 64bit pour les ordinateurs actuels. Ceci limite la taille maximale de mémoire que peut posséder un ordinateur : $2^{64}$byte = 18446744073709551616B = 16777216 terabytes.
+En python, elles sont stockées dans une partie de la mémoire nommée **pile** et contiennent l'indice de la mémoire du tas où commence l'objet qu'elles référencent. Chaque variable est de taille fixe, 64bit pour les ordinateurs actuels. Ceci limite la taille maximale de mémoire que peut posséder un ordinateur : $2^{64}$byte = 18446744073709551616B = 16777216 tébibytes (TiB).
 
 ![pile](pile.png)
 
@@ -208,7 +208,7 @@ Concernant la taille en mémoire d'une variable, on considérera pour notre mod�
 {% retenir %}
 Toutes les variables ont la même taille : 1 case mémoire.
 
-La valeur d'une variables sera :
+La valeur d'une variable sera :
 
 - soit `∅`{.language-} (correspond à une variable non associée à un objet), 
 - soit l'indice dans le tableau de la mémoire où commence l'objet qui lui est associé.
@@ -237,7 +237,7 @@ Après sa définition, la valeur de la variable est `∅`{.language-} (elle ne r
 En pseudo-code, comme le principal souci est la non-ambiguïté, une variable ne peut référencer que des objets du type spécifié lors de sa définition. 
 
 {% info %}
-Ce mode de fonctionnement n'est pas utilisé en python où une variable peut être associée à des objets de types différents, mais est suivi par la plupart des langages compilé comme java, rust ou go.
+Ce mode de fonctionnement n'est pas utilisé en python où une variable peut être associée à des objets de types différents, mais est suivi par la plupart des langages compilés comme java, rust ou go.
 
 {% endinfo %}
 
@@ -453,7 +453,7 @@ Tout comme pour les tableaux, **on ne peut pas** affecter une tranche de tableau
 
 Les chaînes de caractères, une fois créées, peuvent être utilisées comme un tableau composé de caractères. On peut :
 
-- accéder à un caractère particulier en utilisant les crochets : `s[2]`{.language-} vaut le caractère `"l"`{.language-}
+- accéder à un caractère particulier en utilisant les crochets : si `s`{.language-} référence la chaîne `"Hello"`{.language-}, `s[2]`{.language-} vaut le caractère `"l"`{.language-}
 - connaître la longueur de la chaîne avec : `s.longueur`{.language-}
 
 On ne peut cependant pas : modifier un caractère de la chaîne. Elle est créée une fois pour toutes.
@@ -469,7 +469,7 @@ Ces formes d'instruction nécessitent de grouper les instructions en blocs.
 
 ## Blocs
 
-Lier les instructions en blocs. Ce formalisme a été popularisé par python et permet de voir du premier coup d'œil un bloc et ses instructions :
+On regroupe les instructions en blocs grâce à l'indentation. Ce formalisme a été popularisé par python et permet de voir du premier coup d'œil un bloc et ses instructions :
 
 
 {% definition %}
@@ -631,7 +631,7 @@ Notez que le type de la variable utilisée pour la boucle est sous-entendu mais 
 
 {% endinfo %}
 
-Les deux codes suivants sont équivalents. Le second, moins élégant, explicite le numéro de l'itération courante d'un tableau de chaînes.
+Les deux codes suivants sont équivalents. Le second, moins élégant, explicite le numéro de l'itération courante d'un tableau d'entiers.
 
 Code `pour chaque`{.language-} : 
 

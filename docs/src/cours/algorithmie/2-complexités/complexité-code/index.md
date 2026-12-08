@@ -27,7 +27,7 @@ Un moyen efficace de mesurer la complexité d'un code est de mesurer le temps qu
 
 ## Code python
 
-On présuppose que vous avez fait les prérequis du cours d'algorithmie, en particulier que vous savez coder en python et/ou que vous avez suivi [le cours d'introduction à python](/cours/coder-et-développer/apprendre-programmation/). Selon [notre convention](/cours/coder-et-développer/apprendre-programmation/concepts/fondements-programmation/écrire-code/#convention-exemples/#convention-exemples), les exemples de code qui commencent par `>>>` ont été exécutés directement dans un interpréteur.
+On présuppose que vous avez fait les prérequis du cours d'algorithmie, en particulier que vous savez coder en python et/ou que vous avez suivi [le cours d'introduction à python](/cours/coder-et-développer/apprendre-programmation/). Selon [notre convention](/cours/coder-et-développer/apprendre-programmation/concepts/fondements-programmation/écrire-code/#convention-exemples), les exemples de code qui commencent par `>>>` ont été exécutés directement dans un interpréteur.
 
 On utilisera deux modules très utiles :
 
@@ -42,7 +42,7 @@ On vous fera installer tout ça dans un projet juste après. Essayez ici de comp
 
 Reprenons les 4 conditions que l'on vient d'expliciter.
 
-Nous allons utiliser [les mesures de l'algorithme](../complexité-moyenne/#mesure) recherche que l'on a déjà vues :
+Nous allons utiliser [les mesures de l'algorithme](../complexité-moyenne/#exemple-recherche) recherche que l'on a déjà vues :
 
 ```python
 def recherche(T, x):
@@ -142,7 +142,7 @@ On ne peut donc pas mesurer le temps mis pour chaque instruction du byte-code et
 
 Une instruction du processeur va durer un certain nombre de cycles processeur (1 cycle correspond à la vitesse du processeur) fixe pour chaque instruction. Le problème est que chaque type de processeur va avoir son propre jeu d'instructions. Les processeurs x86 (en gros les PC) sont ainsi des [processeurs CISC](https://fr.wikipedia.org/wiki/Processeur_%C3%A0_jeu_d%27instructions_%C3%A9tendu) qui possèdent des instructions complexes et les processeurs ARM (portables, tablettes et mac) sont a contrario des [processeurs RISC](https://fr.wikipedia.org/wiki/Processeur_%C3%A0_jeu_d%27instructions_r%C3%A9duit) avec peu d'instructions.
 
-Enfin, si les instructions ARM sont faites pour toutes durer 1 cycle, les instructions x86 vont varier grandement, de 1 cycle pour un test booléen, quelques dizaines de cycles pour une division de deux nombres codés sur 64 bits à plusieurs millions de cycles pour [l'instruction `WBINVD`](https://www.felixcloutier.com/x86/wbinvd). 
+Enfin, si les instructions ARM sont conçues pour durer le plus souvent 1 cycle, les instructions x86 vont varier grandement, de 1 cycle pour un test booléen, quelques dizaines de cycles pour une division de deux nombres codés sur 64 bits à plusieurs millions de cycles pour [l'instruction `WBINVD`](https://www.felixcloutier.com/x86/wbinvd). 
 
 #### En pratique
 
@@ -420,18 +420,18 @@ def calcul_n_max(f_calcul_temps_complexité, n_min, T_MAX):
     return n_max
 ```
 
-Je trouve un `N_max = 16777216`{.language-} avec un temps max de 0.1s et le code suivant :
+Je trouve un `N_max = 134217728`{.language-} avec un temps max de 1s et le code suivant :
 
 ```python
 N_min = 1
 
-T_max = 10 ** 8  # 0.1s
+T_max = 10 ** 9  # 1s
 N_max = calcul_n_max(calcule_max, N_min, T_max)
-print("Pour un dixième de seconde N_max =", N_max)
+print("Pour une seconde N_max =", N_max)
 
 ```
 
-On ne peut pas se permettre de mesurer le temps pris pour tous les tableaux de taille 1 à N_max = 16777216, cela prendrait trop de temps et serait inutile. On utilise [la fonction `linspace`{.language-}](https://numpy.org/doc/stable/reference/generated/numpy.linspace.html) du module numpy qui rend un découpage d'un intervalle donné. Si on veut un découpage en `K`{.language-} points d'un intervalle allant de `N_min`{.language-} à `N_max`{.language-}, en gardant le fait que ce sont des entiers :
+On ne peut pas se permettre de mesurer le temps pris pour tous les tableaux de taille 1 à N_max = 134217728, cela prendrait trop de temps et serait inutile. On utilise [la fonction `linspace`{.language-}](https://numpy.org/doc/stable/reference/generated/numpy.linspace.html) du module numpy qui rend un découpage d'un intervalle donné. Si on veut un découpage en `K`{.language-} points d'un intervalle allant de `N_min`{.language-} à `N_max`{.language-}, en gardant le fait que ce sont des entiers :
 
 ```python
 import numpy as np
@@ -493,7 +493,7 @@ taille 134217728
 ```
 
 {% info %}
-Les derniers calculs peuvent prendre du temps puisque l'on fait 10 fois un calcul qui va prendre de l'ordre de .1s. Si vous voulez accélérer le process :
+Les derniers calculs peuvent prendre du temps puisque l'on fait 10 fois un calcul qui va prendre de l'ordre de 1s. Si vous voulez accélérer le process :
 
 - soit diminuez le nombre maximum d'éléments dans le tableau,
 - soit diminuez le nombre de répétitions (passer de 10 à 5 par exemple),
@@ -556,49 +556,49 @@ Chez moi j'obtiens :
 ```text
 taille 1
      max : 83
-     moyenne : 58.1
+     moy : 58.1
      min : 41
 taille 14913081
      max : 129418084
-     moyenne : 62261433.3
+     moy : 62261433.3
      min : 42
 taille 29826162
      max : 259101583
-     moyenne : 114150833.3
+     moy : 114150833.3
      min : 42
 taille 44739243
      max : 388659917
-     moyenne : 163993899.7
+     moy : 163993899.7
      min : 42
 taille 59652324
      max : 516515208
-     moyenne : 210178308.4
+     moy : 210178308.4
      min : 42
 taille 74565404
      max : 645720458
-     moyenne : 307273212.3
+     moy : 307273212.3
      min : 41
 taille 89478485
      max : 785189500
-     moyenne : 503277858.3
+     moy : 503277858.3
      min : 42
 taille 104391566
      max : 915702833
-     moyenne : 420030974.9
+     moy : 420030974.9
      min : 42
 taille 119304647
      max : 1045916584
-     moyenne : 506352900.1
+     moy : 506352900.1
      min : 42
 taille 134217728
      max : 1185341667
-     moyenne : 497359804.2
+     moy : 497359804.2
      min : 41
 ```
 
 
 {% info %}
-Les derniers calculs peuvent prendre du temps puisque l'on fait 10x un calcul qui va prendre de l'ordre de 10 x .1s. Si vous voulez accélérer le process :
+Les derniers calculs peuvent prendre du temps puisque l'on fait 10 fois (pour la moyenne) 10 calculs (pour le minimum) qui peuvent chacun prendre de l'ordre de 1s. Si vous voulez accélérer le process :
 
 - soit diminuez le nombre maximum d'éléments dans le tableau,
 - soit diminuez le nombre de répétitions (passer de 10 à 5 par exemple),

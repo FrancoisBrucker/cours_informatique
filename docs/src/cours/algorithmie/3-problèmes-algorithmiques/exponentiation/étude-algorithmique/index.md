@@ -41,7 +41,7 @@ algorithme puissance(x: int, n: int) → int:
     rendre x * puissance(x, n - 1)
 ```
 
-Pour cette étude, nous allons uniquement utiliser des algorithmes itératifs. Commençons donc par transformer l'algorithme récursif en un algorithme itératif. Pour cela utilisons [la récursion terminale](../../../1-algorithme/pseudo-code/récursifs-itératifs/#récursion-terminale). Commençons par l'écrire (comme on l'a fait pour la factorielle) sous la forme d'un algorithme récursif terminal, à l'aide d'un accumulateur (la paramètre `r`{.language-}) :
+Pour cette étude, nous allons uniquement utiliser des algorithmes itératifs. Commençons donc par transformer l'algorithme récursif en un algorithme itératif. Pour cela utilisons [la récursion terminale](../../../1-algorithme/pseudo-code/récursifs-itératifs/#récursion-terminale). Commençons par l'écrire (comme on l'a fait pour la factorielle) sous la forme d'un algorithme récursif terminal, à l'aide d'un accumulateur (le paramètre `r`{.language-}) :
 
 ```pseudocode
 fonction puissance_terminale(x: int, n: int, r: int) → int:
@@ -66,7 +66,7 @@ Et on conclut aisément puisque $\text{puissance}(x, n) = \text{puissance\\_term
 
 {% enddetails %}
 
-Ce permet d'écrire la version itérative par un simple jeu de réécriture :
+Cela permet d'écrire la version itérative par un simple jeu de réécriture :
 
 <span id="algorithme-puissance-naif"></span>
 
@@ -83,11 +83,11 @@ Comme l'algorithme est issu d'une réécriture d'un algorithme récursif correct
 
 Ligne à ligne :
 
-1. une création et une affection : $\mathcal{O}(1)$
-2. une soustraction et une affection : $\mathcal{O}(1)$
-3. une boucle de $\mathcal{O}(n)$ itération (`c`{.language-} vaut initialement `n`{.language-} et est décrémentée de $1$ à chaque itération)
-4. une multiplication et une affection : $\mathcal{O}(1)$
-5. une soustraction et une affection : $\mathcal{O}(1)$
+1. affectation des paramètres : $\mathcal{O}(1)$
+2. une création et une affectation : $\mathcal{O}(1)$
+3. une boucle de $\mathcal{O}(n)$ itérations (`n`{.language-} est décrémenté de $1$ à chaque itération jusqu'à valoir 1)
+4. une multiplication et une affectation : $\mathcal{O}(1)$
+5. une soustraction et une affectation : $\mathcal{O}(1)$
 6. retour de la fonction : $\mathcal{O}(1)$
 
 Ce qui donne une complexité de :
@@ -102,9 +102,9 @@ C & = & \mathcal{O}(1) + \\
 & & \mathcal{O}(1)) + \\
 & & \mathcal{O}(1)\\
 & = & 2 \cdot \mathcal{O}(1) + \mathcal{O}(n) \cdot (2 \cdot \mathcal{O}(1)) + \mathcal{O}(1)\\
-&=& 3 \cdot \mathcal{O}(1) + 2 \cdot \mathcal{O}\mbox(1) \cdot \mathcal{O}\mbox(n)\\
-&=& \mathcal{O}(3 \cdot 1) + \mathcal{O}\mbox(2\cdot 1 \cdot n)\\
-&=& \mathcal{O}(3) + \mathcal{O}\mbox(2n)\\
+&=& 3 \cdot \mathcal{O}(1) + 2 \cdot \mathcal{O}(1) \cdot \mathcal{O}(n)\\
+&=& \mathcal{O}(3 \cdot 1) + \mathcal{O}(2\cdot 1 \cdot n)\\
+&=& \mathcal{O}(3) + \mathcal{O}(2n)\\
 &=& \mathcal{O}(1) + \mathcal{O}(n)\\
 &=& \mathcal{O}(1 + n)\\
 C&=& \mathcal{O}(n)\\
@@ -114,7 +114,7 @@ $$
 
 ## <span id="algo-rapide"></span> Exponentiation indienne
 
-Aussi appelé [exponentiation rapide](https://fr.wikipedia.org/wiki/Exponentiation_rapide), cette façon de calculer l'exponentielle est basée sur l'équation suivante, pour deux entiers positifs $x$ et $n$ :
+Aussi appelée [exponentiation rapide](https://fr.wikipedia.org/wiki/Exponentiation_rapide), cette façon de calculer l'exponentielle est basée sur l'équation suivante, pour deux entiers strictement positifs $x$ et $n$ :
 
 <div>
 $$
@@ -166,22 +166,22 @@ Vérifiez que l'algorithme donne bien les bons résultats sur les exemples ci-de
 
 ### <span id="finitude-rapide"></span> Preuve de finitude
 
-La variable `c`{.language-} diminue strictement à chaque boucle (ou il diminue de `-1`{.language-} ou il est divisé par 2). Si `n`{.language-} est un entier strictement positif en entrée, `c`{.language-} reste entier après chaque boucle (on ne le divise par 2 que s'il est pair) et est strictement plus petit : l'algorithme va s'arrêter à un moment.
+La variable `c`{.language-} diminue strictement à chaque boucle (soit elle diminue de 1, soit elle est divisée par 2). Si `n`{.language-} est un entier strictement positif en entrée, `c`{.language-} reste entier après chaque boucle (on ne le divise par 2 que s'il est pair) et est strictement plus petit : l'algorithme va s'arrêter à un moment.
 
 ### <span id="preuve-rapide"></span> Preuve de l’algorithme
 
-On va montrer que l'invariant de boucle suivant fonctionne. En notant `X`{.language-} la valeur initial de `x`{.language-} en entrée de l'algorithme, on a le très élégant invariant suivant :
+On va montrer que l'invariant de boucle suivant fonctionne. En notant `X`{.language-} la valeur initiale de `x`{.language-} en entrée de l'algorithme, on a le très élégant invariant suivant :
 
 > **Invariant de boucle :** $r \cdot x^c = X^n$
 
-Juste avant la première itération de la boucle, $r = x$, $x = X$ et et $c = n-1$ notre invariant est donc vérifié au départ de l'algorithme. On suppose l'invariant vrai au début de la boucle d'itération $i$. Regardons comment les variables ont été modifiées lors de cette itération :
+Juste avant la première itération de la boucle, $r = x$, $x = X$ et $c = n-1$ : notre invariant est donc vérifié au départ de l'algorithme. On suppose l'invariant vrai au début de la boucle d'itération $i$. Regardons comment les variables ont été modifiées lors de cette itération :
 
-- si compteur est impair on a :
+- si `c`{.language-} est impair on a :
   - $c' = c - 1$
   - $r' = r \cdot x$
   - $x' = x$
   - l'invariant vaut alors en fin d'itération : $r \cdot x^c = (r \cdot x) \cdot x^{c - 1} = r' \cdot (x')^{c'}$
-- si compteur est pair on a :
+- si `c`{.language-} est pair on a :
   - $c' = c / 2$
   - $r' = r$
   - $x' = x \cdot x$
@@ -193,24 +193,25 @@ Notre invariant est vrai avant et après chaque itération, il est donc égaleme
 
 ### <span id="complexité-rapide"></span> Complexité de l'exponentiation indienne
 
-Pourquoi s'embêter avec la parité de compteur ? Parce que ça permet d'aller vachement plus vite !
+Pourquoi s'embêter avec la parité de `c`{.language-} ? Parce que ça permet d'aller vachement plus vite !
 
 On va le démontrer petit à petit, mais commençons par analyser ligne à ligne la complexité.
 
-En notant $K$ le nombre de fois où l'on est rentré dans la boucle `tant que`{.language-} de la ligne 4 on a une complexité ligne à ligne de :
+En notant $K$ le nombre de fois où l'on est rentré dans la boucle `tant que`{.language-} de la ligne 5 on a une complexité ligne à ligne de :
 
-1. une création puis une affectation : $\mathcal{O}(1)$
+1. affectation des paramètres : $\mathcal{O}(1)$
 2. une création puis une affectation : $\mathcal{O}(1)$
-3. —
-4. une comparaison en $\mathcal{O}(1)$ et $K$ itérations de boucle
-5. une opération de division entière et un test : $\mathcal{O}(1)$
-6. une opération et une affectation : $\mathcal{O}(1)$
+3. une création puis une affectation : $\mathcal{O}(1)$
+4. —
+5. une comparaison en $\mathcal{O}(1)$ et $K$ itérations de boucle
+6. une opération modulo et un test : $\mathcal{O}(1)$
 7. une opération et une affectation : $\mathcal{O}(1)$
-8. —
-9. une opération et une affectation : $\mathcal{O}(1)$
+8. une opération et une affectation : $\mathcal{O}(1)$
+9. —
 10. une opération et une affectation : $\mathcal{O}(1)$
-11. —
-12. un retour de fonction : $\mathcal{O}(1)$
+11. une opération et une affectation : $\mathcal{O}(1)$
+12. —
+13. un retour de fonction : $\mathcal{O}(1)$
 
 Ce qui donne une complexité de :
 
@@ -224,34 +225,34 @@ C & = & \mathcal{O}(1) + &\\
 & & \mathcal{O}(1) + &\mbox{(ligne 7 ou ligne 10)}\\
 & & \mathcal{O}(1)) + & \mbox{(ligne 8 ou ligne 11)}\\
 & & \mathcal{O}(1)&\\
-&=& 2 \cdot \mathcal{O}(1) + K \cdot (5\cdot \mathcal{O}(1)) + \mathcal{O}(1)&\\
-&=& 3 \cdot \mathcal{O}(1) + K \cdot 5 + &\\
-C&=&\mathcal{O}(K)&\\
+&=& 2 \cdot \mathcal{O}(1) + K \cdot (4\cdot \mathcal{O}(1)) + \mathcal{O}(1)&\\
+&=& \mathcal{O}(1) + \mathcal{O}(K) &\\
+C&=&\mathcal{O}(K)&\text{(si } K \geq 1\text{)}\\
 \end{array}
 $$
 </div>
 
-La complexité est de l'ordre du nombre de fois où l'on rentre dans la boucle `tant que`{.language-} : c'est à dire le nombre de fois où `c`{.language-} a été modifié sans être égal à 0.
+La complexité est de l'ordre du nombre de fois où l'on rentre dans la boucle `tant que`{.language-} : c'est-à-dire le nombre de fois où `c`{.language-} a été modifié sans être égal à 0.
 
-#### Nombre de fois où compteur est impair
+#### Nombre de fois où `c` est impair
 
-Si à l'itération numéro $i$ compteur est impair, il sera pair à l'itération $i + 1$ car `c' = c - 1`{.language-} dans ce cas là.
+Si à l'itération numéro $i$ `c`{.language-} est impair, il sera pair à l'itération $i + 1$ car `c' = c - 1`{.language-} dans ce cas-là.
 
-On a donc que : **le nombre d'itérations où compteur est impair est au pire égal au nombre de fois où il est pair**
+On a donc que : **le nombre d'itérations où `c`{.language-} est impair est au pire égal au nombre de fois où il est pair (plus 1)**
 
-#### Nombre de fois où le compteur est pair
+#### Nombre de fois où `c` est pair
 
-A chaque fois où compteur est pair, on le divise par 2. En reprenant [la proposition on a vu lorsque l'on a vu lors de l'étude de la recherche dichotomique](../../../2-complexités/complexité-algorithmes/#proposition-log) : **le nombre d'itérations où `c`{.language-} est pair est au pire égal à $\log_2(n)$**
+À chaque fois que `c`{.language-} est pair, on le divise par 2. En reprenant [la proposition vue lors de l'étude de la recherche dichotomique](../../../2-complexités/complexité-algorithmes/#proposition-log) : **le nombre d'itérations où `c`{.language-} est pair est au pire égal à $\log_2(n)$**
 
 #### Nombre de fois où l'on rentre dans la boucle
 
-Le nombre de fois où l'on rentre dans la boucle est égal au nombre de fois où le compteur est pair plus le nombre de fois où le compteur est impair, c'est donc au pire égal à deux fois le nombre de fois où compteur est pair, c'est à dire $2 \cdot \log_2(c)$ pour la valeur initiale de compteur.
+Le nombre de fois où l'on rentre dans la boucle est égal au nombre de fois où `c`{.language-} est pair plus le nombre de fois où `c`{.language-} est impair, c'est donc au pire égal à deux fois le nombre de fois où `c`{.language-} est pair plus 1, c'est-à-dire $2 \cdot \log_2(c) + 1$ pour la valeur initiale de `c`{.language-}.
 
-Comme `c`{.language-} vaut initialement `n`{.language-}, le nombre de fois où l'on rentre dans la boucle est de l'ordre de $\mathcal{O}(\log_2(n))$ donc en $\mathcal{O}(\ln(n))$ (puisque $\log_2(n) = \ln(n)/\ln(2)$).
+Comme `c`{.language-} vaut initialement `n - 1`{.language-}, le nombre de fois où l'on rentre dans la boucle est de l'ordre de $\mathcal{O}(\log_2(n))$ donc en $\mathcal{O}(\ln(n))$ (puisque $\log_2(n) = \ln(n)/\ln(2)$).
 
 Comme les autres lignes sont en $\mathcal{O}(1)$ on a une complexité de l'algorithme en $\mathcal{O}(\ln(n))$.
 
-[Cette complexité est très faible !](../../../2-complexités/complexité-moyenne/#importance-log)
+[Cette complexité est très faible !](../../../2-complexités/complexité-algorithmes/#importance-log)
 
 ## Complexité du problème
 
@@ -259,9 +260,9 @@ Comme les autres lignes sont en $\mathcal{O}(1)$ on a une complexité de l'algor
 Cet exemple est traité dans le volume 2, partie 4.6.3, de _The Art of Computer Programming_ de Knuth.
 {% endlien %}
 
-Peut-on faire mieux que l'exponentiation indienne pour calculer $x^n$ ? Remarquez que la complexité des algorithmes vus (itératif naïf et exponentiation indienne) dépendent exclusivement du nombre de multiplications utilisées :
+Peut-on faire mieux que l'exponentiation indienne pour calculer $x^n$ ? Remarquez que la complexité des algorithmes vus (itératif naïf et exponentiation indienne) dépend exclusivement du nombre de multiplications utilisées :
 
-- $n$ multiplications pour l'algorithme naïf itératif
+- $n-1$ multiplications pour l'algorithme naïf itératif
 - $\mathcal{O}(\log_2(n))$ multiplications pour l'algorithme de l'exponentiation indienne
 
 On peut alors chercher à minimiser le nombre de multiplications de l'algorithme d'exponentiation :
@@ -282,10 +283,10 @@ Et on a besoin de 4 multiplications si $n=10$ (on le prouve en vérifiant qu'il 
 3. $x_3 = x_2 \cdot x_2 = x^8$
 4. $x_4 = x_3 \cdot x_1 = x^{10}$
 
-Avant de voir le cas général, allons un peu plus loin en comptant le nombre de multiplications utilisé par nos 2 algorithmes.
+Avant de voir le cas général, allons un peu plus loin en comptant le nombre de multiplications utilisées par nos 2 algorithmes.
 
 {% exercice %}
-Combien de multiplications sont nécessaires pour calculer $x^{15}$ si on utilisait l'exponentiation naïf ?
+Combien de multiplications sont nécessaires pour calculer $x^{15}$ si on utilisait l'exponentiation naïve ?
 {% endexercice %}
 {% details "solution" %}
 
@@ -301,7 +302,7 @@ On a besoin de 14 multiplications. Pour calculer $x^n$ ($n > 0$), on rentre $n-1
 
 {% enddetails %}
 
-Le nombre de multiplications effectuées en utilisant l'exponentiation indienne est bien inférieure :
+Le nombre de multiplications effectuées en utilisant l'exponentiation indienne est bien inférieur :
 
 {% exercice %}
 Montrez que 6 multiplications sont nécessaires si on utilisait l'exponentiation indienne pour calculer $x^{15}$.
@@ -344,7 +345,7 @@ Sous l'angle du nombre de multiplications, le calcul d'une exponentielle $x^n$ p
 <span id="suite-multiplicative"></span>
 {% definition %}
 
-une **_suite multiplicative pour $x^n$_** est une suite finie $(a_i)_{0\leq i \leq r}$ telle que :
+Une **_suite multiplicative pour $x^n$_** est une suite finie $(a_i)_{0\leq i \leq r}$ telle que :
 
 - $a_0 = x$
 - $a_r = x^n$
@@ -379,7 +380,7 @@ Cette suite est bien multiplicative :
 - $a_0 = x$
 - $a_i = a_{i-1} \cdot a_{i-1}$ pour $1 \leq i \leq \log_2(n)$
 
-Il nous reste ensuite à ajouter les éléments restant, c'est à dire tous les cas où le compteur est impair dans l'exécution de l'algorithme et qui correspondront à des $a_j = a_{j-1} \cdot a_i$ avec $1 \leq i \leq \log_2(n) \leq j$ qui correspondent au premier cas impairs de l'exécution de l'algorithme tel que $a_{j_0} = a_{i} \cdot a_{i'}$.
+Il nous reste ensuite à ajouter les éléments restants, c'est-à-dire tous les cas où le compteur est impair dans l'exécution de l'algorithme et qui correspondront à des $a_j = a_{j-1} \cdot a_i$ avec $1 \leq i \leq \log_2(n) \leq j$ qui correspondent au premier cas impairs de l'exécution de l'algorithme tel que $a_{j_0} = a_{i} \cdot a_{i'}$.
 
 Cela donne la suite :
 
@@ -427,7 +428,7 @@ Pour toute suite multiplicative $(a_i)_{0\leq i \leq r}$ pour $x^n$, on a toujou
 {% details "solution" %}
 On le montre par récurrence.
 
-C'est vrai pour $i=0$ puisque $a_0 = x =x^{2^0}$. On suppose la propriété vraie pour tout $j \leq i$ et on considère $i+1$. On a $a_{i+1} = a_j \cdot a_k$. Comme $k \leq j \leq i$, l'hypothèse de récurrence est satisfaite pour $a_j$ et $a_k$, donc : $a_{i+1} = a_j \cdot a_k \leq x^{2^j} \cdot x^{2^k} \leq x^{2^{i}} \cdot x^{2^{i}} = x^{2^{i+1}}$. Ce qui conclut la récurrence.
+C'est vrai pour $i=0$ puisque $a_0 = x =x^{2^0}$. On suppose la propriété vraie pour tout $j \leq i$ et on considère $i+1$. On a $a_{i+1} = a_j \cdot a_k$. Comme $j \leq k \leq i$, l'hypothèse de récurrence est satisfaite pour $a_j$ et $a_k$, donc : $a_{i+1} = a_j \cdot a_k \leq x^{2^j} \cdot x^{2^k} \leq x^{2^{i}} \cdot x^{2^{i}} = x^{2^{i+1}}$. Ce qui conclut la récurrence.
 
 {% enddetails %}
 
@@ -471,7 +472,7 @@ Comme la complexité de l'algorithme de l'exponentiation indienne est en $\mathc
 Terminons cette partie en montrant que la longueur minimale d'une suite multiplicative pour $x^n$ est **toujours** en $\mathcal{O}(\ln(n))$.
 
 {% exercice %}
-En remarquant que si $b = b_0\dots b_k$ est la représentation binaire d'un nombre alors la représentation binaire de $b/2$ est $b / 2 = b_1\dots b_k$, déduire que le nombre de fois où le compteur est impair dans l'algorithme de l'exponentiation indienne est égal au nombre de 1 de la représentation binaire de $n-1$, noté $b(n-1)$.
+En remarquant que si $b = b_0\dots b_k$ est la représentation binaire d'un nombre (avec $b_0$ le bit de poids faible) alors la représentation binaire de $b // 2$ est $b_1\dots b_k$, déduire que le nombre de fois où le compteur est impair dans l'algorithme de l'exponentiation indienne est égal au nombre de 1 de la représentation binaire de $n-1$, noté $b(n-1)$.
 {% endexercice %}
 {% details "solution" %}
 Un nombre est impair si le premier bit de sa représentation binaire vaut 1. Le nombre $b // 2^i$ est impair si $b_i = 1$.
@@ -502,10 +503,10 @@ $$
 \log_2(n) \leq l(n) \leq \lfloor\log_2(n)\rfloor + b(n-1) + 1
 $$
 
-Et donc, puisque $b(n-1) \leq \log_2(n)$ :
+Et donc, puisque $b(n-1) \leq \lfloor\log_2(n)\rfloor + 1$ :
 
 $$
-\log_2(n) \leq l(n) \leq 2 \log_2(n) + 1
+\log_2(n) \leq l(n) \leq 2 \log_2(n) + 2
 $$
 
 L'encadrement ci-dessus est déjà très bon, il n'y a qu'un facteur 2 entre le minorant et le majorant. On peut même aller plus loin et montrer que $l(n) \sim \log_2 (n)$, nous ne ferons cependant pas la preuve ici (elle est longue et pas évidente du tout).

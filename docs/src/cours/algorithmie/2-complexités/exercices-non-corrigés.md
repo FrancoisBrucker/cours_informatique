@@ -38,9 +38,9 @@ Le but de cette partie est d'estimer le nombre (en $\mathcal{O}$) de multiplicat
 ### Algorithme naïf
 
 ```pseudocode
-algorithme valeur_naif(P: []int, x: float) → float:
+algorithme valeur_naif(P: []float, x: float) → float:
     ref v ← 0
-    ref m int
+    ref m float
     pour chaque i de [0 .. P.longueur[:
         m ← P[i]
         pour chaque _ de [0 .. i[:
@@ -68,7 +68,7 @@ Donnez, en utilisant la notation $\mathcal{O}$ avec comme paramètre la longueur
 ### Algorithme puissances itérées
 
 ```pseudocode
-algorithme valeur_itéré(P: []int, x: float) → float:
+algorithme valeur_itéré(P: []float, x: float) → float:
     ref v, xi ← P[0], x
 
     pour chaque i de [1 .. P.longueur[:
@@ -101,7 +101,7 @@ Donnez, en utilisant la notation $\mathcal{O}$ avec comme paramètre la longueur
 {% endlien %}
 
 ```pseudocode
-algorithme valeur_horner(P: []int, x: int) → int:
+algorithme valeur_horner(P: []float, x: float) → float:
     ref i ← P.longueur - 1
     ref v ← P[i]
     tant que i > 0:
@@ -256,13 +256,13 @@ Démontrez que `mul(x, y) = x * y`{.language-}.
 Une petite variation (astucieuse) de l'algorithme naïf :
 
 ```pseudocode
-programme mul_russe(x: int, y: int) → int:
+algorithme mul_russe(x: int, y: int) → int:
     ref r ← 0
     tant que x ≠ 0:
         si x est impair:
             x ← x - 1
             r ← r + y
-        x ← x / 2
+        x ← x // 2
         y ← y * 2
     
     rendre r
@@ -275,7 +275,7 @@ Donnez la complexité de l'algorithme `mul_russe`{.language-} en fonction de `x`
 Vous pourrez utiliser le fait que $x = \sum_{0\leq i \leq p} x_i 2^i$ avec $x_i \in \\{0, 1\\}$, et $p = \lfloor \log_2(x)\rfloor$
 {% endinfo %}
 {% faire %}
-Démontrez que `mul(x, y) = x * y`{.language-}.
+Démontrez que `mul_russe(x, y) = x * y`{.language-}.
 {% endfaire %}
 {% info %}
 Vous pourrez utiliser l'invariant : `X * Y = r + x * y`{.language-} avec `X`{.language-} et `Y`{.language-} les paramètres initiaux.
@@ -292,8 +292,8 @@ $$
 </div>
 
 ```pseudocode
-algorithme mul2(T: []bit):
-    pour chaque i de [1 .. T.longueur - 1]:
+algorithme mul2(T: []bit) → ∅:
+    pour chaque i de retournement de [1 .. T.longueur - 1]:
         T[i] ← T[i-1]
     T[0] ← 0
 ```

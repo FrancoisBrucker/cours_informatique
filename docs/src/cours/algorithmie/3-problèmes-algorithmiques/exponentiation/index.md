@@ -11,7 +11,7 @@ eleventyComputed:
 ---
 
 
-Calculer l'exponentiation $x^n$ de deux entiers $x$ et $n$ est un problème qui semble simple mathématiquement. Nous allons étudier ce calcul sous l'angle algorithmique et monter qu'on peut en dire bien des choses.
+Calculer l'exponentiation $x^n$ de deux entiers $x$ et $n$ est un problème qui semble simple mathématiquement. Nous allons étudier ce calcul sous l'angle algorithmique et montrer qu'on peut en dire bien des choses.
 
 ## Étude algorithmique
 

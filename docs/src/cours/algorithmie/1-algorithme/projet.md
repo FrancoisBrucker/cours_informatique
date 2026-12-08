@@ -32,7 +32,7 @@ L'algorithme suivant est une variante itérative de l'algorithme factorielle que
 <div id="algo-factorielle_variante"></div>
 
 ```pseudocode
-algorithme factorielle_variante(n: int):
+algorithme factorielle_variante(n: int) → int:
     ref r ← 1
     ref i ← n
     tant que i ≥ 1:
@@ -47,7 +47,7 @@ algorithme factorielle_variante(n: int):
 def factorielle_variante(n):
     r = 1
     i = n
-    while i > 1:
+    while i >= 1:
         r *= i
         i -= 1
     return r
@@ -62,7 +62,7 @@ Démontrez la finitude du programme `factorielle_variante`{.language-}.
 {% endexercice %}
 {% details "corrigé" %}
 
-$i$ est un nombre qui décroît de 1 à chaque itération : à une itération il sera forcément plus petit ou égal à 1.
+$i$ est un entier qui décroît de 1 à chaque itération : à une itération il sera forcément strictement plus petit que 1 et la boucle s'arrêtera.
 {% enddetails %}
 
 {% exercice %}
@@ -77,7 +77,7 @@ Montrez que la boucle `tant que`{.language-} de l'algorithme `factorielle_varian
 2. on suppose la propriété vraie à la fin de la $k$ème itération. À la fin de l'itération suivante on a :
    - $r' = r \cdot i$ (le $r$ de la fin de la $k+1$ème boucle est égal à celui de la fin de la $k$ème boucle fois le $i$ de la fin de $k$ème boucle)
    - $i' = i - 1$ (le $i$ de la fin de la $k+1$ème boucle est le $i$ de la fin de la $k$ème boucle moins 1)
-   - $r = (i+1) \cdot \dots n$ (c'est notre invariant, vrai à la fin de l'itération $k$ par hypothèse)
+   - $r = (i+1) \cdot \dots \cdot n$ (c'est notre invariant, vrai à la fin de l'itération $k$ par hypothèse)
 3. on a donc : $r' = ((i+1) \cdot \dots \cdot n) \cdot (i) = i \cdot \dots \cdot n = (i'+1) \cdot \dots \cdot n = \frac{n!}{i'!}$ : **notre invariant est vérifié**.
 
 {% enddetails %}
@@ -87,7 +87,7 @@ Déduire de l'exercice précédent que l'algorithme `factorielle_variante`{.lang
 {% endexercice %}
 {% details "corrigé" %}
 
-L'invariant étant vérifié à la fin de chaque itération, il est donc aussi vrai à la fin de la dernière itération. À ce moment-là, on a $i=1$ et donc $r = 1 \cdot 2 \cdot \dots \cdot n = n!$
+L'invariant étant vérifié à la fin de chaque itération, il est donc aussi vrai à la fin de la dernière itération. À ce moment-là, on a $i=0$ et donc $r = \frac{n!}{0!} = n!$
 
 {% enddetails %}
 
@@ -132,7 +132,7 @@ Démontrez la finitude du programme `division_euclidienne`{.language-}.
 {% endexercice %}
 {% details "corrigé" %}
 
-Si a et b sont des entiers positifs le programme s'arrête car :
+Si a est un entier positif et b un entier strictement positif le programme s'arrête car :
 
 - `r`{.language-} est un entier
 - `r`{.language-} après une itération est **strictement plus petit** que le `r`{.language-} avant itération
@@ -211,7 +211,7 @@ Donnez et prouvez **un algorithme récursif** de signature :
 maximum_rec(T: []float, n: int) → int
 ```
 
-Qui rend un indice $0 \leq j \leq n$ tel que $t[j] = \max(\{t[k] \vert 0\leq k \leq n\})$.
+Qui rend un indice $0 \leq j \leq n$ tel que $T[j] = \max(\{T[k] \vert 0\leq k \leq n\})$.
 {% endexercice %}
 {% details "corrigé" %}
 
@@ -220,10 +220,10 @@ algorithme maximum_rec(T: []float, n: int) → int:
     ref x int
 
     si n == 0:
-        rendre T[0]
+        rendre 0
     sinon:
         x ← maximum_rec(T, n-1)
-        si t[x] > t[n]:
+        si T[x] > T[n]:
             rendre x
         sinon:
             rendre n
@@ -235,7 +235,7 @@ La correction se fait par récurrence sur `n`{.language-} allant de `n = 0`{.lan
 
 1. initialisation : pour `n = 0`{.language-}, le résultat est clair.
 2. hypothèse de récurrence : on suppose que l'algorithme fonctionne pour `n - 1`{.language-}
-3. preuve pour `n - 1`{.language-}. Si l'algorithme fonctionne pour `n - 1`{.language-}, `x`{.language-} contient l'indice max des indices allant de 0 à `n - 1`{.language-} et on rend `x`{.language-} si `T[x] > T[n]`{.language-} et `n`{.language-} sinon : on rend bien l'indice de la valeur maximale du tableau.
+3. preuve pour `n`{.language-}. Si l'algorithme fonctionne pour `n - 1`{.language-}, `x`{.language-} contient l'indice max des indices allant de 0 à `n - 1`{.language-} et on rend `x`{.language-} si `T[x] > T[n]`{.language-} et `n`{.language-} sinon : on rend bien l'indice de la valeur maximale du tableau.
 
 {% enddetails %}
 
@@ -245,24 +245,24 @@ Lorsque l'on crée des algorithmes récursifs, on a souvent besoin d'initialiser
 Pour éviter d'avoir des paramètres inutiles on _encapsulera_ la fonction récursive dans un algorithme dont le seul but est d'initialiser la récursion, c'est-à-dire que l'on appellera la fonction récursive via un algorithme dont le seul but est de fixer les paramètres de la récursion.
 
 {% exercice %}
-Encapsulez la fonction récursive `maximum_rec(T: []float, n: int) → int`{.language-pseudocode} dans un algorithme de signature `maximum(T: []float) → int`{.language-pseudocode} permettant de rendre le maximum d'un tableau passé en paramètre.
+Encapsulez la fonction récursive `maximum_rec(T: []float, n: int) → int`{.language-pseudocode} dans un algorithme de signature `maximum(T: []float) → int`{.language-pseudocode} permettant de rendre l'indice du maximum d'un tableau passé en paramètre.
 
 {% endexercice %}
 {% details "corrigé" %}
 
 ```pseudocode
-algorithme maximum(T: []int) → int
-    rendre maximum_rec(t, T.longueur - 1)
+algorithme maximum(T: []float) → int:
+    rendre maximum_rec(T, T.longueur - 1)
 
 
 fonction maximum_rec(T: []float, n: int) → int:
     ref x int
 
     si n == 0:
-        rendre T[0]
+        rendre 0
     sinon:
         x ← maximum_rec(T, n-1)
-        si t[x] > t[n]:
+        si T[x] > T[n]:
             rendre x
         sinon:
             rendre n
@@ -295,8 +295,8 @@ Vous utiliserez des invariants de boucle pour le prouver.
 {% details "corrigé" %}
 
 ```pseudocode/
-algorithme concaténation(début: []int, fin: []int) → []int
-    ref T ← [longueur: début.longueur + fin.longueur]int
+algorithme concaténation(début: []int, fin: []int) → []int:
+    ref T ← [début.longueur + fin.longueur]int
     ref i ← -1
 
     pour chaque j de [0 .. début.longueur[:
@@ -312,15 +312,15 @@ algorithme concaténation(début: []int, fin: []int) → []int
 
 La finitude est claire puisqu'il n'y a que deux boucles de type `pour chaque`{.language-}.
 
-On a deux boucles, il faut donc a priori 2 invariants, un pour chaque boucle. Ici il est clair que l'on va remplir tous les éléments des tableaux `début`{.language-} et `fin`{.language-} dans `t`{.language-}. L'invariant peut être :
+On a deux boucles, il faut donc a priori 2 invariants, un pour chaque boucle. Ici il est clair que l'on va remplir tous les éléments des tableaux `début`{.language-} et `fin`{.language-} dans `T`{.language-}. L'invariant peut être :
 
-> **Invariant de boucle :** si $i_0$ est la valeur de $i$ à la ligne 5 (resp. 9) alors à chaque fin d'itération on a $t[i_0 + 1 + k] == \mbox{début}[k]$ (resp. `fin`{.language-}) pour tout $0\leq k \leq j$.
+> **Invariant de boucle :** si $i_0$ est la valeur de $i$ à la ligne 5 (resp. 9) alors à chaque fin d'itération on a $T[i_0 + 1 + k] == \mbox{début}[k]$ (resp. `fin`{.language-}) pour tout $0\leq k \leq j$.
 
 Démontrons l'invariant rigoureusement pour la première boucle.
 
 À la fin de la première itération, on a bien :
 
-- $t[i_0 + 1] == \mbox{début}[0]$
+- $T[i_0 + 1] == \mbox{début}[0]$
 - $j = 0$
 - $i = i_0 + 1 + j$
 
@@ -329,9 +329,9 @@ Supposons la propriété vraie après une itération donnée. Après une itérat
 - $j' = j + 1$
 - $i' = i + 1 = i_0 + 1 + j'$
 
-L'hypothèse de l'invariant de boucle stipule que $t[i_0 + k] == \mbox{début}[k]$ pour tout $0\leq k \leq j = j'-1$ et comme la boucle a effectué l'affectation : `t[i'] ← début[j']`{.language-}, l'invariant continue d'être vérifié. Ce qui conclut la preuve.
+L'hypothèse de l'invariant de boucle stipule que $T[i_0 + 1 + k] == \mbox{début}[k]$ pour tout $0\leq k \leq j = j'-1$ et comme la boucle a effectué l'affectation : `T[i'] ← début[j']`{.language-}, l'invariant continue d'être vérifié. Ce qui conclut la preuve.
 
-Il faut juste faire très attention à l'endroit où l'on commence dans `t`{.language-}. Ici c'est Ok car avant la première boucle `i = -1`{.language-} et `i = début.longueur - 1`{.language-} au début de la seconde boucle. Les éléments de `début`{.language-} et `fin`{.language-} ne vont pas se chevaucher dans `t`{.language-} et se suivre sans interruption.
+Il faut juste faire très attention à l'endroit où l'on commence dans `T`{.language-}. Ici c'est Ok car avant la première boucle `i = -1`{.language-} et `i = début.longueur - 1`{.language-} au début de la seconde boucle. Les éléments de `début`{.language-} et `fin`{.language-} ne vont pas se chevaucher dans `T`{.language-} et se suivre sans interruption.
 
 {% enddetails %}
 
@@ -361,7 +361,7 @@ Permettant de vérifier s'il existe un élément de `T1`{.language-} qui est ég
 {% details "corrigé" %}
 
 ```pseudocode/
-algorithme intersection_non_vide(T1: []int, T2: []int) → bool
+algorithme intersection_non_vide(T1: []int, T2: []int) → bool:
     pour chaque x de T1:
         pour chaque y de T2:
             si x == y:
@@ -369,7 +369,7 @@ algorithme intersection_non_vide(T1: []int, T2: []int) → bool
     rendre Faux
 ```
 
-La boucle 3-5 va chercher à trouver `x`{.language-} dans `T2`{.language-} : `trouvé`{.language-} ne peut valoir `Vrai`{.language-} que si c'est le cas. Si ce n'est pas le cas, `x`{.language-} n'est pas dans `T2`{.language-} et il faut chercher une autre possibilité d'égalité.
+La boucle des lignes 3-5 va chercher à trouver `x`{.language-} dans `T2`{.language-} et l'algorithme rend `Vrai`{.language-} si c'est le cas. Sinon, `x`{.language-} n'est pas dans `T2`{.language-} et il faut chercher une autre possibilité d'égalité.
 
 Comme on répète cette boucle intérieure pour tout `x`{.language-} de `T1`{.language-}, l'algorithme ne peut arriver ligne 6 que si $x \notin T2$ pour tout $x \in T1$.
 
@@ -388,7 +388,7 @@ Prouver cet algorithme ne nécessite pas d'invariant de boucle formel.
 algorithme égalité_valeurs(T1: []int, T2: []int) → bool
 ```
 
-Permettant de vérifier que deux tableaux d'entiers `T1`{.language-} et `T2`{.language-} contiennent les mêmes valeurs.
+Permettant de vérifier que toutes les valeurs du tableau d'entiers `T1`{.language-} sont aussi des valeurs du tableau d'entiers `T2`{.language-} (exécuter l'algorithme une seconde fois en échangeant `T1`{.language-} et `T2`{.language-} permet alors de vérifier que les deux tableaux contiennent les mêmes valeurs).
 {% endexercice %}
 {% info %}
 Il faut vérifier que pour tout $0\leq i < T1.\text{\small longueur}$ il existe $0\leq i' < T2.\text{\small longueur}$ tel que $T1[i] = T2[i']$.
@@ -396,7 +396,7 @@ Il faut vérifier que pour tout $0\leq i < T1.\text{\small longueur}$ il existe 
 {% details "corrigé" %}
 
 ```pseudocode/
-algorithme égalité_valeurs(T1: []int, T2: []int) → bool
+algorithme égalité_valeurs(T1: []int, T2: []int) → bool:
     ref trouvé bool
     pour chaque x de T1:
         trouvé ← Faux
@@ -411,7 +411,7 @@ algorithme égalité_valeurs(T1: []int, T2: []int) → bool
 
 Prouver cet algorithme ne nécessite pas d'invariant de boucle formel, mais il faut faire attention à sa construction.
 
-La boucle 4-6 va chercher à trouver `x`{.language-} dans `T2`{.language-} : `trouvé`{.language-} ne peut valoir `Vrai`{.language-} que si c'est le cas. Si ce n'est pas le cas, on peut sortir de l'algorithme (lignes 7-8) puisque `x`{.language-} n'est pas dans `T2`{.language-}.
+La boucle des lignes 5-7 va chercher à trouver `x`{.language-} dans `T2`{.language-} : `trouvé`{.language-} ne peut valoir `Vrai`{.language-} que si c'est le cas. Si ce n'est pas le cas, on peut sortir de l'algorithme (lignes 8-9) puisque `x`{.language-} n'est pas dans `T2`{.language-}.
 
 Comme on répète cette boucle intérieure pour tout `x`{.language-} de `T1`{.language-}, l'algorithme est bien correct.
 
@@ -430,24 +430,26 @@ Terminons cette partie avec l'algorithme suivant :
 algorithme permutation(T1: []int, T2: []int) → bool
 ```
 
-Permettant de vérifier que deux tableaux d'entiers $T$ et $T'$ contiennent les mêmes éléments (mêmes valeurs répétées le même nombre de fois), c'est-à-dire de savoir s'il existe une permutation $\sigma$ de $[0, T.\mbox{\small longueur}[$ telle que $T1[i] = T2[\sigma(i)]$ pour tout $i \in [0, T.\mbox{\small longueur}[$ (on n'a pas besoin de la donner).
+Permettant de vérifier que deux tableaux d'entiers $T1$ et $T2$ contiennent les mêmes éléments (mêmes valeurs répétées le même nombre de fois), c'est-à-dire de savoir si les deux tableaux ont même longueur $n$ et s'il existe une permutation $\sigma$ de $[0, n[$ telle que $T1[i] = T2[\sigma(i)]$ pour tout $i \in [0, n[$ (on n'a pas besoin de la donner).
 {% endexercice %}
 {% info %}
 Vous pourrez utiliser [l'algorithme `nombre`{.language-}](./#algorithme-nombre-occurrences).
 {% endinfo %}
 {% details "corrigé" %}
 
-Il faut pouvoir trouver tous les éléments de $T$ dans $T'$ autant de fois qu'ils sont dans $T$. En utilisant `nombre`{.language-}, on a l'algorithme suivant :
+Il faut que les deux tableaux aient même longueur et pouvoir trouver tous les éléments de $T1$ dans $T2$ autant de fois qu'ils sont dans $T1$. En utilisant `nombre`{.language-}, on a l'algorithme suivant :
 
 ```pseudocode
-algorithme égalité(T1: []int, T2: []int) → int
+algorithme permutation(T1: []int, T2: []int) → bool:
+    si T1.longueur ≠ T2.longueur:
+        rendre Faux
     pour chaque x de T1:
         si nombre(T1, x) ≠ nombre(T2, x):
             rendre Faux
     rendre Vrai
 ```
 
-On ne peut rendre Vrai que si tous les éléments de T1 sont dans T2 avec un même nombre d'occurrences. Donc uniquement s'il existe une permutation $\sigma$ de $[0, n-1]$ telle que $T[i] = T[\sigma(i)]$ pour tout $i \in [0, n-1]$.
+On ne peut rendre Vrai que si les deux tableaux ont même longueur $n$ et que tous les éléments de T1 sont dans T2 avec un même nombre d'occurrences (T2 ne peut alors pas contenir d'autres éléments puisque la somme de ces nombres d'occurrences vaut $n$). Donc uniquement s'il existe une permutation $\sigma$ de $[0, n-1]$ telle que $T1[i] = T2[\sigma(i)]$ pour tout $i \in [0, n-1]$.
 
 {% enddetails %}
 
@@ -462,7 +464,7 @@ Donnez et prouvez **un algorithme itératif** de signature :
 supprime(T: []int, v: int) → []int
 ```
 
-Qui rend **un nouveau tableau** contenant la restriction de `t`{.language-} aux valeurs différentes de `v`{.language-}.
+Qui rend **un nouveau tableau** contenant la restriction de `T`{.language-} aux valeurs différentes de `v`{.language-}.
 {% endexercice %}
 {% info %}
 Vous pourrez utiliser [l'algorithme `nombre`{.language-}](./#algorithme-nombre-occurrences).
@@ -472,13 +474,13 @@ Vous pourrez utiliser [l'algorithme `nombre`{.language-}](./#algorithme-nombre-o
 Pour que l'algorithme fonctionne, il faut commencer par connaître la taille du tableau à créer et donc compter le nombre d’occurrences de `v`{.language-} dans `T`{.language-}. Ensuite, il sera possible de remplir le tableau.
 
 ```pseudocode/
-algorithme supprime(T: []int, v: int) → []int
-    ref T2 ← []int{longueur: taille t.longueur - nombre(T, v)}
+algorithme supprime(T: []int, v: int) → []int:
+    ref T2 ← [T.longueur - nombre(T, v)]int
 
     ref j ← 0
-    pour chaque i de [0, t.longueur[:
+    pour chaque i de [0 .. T.longueur[:
         si T[i] ≠ v:
-            T2[j] ← t[i]
+            T2[j] ← T[i]
             j ← j + 1
     
     rendre T2
@@ -513,12 +515,12 @@ Vous pourrez utiliser [l'algorithme `concaténation`{.language-}](./#algorithme-
 {% details "corrigé" %}
 
 ```pseudocode/
-algorithme supprime_rec(t: []int, v: int) → []int
+algorithme supprime_rec(t: []int, v: int) → []int:
     si t.longueur == 0:
         rendre t
 
-    ref t2 ← []int{longueur: t.longueur - 1}
-    pour i de [0, t2.longueur[:
+    ref t2 ← [t.longueur - 1]int
+    pour chaque i de [0 .. t2.longueur[:
         t2[i] ← t[i + 1]
     
     si t[0] == v:
@@ -544,12 +546,12 @@ Donnez et prouvez **un algorithme récursif** de signature :
 retournement_indice(t: []int, i: int) → ∅
 ```
 
-Qui **modifie le tableau** passé en entrée (il ne rend rien !) de telle sorte que les éléments $t[j]$ et $t[t.\mbox{longueur} - 1 - j]$ soient échangés pour tous $i \leq j < t.\mbox{longueur} - i$
+Qui **modifie le tableau** passé en entrée (il ne rend rien !) de telle sorte que les éléments $t[j]$ et $t[t.\mbox{longueur} - 1 - j]$ soient échangés pour tous $j$ tels que $i \leq j < t.\mbox{longueur} - 1 - j$
 {% endexercice %}
 {% details "corrigé" %}
 
 ```pseudocode/
-algorithme retournement_indice(T: []int, i: int) → ∅
+algorithme retournement_indice(T: []int, i: int) → ∅:
     si T.longueur - 1 - i > i:
         ref temp ← T[i]
         T[i] ← T[T.longueur - 1 - i]
@@ -558,14 +560,14 @@ algorithme retournement_indice(T: []int, i: int) → ∅
         retournement_indice(T, i + 1)
 ```
 
-Les lignes 3-5 permettent d'échanger les valeurs `t[i]`{.language-} et `t[t.longueur - 1 - i]`{.language-} du tableau. On peut aussi écrire `t[i], t[t.longueur - 1 - i] ← t[t.longueur - 1 - i], t[i]`{.language-}, comme on le ferait en python, si l'on autorise le fait d'affecter 2 valeurs **en même temps**.
+Les lignes 3-5 permettent d'échanger les valeurs `T[i]`{.language-} et `T[T.longueur - 1 - i]`{.language-} du tableau. On peut aussi écrire `T[i], T[T.longueur - 1 - i] ← T[T.longueur - 1 - i], T[i]`{.language-}, comme on le ferait en python, si l'on autorise le fait d'affecter 2 valeurs **en même temps**.
 
 La finitude est claire puisque :
 
 1. il n'y a qu'un appel récursif
 2. chaque appel se rapproche strictement de la condition d'arrêt
 
-La correction vient du fait que l'on échange bien des valeurs symétriques du tableau par rapport à l'indice du milieu du tableau qui est ici la partie entière de $t.\mbox{longueur} - 1/ 2$.
+La correction vient du fait que l'on échange bien des valeurs symétriques du tableau par rapport à l'indice du milieu du tableau qui est ici la partie entière de $(T.\mbox{longueur} - 1)/ 2$.
 
 {% attention %}
 Lorsque l'on manipule des indices de tableau il faut **toujours** :
@@ -583,10 +585,10 @@ Encapsulez la fonction récursive `retournement_indice(t: []int, i: int) → ∅
 {% details "corrigé" %}
 
 ```pseudocode
-fonction retournement_indice(T: []int, i: int) → ∅
+fonction retournement_indice(T: []int, i: int) → ∅:
     ...  # code de la fonction récursive
 
-algorithme retournement(T: []int) → ∅
+algorithme retournement(T: []int) → ∅:
     retournement_indice(T, 0)
 ```
 
@@ -599,7 +601,7 @@ En déduire un algorithme itératif permettant de retourner un tableau.
 {% details "corrigé" %}
 
 ```pseudocode
-algorithme retournement_indice(t: []int, i: int) → ∅
+algorithme retournement_indice(t: []int, i: int) → ∅:
     ref temp int
     tant que (t.longueur - 1 - i > i):
         temp ← t[i]
@@ -612,7 +614,8 @@ algorithme retournement_indice(t: []int, i: int) → ∅
 Et donc en simplifiant l'écriture :
 
 ```pseudocode
-algorithme retournement(t: []int, i: int) → ∅
+algorithme retournement(t: []int) → ∅:
+    ref i ← 0
     tant que (t.longueur - 1 - i > i):
         t[i], t[t.longueur - 1 - i] ← t[t.longueur - 1 - i], t[i] 
         i ← i + 1
@@ -632,14 +635,14 @@ Donnez et prouvez **un algorithme itératif** de signature :
 palindrome(s: str) → bool
 ```
 
-Qui rend Vrai si le tableau est [un palindrome](https://fr.wikipedia.org/wiki/Palindrome).
+Qui rend Vrai si la chaîne de caractères est [un palindrome](https://fr.wikipedia.org/wiki/Palindrome).
 {% endexercice %}
 {% details "corrigé" %}
 
 ```pseudocode/
-algorithme palindrome(s: str) → bool
-    pour chaque i de [0, s.longueur // 2[:
-        si s[i] ≠ s[T.longueur - 1 - i]:
+algorithme palindrome(s: str) → bool:
+    pour chaque i de [0 .. s.longueur // 2[:
+        si s[i] ≠ s[s.longueur - 1 - i]:
             rendre Faux
     rendre Vrai
 ```
@@ -666,12 +669,12 @@ Qui vérifie si :
 
 {% endexercice %}
 {% info %}
-On considérera qu'un tableau vide (ce qui est le cas si $s.\text{longueur} - 1 - i ≤ i$) est un palindrome.
+On considérera qu'une chaîne de longueur 0 ou 1 (ce qui est le cas si $s.\text{longueur} - 1 - i ≤ i$) est un palindrome.
 {% endinfo %}
 {% details "corrigé" %}
 
 ```pseudocode/
-algorithme palindrome_rec(s: str, i: int) → bool
+algorithme palindrome_rec(s: str, i: int) → bool:
     si s.longueur - 1 - i ≤ i:
         rendre Vrai
     si  s[i] ≠ s[s.longueur - 1 - i]:
@@ -698,7 +701,7 @@ Encapsulez la fonction récursive `palindrome_rec(s: str, i: int) → bool`{.lan
 {% details "corrigé" %}
 
 ```pseudocode
-fonction palindrome_rec(s: str, i: int) → bool
+fonction palindrome_rec(s: str, i: int) → bool:
     si s.longueur - 1 - i ≤ i:
         rendre Vrai
     si  s[i] ≠ s[s.longueur - 1 - i]:
@@ -706,7 +709,7 @@ fonction palindrome_rec(s: str, i: int) → bool
     
     rendre palindrome_rec(s, i + 1)
 
-algorithme palindrome(T: str) → bool
+algorithme palindrome(s: str) → bool:
     rendre palindrome_rec(s, 0)
 ```
 
@@ -714,13 +717,13 @@ algorithme palindrome(T: str) → bool
 
 {% exercice %}
 
-L'algorithme `palindrome_rec(s: str, i: int) → bool`{.language-pseudocode} devrait être écrit sous une forme de [récursion terminale](../pseudo-code/récursifs-itératifs/#récursion-terminale), transformez-le en programme itératif.
+L'algorithme `palindrome_rec(s: str, i: int) → bool`{.language-pseudocode} est écrit sous la forme d'une [récursion terminale](../pseudo-code/récursifs-itératifs/#récursion-terminale), transformez-le en programme itératif.
 
 {% endexercice %}
 {% details "corrigé" %}
 
 ```pseudocode
-algorithme palindrome_pas_rec(s: str, i: int) → bool
+algorithme palindrome_pas_rec(s: str, i: int) → bool:
     tant que (s.longueur - 1 - i > i): 
         si  s[i] ≠ s[s.longueur - 1 - i]:
             rendre Faux
@@ -731,7 +734,7 @@ algorithme palindrome_pas_rec(s: str, i: int) → bool
 {% enddetails %}
 
 
-## Construire un algorithme sous forme terminale avec un accumulateur
+## <span id="accumulateur"></span>Construire un algorithme sous forme terminale avec un accumulateur
 
 {% exercice %}
 Écrivez sous la forme d'une [récursion terminale](../pseudo-code/récursifs-itératifs/#récursion-terminale) l'algorithme de signature :
@@ -740,7 +743,7 @@ algorithme palindrome_pas_rec(s: str, i: int) → bool
 algorithme puissance_2(m: int, n: int) → int
 ```
 
-Qui rend le plus grand entier de la forme $2^p \cdot m$ plus petit que $n$.
+Qui rend, pour $0 < m < n$, le plus grand entier de la forme $2^p \cdot m$ strictement plus petit que $n$.
 
 {% endexercice %}
 {% details "corrigé" %}
@@ -750,7 +753,7 @@ algorithme puissance_2(m: int, n: int) → int:
     si 2 * m ≥ n:
         rendre m
     sinon:
-        rendre f(2 * m, n)
+        rendre puissance_2(2 * m, n)
 ```
 
 C'est bien une récursion terminale puisque le code est équivalent à :
@@ -766,7 +769,7 @@ algorithme puissance_2(m: int, n: int) → int:
     si c(m, n) == Vrai:
         rendre g(m, n)
     sinon:
-        rendre f(2 * m, n)
+        rendre puissance_2(2 * m, n)
 ```
 
 Avec le type `A` étant un couple d'entiers et `B` le type entier.
@@ -789,10 +792,10 @@ Le rendre récursif terminal est impossible en ne gardant qu'un seul paramètre.
 fonction factorielle_term(n: int, acc: int) → int:
     si n == 1:
         rendre acc
-    rendre factorielle(n-1, n * acc)
+    rendre factorielle_term(n-1, n * acc)
 
 
-algorithme factorielle(n: int  # n > 1
+algorithme factorielle(n: int  # n ≥ 1
                       ) → int:
     rendre factorielle_term(n, 1)
 ```
@@ -809,7 +812,7 @@ Montrer que l'algorithme précédent :
 
 Il est clairement sous la forme récursive terminale. Il finit car chaque récursion se rapproche strictement de la condition d'arrêt.
 
-Enfin, `acc`{.language-} va contenir la factorielle comme le prouve une récursion triviale sur $n$.
+Enfin, `acc`{.language-} va contenir la factorielle comme le prouve une récurrence triviale sur $n$.
 
 {% enddetails %}
 
@@ -883,7 +886,7 @@ La technique de l'accumulateur (_ie._ l'ajout de variables) est fondamentale pou
 
 ## <span id="fonction-McCarty"></span>Fonction 91 de McCarthy
 
-Terminons cette partie par une bizarrerie algorithmique comme on les aime. Elle vient de [John McCarthy](https://fr.wikipedia.org/wiki/John_McCarthy), informaticien de renom et créateur [du langage Lisp](https://fr.wikipedia.org/wiki/Lisp) en 1958. Lisp est le premier langage fonctionnel et a été [le deuxième langage de programmation](https://fr.wikipedia.org/wiki/Histoire_des_langages_de_programmation) au monde, deux ans après [le Fortran](https://fr.wikipedia.org/wiki/Fortran).
+Terminons cette partie par une bizarrerie algorithmique comme on les aime. Elle vient de [John McCarthy](https://fr.wikipedia.org/wiki/John_McCarthy), informaticien de renom et créateur [du langage Lisp](https://fr.wikipedia.org/wiki/Lisp) en 1958. Lisp est le premier langage fonctionnel et l'un des [tout premiers langages de programmation](https://fr.wikipedia.org/wiki/Histoire_des_langages_de_programmation) de haut niveau, juste après [le Fortran](https://fr.wikipedia.org/wiki/Fortran) (1957).
 
 {% lien %}
 [La fonction 91 de McCarthy](https://fr.wikipedia.org/wiki/Fonction_91_de_McCarthy) :
@@ -926,7 +929,7 @@ Le programme de la question précédente n'est pas forcément un algorithme puis
 
 {% exercice %}
 
-Montrez que $M^k(n) = g(n, k)$ avec :
+Montrez que $M^c(n) = g(n, c)$ avec :
 
 <div>
 $$
@@ -969,7 +972,6 @@ Démontrez que pour tout entier $n$ tel que $90 \leq n < 101$, on a $M(n) = M(n+
 {% endexercice %}
 {% details "corrigé" %}
 
-Comme on peut écrire cette fonction comme une récursion terminale, l'écriture itérative est aisée :
 Pour $90 \leq n < 101$, on a :
 
 <div>
@@ -982,7 +984,7 @@ M(n) & = & M(M(n + 11))\\
 $$
 </div>
 
-On arrive à ce résultat en 1 récursion : la ligne 5 de l'algorithme en pseudocode de la question précédente.
+On arrive à ce résultat en 1 récursion : le calcul de $M(n + 11)$ ne nécessite pas de récursion puisque $n + 11 > 100$.
 {% enddetails %}
 
 {% exercice %}
@@ -1013,7 +1015,7 @@ Donnez la valeur de $M(n)$ pour tout $n< 101$ et en déduire que la fonction de 
 {% endexercice %}
 {% details "corrigé" %}
 
-On a $M(91) = M(92) = \dots = M(101) = 91$ et pour tout $n < 90$ il existera $k > 1$ et $91\leq n'< 101$ tels que $M(n) = M^k(n') = 91$
+On a $M(91) = M(92) = \dots = M(101) = 91$ et pour tout $n < 90$ il existera $k > 1$ et $90\leq n'< 101$ tels que $M(n) = M^k(n') = 91$
 
 Comme il faut un nombre fini d'itérations pour passer de $M(n)$ à $M(n+1)$ on en déduit qu'il faut bien un nombre fini d'itérations pour calculer $M(91)$ (disons $I$), et donc également pour calculer $M^k(91)$ quel que soit $k>0$ (il en faut $k\cdot I$).
 

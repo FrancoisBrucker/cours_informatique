@@ -154,7 +154,7 @@ Ceci est dû au fait que les nombres deviennent absurdement grands et que le cal
 
 
 {% exercice %}
-L'algorithme de multiplication pour de grandes valeurs de $n$ prend de l'ordre du nombre de chiffres de $n$ à être exécuté, c'est-à-dire de l'ordre de $\mathcal{O}(\ln(n))$ opérations. En déduire que la complexité de notre algorithme est de l'ordre de $\mathcal{O}(n^2\ln(n))$
+La multiplication d'un petit entier par un très grand entier $N$ prend de l'ordre du nombre de chiffres de $N$ à être exécutée, c'est-à-dire de l'ordre de $\mathcal{O}(\ln(N))$ opérations. En déduire que la complexité de notre algorithme est de l'ordre de $\mathcal{O}(n^2\ln(n))$
 
 {% endexercice %}
 {% details "corrigé" %}

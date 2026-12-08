@@ -45,7 +45,7 @@ Les lignes du paquet 1 vont être exécutées autant de fois que la boucle va it
 
 De la même manière, les lignes du paquet 2 vont être exécutées autant de fois que la boucle va itérer, c'est-à-dire `fin.longueur`{.language-} fois. La complexité du paquet 2 est donc : $\mathcal{O}(\mbox{fin.longueur})$.
 
-Enfin, les lignes du paquet 3 vont toutes être exécutées 1 fois : la complexité totale de l'exécution de toutes les lignes du paquet 3 va être $\mathcal{O}(1)$.
+Enfin, les lignes du paquet 3 vont toutes être exécutées 1 fois et sont en $\mathcal{O}(1)$, sauf la ligne 2 qui crée un tableau de longueur `début.longueur + fin.longueur`{.language-} : la complexité totale de l'exécution de toutes les lignes du paquet 3 va être $\mathcal{O}(\mbox{début.longueur} + \mbox{fin.longueur})$.
 
 La complexité totale est donc en $\mathcal{O}(\mbox{début.longueur} + \mbox{fin.longueur})$.
 
@@ -71,14 +71,14 @@ Quelle est la complexité min et max de l'algorithme `intersection_non_vide`{.la
 ### Mêmes valeurs
 
 {% aller %}
-[Création et preuve de l'égalité des valeurs](../../1-algorithme/projet/#algorithme-intersection-non-vide)
+[Création et preuve de l'égalité des valeurs](../../1-algorithme/projet/#algorithme-égalité-valeurs)
 {% endaller %}
 {% exercice %}
 Quelle est la complexité min et max de l'algorithme `égalité_valeurs`{.language-} ?
 {% endexercice %}
 {% details "corrigé" %}
 
-- Dans le meilleur des cas, si les deux tableaux ne contiennent aucune valeur commune, on rend `Faux` le plus vite possible. L'algorithme fait une seule itération de la première boucle `tant que`{.language-} et toutes les itérations de la seconde : la complexité min est $\mathcal{O}(T2.\mbox{\small longueur})$
+- Dans le meilleur des cas, si les deux tableaux ne contiennent aucune valeur commune, on rend `Faux` le plus vite possible. L'algorithme fait une seule itération de la première boucle `pour chaque`{.language-} et toutes les itérations de la seconde : la complexité min est $\mathcal{O}(T2.\mbox{\small longueur})$
 
 - Dans le cas le pire, si $T1 = T2$ par exemple, on rend `Vrai` et on a effectué toutes les itérations des deux boucles `pour chaque` imbriquées : on a effectué $\mathcal{O}(T1.\mbox{\small longueur} \cdot T2.\mbox{\small longueur})$ opérations.
 
@@ -87,16 +87,16 @@ Quelle est la complexité min et max de l'algorithme `égalité_valeurs`{.langua
 ### Permutations
 
 {% aller %}
-[Création et preuve de l'égalité des éléments](../../1-algorithme/projet/#algorithme-intersection-non-vide)
+[Création et preuve de l'égalité des éléments](../../1-algorithme/projet/#algorithme-permutation)
 {% endaller %}
 {% exercice %}
 Quelle est la complexité min et max de l'algorithme `permutation`{.language-} ?
 {% endexercice %}
 {% details "corrigé" %}
 
-- Dans le meilleur des cas, si les deux tableaux ne contiennent aucune valeur commune, on rend `Faux` le plus vite possible. L'algorithme fait une seule itération de la première boucle et une vérification de `nombre`{.language-} : la complexité min est $\mathcal{O}(T1.\mbox{\small longueur} + T2.\mbox{\small longueur})$
+- Dans le meilleur des cas, si les deux tableaux n'ont pas la même longueur, on rend `Faux` en $\mathcal{O}(1)$ opérations. Si les deux tableaux ont même longueur mais ne contiennent aucune valeur commune, on rend `Faux` le plus vite possible : l'algorithme fait une seule itération de la boucle et deux exécutions de `nombre`{.language-}. La complexité min pour des tableaux de même longueur est donc $\mathcal{O}(T1.\mbox{\small longueur} + T2.\mbox{\small longueur})$
 
-- dans le cas le pire, si $T1 = T2$, il faut exécuter l'algorithme `nombre`{.language-}, de complexité min et max égale à la taille du tableau en entrée, autant de fois qu'il y a d'éléments dans t1 et pour les tableaux t et t2. La complexité totale est donc de : $\mathcal{O}(T1.\mbox{\small longueur}) \cdot (t1.\mbox{\small longueur} + T2.\mbox{\small longueur})$
+- dans le cas le pire, si $T1 = T2$, il faut exécuter l'algorithme `nombre`{.language-}, de complexité min et max égale à la taille du tableau en entrée, autant de fois qu'il y a d'éléments dans `T1`{.language-} et pour les tableaux `T1`{.language-} et `T2`{.language-}. La complexité totale est donc de : $\mathcal{O}(T1.\mbox{\small longueur} \cdot (T1.\mbox{\small longueur} + T2.\mbox{\small longueur}))$
 
 {% enddetails %}
 
@@ -105,7 +105,7 @@ Quelle est la complexité min et max de l'algorithme `permutation`{.language-} ?
 ### Itératif
 
 {% aller %}
-[Création et preuve de l'algorithme suppression valeurs itératif](../../1-algorithme/projet/#suppression-valeur-itératif)
+[Création et preuve de l'algorithme suppression valeurs itératif](../../1-algorithme/projet/#algorithme-suppression-valeur-itératif)
 {% endaller %}
 
 {% exercice %}
@@ -134,7 +134,8 @@ L'algorithme est récursif, calculer sa complexité va dépendre d'une équation
 
 Regardons la complexité de l'algorithme ligne à ligne :
 
-- lignes 1 à 4 : chaque ligne est en $\mathcal{O}(1)$. Complexité totale de ce paquet : $\mathcal{O}(1)$
+- lignes 1 à 3 : chaque ligne est en $\mathcal{O}(1)$. Complexité totale de ce paquet : $\mathcal{O}(1)$
+- ligne 5 : création d'un tableau de longueur $n-1$ en $\mathcal{O}(n)$
 - lignes 6 à 7 : une boucle de $n-1 = \mathcal{O}(n)$ itérations. Comme chaque ligne de la boucle est en $\mathcal{O}(1)$, la complexité totale de ce paquet est : $\mathcal{O}(n)$
 - lignes 9 à 12 : selon la valeur du test soit la ligne 10 soit la ligne 12 est exécutée.
 
@@ -211,14 +212,14 @@ C(i) & = & \mathcal{O}(1) + C(i + 1)\\
 $$
 </div>
 
-Avec $C(n/2) = \mathcal{O}(1)$ si $n$ est la taille du tableau. Comme pour le calcul de la complexité du palindrome, on a : $C(i) = \mathcal{O}(n/2 - i) = \mathcal{O}(n)$.
+Avec $C(n/2) = \mathcal{O}(1)$ si $n$ est la taille du tableau. On a donc : $C(i) = \mathcal{O}(n/2 - i)$ et la complexité de `retournement_indice(T, 0)`{.language-} vaut $C(0) = \mathcal{O}(n)$.
 
 {% enddetails %}
 
-## McCarty
+## McCarthy
 
 {% aller %}
-[Définitions et propriétés de la fonction de McCarty](../../1-algorithme/projet/#fonction-McCarty)
+[Définitions et propriétés de la fonction de McCarthy](../../1-algorithme/projet/#fonction-McCarty)
 {% endaller %}
 
 En utilisant uniquement la relation de récurrence, résolvez les exercices suivants (vous pourrez utiliser ce que l'on a démontré précédemment) :
@@ -238,7 +239,7 @@ Montrer que le calcul de $M^k(91)$ passe par le calcul de $M^{k-1}(91)$ si $k>1$
 {% endexercice %}
 {% details "corrigé" %}
 
-$M^k(91) = M^k(M(102)) = M^k(92) = \dots = M^k(101) = M^{k-1}(91)$
+$M^k(91) = M^{k-1}(M(91)) = M^{k-1}(M(M(102))) = M^{k-1}(M(92)) = \dots = M^{k-1}(M(101)) = M^{k-1}(91)$
 {% enddetails %}
 
 {% exercice %}
@@ -247,7 +248,7 @@ En déduire que le nombre maximum d'appels à $M$ pour calculer $M(n)$ est 201.
 {% details "corrigé" %}
 
 - si $n > 100$ il y a 1 appel,
-- si $101 > n > 90$, il y a 2 appels pour passer $M(n)$ à $M(n+1)$. Donc au plus 19 appels pour aller de $M(91)$ à $M(100)$ qui se calcule en 2 appels $M(100) = M(M(111)) = M(101) = 91$.
+- si $101 > n > 90$, il y a 2 appels pour passer de $M(n)$ à $M(n+1)$ ($M(n) = M(M(n+11)) = M(n+1)$). Donc au plus 20 appels pour aller de $M(91)$ à $M(101)$ qui se calcule en 1 appel : le calcul de $M(91)$ nécessite 21 appels.
 - sinon, $n \leq 90$ et $M(n)$ sera égal à un $M^k(n')$ avec $90 < n' < 101$. Le maximum sera atteint pour $n=1$ en 11 appels, $M^{11}(111) = M^{10}(101) = M^{9}(91)$.
 
 Le nombre d'appels maximum sera atteint pour $n=1$. Dans ce cas-là,

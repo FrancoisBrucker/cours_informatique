@@ -221,7 +221,7 @@ ref T' []int
 T' ← [9]int
 
 pour chaque i de [0 .. 9[:
-    T[i] ← i + 1
+    T'[i] ← i + 1
 
 ```
 

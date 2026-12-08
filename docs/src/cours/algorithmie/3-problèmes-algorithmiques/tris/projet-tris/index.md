@@ -39,7 +39,7 @@ On code des tris et on vérifie que nos algorithmes fonctionnent.
 
 - on vérifie que python est OK avec le terminal et avec vscode
 - on vérifie que le linter est actif dans vscode
-- on vérifie que les tests fonctionnent (en créant un test bidon dans `tests_tris.py`{.fichier} et en vérifiant que `pytest` et vscode le trouvent)
+- on vérifie que les tests fonctionnent (en créant un test bidon dans `test_tris.py`{.fichier} et en vérifiant que `pytest` et vscode le trouvent)
 
 {% endfaire %}
 
@@ -59,10 +59,10 @@ Pour les tests des algorithmes de tri, vous pouvez par exemple utiliser 3 tablea
 
 - le tableau des $3$ premiers entiers triés par ordre croissant
 - le tableau des $3$ premiers entiers triés par ordre décroissant
-- le tableau des $3$ premiers entiers mélangé (choisissez une permutation)
+- le tableau des $3$ premiers entiers mélangés (choisissez une permutation)
 
 {% attention %}
-les deux fonctions [`sélection`{.language-}](../algorithme-sélection) et [`insertion`{.language-}](../algorithme-insertion) du cours sur les tris ne rendent rien. Elles **modifient** leurs paramètres. Pour tester de telles fonctions, il faut créer un objet dont on va tester s'il est bien modifié après être passé en paramètre de la fonction à tester. Le test suivant par exemple vérifie que la fonction `sélection`{.language-} trie bien un tableau trié par ordre décroissant :
+Les deux fonctions [`sélection`{.language-}](../algorithme-sélection) et [`insertion`{.language-}](../algorithme-insertion) du cours sur les tris ne rendent rien. Elles **modifient** leurs paramètres. Pour tester de telles fonctions, il faut créer un objet dont on va tester s'il est bien modifié après être passé en paramètre de la fonction à tester. Le test suivant par exemple vérifie que la fonction `sélection`{.language-} trie bien un tableau trié par ordre décroissant :
 
 ```python
 def test_sélection_décroissant():
@@ -85,10 +85,10 @@ Relisez [le projet exponentiation](../../exponentiation/implémentation-code/) p
 
 {% endaller %}
 
-Maintenant que vous êtes prêt, on peut commencer :
+Maintenant que vous êtes prêts, on peut commencer :
 
 {% faire %}
-Créez un fichier `mesure.py`{.fichier} et recodez-y la fonction `donne_pas` de [la partie mesure du temps](../../exponentiation/implémentation-code/#mesure-temps) (vous n'oublierez pas ses tests).
+Créez un fichier `mesure.py`{.fichier} et codez-y une fonction `donne_pas(K, N_min, N_max)`{.language-} qui rend une liste de `K`{.language-} entiers régulièrement espacés allant de `N_min`{.language-} à `N_max`{.language-} (comme le fait `np.linspace`{.language-} dans [la partie sur la mesure du temps](../../../2-complexités/complexité-code/#fichier-mesure-temps)). Vous n'oublierez pas ses tests.
 {% endfaire %}
 
 Pour étudier les complexités de ces deux tris, on va créer un fichier à part :
@@ -120,7 +120,7 @@ def temps_sélection(T):
 
 {% enddetails %}
 
-Puis on va adapter ce que l'on a fait pour l'exponentiation. Comme le tri par par sélection prend le même nombre d'opérations pour trier tous les tableaux de même taille, cela va être facile.
+Puis on va adapter ce que l'on a fait pour l'exponentiation. Comme le tri par sélection prend le même nombre d'opérations pour trier tous les tableaux de même taille, cela va être facile.
 
 {% faire %}
 Vérifiez qu'il faut environ 1 seconde pour trier un tableau de taille $N = 8000$ avec le tri par sélection.
@@ -148,19 +148,19 @@ Créez dans le fichier `mesure.py`{.fichier} une fonction `temps_insertion(T: []
 
 {% endexercice %}
 
-Le tri par insertion ne prend pas le même nombre d'opérations quelque soit le tableau :
+Le tri par insertion ne prend pas le même nombre d'opérations quel que soit le tableau :
 
-- les tableaux triés par ordre croissant prendrons de l'ordre de $\mathcal{O}(n)$ opérations où $n$ est la taille du tableau
-- les tableaux triés par ordre décroissant prendrons de l'ordre de $\mathcal{O}(n^2)$ opérations où $n$ est la taille du tableau
+- les tableaux triés par ordre croissant prendront de l'ordre de $\mathcal{O}(n)$ opérations où $n$ est la taille du tableau
+- les tableaux triés par ordre décroissant prendront de l'ordre de $\mathcal{O}(n^2)$ opérations où $n$ est la taille du tableau
 
-Vérifiez le expérimentalement :
+Vérifiez-le expérimentalement :
 
 {% faire %}
 Ajoutez au programme du fichier `main_tris_basiques.py`{.fichier} deux nouvelles listes :
 
 - la liste `taille_tableau`{.language-} qui est le retour de la fonction `donne_pas(20, 1, N)`{.language-} (avec $N=8000$)
 - la liste `mesures_temps_insertion_croissant`{.language-} telle que `mesures_temps_insertion_croissant[i]`{.language-} corresponde au temps mis pour exécuter le tri insertion avec le tableau `list(range(taille_tableau[i]))`{.language-}
-- la liste `mesures_temps_insertion_décroissant`{.language-} telle que `mesures_temps_instertion_décroissant[i]`{.language-} corresponde au temps mis pour exécuter le tri insertion avec le tableau `list(range(taille_tableau[i] - 1, -1, -1))`{.language-}
+- la liste `mesures_temps_insertion_décroissant`{.language-} telle que `mesures_temps_insertion_décroissant[i]`{.language-} corresponde au temps mis pour exécuter le tri insertion avec le tableau `list(range(taille_tableau[i] - 1, -1, -1))`{.language-}
   {% endfaire %}
 
 Affichez les tableaux `mesures_temps_insertion_croissant`{.language-} et `mesures_temps_insertion_décroissant`{.language-}. Le premier doit augmenter moins vite que le second :
@@ -168,8 +168,8 @@ Affichez les tableaux `mesures_temps_insertion_croissant`{.language-} et `mesure
 {% faire %}
 Vérifiez que :
 
-- le rapport `mesures_temps_insertion_croissant[i] / (taille_tableau[i])`{.language-} reste à peut prêt constant
-- le rapport `mesures_temps_insertion_décroissant[i] / (taille_tableau[i] ** 2)`{.language-} reste à peut prêt constant
+- le rapport `mesures_temps_insertion_croissant[i] / (taille_tableau[i])`{.language-} reste à peu près constant
+- le rapport `mesures_temps_insertion_décroissant[i] / (taille_tableau[i] ** 2)`{.language-} reste à peu près constant
   {% endfaire %}
 
 ### Complexité en moyenne
@@ -177,7 +177,7 @@ Vérifiez que :
 Pour connaître l'espérance de la complexité, il faut calculer la complexité en moyenne de l'algorithme. Pour cela il faut pouvoir créer un tableau aléatoire et calculer le temps mis pour le trier. Pour éviter tout cas particulier, on fait des moyennes de mesures.
 
 {% exercice %}
-Créez dans le fichier `mesure.py`{.fichier} la fonction `tableau_aléatoire(n)`{.language-} qui rend un tableau de taille $n$ contenant les $n$ premiers entiers placé à des positions aléatoires.
+Créez dans le fichier `mesure.py`{.fichier} la fonction `tableau_aléatoire(n)`{.language-} qui rend un tableau de taille $n$ contenant les $n$ premiers entiers placés à des positions aléatoires.
 {% endexercice %}
 {% info %}
 Vous pourrez utiliser les techniques de [création de listes classiques](/cours/coder-et-développer/apprendre-programmation/concepts/conteneurs/listes/#listes-classiques) pour créer ces listes.
@@ -188,18 +188,18 @@ Nous allons utiliser cette fonction pour mesurer le temps moyen du tri insertion
 Ajoutez au programme du fichier `main_tris_basiques.py`{.fichier} la liste `mesures_temps_insertion_moyen`{.language-} telle que `mesures_temps_insertion_moyen[i]`{.language-} corresponde au temps mis pour exécuter le tri insertion avec le tableau `tableau_aléatoire(taille_tableau[i])`{.language-}.
 {% endfaire %}
 
-Le temps moyen du tri insertion doit être comparable au temps maximum. Vérifiez le :
+Le temps moyen du tri insertion doit être comparable au temps maximum. Vérifiez-le :
 
 {% faire %}
-Vérifiez que le rapport `mesures_temps_insertion_décroissant[i] / mesures_temps_insertion_moyen[i]`{.language-} reste à peut prêt constant
+Vérifiez que le rapport `mesures_temps_insertion_décroissant[i] / mesures_temps_insertion_moyen[i]`{.language-} reste à peu près constant
 {% endfaire %}
 
 ### Graphiques
 
-Nous allons faire comme pour [le projet exponentiation](../../exponentiation/implémentation-code/) et afficher nos mesures de temps. Si vous n'aviez pas fait la partie graphique de ce projet, commencez par lire [la partie consacré à Matplotlib](../../exponentiation/implémentation-code/#Matplotlib) pour installer la bibliothèque et faire son tutoriel.
+Nous allons faire comme pour [le projet exponentiation](../../exponentiation/implémentation-code/) et afficher nos mesures de temps. Si vous n'aviez pas fait la partie graphique de ce projet, commencez par relire [la partie consacrée à la représentation graphique](../../../2-complexités/complexité-code/#representation-graphique) et [le projet de mesure des complexités](../../../2-complexités/projet-complexité-code/) pour installer matplotlib.
 
 {% exercice %}
-En utilisant le code du projet exponentiel, affichez sur un même graphique (l'abscisse est le tableau `taille_tableau`{.language-}) :
+En utilisant le code du projet exponentiation, affichez sur un même graphique (l'abscisse est le tableau `taille_tableau`{.language-}) :
 
 - le tableau `mesures_temps_insertion_croissant`{.language-}
 - le tableau `mesures_temps_insertion_décroissant`{.language-}
@@ -212,11 +212,11 @@ L'allure des 3 courbes est-elle conforme aux résultats théoriques de complexit
 ## Tri à bulles
 
 {% exercice %}
-Implémentez [le tri à bulle optimisé](https://fr.wikipedia.org/wiki/Tri_%C3%A0_bulles) dans le fichier `tris.py`{.fichier} (nommez l'algorithme `bulles`) et ses tests dans le fichier `test_tris.py`{.fichier}.
+Implémentez [le tri à bulles optimisé](https://fr.wikipedia.org/wiki/Tri_%C3%A0_bulles) dans le fichier `tris.py`{.fichier} (nommez l'algorithme `bulles`) et ses tests dans le fichier `test_tris.py`{.fichier}.
 
 {% endexercice %}
 
-### Complexités du tri à bulle
+### Complexités du tri à bulles
 
 {% exercice %}
 Créez dans le fichier `mesure.py`{.fichier} une fonction `temps_bulles(T: []int) -> float`{.language-} qui, à partir d'un tableau $T$ en entrée, rend le temps mis pour exécuter cet algorithme avec le tableau donné.
@@ -253,11 +253,11 @@ def temps_bulles(T):
 
 {% endinfo %}
 
-Les complexités maximales (pour les tableau triés par ordre décroissant) et moyenne du tri à bulles sont de $\mathcal{O}(n^2)$ opérations où $n$ est la taille du tableau et la complexité minimale (pour les tableau triés par ordre croissant) de $\mathcal{O}(n^2)$ opérations. Vérifiez le expérimentalement :
+Les complexités maximale (pour les tableaux triés par ordre décroissant) et moyenne du tri à bulles optimisé sont de $\mathcal{O}(n^2)$ opérations où $n$ est la taille du tableau et la complexité minimale (pour les tableaux triés par ordre croissant) de $\mathcal{O}(n)$ opérations. Vérifiez-le expérimentalement :
 
 {% exercice %}
 
-Dans un fichier `main_bulles`{.fichier}, affichez le graphique des complexités minimales, maximales et moyenne pour le tri à bulle.
+Dans un fichier `main_bulles.py`{.fichier}, affichez le graphique des complexités minimale, maximale et moyenne pour le tri à bulles.
 
 {% endexercice %}
 
@@ -290,7 +290,7 @@ def insertion_visu(T):
             j -= 1
         T[j] = courant
         draw_tab(T)
-    draw_tab(tab)
+    draw_tab(T)
 
 
 fig, ax = plt.subplots(figsize=(20, 5))
@@ -334,7 +334,7 @@ N'oubliez pas que le tri fusion possède une fonction annexe `combiner`{.languag
 Les complexités des tris rapide et fusion sont identiques en moyenne.
 
 {% exercice %}
-En utilisant ce que vous avez appris avec les tris simples, vérifiez que les complexités en moyennes des tris rapide et fusion sont similaires et correspondent bien à $\mathcal{n\ln(n)}$ où $n$ est la taille du tableau.
+En utilisant ce que vous avez appris avec les tris simples, vérifiez que les complexités en moyenne des tris rapide et fusion sont similaires et correspondent bien à $\mathcal{O}(n\ln(n))$ où $n$ est la taille du tableau.
 {% endexercice %}
 {% info %}
 Vous pouvez suivre [ce tutoriel](https://www.pythoncentral.io/resetting-the-recursion-limit/) qui vous explique comment faire pour augmenter le nombre limite de récursions dans `main_rapide.py`{.fichier}.

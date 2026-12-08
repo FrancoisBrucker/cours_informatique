@@ -41,7 +41,7 @@ Entrées :
 Sortie :
     un booléen
 Programme :
-    parcourir chaque élément de t jusqu'à trouver un élément dont la valeur est égale à la valeur de x.
+    parcourir chaque élément de T jusqu'à trouver un élément dont la valeur est égale à la valeur de x.
     Si on trouve un tel élément, rendre "Vrai"
     Sinon rendre "Faux"
 ```
@@ -52,8 +52,8 @@ En pseudo-code, cela va donner ça :
 
 ```pseudocode
 algorithme recherche(T: []int,
-                     x: int      # entier recherché dans t
-                    ) → bool:    # Vrai si x est dans t
+                     x: int      # entier recherché dans T
+                    ) → bool:    # Vrai si x est dans T
 
     pour chaque e de T:
         si e == x:
@@ -138,7 +138,7 @@ On peut utiliser le pseudo code de nom _recherche_ dans d'autres pseudo-codes co
 ```pseudocode
 
 ref T []int ← [1, 2, 6]
-ref trouve ← recherche(t, 6)
+ref trouve ← recherche(T, 6)
 
 affiche à l'écran trouve
 ```
@@ -153,7 +153,7 @@ Est un pseudo-code valide puisque `recherche`{.language-} est bien défini et ut
 
 Dans l'exemple précédent, tout se passe comme si on disposait de deux ordinateurs, un qui exécute le pseudo-code, l'autre la fonction `recherche`{.language-} :
 
-1. le passage de l'ordinateur effectuant le pseudo-code à l'ordinateur exécutant l'algorithme `recherche`{.language-} se fait en affectant les paramètres de la fonction recherche (ce sont des variables) à des objets manipulés par le pseudo-code : ici un tableau valant `[1, 2, 3]`{.language-}
+1. le passage de l'ordinateur effectuant le pseudo-code à l'ordinateur exécutant l'algorithme `recherche`{.language-} se fait en affectant les paramètres de la fonction recherche (ce sont des variables) à des objets manipulés par le pseudo-code : ici un tableau valant `[1, 2, 6]`{.language-} et l'entier `6`{.language-}
 2. le passage de l'ordinateur effectuant l'algorithme `recherche`{.language-} à l'ordinateur exécutant le pseudo-code se fait par le retour de la fonction
 
 Dans l'exemple précédent, la variable `e`{.language-} définie dans l'algorithme `recherche`{.language-} n'est pas visible depuis le pseudo-code. En revanche, l'objet booléen de retour est lui transmis au pseudo-code via l'instruction `rendre`{.language-pseudocode}.
@@ -171,7 +171,7 @@ fonction recherche(T: []int, x: int) → bool:
     rendre Faux
 
 algorithme exorcisme(T: []int) → str:
-    si recherche(t, 666):
+    si recherche(T, 666):
         rendre "Aspergez votre ordinateur d'eau bénite. Vite !"
     sinon:
         rendre "Tout va bien, le tableau n'est pas possédé. Ouf."
@@ -199,8 +199,8 @@ algorithme calculatrice() → ∅:
 {% details "corrigé" %}
 L'entier `x`{.language-} de la fonction est indépendant de l'entier `x`{.language-} défini dans l'algorithme. L'exécution de l'algorithme affichera alors :
 
-1. le double de l'entier demandé à l'utilisateur : exécution de la ligne 5 
-2. l'entier demandé à l'utilisateur : exécution de la ligne 13
+1. le double de l'entier demandé à l'utilisateur : exécution de la ligne 4
+2. l'entier demandé à l'utilisateur : exécution de la ligne 12
 
 {% enddetails%}
 
@@ -242,7 +242,7 @@ Vérifiez toujours très soigneusement vos algorithmes lorsque vous créez des t
 
 ## <span id="type"></span>Signature d'un algorithme ou d'une fonction
 
-Lorsque l'on définit un algorithme ou un pseudo-code on explicite le type des objets en entrée et en sortie :
+Lorsque l'on définit un algorithme ou une fonction on explicite le type des objets en entrée et en sortie :
 
 {% definition %}
 Une **_signature de fonction_** associe :
@@ -272,7 +272,7 @@ Le **_type_** d'un algorithme est sa signature sans son nom.
 
 Par exemple pour l'algorithme `recherche`{.language-} :
 
-- sa signature est `recherche(T []int, x int) → bool`{.language-} ou `recherche([]int, int) → bool`{.language-}
+- sa signature est `recherche(T: []int, x: int) → bool`{.language-} ou `recherche([]int, int) → bool`{.language-}
 - son type est `([]int, int) → bool`{.language-}
 
 Associer un type à une fonction lui permet d'être associée à un nom comme tout autre objet. Par exemple, en supposant que la fonction `recherche`{.language-} soit définie :
@@ -303,8 +303,8 @@ Par exemple l'algorithme suivant est une implémentation récursive de l'algorit
 
 ```pseudocode
 algorithme recherche(T: []int,
-                     x: int     # entier recherché dans t
-                    ) → bool:   # Vrai si x est dans t
+                     x: int     # entier recherché dans T
+                    ) → bool:   # Vrai si x est dans T
 
     si T.longueur == 0:
         rendre Faux

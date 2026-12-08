@@ -9,9 +9,9 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-Le tri par insertion est un exemple d'algorithmes dont les complexité minimum et maximum sont très différentes. Il est alors nécessaire de calculer la complexité en moyenne pour avoir une idée de la complexité attendu pour un tableau aléatoire (_ie_ inconnu).
+Le tri par insertion est un exemple d'algorithme dont les complexités minimum et maximum sont très différentes. Il est alors nécessaire de calculer la complexité en moyenne pour avoir une idée de la complexité attendue pour un tableau aléatoire (_ie_ inconnu).
 
-Cet algorithme est une extension de [l'algorithme `est_trie`{.language-}](../reconnaissance/#algorithme-est-trie). Plutôt que de rendre `False`{.language-} il répare. L'algorithme `est_trie`{.language-} répond `False`{.language-} au plus petit `i`{.language-} tel que `T[i] < T[i-1]`{.language-}. On est alors dans le cas où :
+Cet algorithme est une extension de [l'algorithme `est_trie`{.language-}](../reconnaissance/#algorithme-est-trie). Plutôt que de rendre `Faux`{.language-} il répare. L'algorithme `est_trie`{.language-} répond `Faux`{.language-} au plus petit `i`{.language-} tel que `T[i] < T[i-1]`{.language-}. On est alors dans le cas où :
 
 - `T[:i]`{.language-} est trié
 - et `T[i] < T[i-1]`{.language-}
@@ -23,7 +23,7 @@ Pour que l'on puisse continuer, il faut s'arranger pour que `T[:i+1]`{.language-
 - ...
 - `T[i] >= T[i-1]`{.language-}
 
-Dans notre cas, toutes les conditions sont vérifiées sauf la dernière. Si l'on échange `T[i]`{.language-} et `T[i-1]`{.language-} toutes les conditions seront vérifiées sauf peut-être l'avant-dernière. Si elle n'est pas vérifiée on peut échanger `T[i-1]`{.language-} et `T[i-1]`{.language-} et alors toutes les conditions seront vérifiées sauf peut-être l'avant-avant-dernière, que l'on peut à nouveau échanger, et ainsi de suite jusqu'à ce que toutes les conditions soient vérifiées.
+Dans notre cas, toutes les conditions sont vérifiées sauf la dernière. Si l'on échange `T[i]`{.language-} et `T[i-1]`{.language-} toutes les conditions seront vérifiées sauf peut-être l'avant-dernière. Si elle n'est pas vérifiée on peut échanger `T[i-1]`{.language-} et `T[i-2]`{.language-} et alors toutes les conditions seront vérifiées sauf peut-être l'avant-avant-dernière, que l'on peut à nouveau échanger, et ainsi de suite jusqu'à ce que toutes les conditions soient vérifiées.
 
 Cette analyse (ce n'est pas encore une preuve formelle) nous permet de dégager le principe suivant :
 
@@ -38,14 +38,14 @@ algorithme insertion(T: []int)  → ∅:
     ref i, j int
     pour chaque i de [1 .. T.longueur[:  # boucle principale
         j ← i
-        tant que (j > 0) et (T[j] < T[j - 1]):  # boucle intérieure
+        tant que (j > 0) ET (T[j] < T[j - 1]):  # boucle intérieure
             T[j], T[j - 1] ← T[j - 1], T[j]
             j ← j - 1
 ```
 
 L'algorithme `insertion`{.language-}, comme l'algorithme `sélection`{.language-}, **modifie** le tableau passé en paramètre.
 
-Pour garantir que `T[j - 1]`{.language-} soit toujours valide (il faut que $j-1 \geq 0$), on place en tête de la condition `(courant < T[j - 1])`{.language-} de la ligne 5 [la sentinelle](https://en.wikipedia.org/wiki/Sentinel_value) `(j > 0)`{.language-}. Les deux conditions étant liées par un `and`{.language-}, python (et tout autre langage de programmation) n'évaluera la seconde condition **que si la première est vérifiée** (un `and`{.language-} ne peut être vrai que si les deux conditions sont vraies. Si la première condition est fausse, il est impossible que le `and`{.language-} soit vrai il est donc inutile de vérifier la seconde condition).
+Pour garantir que `T[j - 1]`{.language-} soit toujours valide (il faut que $j-1 \geq 0$), on place en tête de la condition `(T[j] < T[j - 1])`{.language-} de la ligne 5 [la sentinelle](https://en.wikipedia.org/wiki/Sentinel_value) `(j > 0)`{.language-}. Les deux conditions étant liées par un `ET`{.language-}, le pseudo-code (comme python et la plupart des langages de programmation) n'évaluera la seconde condition **que si la première est vérifiée** (un `ET`{.language-} ne peut être vrai que si les deux conditions sont vraies. Si la première condition est fausse, il est impossible que le `ET`{.language-} soit vrai il est donc inutile de vérifier la seconde condition).
 
 {% retenir %}
 La technique [des sentinelles](https://en.wikipedia.org/wiki/Sentinel_value) est très pratique, cela vaut le coup de la connaître.
@@ -66,13 +66,13 @@ Vérifiez que l'algorithme fonctionne pour :
 
 Le principe de programmation du tri par insertion est correct puisque `est_trie`{.language-} est prouvé. Mais il faut vérifier qu'il est bien mis en œuvre dans l'algorithme.
 
-On a ici deux boucles imbriquée (boucle principale et intérieure), il nous faut donc a priori deux invariants de boucles, le second (du `tant que`{.language-}) nous servant à prouver le premier (du `pour chaque`{.language-})
+On a ici deux boucles imbriquées (boucle principale et intérieure), il nous faut donc a priori deux invariants de boucles, le second (du `tant que`{.language-}) nous servant à prouver le premier (du `pour chaque`{.language-})
 
 Comme l'algorithme du tri par insertion mime l'algorithme de reconnaissance, le premier invariant, celui de la boucle principale `pour chaque`{.language-} va être le même :
 
-> **Invariant de boucle :** À la fin d'un itération de la boucle principale `pour chaque`{.language-}, les $i + 1$ premiers éléments du tableau sont triés.
+> **Invariant de boucle :** À la fin d'une itération de la boucle principale `pour chaque`{.language-}, les $i + 1$ premiers éléments du tableau sont triés.
 
-Pour prouver cet invariant, il nous faut comprendre ce que fait la boucle `tant que`{.language-} de la boucle intérieure, c'est à dire lui trouver un invariant. Chaque itération de cette boucle va échanger les éléments placées en $j-1$ et $j$ et décrémenter $j$ jusqu'à ce que soit $j=0$ soit $T[j-1] \leq T[j]$. On a donc clairement l'invariant :
+Pour prouver cet invariant, il nous faut comprendre ce que fait la boucle `tant que`{.language-} de la boucle intérieure, c'est-à-dire lui trouver un invariant. Chaque itération de cette boucle va échanger les éléments placés en $j-1$ et $j$ et décrémenter $j$ jusqu'à ce que soit $j=0$ soit $T[j-1] \leq T[j]$. On a donc clairement l'invariant :
 
 > **Invariant de boucle :** À la fin de chaque itération de la boucle `tant que`{.language-} $T[j] \leq T[j+1]$ si $j <i$
 
@@ -83,13 +83,13 @@ On a $i = 1$ pour la première itération donc à l'issue de la boucle tant que 
 - soit $j=i=1$ et $T[0] \leq T[1]$ (car la boucle s'est arrêtée)
 - soit $j=0$ et $T[0] \leq T[1]$ (invariant de boucle)
 
-Dans les 2 cas, les 2 premiers éléments de $T$ sont triées. L'initialisation de l'invariant est Ok.
+Dans les 2 cas, les 2 premiers éléments de $T$ sont triés. L'initialisation de l'invariant est Ok.
 
-On suppose l'invariant vrai à la fin de la $i-1$ ème boucle et on regarde à la fin de la $i$ boucle.
+On suppose l'invariant vrai à la fin de la $i-1$ ème boucle et on regarde à la fin de la $i$ ème boucle.
 
-La $i$ ème itération de la boucle `pour chaque`{.language-} (ligne 2), a fonctionné ainsi :
+La $i$ ème itération de la boucle `pour chaque`{.language-} (ligne 3), a fonctionné ainsi :
 
-- ligne 3 : on a : `T[:i+1] = T[:i] + [T[j]]`{.language-} ($j = i$)
+- ligne 4 : on a : `T[:i+1] = T[:i] + [T[j]]`{.language-} ($j = i$)
 - à la sortie de la boucle `tant que`{.language-}, en notant `T`{.language-} le tableau avant la boucle `tant que`{.language-} et `T'`{.language-} le tableau en fin de `tant que`{.language-}, on a :
   1. `T'[:i+1] = T[:j] + [T[j]] + T[j:i]`{.language-}
   2. `T[:j]`{.language-} trié (invariant de la boucle `pour chaque`{.language-}) et `T[j] >= T[j-1]`{.language-} (car on est sorti de la boucle `tant que`{.language-})
@@ -97,26 +97,25 @@ La $i$ ème itération de la boucle `pour chaque`{.language-} (ligne 2), a fonct
 
 Les constatations précédentes nous montrent que $T'[:i+1]$ est trié, ce qui termine la preuve de l'invariant de la boucle `pour chaque`{.language-}.
 
-On conclut la preuve de l'algorithme insertion en constatant que l'invariant de la boucle `pour chaque`{.language-} est vrai en sortie de boucle où $i=n-1$ : les $n$ premier éléments de $T$ sont triés.
+On conclut la preuve de l'algorithme insertion en constatant que l'invariant de la boucle `pour chaque`{.language-} est vrai en sortie de boucle où $i=n-1$ : les $n$ premiers éléments de $T$ sont triés.
 
 ## <span id="complexités-insertion"></span> Complexités
 
 Ligne à ligne :
 
 1. appel de fonction : $\mathcal{O}(1)$
-2. $n-1$ itérations, avec $n$ la taille du tableau
-3. affectation d'une variable et récupération d'un élément d'un tableau : $\mathcal{O}(1)$
+2. création de deux variables : $\mathcal{O}(1)$
+3. $n-1$ itérations, avec $n$ la taille du tableau
 4. affectation d'une variable : $\mathcal{O}(1)$
-5. $K_i$ itérations ($K_i$ inconnu pour chque $i$) et deux tests en $\mathcal{O}(1)$ pour chaque itération
-6. affectation d'une variable et récupération d'un élément d'un tableau : $\mathcal{O}(1)$
+5. $K_i$ itérations ($K_i$ inconnu pour chaque $i$) et deux tests en $\mathcal{O}(1)$ pour chaque itération
+6. échange de deux éléments d'un tableau : $\mathcal{O}(1)$
 7. une soustraction et une affectation : $\mathcal{O}(1)$
-8. affectation d'une variable et récupération d'un élément d'un tableau : $\mathcal{O}(1)$
 
 En synthétisant tout ça on arrive à une complexité valant :
 
 <div>
 $$
-C(n) = \sum_{i=1}^{n-1}(\mathcal{O}(1) + K_i \cdot \mathcal{O}(1)) = \mathcal{O}(1) + \sum_{i=1}^{n-1}\mathcal{O}(K_i)
+C(n) = \mathcal{O}(1) + \sum_{i=1}^{n-1}(\mathcal{O}(1) + K_i \cdot \mathcal{O}(1)) = \mathcal{O}(n) + \sum_{i=1}^{n-1}\mathcal{O}(K_i)
 $$
 </div>
 
@@ -128,20 +127,20 @@ Comme $K_i$ n'est pas constant pour chaque itération de la boucle principale `p
 On a donc 2 cas extrêmes pour le calcul :
 
 1. $K_i = 0$ à chaque itération et on peut considérer que $K_i = K=0$ pour tout $i$ dans le cas le plus favorable
-2. $K_i$ croit de $1$ à $n-1$ à chaque itération : [la règle de croissance](../../../2-complexités/complexité-algorithmes#règle-croissance) nous indique qu'on peut considérer que $K_i = K=\mathcal{O}(n)$ pour tout $i$ dans le cas le moins favorable
+2. $K_i$ croît de $1$ à $n-1$ à chaque itération : [la règle de croissance](../../../2-complexités/complexité-algorithmes/#règle-croissance) nous indique qu'on peut considérer que $K_i = K=\mathcal{O}(n)$ pour tout $i$ dans le cas le moins favorable
 
 Ce qui donne une complexité de :
 
 {%note %}
 La complexité de l'algorithme `insertion`{.language-} est ($n$ est la taille du tableau passé en entrée) :
 
-- la **complexité min** est atteinte lorsque le tableau est déjà trié et vaut $\mathcal{O}(n)$
-- la **complexité (max)** est atteinte lorsque le tableau est trié par ordre décroissant et vaut $\mathcal{O}(n^2)$
+- la **complexité min** est atteinte lorsque le tableau est déjà trié et vaut $\Theta(n)$
+- la **complexité (max)** est atteinte lorsque le tableau est trié par ordre décroissant et vaut $\Theta(n^2)$
 
 {% endnote %}
 
 La complexité min est différente de la complexité maximale. On va donc calculer la complexité en moyenne pour connaître la complexité pour des données _standard_.
-Pour savoir ce que veut dire _standard_, il faut déterminer le modèle de données : prenons le équiprobable.
+Pour savoir ce que veut dire _standard_, il faut déterminer le modèle de données : prenons-le équiprobable.
 
 Cela signifie que pour chaque itération $i$ :
 
@@ -160,13 +159,13 @@ Si les données sont équiprobables, la boucle tant que remontera en moyenne de 
 {% enddetails %}
 {% details "preuve" %}
 
-On suppose que le tableau en entrée suive [le modèle aléatoire](../reconnaissance/#définition-modèle-tableau-aléatoire) et on calcule l'espérance $\widehat{K_i}$ de $K_i$ en sommant le nombre fois la probabilité pour chaque cas. Comme le nombre d'itération de la remonté dépend de la valeur de $T[i]$ par rapport aux éléments de $T[:i]$, l'algorithme fait :
+On suppose que le tableau en entrée suive [le modèle aléatoire](../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire) et on calcule l'espérance $\widehat{K_i}$ de $K_i$ en sommant pour chaque cas le nombre d'itérations multiplié par sa probabilité. Comme le nombre d'itérations de la remontée dépend de la valeur de $T[i]$ par rapport aux éléments de $T[:i]$, l'algorithme fait :
 
-- $i$ remontée si $T[i]$ est le plus petit élément de $T[:i+1]$
+- $i$ remontées si $T[i]$ est le plus petit élément de $T[:i+1]$
 - ...
 - $0$ remontée si $T[i]$ est le plus grand élément de $T[:i+1]$
 
-La probabilité de faire $k$ remontée est donc égale à la probabilité que $T[i]$ soit le $i-k + 1$ ème plus petit élément de $T[:i+1]$. [Cette probabilité est toujours la même](../reconnaissance/#proba-k-tableau-aléatoire) et vaut $\frac{1}{i+1}$ puisque tout se passe comme si on avait une permutation d'un tableau de taille $i+1$ ($T[:i+1]$). Ce qui donne le calcul :
+La probabilité de faire $k$ remontées est donc égale à la probabilité que $T[i]$ soit le $i-k + 1$ ème plus petit élément de $T[:i+1]$. [Cette probabilité est toujours la même](../../../2-complexités/complexité-moyenne/#proba-k-tableau-aléatoire) et vaut $\frac{1}{i+1}$ puisque tout se passe comme si on avait une permutation d'un tableau de taille $i+1$ ($T[:i+1]$). Ce qui donne le calcul :
 
 <div>
 $$
@@ -179,30 +178,30 @@ $$
 </div>
 {% enddetails %}
 
-On en conclut que le nombre moyen d'itérations dans la boucle `tant que`{.language-}, $\widehat{K_i}$, va croître de 0 à $\frac{n}{2}$ et on peut utiliser la [la règle de croissance](../../../2-complexités/complexité-algorithmes#règle-croissance) pour considérer que la complexité moyenne du tri par insertion vaut $C_\text{moyenne}(n) = \widehat{K} \cdot n$ avec $\widehat{K} = \frac{n}{2}$. On en conclut que :
+On en conclut que le nombre moyen d'itérations dans la boucle `tant que`{.language-}, $\widehat{K_i}$, va croître de 0 à $\frac{n}{2}$ et on peut utiliser [la règle de croissance](../../../2-complexités/complexité-algorithmes/#règle-croissance) pour considérer que la complexité moyenne du tri par insertion vaut $C_\text{moyenne}(n) = \widehat{K} \cdot n$ avec $\widehat{K} = \frac{n}{2}$. On en conclut que :
 
 {% note "**Proposition**" %}
-La **complexité en moyenne** de l'algorithme `insertion`{.language-} est $\mathcal{O}(n^2)$ où $n$ est la taille du tableau passé en entrée.
+La **complexité en moyenne** de l'algorithme `insertion`{.language-} est $\Theta(n^2)$ où $n$ est la taille du tableau passé en entrée.
 {% endnote %}
 
-Le cas le meilleur arrive très rarement par rapport au cas le pire (parmi les $n!$ ordres possibles, il y en a très peu qui sont presque triés). Cependant, **si l'on change le modèle de données** et que l'on considère des tableaux _presque triées_, la complexité en moyenne va être de l'ordre de la complexité minimale, à savoir : $\mathcal{O}(n)$
+Le cas le meilleur arrive très rarement par rapport au cas le pire (parmi les $n!$ ordres possibles, il y en a très peu qui sont presque triés). Cependant, **si l'on change le modèle de données** et que l'on considère des tableaux _presque triés_, la complexité en moyenne va être de l'ordre de la complexité minimale, à savoir : $\mathcal{O}(n)$
 
 {% retenir %}
 On utilise le tri par insertion lorsque nos données seront presque toujours soit déjà triées soit très peu en désordre.
 {% endretenir %}
 
-Ce calcul de complexité est à ramené à la proposition suivante, qui va se révéler très utile :
+Ce calcul de complexité est à rapprocher de la proposition suivante, qui va se révéler très utile :
 
 <span id="modèle-aléatoire-50"></span>
 
 {% note "**Proposition**" %}
-Soit $T$ un tableau suivant [le modèle aléatoire](../reconnaissance/#définition-modèle-tableau-aléatoire), il y a en moyenne 50% d'éléments de $T[1:]$ qui sont strictement plus grand que $T[0]$.
+Soit $T$ un tableau suivant [le modèle aléatoire](../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire), il y a en moyenne 50% d'éléments de $T[1:]$ qui sont strictement plus grands que $T[0]$.
 
 {% endnote %}
 {% details "preuve", "open" %}
-Soit $T$ un tableau suivant [le modèle aléatoire](../reconnaissance/#définition-modèle-tableau-aléatoire).
+Soit $T$ un tableau suivant [le modèle aléatoire](../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire).
 
-Comme ${\Pr}(T[0] > T[i]) = \frac{1}{2}$ pour tout $i < T.\mbox{\small longueur}$, l'espérance de $\vert \\{T[i] > T[0] \mid i > 0\\}$ vaut $T.\mbox{\small longueur}/2$.
+Comme ${\Pr}(T[0] < T[i]) = \frac{1}{2}$ pour tout $0 < i < T.\mbox{\small longueur}$, par linéarité de l'espérance, l'espérance de $\vert \\{i \mid i > 0, T[i] > T[0]\\} \vert$ vaut $(T.\mbox{\small longueur} - 1)/2$.
 
 {% enddetails %}
 
@@ -217,7 +216,7 @@ algorithme insertion(T: []int)  → ∅:
     pour chaque i de [1 .. T.longueur[:
         courant ← T[i]
         j ← i
-        tant que (j > 0) et (courant < T[j - 1]):
+        tant que (j > 0) ET (courant < T[j - 1]):
             T[j] ← T[j - 1]
             j ← j - 1
         T[j] ← courant

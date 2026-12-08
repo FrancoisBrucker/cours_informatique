@@ -76,7 +76,7 @@ Il existe strictement plus de nombres réels dans l'intervalle $[0, 1]$ que de n
 {% details "preuve", "open" %}
 On doit cette preuve magnifique au mathématicien allemand [Georg Cantor](https://fr.wikipedia.org/wiki/Georg_Cantor). Elle est basée sur l'argument s'appelant [diagonale de Cantor](https://fr.wikipedia.org/wiki/Argument_de_la_diagonale_de_Cantor#La_non-d%C3%A9nombrabilit%C3%A9_des_r%C3%A9els).
 
-On commence en remarquant que l'on peut associer à tout entier $i$ formé des chiffres $c_1\dots c_k$ le réel de représentation décimale $0.c_1\dots c_k$, ce qui démontre qu'il y a au moins autant de réels dans $[0, 1]$ que de nombres entiers.
+On commence en remarquant que l'on peut associer à tout entier $i > 0$ le réel $1/i$ de $[0, 1]$, ce qui démontre qu'il y a au moins autant de réels dans $[0, 1]$ que de nombres entiers.
 
 On suppose ensuite qu'il existe une injection $f: [0, 1] \rightarrow \mathbb{N}$ entre les réels de l'intervalle $[0, 1]$ et les entiers. On peut alors classer tous les réels avec leurs valeurs selon $f$ :
 
@@ -110,7 +110,7 @@ On a vu [qu'il existait au plus un nombre dénombrable de programmes](../défini
 
 
 
-Le fait qu'il y ait des infinis plus ou moins gros est un résultat que l'on doit à Cantor et qui est très profond. On note communément $\aleph_0$ le nombre d'entiers qui est strictement plus petit que le nombre de réels, noté $\aleph_1$. Une question reste encore en suspens, mais on n'a pour l'instant toujours pas la réponse, c'est : y a-t-il un infini entre $\aleph_0$ et $\aleph_1$ ? On ne sait pas, mais on pense que non. C'est l'[hypothèse du continu](https://fr.wikipedia.org/wiki/Hypoth%C3%A8se_du_continu).
+Le fait qu'il y ait des infinis plus ou moins gros est un résultat que l'on doit à Cantor et qui est très profond. On note communément $\aleph_0$ le nombre d'entiers qui est strictement plus petit que le nombre de réels, noté $2^{\aleph_0}$. Cantor s'est alors posé la question : y a-t-il un infini strictement entre $\aleph_0$ et $2^{\aleph_0}$ ? C'est l'[hypothèse du continu](https://fr.wikipedia.org/wiki/Hypoth%C3%A8se_du_continu) et la réponse est surprenante : Gödel (1938) puis Cohen (1963) ont montré qu'on ne peut ni la démontrer ni la réfuter avec les axiomes usuels des mathématiques.
 
 {% info %}
 Pour une introduction en douceur sur ces sujets, consulter [cette émission d'Arte](https://www.arte.tv/fr/videos/097454-005-A/voyages-au-pays-des-maths/), très bien faite.
@@ -127,24 +127,25 @@ Si :
 - il existe deux algorithmes $A$ et $B$ tels que :
   - $A(n)$ rende la partie entière de $u_n$
   - $B(n)$ rende les $n$ premières décimales de $u_n$
+- il existe un algorithme $C$ tel que $C(i)$ rende un entier $N_i$ pour lequel $\mid x - u_n\mid < 10^{-i}$ pour tout $n > N_i$ (on connaît algorithmiquement la vitesse de convergence)
 
 Alors le réel $x$ est calculable.
 
 {% endnote %}
 {% details "preuve", "open" %}
 
-Comme $u_n$ converge vers $x$, pour tout $i> 0$, il existe $N_i$ tel que $\mid x - u_n\mid < 10^{-i}$ pour tout $n > N_i$. Si l'on veut calculer la $i$-ème décimale de $x$, il suffit de calculer $u_{max(i, N_{i})}$ et de prendre sa $i$-ème décimale.
+Pour tout $i> 0$, l'algorithme $C$ nous donne $N_i$ tel que $\mid x - u_n\mid < 10^{-i}$ pour tout $n > N_i$. Si l'on veut calculer la $i$-ème décimale de $x$, il suffit de calculer $u_{\max(i, N_{i}) + 1}$ avec $A$ et $B$ et de prendre sa $i$-ème décimale (au cas près où les décimales suivantes de $u_n$ sont toutes des 9 ou des 0 : il faut alors aller un peu plus loin dans la suite pour lever l'ambiguïté).
 
 {% enddetails %}
 
-La proposition ci-dessus permet de montrer que la plupart des réels connus sont calculables. Par exemple $\pi$ puisqu'il est la limite de [la série de Leibniz de $\pi$](https://fr.wikipedia.org/wiki/Formule_de_Leibniz#S%C3%A9rie_altern%C3%A9e).
+La proposition ci-dessus permet de montrer que la plupart des réels connus sont calculables. Par exemple $\pi$ puisqu'il est la limite de [la série de Leibniz de $\pi$](https://fr.wikipedia.org/wiki/Formule_de_Leibniz#S%C3%A9rie_altern%C3%A9e) (au XVIIe siècle), dont on sait borner l'erreur : $\mid \pi - 4\sum_{k=0}^{n}\frac{(-1)^k}{2k+1} \mid \leq \frac{4}{2n+3}$.
 
 {% info %}
-Contrairement à une croyance largement répandue en Europe, on sait que $\pi$ est calculable depuis bien plus longtemps que ça. Le mathématicien chinois [刘徽](https://fr.wikipedia.org/wiki/Liu_Hui) en [proposait un algorithme](https://fr.wikipedia.org/wiki/Algorithme_de_Liu_Hui_pour_%CF%80) au troisième siècle.
+On sait que $\pi$ est calculable depuis bien plus longtemps que ça. [Archimède](https://fr.wikipedia.org/wiki/Archim%C3%A8de) en donnait une méthode d'approximation au IIIe siècle avant notre ère et le mathématicien chinois [刘徽](https://fr.wikipedia.org/wiki/Liu_Hui) en [proposait un algorithme](https://fr.wikipedia.org/wiki/Algorithme_de_Liu_Hui_pour_%CF%80) au IIIe siècle.
 
 {% endinfo %}
 
-**Attention cependant**, il faut que **le même algorithme** soit utilisé pour chaque élément de la suite. Si on utilise un algorithme différent pour chaque $n$, le réel obtenu n'est pas forcément calculable, c'est le cas des [suites de Specker](https://fr.wikipedia.org/wiki/Suite_de_Specker) par exemple.
+**Attention cependant**, il faut que **le même algorithme** soit utilisé pour chaque élément de la suite **et** que l'on sache calculer la vitesse de convergence (l'algorithme $C$). Sans cette dernière condition, le réel obtenu n'est pas forcément calculable, c'est le cas des [suites de Specker](https://fr.wikipedia.org/wiki/Suite_de_Specker) par exemple : ce sont des suites croissantes et bornées de rationnels calculables dont la limite n'est pas calculable.
 
 {% lien %}
 
@@ -213,7 +214,7 @@ La preuve est identique à celle du [Théorème montrant qu'il y a strictement p
 Comme les fonctions $\widetilde{k}: \mathbb{N} \rightarrow \mathbb{N}$ définies telles que $\widetilde{k}(x) = k$ pour tout $x$ sont deux à deux différentes lorsque $k$ parcourt $\mathbb{N}$, on en déduit qu'il existe au moins autant de fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ que d'entiers.
 On suppose alors qu'il y en a autant, donc qu'il existe une bijection entre les fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ et les nombres entiers.
 
-On peut alors numéroter chaque fonction $f_0$, $f_1$, $\dots$, $f_n$. Cet ordre nous permet de construire la fonction $g: \mathbb{N} \rightarrow \mathbb{N}$ telle que $g(i) = f_i(i) + 1$ pour tout $i \in \mathbb{N}$. Mais ceci est impossible puisque $g \neq f_i$ pour tout $i$ ($g(i) \neq f_i(i)$ par définition de $g$) : il existe strictement plus de fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ que d'entiers.
+On peut alors numéroter chaque fonction $f_0$, $f_1$, $\dots$, $f_n$, $\dots$ Cet ordre nous permet de construire la fonction $g: \mathbb{N} \rightarrow \mathbb{N}$ telle que $g(i) = f_i(i) + 1$ pour tout $i \in \mathbb{N}$. Mais ceci est impossible puisque $g \neq f_i$ pour tout $i$ ($g(i) \neq f_i(i)$ par définition de $g$) : il existe strictement plus de fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ que d'entiers.
 
 {% enddetails %}
 
@@ -284,7 +285,7 @@ $$
 $$
 </div>
 
-Si $a$ et $b$ sont deux entiers positifs et tels que $\min(a, b) > 0$ alors : $\max(a, b) - \min(a, b) < \max(a, b) \geq 0$. Il arrivera donc forcément un moment où $\min(a, b) = 0$.
+Si $a$ et $b$ sont deux entiers positifs et tels que $\min(a, b) > 0$ alors : $\max(\max(a, b) - \min(a, b), \min(a, b)) < \max(a, b)$. Le maximum des deux paramètres est un entier positif qui décroît strictement à chaque récursion : il arrivera donc forcément un moment où $\min(a, b) = 0$.
 
 {% enddetails %}
 
@@ -309,7 +310,7 @@ Nom : 5-consécutifs
 Entrées :
     n : un entier
 Programme :
-    si il existe n "5" consécutifs dans les décimales de π:
+    s'il existe n "5" consécutifs dans les décimales de π:
         rend 1
     sinon:
         rend 0
@@ -319,7 +320,7 @@ Le texte ci-dessus n'est **pas** un programme car le "il existe" n'est pas une o
 
 Mais en vrai, le texte ci-dessus peut se réécrire de deux façons.
 
-Soit il existe n "5" consécutifs dans les décimales de $\pi$ quel que soit $n$ (on appelle les nombres qui vérifient cette propriété [des nombres univers](https://fr.wikipedia.org/wiki/Nombre_univers)) et alors le programme devient l'algorithme ci-dessous :
+Soit il existe n "5" consécutifs dans les décimales de $\pi$ quel que soit $n$ (ce qui est par exemple le cas si $\pi$ est [un nombre univers](https://fr.wikipedia.org/wiki/Nombre_univers), c'est-à-dire si toute suite finie de chiffres apparaît dans ses décimales) et alors le programme devient l'algorithme ci-dessous :
 
 ```text
 Nom : 5-consécutifs
@@ -329,7 +330,7 @@ Programme :
     rend 1
 ```
 
-Soit il existe au plus N "5" consécutifs dans les décimales de $\pi$ et le programme devient :
+Soit il existe au plus N "5" consécutifs dans les décimales de $\pi$ (avec N maximum) et le programme devient :
 
 ```text
 Nom : 5-consécutifs
@@ -342,7 +343,7 @@ Programme :
         rendre 0
 ```
 
-Dans les deux cas, c'est un algorithme. Le problème est que l'on ne sait pas si π est [un nombre univers](https://fr.wikipedia.org/wiki/Nombre_univers) et donc on ne sait pas lequel des deux algorithmes est le bon.
+Dans les deux cas, c'est un algorithme. Le problème est que l'on ne sait pas dans quel cas on est (on ne sait par exemple pas si π est [un nombre univers](https://fr.wikipedia.org/wiki/Nombre_univers)) et, dans le second cas, on ne connaît pas N : on ne sait pas quel algorithme est le bon.
 
 {% retenir %}
 Savoir qu'on peut créer un algorithme pour calculer une fonction ne signifie pas que c'est facile de le faire. Il faut souvent avoir des connaissances annexes, hors algorithmie, sur le problème à résoudre pour le faire.
@@ -454,8 +455,8 @@ Pour $x+y+z=k+1$, on analyse tous les cas possibles :
   - $\tau(z-1, x, y) = x$
   - $x-1 > y$ et $y-1>z$ : $\tau(x, y, z) = \tau(x-1, x, x)$. Comme $x-1 \leq x$ on a $\tau(x, y, z) = x$ sans nouvelle récursion.
   - $x-1 = y$ et $y-1>z$ : $\tau(x, y, z) = \tau(y, x, x)$. Comme $x > y$ on a $\tau(x, y, z) = x$ sans nouvelle récursion
-  - $x-1 > y$ et $y-1=z$ : $\tau(x, y, z) = \tau(x-1, z, x)$. On a $x-1 > z$ et $x > x-1$, on est ramené au cas précédent ($x > y$ et $y \leq z$) qui converge avec une récursion en plus
-  - $x-1 = y$ et $y-1=z$ : $\tau(x, y, z) = \tau(y, z, x)$. On a $y > z$ et $x > y$, on est ramené au cas précédent ($x > y$ et $y \leq z$) qui converge avec une récursion en plus.
+  - $x-1 > y$ et $y-1=z$ : $\tau(x, y, z) = \tau(x-1, z, x)$. On a $x-1 > z$ et $z \leq x$, on est ramené au cas précédent ($x > y$ et $y \leq z$) qui converge avec une récursion en plus
+  - $x-1 = y$ et $y-1=z$ : $\tau(x, y, z) = \tau(y, z, x)$. On a $y > z$ et $z \leq x$, on est ramené au cas précédent ($x > y$ et $y \leq z$) qui converge avec une récursion en plus.
 
 {% enddetails %}
 
@@ -477,7 +478,7 @@ Nous allons donner un exemple de chaque ci-après.
 
 Nous allons montrer un nombre non calculable, dérivé du célèbre [nombre oméga de Chaitin](https://fr.wikipedia.org/wiki/Om%C3%A9ga_de_Chaitin), lui aussi non calculable.
 
-Rangeons, comme on l'a fait pour la complexité de Kolmogorov, tous les programmes sans paramètre dans l'ordre lexicographique. Nommons les programmes selon cet ordre : $P_1$ le premier programme, $P_2$ le second, etc.
+Rangeons, comme on l'a fait pour montrer qu'il y a autant de programmes que d'entiers, tous les programmes sans paramètre par longueur croissante puis, à longueur égale, dans l'ordre lexicographique. Nommons les programmes selon cet ordre : $P_1$ le premier programme, $P_2$ le second, etc.
 
 Le nombre $\Omega$ est un réel entre 0 et 1 tel que sa $i$-ème décimale soit :
 
@@ -527,7 +528,7 @@ En rangeant tous les textes possibles par ordre lexicographique : d'abord les te
 
 {% enddetails %}
 
-La difficulté réside bien sûr dans le fait de savoir si tel ou tel programme rend la notation binaire de $n$ ou pas (c'est encore une fois le [théorème de Rice](../arrêt-rice/#théorème-rice) qui entre en jeu).
+La difficulté réside bien sûr dans le fait de savoir si tel ou tel programme affiche $n$ ou pas (c'est encore une fois le [théorème de Rice](../arrêt-rice/#théorème-rice) qui entre en jeu).
 
 On a maintenant assez de billes pour démontrer la non-calculabilité de la complexité de Kolmogorov :
 
@@ -552,7 +553,7 @@ Ce programme (de 75 caractères, caractère "aller à la ligne" compris) est bie
 - `Kolmogorov(n)`{.language-} est un algorithme
 - il y a un nombre infini de nombres mais seulement un nombre fini d'algorithmes sans paramètres ayant moins de $K + 1000$ caractères : il existe forcément un nombre qui n'est pas la sortie d'un algorithme sans paramètre de moins de $K + 1000$ caractères.
 
-Le retour de cet algorithme sans paramètre est le plus petit nombre de complexité de Kolmogorov plus grand que $K + 1000$. Mais ceci est impossible puisqu'il est déterminé par notre algorithme qui fait, en lui concaténant l'algorithme de `Kolmogorov(n)`{.language-} pour qu'il soit indépendant, bien moins de $K + 1000$ caractères.
+Le retour de cet algorithme sans paramètre est le plus petit nombre de complexité de Kolmogorov supérieure ou égale à $K + 1000$. Mais ceci est impossible puisqu'il est déterminé par notre algorithme qui fait, en lui concaténant l'algorithme de `Kolmogorov(n)`{.language-} pour qu'il soit indépendant, bien moins de $K + 1000$ caractères.
 
 Notre hypothèse de départ est donc fausse : la complexité de Kolmogorov n'est pas calculable.
 {% enddetails %}

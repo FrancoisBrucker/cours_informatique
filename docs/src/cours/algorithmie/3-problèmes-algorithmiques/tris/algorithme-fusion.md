@@ -9,18 +9,18 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-Le [tri fusion](https://fr.wikipedia.org/wiki/Tri_fusion) est un tri de complexité optimale : $\mathcal{O}(n\ln(n))$ opérations où $n$ est la taille de la liste en entrée. Il fonctionne selon principe algorithme [de diviser pour régner](<https://fr.wikipedia.org/wiki/Diviser_pour_r%C3%A9gner_(informatique)>) :
+Le [tri fusion](https://fr.wikipedia.org/wiki/Tri_fusion) est un tri de complexité optimale : $\Theta(n\ln(n))$ opérations où $n$ est la taille de la liste en entrée. Il fonctionne selon le principe algorithmique [diviser pour régner](<https://fr.wikipedia.org/wiki/Diviser_pour_r%C3%A9gner_(informatique)>) :
 
 Un algorithme de la forme **_diviser pour régner_** fonctionne en deux parties :
 
 1. **résoudre** $k$ sous-problèmes du problème initial
 2. **combiner** les $k$ solutions des sous-problèmes en une solution du problème initial
 
-Puisqu'il suffit de s'utiliser lui pour résoudre les sous-problèmes sa forme générale est :
+Comme il s'utilise lui-même pour résoudre les sous-problèmes, sa forme générale est :
 
 ```pseudocode
 algorithme résolution(données):
-    A partir de données créer k données_partielles_i (1 ≤ i ≤ k)
+    À partir de données créer k données_partielles_i (1 ≤ i ≤ k)
     pour chaque i  de [1 .. k]:
         solution_i ← résolution(données_partielles_i)
 
@@ -29,11 +29,11 @@ algorithme résolution(données):
     rendre solution
 ```
 
-L'intérêt de ces programme est que si la complexité de la fonction `combiner`{.language-} est faible, la complexité de l'algorithme l'est également.
+L'intérêt de ces programmes est que si la complexité de la fonction `combiner`{.language-} est faible, la complexité de l'algorithme l'est également.
 
 ## Combiner
 
-Pour un tri, si on scinde le tableau le tableau en tableau plus petit que l'on tri, le but de la fonction `combiner`{.language-} est de créer un tableau trié à partir de tableaux **triés**.
+Pour un tri, si on scinde le tableau en tableaux plus petits que l'on trie, le but de la fonction `combiner`{.language-} est de créer un tableau trié à partir de tableaux **triés**.
 
 L'algorithme ci-après le fait de façon optimale, en $\mathcal{O}(\vert T1 \vert + \vert T2 \vert)$ :
 
@@ -41,7 +41,7 @@ L'algorithme ci-après le fait de façon optimale, en $\mathcal{O}(\vert T1 \ver
 algorithme combiner(T1: []int, T2: []int) → []int:
     ref i1 ← 0
     ref i2 ← 0
-    ref T ← []int{longueur: T1.longueur + T2.longueur}
+    ref T ← [T1.longueur + T2.longueur]int
 
     pour chaque i de [0 .. T.longueur[:
         si i2 == T2.longueur:
@@ -85,7 +85,7 @@ Allons un peu plus vite :
 - chaque ligne de l'algorithme est en $\mathcal{O}(1)$
 
 {% note "**Proposition**" %}
-La complexité max et min de `combiner`{.language-} est $\mathcal{O}(n_1 + n_2)$ avec $n_1$ et $n_2$ les tailles des tableaux `T1`{.language-} et `T2`{.language-} respectivement.
+Les complexités max et min de `combiner`{.language-} sont en $\Theta(n_1 + n_2)$ avec $n_1$ et $n_2$ les tailles des tableaux `T1`{.language-} et `T2`{.language-} respectivement.
 {% endnote %}
 
 Faites très attention aux conditions lors de votre implémentation. C'est très souvent source d'erreurs quand on va trop vite :
@@ -97,10 +97,10 @@ Montrer que l'algorithme combiner précédent **n'est pas équivalent** à celui
 algorithme combiner_faux(T1: []int, T2: []int) → []int:
     ref i1 ← 0
     ref i2 ← 0
-    ref T ← []int{longueur: T1.longueur + T2.longueur}
+    ref T ← [T1.longueur + T2.longueur]int
 
     pour chaque i de [0 .. T.longueur[:
-        si (i2 == T2.longueur) ou (T1[i1] < T2[i2]):
+        si (i2 == T2.longueur) OU (T1[i1] < T2[i2]):
             T[i] ← T1[i1]
             i1 ← i1 + 1
         sinon:
@@ -123,13 +123,11 @@ Avec notre fonction `combiner(T1, T2)`{.language-} le pseudo code de l'algorithm
 ```pseudocode
 algorithme fusion(T: []int) → []int:
     si T.longueur < 2:
-        rendre nouveau tableau contenant T
+        rendre T[:]  # une copie de T
     sinon:
         ref milieu ← T.longueur // 2  # division entière
-        ref T1 ← []int{T.longueur // 2}
-        T1 ← T[:milieu]
-        ref T2 ← {T.longueur // 2 + T.longueur mod 2} # attention aux longueurs impaires
-        T2 ← T[milieu:]
+        ref T1 ← T[:milieu]           # nouveau tableau de longueur T.longueur // 2
+        ref T2 ← T[milieu:]           # attention aux longueurs impaires
 
         ref T1_trié ← fusion(T1)
         ref T2_trié ← fusion(T2)
@@ -152,7 +150,7 @@ $$C(n) = 2 \cdot C(\frac{n}{2}) + D(n)$$
 Où :
 
 - $C(n)$ est la complexité de l'algorithme fusion pour une liste à $n$ éléments (algorithme `fusion`{.language-})
-- $D(n)$ est la complexité de fusionner deux listes triées en une unique liste triées (algorithme `combiner`{.language-}).
+- $D(n)$ est la complexité de fusionner deux listes triées en une unique liste triée (algorithme `combiner`{.language-}).
 
 Comme l'algorithme `combiner`{.language-} est en $\mathcal{O}(n)$, l'équation de récurrence de la complexité est :
 
@@ -162,10 +160,10 @@ C(n) = 2 \cdot C(\frac{n}{2}) + \mathcal{O}(n)
 $$
 </div>
 
-Pour connaître la valeur de la complexité on peut utiliser [le master theorem](https://fr.wikipedia.org/wiki/Master_theorem) qui est **LE** théorème des complexités pour les algorithmes récursifs (on le verra lorsque l'on étudiera en détail [les algorithmes de type diviser pour régner](../../design-algorithmes/diviser-régner/)). Mais ici pas besoin d'invoquer l'artillerie lourde, on peut aisément calculer la complexité à la main :
+Pour connaître la valeur de la complexité on peut utiliser [le master theorem](https://fr.wikipedia.org/wiki/Master_theorem) qui est **LE** théorème des complexités pour les algorithmes récursifs (on le verra lorsque l'on étudiera en détail [les algorithmes de type diviser pour régner](../../../design-algorithmes/diviser-régner/)). Mais ici pas besoin d'invoquer l'artillerie lourde, on peut aisément calculer la complexité à la main :
 
 {% note "**Proposition**" %}
-La complexité de l'algorithme `fusion`{.language-} est $\mathcal{O}(n\ln(n))$ où $n$ est la taille de la liste en entrée
+La complexité de l'algorithme `fusion`{.language-} est $\mathcal{O}(n\ln(n))$ où $n$ est la taille de la liste en entrée (et même $\Theta(n\ln(n))$ puisque `combiner`{.language-} est en $\Theta(n)$)
 {% endnote %}
 {% details "preuve", "open" %}
 
@@ -173,7 +171,7 @@ La complexité de l'algorithme `fusion`{.language-} est $\mathcal{O}(n\ln(n))$ o
 $$
 \begin{array}{lcl}
 C(n) &=& 2 \cdot C(\frac{n}{2}) + \mathcal{O}(n)\\
-&=& 2 \cdot (2 \cdot (C(\frac{n}{4}) + \mathcal{O}(\frac{n}{2})) + \mathcal{O}(n)\\
+&=& 2 \cdot (2 \cdot C(\frac{n}{4}) + \mathcal{O}(\frac{n}{2})) + \mathcal{O}(n)\\
 &=& 2^2 \cdot C(\frac{n}{2^2}) + 2 \cdot \mathcal{O}(\frac{n}{2}) + \mathcal{O}(n)\\
 &=& 2^2 \cdot C(\frac{n}{2^2}) + 2 \cdot \mathcal{O}(n)\\
 &=& ...\\
@@ -190,4 +188,4 @@ $$
 
 {% enddetails %}
 
-Tout comme le tri par sélection, le tri fusion a la particularité d'avoir toujours le même nombre d'opérations quelque soit la liste en entrée. Attention cependant, le tri fusion n'est pas in place, il rend un nouveau tableau.
+Tout comme le tri par sélection, le tri fusion a la particularité d'avoir toujours le même ordre de grandeur d'opérations quelle que soit la liste en entrée. Attention cependant, le tri fusion n'est pas in place, il rend un nouveau tableau.

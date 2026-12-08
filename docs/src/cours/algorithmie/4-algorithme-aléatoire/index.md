@@ -59,7 +59,7 @@ Ne recodez pas vos propres algorithmes pour gérer l'aléatoire : utilisez des b
 
 > TBD les home n'aiment pas l'aléatoire parfait (ex cartes) et si on leur demande de générer des nombre aléatoires ils ne le seront pas.
 > TBD si aléatoire pour les humains alors ce n'est pas uniforme qu'on cherche c'est même proportions.
-> répartition non uniforme <https://www.youtube.com/watch?v=XP-QED-VYp0> ou encore <https://www.youtube.com/watch?v=xA2DkYIiLTM> Permet de voir si les données sont générées aléatoirement ou pas <https://fr.wikipedia.org/wiki/Loi_de_Benford>
+> répartition non uniforme <https://www.youtube.com/watch?v=XP-QED-VYp0> ou encore <https://www.youtube.com/watch?v=xA2DkYIiLTM> Permet de voir si les données sont générées aléatoirement ou pas <https://fr.wikipedia.org/wiki/Loi_de_Benford> <https://www.youtube.com/watch?v=xA2DkYIiLTM>
 
 ## Complexité et aléatoire
 

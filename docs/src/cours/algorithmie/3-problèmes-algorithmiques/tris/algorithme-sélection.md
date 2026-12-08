@@ -9,7 +9,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-Le tri par sélection est un algorithme simple qui fonctionne de la même manière quelque-soit le tableau en entrée. L'algorithme procède ainsi : à chaque itération de l'algorithme, on place à l'indice $i$ du tableau son $i$-ème plus petit élément.
+Le tri par sélection est un algorithme simple qui fonctionne de la même manière quel que soit le tableau en entrée. L'algorithme procède ainsi : à chaque itération $i$ de l'algorithme (en commençant à 0), on place à l'indice $i$ du tableau son $(i+1)$-ème plus petit élément.
 
 On en déduit l'algorithme en pseudo-code suivant :
 
@@ -45,7 +45,7 @@ L'algorithme `sélection`{.language-} **modifie** le tableau passé en paramètr
 <span id="définition-in-place"></span>
 
 {% definition %}
-Les algorithmes qui modifient leurs entrées sont appelés [**_in place_**](https://en.wikipedia.org/wiki/In-place_algorithm)
+Les algorithmes qui modifient directement leurs entrées, sans utiliser de mémoire supplémentaire autre qu'un nombre constant de variables, sont appelés [**_in place_**](https://en.wikipedia.org/wiki/In-place_algorithm)
 {% enddefinition %}
 
 ## <span id="fonctionnement-sélection"></span> Fonctionnement
@@ -62,15 +62,15 @@ Vérifiez que l'algorithme fonctionne pour :
 
 Le principe de fonctionnement est clair :
 
-1. la boucle `pour chaque`{.language-} de la ligne 4 trouve l'indice du plus petit élément du tableau `T[i:]`{.language-}.
-2. la ligne 7 échange le minimum du tableau `T[i:]`{.language-} avec `T[i]`{.language-}
+1. la boucle `pour chaque`{.language-} de la ligne 5 trouve l'indice du plus petit élément du tableau `T[i:]`{.language-}.
+2. la ligne 8 échange le minimum du tableau `T[i:]`{.language-} avec `T[i]`{.language-}
 3. la boucle principale fait recommencer cette procédure pour chaque indice de $T$.
 
 On a alors clairement l'invariant de boucle :
 
 > **Invariant de boucle :** À la fin de chaque étape $i$ de l'algorithme les $i$ plus petites valeurs du tableau sont triées aux $i$ premiers indices du tableau.
 
-Qui permet de prouver qu'la fin de la boucle principale, le tableau est trié.
+Qui permet de prouver qu'à la fin de la boucle principale, le tableau est trié.
 
 ## <span id="complexités-sélection"></span> Complexités
 
@@ -82,7 +82,7 @@ Allons plus vite pour la complexité :
 - la boucle principale effectue $\mathcal{O}(n)$ itérations ($n-1$ exactement mais ce n'est pas important)
 - la boucle intérieure fait $n-i-1$ itérations
 
-Le nombre d'itérations de la boucle intérieure n'est pas constant, mais il décroît puisque $i$ augmente à chaque itération de la boucle `pour chaque`{.language-} de la ligne 2. On peut alors utiliser [la règle de croissance](../../../2-complexités/complexité-algorithmes#règle-croissance) pour utiliser le maximum, $n-1$, pour le calcul de la complexité.
+Le nombre d'itérations de la boucle intérieure n'est pas constant, mais il décroît puisque $i$ augmente à chaque itération de la boucle `pour chaque`{.language-} de la ligne 3. On peut alors utiliser [la règle de croissance](../../../2-complexités/complexité-algorithmes/#règle-croissance) pour utiliser le maximum, $n-1$, pour le calcul de la complexité.
 
 Ce qui donne une complexité de :
 
@@ -96,13 +96,13 @@ C & = & \mathcal{O}(1) + \mathcal{O}(n) \cdot (\mathcal{O}(1) + \mathcal{O}(n) \
 $$
 </div>
 
-Le nombre d'itérations est constant quelque soit le tableau, on a donc :
+Le nombre d'itérations est le même quel que soit le tableau, on a donc :
 
 {% note "**Proposition**" %}
 La complexité de l'algorithme `sélection`{.language-} est ($n$ est la taille du tableau passé en entrée) :
 
-- la **complexité min** vaut $\mathcal{O}(n^2)$
-- la **complexité (max)** vaut $\mathcal{O}(n^2)$
-- la **complexité en moyenne** vaut également $\mathcal{O}(n^2)$ (car les complexités min et max sont égales)
+- la **complexité min** vaut $\Theta(n^2)$
+- la **complexité (max)** vaut $\Theta(n^2)$
+- la **complexité en moyenne** vaut également $\Theta(n^2)$ (car les complexités min et max sont égales)
 
 {% endnote %}

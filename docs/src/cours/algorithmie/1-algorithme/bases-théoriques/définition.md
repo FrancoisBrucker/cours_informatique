@@ -9,7 +9,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-On doit le mot algorithme à [Ada Lovelace](https://fr.wikipedia.org/wiki/Ada_Lovelace) (1815-1852) qui est le(a) premier(e) informaticien(ne) de l'histoire. Elle a donné ce nom en hommage à un savant persan du 9ème siècle (né vers 780 et mort en 850 à Bagdad) nommé [Al-Khwârizmî](https://fr.wikipedia.org/wiki/Al-Khw%C3%A2rizm%C3%AE) qui a publié le premier manuel d'algèbre connu à ce jour.
+Le mot algorithme vient du nom latinisé (_Algoritmi_) d'un savant persan du 9ème siècle (né vers 780 et mort en 850 à Bagdad) nommé [Al-Khwârizmî](https://fr.wikipedia.org/wiki/Al-Khw%C3%A2rizm%C3%AE) qui a publié le premier manuel d'algèbre connu à ce jour. On doit le premier programme informatique publié à [Ada Lovelace](https://fr.wikipedia.org/wiki/Ada_Lovelace) (1815-1852), qui est ainsi la première informaticienne de l'histoire.
 
 On va montrer quelques propriétés générales d'un programme et d'un algorithme.
 
@@ -278,7 +278,7 @@ Il existe [une injection](https://fr.wikipedia.org/wiki/Injection_(math%C3%A9mat
 
 On va le montrer avec les chaînes de caractères pour se fixer les idées mais la généralisation à tout alphabet $\mathcal{A}$ est triviale.
 
-On considère l'ensemble $\mathcal{U}$ de tous les caractères de toutes les langues écrites actuelles ou passées. Cet ensemble est fini et existe ! C'est l'ensemble [des caractères UNICODE](https://fr.wikipedia.org/wiki/Unicode). Il est constitué de 159801 caractères (appelés glyphes) dont chacun est associé à un numéro. Par exemple le caractère 'A' est associé au numéro 65 et '𑒣' au numéro 70820.
+On considère l'ensemble $\mathcal{U}$ de tous les caractères de toutes les langues écrites actuelles ou passées. Cet ensemble est fini et existe ! C'est l'ensemble [des caractères UNICODE](https://fr.wikipedia.org/wiki/Unicode). Il est constitué de 159801 caractères (appelés glyphes) dont chacun est associé à un numéro. Par exemple le caractère 'A' est associé au numéro 65 et '𑒣' au numéro 70819.
 
 Un mot $(c_i)_{0\leq i < n}$ de $\mathcal{U}$, on dit une chaîne de caractères, est alors une suite de $6n$ chiffres. Par exemple : "Coucou toi !" correspond au nombre :
 
@@ -328,7 +328,7 @@ Cependant n'utiliser que des suites finies de bits pour nos programmes les rendr
   - positif en utilisant leur notation binaire et en les faisant commencer par un `0`, par exemple 3 sera encodé par `011` (le `0` tout à gauche signifiant que l'entier est positif)
   - négatif en utilisant [le complément à deux](https://fr.wikipedia.org/wiki/Compl%C3%A9ment_%C3%A0_deux) de la représentation binaire de son opposé. Ainsi -3 sera encodé par `101` (un entier négatif ainsi représenté commencera toujours par un `1`)
 - une approximation finie d'un réel en utilisant la norme [IEEE 754](https://fr.wikipedia.org/wiki/IEEE_754). Par exemple 3.1415 en codage IEEE 754 sur 32 bits correspond à l'entier binaire : `01000000010010010000111001010110` (j'ai utilisé [un convertisseur](https://www.h-schmidt.net/FloatConverter/IEEE754.html))
-- une chaîne de caractères en utilisant le code utf-8. Par exemple "Yop !" correspond au nombre hexadécimal 0x596F702021 (là aussi, j'ai utilisé [un convertisseur](http://hapax.qc.ca/conversion.fr.html)) qui en binaire vaut : `0000010110010110111101110000001000000010`
+- une chaîne de caractères en utilisant le code utf-8. Par exemple "Yop !" correspond au nombre hexadécimal 0x596F702021 (là aussi, j'ai utilisé [un convertisseur](http://hapax.qc.ca/conversion.fr.html)) qui en binaire vaut : `0101100101101111011100000010000000100001`
 - la vérité ou la fausseté
 - ...
 
@@ -339,7 +339,7 @@ Montrez qu'il existe une injection entre $\mathcal{A}^\star$ et $\\{ 1\\}^\star$
 
 {% endexercice %}
 {% details "corrigé" %}
-Toute suite binaire est un nombre $n$ écrit en base 2. On peut donc représenter cette suite par $n$ `1` successifs.
+On utilise l'injection précédente de $\mathcal{A}^\star$ dans $\{0, 1\}^\star$. Toute suite binaire précédée d'un `1` (pour ne pas perdre les `0` du début) est un nombre $n$ écrit en base 2. On peut donc représenter cette suite par $n$ `1` successifs.
 
 {% enddetails %}
 
@@ -391,7 +391,7 @@ Ce qui assure que l'on peut retrouver le couple initial à partir de la suite fi
 
 {% enddetails %}
 {% info %}
-Arrêtez-vous un instant sur les conséquences de ce que l'on vient de démontrer : il n'y a pas plus d'éléments dans $\\{0, 1\\}^\star \times \\{0, 1\\}^\star$ que dans $\\{0, 1\\}^\star$. Ce qui peut également se dire, en utilisant l'écriture en base 2 des entiers qu'il n'y a pas plus d'éléments dans $\mathbb{Q}$ (l'ensemble des fractions entières qui est égal à la division de deux entiers et donc en bijection avec $\mathbb{N} \times \mathbb{N}$) que dans $\mathbb{N}$ (qui est en bijection avec $\\{0, 1\\}^\star$). Étonnant, non ?
+Arrêtez-vous un instant sur les conséquences de ce que l'on vient de démontrer : il n'y a pas plus d'éléments dans $\\{0, 1\\}^\star \times \\{0, 1\\}^\star$ que dans $\\{0, 1\\}^\star$. Ce qui peut également se dire, en utilisant l'écriture en base 2 des entiers qu'il n'y a pas plus d'éléments dans $\mathbb{Q}$ (l'ensemble des fractions, que l'on peut injecter dans $\mathbb{Z} \times \mathbb{N}$ en associant à chaque fraction sa forme irréductible) que dans $\mathbb{N}$ (qui est en bijection avec $\\{0, 1\\}^\star$). Étonnant, non ?
 {% endinfo %}
 
 Cette proposition montre que l'on peut toujours représenter un algorithme à $p > 1$ paramètres dans $\\{0, 1\\}^\star$ en un algorithme avec $p-1$ paramètres dans $\\{0, 1\\}^\star$ en fusionnant les deux premiers paramètres (en utilisant l'injection définie dans la proposition précédente). On pourra ensuite retrouver ces deux paramètres en utilisant la procédure inverse au début de l'algorithme.
@@ -498,7 +498,7 @@ D'après ce qui précède, un algorithme est un texte. On peut alors considérer
 Un **_programme_** est une suite finie $c_1 \dots c_n$ où :
 
 - $c_i \in \mathcal{U}$ pour tout $1 \leq i \leq n$
-- avec $\mathcal{U}$ l'ensemble des caractères [Unicode](https://fr.wikipedia.org/wiki/Unicode), $\vert \mathcal{U} \vert \leq 150000$.
+- avec $\mathcal{U}$ l'ensemble des caractères [Unicode](https://fr.wikipedia.org/wiki/Unicode), $\vert \mathcal{U} \vert = 159801$.
 
 {% endnote %}
 {% details "preuve", "open" %}
@@ -530,7 +530,7 @@ Soit $f: \mathcal{P} \rightarrow \mathbb{N}$ une injection permettant d'associer
 On peut alors ordonner les programmes selon l'ordre induit par $f$. On note :
 
 - $P_1$ est le programme de plus petit nombre associé
-- pour $k > 1$, $P_k$ est l'algorithme dont le nombre associé est le plus petit qui est plus grand que le nombre associé à $P_{k-1}$
+- pour $k > 1$, $P_k$ est le programme dont le nombre associé est le plus petit qui est plus grand que le nombre associé à $P_{k-1}$
 
 On a alors :
 
@@ -598,10 +598,11 @@ $$
 Nous allons montrer que $g$ est une bijection de $E$ dans $F$, ce qui conclura la preuve :
 
 - $g$ est une injection car :
-  - $G \subseteq F$
-  - si $x \in G$, alors $g(x) = f(x) \in G$ et $g$ est une injection de $G$ dans $G$
-  - si $x \notin G$, $g(x)$ est l'identité $E\backslash G$ dans $E\backslash G$
-- $g$ est une surjection car si $x \in F$, alors il existe un entier $i$ tel que $x \in G_i$. Soit $i^\star$ le plus petit $i^\star$ tel que $x \in G_{i^\star}$. On a $i^\star > 0$ puisque $F \cap G_0 = \varnothing$ et donc il existe $y \in G_{i^\star -1}$ tel que $f(y) = x$
+  - si $x \in G$, alors $g(x) = f(x) \in G$ et $g$ restreinte à $G$ est une injection de $G$ dans $G$ (car $f(G) \subseteq G$)
+  - si $x \notin G$, $g$ restreinte à $E\backslash G$ est l'identité de $E\backslash G$ dans $E\backslash G$
+  - les images de $G$ et de $E\backslash G$ par $g$ sont donc disjointes
+- $g$ est bien à valeurs dans $F$ : $f(E) \subseteq F$ et $E\backslash G \subseteq F$ puisque $G_0 = E \backslash F \subseteq G$
+- $g$ est une surjection sur $F$ : soit $x \in F$. Si $x \notin G$ alors $g(x) = x$. Sinon il existe un entier $i$ tel que $x \in G_i$. Soit $i^\star$ le plus petit $i$ tel que $x \in G_{i^\star}$. On a $i^\star > 0$ puisque $F \cap G_0 = \varnothing$ et donc il existe $y \in G_{i^\star -1} \subseteq G$ tel que $g(y) = f(y) = x$
 
 {% enddetails %}
 
@@ -629,7 +630,7 @@ Comme $f$ est une bijection de $A$ dans son image $f(A)$, $h^{-1} \circ f$ est u
 Jouer avec l'infini est à la fois rigolo et donne le vertige. De nombreux résultats sont contre-intuitifs comme le résultat précédent qui montre qu'il peut y avoir autant d'éléments dans un ensemble et une partie de celui-ci. Par exemple nos injections précédentes montrent qu'il y a autant d'entiers pairs que d'entiers impairs que d'entiers !
 
 {% retenir %}
-Lorsqu'il y a un nombre infini d'entiers (_ie._ d'éléments d'un ensemble dénombrable), il y en a autant que d'entiers. 
+Toute partie infinie de $\mathbb{N}$ (ou d'un ensemble dénombrable) est dénombrable : elle contient autant d'éléments que $\mathbb{N}$. 
 {% endretenir %}
 
 À vous, pour voir si vous avez compris :
@@ -654,7 +655,7 @@ Les ensembles $\mathbb{N}$ et $\mathbb{Q}$ sont en bijection.
 {% details "preuve", "open" %}
 
 
-On utilise [la proposition du produit cartésien](./#proposition-cartésien) qui montre qu'il existe une injection de $\mathbb{N}$ dans $\mathbb{Q}$ et comme les entiers sont dans $\mathbb{Q}$ (c'est $n / 1$) il existe une injection de $\mathbb{Q}$ dans $\mathbb{N}$
+On utilise [la proposition du produit cartésien](./#proposition-cartésien) qui montre qu'il existe une injection de $\mathbb{Q}$ dans $\mathbb{N}$ (une fraction irréductible étant un couple d'entiers, en codant le signe dans le premier entier) et comme les entiers sont dans $\mathbb{Q}$ (c'est $n / 1$) il existe une injection de $\mathbb{N}$ dans $\mathbb{Q}$.
 
 {% enddetails %}
 

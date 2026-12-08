@@ -10,7 +10,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-Le calcul de complexité d'un algorithme se fait via l'utilisation de fonctions asymptotiques qui nous permettent de donner son comportement lorsque les données deviennent grandes. C'est le seul cas qui nous intéresse puisque lorsque les données sont petites, l'algorithme ira vite quoi qu'il arrive. Les différentes formes de complexités qui nous intéresses sont les suivantes :
+Le calcul de complexité d'un algorithme se fait via l'utilisation de fonctions asymptotiques qui nous permettent de donner son comportement lorsque les données deviennent grandes. C'est le seul cas qui nous intéresse puisque lorsque les données sont petites, l'algorithme ira vite quoi qu'il arrive. Les différentes formes de complexités qui nous intéressent sont les suivantes :
 
 {% retenir %}
 
@@ -25,7 +25,7 @@ On cherchera à borner la complexité par une allure de complexité :
 
 Si nos approximations ne sont pas disproportionnées (genre en disant que $\log_2(n) = \mathcal{O}(2^n)$) ou que l'on arrive à utiliser des $\Theta$ pour calculer nos complexités, on aura trouvé l'allure de la complexité de notre algorithme sans trop de soucis.
 
-Pour qu'un algorithme puisse avoir des complexité différentes selon les entrées il est **nécessaire** qu'il possède des boucles sinon on pourra toujours borner sa complexité par un $\mathcal{O}(1)$. Regardons un peu comment calculer rapidement ces complexités dans les cas simples où les boucles sont indépendantes.
+Pour qu'un algorithme puisse avoir des complexités différentes selon les entrées il est **nécessaire** qu'il possède des boucles sinon on pourra toujours borner sa complexité par un $\mathcal{O}(1)$. Regardons un peu comment calculer rapidement ces complexités dans les cas simples où les boucles sont indépendantes.
 
 ## Complexité blocs et boucles
 
@@ -74,17 +74,17 @@ $$
 </div>
 
 ```pseudocode/
-algorithme somme(int n):
+algorithme somme(n: int) → int:
     ref total ← 0
     pour chaque i de [1 .. n]:
-        total ← i + j
+        total ← total + i
     rendre total
 ```
 
-Lignes à ligne :
+Ligne à ligne :
 
 1. affectation des paramètres : $\mathcal{O}(1)$
-2. création et affectation d'une variables : $\mathcal{O}(1)$
+2. création et affectation d'une variable : $\mathcal{O}(1)$
 3. une boucle de $n$ itérations : $\mathcal{O}(n)$ itérations
 4. opération élémentaire et affectation : $\mathcal{O}(1)$
 5. retour d'algorithme : $\mathcal{O}(1)$
@@ -94,7 +94,7 @@ On en conclut que la complexité totale de l'algorithme vaut :
 <div>
 $$
 \underbracket{\mathcal{O}(1)}_{\mbox{ligne 1}} + \underbracket{\mathcal{O}(1)}_{\mbox{ligne 2}} + \underbracket{\mathcal{O}(n)}_{\mbox{boucle en i}} \cdot \underbracket{\mathcal{O}(1)}_{\mbox{ligne 4}} + \underbracket{\mathcal{O}(1)}_{\mbox{ligne 5}}
- = \mathcal{O}(1)
+ = \mathcal{O}(n)
 $$
 </div>
 
@@ -167,18 +167,18 @@ $$
 </div>
 
 ```pseudocode/
-algorithme somme2(int n):
+algorithme somme2(n: int) → int:
     ref total ← 0
     pour chaque i de [1 .. n]:
         pour chaque j de [1 .. n]:
-            total ← i + j
+            total ← total + i + j
     rendre total
 ```
 
 Faisons une dernière fois l'analyse ligne à ligne :
 
 1. affectation des paramètres : $\mathcal{O}(1)$
-2. création et affectation d'une variables : $\mathcal{O}(1)$
+2. création et affectation d'une variable : $\mathcal{O}(1)$
 3. une boucle de $n$ itérations : $\mathcal{O}(n)$ itérations
 4. une boucle de $n$ itérations : $\mathcal{O}(n)$ itérations
 5. opération élémentaire et affectation : $\mathcal{O}(1)$
@@ -188,7 +188,7 @@ On en conclut que la complexité totale de l'algorithme vaut :
 
 <div>
 $$
-\underbracket{\mathcal{O}(1)}_{\mbox{lignes 1 et 2}} + \underbracket{\mathcal{O}(n)}_{\mbox{boucle en i}} \cdot \underbracket{\mathcal{O}(n)}_{\mbox{boucle en j}} \cdot \underbracket{\mathcal{O}(1)}_{\mbox{bloc interne de la ligne 5}} + \underbracket{\mathcal{O}(1)}_{\mbox{lignes 6}}
+\underbracket{\mathcal{O}(1)}_{\mbox{lignes 1 et 2}} + \underbracket{\mathcal{O}(n)}_{\mbox{boucle en i}} \cdot \underbracket{\mathcal{O}(n)}_{\mbox{boucle en j}} \cdot \underbracket{\mathcal{O}(1)}_{\mbox{bloc interne de la ligne 5}} + \underbracket{\mathcal{O}(1)}_{\mbox{ligne 6}}
  = \mathcal{O}(n^2)
 $$
 </div>
@@ -217,17 +217,17 @@ Ligne à ligne :
 
 1. affectation des paramètres : $\mathcal{O}(1)$
 2. une affectation : $\mathcal{O}(1)$ opérations
-3. une boucle de $T.\mbox{\small longueur}$ itérations : $\mathcal{O}(T.\mbox{\small longueur})$ opérations
-4. une boucle de $T.\mbox{\small longueur}$ itérations : $\mathcal{O}(T.\mbox{\small longueur})$ opérations
+3. une boucle de $T1.\mbox{\small longueur}$ itérations : $\mathcal{O}(T1.\mbox{\small longueur})$ opérations
+4. une boucle de $T2.\mbox{\small longueur}$ itérations : $\mathcal{O}(T2.\mbox{\small longueur})$ opérations
 5. un test : $\mathcal{O}(1)$ opérations
 6. une affectation : $\mathcal{O}(1)$ opérations
 7. retour en $\mathcal{O}(1)$ opération
 
-Le bloc constitué des lignes 3, 4 et 5 est effectué $T.\mbox{\small longueur}$ fois, et celui constitué des lignes 4 et 5 $T.\mbox{\small longueur}$ fois. La complexité totale est donc :
+Le bloc constitué des lignes 4 à 6 est effectué $T1.\mbox{\small longueur}$ fois, et celui constitué des lignes 5 et 6 est effectué $T2.\mbox{\small longueur}$ fois à chaque fois. La complexité totale est donc :
 
 <div>
 $$
-\underbracket{\mathcal{O}(1)}_{\mbox{lignes hors itération}} + \underbracket{\mathcal{O}(T.\mbox{\small longueur})}_{\mbox{nombre d'itérations bloc externe}} \cdot \underbracket{\mathcal{O}(T.\mbox{\small longueur})}_{\mbox{nombre d'itération bloc interne}} \cdot \underbracket{\mathcal{O}(1)}_{\mbox{bloc intérieur}} = \mathcal{O}(T.\mbox{\small longueur}^2)
+\underbracket{\mathcal{O}(1)}_{\mbox{lignes hors itération}} + \underbracket{\mathcal{O}(T1.\mbox{\small longueur})}_{\mbox{nombre d'itérations bloc externe}} \cdot \underbracket{\mathcal{O}(T2.\mbox{\small longueur})}_{\mbox{nombre d'itérations bloc interne}} \cdot \underbracket{\mathcal{O}(1)}_{\mbox{bloc intérieur}} = \mathcal{O}(T1.\mbox{\small longueur} \cdot T2.\mbox{\small longueur})
 $$
 </div>
 
@@ -349,7 +349,7 @@ Démontrez que la complexité de l'algorithme `recherche_dichotomique(T: []int, 
 
 Étudions sa complexité. Ligne à ligne :
 
-1. initiation de la fonction $\mathcal{O}(1)$
+1. initialisation de la fonction $\mathcal{O}(1)$
 2. affectation : $\mathcal{O}(1)$
 3. affectation : $\mathcal{O}(1)$
 4. —
@@ -360,9 +360,10 @@ Démontrez que la complexité de l'algorithme `recherche_dichotomique(T: []int, 
 9. retour de fonction : $\mathcal{O}(1)$
 10. test d'une valeur dans un tableau : $\mathcal{O}(1)$
 11. addition plus une affectation : $\mathcal{O}(1)$
-12. —
+12. test d'une valeur dans un tableau : $\mathcal{O}(1)$
 13. soustraction plus une affectation : $\mathcal{O}(1)$
-14. retour de fonction : $\mathcal{O}(1)$
+14. —
+15. retour de fonction : $\mathcal{O}(1)$
 
 Ce qui donne comme complexité :
 
@@ -440,12 +441,12 @@ $$
 </div>
 
 ```pseudocode
-algorithme somme3(int n):
+algorithme somme3(n: int) → int:
     ref total ← 0
     pour chaque i de [1 .. n-1]:
         pour chaque j de [i+1 .. n]:
-            total ← i + j
-    affiche total
+            total ← total + i + j
+    rendre total
 ```
 
 Le nombre de fois où la boucle en $j$ est exécutée est un nombre variable de fois qui dépend de la valeur de $i$. Comme $i$ va croître, le nombre de fois où cette boucle va s'exécuter va décroître. Si l'on applique la règle on peut dire qu'elle va s'exécuter de l'ordre de $\mathcal{O}(n)$ fois comme dans l'exemple de la partie précédente. La complexité de l'algorithme est donc de $\mathcal{O}(n^2)$.
@@ -455,20 +456,20 @@ Refaisons le calcul en décomposant toutes les instructions, comme on le ferait 
 - ligne 1 + 2 : $\mathcal{O}(1)$
 - itération pour $i=1$:
   - ligne 3 : une affectation $i=1$ : $\mathcal{O}(1)$
-  - boucle pour $j=1$:
+  - boucle pour $j$ allant de 2 à $n$ :
     - ligne 4 : une affectation de $j$ : $\mathcal{O}(1)$
     - ligne 5 : $\mathcal{O}(1)$
     - le tout $n-1$ fois
 - itération pour $i=2$:
   - ligne 3 : une affectation $i=2$ : $\mathcal{O}(1)$
-  - boucle pour $j=2$:
+  - boucle pour $j$ allant de 3 à $n$ :
     - ligne 4 : une affectation de $j$ : $\mathcal{O}(1)$
     - ligne 5 : $\mathcal{O}(1)$
     - le tout $n-2$ fois
 - ...
 - itération pour $i=n-1$:
   - ligne 3 : une affectation $i=n-1$ : $\mathcal{O}(1)$
-  - boucle pour $j=n-1$:
+  - boucle pour $j = n$ :
     - ligne 4 : une affectation de $j$ : $\mathcal{O}(1)$
     - ligne 5 : $\mathcal{O}(1)$
     - le tout $1$ fois
@@ -517,7 +518,7 @@ $$
     n \cdot \mathcal{O}(1) &+ & (i = 1) \\
     (n-1) \cdot \mathcal{O}(1) &+ & (i = 2) \\
     \dots\\
-    (n-i) \cdot \mathcal{O}(1) &+  \\
+    (n-i+1) \cdot \mathcal{O}(1) &+  \\
     \dots\\
     2 \cdot \mathcal{O}(1) &+ & (i = n-1) \\
  \mathcal{O}(1)
@@ -564,24 +565,32 @@ Calculez la complexité de l'algorithme suivant qui calcule le nombre de paires 
 algorithme nombre3(T: []int, x: int) → int:
     ref nb ← 0
     pour chaque i de [0 .. T.longueur-1[:
-        e1 = T[i]
-        pour chaque e2 de T[i+1:]: 
+        ref e1 ← T[i]
+        pour chaque e2 de T[i+1:]:
             si e1 + e2 == x:
                 nb ← nb + 1
     rendre nb
 ```
 {% endexercice %}
 {% details "corrigé" %}
-Ligne à ligne :
+Ligne à ligne, en notant $n = T.\mbox{\small longueur}$ :
 
 1. affectation des paramètres : $\mathcal{O}(1)$
 2. une affectation : $\mathcal{O}(1)$ opérations
-3. une boucle de $T.\mbox{\small longueur}$ itérations : $\mathcal{O}(T.\mbox{\small longueur})$ opérations
-4. un test : $\mathcal{O}(1)$ opérations
-5. une affectation : $\mathcal{O}(1)$ opérations
-6. retour en $\mathcal{O}(1)$ opération
+3. une boucle de $n-1$ itérations : $\mathcal{O}(n)$ itérations
+4. une affectation : $\mathcal{O}(1)$ opérations
+5. une boucle de $n - 1 - i$ itérations (la création de la tranche `T[i+1:]`{.language-} est aussi en $\mathcal{O}(n - 1 - i)$) : nombre décroissant d'itérations, donc en $\mathcal{O}(n)$ itérations
+6. un test : $\mathcal{O}(1)$ opérations
+7. une affectation : $\mathcal{O}(1)$ opérations
+8. retour en $\mathcal{O}(1)$ opération
 
-Les lignes 2, 3 et 4 sont effectuées $T.\mbox{\small longueur}$ fois, la complexité totale est donc en :
+Les boucles sont dépendantes mais monotones, la complexité totale est donc en :
+
+<div>
+$$
+\underbracket{\mathcal{O}(1)}_{\mbox{lignes 1, 2 et 8}} + \underbracket{\mathcal{O}(n)}_{\mbox{boucle en i}} \cdot (\underbracket{\mathcal{O}(1)}_{\mbox{ligne 4}} + \underbracket{\mathcal{O}(n)}_{\mbox{boucle en e2}} \cdot \underbracket{\mathcal{O}(1)}_{\mbox{lignes 6 et 7}}) = \mathcal{O}(n^2)
+$$
+</div>
 
 
 {% enddetails %}
@@ -597,22 +606,22 @@ $$
 </div>
 
 ```pseudocode/
-algorithme somme4(n):
-    ref ref nb ← 0
-    pour chaque i de [1, n]:
-        pour chaque j de [1, i]:
-            pour chaque k de [1, n / i]:
-                nb ← i + j + k
+algorithme somme4(n: int) → int:
+    ref nb ← 0
+    pour chaque i de [1 .. n]:
+        pour chaque j de [1 .. i]:
+            pour chaque k de [1 .. n // i]:
+                nb ← nb + i + j + k
     rendre nb
 ```
 
 Commençons par utiliser nos approximations :
 
 - boucle en `i`{.language-} $\mathcal{O}(n)$ itérations au maximum,
-- boucle en `j`{.language-} $\mathcal{O}(n)$ itérations au maximum, lorsque $i = 1$,
+- boucle en `j`{.language-} $\mathcal{O}(n)$ itérations au maximum, lorsque $i = n$,
 - boucle en `k`{.language-} $\mathcal{O}(n)$ itérations au maximum, lorsque $i = 1$,
 
-On en conclut que la complexité de l'algorithme est en $\mathcal{O}(n^3)$. Ce résultat est **forcément** juste, mais peut-être pourrait-on trouver une meilleurs approximation.
+On en conclut que la complexité de l'algorithme est en $\mathcal{O}(n^3)$. Ce résultat est **forcément** juste, mais peut-être pourrait-on trouver une meilleure approximation.
 
 Examinons le nombre de fois où chaque boucle est exécutée selon la valeur de $i$ :
 
@@ -642,7 +651,7 @@ $$
 Lorsque le nombre d'itérations en $j$ augmente celle en $k$ diminue et leur produit est toujours de l'ordre de $\mathcal{O}(n)$ pour une complexité totale quadratique plutôt que cubique !
 
 {% retenir %}
-Pour calculer la complexité d'imbrication complexe de boucles, on écrit une à une toutes les instructions exécutés les une après les autres, comme s'il n'y a avait pas de boucles.
+Pour calculer la complexité d'imbrication complexe de boucles, on écrit une à une toutes les instructions exécutées les unes après les autres, comme s'il n'y avait pas de boucles.
 
 On peut ensuite additionner ces complexités pour obtenir la complexité exacte de l'algorithme.
 {% endretenir %}
@@ -670,26 +679,34 @@ algorithme nombre4(T: []int, x: int) → int:
 {% endexercice %}
 {% details "corrigé" %}
 
-Le boucle en $e$ va s'exécuter 1 fois pour tous les intervalles de $[1 .. T.\text{\small longueur}]$ c'est à dire de l'ordre de $\mathcal{O}(T.\text{\small longueur}^2)$ fois.
+On note $n = T.\text{\small longueur}$. Les boucles en $i$ et en $j$ font parcourir à $(i, j)$ tous les intervalles de $[0 .. n]$, il y en a $\Theta(n^2)$. Pour chacun d'eux, la boucle en $e$ va s'exécuter $j - i$ fois.
 
-Comme les lignes 1 à 3 vont s'exécuter 1 fois et les lignes 6, 9 et 10 $\mathcal{O}(T.\text{\small longueur}^2)$ fois la complexité totale de l'algorithme vaut $\mathcal{O}(T.\text{\small longueur}^2)$.
+Les lignes 6, 9 et 10 sont donc exécutées $\Theta(n^2)$ fois et la ligne 8 :
+
+<div>
+$$
+\sum_{i=0}^{n-2}\sum_{j=i}^{n}(j-i) = \sum_{i=0}^{n-2}\frac{(n-i)(n-i+1)}{2} = \Theta(n^3)
+$$
+</div>
+
+fois. La complexité totale de l'algorithme vaut donc $\Theta(n^3)$ : les boucles sont dépendantes mais monotones, utiliser la règle de croissance (chaque boucle s'exécute au plus $\mathcal{O}(n)$ fois) donne directement la borne $\mathcal{O}(n^3)$, qui est ici atteinte.
 
 {% enddetails %}
 
 ## Exemple 2 : plus longue sous-séquence croissante.
 
-Pour illustrer les boucles imbriquées on va étudier l'algorithme suivant qui rend la longueur $k$ de la plus grande suite strictement positives d'indice $i_1 < i_2 < \dots < i_k$ telle que $T[i_1] \leq \dots \leq T[i_j] \leq \dots \leq T[i_k]$.
+Pour illustrer les boucles imbriquées on va étudier l'algorithme suivant qui rend la longueur $k$ de la plus grande suite d'indices $i_1 < i_2 < \dots < i_k$ telle que $T[i_1] < \dots < T[i_j] < \dots < T[i_k]$.
 
-Par exemple si $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$, une plus longueur sous-suite strictement croissante vaut : $[2, 3, 6, 9]$, mais il y en a d'autres comme par exemple $[2, 3, 6, 7]$.
+Par exemple si $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$, une plus longue sous-suite strictement croissante vaut : $[2, 3, 6, 9]$, mais il y en a d'autres comme par exemple $[2, 3, 6, 7]$.
 
-On pourrait essayer de chercher toutes les sous-suites strictement croissantes puis de prendre la plus grande, mais il peut y en avoir beaucoup puisque si $T$ est déjà trié toute suite strictement croissante de $[1 .. n]$ va fonctionner et il y en a $\sum_{k=0}^n\binom{n}{k} = 2^n$ (puisque $(1 + 1)^n = \sum_{k=0}^n\binom{n}{k}1^{k}\cdot 1^{n-k}$).
+On pourrait essayer de chercher toutes les sous-suites strictement croissantes puis de prendre la plus grande, mais il peut y en avoir beaucoup puisque si $T$ est déjà trié (avec des valeurs deux à deux différentes) toute suite strictement croissante d'indices de $[0 .. n[$ va fonctionner et il y en a $\sum_{k=0}^n\binom{n}{k} = 2^n$ (puisque $(1 + 1)^n = \sum_{k=0}^n\binom{n}{k}1^{k}\cdot 1^{n-k}$).
 
-On peut en revanche se poser la question suivante : "quelle est la longueur de la plus longue sous-séquence strictement croissante finissante en $T[-1]$ ?". Et ceci est bien plus facile à faire puisque ce problème satisfait la récursion suivante :
+On peut en revanche se poser la question suivante : "quelle est la longueur de la plus longue sous-séquence strictement croissante finissant en $T[-1]$ ?". Et ceci est bien plus facile à faire puisque ce problème satisfait la récursion suivante :
 
 - soit $T$ est de longueur 1 et la réponse est 1
-- soit la réponse correspond au maximum des des réponses pour les tableaux $T[:i+1]$ plus 1, pour tout $i$ tel que $T[i] < T[-1]$.
+- soit la réponse correspond au maximum des réponses pour les tableaux $T[:i+1]$ plus 1, pour tout $i$ tel que $T[i] < T[-1]$.
 
-Ce s'écrit en pseudo-code ainsi :
+Cela s'écrit en pseudo-code ainsi :
 
 ```pseudocode
 algorithme max_sous_séquence_fin(T: []int)  → int:
@@ -713,9 +730,9 @@ algorithme max_sous_séquence(T: []int)  → int:
     ref n ← max_sous_séquence_fin(T)
     ref temp int
     pour chaque i de [0 .. T.longueur - 1[:
-            temp ← max_sous_séquence_fin(T[:i+1])
-            si temp ≥ n:
-                n ← temp + 1
+        temp ← max_sous_séquence_fin(T[:i+1])
+        si temp > n:
+            n ← temp
     rendre n
 ```
 
@@ -725,7 +742,7 @@ Pour éviter tous ces re-calculs on va utiliser [la mémoïsation](https://fr.wi
 
 ```pseudocode/
 algorithme max_sous_séquence(T: []int)  → int:
-    ref memoisation ← [1 pour _ dans [0 .. T.longueur[] 
+    ref memoisation ← [1 pour chaque _ de [0 .. T.longueur[]
 
     pour chaque i de [0 .. T.longueur[:
         pour chaque j de [0 .. i[:
@@ -737,10 +754,10 @@ algorithme max_sous_séquence(T: []int)  → int:
 
 Toute notre analyse montre clairement que `memoisation[i] = max_sous_séquence_fin(T[:i+1])`{.language-} ce qui prouve notre algorithme. Reste à en calculer la complexité. 
 
-- la ligne 2 de l'algorithme est en $\mathcal{O}(T.\text{small longueur})$ puisque l'on crée un tableau.
-- on a deux boucle imbriquées mais monotones, [la règle de croissance monotone](./#règle-croissance) nous indique que l'on va répéter $\mathcal{O}(T.\text{small longueur}) \cdot \mathcal{O}(T.\text{small longueur}) = \mathcal{O}(T.\text{small longueur}^2)$ fois le bloc intérieur
+- la ligne 2 de l'algorithme est en $\mathcal{O}(T.\text{\small longueur})$ puisque l'on crée un tableau.
+- on a deux boucles imbriquées mais monotones, [la règle de croissance monotone](./#règle-croissance) nous indique que l'on va répéter $\mathcal{O}(T.\text{\small longueur}) \cdot \mathcal{O}(T.\text{\small longueur}) = \mathcal{O}(T.\text{\small longueur}^2)$ fois le bloc intérieur
 - le bloc intérieur est en $\mathcal{O}(1)$
-- le retour intérieur est en $\mathcal{O}(n)$ puisqu'il faut prendre le max d'un tableau
+- le retour est en $\mathcal{O}(T.\text{\small longueur})$ puisqu'il faut prendre le max d'un tableau
 
 On en conclut que si $n$ est la longueur du tableau en entrée, la complexité de l'algorithme vaut :
 
@@ -755,7 +772,7 @@ En stockant $n$ valeurs intermédiaires on a grandement accéléré l'algorithme
 {% retenir %}
 La **_mémoïsation_** est une illustration du [principe du compromis temps-mémoire](https://simple.wikipedia.org/wiki/Space-time_tradeoff) qui fait gagner du temps en stockant les valeurs intermédiaires.
 
-Si l'on a peut de valeurs à stocker par rapport au gain, cela vaut le coup !
+Si l'on a peu de valeurs à stocker par rapport au gain, cela vaut le coup !
 {% endretenir %}
 
 ## <span id="règle-récursif"></span>Complexité d'algorithmes récursifs
@@ -787,9 +804,9 @@ On exécute cette fonction avec un entier $n$ comme paramètre initial. On sait 
 
 1. définition d'une fonction $\mathcal{O}(1)$
 2. une comparaison entre une constante et une variable : $\mathcal{O}(1)$
-3. retour de fonction d'un élément d'un tableau : $\mathcal{O}(1)$
+3. retour de fonction : $\mathcal{O}(1)$
 4. —
-5. une affectation, plus l'appel à la fonction avec un tableau de taille $n-1$ (sa complexité est donc de $C(n-1)$ par définition) : $\mathcal{O}(1) + C(n-1)$
+5. une affectation, plus l'appel à la fonction avec le paramètre $n-1$ (sa complexité est donc de $C(n-1)$ par définition) : $\mathcal{O}(1) + C(n-1)$
 6. une multiplication et un retour de fonction : $\mathcal{O}(1)$
 
 
@@ -803,7 +820,7 @@ C(n) & = & \mathcal{O}(1) + \\
 &  & \mathcal{O}(1) + \\
 &  & \mathcal{O}(1) + C(n-1) + \\
 & & \mathcal{O}(1) \\
-& = & 6 \cdot \mathcal{O}(1) + C(n-1) \\
+& = & 5 \cdot \mathcal{O}(1) + C(n-1) \\
 & = & \mathcal{O}(1) + C(n-1) \\
 \end{array}
 $$
@@ -855,7 +872,7 @@ $$
 On va pouvoir écrire la complexité de nombreux algorithmes récursifs sous cette forme, n'oubliez pas comment faire :
 
 {% retenir %}
-La solution aux équations de récursion :
+La solution aux équations de récurrence :
 
 <div>
 $$
@@ -917,7 +934,7 @@ Elle va se résoudre comme l'équation $C_r(n) = \mathcal{O}(1) + C_r(n-1)$ puis
 
 ## <span id="tours-Hanoï"></span>Exemple 3 : Les tours de Hanoï
 
-[Les _tours de Hanoï_](https://fr.wikipedia.org/wiki/Tours_de_Hano%C3%AF) sont un célèbre casse tête inventé par Édouard Lucas.
+[Les _tours de Hanoï_](https://fr.wikipedia.org/wiki/Tours_de_Hano%C3%AF) sont un célèbre casse-tête inventé par Édouard Lucas.
 
 Il consiste à déplacer $n$ disques de diamètres différents d'une tour de _"départ"_ à une tour d' _"arrivée"_ en passant par une tour _"intermédiaire"_, tout en respectant les règles suivantes :
 
@@ -935,7 +952,7 @@ On pourra supposer que :
 - les disques sont des entiers de diamètres allant de 1 à $n$
 - les 3 tours, nommées $A$, $B$ et $C$, seront des tableaux de longueur $n+1$ contenant :
   - en 1er élément (indice 0) le nombre de disques de la tour
-  - les diamètres de ses disques dans l'ordre à partir de l'élément d'indice 1 (le plus petit de la tour)
+  - les diamètres de ses disques dans l'ordre à partir de l'élément d'indice 1 (le disque le plus bas de la tour, donc le plus grand)
 
 On pourra supposer qu'on a un algorithme `Hanoï(nombre, départ, arrivée, intermédiaire)`{.language-} permettant de déplacer les $n$ disques supérieurs d'une tour de départ à une tour d'arrivée avec la dernière tour comme tour de transit.
 
@@ -943,13 +960,13 @@ On pourra supposer qu'on a un algorithme `Hanoï(nombre, départ, arrivée, inte
 Le programme suivant permet de résoudre le problème consistant à déplacer $n$ disques de la tour `A`{.language-} à la tour `C`{.language-}
 
 ```pseudocode/
-fonction déplace(départ: []int, arrivée: []int):
+fonction déplace(départ: []int, arrivée: []int) → ∅:
     ref disque ← départ[départ[0]]
     départ[0] ← départ[0] - 1 
     arrivée[0] ← arrivée[0] + 1 
     arrivée[arrivée[0]] ← disque
 
-algorithme Hanoï(nombre: int, départ: []int, arrivée: []int, intermédiaire: []int):
+algorithme Hanoï(nombre: int, départ: []int, arrivée: []int, intermédiaire: []int) → ∅:
     si nombre > 0:
         Hanoï(nombre - 1, départ, intermédiaire, arrivée)  # déplace n-1 à intermédiaire
         déplace(départ, arrivée)                           # place le premier disque
@@ -967,7 +984,7 @@ Hanoï(n, A, C, B)
 ```
 {% details "code python" %}
 
-On a pas besoin d'utiliser le premier indice comme longueur de tableau, on utilise directement la fonction `len`{.language-}
+On n'a pas besoin d'utiliser le premier indice comme longueur de tableau, on utilise directement la fonction `len`{.language-}
 
 ```python
 def déplace(départ, arrivée):
@@ -1002,7 +1019,7 @@ L'algorithme Hanoï procède de façon récursive :
 2. une fois le plus grand disque seul sur sa tour, il faut le déplacer en `C`{.language-}
 3. une fois le plus grand disque à sa place, il convient de déplacer la tour `B`{.language-} formée des autres disques sur la tour `C`{.language-}.
 
-Le nombre de déplacement de disques est facile à calculer. Il satisfait en effet l'équation de récurrence suivante :
+Le nombre de déplacements de disques est facile à calculer. Il satisfait en effet l'équation de récurrence suivante :
 
 <div>
 $$
@@ -1014,7 +1031,7 @@ N(n) =
 $$
 </div>
 
-Qui se résout facilement. Avec un peut d'entraînement vous verrez qu'une formule de récurrence qui se multiplie par 2 donne habituellement quelque chose en puissance de 2. Ici on va montrer par récurrence que :
+Qui se résout facilement. Avec un peu d'entraînement vous verrez qu'une formule de récurrence qui se multiplie par 2 donne habituellement quelque chose en puissance de 2. Ici on va montrer par récurrence que :
 
 <div>
 $$
@@ -1040,10 +1057,10 @@ C(n) = \Theta(2^n)
 $$
 </div>
 
-De plus, on ne pas faire mieux. Si $D(n)$ est le nombre de déplacements pour résoudre le problème de la tour de Hanoï, il faut au moins :
+De plus, on ne peut pas faire mieux. Si $D(n)$ est le nombre de déplacements pour résoudre le problème de la tour de Hanoï, il faut au moins :
 
-1. déplacer une tour de $n-1$ éléments pour pouvoir déplacer le dernier disque  : nombre de déplacement $D(n-1)$
+1. déplacer une tour de $n-1$ éléments pour pouvoir déplacer le dernier disque  : nombre de déplacements $D(n-1)$
 2. déplacer le dernier disque 
-3. re-déplacer une tour de $n-1$ éléments sur le dernier disque : nombre de déplacement  $D(n-1)$
+3. re-déplacer une tour de $n-1$ éléments sur le dernier disque : nombre de déplacements  $D(n-1)$
 
 Donc $D(n) \geq 1 + 2 \cdot D(n-1)$ pour tout algorithme. Comme on a l'égalité pour notre algorithme, il est optimal.
