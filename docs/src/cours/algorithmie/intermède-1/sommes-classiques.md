@@ -1,6 +1,6 @@
 ---
-layout: layout/post.njk 
-title:  "Calcul de sommes classiques"
+layout: layout/post.njk
+title: "Calcul de sommes classiques"
 
 eleventyComputed:
   eleventyNavigation:
@@ -68,9 +68,7 @@ Puis :
 
 ## Séries géométriques
 
-On considère la série suivante :
-
-Montrez que :
+On considère la série géométrique de raison $r$. Montrez que :
 
 <div id="problème-r^i"></div>
 {% exercice %}
@@ -400,7 +398,7 @@ Commençons par utiliser cette propriété pour retrouver un résultat déjà ob
 
 
 {% exercice %}
-Utiliser la comparaisons série-intégrale pour montrer que pour tout réel $k \geq 0$ :
+Utilisez la comparaison série-intégrale pour montrer que pour tout réel $k \geq 0$ :
 
 <div>
 $$
@@ -433,7 +431,7 @@ Montrez que :
 
 <div>
 $$
-n\ln(n) - n + 1  \leq \ln(n!) \leq (n+1)\ln(n+1) - n
+n\ln(n) - n + 1 \leq \ln(n!) \leq (n+1)\ln(n+1) - n
 $$
 </div>
 
@@ -458,7 +456,7 @@ Déduire de l'exercice précédent que :
 
 <div>
 $$
-\ln(n!)  = \Theta(n\ln(n))
+\ln(n!) = \Theta(n\ln(n))
 $$
 </div>
 
@@ -573,13 +571,13 @@ $$
 
 Soient les deux fonctions définies sur $[0, \frac{\pi}{2}[$ :
 
-- $f(x) =  x- \sin(x)$,
-- $g(x) =  \tan(x) - x$.
+- $f(x) = x- \sin(x)$,
+- $g(x) = \tan(x) - x$.
 
 On a :
 
-- $f'(x) =  1 - \cos(x) > 0$ sur $]0, \frac{\pi}{2}[$ donc $f(x) > f(0) = 0$ sur $]0, \frac{\pi}{2}[$
-- $g'(x) =  (1+\tan^2(x)) -1 = \tan^2(x) > 0$ sur $]0, \frac{\pi}{2}[$ donc $g(x) > g(0) = 0$ sur $]0, \frac{\pi}{2}[$.
+- $f'(x) = 1 - \cos(x) > 0$ sur $]0, \frac{\pi}{2}[$ donc $f(x) > f(0) = 0$ sur $]0, \frac{\pi}{2}[$
+- $g'(x) = (1+\tan^2(x)) -1 = \tan^2(x) > 0$ sur $]0, \frac{\pi}{2}[$ donc $g(x) > g(0) = 0$ sur $]0, \frac{\pi}{2}[$.
 
 On en conclut que sur $]0, \frac{\pi}{2}[$ :
 
@@ -640,7 +638,7 @@ $$
 &=& (e^{i\theta})^m \\
 &=& (\cos(\theta) + i\sin(\theta))^m \\
 &=& \sin^m(\theta)\cdot (\cot(\theta) + i)^m\\
-&=& \sin^m(\theta)\cdot (\sum\limits_{k=0}^m(\binom{m}{k}i^k\cot^{m-k}(\theta))
+&=& \sin^m(\theta)\cdot (\sum\limits_{k=0}^m\binom{m}{k}i^k\cot^{m-k}(\theta))
 \end{array}
 $$
 </div>
@@ -649,7 +647,7 @@ On pose maintenant $m = 2n + 1$ :
 
 <div>
 $$
-\sin((2n+1)\theta) = \sin^{2n+1}(\theta)\cdot (\sum\limits_{k=0}^m(\binom{2n+1}{k}i^k\cot^{2n+1-k}(\theta))
+\sin((2n+1)\theta) = \sin^{2n+1}(\theta)\cdot (\sum\limits_{k=0}^{2n+1}\binom{2n+1}{k}i^k\cot^{2n+1-k}(\theta))
 $$
 </div>
 
@@ -657,11 +655,11 @@ Et on n'en garde que la partie imaginaire pour obtenir :
 
 <div>
 $$
-\sin((2n+1)\theta) = \sin(\theta)^{2n+1} \cdot (\sum\limits_{k=0}^{n}(\binom{2n+1}{2k + 1}(-1)^k\cot^{2(n-k)}(\theta))
+\sin((2n+1)\theta) = \sin(\theta)^{2n+1} \cdot (\sum\limits_{k=0}^{n}\binom{2n+1}{2k + 1}(-1)^k\cot^{2(n-k)}(\theta))
 $$
 </div>
 
-Puisque $\sin(\theta) \neq 0$ pour $0 < \theta < \frac{\pi}{2}$, l'équation précédente prouve que les $n$ racines du polynôme $P(x) = \sum\limits_{i=0}^{n}(\binom{2n+1}{2i + 1}(-1)^ix^{n-i})$ (de degré $n$, de coefficient dominant $a_n = \binom{2n+1}{1}$ et de coefficient $a_{n-1} = -\binom{2n+1}{3}$) sont les $n$ valeurs $\cot^2(x_k)$ avec $x_k = \frac{k\pi}{2n + 1}$, $1\leq k \leq n$.
+Puisque $\sin(\theta) \neq 0$ pour $0 < \theta < \frac{\pi}{2}$, l'équation précédente prouve que les $n$ racines du polynôme $P(x) = \sum\limits_{i=0}^{n}\binom{2n+1}{2i + 1}(-1)^ix^{n-i}$ (de degré $n$, de coefficient dominant $a_n = \binom{2n+1}{1}$ et de coefficient $a_{n-1} = -\binom{2n+1}{3}$) sont les $n$ valeurs $\cot^2(x_k)$ avec $x_k = \frac{k\pi}{2n + 1}$, $1\leq k \leq n$.
 
 La somme des $n$ racines $r_i$ d'un polynôme $\sum\limits_{k=0}^{n}a_kx^k$ valant $-\frac{a_{n-1}}{a_n}$ (puisque $\sum\limits_{k=0}^{n}a_kx^k = a_n\prod\limits_{i=1}^{n}(x-r_i)$) on en déduit la relation demandée, puisque $\frac{1}{2n+1}\binom{2n+1}{3} = \frac{2n(2n-1)}{6}$ :
 

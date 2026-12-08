@@ -74,9 +74,9 @@ Chaque ligne va prendre :
 
 - 3 instructions pour la première ligne : création de variable, de la chaîne et son affectation
 - 3 instructions pour la deuxième ligne : création de variable, de l'entier et son affectation
-- 4 instructions pour la troisième ligne : recherche de la variable, création de l'entier,  test et saut si nécessaire
+- 4 instructions pour la troisième ligne : recherche de la variable, création de l'entier, test et saut si nécessaire
 - 2 instructions pour la quatrième ligne : recherche de la variable et affichage
-- 4 instructions pour la cinquième ligne : recherche de la variable, création de l'entier,  addition et affectation
+- 4 instructions pour la cinquième ligne : recherche de la variable, création de l'entier, addition et affectation
 
 Mais comme les lignes 4 et 5 sont exécutées 10000 fois et la ligne 3 10001 fois (ne pas oublier le test final lorsque $i > 10000$), la complexité du pseudo-code vaut :
 
@@ -114,10 +114,10 @@ De là l'instruction :
 - `F[i] ← 42`{.language-} nécessite en revanche 3 instructions, une pour créer l'entier `42`{.language-}, une pour trouver l'objet associé à `i`{.language-} (ce n'est pas une constante) l'autre pour l'affecter
 - `F[i-1] ← 42`{.language-} nécessite 5 instructions, une pour créer l'entier `42`{.language-}, une pour trouver l'objet associé à `i`{.language-}, une pour créer l'entier 1, une pour l'addition et la dernière pour l'affectation.
 - `F ← [1 .. 42]`{.language-} nécessite 127 instructions :
-  -  42 pour la création de l'objet tableau de longueur 42
-  -  42 pour la création des entiers allant de 1 à 42
-  -  42 pour l'affectation des entiers aux éléments du tableau
-  -  1 pour l'affectation du tableau à la variable `F`{.language-} (que l'on suppose déjà créée)
+  - 42 pour la création de l'objet tableau de longueur 42
+  - 42 pour la création des entiers allant de 1 à 42
+  - 42 pour l'affectation des entiers aux éléments du tableau
+  - 1 pour l'affectation du tableau à la variable `F`{.language-} (que l'on suppose déjà créée)
 
 
 {% retenir %}
@@ -154,7 +154,7 @@ affiche trouve
 2. exécution de la ligne 8 : 10 instructions
    - création et initialisation à `∅`{.language-} d'un tableau à 3 indices 
    - création de 3 entiers : 3 instructions
-   - affectation des 3 entiers aux indices du tableau :  3 instructions
+   - affectation des 3 entiers aux indices du tableau : 3 instructions
    - affectation du tableau à une variable : 1 instruction
 3. exécution de la ligne 9 : 1 instruction ; création d'une variable
 4. exécution de la ligne 10 :
@@ -275,7 +275,7 @@ $$
 $$
 </div>
 
-Cependant, en règle générale, la complexité dépend trop profondément de la nature même de ses entrées pour empêcher d'en tirer une allure générale. Par exemple l'algorithme suivant qui cherche si une valeur `x`{.language-} est dans un tableau `T`{.language-} :
+Cependant, en règle générale, la complexité dépend trop profondément de la nature même de ses entrées pour permettre d'en tirer une allure générale. Par exemple l'algorithme suivant qui cherche si une valeur `x`{.language-} est dans un tableau `T`{.language-} :
 
 ```pseudocode/
 algorithme recherche(T: []int, x: int) → bool:
@@ -287,7 +287,7 @@ algorithme recherche(T: []int, x: int) → bool:
 
 La complexité de cet algorithme va dépendre de l'endroit où se trouve la valeur dans le tableau. Si l'on utilise la longueur $n$ du tableau comme paramètre de complexité, sa complexité ira de 11 lorsque la valeur est le premier élément du tableau (les deux affectations des paramètres `T`{.language-} et `x`{.language-} ; la création de `e`{.language-} ; trouver `T[0]`{.language-} puis l'affecter à `e`{.language-} ; deux lectures, une opération booléenne et un test ; une création d'objet puis un retour) à $6\cdot n + 5$ si la valeur n'est pas dans le tableau (les deux affectations des paramètres ; la création de `e`{.language-} ; $2n$ instructions de l'affectation de la boucle `pour chaque`{.language-} ; $2n$ lectures, $n$ opérations booléennes et $n$ tests ; une création d'objet puis un retour). La complexité de l'algorithme est alors $C(i) = 6i + 5$ où $i$ est la position de la valeur dans le tableau.
 
-Lorsque l'on utilise un algorithme on n'a jamais beaucoup de connaissances _a priori_ sur ses entrées. Pour l'algorithme `rechercher`{.language-} on sait que l'on a un tableau et un entier en paramètres mais pas la nature des entiers contenus dans le tableau. Avoir une complexité qui dépend des valeurs contenues dans le tableau est donc inutile en pratique. Il est plus intéressant de connaître la complexité de l'algorithme pour un tableau d'une longueur donnée.
+Lorsque l'on utilise un algorithme on n'a jamais beaucoup de connaissances _a priori_ sur ses entrées. Pour l'algorithme `recherche`{.language-} on sait que l'on a un tableau et un entier en paramètres mais pas la nature des entiers contenus dans le tableau. Avoir une complexité qui dépend des valeurs contenues dans le tableau est donc inutile en pratique. Il est plus intéressant de connaître la complexité de l'algorithme pour un tableau d'une longueur donnée.
 
 
 {% retenir %}
@@ -300,7 +300,7 @@ Les connaissances minimales que l'on possède sur les données sont leurs taille
 
 {% definition %}
 
-**_la taille des entrées d'un algorithme_** est le nombre de cases mémoires nécessaires pour stocker toutes ses entrées.
+**_La taille des entrées d'un algorithme_** est le nombre de cases mémoires nécessaires pour stocker toutes ses entrées.
 {% enddefinition %}
 
 Dans la partie pseudo-code on a considéré deux types de données :
@@ -328,17 +328,43 @@ Il n'y a pas de règle immuable dans le choix des connaissances que l'on s'accor
 {% retenir %}
 Lorsque l'on donne une complexité en fonction d'un paramètre, il faut :
 
-- obligatoirement l'**expliciter** (taille des données, valeur d'une entrée, etc)
+- obligatoirement l'**expliciter** (taille des données, valeur d'une entrée, etc.)
 - s'assurer que l'on peut calculer ce paramètre pour **toutes les entrées**
-- ne pas oublier que la complexité est le **maximum** du nombre d'instructions pour les exécutions de l'algorithme avec des entrées de paramètre constant (même taille de donnée, même valeur d'entrée, etc)
+- ne pas oublier que la complexité est le **maximum** du nombre d'instructions pour les exécutions de l'algorithme avec des entrées de paramètre constant (même taille de donnée, même valeur d'entrée, etc.)
 
 {% endretenir %}
+
+### <span id="valeur-ou-taille"></span>Valeur ou taille d'un entier
+
+On a pris le parti en algorithmie de considérer qu'un entier prend une taille de 1 case mémoire. Ceci n'est bien sûr pas le cas en réalité puisqu'un programme ne manipule que des bits. Un entier est donc en réalité de type `[]bit`{.language-} et les manipuler prend donc toujours leur taille en compte ($\lceil\log_2(n)\rceil$ bits pour stocker l'entier $n$) : plus ils sont grands plus ça va prendre du temps. 
+
+Cependant la très grande majorité des algorithmes manipulant des entiers sera linéaire en leur taille et donc cela ne change rien de considérer partout qu'ils sont de taille 1. Enfin, de façon pratique, les entiers manipulés seront toujours de taille bornée (actuellement un processeur travaille sur des entiers codés sur 64 bits et permet donc de travailler avec des entiers allant jusqu'à $2^{64} - 1 = 18446744073709551615$) et donc notre approximation est correcte.
+
+Là où ça va jouer c'est qu'une complexité polynomiale en la valeur $n$ d'un entier est exponentielle en sa taille $m = \log_2(n)$ :
+
+- la complexité de `fibonacci(n)`{.language-} vaut $18n - 20 = \Theta(n)$ en fonction de la valeur de $n$, mais $\Theta(2^m)$ en fonction de sa taille,
+- tester si $n$ est premier en essayant tous les diviseurs de $2$ à $\sqrt{n}$ nécessite $\mathcal{O}(\sqrt{n})$ divisions, ce qui semble raisonnable. Mais c'est $\mathcal{O}(2^{m/2})$ en fonction de la taille : pour un entier de 4096 bits (la taille des clés [RSA](https://fr.wikipedia.org/wiki/Chiffrement_RSA) recommandée pour une bonne sécurité) il faudrait de l'ordre de $2^{2048}$ divisions.
+
+Si nos complexités sont liées à des valeurs, on cherchera ainsi à trouver des algorithmes linéaires en leur taille donc de l'ordre de $\log_2(n)$ opérations.
+
+{% retenir %}
+Supposer qu'un entier tient sur une case mémoire est une convention qui est :
+
+- légitime en algorithmie,
+- en pratique très souvent vérifiée,
+- simplifie grandement les calculs.
+
+**Mais** : une complexité donnée en fonction de la **valeur** d'un entier $n$ n'est polynomiale en la **taille** de l'entrée que si elle est polynomiale en $\ln(n)$.
+
+{% endretenir %}
+
+Lorsque cette approximation n'est plus valable (lorsque l'on étudiera [la classe des problèmes NP](../../../problèmes-NP/) par exemple) nos algorithmes prendront directement des `[]bit`{.language-} en paramètre ce qui permet de conserver notre modèle intact.
 
 ## Autres types de complexités
 
 Lorsque l'on parle de complexité d'un algorithme ce sera toujours en utilisant la définition précédente. Il existe cependant d'autres types de complexité que l'on pourra utiliser.
 
-## Complexité min
+### Complexité min
 
 Lorsqu'à paramètre fixé le nombre d'instructions varie selon les paramètres utilisés (l'algorithme `recherche`{.language-} par exemple), la complexité prend le maximum ($6N+5$ où $N$ est la taille du tableau en entrée pour l'algorithme `recherche`{.language-}) mais il peut être utile de connaître le minimum ($11$ pour l'algorithme `recherche`{.language-}, indépendant de la taille du tableau en entrée) pour voir la variation de ce nombre en fonction des entrées.
 
@@ -347,7 +373,7 @@ Lorsqu'à paramètre fixé le nombre d'instructions varie selon les paramètres 
 **_La complexité minimum_** $C_{\min}(N)$ d'un algorithme $A(p_1, \dots, p_m)$ est le nombre minimum d'instructions élémentaires effectuées pour exécuter l'algorithme $A$ avec des entrées de paramètre $N$.
 {% enddefinition %}
 
-## <span id="complexité-temps"></span>Complexité en temps
+### <span id="complexité-temps"></span>Complexité en temps
 
 Lorsqu'un algorithme est codé, on peut l'exécuter et mesurer son temps d'exécution. On peut alors définir la **_complexité en temps_** d'exécution d'un code :
 
@@ -364,7 +390,7 @@ Le temps mis pour un code à être exécuté est proportionnel au nombre d'instr
 
 Si l'on connaît le jeu de paramètres d'entrée réalisant la complexité $C(N)$ d'un algorithme, on peut alors exécuter le code qui lui est associé et mesurer son temps d'exécution pour tracer la courbe de la complexité.
 
-## Complexité spatiale
+### Complexité spatiale
 
 Enfin, l'autre paramètre utile que l'on mesure est le nombre de cases mémoires utilisées par l'algorithme, c'est-à-dire la taille des variables dont il a eu besoin pour fonctionner.
 

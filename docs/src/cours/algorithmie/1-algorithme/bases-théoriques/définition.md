@@ -196,8 +196,8 @@ Mais avant de n'utiliser plus que du pseudo-code, regardons ce que cela veut dir
 Le terme **fini** de la définition d'un programme/algorithme est crucial : pour qu'un humain comprenne, et surtout puisse agir, il faut que :
 
 - chaque algorithme soit décrit par un texte **fini**
-- chaque instruction doit s'exécuter en un temps **fini** 
-- chaque donnée manipulée doit être de taille **finie**
+- chaque instruction s'exécute en un temps **fini**
+- chaque donnée manipulée soit de taille **finie**
 
 Donc la description du programme ainsi que les données doivent être décrites avec un _"langage"_ formé avec des [mots d'un alphabet fini](<https://fr.wikipedia.org/wiki/Mot_(math%C3%A9matiques)>).
 
@@ -278,21 +278,21 @@ Il existe [une injection](https://fr.wikipedia.org/wiki/Injection_(math%C3%A9mat
 
 On va le montrer avec les chaînes de caractères pour se fixer les idées mais la généralisation à tout alphabet $\mathcal{A}$ est triviale.
 
-On considère l'ensemble $\mathcal{U}$ de tous les caractères de toutes les langues écrites actuelles ou passées. Cet ensemble est fini et existe ! C'est l'ensemble [des caractères UNICODE](https://fr.wikipedia.org/wiki/Unicode). Il est constitué de 159801 caractères (appelés glyphes) dont chacun est associé à un numéro. Par exemple le caractère 'A' est associé au numéro 65 et '𑒣' au numéro 70819.
+On considère l'ensemble $\mathcal{U}$ de tous les caractères de toutes les langues écrites actuelles ou passées. Cet ensemble est fini et existe ! C'est l'ensemble [des caractères UNICODE](https://fr.wikipedia.org/wiki/Unicode). Il est constitué de 159801 caractères (appelés glyphes) dont chacun est associé à un numéro (son _point de code_) compris entre 0 et 1114111. Par exemple le caractère 'A' est associé au numéro 65 et '𑒣' au numéro 70819.
 
-Un mot $(c_i)_{0\leq i < n}$ de $\mathcal{U}$, on dit une chaîne de caractères, est alors une suite de $6n$ chiffres. Par exemple : "Coucou toi !" correspond au nombre :
+Un mot $(c_i)_{0\leq i < n}$ de $\mathcal{U}$, on dit une chaîne de caractères, est alors une suite de $7n$ chiffres (chaque numéro étant écrit sur 7 chiffres, puisque $1114111 < 10^7$). Par exemple : "Coucou toi !" correspond au nombre :
 
 <div>
 $$
-\underbracket{000067}_{\text{C}}\underbracket{000111}_{\text{o}}\underbracket{000117}_{\text{u}}\underbracket{000099}_{\text{c}}\underbracket{000111}_{\text{o}}\underbracket{000117}_{\text{u}}\underbracket{000032}_{\text{ }}\underbracket{000116}_{\text{t}}\underbracket{000111}_{\text{o}}\underbracket{000105}_{\text{i}}\underbracket{000032}_{\text{ }}\underbracket{000033}_{\text{!}}
+\underbracket{0000067}_{\text{C}}\underbracket{0000111}_{\text{o}}\underbracket{0000117}_{\text{u}}\underbracket{0000099}_{\text{c}}\underbracket{0000111}_{\text{o}}\underbracket{0000117}_{\text{u}}\underbracket{0000032}_{\text{ }}\underbracket{0000116}_{\text{t}}\underbracket{0000111}_{\text{o}}\underbracket{0000105}_{\text{i}}\underbracket{0000032}_{\text{ }}\underbracket{0000033}_{\text{!}}
 $$
 </div>
 
-Pour éviter tout souci avec des données commençant par le caractère Unicode de nombre 0 (un même nombre peut avoir autant de chiffres 0 qu'il veut au début), on fait commencer toute donnée par le chiffre 1. La chaîne de caractères "Coucou toi !" correspond ainsi au nombre :
+Pour éviter tout souci avec des données commençant par le caractère Unicode de numéro 0 (un même nombre peut avoir autant de chiffres 0 qu'il veut au début), on fait commencer toute donnée par le chiffre 1. La chaîne de caractères "Coucou toi !" correspond ainsi au nombre :
 
 <div>
 $$
-1000067000111000117000099000111000117000032000116000111000105000032000033
+1000006700001110000117000009900001110000117000003200001160000111000010500000320000033
 $$
 </div>
 
@@ -301,10 +301,11 @@ Qui en notation binaire devient la suite finie :
 <div>
 $$
 \begin{array}{l}
-100100001110011010001011111100110010100110001101001001110110\\
-101110011110110011000001101011011000000011010110111111101110\\
-110101111000001001010010110011110000101011001101011000010110\\
-011100101110101111101010100111000001111101111101100000100001
+100000111100011101000010011010101101110011101001011110100001\\
+101101101111000000100001000001000100010011001110110001000110\\
+110010001110000010010011110011011010011100011111111110111100\\
+110000000001110111111000111110101111110101011011100111101011\\
+0111100010011100100101110001000000100001
 \end{array}
 $$
 </div>
@@ -325,7 +326,7 @@ Un programme ne peut manipuler que des suites finies de bits.
 Cependant n'utiliser que des suites finies de bits pour nos programmes les rendrait illisibles. On définit donc d'autres types qui représentent nos données. Une suite finie de bits pourra alors être interprétée selon les cas comme :
 
 - un entier relatif :
-  - positif en utilisant leur notation binaire et en les faisant commencer par un `0`, par exemple 3 sera encodé par `011` (le `0` tout à gauche signifiant que l'entier est positif)
+  - positif en utilisant sa notation binaire et en la faisant commencer par un `0`, par exemple 3 sera encodé par `011` (le `0` tout à gauche signifiant que l'entier est positif)
   - négatif en utilisant [le complément à deux](https://fr.wikipedia.org/wiki/Compl%C3%A9ment_%C3%A0_deux) de la représentation binaire de son opposé. Ainsi -3 sera encodé par `101` (un entier négatif ainsi représenté commencera toujours par un `1`)
 - une approximation finie d'un réel en utilisant la norme [IEEE 754](https://fr.wikipedia.org/wiki/IEEE_754). Par exemple 3.1415 en codage IEEE 754 sur 32 bits correspond à l'entier binaire : `01000000010010010000111001010110` (j'ai utilisé [un convertisseur](https://www.h-schmidt.net/FloatConverter/IEEE754.html))
 - une chaîne de caractères en utilisant le code utf-8. Par exemple "Yop !" correspond au nombre hexadécimal 0x596F702021 (là aussi, j'ai utilisé [un convertisseur](http://hapax.qc.ca/conversion.fr.html)) qui en binaire vaut : `0101100101101111011100000010000000100001`
@@ -339,7 +340,7 @@ Montrez qu'il existe une injection entre $\mathcal{A}^\star$ et $\\{ 1\\}^\star$
 
 {% endexercice %}
 {% details "corrigé" %}
-On utilise l'injection précédente de $\mathcal{A}^\star$ dans $\{0, 1\}^\star$. Toute suite binaire précédée d'un `1` (pour ne pas perdre les `0` du début) est un nombre $n$ écrit en base 2. On peut donc représenter cette suite par $n$ `1` successifs.
+On utilise l'injection précédente de $\mathcal{A}^\star$ dans $\\{0, 1\\}^\star$. Toute suite binaire précédée d'un `1` (pour ne pas perdre les `0` du début) est un nombre $n$ écrit en base 2. On peut donc représenter cette suite par $n$ `1` successifs.
 
 {% enddetails %}
 
@@ -381,17 +382,11 @@ On peut utiliser l'encodage suivant :
 
 Ainsi l'élément `(00110, 110)` de $\\{0, 1\\}^\star \times \\{0, 1\\}^\star$ sera encodé par la suite `101011111000111110`. 
 
-Il est clair que cet encodage est unique puisque :
-
-- il sera de longueur paire
-- commence par un 1
-- chaque élément est codé par 2 bits
-
-Ce qui assure que l'on peut retrouver le couple initial à partir de la suite finale.
+Cet encodage est injectif puisque chaque caractère (`0`, `1` ou séparateur) est codé par exactement 2 bits et que les trois codes sont différents : en lisant la suite finale 2 bits par 2 bits, on retrouve de façon unique le couple initial.
 
 {% enddetails %}
 {% info %}
-Arrêtez-vous un instant sur les conséquences de ce que l'on vient de démontrer : il n'y a pas plus d'éléments dans $\\{0, 1\\}^\star \times \\{0, 1\\}^\star$ que dans $\\{0, 1\\}^\star$. Ce qui peut également se dire, en utilisant l'écriture en base 2 des entiers qu'il n'y a pas plus d'éléments dans $\mathbb{Q}$ (l'ensemble des fractions, que l'on peut injecter dans $\mathbb{Z} \times \mathbb{N}$ en associant à chaque fraction sa forme irréductible) que dans $\mathbb{N}$ (qui est en bijection avec $\\{0, 1\\}^\star$). Étonnant, non ?
+Arrêtez-vous un instant sur les conséquences de ce que l'on vient de démontrer : il n'y a pas plus d'éléments dans $\\{0, 1\\}^\star \times \\{0, 1\\}^\star$ que dans $\\{0, 1\\}^\star$. Ce qui peut également se dire, en utilisant l'écriture en base 2 des entiers, qu'il n'y a pas plus d'éléments dans $\mathbb{Q}$ (l'ensemble des fractions, que l'on peut injecter dans $\mathbb{Z} \times \mathbb{N}$ en associant à chaque fraction sa forme irréductible) que dans $\mathbb{N}$ (qui est en bijection avec $\\{0, 1\\}^\star$). Étonnant, non ?
 {% endinfo %}
 
 Cette proposition montre que l'on peut toujours représenter un algorithme à $p > 1$ paramètres dans $\\{0, 1\\}^\star$ en un algorithme avec $p-1$ paramètres dans $\\{0, 1\\}^\star$ en fusionnant les deux premiers paramètres (en utilisant l'injection définie dans la proposition précédente). On pourra ensuite retrouver ces deux paramètres en utilisant la procédure inverse au début de l'algorithme.
@@ -461,7 +456,7 @@ Ne fait rien
 rend 1
 ```
 
-En notant alors $R_k$ ($k >0$) l'algorithme de $k$ instructions `Ne fait rien`{.language-} à la suite suivi de l'instruction `rend 1` (l'algorithme précédent est $R_1$), tous les algorithmes $R_k$ sont tous différents puisque leurs suites d'instructions sont différentes. Il existe donc une infinité d'algorithmes différents.
+En notant alors $R_k$ ($k >0$) l'algorithme de $k$ instructions `Ne fait rien`{.language-} à la suite suivi de l'instruction `rend 1` (l'algorithme précédent est $R_1$), les algorithmes $R_k$ sont tous différents puisque leurs suites d'instructions sont différentes. Il existe donc une infinité d'algorithmes différents.
 {% enddetails %}
 
 La preuve de la proposition précédente montre qu'il existe une infinité d’algorithmes différents mais faisant la même chose : tous les algorithmes $R_k$ pour $k$ entier font la même chose, rien, puis rendent 1.

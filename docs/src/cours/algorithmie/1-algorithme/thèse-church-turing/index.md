@@ -11,7 +11,7 @@ eleventyComputed:
 ---
 
 
-Le pseudo-code permet d'écrire des programmes sur papier que l'on peut exécuter dans sa tête aidé d'un papier et d'un crayon. Les langages de programmation permettent d'exécuter du code sur un ordinateur en utilisant [un langage de programmation](https://fr.wikipedia.org/wiki/Langage_de_programmation).
+Le pseudo-code permet d'écrire des programmes sur papier que l'on peut exécuter dans sa tête aidé d'un papier et d'un crayon. Les [langages de programmation](https://fr.wikipedia.org/wiki/Langage_de_programmation) permettent quant à eux d'exécuter du code sur un ordinateur.
 
 Pour la plupart d'entre eux, il est facile de transcrire le pseudo-code en code pouvant être exécuté, on a alors l'implication suivante :
 
@@ -88,6 +88,7 @@ On peut représenter très simplement une machine de Turing par [un automate](ht
 Par l'automate :
 
 ![1RB1LB_1LA0LC_1RZ1LD_1RD0RA](./1RB1LB_1LA0LC_1RZ1LD_1RD0RA.png)
+
 Une machine c'est donc un **programme** (la fonction de transition) qui agit à partir de **données** (le ruban). Une machine de Turing n'a d'intérêt que si elle est **exécutée** :
 
 {% definition %}
@@ -309,7 +310,7 @@ est ambigu. Le $x$ rouge correspond-il au paramètre de la première ou de la se
 Comme on a une infinité de variables à notre disposition, c'est toujours possible en renommant si nécessaire les paramètres de $u$ par une variable non encore utilisée. Formalisons cette opération :
 
 {% definition %}
-Pour un $\lambda$-terme $u$ on définit ses **_variables libres $\operatorname{fv}(u)$_**  (_free variable_) et ses **_variables liées $\operatorname{bv}(u)$_** (_bound variable_) récursivement :
+Pour un $\lambda$-terme $u$ on définit ses **_variables libres $\operatorname{fv}(u)$_** (_free variable_) et ses **_variables liées $\operatorname{bv}(u)$_** (_bound variable_) récursivement :
 
 - $\operatorname{fv}(x) = \\{x\\}$ et $\operatorname{bv}(x) = \emptyset$ si $x$ est une variable,
 - $\operatorname{fv}(uv) = \operatorname{fv}(u) \cup \operatorname{fv}(v)$ et $\operatorname{bv}(uv) = \operatorname{bv}(u) \cup \operatorname{bv}(v)$ pour deux $\lambda$-termes $u$ et $v$
@@ -342,7 +343,7 @@ $$
 On peut maintenant définir le renommage d'un paramètre :
 
 {% definition %}
-Soit $\lambda x \cdot u$ une abstraction et $y$ une variable tels que $x, y \notin \operatorname{bv}(u)$, un **_$\alpha$-renommage_** est l'opération qui consiste à remplacer : $\lambda x \cdot u$ par $\lambda y \cdot u[x \coloneqq y]$.
+Soit $\lambda x \cdot u$ une abstraction et $y$ une variable tels que $x, y \notin \operatorname{bv}(u)$ et $y \notin \operatorname{fv}(u)$, un **_$\alpha$-renommage_** est l'opération qui consiste à remplacer : $\lambda x \cdot u$ par $\lambda y \cdot u[x \coloneqq y]$.
 
 {% enddefinition %}
 
@@ -417,7 +418,7 @@ $$
 L'abstraction $\operatorname{dbl}$ peut être réduite par des entiers pour recréer d'autres entiers. En lambda calcul un type d'objet est une famille d'abstractions qui peut être appliquée à d'autres abstractions les acceptant. Définir des types, des objets et des algorithmes est donc identique : ce sont des abstractions.
 
 
-Cet exemple avec des entiers se généralise aux boucles, conditions et même à la récursion. On peut ainsi coder tout ce que l'on peut faire avec un pseudo-code, et cela s'implémente en pratique sous forme du paradigme de programmation appelé **_programmation fonctionnelle_**. L'un des tout premiers langages de programmation, [le LISP](https://fr.wikipedia.org/wiki/Lisp) (1958), était d'ailleurs de ce type car faire un interpréteur pour ce type de programmation est "facile". Actuellement, les principaux représentants de ce style de programmation sont le [Haskell](https://www.haskell.org/) ou encore le [Ocaml](https://ocaml.org/).
+Cet exemple avec des entiers se généralise aux boucles, conditions et même à la récursion. On peut ainsi coder tout ce que l'on peut faire avec un pseudo-code, et cela s'implémente en pratique sous forme du paradigme de programmation appelé **_programmation fonctionnelle_**. L'un des tout premiers langages de programmation, [le LISP](https://fr.wikipedia.org/wiki/Lisp) (1958), était d'ailleurs de ce type car faire un interpréteur pour ce type de programmation est "facile". Actuellement, les principaux représentants de ce style de programmation sont le [Haskell](https://www.haskell.org/) ou encore l'[OCaml](https://ocaml.org/).
 
 {% lien %}
 

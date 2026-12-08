@@ -39,7 +39,7 @@ Nom : Entier-e
 Entrée :
     n : un entier
 Programme :
-    si n vaut 0
+    si n vaut 0:
         rendre e
     sinon:
         rendre 0
@@ -149,13 +149,13 @@ On sait que $\pi$ est calculable depuis bien plus longtemps que ça. [Archimède
 
 {% lien %}
 
-[Page Wikipédia sur les réels calculables](https://fr.wikipedia.org/wiki/Nombre_r%C3%A9el_calculable), des nombres calculables.
+[Page Wikipédia sur les nombres réels calculables](https://fr.wikipedia.org/wiki/Nombre_r%C3%A9el_calculable).
 {% endlien %}
 
 En conclusion :
 
 {% retenir %}
-La quasi-totalité des nombres réels utilisés en mathématiques en tant que tels ($\pi$, $e$, etc) ou comme résultat de fonctions sont calculables : il existe un algorithme prenant un entier $i$ en paramètre et qui rend sa $i$ème décimale.
+La quasi-totalité des nombres réels utilisés en mathématiques en tant que tels ($\pi$, $e$, etc.) ou comme résultat de fonctions sont calculables : il existe un algorithme prenant un entier $i$ en paramètre et qui rend sa $i$ème décimale.
 {% endretenir %}
 {% info %}
 Attention cependant à ne pas confondre le réel en tant que tel (non utilisable dans un algorithme puisqu'il possède une infinité de décimales), son symbole utilisé en calcul formel et son approximation que l'on peut utiliser dans les calculs.
@@ -243,7 +243,7 @@ Montrez que l'algorithme d'Euclide trouve bien le $\operatorname{pgcd}$ de deux 
 {% details "corrigé" %}
 Soit $k$ le $\operatorname{pgcd}$ de $a$ et $b$ : $k$ est le plus grand entier tel que $a = k \cdot a'$ et $b = k \cdot b'$ avec $a'$ et $b'$ entiers.
 
- Si $a = b$ on a bien $k = a = b$ et si $a > b$ on a :
+Si $a = b$ on a bien $k = a = b$ et si $a > b$ on a :
 
  <div>
 $$
@@ -289,7 +289,7 @@ Si $a$ et $b$ sont deux entiers positifs et tels que $\min(a, b) > 0$ alors : $\
 
 {% enddetails %}
 
-Un cas d'usage classique est une fonction qui admet [un développement en séries entières](https://fr.wikipedia.org/wiki/Formulaire_de_d%C3%A9veloppements_en_s%C3%A9ries) comme quasi toutes les fonctions mathématiques usuelles (comme $x \mapsto \cos(x)$, $x \mapsto \sin(x)$, $x \mapsto \sqrt{x}$, etc)  :
+Un cas d'usage classique est une fonction qui admet [un développement en séries entières](https://fr.wikipedia.org/wiki/Formulaire_de_d%C3%A9veloppements_en_s%C3%A9ries) comme quasi toutes les fonctions mathématiques usuelles (comme $x \mapsto \cos(x)$, $x \mapsto \sin(x)$, $x \mapsto \sqrt{x}$, etc.) :
 
 {% retenir %}
 
@@ -351,13 +351,17 @@ Savoir qu'on peut créer un algorithme pour calculer une fonction ne signifie pa
 
 #### Fonction écran de fumée
 
+{% lien %}
+[Textbook Examples of Recursion, D. Knuth](https://arxiv.org/pdf/cs/9301113)
+{% endlien %}
+
 <span id="fonction-Takeuchi"></span>
 
 La [fonction de Takeuchi](https://fr.wikipedia.org/wiki/Fonction_de_Takeuchi) est surprenante, bien malin qui sait ce qu'elle fait juste en la regardant.
 
 {% definition %}
 
-La [fonction de Takeuchi](https://fr.wikipedia.org/wiki/Fonction_de_Takeuchi) est définie pour tous entiers positifs $x$, $y$ et $z$ telle que :
+La [fonction de Takeuchi](https://fr.wikipedia.org/wiki/Fonction_de_Takeuchi) est définie pour tous entiers relatifs $x$, $y$ et $z$ tels que :
 
 <div>
 $$
@@ -376,52 +380,11 @@ Pour prouver que cette fonction est calculable il faut montrer deux choses :
 1. la véracité de la définition
 2. que le nombre de récursions n'est pas infini
 
-Faisons la première proposition avec un exercice :
-
-{% exercice %}
-Montrez par récurrence sur $k = x+y+z$ que si la définition de la fonction de Takeuchi est bien définie (le nombre de récursions est fini), alors :
-
-<div>
-$$
-\tau(x, y, z) = \left\{
-    \begin{array}{ll}
-        y & \mbox{si } x \leq y\\
-        z & \mbox{si } x > y \mbox{ et } y \leq z\\
-        x & \mbox{si } x > y \mbox{ et } y > z\\
-    \end{array}
-\right.
-$$
-</div>
-
-{% endexercice %}
-{% details "corrigé" %}
-On suppose que $\tau(x, y, z)$ existe pour tous $x, y, z \in \mathbb{N}$. On montre le résultat par récurrence sur $x+y+z= k$.
-
-Si $x+y+z=0$, on a $x=y=z=0$ et $\tau(0, 0, 0) = 0$, la récurrence est vérifiée. On suppose la récurrence vraie pour $x+y+z=k$.
-
-Pour $x+y+z=k+1$, on analyse tous les cas possibles :
-
-- $x \leq y$ : Ok
-- $x > y$ et $y \leq
- z$ : On a $\tau(x, y, z) = \tau(\tau(x-1, y, z), \tau(y-1, z, x), \tau(z-1, x, y))$ :
-  - on a $y-1 \leq z$ donc (par hypothèse de récurrence) $\tau(y-1, z, x) = z$
-  - soit $x-1 > y$ et $y \leq z$ et alors (par hypothèse de récurrence) $\tau(x-1, y, z) = z$ : $\tau(x, y, z) = \tau(z, z, ?) = z$
-  - soit $x-1 \leq y$ et alors (par hypothèse de récurrence) $\tau(x-1, y, z) = y$ : $\tau(y, z, ?) = z$ (puisque $y \leq z$)
-- $x > y > z$ : On a $\tau(x, y, z) = \tau(\tau(x-1, y, z), \tau(y-1, z, x), \tau(z-1, x, y))$
-  - on a $z-1 < y< x$ et donc $\tau(x, y, z) =  \tau(\tau(x-1, y, z), \tau(y-1, z, x), x)$
-  - on procède de même que précédemment en analysant tous les cas :
-    - $x-1 > y$ et $y-1>z$ : $\tau(x, y, z) = \tau(x-1, x, x) = x$
-    - $x-1 > y$ et $y-1=z$ : $\tau(x, y, z) = \tau(x-1, z, x) = x$
-    - $x-1 = y$ et $y-1>z$ : $\tau(x, y, z) = \tau(y, x, x) = x$
-    - $x-1 = y$ et $y-1=z$ : $\tau(x, y, z) = \tau(y, z, x) = x$
-
-{% enddetails %}
-
-Il nous reste à montrer que le nombre d'itérations est bien fini. Ce n'est en effet pas parce que l'équation de récurrence admet une solution qu'on peut la calculer avec un algorithme, c'est-à-dire en temps fini. On utilise pour cela l'exercice précédent et une récurrence :
+La proposition suivante le montre. Sa démonstration n'est pas triviale mais est accessible si vous connaissez bien le principe de la preuve par récurrence. Outre la démonstration, elle montre que ses valeurs sont toutes évidentes, mais bien malin qui aurait pu le deviner !
 
 {% note "**Proposition**" %}
 
-La fonction $\tau(x, y, z)$ de Takeuchi est bien définie en un nombre fini de récursions et sa valeur vaut :
+La fonction $\tau(x, y, z)$ de Takeuchi est bien définie pour tous triplets d'entiers relatifs et sa valeur vaut :
 
 <div>
 $$
@@ -437,26 +400,58 @@ $$
 {% endnote %}
 {% details "preuve", "open" %}
 
-On va encore une fois le prouver par récurrence sur $x+y+z= k$.
+On ne peut pas faire ici une simple récurrence sur $x+y+z$ : les trois appels internes $\tau(x-1, y, z)$, $\tau(y-1, z, x)$ et $\tau(z-1, x, y)$ ont bien une somme de paramètres plus petite, mais pas forcément l'appel externe. Par exemple le calcul de $\tau(5, 1, 0)$ nécessite celui de $\tau(4, 0, 5)$, dont la somme des paramètres est plus grande.
 
-Si $x+y+z=0$, on a $x=y=z=0$ et $\tau(0, 0, 0) = 0$ en 0 récursion puisque $x \leq y$, la récurrence est vérifiée. On suppose la récurrence vraie pour $x+y+z=k$.
+Si $x\leq y$ l'algorithme renvoie $y$ en une seule étape sans appel récursif. On se concentre donc sur $x > y$. On associe au triplet $(x, y, z)$ le triplet d'entiers :
 
-Pour $x+y+z=k+1$, on analyse tous les cas possibles :
+<div>
+$$
+\mu(x, y, z) = (\max(x, y, z) - \min(x, y, z), t, x - y) \text{ avec } t = 
+\begin{cases}
+1 & \text{si } y > z\\ 
+0 & \text{sinon}
+\end{cases}
+$$
+</div>
 
-- $x \leq y$ : Ok en 0 récursion
-- $x > y$ et $y \leq z$ : On a $\tau(x, y, z) = \tau(\tau(x-1, y, z), \tau(y-1, z, x), \tau(z-1, x, y))$. Par hypothèse de récurrence $\tau(x-1, y, z)$, $\tau(y-1, z, x)$ et $\tau(z-1, x, y)$ existent et ne peuvent valoir (exercice précédent) que :
-  - $\tau(y-1, z, x) = z$
-  - soit $x-1 > y$ et $y \leq z$ et alors (par hypothèse de récurrence) $\tau(x-1, y, z) = z$
-  - soit $x-1 \leq y$ et alors (par hypothèse de récurrence) $\tau(x-1, y, z) = y$
+Que l'on peut ranger par [ordre lexicographique](https://fr.wikipedia.org/wiki/Ordre_lexicographique). En effet, il n'existe qu'un nombre fini de triplets $\mu(x, y, z)$ ayant comme premier nombre $k$ puisque $t\in \\{0, 1\\}$ et $-k\leq x-y \leq k$ (il y a en revanche un nombre infini de triplets $(x, y, z)$ tels que $\mu(x, y, z)[0] = k$ mais ça on s'en fiche).
 
-  On a alors soit $\tau(x, y, z) = \tau(z, z, ?)$, soit $\tau(x, y, z) = \tau(y, z, ?)$ ce qui donne sans nouvelle récursion $\tau(x, y, z) = \tau(z, z, ?) = \tau(y, z, ?) = z$ (on a $y \leq z$).
+On montre alors par récurrence sur $\mu(x, y, z)$ que la fonction $\tau(x, y, z)$ a un nombre fini de récursions et vaut les valeurs annoncées.
 
-- $x > y > z$ : On a $\tau(x, y, z) = \tau(\tau(x-1, y, z), \tau(y-1, z, x), \tau(z-1, x, y))$. Par hypothèse de récurrence $\tau(x-1, y, z)$, $\tau(y-1, z, x)$ et $\tau(z-1, x, y)$ existent et ne peuvent valoir (exercice précédent) que :
-  - $\tau(z-1, x, y) = x$
-  - $x-1 > y$ et $y-1>z$ : $\tau(x, y, z) = \tau(x-1, x, x)$. Comme $x-1 \leq x$ on a $\tau(x, y, z) = x$ sans nouvelle récursion.
-  - $x-1 = y$ et $y-1>z$ : $\tau(x, y, z) = \tau(y, x, x)$. Comme $x > y$ on a $\tau(x, y, z) = x$ sans nouvelle récursion
-  - $x-1 > y$ et $y-1=z$ : $\tau(x, y, z) = \tau(x-1, z, x)$. On a $x-1 > z$ et $z \leq x$, on est ramené au cas précédent ($x > y$ et $y \leq z$) qui converge avec une récursion en plus
-  - $x-1 = y$ et $y-1=z$ : $\tau(x, y, z) = \tau(y, z, x)$. On a $y > z$ et $z \leq x$, on est ramené au cas précédent ($x > y$ et $y \leq z$) qui converge avec une récursion en plus.
+Pour $\mu(x, y, z) = (0, 0, 0)$ on a $x = y$ et dans ce cas $\tau(x, y, z) = y$ sans récursion.
+
+On suppose maintenant la propriété vraie pour tous les triplets $(x, y, z)$ tels que $\mu(x, y, z) \leq (a, b, c)$. Soit alors un triplet $(x, y, z)$ tel que $\mu(x, y, z)$ soit le successeur de $(a, b, c)$ dans l'ordre lexicographique. Ce successeur vaut :
+
+- $(a, b, c + 1)$ si $c < a$. 
+- $(a, 1, -a)$ si $c = a$ et $b=0$ : on a $x\leq y$ et $\tau(x, y, z) = y$ 
+- $(a+1, 0, -(a+1))$ si $c = a$ et $b=1$ : on a $x\leq y$ et $\tau(x, y, z) = y$ 
+
+Le seul cas d'intérêt est donc $(a, b, c + 1)$ et $0\leq c$ (si $c< 0$ $x\leq y$ et $\tau(x, y, z) = y$), qui se sépare encore en deux sous-cas selon la valeur de $b$:
+
+1. $b = 0$, c'est-à-dire $y \leq z$  (et $x > y$ puisque $0\leq c$)
+2. $b = 1$, c'est-à-dire $y > z$ (et $x > y$ puisque $0\leq c$)
+
+On note $r_1 = \tau(x-1, y, z)$, $r_2 = \tau(y-1, z, x)$ et $r_3 = \tau(z-1, x, y)$ les trois appels internes. On a alors $\tau(x, y, z) = \tau(r_1, r_2, r_3)$.
+
+Cas 1 ($y \leq z$ et $x > y$) :
+
+- $r_2 = z$ sans récursion puisque $y - 1 < z$.
+- si $x - 1 \leq y$, $r_1 = y$ sans récursion. Sinon $x-1 > y$ et $y \leq z$, et $\mu(x-1, y, z) = (\max(x-1, z) - y, 0, x - 1 - y)$ est strictement plus petit que $\mu(x, y, z) = (a, 0, x-y)$ : par hypothèse de récurrence, le calcul est fini et $r_1 = z$.
+- si $z - 1 \leq x$, $r_3 = x$ sans récursion. Sinon $z - 1 > x > y$, donc $z$ est le maximum de $x$, $y$ et $z$ et l'écart de $(z-1, x, y)$ vaut $z - 1 - y < z - y = a$ : par hypothèse de récurrence, le calcul est fini (et $r_3 = z - 1$).
+- comme $r_1 \leq z = r_2$, l'appel externe $\tau(r_1, r_2, r_3)$ vaut $z$ sans récursion.
+
+Cas 2 ($x > y > z$) :
+
+- $r_3 = x$ sans récursion puisque $z - 1 < x$.
+- si $x - 1 = y$, $r_1 = y$ sans récursion. Sinon $x - 1 > y > z$ et l'écart de $(x-1, y, z)$ vaut $x - 1 - z < a$ : par hypothèse de récurrence, le calcul est fini et $r_1 = x - 1$.
+- si $y - 1 = z$, $r_2 = z$ sans récursion. Sinon $y - 1 > z$ et $z \leq x$ : l'écart de $(y-1, z, x)$ vaut $x - z = a$ mais son $t$ vaut 0 : sa mesure est strictement plus petite. Par hypothèse de récurrence, le calcul est fini et $r_2 = x$.
+- il reste l'appel externe $\tau(r_1, r_2, r_3)$, avec $r_3 = x$ :
+  - $x-1 > y$ et $y-1>z$ : $\tau(x-1, x, x) = x$ sans récursion.
+  - $x-1 = y$ et $y-1>z$ : $\tau(y, x, x) = x$ sans récursion puisque $y < x$.
+  - $x-1 > y$ et $y-1=z$ : $\tau(x-1, z, x)$ avec $x - 1 > z$ et $z \leq x$. Son écart vaut $x - z = a$ et son $t$ vaut 0 : par hypothèse de récurrence, le calcul est fini et vaut $x$.
+  - $x-1 = y$ et $y-1=z$ : $\tau(y, z, x)$ avec $y > z$ et $z \leq x$. Son écart vaut $x - z = a$ et son $t$ vaut 0 : par hypothèse de récurrence, le calcul est fini et vaut $x$.
+
+Dans tous les cas, $\tau(x, y, z)$ se calcule en un nombre fini de récursions et vaut la valeur annoncée.
 
 {% enddetails %}
 
@@ -467,6 +462,31 @@ La fonction de Takeuchi montre que pour résoudre un problème simple il existe 
 
 Lorsque vous essayez de résoudre un problème avec un algorithme, essayez toujours de trouver la solution la plus simple possible. Vous verrez que souvent, sans réfléchir on va produire la version compliquée plutôt que la version simple.
 {% endretenir %}
+
+Pour la bonne bouche, exécutez le code python ci-après qui calcule la fonction de Takeuchi et rend le nombre de récursions utilisé :
+
+```python
+def tak(x, y, z):
+    if x <= y:
+        return y
+    return z if y <= z else x
+
+
+
+def nb_appels_tak(x, y, z):
+    if x <= y:
+        return 1
+
+    appels_internes = nb_appels_tak(x - 1, y, z) + nb_appels_tak(y - 1, z, x) + nb_appels_tak(z - 1, x, y)
+    appel_externe = nb_appels_tak(tak(x - 1, y, z), tak(y - 1, z, x), tak(z - 1, x, y))
+    return 1 + appels_internes + appel_externe
+
+
+print(nb_appels_tak(11, 0, 12))  # 27091401
+
+```
+
+Notez que `tak(11, 0, 12)`{.language-} fait plus de 27 millions de récursions avant de rendre 12.
 
 ## <span id="non-calculable"></span>Non calculabilité
 

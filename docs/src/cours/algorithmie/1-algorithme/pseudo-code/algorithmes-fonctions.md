@@ -14,10 +14,10 @@ Le pseudo-code permet d'écrire des algorithmes de façon claire et sans ambigu�
 ## Algorithme
 
 {% definition %}
-Un **_algorithme_** est une suite d'instructions de pseudo-code qui, à partir de paramètres d'entrée de type déterminé, rend une sortie de type déterminé. En pseudocode comme un bloc :
+Un **_algorithme_** est une suite d'instructions de pseudo-code qui, à partir de paramètres d'entrée de type déterminé, rend une sortie de type déterminé. En pseudo-code, il s'écrit comme un bloc :
 
 ```pseudocode
-algorithme <nom>(<nom paramètre>: <type paramètre>, ...) → <type de sortie>
+algorithme <nom>(<nom paramètre>: <type paramètre>, ...) → <type de sortie>:
     # ... instructions
 
     rendre <objet>
@@ -31,7 +31,7 @@ Il est défini avec :
 
 {% enddefinition %}
 
-Considérons par exemple la description de  l'algorithme de recherche d'un élément dans une liste :
+Considérons par exemple la description de l'algorithme de recherche d'un élément dans une liste :
 
 ```text
 Nom : recherche
@@ -68,7 +68,7 @@ La définition du bloc algorithme (jusqu'aux `:`{.language-}) est constituée :
 3. puis ses 2 paramètres d'entrée. Chaque paramètre est décrit par son nom suivi de son type. 
 4. enfin, le type de sortie de l'algorithme qu'on fait précéder d'une flèche.
 
-Si on a besoin d'informations supplémentaires pour qu'un lecteur puisse mieux comprendre le pseudo-code on peut ajouter des commentaires en les faisant commencer par un `#`{.language-}.  Ne mettez pas trop de commentaires, normalement le pseudo-code et le nom des variables doivent suffire. On a ici juste décrit ce que fait l'algorithme avec ses paramètres d'entrée.
+Si on a besoin d'informations supplémentaires pour qu'un lecteur puisse mieux comprendre le pseudo-code on peut ajouter des commentaires en les faisant commencer par un `#`{.language-}. Ne mettez pas trop de commentaires, normalement le pseudo-code et le nom des variables doivent suffire. On a ici juste décrit ce que fait l'algorithme avec ses paramètres d'entrée.
 
 {% lien %}
 La description des types de paramètres est reprise du format python : <https://docs.python.org/fr/3.13/library/typing.html>
@@ -133,7 +133,7 @@ algorithme recherche(t: []int,
     rendre Faux
 ```
 
-On peut utiliser le pseudo code de nom _recherche_ dans d'autres pseudo-codes comme une fonction. Par exemple :
+On peut utiliser le pseudo-code de nom _recherche_ dans d'autres pseudo-codes comme une fonction. Par exemple :
 
 ```pseudocode
 
@@ -202,7 +202,7 @@ L'entier `x`{.language-} de la fonction est indépendant de l'entier `x`{.langua
 1. le double de l'entier demandé à l'utilisateur : exécution de la ligne 4
 2. l'entier demandé à l'utilisateur : exécution de la ligne 12
 
-{% enddetails%}
+{% enddetails %}
 
 ### Tableaux et fonctions
 
@@ -234,7 +234,7 @@ Va afficher 0 puis 3. En effet :
 - lors de l'exécution de la fonction `modif`{.language-} la **variable** `U`{.language-} va être associée à l'**objet** tableau de l'algorithme : la variable `T`{.language-} de l'algorithme est différente de la variable `U`{.language-} de la fonction mais est associée au **même** objet.
 - on associe à la variable d'indice 2 de l'objet tableau un nouvel entier valant 3 : on a modifié le tableau défini dans l'algorithme.
 
-Les tableaux sont les seuls objets définis en pseudo-code qui peuvent être modifiés, ce n'est pas le cas ni des 5 types basiques ni des chaînes.
+Les tableaux sont les seuls objets définis en pseudo-code qui peuvent être modifiés, ce n'est le cas ni des 5 types basiques ni des chaînes.
 
 {% retenir %}
 Vérifiez toujours très soigneusement vos algorithmes lorsque vous créez des tableaux que vous passez en paramètres de fonctions. Ils peuvent être modifiés par cette fonction !
@@ -251,7 +251,7 @@ Une **_signature de fonction_** associe :
 - le type de chacun de ses paramètres
 - le type de sortie
 
-On le représente ainsi :
+On la représente ainsi :
 
 ```pseudocode
 <nom de l'algorithme>(<type premier paramètre>, ..., <type dernier paramètre>) → <type de sortie>

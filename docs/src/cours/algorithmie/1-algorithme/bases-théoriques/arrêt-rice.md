@@ -101,7 +101,7 @@ syracuse(x)
 Le problème de l'arrêt d'un programme n'est donc pas simple. On ne peut pas le vérifier expérimentalement puisqu'attendre un temps infini avant de conclure n'est pas possible.
 
 {% lien %}
-Si vous voulez voir en vrai un programme qui ne s'arrête pas, regardez cette  [calculatrice ancienne tentant de diviser par zéro](https://www.youtube.com/watch?v=JU9ICaPZUCg)
+Si vous voulez voir en vrai un programme qui ne s'arrête pas, regardez cette [calculatrice ancienne tentant de diviser par zéro](https://www.youtube.com/watch?v=JU9ICaPZUCg)
 {% endlien %}
 
 Il n'y a pas de méthode générale pour le faire et c'est ce que nous allons démontrer. Supposons que l'on puisse automatiser le processus de vérification. Il existerait alors un algorithme permettant de le faire, nommons-le `stop`{.language-}. Il prendrait en paramètre un entier représentant un programme ([on sait qu'on peut le faire](../définition/#proposition-encodage-algorithme)) et rendrait 1 si le programme en paramètre est un algorithme et 0 sinon :
@@ -151,7 +151,7 @@ Comprenez bien le théorème ci-dessus. Il signifie qu'il n'existe pas de propri
 Lorsque vous créez des algorithmes, il faut **toujours** démontrer qu'ils s'arrêtent. 
 {% endretenir %}
 
-## Que calcule un algorithme
+## Que calcule un algorithme ?
 
 {% lien %}
 Cette partie est consacrée au [Théorème de Rice](https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Rice)
@@ -172,7 +172,7 @@ Une **_propriété_** $P$ est un sous-ensemble non trivial d'algorithmes, c'est-
 Un algorithme $A$ **_satisfait la propriété_** $P$ s'il existe $A'\in P$ tel que $A(e) = A'(e)$ pour toute entrée $e$.
 {% enddefinition %}
 
-La notion de propriété permet de rendre compte du sens des algorithmes, de ce qu'ils font : les programmes faisant la même chose font partie de la même propriété.  Par exemple :
+La notion de propriété permet de rendre compte du sens des algorithmes, de ce qu'ils font : les programmes faisant la même chose font partie de la même propriété. Par exemple :
 
 - l'ensemble des algorithmes calculant le double d'un entier passé en paramètre est une propriété :
   - il existe des algorithmes permettant de le faire (on peut utiliser [l'algorithme de l'addition posée](https://fr.wikipedia.org/wiki/Technique_de_l%27addition) des cours de primaire en additionnant deux fois le même nombre, ou [un de ces algorithmes](https://fr.wikipedia.org/wiki/Algorithme_de_multiplication_d%27entiers) avec 2 et le nombre comme paramètres)

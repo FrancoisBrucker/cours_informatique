@@ -1,6 +1,6 @@
 ---
-layout: layout/post.njk 
-title:  "Calcul d'équations classiques"
+layout: layout/post.njk
+title: "Calcul d'équations classiques"
 
 eleventyComputed:
   eleventyNavigation:
@@ -313,7 +313,7 @@ Alors $C(n) = \Theta(\varphi^n)$ avec $\varphi$ la plus grande racine du polynô
 {% endnote %}
 {% details "preuve", "open" %}
 
-Commençons par supprimer le $\mathcal{O}(1)$ de nos équation pour se ramener à un cas bien défini. Notons $c > 0$ la constante du $\mathcal{O}(1)$ de la formule de récurrence. On a alors $C(n) = c + a\cdot C(n - 1) + b\cdot C(n - 2)$ pour $n > 2$. On pose alors $\gamma = \frac{c}{a + b - 1}$ ($\gamma  > 0$ car $a + b \geq 2$) et $D(n) = C(n) + \gamma$, ce qui donne pour $n > 2$ :
+Commençons par supprimer le $\mathcal{O}(1)$ de nos équations pour se ramener à un cas bien défini. Notons $c > 0$ la constante du $\mathcal{O}(1)$ de la formule de récurrence (_n.b._ si ce nombre varie entre un min $c_1$ et un max $c_2$ on peut faire un encadrement en prenant $c = c_1$ puis $c=c_2$ ce qui ne changera pas le résultat en $\Theta$). On a alors $C(n) = c + a\cdot C(n - 1) + b\cdot C(n - 2)$ pour $n > 2$. On pose alors $\gamma = \frac{c}{a + b - 1}$ ($\gamma > 0$ car $a + b > 1$) et $D(n) = C(n) + \gamma$, ce qui donne pour $n > 2$ :
 
 <div>
 $$
@@ -333,7 +333,7 @@ $$
 $$
 </div>
 
-C'est vrai pour $n = 1$ et $n = 2$ car $\varphi > 1$ ($P(x)$ est croissant pour $x\geq 0$ et comme $P(1) = 1 - a - b < 0$ sa plus grande racine $\varphi$ est donc strictement plus grande)
+C'est vrai pour $n = 1$ et $n = 2$. Notez de plus que $\varphi > 1$ : comme $P(1) = 1 - a - b < 0$ et que $P(x)$ tend vers $+\infty$ lorsque $x$ tend vers $+\infty$, $P$ a une racine strictement plus grande que 1.
 
 On suppose l'encadrement vrai pour $n - 1$ et $n - 2$. Pour $n$, comme $a$ et $b$ sont positifs :
 
@@ -344,7 +344,7 @@ D(n) &=& a\cdot D(n - 1) + b\cdot D(n - 2)\\
 & \leq& \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot (a\cdot\varphi^{n-1} + b\cdot\varphi^{n-2})\\
 && \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^{n-2}\cdot(a\cdot\varphi + b)\\
 && \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^{n-2}\cdot\varphi^2&\text{comme }P(\varphi) = 0\text{ on a } \varphi^2 = a\cdot\varphi + b\\
-&& M\cdot\varphi^n
+&& \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^n
 \end{array}
 $$
 </div>
@@ -363,7 +363,7 @@ On retrouve :
 
 
 {% info %}
-L'hypothèse $a + b \geq 2$ est nécessaire : si $a + b = 1$ on a $\varphi = 1$ alors que $C(n) = \Theta(n)$ (par exemple $C(n) = \mathcal{O}(1) + C(n - 1)$ du premier exercice).
+L'hypothèse $a + b > 1$ est nécessaire : si $a + b = 1$ on a $\varphi = 1$ alors que $C(n) = \Theta(n)$ (par exemple $C(n) = \mathcal{O}(1) + C(n - 1)$ du premier exercice).
 {% endinfo %}
 
 Terminons cette partie avec un piège classique dans lequel tombent (pratiquement tous) les débutants :

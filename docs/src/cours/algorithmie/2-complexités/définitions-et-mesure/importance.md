@@ -20,14 +20,14 @@ On note $C(n)$ la complexité d'un algorithme. On dira de cette complexité que 
 - **_complexité constante_** si $C(n) \sim_{+\infty} K$
 - **_complexité logarithmique_** si $C(n) \sim_{+\infty} K\cdot \ln(n)$
 - **_complexité linéaire_** si $C(n) \sim_{+\infty} K\cdot n$
-- **_complexité polynomiale_** $C(n) \sim_{+\infty} K\cdot n^k$
-- **_complexité exponentielle_** $C(n) \sim_{+\infty} K\cdot k^n$
+- **_complexité polynomiale_** si $C(n) \sim_{+\infty} K\cdot n^k$
+- **_complexité exponentielle_** si $C(n) \sim_{+\infty} K\cdot k^n$
 
 {% enddefinition %}
 
 Les types de complexités ci-dessus sont rangés par ordre, de la moins grande à la plus grande.
 
-Remarquez que si $n$ représente la taille des données, un algorithme de complexité linéaire nécessite de lire toutes les données au plus un nombre constant de fois pour s'exécuter, alors qu'un algorithme de complexité logarithmique n'a même pas besoin de lire une fois toutes les données pour s'exécuter ! Ceci n'est souvent possible que si les données en entrées ont une structure très particulière. Par exemple pour le problème de la recherche d'une valeur particulière dans un tableau :
+Remarquez que si $n$ représente la taille des données, un algorithme de complexité linéaire nécessite de lire toutes les données au plus un nombre constant de fois pour s'exécuter, alors qu'un algorithme de complexité logarithmique n'a même pas besoin de lire une fois toutes les données pour s'exécuter ! Ceci n'est souvent possible que si les données en entrée ont une structure très particulière. Par exemple pour le problème de la recherche d'une valeur particulière dans un tableau :
 
 - trouver cette valeur nécessite un temps linéaire si on utilise notre algorithme `recherche`{.language-},
 - trouver cette valeur nécessite un temps logarithmique si le tableau est un tableau trié et qu'on utilise l'algorithme de [recherche dichotomique](https://fr.wikipedia.org/wiki/Recherche_dichotomique)
@@ -59,13 +59,13 @@ En colonnes le nombre $n$ de données, en lignes les complexités des algorithme
 | $n^2$      | 0.1 ms    | 0.4 ms    | 0.9 ms    | 1.6 ms     | 2.5 ms                   | 3.6 ms                     |
 | $n^3$      | 1 ms      | 8 ms      | 27 ms     | 64 ms      | 125 ms                   | 216 ms                     |
 | $n^5$      | 0.1 s     | 3.2 s     | 24.3 s    | 1.7 min    | 5.2 min                  | 13 min                     |
-| $2^n$      | 1 ms      | 1s        | 17.9 min  | 12.7 jours | 35.7 ans                 | 36600 ans                  |
+| $2^n$      | 1 ms      | 1 s       | 17.9 min  | 12.7 jours | 35.7 ans                 | 36600 ans                  |
 | $3^n$      | 59 ms     | 58 min    | 6.5 ans   | 385500 ans | $2.27\cdot 10^8$ siècles | $1.3\cdot 10^{13}$ siècles |
 
 L'évolution est dramatique plus la complexité augmente. Pour une complexité logarithmique, le temps _semble_ constant et pour une complexité polynomiale, la croissance reste maîtrisée même s'il vaut mieux avoir une petite complexité pour traiter plus de données. Pour une complexité exponentielle ($2^n$ et $3^n$) en revanche, la durée est tout simplement rédhibitoire.
 
 {% info %}
-Pour générer le tableau, on voit que le temps $t$ pour exécuter 1 opération est de .001ms (on regarde la ligne de complexité linéaire : pour $n=10$ on prend 0.01 ms, donc 1 opération nécessite $0.01/10ms$). Le temps pris pour exécuter $f(n)$ opérations avec une entrée de taille de $n$ est alors : $t \cdot f(n)$
+Pour générer le tableau, on voit que le temps $t$ pour exécuter 1 opération est de 0.001 ms (on regarde la ligne de complexité linéaire : pour $n=10$ on prend 0.01 ms, donc 1 opération nécessite $0.01/10$ ms). Le temps pris pour exécuter $f(n)$ opérations avec une entrée de taille de $n$ est alors : $t \cdot f(n)$
 {% endinfo %}
 
 ## Nombre de problèmes résolus par heure

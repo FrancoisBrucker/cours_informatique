@@ -68,7 +68,7 @@ $i$ est un entier qui décroît de 1 à chaque itération : à une itération il
 {% exercice %}
 Montrez que la boucle `tant que`{.language-} de l'algorithme `factorielle_variante`{.language-} admet l'invariant de boucle suivant :
 
-> **Invariant de boucle :**  À la fin d'une itération de la boucle `tant que`{.language-} : $r = \frac{n!}{i!}$
+> **Invariant de boucle :** À la fin d'une itération de la boucle `tant que`{.language-} : $r = \frac{n!}{i!}$
 
 {% endexercice %}
 {% details "corrigé" %}
@@ -147,7 +147,7 @@ Proposez un invariant de boucle que vous démontrerez.
 {% endexercice %}
 {% details "corrigé" %}
 
-> **Invariant de boucle :**  `a = r + q * b`{.language-}
+> **Invariant de boucle :** `a = r + q * b`{.language-}
 
 Prouvons l'invariant :
 
@@ -211,7 +211,7 @@ Donnez et prouvez **un algorithme récursif** de signature :
 maximum_rec(T: []float, n: int) → int
 ```
 
-Qui rend un indice $0 \leq j \leq n$ tel que $T[j] = \max(\{T[k] \vert 0\leq k \leq n\})$.
+Qui rend un indice $0 \leq j \leq n$ tel que $T[j] = \max(\\{T[k] \vert 0\leq k \leq n\\})$.
 {% endexercice %}
 {% details "corrigé" %}
 
@@ -677,7 +677,7 @@ On considérera qu'une chaîne de longueur 0 ou 1 (ce qui est le cas si $s.\text
 algorithme palindrome_rec(s: str, i: int) → bool:
     si s.longueur - 1 - i ≤ i:
         rendre Vrai
-    si  s[i] ≠ s[s.longueur - 1 - i]:
+    si s[i] ≠ s[s.longueur - 1 - i]:
         rendre Faux
     
     rendre palindrome_rec(s, i + 1)
@@ -704,7 +704,7 @@ Encapsulez la fonction récursive `palindrome_rec(s: str, i: int) → bool`{.lan
 fonction palindrome_rec(s: str, i: int) → bool:
     si s.longueur - 1 - i ≤ i:
         rendre Vrai
-    si  s[i] ≠ s[s.longueur - 1 - i]:
+    si s[i] ≠ s[s.longueur - 1 - i]:
         rendre Faux
     
     rendre palindrome_rec(s, i + 1)
@@ -725,7 +725,7 @@ L'algorithme `palindrome_rec(s: str, i: int) → bool`{.language-pseudocode} est
 ```pseudocode
 algorithme palindrome_pas_rec(s: str, i: int) → bool:
     tant que (s.longueur - 1 - i > i): 
-        si  s[i] ≠ s[s.longueur - 1 - i]:
+        si s[i] ≠ s[s.longueur - 1 - i]:
             rendre Faux
         i ← i + 1
     rendre Vrai
@@ -786,7 +786,7 @@ algorithme factorielle(n: int) → int:
     rendre n * f
 ```
 
-Le rendre récursif terminal est impossible en ne gardant qu'un seul paramètre. L'astuce est d'ajouter un paramètre, appelé **_accumulateur_** qui va transmettre à la fonction récursive les calculs intermédiaires, dans notre cas le début du calcul de la factorielle. Dans notre cas :
+Le rendre récursif terminal est impossible en ne gardant qu'un seul paramètre. L'astuce est d'ajouter un paramètre, appelé **_accumulateur_** qui va transmettre à la fonction récursive les calculs intermédiaires, ici le début du calcul de la factorielle :
 
 ```pseudocode
 fonction factorielle_term(n: int, acc: int) → int:
@@ -886,6 +886,10 @@ La technique de l'accumulateur (_ie._ l'ajout de variables) est fondamentale pou
 
 ## <span id="fonction-McCarty"></span>Fonction 91 de McCarthy
 
+{% lien %}
+[Textbook Examples of Recursion, D. Knuth](https://arxiv.org/pdf/cs/9301113)
+{% endlien %}
+
 Terminons cette partie par une bizarrerie algorithmique comme on les aime. Elle vient de [John McCarthy](https://fr.wikipedia.org/wiki/John_McCarthy), informaticien de renom et créateur [du langage Lisp](https://fr.wikipedia.org/wiki/Lisp) en 1958. Lisp est le premier langage fonctionnel et l'un des [tout premiers langages de programmation](https://fr.wikipedia.org/wiki/Histoire_des_langages_de_programmation) de haut niveau, juste après [le Fortran](https://fr.wikipedia.org/wiki/Fortran) (1957).
 
 {% lien %}
@@ -933,7 +937,7 @@ Montrez que $M^c(n) = g(n, c)$ avec :
 
 <div>
 $$
-g(n, k) = \left\{
+g(n, c) = \left\{
     \begin{array}{ll}
         n & \mbox{si } c = 0 \\
         g(n-10, c-1) & \mbox{si } n > 100 \mbox{ et } c \neq 0 \\

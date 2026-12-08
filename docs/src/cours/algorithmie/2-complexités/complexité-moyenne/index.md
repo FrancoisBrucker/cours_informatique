@@ -31,7 +31,7 @@ Soit $A$ un algorithme dont on veut calculer la complexité par rapport au param
 
 [L'espérance](/cours/misc/probabilités/#espérance) de la complexité, c'est-à-dire la complexité _attendue_ ou _normale_ si l'algorithme est exécuté pour une entrée au hasard, est appelée **complexité en moyenne**.
 
-Fixons nous les idées en supposant que l'on possède un algorithme $A(e)$ dont on connaît la complexité $C(n)$. Ceci signifie que : $C(n) = \max_{\mathcal{E}_n}(N(e))$ avec :
+Fixons-nous les idées en supposant que l'on possède un algorithme $A(e)$ dont on connaît la complexité $C(n)$. Ceci signifie que : $C(n) = \max_{\mathcal{E}_n}(N(e))$ avec :
 
 - $\mathcal{E}_n$ l'ensemble des entrées $e$ associées au paramètre $n$,
 - $N(e)$ le nombre d'opérations effectuées lors de l'exécution de $A(e)$.
@@ -191,7 +191,7 @@ Pour pouvoir calculer $C$ effectivement, il faut connaître les $p_i$. Comme on 
 
 <div>
 $$
-C =  \sum_{i=0}^{i = n}\frac{i+1}{n + 1} \Theta(1) = \frac{\sum\limits_{i=0}^{i = n}(i +1)}{n +1}\Theta(1)
+C = \sum_{i=0}^{i = n}\frac{i+1}{n + 1} \Theta(1) = \frac{\sum\limits_{i=0}^{i = n}(i +1)}{n +1}\Theta(1)
 $$
 </div>
 
@@ -367,7 +367,7 @@ Comme les valeurs d'un tableau aléatoire sont deux à deux différentes, la pro
 
 {% note "**Corollaire**" %}
 
-La probabilité que $T[i]$ soit le $k$-ème plus petit élément d'un tableau aléatoire de longueur $n$  vaut $\frac{1}{n}$, quel que soit $k$.
+La probabilité que $T[i]$ soit le $k$-ème plus petit élément d'un tableau aléatoire de longueur $n$ vaut $\frac{1}{n}$, quel que soit $k$.
 
 {% endnote %}
 
@@ -576,7 +576,7 @@ ax.set_title("Maximum d'un tableau")
 ax.set_xlabel("taille du tableau")
 ax.set_ylabel("nombre moyen de mises à jour")
 
-p1, =  ax.plot(x, n_moy, 'o-', label="moyenne")
+p1, = ax.plot(x, n_moy, 'o-', label="moyenne")
 
 ax.legend(handles=(p1, ))
 

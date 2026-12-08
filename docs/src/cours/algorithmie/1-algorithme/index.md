@@ -24,12 +24,12 @@ Commençons par définir ce qu'est un algorithme et ce qu'il peut ou ne peut pas
 [Bases théoriques](./bases-théoriques)
 {% endaller %}
 
-### Pseudo code
+### Pseudo-code
 
 On peut maintenant définir une grammaire permettant de décrire des algorithmes sous la forme de pseudo-code et s'en servir pour résoudre des problèmes :
 
 {% aller %}
-1. [Écrire les algorithmes en pseudo code](./pseudo-code)
+1. [Écrire les algorithmes en pseudo-code](./pseudo-code)
 2. [Pseudo-code = algorithme](./thèse-church-turing)
 {% endaller %}
 

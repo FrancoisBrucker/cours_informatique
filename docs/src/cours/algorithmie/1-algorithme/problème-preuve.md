@@ -429,7 +429,7 @@ def maximum(T):
 
 Ce qui permet d'écrire l'invariant :
 
-> **Invariant de boucle :**  à la fin d'une itération, $m$ vaut le maximum des $i+1$ premiers éléments du tableau.
+> **Invariant de boucle :** à la fin d'une itération, $m$ vaut le maximum des $i+1$ premiers éléments du tableau.
 
 ### 5. Prouver l'invariant
 

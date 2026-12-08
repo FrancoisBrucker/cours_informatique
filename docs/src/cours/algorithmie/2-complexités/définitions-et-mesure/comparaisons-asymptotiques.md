@@ -63,7 +63,7 @@ Deux exercices pour voir si on a compris comment ces fonctions se manipulent :
 Montrez que :
 
 - si $f(n) = \mathcal{O}(g(n))$ alors une fonction en $\mathcal{O}(f(n) + g(n) + h(n))$ est également en $\mathcal{O}(g(n) + h(n))$,
-- si $g(n) = \Omega(f(n))$ alors une fonction en $\mathcal{O}(f(n) + g(n) + h(n))$ est également en $\mathcal{O}(g(n) + h(n))$,
+- si $g(n) = \Omega(f(n))$ alors une fonction en $\mathcal{O}(f(n) + g(n) + h(n))$ est également en $\mathcal{O}(g(n) + h(n))$.
 {% endexercice %}
 {% details  "corrigé" %}
 
@@ -115,7 +115,7 @@ $$
 {% details  "preuve", "open" %}
 
 - Comme $\alpha = \alpha\cdot 1$ on a $\alpha = \mathcal{O}(1)$.
-- Si $f(n) = \mathcal{O}(\beta)$ il existe $C_0$ et $N_0$ tels que pour tout $n > N_0$ on ait $\alpha \cdot f(n) \leq \alpha \cdot C_0 \cdot \beta$, donc  $\alpha \cdot f(n) \leq (\alpha \cdot C_0 \cdot \beta) \cdot 1$ : $\alpha \cdot f(n) = \mathcal{O}(1)$.
+- Si $f(n) = \mathcal{O}(\beta)$ il existe $C_0$ et $N_0$ tels que pour tout $n > N_0$ on ait $\alpha \cdot f(n) \leq \alpha \cdot C_0 \cdot \beta$, donc $\alpha \cdot f(n) \leq (\alpha \cdot C_0 \cdot \beta) \cdot 1$ : $\alpha \cdot f(n) = \mathcal{O}(1)$.
 
 {% enddetails %}
 
@@ -155,7 +155,7 @@ $$
 Par hypothèse il existe $N_1$ tel que $g(n) \geq 1$ pour $n \geq N_1$.
 
 - Si $f(n) = \mathcal{O}(\alpha \cdot g(n) + \beta)$ il existe $C_0$ et $N_0$ tels que pour tout $n\geq N_0$ on ait $f(n) \leq C_0 \cdot (\alpha \cdot g(n) + \beta) = C_0 \cdot \alpha \cdot g(n) + C_0 \cdot \beta$, donc $f(n) \leq (C_0 \cdot \alpha  + C_0 \cdot \beta) \cdot g(n)$ pour $n \geq \max(N_0, N_1)$ : $f(n) = \mathcal{O}(g(n))$.
-- Réciproquement, si $f(n) = \mathcal{O}(g(n))$ il existe $C_0$ et $N_0$ tels que pour tout $n\geq N_0$ on ait $f(n) \leq C_0\cdot g(n)$,  donc $f(n) \leq \max(1, \frac{1}{\min(\alpha, \beta)}) \cdot C_0 (\alpha g(n) + \beta)$ pour $n \geq \max(N_0, N_1)$ : $f(n) = \mathcal{O}(\alpha \cdot g(n) + \beta)$.
+- Réciproquement, si $f(n) = \mathcal{O}(g(n))$ il existe $C_0$ et $N_0$ tels que pour tout $n\geq N_0$ on ait $f(n) \leq C_0\cdot g(n)$, donc $f(n) \leq \max(1, \frac{1}{\min(\alpha, \beta)}) \cdot C_0 (\alpha g(n) + \beta)$ pour $n \geq \max(N_0, N_1)$ : $f(n) = \mathcal{O}(\alpha \cdot g(n) + \beta)$.
 
 {% enddetails %}
 {% note "**Proposition**" %}
@@ -188,7 +188,7 @@ pour chaque i de [2 .. n]:
 
 - ligne 1 : une affectation ($\mathcal{O}(1)$) et $n-1$ itérations ($\mathcal{O}(n)$) :
 - ligne 2 : une instruction élémentaire ($\mathcal{O}(1)$) d'une variable qu'il faut aller récupérer $\mathcal{O}(1)$ de total $\mathcal{O}(1) + \mathcal{O}(1) = \mathcal{O}(1 + 1) = \mathcal{O}(2) = \mathcal{O}(1)$
-- total : $\mathcal{O}(n) \cdot (\mathcal{O}(1) + \mathcal{O}(1)) = \mathcal{O}(n) \cdot (\mathcal{O}(1)) =  \mathcal{O}(n)$
+- total : $\mathcal{O}(n) \cdot (\mathcal{O}(1) + \mathcal{O}(1)) = \mathcal{O}(n) \cdot (\mathcal{O}(1)) = \mathcal{O}(n)$
 
 et 
 
@@ -275,9 +275,9 @@ De façon symétrique, les _grand Omega_, $\Omega()$, permettent de caractérise
 $f(N) = \mathcal{O}(g(N)) \Leftrightarrow g(N) = \Omega(f(N))$
 {% endnote %}
 {% details  "preuve", "open" %}
-Si $f(N) = \mathcal{O}(g(N))$, il existe $c_0$ et $N_0$ tels que $f(N) \leq c_0 \cdot g(N)$ pour $N > N_0$. Les fonctions étant positives, on a $c_0 > 0$ et donc $\frac{1}{c_0} \cdot f(N) \leq  g(N)$ pour $N > N_0$ : $g(N) = \Omega(f(N))$
+Si $f(N) = \mathcal{O}(g(N))$, il existe $c_0$ et $N_0$ tels que $f(N) \leq c_0 \cdot g(N)$ pour $N > N_0$. Les fonctions étant positives, on a $c_0 > 0$ et donc $\frac{1}{c_0} \cdot f(N) \leq g(N)$ pour $N > N_0$ : $g(N) = \Omega(f(N))$
 
-Réciproquement, si $g(N) = \Omega(f(N))$, il existe $c_0$ et $N_0$ tels que $c_0 \cdot f(N) \leq g(N)$ pour $N > N_0$. Les fonctions étant positives, on a $c_0 > 0$ et donc $\frac{1}{c_0} \cdot g(N) \geq  f(N)$ pour $N > N_0$ : $f(N) = \mathcal{O}(g(N))$
+Réciproquement, si $g(N) = \Omega(f(N))$, il existe $c_0$ et $N_0$ tels que $c_0 \cdot f(N) \leq g(N)$ pour $N > N_0$. Les fonctions étant positives, on a $c_0 > 0$ et donc $\frac{1}{c_0} \cdot g(N) \geq f(N)$ pour $N > N_0$ : $f(N) = \mathcal{O}(g(N))$
 
 {% enddetails %}
 
@@ -322,7 +322,7 @@ Enfin, la dernière comparaison asymptotique utilisée en algorithmie est _le gr
 $f(n) = \Theta(g(n)) \Rightarrow g(n) = \Theta(f(n))$
 {% endnote %}
 {% details  "preuve", "open" %}
-si $f(n)$ est en $\Theta(g(n))$, alors :
+Si $f(n)$ est en $\Theta(g(n))$, alors :
 
 - $f(n) = \mathcal{O}(g(n))$ donc $g(n)$ est en $\Omega(f(n))$
 - $f(n) = \Omega(g(n))$ donc $g(n)$ est en $\mathcal{O}(f(n))$

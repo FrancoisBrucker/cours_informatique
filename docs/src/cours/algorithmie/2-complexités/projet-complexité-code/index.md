@@ -19,7 +19,7 @@ Commençons par faire en sorte d'avoir le code du cours sur [les mesures de comp
 On présuppose que vous avez fait les prérequis du cours d'algorithmie, en particulier que vous savez coder en python et/ou que vous avez suivi [le cours d'introduction à python](/cours/coder-et-développer/apprendre-programmation/), en particulier les parties 1 et 2.
 
 {% prerequis %}
-- [Installation d'un ide et de modules python](/cours/coder-et-développer/apprendre-programmation/coder-projets/outils/)
+- [Installation d'un IDE et de modules python](/cours/coder-et-développer/apprendre-programmation/coder-projets/outils/)
 - [Écriture de projets informatiques](/cours/coder-et-développer/apprendre-programmation/coder-projets/écrire-code/),
 - [créer un projet vscode](/cours/coder-et-développer/apprendre-programmation/coder-projets/écrire-code/projet-informatique/)
 {% endprerequis %}
@@ -152,6 +152,8 @@ Vous devriez obtenir une courbe qui ne fonctionne pas du tout :
 
 Ceci est dû au fait que les nombres deviennent absurdement grands et que le calcul de la multiplication ne peut plus être considéré comme étant $\mathcal{O}(1)$. 
 
+Un entier $N$ s'écrit avec $\log_2(N)$ bits : dès qu'il dépasse $2^{64}$ il ne tient plus dans un mot machine et [notre modèle où un entier occupe une case mémoire](../définitions-et-mesure/définitions/#valeur-ou-taille) n'est plus valable. Le coût d'une opération dépend alors de la **taille** des entiers manipulés.
+
 
 {% exercice %}
 La multiplication d'un petit entier par un très grand entier $N$ prend de l'ordre du nombre de chiffres de $N$ à être exécutée, c'est-à-dire de l'ordre de $\mathcal{O}(\ln(N))$ opérations. En déduire que la complexité de notre algorithme est de l'ordre de $\mathcal{O}(n^2\ln(n))$
@@ -189,11 +191,11 @@ Montrez expérimentalement que notre courbe est en $\mathcal{O}(n^2\ln(n))$.
 Vous pourrez utiliser une régression avec un polynôme de degré 1 $P(X') = \alpha (X') + \beta$ avec $X' = X^2\ln(X)$.
 {% endinfo %}
 {% faire %}
-Montrez que les courbes $y = x^2$ et $y=x^2\ln(x)$ sont très proches en représentation sur un même graphique :
+Montrez que les courbes $y = x^2$ et $y=x^2\ln(x)$ sont très proches en représentant sur un même graphique :
 
 - la mesure de la complexité,
 - la régression de cette courbe par un polynôme $P(X) = \alpha (X^2\ln(X)) + \beta$,
-- la régression de cette courbe par un polynôme $P'(X) = \alpha' (X^2) + \beta' \cdot X + \delta'$,
+- la régression de cette courbe par un polynôme $P'(X) = \alpha' (X^2) + \beta' \cdot X + \delta'$.
 {% endfaire %}
 
 {% faire %}

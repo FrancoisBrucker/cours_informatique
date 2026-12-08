@@ -178,7 +178,7 @@ $$
 En utilisant le fait que la suite de Fibonacci est [une suite récurrente linéaire](https://fr.wikipedia.org/wiki/Suite_r%C3%A9currente_lin%C3%A9aire), on peut même donner une valeur explicite de chaque terme. Démontrons-le :
 
 {% exercice %}
-En utilisant le fait que les deux racines du polynôme $P(X) = X^2 -X-1$ sont $\phi_+ = \frac{1 + \sqrt{5}}{2}$ et $\phi_- = \frac{1 - \sqrt{5}}{2}$, montrez que pour $n>0$ :
+En utilisant le fait que les deux racines du polynôme $P(X) = X^2 -X-1$ sont $\phi_+ = \frac{1 + \sqrt{5}}{2}$ et $\phi_- = \frac{1 - \sqrt{5}}{2}$, montrez que pour $n>1$ :
 
 <div>
 $$
@@ -256,15 +256,15 @@ Sa complexité est rédhibitoire.
 
 ### Récursif terminal
 
-L'algorithme récursif est sous optimal car il recalcule plein de fois la même chose. Pour calculer $F(n)$ il calcule deux fois $F(n-2)$, une fois dans la somme et une fois dans le calcul de $F(n-1)$.
+L'algorithme récursif est sous-optimal car il recalcule plein de fois la même chose. Pour calculer $F(n)$ il calcule deux fois $F(n-2)$, une fois dans la somme et une fois dans le calcul de $F(n-1)$.
 
 {% exercice %}
 
-Utilisez [la transformation en récursion terminale](../../1-algorithme/projet/#accumulateur) qui consiste à stocker les variables nécessaires au calcul récursif dans des paramètres (il faudra ici stocker 2 résultats intermédiaires, $F(n-1)$ et $F(n-2)$) pour améliorer la complexité de  l'algorithme récursif.
+Utilisez [la transformation en récursion terminale](../../1-algorithme/projet/#accumulateur) qui consiste à stocker les variables nécessaires au calcul récursif dans des paramètres (il faudra ici stocker 2 résultats intermédiaires, $F(n-1)$ et $F(n-2)$) pour améliorer la complexité de l'algorithme récursif.
 {% endexercice %}
 {% details "corrigé" %}
 
- En utilisant deux accumulateurs, l'un pour $F(n - 1)$, l'autre pour $F(n - 2)$ on obtient :
+En utilisant deux accumulateurs, l'un pour $F(n - 1)$, l'autre pour $F(n - 2)$ on obtient :
 
 <span id="algorithme-fibonacci-rec-terminale"></span>
 
@@ -283,7 +283,7 @@ algorithme fibonacci_rec(n: int) → int:
 
 ```
 
-L'algorithme se termine  puisque le paramètre d'arrêt de la récursion, `n`{.language-}, décroît strictement à chaque appel.
+L'algorithme se termine puisque le paramètre d'arrêt de la récursion, `n`{.language-}, décroît strictement à chaque appel.
 
 Par une récurrence triviale sur `n`{.language-}, les paramètres `acc_n_1`{.language-} et `acc_n_2`{.language-} de l'appel de `fibonacci_rec_terminale(n - i, acc_n_1, acc_n_2)`{.language-} valent :
 
@@ -378,7 +378,7 @@ L'astuce de se déplacer par puissances de 2 permet de majorer la distance par u
 
 Un entier écrit sous forme binaire peut s'écrire comme un tableau $N$ composé de bits (entier valant 0 ou 1). Par exemple l'entier 19 s'écrira $N = [1, 1, 0, 0, 1]$ avec $19 = \sum_i N[i] \cdot 2^i$
 
-L'algorithme `successeur(N: []bit) → ∅`{.language-} suivant prend en paramètre un entier écrit sous sa forme binaire et qui **le modifie** pour que sa valeur soit l'entier suivant. L'algorithme  n'augmente pas la taille en bits de l'entier passé et donc `successeur([1, 1, 1, 1])`{.language-} change le tableau en entrée en `[0, 0, 0, 0]`{.language-}.
+L'algorithme `successeur(N: []bit) → ∅`{.language-} suivant prend en paramètre un entier écrit sous sa forme binaire et qui **le modifie** pour que sa valeur soit l'entier suivant. L'algorithme n'augmente pas la taille en bits de l'entier passé et donc `successeur([1, 1, 1, 1])`{.language-} change le tableau en entrée en `[0, 0, 0, 0]`{.language-}.
 
 Cette fonction permet d'écrire le code suivant :
 
@@ -459,11 +459,11 @@ On remarque (facilement) que cette complexité vaut $C(n) = K \cdot \mathcal{O}(
 Analysez selon le nombre en entrée le nombre d'itérations dans la boucle `tant que`{.language-}.
 
 {% exercice %}
-Montrez que le nombre moyen d'itérations de la boucle `tant que`{.language-} sous un modèle que vous expliciterez, vaut :
+Montrez que le nombre moyen d'itérations de la boucle `tant que`{.language-} sous un modèle que vous expliciterez, vaut (avec $n = N.\mbox{\small longueur}$) :
 
 <div>
 $$
-W_\text{moy}(N) = \mathcal{O}(1) \cdot \sum_{i=0}^{N-1} i \cdot \frac{1}{2^{i+1}}
+W_\text{moy}(n) = \mathcal{O}(1) \cdot \sum_{i=0}^{n-1} i \cdot \frac{1}{2^{i+1}}
 $$
 </div>
 
@@ -483,7 +483,7 @@ Le nombre moyen d'itérations dans la boucle vaut alors :
 
 <div>
 $$
-W_\text{moy}(N) = \mathcal{O}(1) \cdot \sum_{i=0}^{N-1} i \cdot \frac{1}{2^{i+1}}
+W_\text{moy}(n) = \mathcal{O}(1) \cdot \sum_{i=0}^{n-1} i \cdot \frac{1}{2^{i+1}}
 $$
 </div>
 
@@ -493,7 +493,7 @@ $$
 Conclure que la moyenne de l'algorithme vaut $\mathcal{O}(1)$
 {% endexercice %}
 {% details "corrigé" %}
-On a vu que $\sum_{i=0}^{+\infty} i \cdot \frac{1}{2^{i}} = 2$, donc $\sum_{i=0}^{N-1} i \cdot \frac{1}{2^{i+1}} \leq \frac{1}{2}\sum_{i=0}^{N-1} i \cdot \frac{1}{2^{i}} \leq \frac{1}{2}\sum_{i=0}^{+\infty} i \cdot \frac{1}{2^{i}} \leq 1$. Ceci montre que $W_\text{moy}(N) \leq \mathcal{O}(1)$.
+On a vu que $\sum_{i=0}^{+\infty} i \cdot \frac{1}{2^{i}} = 2$, donc $\sum_{i=0}^{n-1} i \cdot \frac{1}{2^{i+1}} \leq \frac{1}{2}\sum_{i=0}^{n-1} i \cdot \frac{1}{2^{i}} \leq \frac{1}{2}\sum_{i=0}^{+\infty} i \cdot \frac{1}{2^{i}} \leq 1$. Ceci montre que $W_\text{moy}(n) \leq \mathcal{O}(1)$.
 
 {% enddetails %}
 
@@ -530,7 +530,7 @@ def tous_rec(N, i):
     else:
         for x in range(2):
             N[i] = x
-            tous_rec(N, i -  1)
+            tous_rec(N, i - 1)
 
 def tous(n):
     N = n * [0]
@@ -561,7 +561,7 @@ La complexité en mémoire est de $\mathcal{O}(n)$ (le tableau et les $n+1$ appe
 ### Généralisation
 
 {% exercice %}
-Modifiez `tous(n: int) → ∅`{.language-} pour afficher l'ensemble des jets de $n$ dés à 6 faces ?
+Modifiez `tous(n: int) → ∅`{.language-} pour afficher l'ensemble des jets de $n$ dés à 6 faces.
 {% endexercice %}
 {% details "corrigé" %}
 Clairement, l'algorithme suivant fonctionne :
@@ -591,7 +591,7 @@ def tous_rec(N, i):
     else:
         for x in ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"]:
             N[i] = x
-            tous_rec(N, i -  1)
+            tous_rec(N, i - 1)
 
 def tous(n):
     N = n * [0]
@@ -656,7 +656,7 @@ La solution est optimale puisqu'elle est en $\mathcal{O}(n)$
 algorithme permutation(S: []char, k: int) → []char:
     ref S2 ← [S.longueur]char
 
-    pour chaque i de [0 .. k [:
+    pour chaque i de [0 .. k[:
         S2[i] ← S[S.longueur-k + i]
     pour chaque i de [k .. S.longueur[:
         S2[i] ← S[i-k]
@@ -693,7 +693,7 @@ Montrez que, si on note $L = AB$, où $B$ est de longueur $k$ (par exemple, avec
 {% endexercice %}
 {% details "corrigé" %}
 
-Comme $(A^R)^R =  A$ et $(AB)^R = B^RA^R$, on a :
+Comme $(A^R)^R = A$ et $(AB)^R = B^RA^R$, on a :
 
 <div>
 $$
@@ -798,8 +798,8 @@ Sinon, soient :
 
 - $i_1 = i^\star - 1$
 - $i_2 \geq i^\star$ l'indice tel que :
-  - $S_i[i_1] <  S_i[i_2]$
-  - $S_i[i_2] \leq  S_i[j]$ pour tout $j \geq i^\star$ tel que $S_i[i_1] < S_i[j]$ ($S_i[i_2]$ est le plus petit élément de $S_i[i^\star:]$ plus grand que $S_i[i_1]$)
+  - $S_i[i_1] < S_i[i_2]$
+  - $S_i[i_2] \leq S_i[j]$ pour tout $j \geq i^\star$ tel que $S_i[i_1] < S_i[j]$ ($S_i[i_2]$ est le plus petit élément de $S_i[i^\star:]$ plus grand que $S_i[i_1]$)
 
 Soit alors $S^\star$ le tableau tel que :
 
@@ -947,7 +947,7 @@ tous(n)
 
 {% enddetails %}
 
-Pour $n =4$ on aura :
+Pour $n = 4$ on aura :
 
 ```text
 [0, 1, 2, 3]
@@ -1176,7 +1176,7 @@ algorithme pgcd_mod(a: int, b: int) → int:  # a, b ≥ 0
 {% enddetails %}
 
 
-Knuth analyse en détails cet algorithme dans le tome 2 (partie 3.5.2) de [the art of computer programming](https://fr.wikipedia.org/wiki/The_Art_of_Computer_Programming). Comme à chaque fois avec Knuth : les résultats sont précis, intéressants et très bien écrits. Je ne peux que vous conseiller d'aller y jeter un coup d'œil : nous ne ferons en effet ici qu'effleurer le sujet.
+Knuth analyse en détail cet algorithme dans le tome 2 (partie 3.5.2) de [The Art of Computer Programming](https://fr.wikipedia.org/wiki/The_Art_of_Computer_Programming). Comme à chaque fois avec Knuth : les résultats sont précis, intéressants et très bien écrits. Je ne peux que vous conseiller d'aller y jeter un coup d'œil : nous ne ferons en effet ici qu'effleurer le sujet.
 
 Avant de prouver sa complexité, commencez par :
 
@@ -1210,7 +1210,7 @@ Si le calcul du modulo s'effectue en $\mathcal{O}(1)$ opérations, la complexit�
 
 ### Pgcd et Fibonacci
 
-On va maintenant montrer que la complexité de la version avec le modulo  est atteinte. Pour cela, exhibons d'étranges propriétés des éléments de [la suite de Fibonacci](./#fibonacci).
+On va maintenant montrer que la complexité de la version avec le modulo est atteinte. Pour cela, exhibons d'étranges propriétés des éléments de [la suite de Fibonacci](./#fibonacci).
 
 {% exercice %}
 Si $F(n)$ est le $n$ème nombre de la suite de Fibonacci, montrez que $F(n) \bmod F(n-1) = F(n-2)$ pour $n > 3$.
@@ -1224,7 +1224,7 @@ Par définition, on a $F(n) = F(n-1) + F(n-2)$ et comme $0 \leq F(n-2) < F(n-1)$
 En déduire que :
 
 {% exercice %}
-Il y a de l'ordre de $n$ récursions de l'algorithme récursif utilisant le modulo pour calculer le pgcd de  $F(n+1)$ et $F(n)$.
+Il y a de l'ordre de $n$ récursions de l'algorithme récursif utilisant le modulo pour calculer le pgcd de $F(n+1)$ et $F(n)$.
 {% endexercice %}
 {% details "corrigé" %}
 
@@ -1239,10 +1239,10 @@ Si pour $a> b$ il y a au moins $n$ récursions de l'algorithme récursif, alors 
 {% endexercice %}
 {% details "corrigé" %}
 
-Montrer que ces nombres sont minimaux se fait simplement par récurrence sur le nombre  de récursions.
+Montrer que ces nombres sont minimaux se fait simplement par récurrence sur le nombre de récursions.
 
 - **initialisation**. Pour qu'il y ait au moins 1 récursion, il faut que $a \geq b \geq 1 = F(2) = F(1) > 0$.
-- **récurrence**. On suppose que pour faire au moins $k$ récursions il faut que  $a \geq F(k+1)$ et  $b \geq F(k)$. Soit $a \geq b$ deux entiers tels que `pgcd_mod(a, b)`{.language-} effectue $k+1$ récursions. Ceci implique que `pgcd_mod(b, a % b)`{.language-} effectue $k$ récursions, par hypothèse de récurrence on a alors que $b \geq F(k+1)$ et $a {\small \\%} b \geq F(k)$ et donc $a \geq F(k+1) + F(k) = F(k+2)$.
+- **récurrence**. On suppose que pour faire au moins $k$ récursions il faut que $a \geq F(k+1)$ et $b \geq F(k)$. Soit $a \geq b$ deux entiers tels que `pgcd_mod(a, b)`{.language-} effectue $k+1$ récursions. Ceci implique que `pgcd_mod(b, a % b)`{.language-} effectue $k$ récursions, par hypothèse de récurrence on a alors que $b \geq F(k+1)$ et $a {\small \\%} b \geq F(k)$ et donc $a \geq F(k+1) + F(k) = F(k+2)$.
 
 Cette propriété permet de borner le nombre de récursions grâce à $b$ ! Pour qu'il y ait au moins $n$ récursions, il faut que $a \geq b \geq F(n)$. 
 
@@ -1257,6 +1257,14 @@ Si l'opération calculant le modulo est élémentaire, en conclure que la comple
 Comme $F(n) = \Omega((\sqrt{2})^n)$, avoir au moins $n$ récursions implique $\min(a, b) \geq F(n) \geq K \cdot (\sqrt{2})^n$ et donc $n \leq 2\log_2(\min(a, b)) + \mathcal{O}(1)$ : le nombre de récursions et donc la complexité de `pgcd_mod(a, b)`{.language-} est en $\mathcal{O}(\ln(\min(a, b)))$. Ce qui est à comparer à l'algorithme avec des soustractions dont la complexité était $\mathcal{O}(\max(a, b))$.
 
 {% enddetails %}
+{% info %}
+Mesurées en fonction de [la taille des entrées](../../2-complexités/définitions-et-mesure/définitions/#valeur-ou-taille) (le nombre $m$ de bits nécessaires pour écrire $a$ et $b$) et non de leurs valeurs, ces complexités deviennent :
+
+- $\mathcal{O}(m)$ pour l'algorithme avec modulo : il est linéaire en la taille des entrées,
+- $\mathcal{O}(2^m)$ pour l'algorithme avec des soustractions : il est exponentiel en la taille des entrées.
+
+C'est pour cela que l'algorithme d'Euclide avec modulo peut être utilisé avec les très grands entiers de la cryptographie (plusieurs milliers de bits) alors que la version avec soustractions est inutilisable.
+{% endinfo %}
 
 Si cela vous intéresse, vous pouvez jeter un petit coup d'œil au lien suivant qui liste quelques propriétés liées au pgcd des nombres de la suite de Fibonacci :
 

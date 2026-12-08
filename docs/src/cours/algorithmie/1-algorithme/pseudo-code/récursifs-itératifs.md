@@ -92,7 +92,7 @@ algorithme pgcd(a: int, b: int) → int:  # a, b ≥ 0
     sinon si (a mod 2 == 0):
         rendre pgcd(a // 2, b)
     sinon si (b mod 2 == 0):
-        rendre pgcd(a, b  // 2)
+        rendre pgcd(a, b // 2)
     sinon si a > b:
         rendre pgcd(a - b, b)
     sinon:
@@ -111,7 +111,7 @@ def pgcd(a, b):
     elif (a % 2 == 0):
         return pgcd(a // 2, b)
     elif (b % 2 == 0):
-        return pgcd(a, b  // 2)
+        return pgcd(a, b // 2)
     elif a > b:
         return pgcd(a - b, b)
     else:
@@ -169,7 +169,7 @@ La récursion terminale est un algorithme écrit sous une forme récursive pouva
 
 {% definition %}
 
-Soit l'algorithme `f`{.language-} suivant où `c: A → Booléen`{.language-}, `g: A → B`{.language-} et `h: A → A`{.language-} sont trois fonctions parfaitement définies :
+Soit l'algorithme `f`{.language-} suivant où `c: A → bool`{.language-}, `g: A → B`{.language-} et `h: A → A`{.language-} sont trois fonctions parfaitement définies :
 
 ```pseudocode
 

@@ -65,7 +65,7 @@ $$
 
 Si le bloc d'instructions est une suite d'instructions de complexité $\mathcal{O}(1)$, on pourra ne pas en tenir compte dans le calcul et la complexité est alors égale à la taille de la structure.
 
-Exemple le calcul de :
+Exemple : le calcul de :
 
 <div>
 $$
@@ -158,7 +158,7 @@ On peut utiliser la règle précédente de façon récursive, la partie $\mathca
 La complexité des boucles imbriquées est le produit du nombre de fois où l'on rentre dans chaque boucle pris indépendamment multiplié par la complexité du bloc d'instructions.
 {% endnote %}
 
-Exemple le calcul de :
+Exemple : le calcul de :
 
 <div>
 $$
@@ -320,7 +320,7 @@ Commençons par se persuader qu'il fonctionne (et commencer à se forger une int
 Déroulez l'algorithme `recherche_dichotomique(T: []int, x: int) → bool`{.language-} pour ces différentes valeurs de `T`{.language-} et de `x`{.language-} :
 
 - `T = [1, 3, 7]`{.language-} et `x = 7`{.language-} ou `x = 8`{.language-} l'algorithme fonctionne
-- `T =[1, 3, 3, 7]`{.language-} et `x = 7`{.language-} ou `x = 9`{.language-} l'algorithme fonctionne
+- `T = [1, 3, 3, 7]`{.language-} et `x = 7`{.language-} ou `x = 9`{.language-} l'algorithme fonctionne
 {% endfaire %}
 
 On peut maintenant passer à sa preuve :
@@ -421,7 +421,7 @@ Cette complexité est vraiment très bonne puisque la valeur de $\ln(n)$ est en 
 Pour se fixer les idées, et comme tous les log sont proportionnels, pensez à la différence entre :
 
 - $t = 4.35 \cdot 10^{17}$ secondes qui est l'âge estimé de l'univers ($1.38 \cdot 10^8$ siècles),
-- $\log_{10}(t) \simeq 17.65$ secondes qui est la durée moyenne que prend un mammifère pour faire pipi (on peut en effet estimer cette durée à 21s±13s selon une étude menée par Yang et Hu en 2014 et qui a été récompensée par le [Ig Nobel](https://fr.wikipedia.org/wiki/Prix_Ig-Nobel) de physique en 2015)
+- $\log_{10}(t) \simeq 17.64$ secondes qui est la durée moyenne que prend un mammifère pour faire pipi (on peut en effet estimer cette durée à 21 s ± 13 s selon une étude menée par Yang et Hu en 2014 et qui a été récompensée par le [Ig Nobel](https://fr.wikipedia.org/wiki/Prix_Ig-Nobel) de physique en 2015)
 {% endretenir %}
 
 En conclusion si l'on manipule des tableaux triés la recherche dichotomique est énormément plus performante que la recherche naïve.
@@ -693,7 +693,7 @@ fois. La complexité totale de l'algorithme vaut donc $\Theta(n^3)$ : les boucle
 
 {% enddetails %}
 
-## Exemple 2 : plus longue sous-séquence croissante.
+## Exemple 2 : plus longue sous-séquence croissante
 
 Pour illustrer les boucles imbriquées on va étudier l'algorithme suivant qui rend la longueur $k$ de la plus grande suite d'indices $i_1 < i_2 < \dots < i_k$ telle que $T[i_1] < \dots < T[i_j] < \dots < T[i_k]$.
 
@@ -709,7 +709,7 @@ On peut en revanche se poser la question suivante : "quelle est la longueur de l
 Cela s'écrit en pseudo-code ainsi :
 
 ```pseudocode
-algorithme max_sous_séquence_fin(T: []int)  → int:
+algorithme max_sous_séquence_fin(T: []int) → int:
     si T.longueur == 1:
         rendre 1
     
@@ -726,7 +726,7 @@ algorithme max_sous_séquence_fin(T: []int)  → int:
 Et on en déduit l'algorithme suivant :
 
 ```pseudocode
-algorithme max_sous_séquence(T: []int)  → int:
+algorithme max_sous_séquence(T: []int) → int:
     ref n ← max_sous_séquence_fin(T)
     ref temp int
     pour chaque i de [0 .. T.longueur - 1[:
@@ -741,7 +741,7 @@ Mais cet algorithme est loin d'être optimal. Par exemple pour notre tableau : $
 Pour éviter tous ces re-calculs on va utiliser [la mémoïsation](https://fr.wikipedia.org/wiki/M%C3%A9mo%C3%AFsation) : on stocke les valeurs déjà calculées ce qui permet d'écrire l'algorithme itératif suivant :
 
 ```pseudocode/
-algorithme max_sous_séquence(T: []int)  → int:
+algorithme max_sous_séquence(T: []int) → int:
     ref memoisation ← [1 pour chaque _ de [0 .. T.longueur[]
 
     pour chaque i de [0 .. T.longueur[:
@@ -1047,7 +1047,7 @@ N(n+1) = 1 + 2 \cdot N(n) = 1 + 2 \cdot (2^n-1) = 1+ 2^{n+1}-2 = 2^{n+1}-1
 $$
 </div>
 
-Comme, hors déplacement, l'algorithme effectue $\Theta(1)$ opérations, la complexité $C(n)$ de l'algorithme vaut $C(n) = \Theta(1) \cdot N(n) + \Theta(1)$ (le dernier $\mathcal{O}(1)$ vient du fait que pour $n =0$ il n'y a pas de déplacement mais tout de même $\Theta(1)$ opérations).
+Comme, hors déplacement, l'algorithme effectue $\Theta(1)$ opérations, la complexité $C(n)$ de l'algorithme vaut $C(n) = \Theta(1) \cdot N(n) + \Theta(1)$ (le dernier $\Theta(1)$ vient du fait que pour $n =0$ il n'y a pas de déplacement mais tout de même $\Theta(1)$ opérations).
 
 On a donc au final une complexité valant :
 
@@ -1059,8 +1059,8 @@ $$
 
 De plus, on ne peut pas faire mieux. Si $D(n)$ est le nombre de déplacements pour résoudre le problème de la tour de Hanoï, il faut au moins :
 
-1. déplacer une tour de $n-1$ éléments pour pouvoir déplacer le dernier disque  : nombre de déplacements $D(n-1)$
+1. déplacer une tour de $n-1$ éléments pour pouvoir déplacer le dernier disque : nombre de déplacements $D(n-1)$
 2. déplacer le dernier disque 
-3. re-déplacer une tour de $n-1$ éléments sur le dernier disque : nombre de déplacements  $D(n-1)$
+3. re-déplacer une tour de $n-1$ éléments sur le dernier disque : nombre de déplacements $D(n-1)$
 
 Donc $D(n) \geq 1 + 2 \cdot D(n-1)$ pour tout algorithme. Comme on a l'égalité pour notre algorithme, il est optimal.

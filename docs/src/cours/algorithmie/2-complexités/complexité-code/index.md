@@ -21,9 +21,9 @@ Un moyen efficace de mesurer la complexité d'un code est de mesurer le temps qu
 2. l'on ait un moyen efficace de mesurer le temps
 3. le système ne doit exécuter que l'algorithme et n'avoir aucun autre [processus concurrent](https://fr.wikipedia.org/wiki/Programmation_concurrente) (en temps partagé) (voir prérequis système)
 4. les paramètres d'entrée doivent :
-  - réaliser le maximum si on cherche à mesurer la complexité (maximum),
-  - réaliser le minimum si on cherche à mesurer la complexité minimum,
-  - être aléatoires et uniformes si on cherche à mesurer la complexité moyenne.
+   - réaliser le maximum si on cherche à mesurer la complexité (maximum),
+   - réaliser le minimum si on cherche à mesurer la complexité minimum,
+   - être aléatoires et uniformes si on cherche à mesurer la complexité moyenne.
 
 ## Code python
 
@@ -52,19 +52,19 @@ def recherche(T, x):
     return False
 ```
 
-### 1. durée d'une instruction basique
+### 1. Durée d'une instruction basique
 
 Le code source d'un programme ne correspond pas aux instructions qui sont effectivement effectuées sur l'ordinateur. Selon le type de langage, le code source est :
 
 - soit converti en [bytecode](https://fr.wikipedia.org/wiki/Bytecode) (comme [le python](https://www.python.org/) ou [le java](https://www.java.com/fr/)), qui sont des instructions compréhensibles par un interpréteur qui les exécute sur l'ordinateur
-- soit directement converti en langage machine (comme [le go](https://go.dev/) ou encore [le rust](https://rust-lang.org/fr/)), c'est-à-dire en [instructions processeurs](https://fr.wikipedia.org/wiki/Jeu_d%27instructions),
+- soit directement converti en langage machine (comme [le go](https://go.dev/) ou encore [le rust](https://rust-lang.org/fr/)), c'est-à-dire en [instructions processeurs](https://fr.wikipedia.org/wiki/Jeu_d%27instructions).
 
 Ces deux approches nécessitent une étape de conversion :
 
 - la première est plus rapide à la conversion (souvent faite au moment même de l'exécution pour le python) mais (un peu) plus lente à l'exécution
 - la seconde est plus rapide à l'exécution mais plus longue à la conversion 
 
-Enfin, la première approche permet de créer un code portable, seul l'interpréteur doit être prévu pour le système (windows, Linux ou mac) et le type de processeur utilisé (x86 ou arm essentiellement).
+Enfin, la première approche permet de créer un code portable, seul l'interpréteur doit être prévu pour le système (Windows, Linux ou macOS) et le type de processeur utilisé (x86 ou ARM essentiellement).
 
 #### Instruction python
 
@@ -140,7 +140,7 @@ On ne peut donc pas mesurer le temps mis pour chaque instruction du byte-code et
 
 #### Instructions processeur
 
-Une instruction du processeur va durer un certain nombre de cycles processeur (1 cycle correspond à la vitesse du processeur) fixe pour chaque instruction. Le problème est que chaque type de processeur va avoir son propre jeu d'instructions. Les processeurs x86 (en gros les PC) sont ainsi des [processeurs CISC](https://fr.wikipedia.org/wiki/Processeur_%C3%A0_jeu_d%27instructions_%C3%A9tendu) qui possèdent des instructions complexes et les processeurs ARM (portables, tablettes et mac) sont a contrario des [processeurs RISC](https://fr.wikipedia.org/wiki/Processeur_%C3%A0_jeu_d%27instructions_r%C3%A9duit) avec peu d'instructions.
+Une instruction du processeur va durer un certain nombre de cycles processeur (1 cycle correspond à la vitesse du processeur) fixe pour chaque instruction. Le problème est que chaque type de processeur va avoir son propre jeu d'instructions. Les processeurs x86 (en gros les PC) sont ainsi des [processeurs CISC](https://fr.wikipedia.org/wiki/Processeur_%C3%A0_jeu_d%27instructions_%C3%A9tendu) qui possèdent des instructions complexes et les processeurs ARM (portables, tablettes et Mac) sont a contrario des [processeurs RISC](https://fr.wikipedia.org/wiki/Processeur_%C3%A0_jeu_d%27instructions_r%C3%A9duit) avec peu d'instructions.
 
 Enfin, si les instructions ARM sont conçues pour durer le plus souvent 1 cycle, les instructions x86 vont varier grandement, de 1 cycle pour un test booléen, quelques dizaines de cycles pour une division de deux nombres codés sur 64 bits à plusieurs millions de cycles pour [l'instruction `WBINVD`](https://www.felixcloutier.com/x86/wbinvd). 
 
@@ -159,7 +159,7 @@ Même si les instructions processeurs sont très différentes du pseudo-code et 
 
 Trouver un bon algorithme peut faire gagner un ordre de grandeur, optimiser le code ne va faire gagner qu'un facteur au mieux multiplicatif. On ne cherchera à optimiser le code processeur qu'après avoir choisi le bon algorithme et, surtout, on ne le fera jamais directement : on laissera le compilateur faire.
 
-### 2. mesure du temps
+### 2. Mesure du temps
 
 On dispose de deux outils pour mesurer le temps :
 
@@ -232,7 +232,7 @@ l'exécution de la fonction a duré : 2166 ns
 l'exécution de la fonction a duré : 2125 ns
 ```
 
-La première instruction a duré presque 10 fois plus de temps que les 4 suivantes. Ceci est dû au fait que notre programme python ne tourne pas tout seul sur l'ordinateur, de nombreux autres programmes fonctionnent en concurrence, c'est-à-dire que chacun va tourner une fraction du temps puis passer la main à un autre programme. Cela va si vite qu'on ne se rend pas compte qu'il n'y a qu'un seul programme qui tourne sur 1 processeur.
+La première instruction a duré plus de 10 fois plus de temps que les 4 suivantes. Ceci est dû au fait que notre programme python ne tourne pas tout seul sur l'ordinateur, de nombreux autres programmes fonctionnent en concurrence, c'est-à-dire que chacun va tourner une fraction du temps puis passer la main à un autre programme. Cela va si vite qu'on ne se rend pas compte qu'il n'y a qu'un seul programme qui tourne sur 1 processeur.
 
 Notre chronomètre ne mesure donc pas le temps qu'a mis uniquement notre programme pour tourner mais également l'ensemble des programmes du système qui tournaient en même temps. Comme tous ces temps sont ajoutés, on peut relancer le programme plusieurs fois et prendre le minimum.
 
@@ -420,7 +420,7 @@ def calcul_n_max(f_calcul_temps_complexité, n_min, T_MAX):
     return n_max
 ```
 
-Je trouve un `N_max = 134217728`{.language-} avec un temps max de 1s et le code suivant :
+Je trouve un `N_max = 134217728`{.language-} avec un temps max de 1 s et le code suivant :
 
 ```python
 N_min = 1
@@ -513,7 +513,7 @@ def calcule_moyenne(n, rep=10):
     return calcul(recherche, (T, random.randrange(-1, n)))
 ```
 
-Mais ceci n'est pas suffisant car il peut y avoir de grandes variations selon l'élément à rechercher. Ci-après le temps pris pour un tableau de 100000 éléments, on va de 2208ns à près de 500000ns :
+Mais ceci n'est pas suffisant car il peut y avoir de grandes variations selon l'élément à rechercher. Ci-après le temps pris pour un tableau de 100000 éléments, on va de 2208 ns à près de 500000 ns :
 
 ```text
 409500.0

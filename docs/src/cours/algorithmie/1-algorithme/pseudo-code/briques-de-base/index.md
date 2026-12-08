@@ -34,7 +34,7 @@ Commençons par décrire les objets que l'on peut manipuler en pseudo-code et le
 
 ### Objets
 
-Les objets sont ce que l'on manipule en algorithmie. [On a vu](../../bases-théoriques/définition/#manipuler-01) qu'a priori on peut n'utiliser que des suites finies de `0` et de `1` (ou de façon équivalente des entiers), mais cela nuirait grandement à la lisibilité. En pseudo code on se permet d'utiliser d'autres formes d'objets appartenant à 5 types fondamentaux. 
+Les objets sont ce que l'on manipule en algorithmie. [On a vu](../../bases-théoriques/définition/#manipuler-01) qu'a priori on peut n'utiliser que des suites finies de `0` et de `1` (ou de façon équivalente des entiers), mais cela nuirait grandement à la lisibilité. En pseudo-code on se permet d'utiliser d'autres formes d'objets appartenant à 5 types fondamentaux. 
 
 #### <span id="objets-basiques"></span> Objets basiques
 
@@ -73,9 +73,9 @@ En algorithmie on a également coutume de se doter d'un élément vide `∅`{.la
 
 La plupart des objets basiques sont de taille fixe :
 
-- un booléen a une taille de 1bit (`0` pour faux, `1` pour vrai)
-- un caractère a une taille de 32bit puisqu'on utilise [les caractères Unicode](https://fr.wikipedia.org/wiki/Unicode)
-- un réel a une taille de 64bit si on utilise [la norme IEEE 754 double précision](https://fr.wikipedia.org/wiki/IEEE_754)
+- un booléen a une taille de 1 bit (`0` pour faux, `1` pour vrai)
+- un caractère a une taille de 32 bits puisqu'on utilise [les caractères Unicode](https://fr.wikipedia.org/wiki/Unicode)
+- un réel a une taille de 64 bits si on utilise [la norme IEEE 754 double précision](https://fr.wikipedia.org/wiki/IEEE_754)
 
 D'autres n'ont pas de limite fixée :
 
@@ -104,7 +104,7 @@ On verra d'autres modèles de pseudo-code plus tard qui gèrent la mémoire de f
 
 {% retenir %}
 - la taille en mémoire des objets de type basique (`bool`{.language-} (booléen), `bit`{.language-}, `int`{.language-}, `float`{.language-} et `char`{.language-}) est de 1
-- la taille en mémoire d'une chaîne de caractère est le nombre de caractères qui la compose.
+- la taille en mémoire d'une chaîne de caractères est le nombre de caractères qui la composent.
 {% endretenir %}
 
 
@@ -112,8 +112,8 @@ On verra d'autres modèles de pseudo-code plus tard qui gèrent la mémoire de f
 
 Les opérations que peuvent effectuer les pseudo-codes sont liées aux objets. On doit pouvoir :
 
-- **_créer des objets_** : le caractère "Ç", l'entier `42`{.language-}, etc...
-- **_opérer sur des objets_** : rendre la somme de deux entiers, le résultat d'une formule logique, etc
+- **_créer des objets_** : le caractère "Ç", l'entier `42`{.language-}, etc.
+- **_opérer sur des objets_** : rendre la somme de deux entiers, le résultat d'une formule logique, etc.
 - **_afficher un objet_**. On suppose que l'on possède une opération unaire spéciale nommée `affiche`{.language-} qui affiche à l'écran (ou à n'importe quoi permettant à l'utilisateur d'avoir un retour) l'objet. Par exemple `affiche 42`{.language-} va afficher l'objet entier valant 42 à l'écran.
 
 #### Créer des objets
@@ -195,7 +195,7 @@ En algorithmie, tout comme pour les objets on ne se préoccupe pas vraiment de l
 
 {% info "**Implémentation**" %}
 
-En python, elles sont stockées dans une partie de la mémoire nommée **pile** et contiennent l'indice de la mémoire du tas où commence l'objet qu'elles référencent. Chaque variable est de taille fixe, 64bit pour les ordinateurs actuels. Ceci limite la taille maximale de mémoire que peut posséder un ordinateur : $2^{64}$byte = 18446744073709551616B = 16777216 tébibytes (TiB).
+En python, elles sont stockées dans une partie de la mémoire nommée **pile** et contiennent l'indice de la mémoire du tas où commence l'objet qu'elles référencent. Chaque variable est de taille fixe, 64 bits pour les ordinateurs actuels. Ceci limite la taille maximale de mémoire que peut posséder un ordinateur : $2^{64}$ bytes = 18446744073709551616B = 16777216 tébibytes (TiB).
 
 ![pile](pile.png)
 
@@ -456,7 +456,7 @@ Les chaînes de caractères, une fois créées, peuvent être utilisées comme u
 - accéder à un caractère particulier en utilisant les crochets : si `s`{.language-} référence la chaîne `"Hello"`{.language-}, `s[2]`{.language-} vaut le caractère `"l"`{.language-}
 - connaître la longueur de la chaîne avec : `s.longueur`{.language-}
 
-On ne peut cependant pas : modifier un caractère de la chaîne. Elle est créée une fois pour toutes.
+On ne peut cependant pas modifier un caractère de la chaîne : elle est créée une fois pour toutes.
 
 ## <span id="instruction-contrôle"></span> Instructions de contrôle
 
@@ -610,7 +610,7 @@ pour chaque <variable> de <objet pouvant être énuméré>:
     instruction n
 ```
 
-On exécutera alors le bloc autant de fois qu'il y a d'éléments dans l'`<objet pouvant être énuméré> `{.language-} et à chaque itération du bloc, la variable (de type de celui des objets stockés dans le tableau) vaudra un autre élément de l'objet. 
+On exécutera alors le bloc autant de fois qu'il y a d'éléments dans l'`<objet pouvant être énuméré>`{.language-} et à chaque itération du bloc, la variable (de type de celui des objets stockés dans le tableau) vaudra un autre élément de l'objet. 
 
 Par exemple : 
 
@@ -624,7 +624,7 @@ pour chaque x de [1 .. 10]:
 Si la variable de l'itération n'est pas déclarée avant la boucle, elle sera déclarée et utilisable uniquement pendant l'exécution de la boucle.
 {% endattention %}
 
-Typiquement l'`<objet pouvant être énuméré> `{.language-} est un tableau ou une chaîne de caractères que l'on parcourt par ordre d'indice croissant. 
+Typiquement l'`<objet pouvant être énuméré>`{.language-} est un tableau ou une chaîne de caractères que l'on parcourt par ordre d'indice croissant. 
 
 {% info %}
 Notez que le type de la variable utilisée pour la boucle est sous-entendu mais clairement défini puisque le type de l'objet sur lequel on itère est connu.
@@ -663,7 +663,7 @@ Comme on va souvent faire des itérations sur des intervalles d'entiers, on util
 - `[a .. b]`{.language-} pour représenter le tableau formé des entiers allant de `a`{.language-} à `b`{.language-} par incrément de +1 (cet intervalle peut être vide),
 - `[a .. b[`{.language-} pour représenter le tableau formé des entiers allant de `a`{.language-} à `b-1`{.language-} (cet intervalle peut être vide),
 - `]a .. b]`{.language-} pour représenter le tableau formé des entiers allant de `a + 1`{.language-} à `b`{.language-} (cet intervalle peut être vide),
-- `]a .. b[`{.language-} pour représenter le tableau formé des entiers allant de `a + 1`{.language-} à `b -1`{.language-} (cet intervalle peut être vide),
+- `]a .. b[`{.language-} pour représenter le tableau formé des entiers allant de `a + 1`{.language-} à `b - 1`{.language-} (cet intervalle peut être vide),
 - `retournement de I`{.language-} pour représenter le tableau formé des éléments de `I`{.language-} allant du plus grand indice au plus petit
 
 

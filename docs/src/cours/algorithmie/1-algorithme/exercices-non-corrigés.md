@@ -1,6 +1,6 @@
 ---
 layout: layout/post.njk
-title: "exercices : Écrire et prouver des algorithmes itératifs et récursifs"
+title: "Exercices : Écrire et prouver des algorithmes itératifs et récursifs"
 
 eleventyComputed:
   eleventyNavigation:
@@ -74,7 +74,7 @@ entier([3, 2, 1]) = 123
 
 {% faire %}
 
-Écrivez un algorithme permettant de savoir si une chaîne de caractères uniquement formée  des caractères `"("`{.language-} et `")"`{.language-} est un bon parenthésage ou pas. Ainsi :
+Écrivez un algorithme permettant de savoir si une chaîne de caractères uniquement formée des caractères `"("`{.language-} et `")"`{.language-} est un bon parenthésage ou pas. Ainsi :
 
 - `parenthèses("(())()") = Vrai`{.language-}
 - `parenthèses("(())()(") = Faux`{.language-}
@@ -98,7 +98,7 @@ Si `s`{.language-} est une chaîne de caractères uniquement formée de parenth�
 
 {% faire %}
 
-Écrivez un algorithme permettant de savoir si une chaîne de caractères uniquement formée  des caractères `"("`{.language-} et `")"`{.language-} et des lettres de l'alphabet est un bon parenthésage.
+Écrivez un algorithme permettant de savoir si une chaîne de caractères uniquement formée des caractères `"("`{.language-} et `")"`{.language-} et des lettres de l'alphabet est un bon parenthésage.
 
 {% endfaire %}
 
@@ -111,9 +111,9 @@ Même question que précédemment mais la chaîne de caractères contient des cr
 {% info %}
 Vous pourrez créer un algorithme récursif qui utilise le fait que si les chaînes `s1`{.language-} et `s2`{.language-} sont des parenthésages corrects alors :
 
-- la chaîne  `s1 + s2`{.language-} est un parenthésage correct.
-- la chaîne  `s = "(" + s1 + ")" + s2`{.language-} est un parenthésage correct.
-- la chaîne  `s = "[" + s1 + "]" + s2`{.language-} est un parenthésage correct.
+- la chaîne `s1 + s2`{.language-} est un parenthésage correct.
+- la chaîne `s = "(" + s1 + ")" + s2`{.language-} est un parenthésage correct.
+- la chaîne `s = "[" + s1 + "]" + s2`{.language-} est un parenthésage correct.
 
 {% endinfo %}
 

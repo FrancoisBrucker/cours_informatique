@@ -254,6 +254,13 @@ Comme les autres lignes sont en $\mathcal{O}(1)$ on a une complexité de l'algor
 
 [Cette complexité est très faible !](../../../2-complexités/complexité-algorithmes/#importance-log)
 
+{% info %}
+L'exposant $n$ s'écrit avec $m = \lceil\log_2(n+1)\rceil$ bits. En fonction de [la taille de l'entrée](../../../2-complexités/définitions-et-mesure/définitions/#valeur-ou-taille) (et en considérant toujours qu'une multiplication est en $\mathcal{O}(1)$) :
+
+- l'exponentiation indienne est en $\mathcal{O}(m)$ : linéaire en la taille de l'exposant,
+- l'algorithme naïf est en $\mathcal{O}(n) = \mathcal{O}(2^m)$ : exponentiel en la taille de l'exposant.
+{% endinfo %}
+
 ## Complexité du problème
 
 {% lien %}

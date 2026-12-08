@@ -106,7 +106,7 @@ On utilise des variables intermédiaires pour garantir que `a, b ← b, a`{.lang
 
 ## Tableaux
 
-On va souvent manipuler (affecter, copier, créer) des parties de tableaux. Plutôt que d'expliciter les différentes boucles nécessaires à ces opérations qui alourdissent le pseudo code on aime à les remplacer par des notations plus compactes.
+On va souvent manipuler (affecter, copier, créer) des parties de tableaux. Plutôt que d'expliciter les différentes boucles nécessaires à ces opérations qui alourdissent le pseudo-code on aime à les remplacer par des notations plus compactes.
 
 {% attention %}
 Ces différentes affectations ne sont **pas** des instructions simples, mais nécessitent des boucles. 

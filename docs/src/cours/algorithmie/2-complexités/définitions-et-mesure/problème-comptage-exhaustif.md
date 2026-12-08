@@ -73,7 +73,7 @@ Qui est de complexité : $3 + 9 \cdot 4 + 8 \cdot (2+4) = 87$ (3 instructions po
 
 En écrivant le pseudo-code en code, par exemple en python, il n'est pas garanti du tout que les instructions basiques de mon pseudo-code seront aussi les instructions basiques de l'interpréteur.
 
-L'instruction python `x = 1`{.language-} prendra certainement plus que les 2 instructions élémentaires du pseudo-code `x ← 1`{.language-} : l'interpréteur python (il lui faut d'abord créer un objet de type entier, la variable puis les lier) et cela prendra encore plus d'instructions basiques au processeur pour réaliser tout ça. Ah oui, et ça dépend du processeur : un processeur ARM (comme sur les mac récents) n'a pas le même jeu d'instructions qu'un processeur Intel (sur la plupart des PC). Sans parler du fait que chaque instruction basique pour un processeur peut prendre plusieurs cycles processeur et que ce n'est pas constant, même pour une instruction donnée (à cause des prédictions).
+L'instruction python `x = 1`{.language-} prendra certainement plus que les 2 instructions élémentaires du pseudo-code `x ← 1`{.language-} pour l'interpréteur python (il lui faut d'abord créer un objet de type entier, la variable puis les lier) et cela prendra encore plus d'instructions basiques au processeur pour réaliser tout ça. Ah oui, et ça dépend du processeur : un processeur ARM (comme sur les Mac récents) n'a pas le même jeu d'instructions qu'un processeur Intel (sur la plupart des PC). Sans parler du fait que chaque instruction basique pour un processeur peut prendre plusieurs cycles processeur et que ce n'est pas constant, même pour une instruction donnée (à cause des prédictions).
 
 
 ## Beaucoup de calculs pour pas grand-chose

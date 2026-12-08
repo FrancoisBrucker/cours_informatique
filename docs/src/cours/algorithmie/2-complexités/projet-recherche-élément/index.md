@@ -46,7 +46,7 @@ On donne trois preuves possibles.
 
 #### En reprenant la définition
 
-Si la première condition ($i=0$) est vérifiée, le tableau contient un col. On la suppose donc non vérifiée : $T[0] > T[1]$. De même, si la seconde condition ($i=n-1$) est vérifiée, le tableau contient également un col. Supposons la donc également non vérifiée : $T[n-2] < T[n-1]$.
+Si la première condition ($i=0$) est vérifiée, le tableau contient un col. On la suppose donc non vérifiée : $T[0] > T[1]$. De même, si la seconde condition ($i=n-1$) est vérifiée, le tableau contient également un col. Supposons-la donc également non vérifiée : $T[n-2] < T[n-1]$.
 
 Les deux conditions précédentes montrent qu'il existe $n-1 > i^\star > 0$ le plus petit indice tel que $T[i^\star] \leq T[i^\star +1]$. On a alors : $T[i^\star -1] > T[i^\star ] \leq T[i^\star +1]$ et $i^\star$ est un col.
 
@@ -105,7 +105,7 @@ algorithme trouve(T: []int) → int:  # T.longueur > 1
             rendre i
 ```
 
-Sa complexité dans le cas le pire a lieu pour les tableaux dont le premier et seul col se trouve à l'avant dernier indice (comme pour la liste $[5, 4, 3, 2, 1, 2]$ par exemple), forçant l'algorithme à :
+Sa complexité dans le cas le pire a lieu pour les tableaux dont le premier et seul col se trouve à l'avant-dernier indice (comme pour la liste $[5, 4, 3, 2, 1, 2]$ par exemple), forçant l'algorithme à :
 
 - faire échouer le 1er test de la ligne 2 en $\mathcal{O}(1)$ opérations
 - faire échouer le 2e test de la ligne 5 en $\mathcal{O}(1)$ opérations
@@ -229,7 +229,9 @@ Donnez un cas où cette complexité est atteinte.
 {% endexercice %}
 {% details "corrigé" %}
 
-On peut prendre un tableau trié par ordre croissant (un unique col en première position) ou décroissant (un unique col en dernière position) pour forcer la récursion à aller jusqu'à des tableau de longueur 1.
+Attention, un tableau trié ne convient pas : son col est trouvé dès les premiers tests, en $\mathcal{O}(1)$ opérations.
+
+On peut en revanche prendre un tableau strictement décroissant sauf pour son dernier élément, par exemple $T = [n-2, n-3, \dots, 1, 0, n]$. Les deux premiers tests échouent et l'unique col est à l'indice $n-2$ : à chaque itération `milieu`{.language-} n'est pas un col et `début`{.language-} prend la valeur `milieu`{.language-}, ce qui divise par 2 l'intervalle de recherche jusqu'à ce que `milieu`{.language-} vaille $n-2$. Il faut donc de l'ordre de $\log_2(n)$ itérations.
 
 {% enddetails %}
 
@@ -241,7 +243,7 @@ On va analyser un algorithme permettant de rechercher des sous-mots d'[un mot d'
 <div id="algorithme-sous-mot"></div>
 
 ```pseudocode/
-algorithme sous_mot(m: str, n: str)  → bool:
+algorithme sous_mot(m: str, n: str) → bool:
     ref j ← 0
     si n.longueur > m.longueur:
         rendre Faux
@@ -255,16 +257,16 @@ algorithme sous_mot(m: str, n: str)  → bool:
     rendre Faux
 ```
 
-Notez que l'algorithme `sous_mot(m: str, n: str)  → bool`{.language-} ne plantera jamais grâce à l'utilisation de l'instruction `(j < n.longueur) ET ...`{.language-} ligne 6. En effet, si ce test est faux (donc $j \geq n.\text{\small longueur}$) le pseudocode n'évaluera jamais la partie droite de l'instruction `ET`{.language-} et rendra directement `Faux`{.language-} (une instruction `ET`{.language-} n'est vraie que si sa partie gauche et sa partie droite le sont). De là on garantit que les lectures `m[i + j]`{.language-} et `n[j]`{.language-} seront correctes puisque $m.\text{\small longueur} \geq n.\text{\small longueur}$,  $0 \leq j < n.\text{\small longueur}$ et $0 \leq i \leq  m.\text{\small longueur} - n.\text{\small longueur}$.
+Notez que l'algorithme `sous_mot(m: str, n: str) → bool`{.language-} ne plantera jamais grâce à l'utilisation de l'instruction `(j < n.longueur) ET ...`{.language-} ligne 6. En effet, si ce test est faux (donc $j \geq n.\text{\small longueur}$) le pseudo-code n'évaluera jamais la partie droite de l'instruction `ET`{.language-} et rendra directement `Faux`{.language-} (une instruction `ET`{.language-} n'est vraie que si sa partie gauche et sa partie droite le sont). De là on garantit que les lectures `m[i + j]`{.language-} et `n[j]`{.language-} seront correctes puisque $m.\text{\small longueur} \geq n.\text{\small longueur}$, $0 \leq j < n.\text{\small longueur}$ et $0 \leq i \leq m.\text{\small longueur} - n.\text{\small longueur}$.
 
 {% retenir %} 
 Le garde-fou de la ligne 6 s'appelle une **_sentinelle_**. C'est une technique utile à connaître pour simplifier le pseudo-code.
 {% endretenir %} 
 
-La remarque précédente nous assurant que le pseudo-code du programme `sous_mot(m: str, n: str)  → bool`{.language-} est correct, à vous de montrer qu'il fait bien ce qu'il est censé faire :
+La remarque précédente nous assurant que le pseudo-code du programme `sous_mot(m: str, n: str) → bool`{.language-} est correct, à vous de montrer qu'il fait bien ce qu'il est censé faire :
 
 {% exercice %}
-Montrez que l'algorithme `sous_mot(m: str, n: str)  → bool`{.language-} rend `Vrai`{.language-} si et seulement si `n`{.language-} est un sous-mot de `m`{.language-}.
+Montrez que l'algorithme `sous_mot(m: str, n: str) → bool`{.language-} rend `Vrai`{.language-} si et seulement si `n`{.language-} est un sous-mot de `m`{.language-}.
 {% endexercice %}
 {% details "corrigé" %}
 
@@ -282,7 +284,7 @@ On peut maintenant déterminer les complexités de notre algorithme.
 
 {% exercice %}
 
-- Donnez la complexité min et max de l'algorithme `sous_mot(m: str, n: str)  → bool`{.language-} à partir de paramètres que vous définirez.
+- Donnez la complexité min et max de l'algorithme `sous_mot(m: str, n: str) → bool`{.language-} à partir de paramètres que vous définirez.
 - donnez des exemples pour lesquels la complexité min et max est atteinte.
 
 {% endexercice %}
@@ -303,7 +305,7 @@ Les complexités maximale et minimale sont très différentes ! Quelle est alors
 
 {% exercice %}
 
-Montrez que la complexité en moyenne de l'algorithme `sous_mot(m: str, n: str)  → bool`{.language-} vaut :
+Montrez que la complexité en moyenne de l'algorithme `sous_mot(m: str, n: str) → bool`{.language-} vaut :
 
 <div>
 $$
@@ -326,7 +328,7 @@ De là, si $X(m, n)$ est une variable aléatoire qui rend le nombre de fois où 
 $$
 \begin{array}{lclr}
 \mathbb{E}[X] &=& \sum\limits_{j=0}^{n.\text{\small longueur}}P(X \geq j) & \text{on a } E[Y] = \sum\limits_{k\geq 1} P(Y \geq k) \text{ pour toute variable aléatoire à valeurs entières positives }Y\\
-&=&  \sum\limits_{j=0}^{n.\text{\small longueur}} p^j
+&=& \sum\limits_{j=0}^{n.\text{\small longueur}} p^j
 \end{array}
 $$
 </div>
@@ -368,7 +370,7 @@ $$
 
 {% note "**Corollaire**" %}
 
-Si $\vert \alpha \vert <1 $ alors pour tout $k$:
+Si $0 \leq \alpha < 1$ alors pour tout $k$ :
 
 <div>
 $$
@@ -383,7 +385,7 @@ Pour démontrer le résultat principal de cette partie :
 
 {% exercice %}
 
-Montrez que la complexité en moyenne de l'algorithme `sous_mot(m: str, n: str)  → bool`{.language-} vaut : $\mathcal{O}(m.\text{\small longueur})$
+Montrez que la complexité en moyenne de l'algorithme `sous_mot(m: str, n: str) → bool`{.language-} vaut : $\mathcal{O}(m.\text{\small longueur})$
 
 {% endexercice %}
 {% details "corrigé" %}
@@ -441,7 +443,7 @@ Par récurrence sur la longueur $n$ du tableau. Si $n=1$, on ne peut avoir que $
 On suppose la propriété vraie pour une longueur de $n$ et on considère un tableau de longueur $n+1$. On a alors 3 cas :
 
 - soit `inf ≥ k`{.language-} et il y a au moins $k$ éléments strictement plus petits que `T[0]`{.language-}, le $k$-ème plus petit élément de `T`{.language-} est le $k$-ème plus petit élément de `[x pour chaque x de T[1:] si x < T[0]]`{.language-} qui est trouvé par la récursion par hypothèse de récurrence,
-- soit `inf < k`{.language-} et `k-inf-1 > 0`{.language-}. `T[0]`{.language-} est alors le `inf + 1`{.language-} ème plus petit élément de $T$ et le $k$-ème plus petit élément de `T`{.language-} est le `k-inf-1`{.language-}-ème plus petit élément de `[x pour chaque x de T[1:] si x ≥ T[0]]`{.language-} qui est trouvé par la récursion par hypothèse de récurrence,
+- soit `inf < k`{.language-} et `k-inf-1 > 0`{.language-}. `T[0]`{.language-} est alors le `inf + 1`{.language-}-ème plus petit élément de $T$ et le $k$-ème plus petit élément de `T`{.language-} est le `k-inf-1`{.language-}-ème plus petit élément de `[x pour chaque x de T[1:] si x ≥ T[0]]`{.language-} qui est trouvé par la récursion par hypothèse de récurrence,
 - soit `k = inf + 1`{.language-} et `T[0]`{.language-} est le $k$-ème plus petit élément de `T`{.language-}.
 
 {% enddetails %}
@@ -543,23 +545,50 @@ Montrez que $C(n)$ est une fonction croissante.
 Vous pourrez commencer par montrer que $C(n+1, k) \geq C(n, k)$.
 {% endinfo %}
 {% details "corrigé" %}
-On a l'équation $X_k(T) = \Theta(T.\text{\small longueur}) + X_{k'}(T')$, mais on pourrait compter précisément le nombre d'opérations et avoir l'équation exacte : $X_k(T) = \alpha \cdot (T.\text{\small longueur}) + \beta + X_{k'}(T')$.
+On a l'équation $X_k(T) = \Theta(T.\text{\small longueur}) + X_{k'}(T')$, mais on pourrait compter précisément le nombre d'opérations et avoir l'équation exacte : $X_k(T) = \alpha \cdot (T.\text{\small longueur}) + \beta + X_{k'}(T')$ avec $\alpha, \beta \geq 0$ (et $X_k(T) = \alpha \cdot (T.\text{\small longueur}) + \beta$ s'il n'y a pas de récursion).
 
-De là :
+Si $T$ est une permutation aléatoire de $[1 .. n]$ et que $T[0] = i$ (ce qui arrive avec probabilité $\frac{1}{n}$) :
+
+- si $i < k$ on recommence avec les $n - i$ éléments plus grands que $i$ et $k' = k - i$,
+- si $i = k$ il n'y a pas de récursion,
+- si $i > k$ on recommence avec les $i - 1$ éléments plus petits que $i$ et $k' = k$.
+
+Dans les deux cas de récursion, le tableau $T'$ est une permutation aléatoire de ses éléments. En notant $S_n(k)$ la somme $\sum_{i = 1}^{k-1}C(n-i, k-i) + \sum_{j = k}^{n-1}C(j, k)$ (on a posé $j = i - 1$ dans la seconde somme), on obtient pour tout $1 \leq k \leq n$ :
+
+<div>
+$$
+C(n, k) = \alpha \cdot n + \beta + \frac{1}{n} \cdot S_n(k)
+$$
+</div>
+
+Montrons par récurrence forte sur $n$ que $C(n+1, k) \geq C(n, k)$ pour tout $1 \leq k \leq n$. On suppose que $C(m+1, k') \geq C(m, k')$ pour tout $m < n$ et tout $1 \leq k' \leq m$.
+
+Comparons $S_{n+1}(k) = \sum_{i = 1}^{k-1}C(n+1-i, k-i) + \sum_{j = k}^{n}C(j, k)$ et $S_n(k)$ :
+
+- par hypothèse de récurrence, $C(n+1-i, k-i) \geq C(n-i, k-i)$ pour tout $1 \leq i \leq k-1$,
+- la seconde somme de $S_{n+1}(k)$ contient tous les termes de celle de $S_n(k)$ plus le terme $C(n, k)$.
+
+On a donc $S_{n+1}(k) \geq S_n(k) + C(n, k)$. De plus, comme $\alpha, \beta \geq 0$, on a $C(n, k) \geq \frac{1}{n}\cdot S_n(k)$, c'est-à-dire $n \cdot C(n, k) \geq S_n(k)$, ce qui donne :
+
+<div>
+$$
+\frac{S_n(k) + C(n, k)}{n+1} - \frac{S_n(k)}{n} = \frac{n \cdot C(n, k) - S_n(k)}{n(n+1)} \geq 0
+$$
+</div>
+
+On en conclut :
 
 <div>
 $$
 \begin{array}{lcl}
-C(n+1, k) &=  & \alpha \cdot (n+1) + \beta + \frac{1}{n+1}(\sum_{i = 1}^{k-1}C(n-i, k-i) + \sum_{i = k+1}^{n}C(i, k))\\
-&=& \alpha \cdot (n+1) + \beta + \frac{1}{n+1}(n \cdot (C(n, k) - \alpha \cdot (n) - \beta) + C(n, k))\\
-&=& \alpha \cdot (n+1) + \beta - \frac{n}{n+1} \alpha - \frac{1}{n+1} \cdot \beta + C(n, k)\\
-&=& \alpha \cdot n - \frac{1}{n+1} \alpha + \frac{n}{n+1} \cdot \beta + C(n, k)\\
-&\geq&  C(n, k)\\
+C(n+1, k) - C(n, k) &=& \alpha + \frac{1}{n+1}\cdot S_{n+1}(k) - \frac{1}{n}\cdot S_n(k)\\
+&\geq& \alpha + \frac{S_n(k) + C(n, k)}{n+1} - \frac{S_n(k)}{n}\\
+&\geq& 0
 \end{array}
 $$
 </div>
 
-Puis comme $C(n, k)= \max_k C(n, k)$, il existe $k^\star$ tel que $C(n)= C(n, k^\star)$ ce qui permet de conclure puisque : $C(n)= C(n, k^\star) \leq C(n+1, k^\star) \leq C(n+1)$
+Puis comme $C(n) = \max_k C(n, k)$, il existe $k^\star$ tel que $C(n)= C(n, k^\star)$ ce qui permet de conclure puisque : $C(n)= C(n, k^\star) \leq C(n+1, k^\star) \leq C(n+1)$
 {% enddetails %}
 
 
@@ -599,8 +628,8 @@ Reprenons la définition de $C(n, k)$ :
 $$
 \begin{array}{lcl}
 C(n, k) &=& \mathbb{E}[X_k]\\
-&=& \Theta(n) + \frac{1}{n}(\sum_{i = 1}^{k-1}C(n-i, k-i) + \sum_{i = k+1}^{n-1}C(i, k))\\
-&\leq& \Theta(n) + \frac{1}{n}(\sum_{i = 1}^{k-1}C(n-i) + \sum_{i = k+1}^{n-1}C(i))\\
+&=& \Theta(n) + \frac{1}{n}(\sum_{i = 1}^{k-1}C(n-i, k-i) + \sum_{i = k}^{n-1}C(i, k))\\
+&\leq& \Theta(n) + \frac{1}{n}(\sum_{i = 1}^{k-1}C(n-i) + \sum_{i = k}^{n-1}C(i))\\
 &\leq& \Theta(n) + \frac{1}{n}(\sum_{i = 1}^{k-1}C(n-i) + \sum_{i = k}^{n}C(i))\\
 \end{array}
 $$
@@ -646,7 +675,7 @@ Et je vous laisse conclure ce (magnifique) exercice :
 
 
 {% exercice %}
-Déduire de la question précédente que  :
+Déduire de la question précédente que :
 
 <div>
 $$
@@ -664,7 +693,7 @@ $$
 \begin{array}{lcl}
 C(n) &\leq& \Theta(n) + C(\frac{3n}{4})\\
 &\leq& \Theta(n) + \Theta(\frac{3n}{4}) + C(n\cdot (\frac{3}{4})^2)\\
-&\leq& \Theta(n) + \dots +\Theta(n\cdot (\frac{3}{4})^i)  + \dots + \Theta(n\cdot (\frac{3}{4})^{\log_{4/3}(n)}) + C(1)\\
+&\leq& \Theta(n) + \dots +\Theta(n\cdot (\frac{3}{4})^i) + \dots + \Theta(n\cdot (\frac{3}{4})^{\log_{4/3}(n)}) + C(1)\\
 &\leq& \Theta(n\sum\limits_{i = 0}^{\log_{4/3}(n)} (3/4)^i) \\
 \end{array}
 $$

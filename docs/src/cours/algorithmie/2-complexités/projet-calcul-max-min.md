@@ -96,7 +96,7 @@ Quelle est la complexité min et max de l'algorithme `permutation`{.language-} ?
 
 - Dans le meilleur des cas, si les deux tableaux n'ont pas la même longueur, on rend `Faux` en $\mathcal{O}(1)$ opérations. Si les deux tableaux ont même longueur mais ne contiennent aucune valeur commune, on rend `Faux` le plus vite possible : l'algorithme fait une seule itération de la boucle et deux exécutions de `nombre`{.language-}. La complexité min pour des tableaux de même longueur est donc $\mathcal{O}(T1.\mbox{\small longueur} + T2.\mbox{\small longueur})$
 
-- dans le cas le pire, si $T1 = T2$, il faut exécuter l'algorithme `nombre`{.language-}, de complexité min et max égale à la taille du tableau en entrée, autant de fois qu'il y a d'éléments dans `T1`{.language-} et pour les tableaux `T1`{.language-} et `T2`{.language-}. La complexité totale est donc de : $\mathcal{O}(T1.\mbox{\small longueur} \cdot (T1.\mbox{\small longueur} + T2.\mbox{\small longueur}))$
+- Dans le cas le pire, si $T1 = T2$, il faut exécuter l'algorithme `nombre`{.language-}, de complexité min et max égale à la taille du tableau en entrée, autant de fois qu'il y a d'éléments dans `T1`{.language-} et pour les tableaux `T1`{.language-} et `T2`{.language-}. La complexité totale est donc de : $\mathcal{O}(T1.\mbox{\small longueur} \cdot (T1.\mbox{\small longueur} + T2.\mbox{\small longueur}))$
 
 {% enddetails %}
 
@@ -243,7 +243,7 @@ $M^k(91) = M^{k-1}(M(91)) = M^{k-1}(M(M(102))) = M^{k-1}(M(92)) = \dots = M^{k-1
 {% enddetails %}
 
 {% exercice %}
-En déduire que le nombre maximum d'appels à $M$ pour calculer $M(n)$ est 201.
+En déduire que, pour tout entier $n \geq 1$, le nombre maximum d'appels à $M$ pour calculer $M(n)$ est 201.
 {% endexercice %}
 {% details "corrigé" %}
 
@@ -279,5 +279,7 @@ for n in range(1, 102):
   max_compte = max(max_compte, compte[0])
 print("max =", max_compte)
 ```
+
+Attention, la borne n'est valable que pour $n \geq 1$ : plus $n$ est petit, plus il faut d'appels pour remonter jusqu'à 101 (il en faut par exemple 203 pour calculer $M(0)$).
 
 {% enddetails %}
