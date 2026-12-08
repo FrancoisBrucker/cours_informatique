@@ -256,6 +256,116 @@ $$
 
 {% enddetails %}
 
+Les équations précédentes diminuent la taille du problème d'une quantité constante ou le divisent par une constante. Lorsque l'on fait **plusieurs** appels récursifs en ne diminuant la taille que d'une constante, la complexité explose :
+
+<span id="équation-2C(n-1)"></span>
+
+{% exercice %}
+Que vaut $C(n)$ si :
+
+<div>
+$$
+\begin{cases}
+C(n) = \mathcal{O}(1) + 2\cdot C(n - 1)\\
+C(1) = \mathcal{O}(1)
+\end{cases}
+$$
+</div>
+
+{% endexercice %}
+{% details "corrigé" %}
+
+<div>
+$$
+\begin{array}{lcl}
+C(n) &=& \mathcal{O}(1) + 2\cdot C(n - 1)\\
+     &=& \mathcal{O}(1) + 2\cdot \mathcal{O}(1) + 4\cdot C(n - 2)\\
+     &=& \dots\\
+     &=& \sum\limits_{0\leq i < p} (2^i \cdot \mathcal{O}(1)) + 2^p \cdot C(n - p)\\
+     &=& \mathcal{O}(2^{p}-1) + 2^p \cdot C(n - p)\\
+\end{array}
+$$
+</div>
+
+En prenant $p = n - 1$ on obtient $C(n) = \mathcal{O}(2^{n-1} - 1) + 2^{n-1}\cdot C(1) = \mathcal{O}(2^n)$. Comme on a aussi $C(n) \geq 2^{n-1}\cdot C(1)$, on a même $C(n) = \Theta(2^n)$.
+
+C'est l'équation de complexité des [tours de Hanoï](../../2-complexités/complexité-algorithmes/#tours-Hanoï).
+
+{% enddetails %}
+
+Si le second appel récursif se fait sur un problème légèrement plus petit, la complexité reste exponentielle. On va donner une formule générale qui s'avère parfois très pratique :
+
+<span id="équation-fibonacci"></span>
+
+{% note "**Proposition**" %}
+Soient $a$ et $b$ deux réels positifs tels que $a + b > 1$. Si :
+
+<div>
+$$
+\begin{cases}
+C(n) = \mathcal{O}(1) + a\cdot C(n - 1) + b \cdot C(n - 2)\\
+C(1) = C(2) = \mathcal{O}(1)
+\end{cases}
+$$
+</div>
+
+Alors $C(n) = \Theta(\varphi^n)$ avec $\varphi$ la plus grande racine du polynôme $P(x) = x^2 - ax -b$
+{% endnote %}
+{% details "preuve", "open" %}
+
+Commençons par supprimer le $\mathcal{O}(1)$ de nos équation pour se ramener à un cas bien défini. Notons $c > 0$ la constante du $\mathcal{O}(1)$ de la formule de récurrence. On a alors $C(n) = c + a\cdot C(n - 1) + b\cdot C(n - 2)$ pour $n > 2$. On pose alors $\gamma = \frac{c}{a + b - 1}$ ($\gamma  > 0$ car $a + b \geq 2$) et $D(n) = C(n) + \gamma$, ce qui donne pour $n > 2$ :
+
+<div>
+$$
+\begin{array}{lcl}
+D(n) &=& c + a\cdot (D(n - 1) - \gamma) + b\cdot (D(n - 2) - \gamma) + \gamma\\
+     &=& a\cdot D(n - 1) + b\cdot D(n - 2) + c - \gamma\cdot (a + b - 1)\\
+     &=& a\cdot D(n - 1) + b\cdot D(n - 2)
+\end{array}
+$$
+</div>
+
+On va montrer l'encadrement suivant par récurrence :
+
+<div>
+$$
+\min(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^n \leq D(n) \leq \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^n
+$$
+</div>
+
+C'est vrai pour $n = 1$ et $n = 2$ car $\varphi > 1$ ($P(x)$ est croissant pour $x\geq 0$ et comme $P(1) = 1 - a - b < 0$ sa plus grande racine $\varphi$ est donc strictement plus grande)
+
+On suppose l'encadrement vrai pour $n - 1$ et $n - 2$. Pour $n$, comme $a$ et $b$ sont positifs :
+
+<div>
+$$
+\begin{array}{lclr}
+D(n) &=& a\cdot D(n - 1) + b\cdot D(n - 2)\\
+& \leq& \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot (a\cdot\varphi^{n-1} + b\cdot\varphi^{n-2})\\
+&& \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^{n-2}\cdot(a\cdot\varphi + b)\\
+&& \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^{n-2}\cdot\varphi^2&\text{comme }P(\varphi) = 0\text{ on a } \varphi^2 = a\cdot\varphi + b\\
+&& M\cdot\varphi^n
+\end{array}
+$$
+</div>
+
+On procède de même pour montrer que $D(n) \geq \min(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^n$.
+
+Cet encadrement montre que $D(n) = \Theta(\varphi^n)$ et on conclut en remarquant que $C(n) = \Theta(D(n))$.
+
+{% enddetails %}
+
+On retrouve :
+
+- pour $a = 2$ et $b = 0$ : $\varphi = 2$, c'est [l'équation précédente](./#équation-2C(n-1)) (tours de Hanoï),
+- pour $a = b = 1$ : $\varphi = \frac{1+\sqrt{5}}{2}$ [le nombre d'or](https://fr.wikipedia.org/wiki/Nombre_d%27or), c'est la complexité de [l'algorithme récursif naïf de Fibonacci](../algorithmes-classiques/#algorithme-fibonacci-rec).
+
+
+
+{% info %}
+L'hypothèse $a + b \geq 2$ est nécessaire : si $a + b = 1$ on a $\varphi = 1$ alors que $C(n) = \Theta(n)$ (par exemple $C(n) = \mathcal{O}(1) + C(n - 1)$ du premier exercice).
+{% endinfo %}
+
 Terminons cette partie avec un piège classique dans lequel tombent (pratiquement tous) les débutants :
 
 {% exercice %}
@@ -317,7 +427,7 @@ $$
 
 L'équation de droite a été résolue précédemment et donne $C(n) = \mathcal{O}(n)$. L'équation de gauche se résout de la même manière en prenant $p = \log_4(n)$ : on obtient $\Theta(2^{\log_4(n)}) = \Theta(\sqrt{n})$. On a donc bien l'encadrement demandé.
 
-{% enddetails %}
-{% info %}
+
 En cherchant une solution de la forme $C(n) = \Theta(n^\alpha)$, comme $C(n) = \mathcal{O}(1) + C(\frac{n}{2}) + C(\frac{n}{4})$, on doit avoir $n^\alpha = (\frac{n}{2})^\alpha + (\frac{n}{4})^\alpha$. Donc $\alpha$ doit vérifier $\frac{1}{2^\alpha} + \frac{1}{4^\alpha} = 1$, ce qui implique que $2^{-\alpha}$ doit être une racine de $P(x) = x^2 + x -1$. On en conclut que $2^{-\alpha} = \frac{\sqrt{5}-1}{2}$ (seule racine positive). Or $\frac{\sqrt{5}-1}{2} = \frac{1}{\varphi}$ avec $\varphi = \frac{1+\sqrt{5}}{2}$ [le nombre d'or](https://fr.wikipedia.org/wiki/Nombre_d%27or). On a donc $2^\alpha = \varphi$ et la complexité $C(n)$ est en $\Theta(n^{\log_2(\varphi)})$, soit environ $\Theta(n^{0.69})$.
-{% endinfo %}
+
+{% enddetails %}

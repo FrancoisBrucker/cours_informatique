@@ -17,7 +17,7 @@ Cette série d'exercices va vous montrer les plus classiques (on en a d'ailleurs
 [Séries](https://fr.wikipedia.org/wiki/S%C3%A9rie_(math%C3%A9matiques))
 {% endlien %}
 
-## Séries des premiers entiers
+## <span id="séries-des-premiers-entiers"></span>Séries des premiers entiers
 
 Classiques et se démontrent aisément par récurrence (mais faites tout de même les calculs pour vous en rendre compte). Montrez que :
 
@@ -47,6 +47,8 @@ $$
 Et pour finir :
 
 {% exercice %}
+Montrez que pour tout entier $k$ :
+
 <div>
 $$
 \sum_{i=0}^{n}i^k = \Theta(n^{k+1})
@@ -353,15 +355,121 @@ $$
 
 {% endnote %}
 
+## <span id="comparaison-intégrale"></span>Comparaison série-intégrale
+
+Lorsque le terme général d'une somme est une fonction monotone de l'indice, on peut encadrer la somme par des intégrales. C'est une technique très efficace pour obtenir rapidement des ordres de grandeur en $\Theta$.
+
+{% note "**Proposition**" %}
+Soient $m \leq n$ deux entiers et $f$ une fonction continue.
+
+Si $f$ est **croissante** sur $[m-1, n+1]$ :
+
+<div>
+$$
+\int_{m-1}^{n}f(x)dx \leq \sum_{i=m}^{n}f(i) \leq \int_{m}^{n+1}f(x)dx
+$$
+</div>
+
+Si $f$ est **décroissante** sur $[m-1, n+1]$ :
+
+<div>
+$$
+\int_{m}^{n+1}f(x)dx \leq \sum_{i=m}^{n}f(i) \leq \int_{m-1}^{n}f(x)dx
+$$
+</div>
+
+{% endnote %}
+{% details "preuve", "open" %}
+
+Supposons $f$ croissante. Pour tout entier $i$ de $[m, n]$ :
+
+- pour $x \in [i-1, i]$ on a $f(x) \leq f(i)$ donc $\int_{i-1}^{i}f(x)dx \leq f(i)$
+- pour $x \in [i, i+1]$ on a $f(i) \leq f(x)$ donc $f(i) \leq \int_{i}^{i+1}f(x)dx$
+
+On obtient l'encadrement demandé en sommant ces inégalités pour $i$ allant de $m$ à $n$ (relation de Chasles).
+
+Le cas décroissant se démontre de la même manière, les inégalités étant inversées.
+
+{% enddetails %}
+
+{% info %}
+Géométriquement, $f(i)$ est l'aire d'un rectangle de largeur 1 et de hauteur $f(i)$. Pour une fonction croissante, le rectangle posé sur $[i-1, i]$ est au-dessus de la courbe et celui posé sur $[i, i+1]$ est en dessous.
+{% endinfo %}
+
+Commençons par utiliser cette propriété pour retrouver un résultat déjà obtenu :
+
+
+{% exercice %}
+Utiliser la comparaisons série-intégrale pour montrer que pour tout réel $k \geq 0$ :
+
+<div>
+$$
+\sum_{i=1}^{n}i^k = \Theta(n^{k+1})
+$$
+</div>
+
+{% endexercice %}
+{% info %}
+Ce qui généralise [le résultat obtenu pour $k$ entier](./#séries-des-premiers-entiers).
+{% endinfo %}
+{% details "corrigé" %}
+
+La fonction $x \mapsto x^k$ est monotone sur $[0, +\infty[$. Avec $m = 1$ on obtient :
+
+<div>
+$$
+\frac{n^{k+1}}{k+1} = \int_{0}^{n}x^kdx \leq \sum_{i=1}^{n}i^k \leq \int_{1}^{n+1}x^kdx \leq \frac{(n+1)^{k+1}}{k+1} \leq \frac{2^{k+1}}{k+1}n^{k+1}
+$$
+</div>
+
+{% enddetails %}
+
+Puis un équivalent qui va se trouver parfois utile :
+
+<span id="ln-factorielle"></span>
+
+{% exercice %}
+Montrez que :
+
+<div>
+$$
+n\ln(n) - n + 1  \leq \ln(n!) \leq (n+1)\ln(n+1) - n
+$$
+</div>
+
+{% endexercice %}
+{% details "corrigé" %}
+
+On a $\ln(n!) = \sum_{i=1}^{n}\ln(i)$ et la fonction $\ln$ est croissante sur $[1, +\infty[$ et $\ln(1) = 0$. Avec $m = 2$, et en utilisant le fait qu'une primitive de $\ln$ est $x\ln(x) - x$, on obtient :
+
+<div>
+$$
+n\ln(n) - n + 1 = \int_{1}^{n}\ln(x)dx \leq \sum_{i=2}^{n}\ln(i) \leq \int_{2}^{n+1}\ln(x)dx \leq (n+1)\ln(n+1) - n
+$$
+</div>
+
+{% enddetails %}
+{% info %}
+
+En passant à l'exponentielle, l'encadrement précédent donne aussi $e\cdot(\frac{n}{e})^n \leq n! \leq \frac{(n+1)^{n+1}}{e^n}$.
+{% endinfo %}
+{% exercice %}
+Déduire de l'exercice précédent que :
+
+<div>
+$$
+\ln(n!)  = \Theta(n\ln(n))
+$$
+</div>
+
+{% endexercice %}
+{% details "corrigé" %}
+
+Les deux bornes sont équivalentes à $n\ln(n)$, donc $\ln(n!) = \Theta(n\ln(n))$.
+
+{% enddetails %}
+
 ## <span id="problème-Bâle"></span>Problème de Bâle
-
-<!-- 
-
-> TBD <https://www.youtube.com/watch?v=CC2DG391HmA> en Anglais avec une façon rigolote de dire Bernouilli, mais c'est bien fait.
-
-> TBD une démonstration <https://www.youtube.com/watch?v=JZiDuryIMQE>
- -->
-
 
 {% lien %}
 [Problème de Bâle](https://fr.wikipedia.org/wiki/Probl%C3%A8me_de_B%C3%A2le)

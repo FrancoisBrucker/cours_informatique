@@ -178,6 +178,7 @@ En utilisant la propriété [du nombre de cas à distinguer](../../définitions/
 Une borne minimum de la complexité du problème du tri d'un tableau à $n$ éléments est $\Omega(\ln(n!))$.
 {% endnote %}
 
+> TBD rappeler l'intermède I
 Pour expliciter ce qu'est $\ln(n!)$, utilisons la propriété suivante :
 
 {% note "**Proposition**" %}
