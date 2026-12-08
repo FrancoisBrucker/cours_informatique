@@ -128,7 +128,6 @@ Programme :
     dire à voix haute : "BOUM."
     rendre 0</code></pre>
 <p>Alors que celui-ci ne s'arrête jamais :</p>
-<div id="syracuse"></div>
 <pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : vérité
 Entrée :
     n : un entier strictement positif
@@ -136,6 +135,7 @@ Programme :
     tant que n est strictement plus grand que 0:
         dire à voix haute : "L'informatique c'est magnifique !"</code></pre>
 <p>Mais si on prend le programme suivant qui implémente <a href="https://fr.wikipedia.org/wiki/Conjecture_de_Syracuse">la célèbre conjecture de Syracuse</a>, on ne sait pas vraiment (on n'a pas de démonstration) s'il s'arrête tout le temps :</p>
+<div id="syracuse"></div>
 <pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : syracuse
 Entrée :
     n : un entier strictement positif
@@ -164,7 +164,7 @@ Programme :
   <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Testez le programme suivant écrit en python pour quelques entrées. Vous verrez que très rapidement $n$ va être égal à 1.</p>
+<p>Testez le programme suivant écrit en python pour quelques entrées. Vous verrez que très rapidement $x$ va être égal à 1.</p>
 <pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">syracuse</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span><span class="token punctuation">:</span>
     <span class="token keyword">while</span> x <span class="token operator">!=</span> <span class="token number">1</span><span class="token punctuation">:</span>
         <span class="token keyword">print</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span>
@@ -282,8 +282,8 @@ Programme :
 <ul>
 <li>l'ensemble des algorithmes calculant le double d'un entier passé en paramètre est une propriété :
 <ul>
-<li>il existe des algorithmes permettant de le faire (on peut utiliser <a href="https://fr.wikipedia.org/wiki/Technique_de_l%27addition">l'algorithme de l'addition posée</a> des cours de primaire en additionnant deux fois le même nombre)</li>
-<li>il existe des algorithmes qui ne calculent pas le double de leur entrée (on peut utiliser <a href="https://fr.wikipedia.org/wiki/Algorithme_de_multiplication_d%27entiers">un de ces algorithmes</a> avec 2 et le nombre comme paramètres)</li>
+<li>il existe des algorithmes permettant de le faire (on peut utiliser <a href="https://fr.wikipedia.org/wiki/Technique_de_l%27addition">l'algorithme de l'addition posée</a> des cours de primaire en additionnant deux fois le même nombre, ou <a href="https://fr.wikipedia.org/wiki/Algorithme_de_multiplication_d%27entiers">un de ces algorithmes</a> avec 2 et le nombre comme paramètres)</li>
+<li>il existe des algorithmes qui ne calculent pas le double de leur entrée (l'algorithme constant rendant 0 par exemple)</li>
 </ul>
 </li>
 <li>l'ensemble des algorithmes de valeurs de retour bornées par $K$ est une propriété :

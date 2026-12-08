@@ -106,12 +106,12 @@
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>Définition</strong></div>
 <div class="pl-8 mr-8">
-<p>La <strong><em>Un problème algorithmique</em></strong> possède :</p>
+<p>Un <strong><em>problème algorithmique</em></strong> possède :</p>
 <ul>
 <li>un nom,</li>
 <li>des paramètres d'entrée,</li>
 <li>une sortie qui doit vérifier des conditions que l'on explicite,</li>
-<li>un algorithme dont les entrée et la sortie satisfont le problème.</li>
+<li>un algorithme dont les entrées et la sortie satisfont le problème.</li>
 </ul>
 </div>
 </div>
@@ -130,7 +130,7 @@
 <li>un tableau d'entiers $T$</li>
 </ul>
 </li>
-<li><strong>Sortie</strong> : la valeur valant $\max(\{T[i] \mid 0\leq i &lt; T.\text{\small longueur}\})$ ?</li>
+<li><strong>Sortie</strong> : la valeur valant $\max(\{T[i] \mid 0\leq i &lt; T.\text{\small longueur}\})$</li>
 </ul>
 </div>
 </div>
@@ -142,7 +142,7 @@
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>Définition</strong></div>
 <div class="pl-8 mr-8">
-<p>La <strong><em>Un problème de décision</em></strong> est un problème algorithmique dont la sortie est un booléen. Plutôt qu'une sortie, on parle pour ces problèmes de <strong><em>question</em></strong>.</p>
+<p>Un <strong><em>problème de décision</em></strong> est un problème algorithmique dont la sortie est un booléen. Plutôt qu'une sortie, on parle pour ces problèmes de <strong><em>question</em></strong>.</p>
 </div>
 </div>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
@@ -150,7 +150,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p><a href="https://fr.wikipedia.org/wiki/Probl%C3%A8me_de_d%C3%A9cision">Les problèmes de décision</a> sont très important en informatique théorique. On le verra (bien) plus tard.</p>
+<p><a href="https://fr.wikipedia.org/wiki/Probl%C3%A8me_de_d%C3%A9cision">Les problèmes de décision</a> sont très importants en informatique théorique. On le verra (bien) plus tard.</p>
 </div>
 </div>
 <p>Par exemple :</p>
@@ -174,7 +174,7 @@
 </ul>
 </div>
 </div>
-<p>Un même problème peut cependant avoir plusieurs algorithmes solutions, certains étant meilleurs que d'autres. On peut alors se poser la question de la complexité d'un problème algorithmique. C'est à dire :</p>
+<p>Un même problème peut cependant avoir plusieurs algorithmes solutions, certains étant meilleurs que d'autres. On peut alors se poser la question de la complexité d'un problème algorithmique. C'est-à-dire :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -187,12 +187,12 @@
 <p>Cette complexité existe toujours car :</p>
 <ol>
 <li>le problème étant algorithmique il admet au moins un algorithme pour le résoudre.</li>
-<li>Les algorithmes résolvant le problème peuvent être classées selon leurs complexités et admettent donc un minimum.</li>
+<li>Les algorithmes résolvant le problème peuvent être classés selon leurs complexités et admettent donc un minimum.</li>
 </ol>
 <p>Elle peut cependant être difficile à trouver car il faut pouvoir raisonner sans avoir tous les algorithmes (une infinité) à sa disposition. Mais :</p>
 <ul>
 <li>si l'on possède déjà un algorithme pour résoudre le problème, sa complexité est <strong>une borne maximale</strong> de la complexité du problème qu'il résout</li>
-<li>il est facile de se donner <strong>une borne minimale</strong> de la complexité du problème (même si l'on ne sait pas s'il existe un algorithme pour le résoudre) qui est la taille de la sortie de l'algorithme. On a lors l'encadrement :</li>
+<li>il est facile de se donner <strong>une borne minimale</strong> de la complexité du problème (même si l'on ne sait pas s'il existe un algorithme pour le résoudre) qui est la taille de la sortie de l'algorithme. On a alors l'encadrement :</li>
 </ul>
 <div>
 $$
@@ -219,12 +219,12 @@ $$</p>
 <p>on aura trouvé la complexité du problème : $\Theta(\text{complexité de l'algorithme A le résolvant})$.</p>
 </div>
 </div>
-<p>Nous illustrerons ici cette problématique avec deux exemples qui nous permettrons de voir plusieurs techniques de calcul de la complexité d'un problème algorithmique.</p>
+<p>Nous illustrerons ici cette problématique avec deux exemples qui nous permettront de voir plusieurs techniques de calcul de la complexité d'un problème algorithmique.</p>
 <h2 id="complexite-du-probleme-max"><span id="max"></span> Complexité du problème max</h2>
 <p>Ce qu'on peut déjà dire de notre problème :</p>
 <ul>
-<li>une <strong>borne minimale</strong> : $\mathcal{O}(1)$ puisque la taille la sortie est un entier</li>
-<li>une <strong>borne maximale</strong> : $\mathcal{O}(n)$ où $n$ est la longueur du tableau puisque l'algorithme ci-dessous (dont on <a href="../../2-complexit%C3%A9s/complexit%C3%A9-moyenne/#max-tableau">on a déjà calculé la complexité</a>) résout le problème</li>
+<li>une <strong>borne minimale</strong> : $\Omega(1)$ puisque la taille de la sortie est un entier</li>
+<li>une <strong>borne maximale</strong> : $\mathcal{O}(n)$ où $n$ est la longueur du tableau puisque l'algorithme ci-dessous (dont <a href="../../2-complexit%C3%A9s/complexit%C3%A9-moyenne/#max-tableau">on a déjà calculé la complexité</a>) résout le problème</li>
 </ul>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">maximum</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">m</span></span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span>
@@ -232,8 +232,8 @@ $$</p>
         <span class="token keyword">si</span> <span class="token variable parameter">m</span> <span class="token operator">&lt;</span> <span class="token variable parameter">x</span><span class="token punctuation">:</span>
             <span class="token variable parameter">m</span> <span class="token operator">←</span> <span class="token variable parameter">x</span>
     <span class="token keyword">rendre</span> <span class="token variable parameter">m</span></code></pre>
-<p>Notre borne minimale de $\mathcal{O}(1)$ semble irréaliste. Supposons en effet qu'il existe un algorithme $A$ qui résout le problème de recherche pour tous les tableaux de longueur $n$ en prenant strictement moins de $n$ instructions : l'algorithme $A$ n'a pas besoin de regarder toutes les cases du tableau de longueur $n$ en entrée pour répondre.</p>
-<p>Soit alors un tableau $T$ de longueur $n$ dont le max est <code class="language-">m</code>. Notre algorithme va rendre $m$ en strictement moins de $n$ instructions. Ceci signifie qu'il existe une case du tableau, disons $T[i^\star]$, que l'algorithme n'a jamais regardé lors de son exécution : il ne sait pas ce que contient cette case.</p>
+<p>Notre borne minimale de $\Omega(1)$ semble irréaliste. Supposons en effet qu'il existe un algorithme $A$ qui résout le problème max pour tous les tableaux de longueur $n$ en prenant strictement moins de $n$ instructions : l'algorithme $A$ n'a pas besoin de regarder toutes les cases du tableau de longueur $n$ en entrée pour répondre.</p>
+<p>Soit alors un tableau $T$ de longueur $n$ dont le max est <code class="language-">m</code>. Notre algorithme va rendre $m$ en strictement moins de $n$ instructions. Ceci signifie qu'il existe une case du tableau, disons $T[i^\star]$, que l'algorithme n'a jamais regardée lors de son exécution : il ne sait pas ce que contient cette case.</p>
 <p>On crée alors un tableau $T'$ de $n$ cases tel que :</p>
 <ul>
 <li>$T'[i] = T[i]$ si $i \neq i^\star$</li>
@@ -241,10 +241,10 @@ $$</p>
 </ul>
 <p>Comme $T$ et $T'$ sont identiques sauf pour la case d'indice $i^\star$,
 si l'algorithme ne regarde pas la case $T[i^\star]$ lors de son exécution pour $T$, il ne regardera pas non plus la case $T'[i^\star]$ lors de son exécution pour $T'$. Il ne pourra donc répondre que la même chose pour $T$ et $T'$, ce qui est impossible puisque la réponse est $m$ pour $T$ et $m+1$ pour $T'$.</p>
-<p>Notre hypothèse était fausse : un algorithme qui résout le problème max doit accéder au moins une fois à toutes les cases du tableau passé en entrée. Tout algorithme résolvant le problème max doit au moins être de complexité $\mathcal{O}(n)$. On peut donc une nouvelle borne minimale pour notre problème : $\Omega(n)$.</p>
+<p>Notre hypothèse était fausse : un algorithme qui résout le problème max doit accéder au moins une fois à toutes les cases du tableau passé en entrée. Tout algorithme résolvant le problème max doit donc être de complexité $\Omega(n)$. On a ainsi une nouvelle borne minimale pour notre problème : $\Omega(n)$.</p>
 <p>Au final on a :</p>
 <ul>
-<li>une borne minimale de la complexité de la recherche de $\Omega(n)$</li>
+<li>une borne minimale de la complexité du problème max de $\Omega(n)$</li>
 <li>un algorithme qui résout le problème en $\mathcal{O}(n)$</li>
 </ul>
 <p>Donc :</p>
@@ -272,8 +272,8 @@ si l'algorithme ne regarde pas la case $T[i^\star]$ lors de son exécution pour 
 <h2 id="complexites-des-problemes-recherche-et-recherche-ordonnee"><span id="recherche"></span> Complexités des problèmes recherche et recherche ordonnée</h2>
 <p>Ce qu'on peut déjà dire de notre problème :</p>
 <ul>
-<li>une <strong>borne minimale</strong> : $\mathcal{O}(1)$ puisque la taille la sortie est un booléen</li>
-<li>une <strong>borne maximale</strong> : $\mathcal{O}(n)$ où $n$ est la longueur du tableau puisque l'algorithme ci-dessous (dont on <a href="../../2-complexit%C3%A9s/complexit%C3%A9-moyenne/#exemple-recherche">on a déjà calculé la complexité</a>) résout le problème</li>
+<li>une <strong>borne minimale</strong> : $\Omega(1)$ puisque la taille de la sortie est un booléen</li>
+<li>une <strong>borne maximale</strong> : $\mathcal{O}(n)$ où $n$ est la longueur du tableau puisque l'algorithme ci-dessous (dont <a href="../../2-complexit%C3%A9s/complexit%C3%A9-moyenne/#exemple-recherche">on a déjà calculé la complexité</a>) résout le problème</li>
 </ul>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">recherche</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span></span>
 <span class="highlight-line">    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">e</span> <span class="token mot-boucle keyword">de</span></span> <span class="token variable parameter">T</span><span class="token punctuation">:</span></span>
@@ -319,7 +319,7 @@ si l'algorithme ne regarde pas la case $T[i^\star]$ lors de son exécution pour 
 <li>$T'[i^\star] = x$</li>
 </ul>
 </li>
-<li>Comme  $T'$ et  $T'$ ne diffèrent que d'une case que l'algorithme hypothétique n'a pas examiné, il va donner la même réponse pour les entrées $(T, x)$ et $(T', x)$ ce qui est impossible.</li>
+<li>Comme  $T$ et  $T'$ ne diffèrent que d'une case que l'algorithme hypothétique n'a pas examinée, il va donner la même réponse pour les entrées $(T, x)$ et $(T', x)$ ce qui est impossible.</li>
 <li>on arrive à une contradiction : l'algorithme hypothétique n'existe pas et tout algorithme résolvant recherche est en $\Omega(n)$.</li>
 </ol>
 </div>
@@ -330,10 +330,10 @@ si l'algorithme ne regarde pas la case $T[i^\star]$ lors de son exécution pour 
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Ca ne veut pas dire qu'il n'existe pas des instances où l'algorithme va plus vite (si valeur est le 1er élément du tableau par exemple), mais que pour toute longueur $n$ du tableau, il existe des tableaux pour lesquels on est obligé de vérifier toutes les cases (si valeur n'est pas dans tableau).</p>
+<p>Ça ne veut pas dire qu'il n'existe pas des instances où l'algorithme va plus vite (si la valeur est le 1er élément du tableau par exemple), mais que pour toute longueur $n$ du tableau, il existe des tableaux pour lesquels on est obligé de vérifier toutes les cases (si la valeur n'est pas dans le tableau).</p>
 </div>
 </div>
-<p>On va s'intéresser maintenant à un cas particulier de problème recherche, celui où le tableau en entrée est tré par ordre croissant :</p>
+<p>On va s'intéresser maintenant à un cas particulier de problème recherche, celui où le tableau en entrée est trié par ordre croissant :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -353,7 +353,7 @@ si l'algorithme ne regarde pas la case $T[i^\star]$ lors de son exécution pour 
 </ul>
 </div>
 </div>
-<p>Le problème <em>&quot;recherche ordonnée&quot;</em> est un sous problème de <em>&quot;recherche&quot;</em>, on a donc une borne maximale de $\mathcal{O}(n)$ (où $n$ est la longueur du tableau) pour le résoudre puisqu'il suffit d'utiliser l'algorithme <code class="language-">recherche(T)</code>.</p>
+<p>Le problème <em>&quot;recherche ordonnée&quot;</em> est un sous-problème de <em>&quot;recherche&quot;</em>, on a donc une borne maximale de $\mathcal{O}(n)$ (où $n$ est la longueur du tableau) pour le résoudre puisqu'il suffit d'utiliser l'algorithme <code class="language-">recherche(T)</code>.</p>
 <p>On a cependant vu un algorithme permettant d'aller plus vite dans ce cas : <a href="../../2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#dichotomie">la recherche dichotomique</a>. Rappelons cet algorithme :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">recherche_dichotomique</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span>
   <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">a</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span></span> <span class="token operator">←</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span>
@@ -377,18 +377,18 @@ si l'algorithme ne regarde pas la case $T[i^\star]$ lors de son exécution pour 
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Remarquez bien que la preuve que l'on a donné pour la complexité de <em>&quot;recherche&quot;</em> ne fonctionne pas dans le cas de &quot;recherche ordonnée&quot;. On ne peut pas fabriquer comme précédemment de tableau $T'$ car les valeurs doivent être ordonnées.</p>
+<p>Remarquez bien que la preuve que l'on a donnée pour la complexité de <em>&quot;recherche&quot;</em> ne fonctionne pas dans le cas de &quot;recherche ordonnée&quot;. On ne peut pas fabriquer comme précédemment de tableau $T'$ car les valeurs doivent être ordonnées.</p>
 </div>
 </div>
 <p>Commençons par remarquer que <code class="language-">x</code> peut se trouver à chaque position du tableau de longueur $n$. Tout algorithme qui résout &quot;recherche ordonnée&quot; doit ainsi réussir à distinguer parmi $n + 1$ cas :</p>
 <ul>
-<li>soit <code class="language-">x</code> n'est pas dans tableau</li>
+<li>soit <code class="language-">x</code> n'est pas dans le tableau</li>
 <li>soit <code class="language-">x</code> est à l'indice 0 du tableau</li>
 <li>soit <code class="language-">x</code> est à l'indice 1 du tableau</li>
 <li>...</li>
 <li>soit <code class="language-">x</code> est à l'indice $n-1$ du tableau</li>
 </ul>
-<p>En algorithmie, distinguer parmi plusieurs cas se fait par des tests (on utilise l'instruction <code class="language-">si (expression) alors: ...</code>). De là :</p>
+<p>En algorithmie, distinguer parmi plusieurs cas se fait par des tests (on utilise l'instruction <code class="language-">si &lt;expression&gt;: ...</code>). De là :</p>
 <p><span id="n-test-2n"></span></p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -427,7 +427,7 @@ si l'algorithme ne regarde pas la case $T[i^\star]$ lors de son exécution pour 
 </li>
 <li>s'il y a 2 tests, un algorithme peut distinguer au plus $2 \cdot 2 = 4$ cas :
 <ul>
-<li>1 cas si les deux tests sont vrai</li>
+<li>1 cas si les deux tests sont vrais</li>
 <li>1 cas si le premier test est vrai et le second test faux</li>
 <li>1 cas si le premier test est faux et le second test vrai</li>
 <li>1 cas si les deux tests sont faux</li>
@@ -435,8 +435,8 @@ si l'algorithme ne regarde pas la case $T[i^\star]$ lors de son exécution pour 
 </li>
 <li>s'il y a 3 tests, un algorithme peut distinguer au plus $2 \cdot 2 \cdot 2 = 2^3 = 8$ cas :
 <ul>
-<li>1 cas si les trois tests sont vrai</li>
-<li>1 cas si les deux premiers tests sont vrai et le troisième test faux</li>
+<li>1 cas si les trois tests sont vrais</li>
+<li>1 cas si les deux premiers tests sont vrais et le troisième test faux</li>
 <li>...</li>
 <li>1 cas si les trois tests sont faux</li>
 </ul>
@@ -448,9 +448,9 @@ si l'algorithme ne regarde pas la case $T[i^\star]$ lors de son exécution pour 
 </details>     
 </div>
 <p>Comme dans le cas de la recherche il y a $n+1$ cas au moins à traiter, notre algorithme sera de complexité $\Omega(\ln(n + 1)) = \Omega(\ln(n))$ opérations.</p>
-<p>Au final, le problème de la <em>&quot;recherche ordonnée&quot;</em> pour un tableau à $n$ éléments  est de complexité $\mathcal{O}(\ln(n))$ :</p>
+<p>Au final, le problème de la <em>&quot;recherche ordonnée&quot;</em> pour un tableau à $n$ éléments  est de complexité $\Theta(\ln(n))$ :</p>
 <ul>
-<li>une borne minimale de complexité égal à $\Omega(\ln(n))$</li>
+<li>une borne minimale de complexité égale à $\Omega(\ln(n))$</li>
 <li>la complexité de l'algorithme <code class="language-">recherche_dichotomique</code> est en $\mathcal{O}(\ln(n))$</li>
 </ul>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">

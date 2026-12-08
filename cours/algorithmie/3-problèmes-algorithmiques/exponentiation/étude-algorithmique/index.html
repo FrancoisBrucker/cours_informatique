@@ -122,7 +122,7 @@ $$
     <span class="token keyword">si</span> <span class="token variable parameter">n</span> <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">:</span>
         <span class="token keyword">rendre</span> <span class="token variable parameter">x</span>
     <span class="token keyword">rendre</span> <span class="token variable parameter">x</span> <span class="token operator">*</span> puissance<span class="token punctuation">(</span><span class="token variable parameter">x</span><span class="token punctuation">,</span> <span class="token variable parameter">n</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span></code></pre>
-<p>Pour cette étude, nous allons uniquement utiliser des algorithmes itératifs. Commençons donc par transformer l'algorithme récursif en un algorithme itératif. Pour cela utilisons <a href="../../../1-algorithme/pseudo-code/r%C3%A9cursifs-it%C3%A9ratifs/#r%C3%A9cursion-terminale">la récursion terminale</a>. Commençons par l'écrire (comme on l'a fait pour la factorielle) sous la forme d'un algorithme récursif terminal, à l'aide d'un accumulateur (la paramètre <code class="language-">r</code>) :</p>
+<p>Pour cette étude, nous allons uniquement utiliser des algorithmes itératifs. Commençons donc par transformer l'algorithme récursif en un algorithme itératif. Pour cela utilisons <a href="../../../1-algorithme/pseudo-code/r%C3%A9cursifs-it%C3%A9ratifs/#r%C3%A9cursion-terminale">la récursion terminale</a>. Commençons par l'écrire (comme on l'a fait pour la factorielle) sous la forme d'un algorithme récursif terminal, à l'aide d'un accumulateur (le paramètre <code class="language-">r</code>) :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">fonction</span> <span class="token function">puissance_terminale</span><span class="token punctuation">(</span><span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">,</span> <span class="token parameter variable">n</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">,</span> <span class="token parameter variable">r</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
     <span class="token keyword">si</span> <span class="token variable parameter">n</span> <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">:</span>
         <span class="token keyword">rendre</span> <span class="token variable parameter">r</span>
@@ -162,7 +162,7 @@ $$
 </div>
 </details>     
 </div>
-<p>Ce permet d'écrire la version itérative par un simple jeu de réécriture :</p>
+<p>Cela permet d'écrire la version itérative par un simple jeu de réécriture :</p>
 <p><span id="algorithme-puissance-naif"></span></p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">puissance</span><span class="token punctuation">(</span><span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">,</span> <span class="token parameter variable">n</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span></span>
 <span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">r</span></span> <span class="token operator">←</span> <span class="token variable parameter">x</span></span>
@@ -173,11 +173,11 @@ $$
 <p>Comme l'algorithme est issu d'une réécriture d'un algorithme récursif correct, il l'est forcément. Il ne nous reste donc plus qu'à calculer sa complexité.</p>
 <p>Ligne à ligne :</p>
 <ol>
-<li>une création et une affection : $\mathcal{O}(1)$</li>
-<li>une soustraction et une affection : $\mathcal{O}(1)$</li>
-<li>une boucle de $\mathcal{O}(n)$ itération (<code class="language-">c</code> vaut initialement <code class="language-">n</code> et est décrémentée de $1$ à chaque itération)</li>
-<li>une multiplication et une affection : $\mathcal{O}(1)$</li>
-<li>une soustraction et une affection : $\mathcal{O}(1)$</li>
+<li>affectation des paramètres : $\mathcal{O}(1)$</li>
+<li>une création et une affectation : $\mathcal{O}(1)$</li>
+<li>une boucle de $\mathcal{O}(n)$ itérations (<code class="language-">n</code> est décrémenté de $1$ à chaque itération jusqu'à valoir 1)</li>
+<li>une multiplication et une affectation : $\mathcal{O}(1)$</li>
+<li>une soustraction et une affectation : $\mathcal{O}(1)$</li>
 <li>retour de la fonction : $\mathcal{O}(1)$</li>
 </ol>
 <p>Ce qui donne une complexité de :</p>
@@ -191,9 +191,9 @@ C & = & \mathcal{O}(1) + \\
 & & \mathcal{O}(1)) + \\
 & & \mathcal{O}(1)\\
 & = & 2 \cdot \mathcal{O}(1) + \mathcal{O}(n) \cdot (2 \cdot \mathcal{O}(1)) + \mathcal{O}(1)\\
-&=& 3 \cdot \mathcal{O}(1) + 2 \cdot \mathcal{O}\mbox(1) \cdot \mathcal{O}\mbox(n)\\
-&=& \mathcal{O}(3 \cdot 1) + \mathcal{O}\mbox(2\cdot 1 \cdot n)\\
-&=& \mathcal{O}(3) + \mathcal{O}\mbox(2n)\\
+&=& 3 \cdot \mathcal{O}(1) + 2 \cdot \mathcal{O}(1) \cdot \mathcal{O}(n)\\
+&=& \mathcal{O}(3 \cdot 1) + \mathcal{O}(2\cdot 1 \cdot n)\\
+&=& \mathcal{O}(3) + \mathcal{O}(2n)\\
 &=& \mathcal{O}(1) + \mathcal{O}(n)\\
 &=& \mathcal{O}(1 + n)\\
 C&=& \mathcal{O}(n)\\
@@ -201,7 +201,7 @@ C&=& \mathcal{O}(n)\\
 $$
 </div>
 <h2 id="exponentiation-indienne"><span id="algo-rapide"></span> Exponentiation indienne</h2>
-<p>Aussi appelé <a href="https://fr.wikipedia.org/wiki/Exponentiation_rapide">exponentiation rapide</a>, cette façon de calculer l'exponentielle est basée sur l'équation suivante, pour deux entiers positifs $x$ et $n$ :</p>
+<p>Aussi appelée <a href="https://fr.wikipedia.org/wiki/Exponentiation_rapide">exponentiation rapide</a>, cette façon de calculer l'exponentielle est basée sur l'équation suivante, pour deux entiers strictement positifs $x$ et $n$ :</p>
 <div>
 $$
 x^n = \left\{
@@ -249,15 +249,15 @@ $$
 </div>
 </div>
 <h3 id="preuve-de-finitude"><span id="finitude-rapide"></span> Preuve de finitude</h3>
-<p>La variable <code class="language-">c</code> diminue strictement à chaque boucle (ou il diminue de <code class="language-">-1</code> ou il est divisé par 2). Si <code class="language-">n</code> est un entier strictement positif en entrée, <code class="language-">c</code> reste entier après chaque boucle (on ne le divise par 2 que s'il est pair) et est strictement plus petit : l'algorithme va s'arrêter à un moment.</p>
+<p>La variable <code class="language-">c</code> diminue strictement à chaque boucle (soit elle diminue de 1, soit elle est divisée par 2). Si <code class="language-">n</code> est un entier strictement positif en entrée, <code class="language-">c</code> reste entier après chaque boucle (on ne le divise par 2 que s'il est pair) et est strictement plus petit : l'algorithme va s'arrêter à un moment.</p>
 <h3 id="preuve-de-l-algorithme"><span id="preuve-rapide"></span> Preuve de l’algorithme</h3>
-<p>On va montrer que l'invariant de boucle suivant fonctionne. En notant <code class="language-">X</code> la valeur initial de <code class="language-">x</code> en entrée de l'algorithme, on a le très élégant invariant suivant :</p>
+<p>On va montrer que l'invariant de boucle suivant fonctionne. En notant <code class="language-">X</code> la valeur initiale de <code class="language-">x</code> en entrée de l'algorithme, on a le très élégant invariant suivant :</p>
 <blockquote>
 <p><strong>Invariant de boucle :</strong> $r \cdot x^c = X^n$</p>
 </blockquote>
-<p>Juste avant la première itération de la boucle, $r = x$, $x = X$ et et $c = n-1$ notre invariant est donc vérifié au départ de l'algorithme. On suppose l'invariant vrai au début de la boucle d'itération $i$. Regardons comment les variables ont été modifiées lors de cette itération :</p>
+<p>Juste avant la première itération de la boucle, $r = x$, $x = X$ et $c = n-1$ : notre invariant est donc vérifié au départ de l'algorithme. On suppose l'invariant vrai au début de la boucle d'itération $i$. Regardons comment les variables ont été modifiées lors de cette itération :</p>
 <ul>
-<li>si compteur est impair on a :
+<li>si <code class="language-">c</code> est impair on a :
 <ul>
 <li>$c' = c - 1$</li>
 <li>$r' = r \cdot x$</li>
@@ -265,7 +265,7 @@ $$
 <li>l'invariant vaut alors en fin d'itération : $r \cdot x^c = (r \cdot x) \cdot x^{c - 1} = r' \cdot (x')^{c'}$</li>
 </ul>
 </li>
-<li>si compteur est pair on a :
+<li>si <code class="language-">c</code> est pair on a :
 <ul>
 <li>$c' = c / 2$</li>
 <li>$r' = r$</li>
@@ -277,15 +277,16 @@ $$
 <p>Dans tous les cas, l'invariant est toujours vérifié puisqu'en début de boucle notre invariant vaut $r \cdot x^c = X^n$</p>
 <p>Notre invariant est vrai avant et après chaque itération, il est donc également vrai à la fin de l'algorithme, lorsque $c = 0$, et là : $r \cdot x^c = r = X^n$</p>
 <h3 id="complexite-de-l-exponentiation-indienne"><span id="complexité-rapide"></span> Complexité de l'exponentiation indienne</h3>
-<p>Pourquoi s'embêter avec la parité de compteur ? Parce que ça permet d'aller vachement plus vite !</p>
+<p>Pourquoi s'embêter avec la parité de <code class="language-">c</code> ? Parce que ça permet d'aller vachement plus vite !</p>
 <p>On va le démontrer petit à petit, mais commençons par analyser ligne à ligne la complexité.</p>
-<p>En notant $K$ le nombre de fois où l'on est rentré dans la boucle <code class="language-">tant que</code> de la ligne 4 on a une complexité ligne à ligne de :</p>
+<p>En notant $K$ le nombre de fois où l'on est rentré dans la boucle <code class="language-">tant que</code> de la ligne 5 on a une complexité ligne à ligne de :</p>
 <ol>
+<li>affectation des paramètres : $\mathcal{O}(1)$</li>
 <li>une création puis une affectation : $\mathcal{O}(1)$</li>
 <li>une création puis une affectation : $\mathcal{O}(1)$</li>
 <li>—</li>
 <li>une comparaison en $\mathcal{O}(1)$ et $K$ itérations de boucle</li>
-<li>une opération de division entière et un test : $\mathcal{O}(1)$</li>
+<li>une opération modulo et un test : $\mathcal{O}(1)$</li>
 <li>une opération et une affectation : $\mathcal{O}(1)$</li>
 <li>une opération et une affectation : $\mathcal{O}(1)$</li>
 <li>—</li>
@@ -305,23 +306,23 @@ C & = & \mathcal{O}(1) + &\\
 & & \mathcal{O}(1) + &\mbox{(ligne 7 ou ligne 10)}\\
 & & \mathcal{O}(1)) + & \mbox{(ligne 8 ou ligne 11)}\\
 & & \mathcal{O}(1)&\\
-&=& 2 \cdot \mathcal{O}(1) + K \cdot (5\cdot \mathcal{O}(1)) + \mathcal{O}(1)&\\
-&=& 3 \cdot \mathcal{O}(1) + K \cdot 5 + &\\
-C&=&\mathcal{O}(K)&\\
+&=& 2 \cdot \mathcal{O}(1) + K \cdot (4\cdot \mathcal{O}(1)) + \mathcal{O}(1)&\\
+&=& \mathcal{O}(1) + \mathcal{O}(K) &\\
+C&=&\mathcal{O}(K)&\text{(si } K \geq 1\text{)}\\
 \end{array}
 $$
 </div>
-<p>La complexité est de l'ordre du nombre de fois où l'on rentre dans la boucle <code class="language-">tant que</code> : c'est à dire le nombre de fois où <code class="language-">c</code> a été modifié sans être égal à 0.</p>
-<h4 id="nombre-de-fois-ou-compteur-est-impair">Nombre de fois où compteur est impair</h4>
-<p>Si à l'itération numéro $i$ compteur est impair, il sera pair à l'itération $i + 1$ car <code class="language-">c' = c - 1</code> dans ce cas là.</p>
-<p>On a donc que : <strong>le nombre d'itérations où compteur est impair est au pire égal au nombre de fois où il est pair</strong></p>
-<h4 id="nombre-de-fois-ou-le-compteur-est-pair">Nombre de fois où le compteur est pair</h4>
-<p>A chaque fois où compteur est pair, on le divise par 2. En reprenant <a href="../../../2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#proposition-log">la proposition on a vu lorsque l'on a vu lors de l'étude de la recherche dichotomique</a> : <strong>le nombre d'itérations où <code class="language-">c</code> est pair est au pire égal à $\log_2(n)$</strong></p>
+<p>La complexité est de l'ordre du nombre de fois où l'on rentre dans la boucle <code class="language-">tant que</code> : c'est-à-dire le nombre de fois où <code class="language-">c</code> a été modifié sans être égal à 0.</p>
+<h4 id="nombre-de-fois-ou-c-est-impair">Nombre de fois où <code>c</code> est impair</h4>
+<p>Si à l'itération numéro $i$ <code class="language-">c</code> est impair, il sera pair à l'itération $i + 1$ car <code class="language-">c' = c - 1</code> dans ce cas-là.</p>
+<p>On a donc que : <strong>le nombre d'itérations où <code class="language-">c</code> est impair est au pire égal au nombre de fois où il est pair (plus 1)</strong></p>
+<h4 id="nombre-de-fois-ou-c-est-pair">Nombre de fois où <code>c</code> est pair</h4>
+<p>À chaque fois que <code class="language-">c</code> est pair, on le divise par 2. En reprenant <a href="../../../2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#proposition-log">la proposition vue lors de l'étude de la recherche dichotomique</a> : <strong>le nombre d'itérations où <code class="language-">c</code> est pair est au pire égal à $\log_2(n)$</strong></p>
 <h4 id="nombre-de-fois-ou-l-on-rentre-dans-la-boucle">Nombre de fois où l'on rentre dans la boucle</h4>
-<p>Le nombre de fois où l'on rentre dans la boucle est égal au nombre de fois où le compteur est pair plus le nombre de fois où le compteur est impair, c'est donc au pire égal à deux fois le nombre de fois où compteur est pair, c'est à dire $2 \cdot \log_2(c)$ pour la valeur initiale de compteur.</p>
-<p>Comme <code class="language-">c</code> vaut initialement <code class="language-">n</code>, le nombre de fois où l'on rentre dans la boucle est de l'ordre de $\mathcal{O}(\log_2(n))$ donc en $\mathcal{O}(\ln(n))$ (puisque $\log_2(n) = \ln(n)/\ln(2)$).</p>
+<p>Le nombre de fois où l'on rentre dans la boucle est égal au nombre de fois où <code class="language-">c</code> est pair plus le nombre de fois où <code class="language-">c</code> est impair, c'est donc au pire égal à deux fois le nombre de fois où <code class="language-">c</code> est pair plus 1, c'est-à-dire $2 \cdot \log_2(c) + 1$ pour la valeur initiale de <code class="language-">c</code>.</p>
+<p>Comme <code class="language-">c</code> vaut initialement <code class="language-">n - 1</code>, le nombre de fois où l'on rentre dans la boucle est de l'ordre de $\mathcal{O}(\log_2(n))$ donc en $\mathcal{O}(\ln(n))$ (puisque $\log_2(n) = \ln(n)/\ln(2)$).</p>
 <p>Comme les autres lignes sont en $\mathcal{O}(1)$ on a une complexité de l'algorithme en $\mathcal{O}(\ln(n))$.</p>
-<p><a href="../../../2-complexit%C3%A9s/complexit%C3%A9-moyenne/#importance-log">Cette complexité est très faible !</a></p>
+<p><a href="../../../2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#importance-log">Cette complexité est très faible !</a></p>
 <h2 id="complexite-du-probleme">Complexité du problème</h2>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -331,9 +332,9 @@ $$
 <p>Cet exemple est traité dans le volume 2, partie 4.6.3, de <em>The Art of Computer Programming</em> de Knuth.</p>
 </div>
 </div>
-<p>Peut-on faire mieux que l'exponentiation indienne pour calculer $x^n$ ? Remarquez que la complexité des algorithmes vus (itératif naïf et exponentiation indienne) dépendent exclusivement du nombre de multiplications utilisées :</p>
+<p>Peut-on faire mieux que l'exponentiation indienne pour calculer $x^n$ ? Remarquez que la complexité des algorithmes vus (itératif naïf et exponentiation indienne) dépend exclusivement du nombre de multiplications utilisées :</p>
 <ul>
-<li>$n$ multiplications pour l'algorithme naïf itératif</li>
+<li>$n-1$ multiplications pour l'algorithme naïf itératif</li>
 <li>$\mathcal{O}(\log_2(n))$ multiplications pour l'algorithme de l'exponentiation indienne</li>
 </ul>
 <p>On peut alors chercher à minimiser le nombre de multiplications de l'algorithme d'exponentiation :</p>
@@ -359,11 +360,11 @@ $$
 <li>$x_3 = x_2 \cdot x_2 = x^8$</li>
 <li>$x_4 = x_3 \cdot x_1 = x^{10}$</li>
 </ol>
-<p>Avant de voir le cas général, allons un peu plus loin en comptant le nombre de multiplications utilisé par nos 2 algorithmes.</p>
+<p>Avant de voir le cas général, allons un peu plus loin en comptant le nombre de multiplications utilisées par nos 2 algorithmes.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Combien de multiplications sont nécessaires pour calculer $x^{15}$ si on utilisait l'exponentiation naïf ?</p>
+<p>Combien de multiplications sont nécessaires pour calculer $x^{15}$ si on utilisait l'exponentiation naïve ?</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -396,7 +397,7 @@ $$
 </div>
 </details>     
 </div>
-<p>Le nombre de multiplications effectuées en utilisant l'exponentiation indienne est bien inférieure :</p>
+<p>Le nombre de multiplications effectuées en utilisant l'exponentiation indienne est bien inférieur :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
@@ -477,7 +478,7 @@ $$
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>Définition</strong></div>
 <div class="pl-8 mr-8">
-<p>une <strong><em>suite multiplicative pour $x^n$</em></strong> est une suite finie $(a_i)_{0\leq i \leq r}$ telle que :</p>
+<p>Une <strong><em>suite multiplicative pour $x^n$</em></strong> est une suite finie $(a_i)_{0\leq i \leq r}$ telle que :</p>
 <ul>
 <li>$a_0 = x$</li>
 <li>$a_r = x^n$</li>
@@ -548,7 +549,7 @@ $$
 <li>$a_0 = x$</li>
 <li>$a_i = a_{i-1} \cdot a_{i-1}$ pour $1 \leq i \leq \log_2(n)$</li>
 </ul>
-<p>Il nous reste ensuite à ajouter les éléments restant, c'est à dire tous les cas où le compteur est impair dans l'exécution de l'algorithme et qui correspondront à des $a_j = a_{j-1} \cdot a_i$ avec $1 \leq i \leq \log_2(n) \leq j$ qui correspondent au premier cas impairs de l'exécution de l'algorithme tel que $a_{j_0} = a_{i} \cdot a_{i'}$.</p>
+<p>Il nous reste ensuite à ajouter les éléments restants, c'est-à-dire tous les cas où le compteur est impair dans l'exécution de l'algorithme et qui correspondront à des $a_j = a_{j-1} \cdot a_i$ avec $1 \leq i \leq \log_2(n) \leq j$ qui correspondent au premier cas impairs de l'exécution de l'algorithme tel que $a_{j_0} = a_{i} \cdot a_{i'}$.</p>
 <p>Cela donne la suite :</p>
 <ul>
 <li>$a_0$</li>
@@ -634,7 +635,7 @@ $$
 </summary>
 <div class="mx-8 pb-2">
 <p>On le montre par récurrence.</p>
-<p>C'est vrai pour $i=0$ puisque $a_0 = x =x^{2^0}$. On suppose la propriété vraie pour tout $j \leq i$ et on considère $i+1$. On a $a_{i+1} = a_j \cdot a_k$. Comme $k \leq j \leq i$, l'hypothèse de récurrence est satisfaite pour $a_j$ et $a_k$, donc : $a_{i+1} = a_j \cdot a_k \leq x^{2^j} \cdot x^{2^k} \leq x^{2^{i}} \cdot x^{2^{i}} = x^{2^{i+1}}$. Ce qui conclut la récurrence.</p>
+<p>C'est vrai pour $i=0$ puisque $a_0 = x =x^{2^0}$. On suppose la propriété vraie pour tout $j \leq i$ et on considère $i+1$. On a $a_{i+1} = a_j \cdot a_k$. Comme $j \leq k \leq i$, l'hypothèse de récurrence est satisfaite pour $a_j$ et $a_k$, donc : $a_{i+1} = a_j \cdot a_k \leq x^{2^j} \cdot x^{2^k} \leq x^{2^{i}} \cdot x^{2^{i}} = x^{2^{i+1}}$. Ce qui conclut la récurrence.</p>
 </div>
 </details>     
 </div>
@@ -744,7 +745,7 @@ $$
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>En remarquant que si $b = b_0\dots b_k$ est la représentation binaire d'un nombre alors la représentation binaire de $b/2$ est $b / 2 = b_1\dots b_k$, déduire que le nombre de fois où le compteur est impair dans l'algorithme de l'exponentiation indienne est égal au nombre de 1 de la représentation binaire de $n-1$, noté $b(n-1)$.</p>
+<p>En remarquant que si $b = b_0\dots b_k$ est la représentation binaire d'un nombre (avec $b_0$ le bit de poids faible) alors la représentation binaire de $b // 2$ est $b_1\dots b_k$, déduire que le nombre de fois où le compteur est impair dans l'algorithme de l'exponentiation indienne est égal au nombre de 1 de la représentation binaire de $n-1$, noté $b(n-1)$.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -808,9 +809,9 @@ $$</p>
 <p>$$
 \log_2(n) \leq l(n) \leq \lfloor\log_2(n)\rfloor + b(n-1) + 1
 $$</p>
-<p>Et donc, puisque $b(n-1) \leq \log_2(n)$ :</p>
+<p>Et donc, puisque $b(n-1) \leq \lfloor\log_2(n)\rfloor + 1$ :</p>
 <p>$$
-\log_2(n) \leq l(n) \leq 2 \log_2(n) + 1
+\log_2(n) \leq l(n) \leq 2 \log_2(n) + 2
 $$</p>
 <p>L'encadrement ci-dessus est déjà très bon, il n'y a qu'un facteur 2 entre le minorant et le majorant. On peut même aller plus loin et montrer que $l(n) \sim \log_2 (n)$, nous ne ferons cependant pas la preuve ici (elle est longue et pas évidente du tout).</p>
 <h2 id="conclusions">Conclusions</h2>

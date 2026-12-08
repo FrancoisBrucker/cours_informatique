@@ -127,14 +127,14 @@ Entrées :
 Sortie :
     un booléen
 Programme :
-    parcourir chaque élément de t jusqu'à trouver un élément dont la valeur est égale à la valeur de x.
+    parcourir chaque élément de T jusqu'à trouver un élément dont la valeur est égale à la valeur de x.
     Si on trouve un tel élément, rendre "Vrai"
     Sinon rendre "Faux"</code></pre>
 <p>En pseudo-code, cela va donner ça :</p>
 <div id="problème-recherche"></div>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">recherche</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span>
-                     <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span>      <span class="token comment"># entier recherché dans t</span>
-                    <span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span>    <span class="token comment"># Vrai si x est dans t</span>
+                     <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span>      <span class="token comment"># entier recherché dans T</span>
+                    <span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span>    <span class="token comment"># Vrai si x est dans T</span>
 
     <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">e</span> <span class="token mot-boucle keyword">de</span></span> <span class="token variable parameter">T</span><span class="token punctuation">:</span>
         <span class="token keyword">si</span> <span class="token variable parameter">e</span> <span class="token operator">==</span> <span class="token variable parameter">x</span><span class="token punctuation">:</span>
@@ -208,7 +208,7 @@ Programme :
 <p>On peut utiliser le pseudo code de nom <em>recherche</em> dans d'autres pseudo-codes comme une fonction. Par exemple :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode">
 <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">T</span> <span class="token type class-name">[]int</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">]</span>
-<span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">trouve</span></span> <span class="token operator">←</span> recherche<span class="token punctuation">(</span>t<span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">)</span>
+<span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">trouve</span></span> <span class="token operator">←</span> recherche<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">)</span>
 
 <span class="token keyword">affiche</span> à l'écran <span class="token variable parameter">trouve</span></code></pre>
 <p>Est un pseudo-code valide puisque <code class="language-">recherche</code> est bien défini et utilisé correctement (le type de ses paramètres est correct).</p>
@@ -227,7 +227,7 @@ Programme :
 </div>
 <p>Dans l'exemple précédent, tout se passe comme si on disposait de deux ordinateurs, un qui exécute le pseudo-code, l'autre la fonction <code class="language-">recherche</code> :</p>
 <ol>
-<li>le passage de l'ordinateur effectuant le pseudo-code à l'ordinateur exécutant l'algorithme <code class="language-">recherche</code> se fait en affectant les paramètres de la fonction recherche (ce sont des variables) à des objets manipulés par le pseudo-code : ici un tableau valant <code class="language-">[1, 2, 3]</code></li>
+<li>le passage de l'ordinateur effectuant le pseudo-code à l'ordinateur exécutant l'algorithme <code class="language-">recherche</code> se fait en affectant les paramètres de la fonction recherche (ce sont des variables) à des objets manipulés par le pseudo-code : ici un tableau valant <code class="language-">[1, 2, 6]</code> et l'entier <code class="language-">6</code></li>
 <li>le passage de l'ordinateur effectuant l'algorithme <code class="language-">recherche</code> à l'ordinateur exécutant le pseudo-code se fait par le retour de la fonction</li>
 </ol>
 <p>Dans l'exemple précédent, la variable <code class="language-">e</code> définie dans l'algorithme <code class="language-">recherche</code> n'est pas visible depuis le pseudo-code. En revanche, l'objet booléen de retour est lui transmis au pseudo-code via l'instruction <code class="language-pseudocode">rendre</code>.</p>
@@ -241,7 +241,7 @@ Programme :
     <span class="token keyword">rendre</span> <span class="token boolean">Faux</span>
 
 <span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">exorcisme</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">str</span></span><span class="token punctuation">:</span>
-    <span class="token keyword">si</span> recherche<span class="token punctuation">(</span>t<span class="token punctuation">,</span> <span class="token number">666</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">si</span> recherche<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token number">666</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
         <span class="token keyword">rendre</span> <span class="token string">"Aspergez votre ordinateur d'eau bénite. Vite !"</span>
     <span class="token keyword">sinon</span><span class="token punctuation">:</span>
         <span class="token keyword">rendre</span> <span class="token string">"Tout va bien, le tableau n'est pas possédé. Ouf."</span></code></pre>
@@ -282,8 +282,8 @@ Programme :
 <div class="mx-8 pb-2">
 <p>L'entier <code class="language-">x</code> de la fonction est indépendant de l'entier <code class="language-">x</code> défini dans l'algorithme. L'exécution de l'algorithme affichera alors :</p>
 <ol>
-<li>le double de l'entier demandé à l'utilisateur : exécution de la ligne 5</li>
-<li>l'entier demandé à l'utilisateur : exécution de la ligne 13</li>
+<li>le double de l'entier demandé à l'utilisateur : exécution de la ligne 4</li>
+<li>l'entier demandé à l'utilisateur : exécution de la ligne 12</li>
 </ol>
 </div>
 </details>     
@@ -329,7 +329,7 @@ Programme :
 </div>
 </div>
 <h2 id="signature-d-un-algorithme-ou-d-une-fonction"><span id="type"></span>Signature d'un algorithme ou d'une fonction</h2>
-<p>Lorsque l'on définit un algorithme ou un pseudo-code on explicite le type des objets en entrée et en sortie :</p>
+<p>Lorsque l'on définit un algorithme ou une fonction on explicite le type des objets en entrée et en sortie :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -359,7 +359,7 @@ Programme :
 </div>
 <p>Par exemple pour l'algorithme <code class="language-">recherche</code> :</p>
 <ul>
-<li>sa signature est <code class="language-">recherche(T []int, x int) → bool</code> ou <code class="language-">recherche([]int, int) → bool</code></li>
+<li>sa signature est <code class="language-">recherche(T: []int, x: int) → bool</code> ou <code class="language-">recherche([]int, int) → bool</code></li>
 <li>son type est <code class="language-">([]int, int) → bool</code></li>
 </ul>
 <p>Associer un type à une fonction lui permet d'être associée à un nom comme tout autre objet. Par exemple, en supposant que la fonction <code class="language-">recherche</code> soit définie :</p>
@@ -389,8 +389,8 @@ Programme :
 <p>Par exemple l'algorithme suivant est une implémentation récursive de l'algorithme <code class="language-">recherche</code> :</p>
 <p><span id="algorithme-recherche-rec"></span></p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">recherche</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span>
-                     <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span>     <span class="token comment"># entier recherché dans t</span>
-                    <span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span>   <span class="token comment"># Vrai si x est dans t</span>
+                     <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span>     <span class="token comment"># entier recherché dans T</span>
+                    <span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span>   <span class="token comment"># Vrai si x est dans T</span>
 
     <span class="token keyword">si</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">:</span>
         <span class="token keyword">rendre</span> <span class="token boolean">Faux</span>

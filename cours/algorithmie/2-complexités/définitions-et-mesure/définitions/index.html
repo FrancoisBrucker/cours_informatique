@@ -169,7 +169,7 @@
 <p>Chaque ligne va prendre :</p>
 <ul>
 <li>3 instructions pour la première ligne : création de variable, de la chaîne et son affectation</li>
-<li>3 instructions pour la deuxième ligne : création de variable, de la chaîne et son affectation</li>
+<li>3 instructions pour la deuxième ligne : création de variable, de l'entier et son affectation</li>
 <li>4 instructions pour la troisième ligne : recherche de la variable, création de l'entier,  test et saut si nécessaire</li>
 <li>2 instructions pour la quatrième ligne : recherche de la variable et affichage</li>
 <li>4 instructions pour la cinquième ligne : recherche de la variable, création de l'entier,  addition et affectation</li>
@@ -243,7 +243,7 @@ $$
 <p>Lorsque l'on calcule la complexité d'un pseudo-code utilisant des fonctions, il faut compter le nombre d'instructions de l'exécution des fonctions !</p>
 </div>
 </div>
-<p>Reprenons par exemple <a href="../../../1-algorithme/pseudo-code/algorithmes-fonctions/#algorithme-recherche">le code de l'algorithme recherche</a> et comptons les instructions utilisées au cours de l'exécution du code suivant :</p>
+<p>Reprenons par exemple <a href="../../../1-algorithme/bases-th%C3%A9oriques/d%C3%A9finition/#algorithme-recherche">le code de l'algorithme recherche</a> et comptons les instructions utilisées au cours de l'exécution du code suivant :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">fonction</span> <span class="token function">recherche</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span></span>
 <span class="highlight-line">    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">e</span> <span class="token mot-boucle keyword">de</span></span> <span class="token variable parameter">T</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">        <span class="token keyword">si</span> <span class="token variable parameter">e</span> <span class="token operator">==</span> <span class="token variable parameter">x</span><span class="token punctuation">:</span></span>
@@ -252,7 +252,7 @@ $$
 <span class="highlight-line"></span>
 <span class="highlight-line"><span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">T</span> <span class="token type class-name">[]int</span></span></span>
 <span class="highlight-line"><span class="token variable parameter">T</span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">]</span></span>
-<span class="highlight-line"><span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">trouve</span> <span class="token type class-name">int</span></span></span>
+<span class="highlight-line"><span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">trouve</span> <span class="token type class-name">bool</span></span></span>
 <span class="highlight-line"><span class="token variable parameter">trouve</span> <span class="token operator">←</span> recherche<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">)</span></span>
 <span class="highlight-line"><span class="token keyword">affiche</span> <span class="token variable parameter">trouve</span></span></code></pre>
 <ol>
@@ -274,13 +274,13 @@ $$
 <ol>
 <li>trouver les objets à mettre en paramètres :
 <ul>
-<li>pour le premier paramètre il faut trouver l'objet associé à t : 1 instruction</li>
+<li>pour le premier paramètre il faut trouver l'objet associé à <code class="language-">T</code> : 1 instruction</li>
 <li>pour le second paramètre, l'objet est à créer : 1 instruction</li>
 </ul>
 </li>
 <li>affecter les paramètres aux variables de la fonction :
 <ul>
-<li>affectation du premier paramètre à la variable locale <code class="language-">t</code> : 1 instruction</li>
+<li>affectation du premier paramètre à la variable locale <code class="language-">T</code> : 1 instruction</li>
 <li>affectation du second paramètre à la variable locale <code class="language-">x</code> : 1 instruction</li>
 </ul>
 </li>
@@ -294,7 +294,7 @@ $$
 </li>
 <li>exécution de la ligne 3 (3 fois) : un test
 <ul>
-<li>on trouve les objets associés à <code class="language-">t</code> et <code class="language-">e</code> : 2 instructions</li>
+<li>on trouve les objets associés à <code class="language-">x</code> et <code class="language-">e</code> : 2 instructions</li>
 <li>on teste l'égalité : 1 instruction</li>
 <li>on fait le <code class="language-">si</code> : 1 instruction</li>
 </ul>
@@ -312,10 +312,10 @@ $$
 </ul>
 </li>
 </ol>
-<p>Au total on a eu besoin de $1+10+1+\underbracket{(4 + 1 + 3 \cdot (4+4) + 2)}_{\mbox{recherche(t, 6)}} + 1 + 2$
-instructions c'est-à-dire $46$ instructions.</p>
+<p>Au total on a eu besoin de $1+10+1+\underbracket{(4 + 1 + 3 \cdot (2+4) + 2)}_{\mbox{recherche(T, 6)}} + 1 + 2$
+instructions c'est-à-dire $40$ instructions.</p>
 <h2 id="complexite-d-un-algorithme">Complexité d'un algorithme</h2>
-<p>Le pseudo-code suivant, qui calcule la dixième valeur de la suite de Fibonacci a une complexité $C = 159$ :</p>
+<p>Le pseudo-code suivant, qui calcule la dixième valeur de la suite de Fibonacci a une complexité $C = 160$ :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">F</span> <span class="token type class-name">[]int</span></span></span>
 <span class="highlight-line"><span class="token variable parameter">F</span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token number">10</span><span class="token punctuation">]</span><span class="token builtin">int</span></span>
 <span class="highlight-line"><span class="token variable parameter">F</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token number">1</span></span>
@@ -394,7 +394,7 @@ instructions c'est-à-dire $46$ instructions.</p>
 <p>Comme la ligne 7 est exécutée 9 fois et les lignes 8 et 9 sont exécutées 8 fois, on en conclut que la complexité est :</p>
 <div>
 $$
-1+10+2+2+0+2 + 9 \cdot 4 + 8\cdot(9 + 4) + 0 + 2 =  159
+1+10+2+2+0+3 + 9 \cdot 4 + 8\cdot(9 + 4) + 0 + 2 =  160
 $$
 </div>
 </div>
@@ -418,8 +418,8 @@ $$
 <div>
 $$
 \begin{align}
-    C(n) &= 1+n+2+2+0+2 + (n-2 + 1) \cdot 4 +  (n-2)\cdot(9 + 4) + 0 + 2 \\
-         &= 18\cdot n - 21
+    C(n) &= 1+n+2+2+0+3 + (n-2 + 1) \cdot 4 +  (n-2)\cdot(9 + 4) + 0 + 2 \\
+         &= 18\cdot n - 20
 \end{align}
 $$
 </div>
@@ -429,7 +429,7 @@ $$
 <span class="highlight-line">        <span class="token keyword">si</span> <span class="token variable parameter">e</span> <span class="token operator">==</span> <span class="token variable parameter">x</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">            <span class="token keyword">rendre</span> <span class="token boolean">Vrai</span></span>
 <span class="highlight-line">    <span class="token keyword">rendre</span> <span class="token boolean">Faux</span></span></code></pre>
-<p>La complexité de cet algorithme va dépendre de l'endroit où se trouve la valeur dans le tableau. Si l'on utilise la longueur $n$ du tableau comme paramètre de complexité, sa complexité ira de 11 lorsque la valeur est le premier élément du tableau (les deux affectations des paramètres <code class="language-">T</code> et <code class="language-">x</code> ; la création de <code class="language-">e</code> ; trouver <code class="language-">t[0]</code> puis l'affecter à <code class="language-">e</code> ; deux lectures, une opération booléenne et un test ; une création d'objet puis un retour) à $6\cdot n + 5$ si la valeur n'est pas dans le tableau (les deux affectations des paramètres ; la création de <code class="language-">e</code> ; $2n$ instructions de l'affectation de la boucle <code class="language-">pour chaque</code> ; $2n$ lectures, $n$ opérations booléennes et $n$ tests ; une création d'objet puis un retour). La complexité de l'algorithme est alors $C(i) = 6i + 5$ où $i$ est la position de la valeur dans le tableau.</p>
+<p>La complexité de cet algorithme va dépendre de l'endroit où se trouve la valeur dans le tableau. Si l'on utilise la longueur $n$ du tableau comme paramètre de complexité, sa complexité ira de 11 lorsque la valeur est le premier élément du tableau (les deux affectations des paramètres <code class="language-">T</code> et <code class="language-">x</code> ; la création de <code class="language-">e</code> ; trouver <code class="language-">T[0]</code> puis l'affecter à <code class="language-">e</code> ; deux lectures, une opération booléenne et un test ; une création d'objet puis un retour) à $6\cdot n + 5$ si la valeur n'est pas dans le tableau (les deux affectations des paramètres ; la création de <code class="language-">e</code> ; $2n$ instructions de l'affectation de la boucle <code class="language-">pour chaque</code> ; $2n$ lectures, $n$ opérations booléennes et $n$ tests ; une création d'objet puis un retour). La complexité de l'algorithme est alors $C(i) = 6i + 5$ où $i$ est la position de la valeur dans le tableau.</p>
 <p>Lorsque l'on utilise un algorithme on n'a jamais beaucoup de connaissances <em>a priori</em> sur ses entrées. Pour l'algorithme <code class="language-">rechercher</code> on sait que l'on a un tableau et un entier en paramètres mais pas la nature des entiers contenus dans le tableau. Avoir une complexité qui dépend des valeurs contenues dans le tableau est donc inutile en pratique. Il est plus intéressant de connaître la complexité de l'algorithme pour un tableau d'une longueur donnée.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -469,7 +469,7 @@ $$
 </div>
 </div>
 <p>En utilisant la définition ci-dessus, la complexité de l'algorithme <code class="language-">recherche</code> vaut $6N+5$, en utilisant la longueur du tableau passé en entrée comme paramètre : pour tout tableau de longueur $N$ passé en paramètre, la complexité maximale est de $6N+5$ instructions.</p>
-<p>Lorsque les données sont de taille fixe, on ne peut pas utiliser la taille prise par les données comme paramètre. C'est le cas de la fonction <code class="language-">fibonacci(n)</code>, puisque pour nous la taille de stockage d'un entier sera toujours de 1. On peut alors souvent utiliser la valeur elle-même des données comme paramètre, ce qui donne : pour des données de valeur $n$ la complexité de l'algorithme est de $18n - 21$.</p>
+<p>Lorsque les données sont de taille fixe, on ne peut pas utiliser la taille prise par les données comme paramètre. C'est le cas de la fonction <code class="language-">fibonacci(n)</code>, puisque pour nous la taille de stockage d'un entier sera toujours de 1. On peut alors souvent utiliser la valeur elle-même des données comme paramètre, ce qui donne : pour des données de valeur $n$ la complexité de l'algorithme est de $18n - 20$.</p>
 <p>Il n'y a pas de règle immuable dans le choix des connaissances que l'on s'accorde sur les paramètres, mais ne vous inquiétez pas, cela ressortira immédiatement du calcul. En revanche, comme la nature du paramètre peut changer :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -488,7 +488,7 @@ $$
 <h2 id="autres-types-de-complexites">Autres types de complexités</h2>
 <p>Lorsque l'on parle de complexité d'un algorithme ce sera toujours en utilisant la définition précédente. Il existe cependant d'autres types de complexité que l'on pourra utiliser.</p>
 <h2 id="complexite-min">Complexité min</h2>
-<p>Lorsqu'à paramètre fixé le nombre d'instructions varie selon les paramètres utilisés (l'algorithme <code class="language-">recherche</code> par exemple), la complexité prend le maximum ($6N+5$ où $N$ est la taille du tableau en entrée pour l'algorithme <code class="language-">recherche</code>) mais il peut être utile de connaître le minimum ($10$ pour l'algorithme <code class="language-">recherche</code>, indépendant de la taille du tableau en entrée) pour voir la variation de ce nombre en fonction des entrées.</p>
+<p>Lorsqu'à paramètre fixé le nombre d'instructions varie selon les paramètres utilisés (l'algorithme <code class="language-">recherche</code> par exemple), la complexité prend le maximum ($6N+5$ où $N$ est la taille du tableau en entrée pour l'algorithme <code class="language-">recherche</code>) mais il peut être utile de connaître le minimum ($11$ pour l'algorithme <code class="language-">recherche</code>, indépendant de la taille du tableau en entrée) pour voir la variation de ce nombre en fonction des entrées.</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -535,18 +535,18 @@ $$
 </div>
 <p>Par exemple notre fonction <code class="language-">fibonacci(n)</code> nécessite $n+2$ cases mémoires, en plus de ses paramètres, pour fonctionner :</p>
 <ul>
-<li>1 case mémoire pour le stockage du paramètre $n$</li>
+<li>1 case mémoire pour la variable $F$</li>
 <li>$n$ cases pour le tableau</li>
 <li>1 case pour le stockage de l'entier $i$</li>
 </ul>
 <p>Comparez avec l'algorithme suivant qui calcule aussi le $n$ème élément de la suite de Fibonacci :</p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">fibonacci_sobre</span><span class="token punctuation">(</span><span class="token parameter variable">n</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span></span>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">fibonacci_sobre</span><span class="token punctuation">(</span><span class="token parameter variable">n</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span></span>
 <span class="highlight-line">  <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">a</span></span> <span class="token operator">←</span> <span class="token number">1</span></span>
 <span class="highlight-line">  <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">b</span></span> <span class="token operator">←</span> <span class="token number">1</span></span>
 <span class="highlight-line">  <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">c</span> <span class="token type class-name">int</span></span></span>
 <span class="highlight-line"></span>
 <span class="highlight-line">  <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">i</span></span> <span class="token operator">←</span> <span class="token number">2</span></span>
-<span class="highlight-line">  <span class="token keyword">tant que</span> <span class="token variable parameter">i</span> <span class="token operator">&lt;</span> n <span class="token punctuation">:</span></span>
+<span class="highlight-line">  <span class="token keyword">tant que</span> <span class="token variable parameter">i</span> <span class="token operator">&lt;</span> <span class="token variable parameter">n</span> <span class="token punctuation">:</span></span>
 <span class="highlight-line">    <span class="token variable parameter">c</span> <span class="token operator">←</span> <span class="token variable parameter">a</span> <span class="token operator">+</span> <span class="token variable parameter">b</span></span>
 <span class="highlight-line">    <span class="token variable parameter">a</span> <span class="token operator">←</span> <span class="token variable parameter">b</span></span>
 <span class="highlight-line">    <span class="token variable parameter">b</span> <span class="token operator">←</span> <span class="token variable parameter">c</span></span>
@@ -603,7 +603,7 @@ $$
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Soit <code class="language">A(p: []bit) → []bit</code> un algorithme ne manipulant en interne que des <code class="language">[]bit</code>. Si sa complexité est en $C(N)$ avec $N$ la longueur de son paramètre et $S(N)$ sa complexité spatiale, on a l'encadrement :</p>
+<p>Soit <code class="language-">A(p: []bit) → []bit</code> un algorithme ne manipulant en interne que des <code class="language-">[]bit</code>. Si sa complexité est en $C(N)$ avec $N$ la longueur de son paramètre et $S(N)$ sa complexité spatiale, on a l'encadrement :</p>
 <div>
 $$
 S(N) \leq C(N) \leq L \cdot 2^{S(N)}
@@ -634,7 +634,7 @@ $$
 </div>
 </details>     
 </div>
-<p>La proposition précédente est très générale puisqu'<a href="../../../1-algorithme/bases-th%C3%A9oriques/d%C3%A9finition/#manipuler-01">on a vu</a> que tout algorithme peut être écrit comme n'utilisant que des <code class="language">[]bit</code>.</p>
+<p>La proposition précédente est très générale puisqu'<a href="../../../1-algorithme/bases-th%C3%A9oriques/d%C3%A9finition/#manipuler-01">on a vu</a> que tout algorithme peut être écrit comme n'utilisant que des <code class="language-">[]bit</code>.</p>
 
 
 </article>

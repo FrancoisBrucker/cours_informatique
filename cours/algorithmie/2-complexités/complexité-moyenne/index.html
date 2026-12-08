@@ -145,11 +145,11 @@
 <p><a href="/cours_informatique/cours/misc/probabilit%C3%A9s/#esp%C3%A9rance">L'espérance</a> de la complexité, c'est-à-dire la complexité <em>attendue</em> ou <em>normale</em> si l'algorithme est exécuté pour une entrée au hasard, est appelée <strong>complexité en moyenne</strong>.</p>
 <p>Fixons nous les idées en supposant que l'on possède un algorithme $A(e)$ dont on connaît la complexité $C(n)$. Ceci signifie que : $C(n) = \max_{\mathcal{E}_n}(N(e))$ avec :</p>
 <ul>
-<li>$\mathcal{E}_n$ l'ensemble des entrées $p$ associées au paramètre $n$,</li>
-<li>$N(e)$ le nombre d'opérations effectuée lors de l'exécution de $A(e)$.</li>
+<li>$\mathcal{E}_n$ l'ensemble des entrées $e$ associées au paramètre $n$,</li>
+<li>$N(e)$ le nombre d'opérations effectuées lors de l'exécution de $A(e)$.</li>
 </ul>
-<p>La complexité en moyenne de l'algorithme est alors l'espérance de $\mathbb{E}[N]$ où $N(e)$ est la variable aléatoire qui à chaque entrée $e$ associée au paramètre $n$ de la complexité.</p>
-<p>On pour calculer une espérance il faut connaître la probabilité d'apparition de chaque valeur, on a alors la définition formelle suivante :</p>
+<p>La complexité en moyenne de l'algorithme est alors l'espérance $\mathbb{E}[N]$ où $N$ est la variable aléatoire qui à chaque entrée $e \in \mathcal{E}_n$ associe le nombre d'opérations $N(e)$.</p>
+<p>Or, pour calculer une espérance il faut connaître la probabilité d'apparition de chaque valeur, on a alors la définition formelle suivante :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -183,7 +183,7 @@ $$
 </div>
 </div>
 </div>
-<p>Si l'ensemble $\mathcal{E}_n$ des entrées de paramètre $n$ est infini (mais tout de même dénombrable puisqu'on est en informatique), on utilise le fait que $N: \mathcal{E}_n \rightarrow \mathbb{N}$ est une variable aléatoire discrète et peut donc s'écrire pour une somme d'indicatrices :</p>
+<p>Si l'ensemble $\mathcal{E}_n$ des entrées de paramètre $n$ est infini (mais tout de même dénombrable puisqu'on est en informatique), on utilise le fait que $N: \mathcal{E}_n \rightarrow \mathbb{N}$ est une variable aléatoire discrète et peut donc s'écrire comme une somme d'indicatrices :</p>
 <div>
 $$
 N = \sum_{i}i \mathbb{1}_{\{N = i\}}
@@ -195,7 +195,7 @@ $$
 \begin{array}{lcl}
 C_{\text{moyenne}}(n) 
 &=& \mathbb{E}[N] = \sum\limits_{i} i\cdot\Pr[N =i]\\
-&=& \mathbb{E}[N] = \sum\limits_{i} \Pr[N \geq i]\\
+&=& \mathbb{E}[N] = \sum\limits_{i \geq 1} \Pr[N \geq i]\\
 \end{array}
 $$
 </div>
@@ -243,7 +243,7 @@ $$
         <span class="token keyword">si</span> <span class="token variable parameter">e</span> <span class="token operator">==</span> <span class="token variable parameter">x</span><span class="token punctuation">:</span>
             <span class="token keyword">rendre</span> <span class="token boolean">Vrai</span>
     <span class="token keyword">rendre</span> <span class="token boolean">Faux</span></code></pre>
-<p>Dont on a déjà calculé les complexités (<a href="../d%C3%A9finitions-et-mesure/comparaisons-asymptotiques/#complexit%C3%A9-max">max</a> et <a href="../d%C3%A9finitions-et-mesure/comparaisons-asymptotiques/#complexit%C3%A9-max">min</a>). Pour le calcul de sa complexité en moyenne il faut estimer le nombre moyen de fois où l'algorithme va rentrer dans la boucle <code class="language-">pour chaque</code>.</p>
+<p>Dont on a déjà calculé les complexités (<a href="../d%C3%A9finitions-et-mesure/comparaisons-asymptotiques/#complexit%C3%A9-max">max</a> et <a href="../d%C3%A9finitions-et-mesure/comparaisons-asymptotiques/#complexit%C3%A9-min">min</a>). Pour le calcul de sa complexité en moyenne il faut estimer le nombre moyen de fois où l'algorithme va rentrer dans la boucle <code class="language-">pour chaque</code>.</p>
 <p>Si l'on note $\mathcal{E}_n$ l'ensemble de tous les tableaux de longueur $n$, il y en a une infinité. Notre calcul de la complexité en moyenne est donc ardu car il est impossible de trouver la probabilité de choisir 1 élément parmi une infinité. Pour résoudre ce problème il faut partitionner $\mathcal{E}_n$ en un nombre fini de classes dont les valeurs de complexités sont les mêmes :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -444,7 +444,7 @@ plt<span class="token punctuation">.</span>show<span class="token punctuation">(
 </div>
 <h2 id="modele-probabiliste">Modèle probabiliste</h2>
 <p>Pour trouver la complexité en moyenne d'un algorithme il faut associer un modèle probabiliste à nos données. Il faut que ce modèle soit assez large pour être réaliste tout en restant assez simple pour être calculable.</p>
-<p>Lorsque le paramètre d'un algorithme est un tableau d'entier très souvent seul l'ordre et l'égalité entre ses valeurs est important, pas les valeurs en elle même. Le modèle du tableau aléatoire est alors un modèle très utilisé pour le calcul de complexité en moyenne :</p>
+<p>Lorsque le paramètre d'un algorithme est un tableau d'entiers, très souvent seuls l'ordre et l'égalité entre ses valeurs sont importants, pas les valeurs en elles-mêmes. Le modèle du tableau aléatoire est alors un modèle très utilisé pour le calcul de complexité en moyenne :</p>
 <p><span id="définition-modèle-tableau-aléatoire"></span></p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -455,7 +455,7 @@ plt<span class="token punctuation">.</span>show<span class="token punctuation">(
 <p>Un tableau $T$ d'entiers de longueur $n$ est <strong><em>un tableau aléatoire</em></strong> s'il résulte de la procédure suivante :</p>
 <ul>
 <li>on tire <a href="https://fr.wikipedia.org/wiki/Permutation">une permutation</a> $\sigma$ de $[0 \, ..\, n-1]$ de façon équiprobable (la probabilité de choisir $\sigma$ est $\frac{1}{n!}$)</li>
-<li>$T[i] = \sigma(i)$ pour tout $[0 \, ..\, n-1]$</li>
+<li>$T[i] = \sigma(i)$ pour tout $i \in [0 \, ..\, n-1]$</li>
 </ul>
 </div>
 </div>
@@ -507,7 +507,7 @@ $$
 <div>
 $$
 \begin{array}{lcl}
-{\Pr}[T[i] > k] &=& \sum\limits_{u > k}{\Pr}[[T[i] = u]\\
+{\Pr}[T[i] > k] &=& \sum\limits_{u > k}{\Pr}[T[i] = u]\\
 &=& \sum\limits_{u > k}\frac{1}{n}\\
 &=& \frac{n-1-k}{n}\\
 \end{array}
@@ -516,7 +516,7 @@ $$
 </div>
 </details>     
 </div>
-<p>Comme les valeurs d'un tableau aléatoires sont deux à deux différentes, la proposition précédente peut s'interpréter aussi comme :</p>
+<p>Comme les valeurs d'un tableau aléatoire sont deux à deux différentes, la proposition précédente peut s'interpréter aussi comme :</p>
 <div id="proba-k-tableau-aléatoire"></div>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -525,7 +525,7 @@ $$
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Corollaire</strong></p>
 </div><div class="pl-8 mr-8">
-<p>La probabilité que $T[i]$ soit le $k$ plus petit élément d'un tableau aléatoire de longueur $n$  vaut $\frac{1}{n}$, quelque soit $k$.</p>
+<p>La probabilité que $T[i]$ soit le $k$-ème plus petit élément d'un tableau aléatoire de longueur $n$  vaut $\frac{1}{n}$, quel que soit $k$.</p>
 </div>
 </div>
 <p>Enfin, l'ordre entre les valeurs est également équiprobable :</p>
@@ -536,7 +536,7 @@ $$
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Montrez que si $T$ est un tableau aléatoire on a pour tout $u \neq v$ :</p>
+<p>Si $T$ est un tableau aléatoire on a pour tout $u \neq v$ :</p>
 <div>
 $$
 {\Pr}[T[u] > T[v]] = {\Pr}[T[u] < T[v]] = \frac{1}{2}
@@ -573,7 +573,7 @@ $$
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
 <div class="pl-8 mr-8">
-<p>Si on a aucune information sur la répartition des nombres, on utilise par défaut le modèle du tableau aléatoire pour calculer des complexités en moyenne d'algorithmes manipulant des tableaux d'entiers tableaux d'entiers.</p>
+<p>Si on n'a aucune information sur la répartition des nombres, on utilise par défaut le modèle du tableau aléatoire pour calculer des complexités en moyenne d'algorithmes manipulant des tableaux d'entiers.</p>
 </div>
 </div>
 <h2 id="exemple-2-maximum-d-un-tableau"><span id="max-tableau"></span>Exemple 2 : Maximum d'un tableau</h2>
@@ -621,13 +621,13 @@ $$
 <li>si le tableau est trié par ordre décroissant, elle n'est plus jamais affectée ensuite,</li>
 <li>si le tableau est trié par ordre croissant, elle est réaffectée à chaque itération.</li>
 </ul>
-<p>Ce différentiel important nous amène à nous intéresser à la complexité en moyenne de ce nombre d'affectations. Pour cela il faut se fixer un modèle probabiliste. On a a priori aucune restriction sur les valeurs du tableau mais comme ils ne sont utilisés qu'en comparaisons des autres valeurs du tableau on a pas besoin de considérer une infinité de valeurs. Ceci justifie d'utiliser le modèle du tableau aléatoire pour notre calcul de complexité en moyenne.</p>
+<p>Ce différentiel important nous amène à nous intéresser à la complexité en moyenne de ce nombre d'affectations. Pour cela il faut se fixer un modèle probabiliste. On n'a a priori aucune restriction sur les valeurs du tableau mais comme elles ne sont utilisées qu'en comparaison des autres valeurs du tableau on n'a pas besoin de considérer une infinité de valeurs. Ceci justifie d'utiliser le modèle du tableau aléatoire pour notre calcul de complexité en moyenne.</p>
 <p>Notons $X_i$ la variable aléatoire telle que :</p>
 <div>
 $$
 X_i = 
 \begin{cases}
-1 & \text{si }T[i] = \max(T[:i-1])\\
+1 & \text{si }T[i] = \max(T[:i+1])\\
 0 & \text{sinon}
 \end{cases}
 $$
@@ -644,15 +644,15 @@ C_{\text{moy}}(n)
 $$
 </div>
 <p>Il nous faut maintenant calculer $\Pr[X_i = 1]$.</p>
-<p>Pour qu'une permutation $T$ de $[1 .. n]$ soit telle que $T[i] = \max(T[:i])$ il faut :</p>
+<p>Pour qu'une permutation $T$ de $[1 .. n]$ soit telle que $T[i] = \max(T[:i+1])$ il faut :</p>
 <ol>
 <li>choisir $i+1$ éléments de $\{1, ..., n\}$ : il y a $\binom{n}{i+1}$ choix possibles.</li>
 <li>placer le plus grand des éléments choisis précédemment à la position $T[i]$ : 1 choix possible</li>
 <li>placer les $i$ éléments restants aux $i$ premières places de $T$ : $(i)!$ choix possibles</li>
 <li>placer les $n-i-1$ éléments restants aux $n-i-1$ dernières places de $T$: $(n-i-1)!$ choix possibles</li>
 </ol>
-<p>Il y a donc : $\binom{n}{i+1} \cdot 1 \cdot (i)! \cdot (n-i-1)! = \frac{n!}{(i+1)! \cdot (n-i-1)!} \cdot i! \cdot (n-i-1)! = \frac{n!}{i+1}$ permutation possibles.</p>
-<p>On en conclut que la probabilité $\Pr[X_i = 1]$ qu'une permutation $T$ soit telle que $T[i] = \max(T[:i-1])$ vaut $\frac{\frac{n!}{i+1}}{n!} = \frac{1}{i+1}$ et donc :</p>
+<p>Il y a donc : $\binom{n}{i+1} \cdot 1 \cdot (i)! \cdot (n-i-1)! = \frac{n!}{(i+1)! \cdot (n-i-1)!} \cdot i! \cdot (n-i-1)! = \frac{n!}{i+1}$ permutations possibles.</p>
+<p>On en conclut que la probabilité $\Pr[X_i = 1]$ qu'une permutation $T$ soit telle que $T[i] = \max(T[:i+1])$ vaut $\frac{\frac{n!}{i+1}}{n!} = \frac{1}{i+1}$ et donc :</p>
 <div>
 $$
 \begin{array}{lclr}
@@ -697,7 +697,7 @@ C_{\text{moy}}(n)
 $$
 </div>
 <p>La complexité en moyenne du nombre d'affectations est en $\Theta(\ln(T.\mbox{\small longueur}))$ (chouette résultat, non ?), ce qui est, <a href="../complexit%C3%A9-algorithmes/#importance-log">rappelez-vous</a> une excellente complexité !</p>
-<p>La figure suivante montre un exemple de mesure des trois complexités :</p>
+<p>La figure suivante montre un exemple de mesure du nombre moyen d'affectations :</p>
 <p><img src="Figure_2.png" alt="figure"></p>
 <p>On voit bien que la complexité moyenne est très faible malgré la taille de tableau pouvant aller à plus d'un million d'éléments.</p>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
@@ -774,7 +774,7 @@ fig<span class="token punctuation">,</span> ax <span class="token operator">=</s
 
 ax<span class="token punctuation">.</span>set_title<span class="token punctuation">(</span><span class="token string">"Maximum d'un tableau"</span><span class="token punctuation">)</span>
 ax<span class="token punctuation">.</span>set_xlabel<span class="token punctuation">(</span><span class="token string">"taille du tableau"</span><span class="token punctuation">)</span>
-ax<span class="token punctuation">.</span>set_ylabel<span class="token punctuation">(</span><span class="token string">"nombre de mise à jour moyenne"</span><span class="token punctuation">)</span>
+ax<span class="token punctuation">.</span>set_ylabel<span class="token punctuation">(</span><span class="token string">"nombre moyen de mises à jour"</span><span class="token punctuation">)</span>
 
 p1<span class="token punctuation">,</span> <span class="token operator">=</span>  ax<span class="token punctuation">.</span>plot<span class="token punctuation">(</span>x<span class="token punctuation">,</span> n_moy<span class="token punctuation">,</span> <span class="token string">'o-'</span><span class="token punctuation">,</span> label<span class="token operator">=</span><span class="token string">"moyenne"</span><span class="token punctuation">)</span>
 

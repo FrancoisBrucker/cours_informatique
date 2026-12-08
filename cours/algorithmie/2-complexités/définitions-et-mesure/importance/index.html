@@ -130,7 +130,7 @@
 <p>Notez bien que la complexité logarithmique est la même quelle que soit la base utilisée puisque $\log_k(n) = \frac{\ln (n)}{\ln (k)}$ et donc $\log_k(n) = K\cdot \ln(n)$ avec $K = \frac{1}{\ln (k)}$ constant.</p>
 </div>
 </div>
-<p>Il est crucial de chercher la meilleure complexité pour un algorithme car ses performances seront drastiquement différentes selon le type de complexité qu'il possède, comme le montrent les deux tableaux ci-dessous, repris du livre <a href="https://en.wikipedia.org/wiki/Computers_and_Intractability">Computer and intractability</a>. Comme on va le voir :</p>
+<p>Il est crucial de chercher la meilleure complexité pour un algorithme car ses performances seront drastiquement différentes selon le type de complexité qu'il possède, comme le montrent les deux tableaux ci-dessous, repris du livre <a href="https://en.wikipedia.org/wiki/Computers_and_Intractability">Computers and Intractability</a>. Comme on va le voir :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
@@ -198,7 +198,7 @@
 </tr>
 <tr>
 <td>$n^5$</td>
-<td>1s</td>
+<td>0.1 s</td>
 <td>3.2 s</td>
 <td>24.3 s</td>
 <td>1.7 min</td>
@@ -249,8 +249,8 @@
 <tr>
 <td>$\ln(n)$</td>
 <td>$N0$</td>
-<td>$e^{100} \cdot N0$</td>
-<td>$e^{1000} \cdot N0$</td>
+<td>$N0^{100}$</td>
+<td>$N0^{1000}$</td>
 </tr>
 <tr>
 <td>$n$</td>
@@ -312,7 +312,7 @@ $$</p>
 <p><a href="https://www.youtube.com/watch?v=Dgh8673ymdo">une preuve de la formule</a></p>
 </div>
 </div>
-<p>On a donc que $n!$ est de l'ordre de $n^{n+1/2}$, qui est vachement plus grand que $2^{n}$ qui est déjà gigantesque.</p>
+<p>On a donc que $n!$ est de l'ordre de $n^{n+1/2}e^{-n}$, qui est vachement plus grand que $2^{n}$ qui est déjà gigantesque.</p>
 <p>Par exemple :</p>
 <ul>
 <li>$10! = 3628800$</li>

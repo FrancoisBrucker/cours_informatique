@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Bornes théorique de la complexité du problème du tri</title>
+    <title>Bornes théoriques de la complexité du problème du tri</title>
 
     
 
@@ -71,7 +71,7 @@
       
 <article data-pagefind-body="">
 
-  <h1>Bornes théorique de la complexité du problème du tri</h1>
+  <h1>Bornes théoriques de la complexité du problème du tri</h1>
   <div data-pagefind-ignore="">
     
 
@@ -88,7 +88,7 @@
 </svg>
 <div class="pl-8 mr-8">
 
-<a class="interne" href="/cours_informatique/cours/">Cours</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/">Algorithmie</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/">Complexité de problèmes algorithmiques</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/">Problème du tri</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/complexité-problème/">Bornes théorique de la complexité du problème du tri</a>
+<a class="interne" href="/cours_informatique/cours/">Cours</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/">Algorithmie</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/">Complexité de problèmes algorithmiques</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/">Problème du tri</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/complexité-problème/">Bornes théoriques de la complexité du problème du tri</a>
 
 </div>
 </div>
@@ -118,7 +118,7 @@
 <li>$[3, 1, 2]$</li>
 <li>$[3, 2, 1]$</li>
 </ol>
-<p>Quelque soit la forme de l'entrée (de 1 à 6), l'algorithme de tri doit rendre la forme 1 : un algorithme de tri doit pouvoir distinguer parmi toutes les permutations d'un tableau où toutes ses valeurs sont deux à deux différentes.</p>
+<p>Quelle que soit la forme de l'entrée (de 1 à 6), l'algorithme de tri doit rendre la forme 1 : un algorithme de tri doit pouvoir distinguer parmi toutes les permutations d'un tableau où toutes ses valeurs sont deux à deux différentes.</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -146,18 +146,22 @@
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Il y a $n!$  permutations différentes pour un tableau de taille $n$ dont les éléments sont deux à deux différents et une seule de ces permutation est triée.</p>
+<p>Il y a $n!$  permutations différentes pour un tableau de taille $n$ dont les éléments sont deux à deux différents et une seule de ces permutations est triée.</p>
 </div>
 </details>     
 </div>
 <h2 id="borne-maximum">Borne maximum</h2>
-<p>Une première borne simple consiste à créer un algorithme qui calcule toutes les $n!$ permutations d'un tableau et vérifie (avec <a href="../reconnaissance/#algorithme-est-trie">notre algorithme <code class="language-">est_trié</code></a>) pour chacune d'elle si elle est triée.</p>
+<p>Classiquement, pour trouver une borne maximum à un problème algorithmique dont on connaît un algorithme de vérification efficace (c'est notre cas avec <a href="../reconnaissance/#algorithme-est-trie">l'algorithme <code class="language-">est_trie</code></a> qui est de complexité linéaire) on parcourt toutes les possibilités jusqu'à en trouver une qui vérifie l'algorithme de vérification.</p>
+<p>Mettons en œuvre cette stratégie en utilisant notre <a href="../../../interm%C3%A8de-1/algorithmes-classiques/#algorithme-successeur">algorithme <code class="language-">successeur</code></a></p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode">
+</code></pre>
 <blockquote>
-<p>TBD dire que c;est classique. On énumère toutes les possibilités esi on a un moyen de vérifier rapide.</p>
+<p>TBD ici</p>
 </blockquote>
+<p>Une première borne simple consiste à créer un algorithme qui calcule toutes les $n!$ permutations d'un tableau et vérifie (avec <a href="../reconnaissance/#algorithme-est-trie">notre algorithme <code class="language-">est_trie</code></a>) pour chacune d'elles si elle est triée.</p>
 <h3 id="permutations">Permutations</h3>
 <p>Commençons par trouver toutes les permutations en utilisant l'algorithme suivant :</p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">permutations_rec</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">i</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span></span>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">permutations_rec</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">i</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">∅</span></span><span class="token punctuation">:</span></span>
 <span class="highlight-line">    <span class="token keyword">si</span> <span class="token variable parameter">i</span> <span class="token operator">≥</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">        <span class="token keyword">affiche</span> <span class="token variable parameter">T</span></span>
 <span class="highlight-line">        <span class="token keyword">rendre</span> ∅</span>
@@ -166,8 +170,8 @@
 <span class="highlight-line">        permutations_rec<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">i</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span></span>
 <span class="highlight-line">        <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span></span>
 <span class="highlight-line"></span>
-<span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">permutations</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span></span>
-<span class="highlight-line">    mélange_rec<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span></span></code></pre>
+<span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">permutations</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">∅</span></span><span class="token punctuation">:</span></span>
+<span class="highlight-line">    permutations_rec<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span></span></code></pre>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
 <details class="group">
 <summary class="list-none py-0.5">
@@ -226,14 +230,14 @@
 [3, 2, 0, 1]
 [3, 0, 2, 1]
 [3, 0, 1, 2]</code></pre>
-<p>Qui correspond bien à toutes les permutation du tableau en entrée. Maintenant que nous sommes convaincu que l'algorithme fonctionne, essayons de le prouver.</p>
+<p>Qui correspond bien à toutes les permutations du tableau en entrée. Maintenant que nous sommes convaincus que l'algorithme fonctionne, essayons de le prouver.</p>
 <blockquote>
 <p>TBD à écrire plus précisément</p>
 </blockquote>
 <ol>
 <li>on prouve que le tableau est inchangé.</li>
 <li>il ne modifie pas T[:i]</li>
-<li>qu'il affiche toutes les permutation de T[i:]</li>
+<li>qu'il affiche toutes les permutations de T[i:]</li>
 </ol>
 <p>On peut maintenant ajouter notre :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">permutations_rec</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">i</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span>
@@ -246,7 +250,7 @@
         <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span>
 
 <span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">permutations</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span>
-    mélange_rec<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span></code></pre>
+    permutations_rec<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span></code></pre>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
 <details class="group">
 <summary class="list-none py-0.5">
@@ -292,9 +296,9 @@
 <p>Une borne maximum de la complexité du problème du tri d'un tableau à $n$ éléments est $\mathcal{O}(n! \cdot n)$.</p>
 </div>
 </div>
-<p>Il existe des algorithmes simple de tri que vous avez sûrement déjà vu au cours de votre vie, comme par exemple <a href="#tri-s%C3%A9lection">le tri par selection</a> (que l'on analysera plus tard) dont la complexité est en $\mathcal{O}(n^2)$ opérations avec $n$ la taille du tableau à trier. On en conclut :</p>
+<p>Il existe des algorithmes simples de tri que vous avez sûrement déjà vus au cours de votre vie, comme par exemple <a href="../algorithme-s%C3%A9lection/">le tri par sélection</a> (que l'on analysera plus tard) dont la complexité est en $\mathcal{O}(n^2)$ opérations avec $n$ la taille du tableau à trier. On en conclut qu'une meilleure borne maximum de la complexité du problème du tri est $\mathcal{O}(n^2)$.</p>
 <h2 id="borne-minimum">Borne minimum</h2>
-<p>En utilisant la propriété <a href="#n-test-2n">du nombre de cas à distinguer</a>, on en déduit que comme tout algorithme de tri d'un tableau à $n$ élément doit distinguer parmi $n!$ cas :</p>
+<p>En utilisant la propriété <a href="../../d%C3%A9finitions/#n-test-2n">du nombre de cas à distinguer</a>, on en déduit que comme tout algorithme de tri d'un tableau à $n$ éléments doit distinguer parmi $n!$ cas :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -305,7 +309,10 @@
 <p>Une borne minimum de la complexité du problème du tri d'un tableau à $n$ éléments est $\Omega(\ln(n!))$.</p>
 </div>
 </div>
-<p>Pour expliciter ce qu'est $\ln(n!)$, utilisons la propriété suivante :</p>
+<blockquote>
+<p>TBD rappeler l'intermède I
+Pour expliciter ce qu'est $\ln(n!)$, utilisons la propriété suivante :</p>
+</blockquote>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -364,21 +371,21 @@ $$
 \end{array}
 $$
 </div>
-<p>Poursuivons en remarquant que puisque  $\ln(a\cdot x) = \ln(a) + \ln(x)$, on a $\ln(ax) \geq a\cdot \ln(x)$ si $\frac{\ln(a)}{a-1} \geq \ln(x)$, et donc $\ln(n/2) \geq \ln(n)/2$ pour $n \geq 2\ln(2)$. On combine cette inégalité à notre encadrement précédent pour trouver (pour $n \geq 2\ln(2)$) :</p>
+<p>Poursuivons en remarquant que $\ln(n/2) = \ln(n) - \ln(2) \geq \ln(n)/2$ dès que $\ln(n) \geq 2\ln(2)$, c'est-à-dire pour $n \geq 4$. On combine cette inégalité à notre encadrement précédent pour trouver (pour $n \geq 4$) :</p>
 <p>$$
 \frac{n}{2}(\frac{1}{2}(\ln(n))) \leq \ln(n!) \leq n\ln(n)
 $$</p>
-<p>Ce qui se dérive directement, pour $n \geq 4 \geq 2\ln(2)$, en :</p>
+<p>Ce qui se dérive directement, pour $n \geq 4$, en :</p>
 <p>$$\frac{1}{4} \leq \frac{\ln(n!)}{n\ln(n)} \leq 1$$</p>
 <p>Enfin, on peut montrer les équivalences de $\mathcal{O}$ :</p>
 <ul>
-<li>si $g(n)$ est en $\mathcal{O}(\ln(n!))$ il existe $N_0$ et $C$ tel que : $g(n) &lt; C \cdot \ln(n!)$ pour n &gt; $N_0$. On a donc $g(n) &lt; C \cdot \ln(n!) &lt; C \cdot n\ln(n)$ : $g(n)$ est en $\mathcal{O}(n\ln(n))$.</li>
-<li>si $g(n)$ est en $\mathcal{O}(n\ln(n))$ il existe $N_0$ et $C$ tel que : $g(n) &lt; C \cdot n\ln(n)$ pour n &gt; $N_0$. Pour $N_1 = \max(N_0, 4)$ on a donc $g(n) &lt; C \cdot \ln(n!) &lt; C \cdot 4 \cdot \ln(n!)$ : $g(n)$ est en $\mathcal{O}(\ln(n!))$.</li>
+<li>si $g(n)$ est en $\mathcal{O}(\ln(n!))$ il existe $N_0$ et $C$ tels que : $g(n) &lt; C \cdot \ln(n!)$ pour n &gt; $N_0$. On a donc $g(n) &lt; C \cdot \ln(n!) &lt; C \cdot n\ln(n)$ : $g(n)$ est en $\mathcal{O}(n\ln(n))$.</li>
+<li>si $g(n)$ est en $\mathcal{O}(n\ln(n))$ il existe $N_0$ et $C$ tels que : $g(n) &lt; C \cdot n\ln(n)$ pour n &gt; $N_0$. Pour $n &gt; N_1 = \max(N_0, 4)$ on a donc $g(n) &lt; C \cdot n\ln(n) \leq 4 \cdot C \cdot \ln(n!)$ : $g(n)$ est en $\mathcal{O}(\ln(n!))$.</li>
 </ul>
 </div>
 </details>     
 </div>
-<p>Cet equivalence nous donne finalement la borne minimum courante :</p>
+<p>Cette équivalence nous donne finalement la borne minimum courante :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -389,7 +396,7 @@ $$</p>
 <p>Tout algorithme de tri d'une liste à $n$ éléments est en $\Omega(n\ln(n))$ opérations.</p>
 </div>
 </div>
-<p>Une borne min du problème du <em>&quot;tri&quot;</em> est donc $\mathcal{O}(n\ln(n))$ où $n$ est la taille du tableau en entrée. La partie suivante montrera qu'il existe des algorithmes de tri complexité $\mathcal{O}(n\ln(n))$ (<a href="../algorithme-fusion/">le tri fusion par exemple</a>), on en conclut donc un peu en avance que :</p>
+<p>Une borne min du problème du <em>&quot;tri&quot;</em> est donc $\Omega(n\ln(n))$ où $n$ est la taille du tableau en entrée. La partie suivante montrera qu'il existe des algorithmes de tri de complexité $\mathcal{O}(n\ln(n))$ (<a href="../algorithme-fusion/">le tri fusion par exemple</a>), on en conclut donc un peu en avance que :</p>
 <div id="complexité-problème"></div>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -398,7 +405,7 @@ $$</p>
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>La complexité du problème du tri est n $\Theta(n\ln(n))$ opérations.</p>
+<p>La complexité du problème du tri est en $\Theta(n\ln(n))$ opérations.</p>
 </div>
 </div>
 

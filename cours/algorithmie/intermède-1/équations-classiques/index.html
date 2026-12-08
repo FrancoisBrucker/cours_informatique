@@ -98,7 +98,7 @@
   </div>
   
 
-  <p>Lors de calculs récursif de complexité, on va de nombreuses fois avoir les mêmes équations à résoudre. Cette série d'exercices va vous montrer les plus classiques et leur usage dans les calculs de complexité. Quelques équations de récurrences sont à connaître car elles donnent de complexités très différentes.</p>
+  <p>Lors de calculs récursifs de complexité, on va de nombreuses fois avoir les mêmes équations à résoudre. Cette série d'exercices va vous montrer les plus classiques et leur usage dans les calculs de complexité. Quelques équations de récurrence sont à connaître car elles donnent des complexités très différentes.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
@@ -144,7 +144,7 @@ C(n) &=& \mathcal{O}(1) + C(n - K)\\
 \end{array}
 $$
 </div>
-<p>La formule ci-dessus est vraie <strong>quelque soit</strong> $p$. On peut donc prendre la valeur qui nous arrange. Comme on connaît $C(1)$, si on prend $p$ tel que $n - p\cdot K = 1$, c'est à dire $p = \frac{n-1}{K}$, on a plus d'inconnue à droite de l'égalité :</p>
+<p>La formule ci-dessus est vraie <strong>quel que soit</strong> $p$. On peut donc prendre la valeur qui nous arrange. Comme on connaît $C(1)$, si on prend $p$ tel que $n - p\cdot K = 1$, c'est-à-dire $p = \frac{n-1}{K}$, on n'a plus d'inconnue à droite de l'égalité :</p>
 <div>
 $$
 \begin{array}{lcl}
@@ -193,8 +193,8 @@ $$
 \begin{array}{lcl}
 C(n) &=& \mathcal{O}(n) + C(n - K)\\
      &=& \mathcal{O}(n) + \mathcal{O}(n - K) + C(n - 2\cdot K)\\
-     &=& \mathcal{O}(n) + \mathcal{O}(n - K) + (\mathcal{O}(n - 2\cdot K) + \mathcal{O}(n - 2\cdot K - K))\\
-     &=& \mathcal{O}(n) + \mathcal{O}(n - K) + \mathcal{O}(n - 2\cdot K) + \mathcal{O}(n - 3\cdot K)\\
+     &=& \mathcal{O}(n) + \mathcal{O}(n - K) + (\mathcal{O}(n - 2\cdot K) + C(n - 2\cdot K - K))\\
+     &=& \mathcal{O}(n) + \mathcal{O}(n - K) + \mathcal{O}(n - 2\cdot K) + C(n - 3\cdot K)\\
      &=& \dots\\
      &=& \sum\limits_{i=0}^{p-1} \mathcal{O}(n - iK) + C(n - p\cdot K)\\
      &=& \mathcal{O}(n\cdot p- K\sum\limits_{i=0}^{p-1} i) + C(n - p\cdot K)\\
@@ -203,7 +203,7 @@ C(n) &=& \mathcal{O}(n) + C(n - K)\\
 \end{array}
 $$
 </div>
-<p>Comme on connaît $C(1)$m on prend $p$ tel que $n - p\cdot K = 1$, c'est à dire : $p = \frac{n-1}{K}$ :</p>
+<p>Comme on connaît $C(1)$, on prend $p$ tel que $n - p\cdot K = 1$, c'est-à-dire : $p = \frac{n-1}{K}$ :</p>
 <div>
 $$
 \begin{array}{lcl}
@@ -432,16 +432,20 @@ $$
 </div>
 </details>     
 </div>
-<p>Terminons cette partie avec un piège classique dans lequel tombent (pratiquement tous) les débutants :</p>
+<p>Les équations précédentes diminuent la taille du problème d'une quantité constante ou le divisent par une constante. Lorsque l'on fait <strong>plusieurs</strong> appels récursifs en ne diminuant la taille que d'une constante, la complexité explose :</p>
+<p><span id="équation-2C(n-1)"></span></p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Quelle équation de complexité $C(n)$ vérifie l'algorithme suivant ?</p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">f</span><span class="token punctuation">(</span><span class="token parameter variable">n</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
-    <span class="token keyword">si</span> <span class="token variable parameter">n</span> <span class="token operator">&lt;</span> <span class="token number">2</span><span class="token punctuation">:</span>
-        <span class="token keyword">rendre</span> <span class="token number">1</span>
-    <span class="token keyword">rendre</span> f<span class="token punctuation">(</span><span class="token variable parameter">n</span> <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token operator">*</span> f<span class="token punctuation">(</span><span class="token variable parameter">n</span> <span class="token operator">//</span> <span class="token number">4</span><span class="token punctuation">)</span></code></pre>
-<p>Calculer sa complexité via un encadrement et en utilisant les équations précédentes</p>
+<p>Que vaut $C(n)$ si :</p>
+<div>
+$$
+\begin{cases}
+C(n) = \mathcal{O}(1) + 2\cdot C(n - 1)\\
+C(1) = \mathcal{O}(1)
+\end{cases}
+$$
+</div>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -461,7 +465,136 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Le piège se trouve dans la troisième ligne de l'algorithme. Elle consiste en :</p>
+<div>
+$$
+\begin{array}{lcl}
+C(n) &=& \mathcal{O}(1) + 2\cdot C(n - 1)\\
+     &=& \mathcal{O}(1) + 2\cdot \mathcal{O}(1) + 4\cdot C(n - 2)\\
+     &=& \dots\\
+     &=& \sum\limits_{0\leq i < p} (2^i \cdot \mathcal{O}(1)) + 2^p \cdot C(n - p)\\
+     &=& \mathcal{O}(2^{p}-1) + 2^p \cdot C(n - p)\\
+\end{array}
+$$
+</div>
+<p>En prenant $p = n - 1$ on obtient $C(n) = \mathcal{O}(2^{n-1} - 1) + 2^{n-1}\cdot C(1) = \mathcal{O}(2^n)$. Comme on a aussi $C(n) \geq 2^{n-1}\cdot C(1)$, on a même $C(n) = \Theta(2^n)$.</p>
+<p>C'est l'équation de complexité des <a href="../../2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#tours-Hano%C3%AF">tours de Hanoï</a>.</p>
+</div>
+</details>     
+</div>
+<p>Si le second appel récursif se fait sur un problème légèrement plus petit, la complexité reste exponentielle. On va donner une formule générale qui s'avère parfois très pratique :</p>
+<p><span id="équation-fibonacci"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Soient $a$ et $b$ deux réels positifs tels que $a + b &gt; 1$. Si :</p>
+<div>
+$$
+\begin{cases}
+C(n) = \mathcal{O}(1) + a\cdot C(n - 1) + b \cdot C(n - 2)\\
+C(1) = C(2) = \mathcal{O}(1)
+\end{cases}
+$$
+</div>
+<p>Alors $C(n) = \Theta(\varphi^n)$ avec $\varphi$ la plus grande racine du polynôme $P(x) = x^2 - ax -b$</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details class="group" open="">
+<summary class="list-none py-0.5">
+<svg class="group-open:hidden absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="group-open:block hidden absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="group-open:hidden inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Commençons par supprimer le $\mathcal{O}(1)$ de nos équation pour se ramener à un cas bien défini. Notons $c &gt; 0$ la constante du $\mathcal{O}(1)$ de la formule de récurrence. On a alors $C(n) = c + a\cdot C(n - 1) + b\cdot C(n - 2)$ pour $n &gt; 2$. On pose alors $\gamma = \frac{c}{a + b - 1}$ ($\gamma  &gt; 0$ car $a + b \geq 2$) et $D(n) = C(n) + \gamma$, ce qui donne pour $n &gt; 2$ :</p>
+<div>
+$$
+\begin{array}{lcl}
+D(n) &=& c + a\cdot (D(n - 1) - \gamma) + b\cdot (D(n - 2) - \gamma) + \gamma\\
+     &=& a\cdot D(n - 1) + b\cdot D(n - 2) + c - \gamma\cdot (a + b - 1)\\
+     &=& a\cdot D(n - 1) + b\cdot D(n - 2)
+\end{array}
+$$
+</div>
+<p>On va montrer l'encadrement suivant par récurrence :</p>
+<div>
+$$
+\min(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^n \leq D(n) \leq \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^n
+$$
+</div>
+<p>C'est vrai pour $n = 1$ et $n = 2$ car $\varphi &gt; 1$ ($P(x)$ est croissant pour $x\geq 0$ et comme $P(1) = 1 - a - b &lt; 0$ sa plus grande racine $\varphi$ est donc strictement plus grande)</p>
+<p>On suppose l'encadrement vrai pour $n - 1$ et $n - 2$. Pour $n$, comme $a$ et $b$ sont positifs :</p>
+<div>
+$$
+\begin{array}{lclr}
+D(n) &=& a\cdot D(n - 1) + b\cdot D(n - 2)\\
+& \leq& \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot (a\cdot\varphi^{n-1} + b\cdot\varphi^{n-2})\\
+&& \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^{n-2}\cdot(a\cdot\varphi + b)\\
+&& \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^{n-2}\cdot\varphi^2&\text{comme }P(\varphi) = 0\text{ on a } \varphi^2 = a\cdot\varphi + b\\
+&& M\cdot\varphi^n
+\end{array}
+$$
+</div>
+<p>On procède de même pour montrer que $D(n) \geq \min(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^n$.</p>
+<p>Cet encadrement montre que $D(n) = \Theta(\varphi^n)$ et on conclut en remarquant que $C(n) = \Theta(D(n))$.</p>
+</div>
+</details>     
+</div>
+<p>On retrouve :</p>
+<ul>
+<li>pour $a = 2$ et $b = 0$ : $\varphi = 2$, c'est <a href="#%C3%A9quation-2C(n-1)">l'équation précédente</a> (tours de Hanoï),</li>
+<li>pour $a = b = 1$ : $\varphi = \frac{1+\sqrt{5}}{2}$ <a href="https://fr.wikipedia.org/wiki/Nombre_d%27or">le nombre d'or</a>, c'est la complexité de <a href="../algorithmes-classiques/#algorithme-fibonacci-rec">l'algorithme récursif naïf de Fibonacci</a>.</li>
+</ul>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>L'hypothèse $a + b \geq 2$ est nécessaire : si $a + b = 1$ on a $\varphi = 1$ alors que $C(n) = \Theta(n)$ (par exemple $C(n) = \mathcal{O}(1) + C(n - 1)$ du premier exercice).</p>
+</div>
+</div>
+<p>Terminons cette partie avec un piège classique dans lequel tombent (pratiquement tous) les débutants :</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Quelle équation de complexité $C(n)$ vérifie l'algorithme suivant ?</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">f</span><span class="token punctuation">(</span><span class="token parameter variable">n</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
+    <span class="token keyword">si</span> <span class="token variable parameter">n</span> <span class="token operator">&lt;</span> <span class="token number">2</span><span class="token punctuation">:</span>
+        <span class="token keyword">rendre</span> <span class="token number">1</span>
+    <span class="token keyword">rendre</span> f<span class="token punctuation">(</span><span class="token variable parameter">n</span> <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token operator">*</span> f<span class="token punctuation">(</span><span class="token variable parameter">n</span> <span class="token operator">//</span> <span class="token number">4</span><span class="token punctuation">)</span></code></pre>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details class="group">
+<summary class="list-none py-0.5">
+<svg class="group-open:hidden absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="group-open:block hidden absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="group-open:hidden inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Le piège se trouve dans la dernière ligne de l'algorithme. Elle consiste en :</p>
 <ul>
 <li>le calcul de $f(n//2)$</li>
 <li>le calcul de $f(n//4)$</li>
@@ -477,15 +610,47 @@ C(1) = \mathcal{O}(1)
 \end{cases}
 $$
 </div>
+</div>
+</details>     
+</div>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>En déduire que l'on a l'encadrement suivant :</p>
+<div>
+$$
+\Omega(\sqrt{n}) = C(n) = \mathcal{O}(n)
+$$
+</div>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details class="group">
+<summary class="list-none py-0.5">
+<svg class="group-open:hidden absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="group-open:block hidden absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="group-open:hidden inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
 <p>La complexité est croissante, on peut donc écrire :</p>
 <div>
 $$
 \begin{array}{lcl}
-\mathcal{O}(1) + 2C(\frac{n}{4}) &\leq C(n) \leq& \mathcal{O}(1) + 2C(\frac{n}{2})
+\Theta(1) + 2C(\frac{n}{4}) &\leq C(n) \leq& \Theta(1) + 2C(\frac{n}{2})
 \end{array}
 $$
 </div>
-<p>L'équation de gauche se résolvant exactement de la même manière que celle de droite on obtient $\mathcal{O}(n)  \leq C(n) \leq \mathcal{O}(n)$, donc : $C(n) = \mathcal{O}(n)$.</p>
+<p>L'équation de droite a été résolue précédemment et donne $C(n) = \mathcal{O}(n)$. L'équation de gauche se résout de la même manière en prenant $p = \log_4(n)$ : on obtient $\Theta(2^{\log_4(n)}) = \Theta(\sqrt{n})$. On a donc bien l'encadrement demandé.</p>
+<p>En cherchant une solution de la forme $C(n) = \Theta(n^\alpha)$, comme $C(n) = \mathcal{O}(1) + C(\frac{n}{2}) + C(\frac{n}{4})$, on doit avoir $n^\alpha = (\frac{n}{2})^\alpha + (\frac{n}{4})^\alpha$. Donc $\alpha$ doit vérifier $\frac{1}{2^\alpha} + \frac{1}{4^\alpha} = 1$, ce qui implique que $2^{-\alpha}$ doit être une racine de $P(x) = x^2 + x -1$. On en conclut que $2^{-\alpha} = \frac{\sqrt{5}-1}{2}$ (seule racine positive). Or $\frac{\sqrt{5}-1}{2} = \frac{1}{\varphi}$ avec $\varphi = \frac{1+\sqrt{5}}{2}$ <a href="https://fr.wikipedia.org/wiki/Nombre_d%27or">le nombre d'or</a>. On a donc $2^\alpha = \varphi$ et la complexité $C(n)$ est en $\Theta(n^{\log_2(\varphi)})$, soit environ $\Theta(n^{0.69})$.</p>
 </div>
 </details>     
 </div>

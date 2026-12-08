@@ -98,8 +98,8 @@
   </div>
   
 
-  <p>Lors de calculs de complexité, on va de nombreuses fois avoir les mêmes sommes à estimer, voir à calculer.</p>
-<p>Cette série d'exercice va vous montrer les plus classiques (on en a d'ailleurs déjà vu certaines) et leur usage dans les calculs de complexité. On aura presque jamais besoin de les calculer explicitement, seul les équivalence en $\Theta$ ou en $\mathcal{O}$ vont nous intéresser.</p>
+  <p>Lors de calculs de complexité, on va de nombreuses fois avoir les mêmes sommes à estimer, voire à calculer.</p>
+<p>Cette série d'exercices va vous montrer les plus classiques (on en a d'ailleurs déjà vu certaines) et leur usage dans les calculs de complexité. On n'aura presque jamais besoin de les calculer explicitement, seules les équivalences en $\Theta$ ou en $\mathcal{O}$ vont nous intéresser.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
@@ -108,8 +108,8 @@
 <p><a href="https://fr.wikipedia.org/wiki/S%C3%A9rie_(math%C3%A9matiques)">Séries</a></p>
 </div>
 </div>
-<h2 id="series-des-premiers-entiers">Séries des premiers entiers</h2>
-<p>Classiques et se démontrent aisément par récurrence (mais faite tout de même les calculs pour vous en rendre compte). Montrez que :</p>
+<h2 id="series-des-premiers-entiers"><span id="séries-des-premiers-entiers"></span>Séries des premiers entiers</h2>
+<p>Classiques et se démontrent aisément par récurrence (mais faites tout de même les calculs pour vous en rendre compte). Montrez que :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
@@ -144,6 +144,7 @@ $$
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
+<p>Montrez que pour tout entier $k$ :</p>
 <div>
 $$
 \sum_{i=0}^{n}i^k = \Theta(n^{k+1})
@@ -227,7 +228,7 @@ $$
 </div>
 </div>
 </div>
-<p>En complexité c'est souvent avec des puissance de 2 que l'on va jouer. Por le coup, il est utile de connaître les valeurs des sommes car elles sont souvent des calculs intermédiaires :</p>
+<p>En complexité c'est souvent avec des puissances de 2 que l'on va jouer. Pour le coup, il est utile de connaître les valeurs des sommes car elles sont souvent des calculs intermédiaires :</p>
 <div id="problème-1/2^i"></div>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -275,7 +276,7 @@ $$
 <p>La seconde série a <a href="https://fr.wikipedia.org/wiki/1/2_%2B_1/4_%2B_1/8_%2B_1/16_%2B_%E2%8B%AF">une interprétation géométrique</a></p>
 </div>
 </div>
-<p>Une variation classique de la série géométrique, vue par exemple dans le calcul du tri rapide pour $r=2$ est :</p>
+<p>Une variation classique de la série géométrique, que l'on retrouve parfois dans le calcul de complexités est :</p>
 <div>
 $$
 S'_n = \sum_{i=1}^{n}i\cdot r^i
@@ -284,10 +285,10 @@ $$
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Montrez que :</p>
+<p>Montrez que, si $r \neq 1$ :</p>
 <div>
 $$
-S'_n = \sum_{i=1}^{n}i\cdot r^i = \frac{r^{n+1}}{n+2} \cdot \frac{r + (1+1/n)/(1+2/n)}{(1-r)^2} + \frac{r}{(1-r)^2}
+S'_n = \sum_{i=1}^{n}i\cdot r^i = \frac{n\cdot r^{n+2} - (n+1)\cdot r^{n+1} + r}{(1-r)^2}
 $$
 </div>
 </div>
@@ -317,12 +318,12 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>On a : $S'_n = rP'(r)$ et donc e n utilisant <a href="#probl%C3%A8me-r%5Ei">la formule explicite de $P(x) = \frac{1-x^{n+1}}{1-x}$</a>, on a :</p>
+<p>On a : $S'_n = rP'(r)$ et donc en utilisant <a href="#probl%C3%A8me-r%5Ei">la formule explicite</a> $P(x) = \frac{1-x^{n+1}}{1-x} - 1$ (le $-1$ disparaît en dérivant), on a :</p>
 <div>
 $$
 \begin{array}{lcl}
-P'(x) &=& \frac{-(n+1)r^n(1-r)-(1-r^{n+1})}{(1-r)^2}\\
-&=& \frac{(n+2)\cdot r^{n+1} + (n+1)\cdot r^{n} + 1}{(1-r)^2}\\
+P'(x) &=& \frac{-(n+1)x^n(1-x)+(1-x^{n+1})}{(1-x)^2}\\
+&=& \frac{n\cdot x^{n+1} - (n+1)\cdot x^{n} + 1}{(1-x)^2}\\
 \end{array}
 $$
 </div>
@@ -330,7 +331,7 @@ $$
 <div>
 $$
 \begin{array}{lcl}
-S'_n &=& r\cdot \frac{(n+2)\cdot r^{n+1} + (n+1)\cdot r^{n} + 1}{(1-r)^2}\\
+S'_n &=& r\cdot \frac{n\cdot r^{n+1} - (n+1)\cdot r^{n} + 1}{(1-r)^2}\\
 \end{array}
 $$
 </div>
@@ -346,7 +347,7 @@ $$
 $$
 S'_n = \begin{cases}
 \mathcal{O}(1) \text{ si } |r| < 1\\
-\Theta(r^n) \text{ si } |r| > 1\\
+\Theta(n \cdot r^n) \text{ si } r > 1\\
 \end{cases}
 $$
 </div>
@@ -369,7 +370,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Clair car $\frac{r^{n+1}}{n+2}$ tend vers 0 lorsque $n$ tend vers l'infini si $r &lt; 1$</p>
+<p>Si $\vert r \vert &lt; 1$, $n\cdot r^{n+2}$ et $(n+1)\cdot r^{n+1}$ tendent vers 0 lorsque $n$ tend vers l'infini : $S'_n$ converge vers $\frac{r}{(1-r)^2}$. Si $r &gt; 1$, $n\cdot r^{n+2} - (n+1)\cdot r^{n+1} = r^{n+1}(n(r-1) - 1) = \Theta(n\cdot r^{n})$.</p>
 </div>
 </details>     
 </div>
@@ -397,7 +398,7 @@ $$
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Avez vous remarqué que :</p>
+<p>Avez-vous remarqué que :</p>
 <div>
 $$
 \lim_{n\to +\infty} \sum_{i=0}^{n}\frac{1}{2^i} = \lim_{n\to +\infty} \sum_{i=0}^{n}\frac{i}{2^i} = 2
@@ -407,7 +408,7 @@ $$
 </div>
 </div>
 <h2 id="serie-harmonique">Série harmonique</h2>
-<p>On définie <a href="https://fr.wikipedia.org/wiki/S%C3%A9rie_harmonique">la série harmonique</a> comme :</p>
+<p>On définit <a href="https://fr.wikipedia.org/wiki/S%C3%A9rie_harmonique">la série harmonique</a> comme :</p>
 <div>
 $$
 H(n) = \sum_{i=1}^{n}\frac{1}{i}
@@ -579,13 +580,191 @@ $$
 </div>
 </div>
 </div>
+<h2 id="comparaison-serie-integrale"><span id="comparaison-intégrale"></span>Comparaison série-intégrale</h2>
+<p>Lorsque le terme général d'une somme est une fonction monotone de l'indice, on peut encadrer la somme par des intégrales. C'est une technique très efficace pour obtenir rapidement des ordres de grandeur en $\Theta$.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Soient $m \leq n$ deux entiers et $f$ une fonction continue.</p>
+<p>Si $f$ est <strong>croissante</strong> sur $[m-1, n+1]$ :</p>
+<div>
+$$
+\int_{m-1}^{n}f(x)dx \leq \sum_{i=m}^{n}f(i) \leq \int_{m}^{n+1}f(x)dx
+$$
+</div>
+<p>Si $f$ est <strong>décroissante</strong> sur $[m-1, n+1]$ :</p>
+<div>
+$$
+\int_{m}^{n+1}f(x)dx \leq \sum_{i=m}^{n}f(i) \leq \int_{m-1}^{n}f(x)dx
+$$
+</div>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details class="group" open="">
+<summary class="list-none py-0.5">
+<svg class="group-open:hidden absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="group-open:block hidden absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="group-open:hidden inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Supposons $f$ croissante. Pour tout entier $i$ de $[m, n]$ :</p>
+<ul>
+<li>pour $x \in [i-1, i]$ on a $f(x) \leq f(i)$ donc $\int_{i-1}^{i}f(x)dx \leq f(i)$</li>
+<li>pour $x \in [i, i+1]$ on a $f(i) \leq f(x)$ donc $f(i) \leq \int_{i}^{i+1}f(x)dx$</li>
+</ul>
+<p>On obtient l'encadrement demandé en sommant ces inégalités pour $i$ allant de $m$ à $n$ (relation de Chasles).</p>
+<p>Le cas décroissant se démontre de la même manière, les inégalités étant inversées.</p>
+</div>
+</details>     
+</div>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Géométriquement, $f(i)$ est l'aire d'un rectangle de largeur 1 et de hauteur $f(i)$. Pour une fonction croissante, le rectangle posé sur $[i-1, i]$ est au-dessus de la courbe et celui posé sur $[i, i+1]$ est en dessous.</p>
+</div>
+</div>
+<p>Commençons par utiliser cette propriété pour retrouver un résultat déjà obtenu :</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Utiliser la comparaisons série-intégrale pour montrer que pour tout réel $k \geq 0$ :</p>
+<div>
+$$
+\sum_{i=1}^{n}i^k = \Theta(n^{k+1})
+$$
+</div>
+</div>
+</div>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Ce qui généralise <a href="#s%C3%A9ries-des-premiers-entiers">le résultat obtenu pour $k$ entier</a>.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details class="group">
+<summary class="list-none py-0.5">
+<svg class="group-open:hidden absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="group-open:block hidden absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="group-open:hidden inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>La fonction $x \mapsto x^k$ est monotone sur $[0, +\infty[$. Avec $m = 1$ on obtient :</p>
+<div>
+$$
+\frac{n^{k+1}}{k+1} = \int_{0}^{n}x^kdx \leq \sum_{i=1}^{n}i^k \leq \int_{1}^{n+1}x^kdx \leq \frac{(n+1)^{k+1}}{k+1} \leq \frac{2^{k+1}}{k+1}n^{k+1}
+$$
+</div>
+</div>
+</details>     
+</div>
+<p>Puis un équivalent qui va se trouver parfois utile :</p>
+<p><span id="ln-factorielle"></span></p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez que :</p>
+<div>
+$$
+n\ln(n) - n + 1  \leq \ln(n!) \leq (n+1)\ln(n+1) - n
+$$
+</div>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details class="group">
+<summary class="list-none py-0.5">
+<svg class="group-open:hidden absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="group-open:block hidden absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="group-open:hidden inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On a $\ln(n!) = \sum_{i=1}^{n}\ln(i)$ et la fonction $\ln$ est croissante sur $[1, +\infty[$ et $\ln(1) = 0$. Avec $m = 2$, et en utilisant le fait qu'une primitive de $\ln$ est $x\ln(x) - x$, on obtient :</p>
+<div>
+$$
+n\ln(n) - n + 1 = \int_{1}^{n}\ln(x)dx \leq \sum_{i=2}^{n}\ln(i) \leq \int_{2}^{n+1}\ln(x)dx \leq (n+1)\ln(n+1) - n
+$$
+</div>
+</div>
+</details>     
+</div>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>En passant à l'exponentielle, l'encadrement précédent donne aussi $e\cdot(\frac{n}{e})^n \leq n! \leq \frac{(n+1)^{n+1}}{e^n}$.</p>
+</div>
+</div>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Déduire de l'exercice précédent que :</p>
+<div>
+$$
+\ln(n!)  = \Theta(n\ln(n))
+$$
+</div>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details class="group">
+<summary class="list-none py-0.5">
+<svg class="group-open:hidden absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="group-open:block hidden absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="group-open:hidden inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Les deux bornes sont équivalentes à $n\ln(n)$, donc $\ln(n!) = \Theta(n\ln(n))$.</p>
+</div>
+</details>     
+</div>
 <h2 id="probleme-de-bale"><span id="problème-Bâle"></span>Problème de Bâle</h2>
-<!-- 
-
-> TBD <https://www.youtube.com/watch?v=CC2DG391HmA> en Anglais avec une façon rigolote de dire Bernouilli, mais c'est bien fait.
-
-> TBD une démonstration <https://www.youtube.com/watch?v=JZiDuryIMQE>
- -->
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
@@ -594,7 +773,7 @@ $$
 <p><a href="https://fr.wikipedia.org/wiki/Probl%C3%A8me_de_B%C3%A2le">Problème de Bâle</a></p>
 </div>
 </div>
-<p>La somme suivante à un nom car le calcul exact de sa limite elle a résisté pendant plusieurs années avant qu'Euler n'en vienne à bout. Son résultat est diablement surprenant :</p>
+<p>La somme suivante a un nom car le calcul exact de sa limite a résisté pendant près d'un siècle (le problème a été posé par Mengoli en 1650) avant qu'Euler n'en vienne à bout en 1735. Son résultat est diablement surprenant :</p>
 <div>
 $$
 \lim\limits_{n \to {+\infty}}\sum_{i=1}^{n}\frac{1}{i^2} = \frac{\pi^2}{6}
@@ -667,7 +846,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Pour $i&gt; 1$ on a clairement $\frac{1}{i(i+1)} \leq \frac{1}{i^2} \leq \frac{1}{i(i-1)}$, et donc en sommant l'indice on obtient :</p>
+<p>Pour $i&gt; 1$ on a clairement $\frac{1}{i(i+1)} \leq \frac{1}{i^2} \leq \frac{1}{i(i-1)}$, et donc en sommant on obtient :</p>
 <div>
 $$
 \sum_{i=1}^{n}\frac{1}{i(i+1)} \leq \sum_{i=1}^{n}\frac{1}{i^2} \leq 1 + \sum_{i=2}^{n}\frac{1}{i(i-1)}
@@ -723,7 +902,7 @@ $$
 <p><a href="https://www.math.uwaterloo.ca/~krdavids/M148/Papadimitriou.pdf">une preuve de Ioannis Papadimitriou</a></p>
 </div>
 </div>
-<p>On va donner la preuve du lien ci-dessus, que l'on doit à Papadimitriou (1973). Son intérêt est qu'elle n'a pas besoin d'intégrale ou de méthodes d'analyse, juste un petit polynôme et l'utilisation de fonction trigonométriques simple.</p>
+<p>On va donner la preuve du lien ci-dessus, que l'on doit à Papadimitriou (1973). Son intérêt est qu'elle n'a pas besoin d'intégrale ou de méthodes d'analyse, juste un petit polynôme et l'utilisation de fonctions trigonométriques simples.</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -763,8 +942,8 @@ $$
 </ul>
 <p>On a :</p>
 <ul>
-<li>$f'(x) =  1 - cos(x) &gt; 0$ sur $]0, \frac{\pi}{2}[$ donc $f(x) &gt; f(0) = 0$ sur $]0, \frac{\pi}{2}[$</li>
-<li>$g'(x) =  (1+\tan^2(x)) -1 = \tan^2(x) &gt; 0$ sur $]0, \frac{\pi}{2}[$ $g(x) &gt; g(0)$ = 0 sur $]0, \frac{\pi}{2}[$.</li>
+<li>$f'(x) =  1 - \cos(x) &gt; 0$ sur $]0, \frac{\pi}{2}[$ donc $f(x) &gt; f(0) = 0$ sur $]0, \frac{\pi}{2}[$</li>
+<li>$g'(x) =  (1+\tan^2(x)) -1 = \tan^2(x) &gt; 0$ sur $]0, \frac{\pi}{2}[$ donc $g(x) &gt; g(0) = 0$ sur $]0, \frac{\pi}{2}[$.</li>
 </ul>
 <p>On en conclut que sur $]0, \frac{\pi}{2}[$ :</p>
 <ul>
@@ -784,7 +963,7 @@ $$
 \end{align*}
 $$
 </div>
-<p>Comme $1 + \cot^2(x) = \frac{1}{\sin^2(x)}$ ($\cot(x) = \frac{1}{tan(x)}$) sur $]0, \frac{\pi}{2}[$, l'encadrement précédent s'écrit :</p>
+<p>Comme $1 + \cot^2(x) = \frac{1}{\sin^2(x)}$ ($\cot(x) = \frac{1}{\tan(x)}$) sur $]0, \frac{\pi}{2}[$, l'encadrement précédent s'écrit :</p>
 <div>
 $$
 \begin{align*}
@@ -792,11 +971,11 @@ $$
 \end{align*}
 $$
 </div>
-<p>En posant $x_k = \frac{k\pi}{2n+1}$ pour $1\leq k \leq n$, on a $0&lt; x_k &lt;\frac{\pi}{2}$ et on l'injecter dans l'équation précédente :</p>
+<p>En posant $x_k = \frac{k\pi}{2n+1}$ pour $1\leq k \leq n$, on a $0&lt; x_k &lt;\frac{\pi}{2}$ et on peut l'injecter dans l'équation précédente :</p>
 <div>
 $$
 \begin{align*}
-\sum\limits_{k=1}^n\cot^2(x_k) < \frac{(2n+1)^2}{\pi^2}\sum\limits_{k=1}^n\frac{1}{k^2} < m + \sum\limits_{k=1}^n\cot^2(x_k)\\
+\sum\limits_{k=1}^n\cot^2(x_k) < \frac{(2n+1)^2}{\pi^2}\sum\limits_{k=1}^n\frac{1}{k^2} < n + \sum\limits_{k=1}^n\cot^2(x_k)\\
 \end{align*}
 $$
 </div>
@@ -841,7 +1020,7 @@ $$
 &=& (\cos(\theta) + i\sin(\theta))^m \\
 &=& \sin^m(\theta)\cdot (\cot(\theta) + i)^m\\
 &=& \sin^m(\theta)\cdot (\sum\limits_{k=0}^m(\binom{m}{k}i^k\cot^{m-k}(\theta))
-\end{array}{lcl}
+\end{array}
 $$
 </div>
 <p>On pose maintenant $m = 2n + 1$ :</p>
@@ -853,11 +1032,11 @@ $$
 <p>Et on n'en garde que la partie imaginaire pour obtenir :</p>
 <div>
 $$
-\sin((2n+1)\theta) = \sin(\theta)^{2n+1} \cdot (\sum\limits_{k=0}^{n}(\binom{2n+1}{2k + 1}(-1)^k\cot^{k}(\theta))
+\sin((2n+1)\theta) = \sin(\theta)^{2n+1} \cdot (\sum\limits_{k=0}^{n}(\binom{2n+1}{2k + 1}(-1)^k\cot^{2(n-k)}(\theta))
 $$
 </div>
-<p>Puisque $\sin(\theta) \neq 0$ pour $0 &lt; \theta &lt; \frac{\pi}{2}$, l'équation précédente prouve que les $n$ racines du polynôme $P(x) = \sum\limits_{i=0}^{n}(\binom{2n+1}{2i + 1}(-1)^ix^{i})$ sont les $n$ valeurs $\cot^2(x_k)$ avec $x_k = \frac{k\pi}{2n + 1}$, $1\leq k \leq n$.</p>
-<p>La somme des $n$ racines $r_i$ d'un polynôme $\sum\limits_{k=0}^{n}a_kx^k$ valant $-\frac{a_{n-1}}{a_n}$ (puisque $\sum\limits_{k=0}^{n}a_kz^k = \prod\limits_{k=1}^{n}(x-r_i)$) on en déduit la relation demandée :</p>
+<p>Puisque $\sin(\theta) \neq 0$ pour $0 &lt; \theta &lt; \frac{\pi}{2}$, l'équation précédente prouve que les $n$ racines du polynôme $P(x) = \sum\limits_{i=0}^{n}(\binom{2n+1}{2i + 1}(-1)^ix^{n-i})$ (de degré $n$, de coefficient dominant $a_n = \binom{2n+1}{1}$ et de coefficient $a_{n-1} = -\binom{2n+1}{3}$) sont les $n$ valeurs $\cot^2(x_k)$ avec $x_k = \frac{k\pi}{2n + 1}$, $1\leq k \leq n$.</p>
+<p>La somme des $n$ racines $r_i$ d'un polynôme $\sum\limits_{k=0}^{n}a_kx^k$ valant $-\frac{a_{n-1}}{a_n}$ (puisque $\sum\limits_{k=0}^{n}a_kx^k = a_n\prod\limits_{i=1}^{n}(x-r_i)$) on en déduit la relation demandée, puisque $\frac{1}{2n+1}\binom{2n+1}{3} = \frac{2n(2n-1)}{6}$ :</p>
 <div>
 $$
 \sum\limits_{k=1}^{n}\cot^2(x_k) = \frac{n(2n -1)}{3}
@@ -871,7 +1050,7 @@ $$
 $$
 \begin{align*}
 \frac{n(2n-1)}{3} < \frac{(2n+1)^2}{\pi^2}\sum\limits_{k=1}^n\frac{1}{k^2} < n + \frac{n(2n-1)}{3}\\
-\frac{\pi^2}{6}\frac{2n(2n-1)}{(2n+1)^2} < \sum\limits_{k=1}^n\frac{1}{k^2} < \frac{n}{(2n+1)^2} + \frac{\pi^2}{6}\frac{2n(2n-1)}{(2n+1)^2}\\
+\frac{\pi^2}{6}\frac{2n(2n-1)}{(2n+1)^2} < \sum\limits_{k=1}^n\frac{1}{k^2} < \frac{\pi^2 n}{(2n+1)^2} + \frac{\pi^2}{6}\frac{2n(2n-1)}{(2n+1)^2}\\
 \end{align*}
 $$
 </div>
@@ -885,7 +1064,7 @@ $$
 </div><div class="pl-8 mr-8">
 <div>
 $$
-\lim\limits_{n\to +\infty} \frac{1}{k^2} = \frac{\pi^2}{6}
+\lim\limits_{n\to +\infty} \sum\limits_{k=1}^n\frac{1}{k^2} = \frac{\pi^2}{6}
 $$
 </div>
 </div>

@@ -101,6 +101,9 @@
   <p>Il existe trois types d'analyses amortie possibles : par agrégat, comptable et par potentiel. La méthode par potentielle est la plus générale mais également la plus ardue à mettre en oeuvre. La méthode comptable est intermédiaire et la méthode par agrégat (que l'on a déjà utilisé pour les listes) est la méthode la plus simple et qui est souvent suffisante.</p>
 <p>Nous allons illustrer chaque méthode en utilisant l'algorithme <code class="language-">tous</code> qui affiche tous les entiers binaires inférieurs à $2^n$. Cet exemples est paradigmatique de l'analyse amortie où une même opération peut avoir une complexité très faible ou très importante selon les cas. Une analyse fine de la complexité montrera que dans l'exécution globale de l’algorithme ces complexités sont liées et qu'une opération de complexité importante sera forcément suivie d'opérations de faibles complexité.</p>
 <h2 id="exemple-du-compteur-binaire">Exemple du compteur binaire</h2>
+<blockquote>
+<p>TBD dire qu'on l'a vu en intermède I et qu'on a calculé la complexité en moyenne. Un calcul fin de complexité montre que c'est pareil.</p>
+</blockquote>
 <p>Dans ce problème on encode un nombre binaire de $n$ bits par un tableau $N$ de taille $n$. Pour $n=3$ par exemple, $N = [0, 0, 1]$ correspondra à $n=1$ et $N = [1, 1, 0]$ à $n=6$. L'algorithme suivant est la variante itérative de <a href="../../projet-algorithmes-classiques/#algorithme-compteur-binaire-rec">l'algorithme vu en exercice</a></p>
 <p><span id="algorithme-compteur-binaire"></span></p>
 <p>Soit lors l'algorithme suivant :</p>

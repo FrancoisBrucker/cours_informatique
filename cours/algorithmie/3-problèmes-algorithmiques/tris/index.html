@@ -98,26 +98,14 @@
   </div>
   
 
-  <!-- TBD
-
-- Séparer versions naïves + TP des méthodes optimales +  TP
-
-- voir si on ne l'a pas deja : <https://www.youtube.com/watch?v=ixXOUeBOPJw>
-ajouter le bogus sort
-
-- tri par monotonie, voir comment on peut l'améliorer en in place  et finir sur tim sort 
-
-- parler du bogus sort qui ne termine pas forcément, que en probabilité.
-- attention, pas dans le modèle : pas d'aléatoire dans l'informatique.
--->
-<p>Étude du problème du tri et implémentation de quelques algorithmes pour <em>voir</em> les différentes façon de trier et leurs complexités.</p>
+  <p>Étude du problème du tri et implémentation de quelques algorithmes pour <em>voir</em> les différentes façons de trier et leurs complexités.</p>
 <p>Les informaticiens adorent <a href="https://fr.wikipedia.org/wiki/Algorithme_de_tri">les algorithmes de tri</a>. Pas parce qu'ils aiment l'ordre — loin de là — mais parce qu'il existe des millions de façons différentes de trier.</p>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Les algorithmes de tri que nous verrons dans cette partie nous permettrons non seulement de mettre en oeuvre tout ce que nous avons vu sur les techniques de preuves et de calcul de complexités, mais également d'apprendre de nouveaux outils, comme le master theorem.</p>
+<p>Les algorithmes de tri que nous verrons dans cette partie nous permettront non seulement de mettre en œuvre tout ce que nous avons vu sur les techniques de preuves et de calcul de complexités, mais également d'apprendre de nouveaux outils, comme le master theorem.</p>
 </div>
 </div>
 <p>Commençons par définir le problème :</p>
@@ -155,8 +143,18 @@ ajouter le bogus sort
 <p><a href="complexit%C3%A9-probl%C3%A8me">Complexité du problème</a></p>
 </div>
 </div>
-<h2 id="algorithmes-tris-simples"><span id="tris-simples"></span>Algorithmes Tris simples</h2>
-<p>Deux Algorithmes simples pour trier un tableau.</p>
+<h2 id="algorithmes-de-tri-simples"><span id="tris-simples"></span>Algorithmes de tri simples</h2>
+<p>Deux algorithmes simples pour trier un tableau.</p>
+<!-- TBD
+
+- Séparer versions naïves + TP des méthodes optimales +  TP
+
+
+- tri par monotonie, voir comment on peut l'améliorer en in place  et finir sur tim sort 
+
+- parler du bogus sort qui ne termine pas forcément, que en probabilité.
+- attention, pas dans le modèle : pas d'aléatoire dans l'informatique.
+-->
 <h3 id="tri-par-selection">Tri par sélection</h3>
 <p>Le plus simple des algorithmes de tri, pour s'échauffer.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-fuchsia-500 bg-fuchsia-100">
@@ -190,17 +188,17 @@ ajouter le bogus sort
 <p><a href="https://fr.wikipedia.org/wiki/Tri_%C3%A0_bulles">Le tri à bulles</a></p>
 </div>
 </div>
-<p>Le tri à bulles est très aimé des étudiants mais inefficace. Son procédé est similaire au tri par sélection dans le sen où au bout de la $i$ème itération les $i$ plus grandes valeurs du tableaux sont à leur place. C'est un tri <strong>in place</strong>. Pour obtenir cela il va procédé par une série d'inversions :</p>
+<p>Le tri à bulles est très aimé des étudiants mais inefficace. Son procédé est similaire au tri par sélection dans le sens où au bout de la $i$ème itération les $i$ plus grandes valeurs du tableau sont à leur place. C'est un tri <strong>in place</strong>. Pour obtenir cela il va procéder par une série d'inversions :</p>
 <p><span id="algorithme-tr-bulles-naif"></span></p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">bulles_naif</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">∅</span></span><span class="token punctuation">:</span>
-    <span class="token keyword">répéter</span> T<span class="token punctuation">.</span>longueur <span class="token operator">-</span><span class="token number">1</span> fois<span class="token punctuation">:</span>  <span class="token comment"># boucle principale</span>
-        <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> T<span class="token punctuation">.</span>longueur <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">[</span><span class="token punctuation">:</span>  <span class="token comment"># boucle intérieure</span>
-            <span class="token keyword">si</span> T<span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">></span> T<span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
-                T<span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">,</span> T<span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">←</span> T<span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> T<span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span></code></pre>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">bulles_naif</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">∅</span></span><span class="token punctuation">:</span>
+    <span class="token keyword">répéter</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span><span class="token number">1</span> fois<span class="token punctuation">:</span>  <span class="token comment"># boucle principale</span>
+        <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">[</span><span class="token punctuation">:</span>  <span class="token comment"># boucle intérieure</span>
+            <span class="token keyword">si</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">></span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
+                <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span></code></pre>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Montrez au'au bout de la première itération, la plus grande valeur de $T$ est à la dernière place de $T$.</p>
+<p>Montrez qu'au bout de la première itération, la plus grande valeur de $T$ est à la dernière place de $T$.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -254,8 +252,8 @@ ajouter le bogus sort
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>La preuve de l'exercice précédent permet d'initialiser la preuve par récurrence. Si on suppose qu'au bout de $k-1$ itérations les $k-1$ plus grandes valeurs de $T$ sont triés et aux $k-1$ dernières places de $T$.</p>
-<p>Lors de la $k$ème itération, il arrivera une itération de la boucle intérieure telle que $T[i]$ vaut la $k-1$ plus grande valeur de $T$. On ne pourra ensuite avoir $T[i] &lt; T[i+1]$ que si l'on a $i\geq T.\mbox{\small longueur} - k$. La valeur $T[i]$ est ensuite <em>emmenée</em> à la $k$ème dernière place de $T$ par la boucle intérieure.</p>
+<p>La preuve de l'exercice précédent permet d'initialiser la preuve par récurrence. Si on suppose qu'au bout de $k-1$ itérations les $k-1$ plus grandes valeurs de $T$ sont triées et aux $k-1$ dernières places de $T$.</p>
+<p>Lors de la $k$ème itération, il arrivera une itération de la boucle intérieure telle que $T[i]$ vaut la $k$-ème plus grande valeur de $T$. On ne pourra ensuite avoir $T[i] &lt; T[i+1]$ que si l'on a $i\geq T.\mbox{\small longueur} - k$. La valeur $T[i]$ est ensuite <em>emmenée</em> à la $k$ème dernière place de $T$ par la boucle intérieure.</p>
 </div>
 </details>     
 </div>
@@ -282,11 +280,11 @@ ajouter le bogus sort
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>En utilisant l'invariant, au bout des $T.\mbox{\small longueur} -1$ itérations de la boucle principale les $T.\mbox{\small longueur} -1$ plus grandes valeurs de $T$ sont triées aux $T.\mbox{\small longueur} -1$ dernières places de $T$. La plus petite valeur de $T$ est donc aussi en premières place et le tableau $T$ est trié.</p>
+<p>En utilisant l'invariant, au bout des $T.\mbox{\small longueur} -1$ itérations de la boucle principale les $T.\mbox{\small longueur} -1$ plus grandes valeurs de $T$ sont triées aux $T.\mbox{\small longueur} -1$ dernières places de $T$. La plus petite valeur de $T$ est donc aussi en première place et le tableau $T$ est trié.</p>
 </div>
 </details>     
 </div>
-<p>La complexité maximale et minimale de l'algorithme précédent est en $\mathcal{O}(T.\mbox{\small longueur}^2)$.</p>
+<p>Les complexités maximale et minimale de l'algorithme précédent sont en $\Theta(T.\mbox{\small longueur}^2)$.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
@@ -310,19 +308,19 @@ ajouter le bogus sort
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Pour que la complexité minimale soit en $\mathcal{O}(T.\mbox{\small longueur})$ il faut que l'on ne fasse au mieux qu'un nombre constant de fois la boucle intérieure dans le meilleur des cas, qui semble ici le cas où le tableau est déjà trié puisqu'on a pas besoin de fire remonter des valeurs.</p>
-<p>Ceci est possible car un tableau est trié si et seulement si $T[i] \leq T[i+1]$ pour tout $0\leq i &lt; T.\mbox{\small longueur}$ (on utilisé ceci pour <a href="reconnaissance">le problème de la reconnaissance</a>), c'est a dire que le tableau est trié si le test de la boucle intérieure a toujours été faux !</p>
+<p>Pour que la complexité minimale soit en $\mathcal{O}(T.\mbox{\small longueur})$ il faut que l'on ne fasse au mieux qu'un nombre constant de fois la boucle intérieure dans le meilleur des cas, qui semble ici le cas où le tableau est déjà trié puisqu'on n'a pas besoin de faire remonter des valeurs.</p>
+<p>Ceci est possible car un tableau est trié si et seulement si $T[i] \leq T[i+1]$ pour tout $0\leq i &lt; T.\mbox{\small longueur} - 1$ (on a utilisé ceci pour <a href="reconnaissance">le problème de la reconnaissance</a>), c'est-à-dire que le tableau est trié si le test de la boucle intérieure a toujours été faux !</p>
 <p>On obtient alors l'algorithme suivant :</p>
 <p><span id="algorithme-tr-bulles"></span></p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">bulles_naif</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">∅</span></span><span class="token punctuation">:</span>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">bulles</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">∅</span></span><span class="token punctuation">:</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">trié</span> <span class="token type class-name">bool</span></span>
 
-    <span class="token keyword">répéter</span> T<span class="token punctuation">.</span>longueur <span class="token operator">-</span><span class="token number">1</span> fois<span class="token punctuation">:</span>  <span class="token comment"># boucle principale</span>
-        <span class="token variable parameter">trié</span> <span class="token operator">←</span> <span class="token boolean">Faux</span>
-        <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> T<span class="token punctuation">.</span>longueur <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">[</span><span class="token punctuation">:</span>  <span class="token comment"># boucle intérieure</span>
-            <span class="token keyword">si</span> T<span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">></span> T<span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
-                T<span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">,</span> T<span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">←</span> T<span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> T<span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span>
-                <span class="token variable parameter">trié</span> <span class="token operator">←</span> <span class="token boolean">Vrai</span>
+    <span class="token keyword">répéter</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span><span class="token number">1</span> fois<span class="token punctuation">:</span>  <span class="token comment"># boucle principale</span>
+        <span class="token variable parameter">trié</span> <span class="token operator">←</span> <span class="token boolean">Vrai</span>
+        <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">[</span><span class="token punctuation">:</span>  <span class="token comment"># boucle intérieure</span>
+            <span class="token keyword">si</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">></span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
+                <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span>
+                <span class="token variable parameter">trié</span> <span class="token operator">←</span> <span class="token boolean">Faux</span>
         <span class="token keyword">si</span> <span class="token variable parameter">trié</span><span class="token punctuation">:</span>
             <span class="token keyword">rendre</span> ∅</code></pre>
 </div>
@@ -346,8 +344,8 @@ ajouter le bogus sort
 <p><a href="https://www.youtube.com/@PolylogCS">La chaîne Youtube Polylog</a> est très bien ! Son niveau moyen est pour l'instant au-dessus de ce que l'on connaît ou que l'on sait faire, mais on abordera petit à petit toutes les notions qu'ils abordent et à l'issue du cours vous serez à l'aise avec son contenu.</p>
 </div>
 </div>
-<p>Vous allez voir quelques variantes surprenante de tris simple.</p>
-<p>Commençons par un petit échauffement. Sélection est identique à l'algorithme ci-dessous :</p>
+<p>Vous allez voir quelques variantes surprenantes de tris simples.</p>
+<p>Commençons par un petit échauffement. Le tri par sélection est équivalent à l'algorithme ci-dessous :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">sélection</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">∅</span></span><span class="token punctuation">:</span></span>
 <span class="highlight-line">    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">[</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">        <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">j</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token variable parameter">i</span> <span class="token operator">+</span> <span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">[</span><span class="token punctuation">:</span></span>
@@ -376,7 +374,7 @@ ajouter le bogus sort
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>A chaque fois qu'un nombre <code class="language-">T[j]</code> strictement plus petit que <code class="language-">T[i]</code> est trouvé pour un $j &gt; i$, on échange les deux valeurs. A la fin de l'itération la plus petite valeur de <code class="language-">T[i:]</code> est placé en position <code class="language-">T[i]</code>.</p>
+<p>À chaque fois qu'un nombre <code class="language-">T[j]</code> strictement plus petit que <code class="language-">T[i]</code> est trouvé pour un $j &gt; i$, on échange les deux valeurs. À la fin de l'itération la plus petite valeur de <code class="language-">T[i:]</code> est placée en position <code class="language-">T[i]</code>.</p>
 <p>L'invariant de la boucle 2-5 est donc identique à celui de l'algorithme par sélection que nous avons prouvé pour le précédent algorithme.</p>
 </div>
 </details>     
@@ -423,7 +421,7 @@ ajouter le bogus sort
 </div>
 </details>     
 </div>
-<p>Comme vous l'avez remarqué, l'algorithme suivant trie aussi, mais dans le sens opposé.</p>
+<p>Comme vous l'avez remarqué, cet algorithme trie aussi, mais dans le sens opposé.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
@@ -448,13 +446,13 @@ ajouter le bogus sort
 </summary>
 <div class="mx-8 pb-2">
 <p>La première boucle 2-5 (pour i=0) fait comme le tri par sélection : elle place la plus petite valeur en tête de tableau.</p>
-<p>A partir de la seconde boucle, on peut montrer que chaque boucle va trier les i+1 premiers éléments du tableau par ordre décroissant. Il se comporte comme le tri par insertion, adaptons son invariant de boucle à cet algorithme.</p>
+<p>À partir de la seconde boucle, on peut montrer que chaque boucle va trier les i+1 premiers éléments du tableau par ordre décroissant. Il se comporte comme le tri par insertion, adaptons son invariant de boucle à cet algorithme.</p>
 <p>Par récurrence, on suppose vrai à la fin de l'itération $i$. Au début de l'itération $i+1$, les éléments de 0 à i sont triés par ordre décroissant avec la plus petite valeur du tableau à la position $i$, lorsque j va progresser, il va commencer par placer $T[i+1]$ dans sa position dans le tableau (le plus petit indice i' tel que $T[i'] &lt; T[i+1]$), puis placer l'indice échangé à sa nouvelle place et ainsi de suite jusqu'à placer la plus petite valeur du tableau en position $i+1$.</p>
 </div>
 </details>     
 </div>
-<p>Et terminons cette partie en montrant que cette dernière itération est bien un algorithme de tri nommé <strong><em>tri par permutation</em></strong> :</p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">sélection_opposé</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">∅</span></span><span class="token punctuation">:</span></span>
+<p>Et terminons cette partie en montrant que cette dernière variante est bien un algorithme de tri nommé <strong><em>tri par permutation</em></strong> :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">tri_permutation</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">∅</span></span><span class="token punctuation">:</span></span>
 <span class="highlight-line">    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">[</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">        <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">j</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">[</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">            <span class="token keyword">si</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span><span class="token punctuation">:</span></span>
@@ -483,13 +481,13 @@ ajouter le bogus sort
 </summary>
 <div class="mx-8 pb-2">
 <p>C'est exactement la même preuve que précédemment en remarquant qu'à la fin de la première boucle 2-5 (pour i=0) l'algorithme place la plus grande valeur en tête de tableau.</p>
-<p>A partir de la seconde boucle, chaque boucle va trier les i+1 premiers éléments du tableau par ordre croissant.</p>
+<p>À partir de la seconde boucle, chaque boucle va trier les i+1 premiers éléments du tableau par ordre croissant.</p>
 </div>
 </details>     
 </div>
 <h2 id="algorithmes-de-tris-optimaux"><span id="tris-optimaux"></span>Algorithmes de tris optimaux</h2>
 <h3 id="tri-fusion">Tri fusion</h3>
-<p>Le tri fusion utilise une technique de création d'algorithme classique nommée <em>diviser pour régner</em> et nous utiliserons le très utile master Theorem pour en calculer la complexité.</p>
+<p>Le tri fusion utilise une technique de création d'algorithme classique nommée <em>diviser pour régner</em> et nous utiliserons le très utile <em>master theorem</em> pour en calculer la complexité.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-fuchsia-500 bg-fuchsia-100">
   <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-fuchsia-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
     <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"></path>
@@ -504,7 +502,7 @@ ajouter le bogus sort
 T<span class="token punctuation">.</span>sort<span class="token punctuation">(</span><span class="token punctuation">)</span>
 
 <span class="token keyword">print</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span></code></pre>
-<p>Ce tri est <strong>in place</strong> et est un mix entre le tri fusion et le tri par insertion. C'est un tri très efficace puisque :</p>
+<p>Ce tri modifie directement la liste (la méthode <code class="language-">sort</code> ne rend rien) mais n'est pas <strong>in place</strong> au sens strict puisqu'il peut utiliser jusqu'à $n/2$ cases mémoire supplémentaires. C'est un mix entre le tri fusion et le tri par insertion. C'est un tri très efficace puisque :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -515,7 +513,7 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 <p>Pour un tableau de taille $n$, <a href="https://en.wikipedia.org/wiki/Timsort">l'algorithme timsort</a> a :</p>
 <ul>
 <li>une complexité de $\mathcal{O}(n\ln(n))$</li>
-<li>une complexité min de $\mathcal{O}(n)$ pour les tableaux (<em>presque</em>) trié</li>
+<li>une complexité min de $\mathcal{O}(n)$ pour les tableaux (<em>presque</em>) triés</li>
 <li>une complexité en moyenne de $\mathcal{O}(n\ln(n))$</li>
 </ul>
 </div>

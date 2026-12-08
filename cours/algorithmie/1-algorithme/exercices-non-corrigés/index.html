@@ -107,7 +107,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Écrivez (et prouvez) un algorithme de signature <code class="language-">base10(int) -&gt; []int</code> rendant la forme décimale (un tableau de chiffres allant de 0 à 9) d'un entier. On doit avoir :</p>
+<p>Écrivez (et prouvez) un algorithme de signature <code class="language-">base10(int) → []int</code> rendant la forme décimale (un tableau de chiffres allant de 0 à 9) d'un entier. On doit avoir :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode">base10<span class="token punctuation">(</span><span class="token number">123</span><span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">]</span></code></pre>
 </div>
 </div>
@@ -118,7 +118,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Écrivez (et prouvez) un algorithme de signature <code class="language-">étendre([]int, n) -&gt; []int</code> qui ajoute n 0 à la fin du tableau. Par exemple :</p>
+<p>Écrivez (et prouvez) un algorithme de signature <code class="language-">étendre([]int, int) → []int</code> qui ajoute n 0 à la fin du tableau. Par exemple :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode">étendre<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">]</span></code></pre>
 </div>
 </div>
@@ -129,7 +129,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Écrivez (et prouvez) un algorithme de signature <code class="language-">entier([]int) -&gt; int</code> rendant la valeur d'un entier écrit en forme décimale. On doit avoir :</p>
+<p>Écrivez (et prouvez) un algorithme de signature <code class="language-">entier([]int) → int</code> rendant la valeur d'un entier écrit en forme décimale. On doit avoir :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token builtin">entier</span><span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token number">123</span></code></pre>
 </div>
 </div>
@@ -140,7 +140,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Écrivez (et prouvez) un algorithme permettant de calculer la somme de 2 nombres donnés sous leur forme décimale (un tableau de chiffres allant de 0 à 9). Cet algorithme devra être de signature : <code class="language-">somme([]int, []int) -&gt; []int</code></p>
+<p>Écrivez (et prouvez) un algorithme permettant de calculer la somme de 2 nombres donnés sous leur forme décimale (un tableau de chiffres allant de 0 à 9). Cet algorithme devra être de signature : <code class="language-">somme([]int, []int) → []int</code></p>
 </div>
 </div>
 <h3 id="soustraction">Soustraction</h3>
@@ -150,7 +150,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Écrivez un algorithme permettant de calculer la soustraction de 2 nombres donnés sous leur forme décimale (un tableau de chiffres allant de 0 à 9). Cet algorithme devra être de signature : <code class="language-">soustraction(n: []int, m: []int) -&gt; []int</code> et tel que <code class="language-">soustraction(n, m) = base10(|entier(n) - entier(m)|)</code></p>
+<p>Écrivez un algorithme permettant de calculer la soustraction de 2 nombres donnés sous leur forme décimale (un tableau de chiffres allant de 0 à 9). Cet algorithme devra être de signature : <code class="language-">soustraction(n: []int, m: []int) → []int</code> et tel que <code class="language-">soustraction(n, m) = base10(|entier(n) - entier(m)|)</code></p>
 </div>
 </div>
 <h2 id="bon-parenthesage"><span id="parenthésage"></span>Bon parenthésage</h2>
@@ -175,11 +175,11 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Si <code class="language-">s</code> est une chaîne de caractères uniquement formée de parenthèses ouvrantes et fermantes, écrivez un algorithme de signature <code class="language-">couple(s: str, i: int) -&gt; int</code> qui rend l'index de la parenthèse associée à celle d'indice <code class="language-">i</code> ou -1 si elle n'existe pas (et <code class="language-">s</code> n'est pas un bon parenthésage). Par exemple :</p>
+<p>Si <code class="language-">s</code> est une chaîne de caractères uniquement formée de parenthèses ouvrantes et fermantes, écrivez un algorithme de signature <code class="language-">couple(s: str, i: int) → int</code> qui rend l'index de la parenthèse associée à celle d'indice <code class="language-">i</code> ou -1 si elle n'existe pas (et <code class="language-">s</code> n'est pas un bon parenthésage). Par exemple :</p>
 <ul>
-<li><code class="language-">parenthèses(&quot;(())()&quot;, 0) = 3</code></li>
-<li><code class="language-">parenthèses(&quot;(())()(&quot;, 5) = 4</code></li>
-<li><code class="language-">parenthèses(&quot;()))&quot;, 2) = -1</code></li>
+<li><code class="language-">couple(&quot;(())()&quot;, 0) = 3</code></li>
+<li><code class="language-">couple(&quot;(())()(&quot;, 5) = 4</code></li>
+<li><code class="language-">couple(&quot;()))&quot;, 2) = -1</code></li>
 </ul>
 </div>
 </div>
@@ -211,8 +211,8 @@
 <p>Vous pourrez créer un algorithme récursif qui utilise le fait que si les chaînes <code class="language-">s1</code> et <code class="language-">s2</code> sont des parenthésages corrects alors :</p>
 <ul>
 <li>la chaîne  <code class="language-">s1 + s2</code> est un parenthésage correct.</li>
-<li>la chaîne  <code class="language-">s = &quot;(&quot; + s1 + &quot;)&quot; + s3</code> est un parenthésage correct.</li>
-<li>la chaîne  <code class="language-">s = &quot;[&quot; + s1 + &quot;]&quot; + s3</code> est un parenthésage correct.</li>
+<li>la chaîne  <code class="language-">s = &quot;(&quot; + s1 + &quot;)&quot; + s2</code> est un parenthésage correct.</li>
+<li>la chaîne  <code class="language-">s = &quot;[&quot; + s1 + &quot;]&quot; + s2</code> est un parenthésage correct.</li>
 </ul>
 </div>
 </div>
@@ -292,7 +292,7 @@
 <li>une liste de réels $[b_0, \dots, b_m]$</li>
 </ol>
 </li>
-<li><strong>sortie</strong> (on suppose):
+<li><strong>sortie</strong> :
 <ul>
 <li>une liste $[c_0, \dots, c_{m+n}]$ telle que $c_k = \sum_{i+j=k}a_ib_j$ pour tout $0\leq k \leq m+n$</li>
 </ul>

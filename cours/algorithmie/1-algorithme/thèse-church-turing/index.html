@@ -172,12 +172,12 @@
 <li>d'un <strong><em>curseur</em></strong> qui est positionné sur une case du ruban (on suppose que le ruban est infini à gauche et à droite du curseur)</li>
 <li>d'un ensemble fini $Q$ d'<strong><em>états possibles</em></strong> dont on marque un état comme étant l'<strong><em>état initial</em></strong></li>
 <li>d'un <strong><em>état d'acceptation</em></strong>, noté <code class="language-">STOP</code> qui n'est pas dans $Q$</li>
-<li>d'un <strong><em>état courant</em></strong> $q \in Q$</li>
+<li>d'un <strong><em>état courant</em></strong> $q \in Q \cup \{\text{STOP}\}$</li>
 <li>d'une <strong><em>fonction de transition</em></strong> $\delta(q, r) = (\delta_c(q, r), \delta_d(q, r), \delta_e(q, r))$ dépendant de l'état $q$ de la machine et du caractère $r$ contenu dans la case du ruban pointée par le curseur. Cette fonction définie sur $Q \times \{0, 1\}$ permet de modifier :
 <ul>
-<li>le caractère à écrire sur la case du ruban pointée par le curseur : $\delta_c : Q \times \{0, 1\} \mapsto \{0, 1\}$</li>
-<li>le déplacement du curseur : $\delta_d : Q \times \{0, 1\} \mapsto \{\leftarrow, \rightarrow\}$</li>
-<li>le nouvel état de la machine : $\delta_e : Q \times \{0, 1\} \mapsto Q$</li>
+<li>le caractère à écrire sur la case du ruban pointée par le curseur : $\delta_c : Q \times \{0, 1\} \rightarrow \{0, 1\}$</li>
+<li>le déplacement du curseur : $\delta_d : Q \times \{0, 1\} \rightarrow \{\leftarrow, \rightarrow\}$</li>
+<li>le nouvel état de la machine : $\delta_e : Q \times \{0, 1\} \rightarrow Q \cup \{\text{STOP}\}$</li>
 </ul>
 </li>
 </ul>
@@ -501,7 +501,7 @@ table:
 <p>On utilisera les parenthèses pour désambiguïser les $\lambda$-termes, mais :</p>
 <ul>
 <li>par défaut une abstraction ira aussi loin que possible. Ainsi $\lambda x \cdot uv = \lambda x \cdot (uv)$ (et pas $(\lambda x \cdot u)v$),</li>
-<li>par défaut une association sera parenthésée à gauche $u_1 u_2 \dots u_n = ((u_1u_2) \dots u_{n-1}) u_n$.</li>
+<li>par défaut une application sera parenthésée à gauche $u_1 u_2 \dots u_n = ((u_1u_2) \dots u_{n-1}) u_n$.</li>
 </ul>
 </div>
 </div>
@@ -658,7 +658,7 @@ $$
 $$
 </div>
 <p>L'abstraction $\operatorname{dbl}$ peut être réduite par des entiers pour recréer d'autres entiers. En lambda calcul un type d'objet est une famille d'abstractions qui peut être appliquée à d'autres abstractions les acceptant. Définir des types, des objets et des algorithmes est donc identique : ce sont des abstractions.</p>
-<p>Cet exemple avec des entiers se généralise aux boucles, conditions et même à la récursion. On peut ainsi coder tout ce que l'on peut faire avec un pseudo-code, et cela s'implémente en pratique sous forme du paradigme de programmation appelé <strong><em>programmation fonctionnelle</em></strong>. Le tout premier langage de programmation, <a href="https://fr.wikipedia.org/wiki/Lisp">le LISP</a> était d'ailleurs de ce type car faire un interpréteur pour ce type de programmation est &quot;facile&quot;. Actuellement, les principaux représentants de ce style de programmation sont le <a href="https://www.haskell.org/">Haskell</a> ou encore le <a href="https://ocaml.org/">Ocaml</a>.</p>
+<p>Cet exemple avec des entiers se généralise aux boucles, conditions et même à la récursion. On peut ainsi coder tout ce que l'on peut faire avec un pseudo-code, et cela s'implémente en pratique sous forme du paradigme de programmation appelé <strong><em>programmation fonctionnelle</em></strong>. L'un des tout premiers langages de programmation, <a href="https://fr.wikipedia.org/wiki/Lisp">le LISP</a> (1958), était d'ailleurs de ce type car faire un interpréteur pour ce type de programmation est &quot;facile&quot;. Actuellement, les principaux représentants de ce style de programmation sont le <a href="https://www.haskell.org/">Haskell</a> ou encore le <a href="https://ocaml.org/">Ocaml</a>.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
@@ -739,7 +739,7 @@ x = 231, y = 164, rule = B3/S23
 </div>
 <p>Le mode de fonctionnement est très proche d'un ordinateur. On a deux générateurs de <a href="https://fr.wikipedia.org/wiki/Planeur_(jeu_de_la_vie)">planeurs</a> (en haut à gauche et à droite) cadencés à la même fréquence. Notre entrée (les 3 planeurs en bas à gauche) va retarder le générateur de gauche pour ne produire que 6 planeurs en sortie (en bas à droite). C'est malin et se généralise à tout algorithme.</p>
 <h2 id="langages-exotiques">Langages exotiques</h2>
-<p>Si la plupart des langages informatiques sont clairement Turing complets, il existe des langages bizarres, nommés <a href="https://fr.wikipedia.org/wiki/Langage_de_programmation_exotique">langages de programmation exotiques</a>, qui sont aussi Turing complets. Ces langages tendent à être minimalistes et cherchent à posséder soit le nombre minimal d'instructions comme le célèbre <a href="https://www.google.com/search?q=brainfuck">Brainfuck</a>, à être marrants comme le <a href="https://www.dangermouse.net/esoteric/piet.html">Piet</a> dont le but est de créer des programmes sous la forme d'un tableau de <a href="https://fr.wikipedia.org/wiki/Piet_Mondrian">Piet Mondrian</a> ou encore à faire des ponts entre disciplines comme le <a href="https://www.youtube.com/watch?v=GIPtnEIQCBM">Fractran</a>.</p>
+<p>Si la plupart des langages informatiques sont clairement Turing complets, il existe des langages bizarres, nommés <a href="https://fr.wikipedia.org/wiki/Langage_de_programmation_exotique">langages de programmation exotiques</a>, qui sont aussi Turing complets. Ces langages tendent à être minimalistes et cherchent à posséder soit le nombre minimal d'instructions comme le célèbre <a href="https://fr.wikipedia.org/wiki/Brainfuck">Brainfuck</a>, à être marrants comme le <a href="https://www.dangermouse.net/esoteric/piet.html">Piet</a> dont le but est de créer des programmes sous la forme d'un tableau de <a href="https://fr.wikipedia.org/wiki/Piet_Mondrian">Piet Mondrian</a> ou encore à faire des ponts entre disciplines comme le <a href="https://www.youtube.com/watch?v=GIPtnEIQCBM">Fractran</a>.</p>
 <p>En Fractran par exemple, le doublement de bâtons peut s'écrire avec l'algorithme $[\frac{9}{2}]$. Avec une entrée de type $2^n$, l'algorithme rendra une sortie de type $3^{2n}$.</p>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-yellow-500 bg-yellow-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-yellow-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
