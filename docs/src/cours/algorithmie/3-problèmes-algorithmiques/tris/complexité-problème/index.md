@@ -45,7 +45,10 @@ Classiquement, pour trouver une borne maximum à un problème algorithmique dont
 
 Mettons en œuvre cette stratégie en utilisant notre [algorithme `successeur`{.language-}](../../../intermède-1/algorithmes-classiques/#algorithme-successeur)
 
+```pseudocode
 
+
+```
 > TBD ici
 
 

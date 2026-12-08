@@ -308,7 +308,7 @@ C(1) = C(2) = \mathcal{O}(1)
 \end{cases}
 $$
 </div>
-
+  
 Alors $C(n) = \Theta(\varphi^n)$ avec $\varphi$ la plus grande racine du polynôme $P(x) = x^2 - ax -b$
 {% endnote %}
 {% details "preuve", "open" %}
