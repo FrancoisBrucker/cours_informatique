@@ -187,7 +187,7 @@
 <div class="pl-8 mr-8">
 <p>Montrez que la boucle <code class="language-">tant que</code> de l'algorithme <code class="language-">factorielle_variante</code> admet l'invariant de boucle suivant :</p>
 <blockquote>
-<p><strong>Invariant de boucle :</strong>  À la fin d'une itération de la boucle <code class="language-">tant que</code> : $r = \frac{n!}{i!}$</p>
+<p><strong>Invariant de boucle :</strong> À la fin d'une itération de la boucle <code class="language-">tant que</code> : $r = \frac{n!}{i!}$</p>
 </blockquote>
 </div>
 </div>
@@ -348,7 +348,7 @@
 </summary>
 <div class="mx-8 pb-2">
 <blockquote>
-<p><strong>Invariant de boucle :</strong>  <code class="language-">a = r + q * b</code></p>
+<p><strong>Invariant de boucle :</strong> <code class="language-">a = r + q * b</code></p>
 </blockquote>
 <p>Prouvons l'invariant :</p>
 <ol>
@@ -438,7 +438,7 @@
 <div class="pl-8 mr-8">
 <p>Donnez et prouvez <strong>un algorithme récursif</strong> de signature :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode">maximum_rec<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]float</span><span class="token punctuation">,</span> <span class="token variable parameter">n</span><span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token builtin">int</span></code></pre>
-<p>Qui rend un indice $0 \leq j \leq n$ tel que $T[j] = \max({T[k] \vert 0\leq k \leq n})$.</p>
+<p>Qui rend un indice $0 \leq j \leq n$ tel que $T[j] = \max(\{T[k] \vert 0\leq k \leq n\})$.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -1058,7 +1058,7 @@
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">palindrome_rec</span><span class="token punctuation">(</span><span class="token parameter variable">s</span><span class="token punctuation">:</span> <span class="token type class-name">str</span><span class="token punctuation">,</span> <span class="token parameter variable">i</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span></span>
 <span class="highlight-line">    <span class="token keyword">si</span> <span class="token variable parameter">s</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span> <span class="token operator">-</span> <span class="token variable parameter">i</span> <span class="token operator">≤</span> <span class="token variable parameter">i</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">        <span class="token keyword">rendre</span> <span class="token boolean">Vrai</span></span>
-<span class="highlight-line">    <span class="token keyword">si</span>  <span class="token variable parameter">s</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">≠</span> <span class="token variable parameter">s</span><span class="token punctuation">[</span><span class="token variable parameter">s</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span> <span class="token operator">-</span> <span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">    <span class="token keyword">si</span> <span class="token variable parameter">s</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">≠</span> <span class="token variable parameter">s</span><span class="token punctuation">[</span><span class="token variable parameter">s</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span> <span class="token operator">-</span> <span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">        <span class="token keyword">rendre</span> <span class="token boolean">Faux</span></span>
 <span class="highlight-line">    </span>
 <span class="highlight-line">    <span class="token keyword">rendre</span> palindrome_rec<span class="token punctuation">(</span><span class="token variable parameter">s</span><span class="token punctuation">,</span> <span class="token variable parameter">i</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span></span></code></pre>
@@ -1095,7 +1095,7 @@
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">fonction</span> <span class="token function">palindrome_rec</span><span class="token punctuation">(</span><span class="token parameter variable">s</span><span class="token punctuation">:</span> <span class="token type class-name">str</span><span class="token punctuation">,</span> <span class="token parameter variable">i</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span>
     <span class="token keyword">si</span> <span class="token variable parameter">s</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span> <span class="token operator">-</span> <span class="token variable parameter">i</span> <span class="token operator">≤</span> <span class="token variable parameter">i</span><span class="token punctuation">:</span>
         <span class="token keyword">rendre</span> <span class="token boolean">Vrai</span>
-    <span class="token keyword">si</span>  <span class="token variable parameter">s</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">≠</span> <span class="token variable parameter">s</span><span class="token punctuation">[</span><span class="token variable parameter">s</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span> <span class="token operator">-</span> <span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
+    <span class="token keyword">si</span> <span class="token variable parameter">s</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">≠</span> <span class="token variable parameter">s</span><span class="token punctuation">[</span><span class="token variable parameter">s</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span> <span class="token operator">-</span> <span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
         <span class="token keyword">rendre</span> <span class="token boolean">Faux</span>
     
     <span class="token keyword">rendre</span> palindrome_rec<span class="token punctuation">(</span><span class="token variable parameter">s</span><span class="token punctuation">,</span> <span class="token variable parameter">i</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span>
@@ -1130,7 +1130,7 @@
 <div class="mx-8 pb-2">
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">palindrome_pas_rec</span><span class="token punctuation">(</span><span class="token parameter variable">s</span><span class="token punctuation">:</span> <span class="token type class-name">str</span><span class="token punctuation">,</span> <span class="token parameter variable">i</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span>
     <span class="token keyword">tant que</span> <span class="token punctuation">(</span><span class="token variable parameter">s</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span> <span class="token operator">-</span> <span class="token variable parameter">i</span> <span class="token operator">></span> <span class="token variable parameter">i</span><span class="token punctuation">)</span><span class="token punctuation">:</span> 
-        <span class="token keyword">si</span>  <span class="token variable parameter">s</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">≠</span> <span class="token variable parameter">s</span><span class="token punctuation">[</span><span class="token variable parameter">s</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span> <span class="token operator">-</span> <span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
+        <span class="token keyword">si</span> <span class="token variable parameter">s</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">≠</span> <span class="token variable parameter">s</span><span class="token punctuation">[</span><span class="token variable parameter">s</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span> <span class="token operator">-</span> <span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
             <span class="token keyword">rendre</span> <span class="token boolean">Faux</span>
         <span class="token variable parameter">i</span> <span class="token operator">←</span> <span class="token variable parameter">i</span> <span class="token operator">+</span> <span class="token number">1</span>
     <span class="token keyword">rendre</span> <span class="token boolean">Vrai</span></code></pre>
@@ -1190,7 +1190,7 @@
         <span class="token keyword">rendre</span> <span class="token number">1</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">f</span></span> <span class="token operator">←</span> factorielle<span class="token punctuation">(</span><span class="token variable parameter">n</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span>
     <span class="token keyword">rendre</span> <span class="token variable parameter">n</span> <span class="token operator">*</span> <span class="token variable parameter">f</span></code></pre>
-<p>Le rendre récursif terminal est impossible en ne gardant qu'un seul paramètre. L'astuce est d'ajouter un paramètre, appelé <strong><em>accumulateur</em></strong> qui va transmettre à la fonction récursive les calculs intermédiaires, dans notre cas le début du calcul de la factorielle. Dans notre cas :</p>
+<p>Le rendre récursif terminal est impossible en ne gardant qu'un seul paramètre. L'astuce est d'ajouter un paramètre, appelé <strong><em>accumulateur</em></strong> qui va transmettre à la fonction récursive les calculs intermédiaires, ici le début du calcul de la factorielle :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">fonction</span> <span class="token function">factorielle_term</span><span class="token punctuation">(</span><span class="token parameter variable">n</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">,</span> <span class="token parameter variable">acc</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
     <span class="token keyword">si</span> <span class="token variable parameter">n</span> <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">:</span>
         <span class="token keyword">rendre</span> <span class="token variable parameter">acc</span>
@@ -1331,6 +1331,14 @@ $$
 </div>
 </div>
 <h2 id="fonction-91-de-mccarthy"><span id="fonction-McCarty"></span>Fonction 91 de McCarthy</h2>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p><a href="https://arxiv.org/pdf/cs/9301113">Textbook Examples of Recursion, D. Knuth</a></p>
+</div>
+</div>
 <p>Terminons cette partie par une bizarrerie algorithmique comme on les aime. Elle vient de <a href="https://fr.wikipedia.org/wiki/John_McCarthy">John McCarthy</a>, informaticien de renom et créateur <a href="https://fr.wikipedia.org/wiki/Lisp">du langage Lisp</a> en 1958. Lisp est le premier langage fonctionnel et l'un des <a href="https://fr.wikipedia.org/wiki/Histoire_des_langages_de_programmation">tout premiers langages de programmation</a> de haut niveau, juste après <a href="https://fr.wikipedia.org/wiki/Fortran">le Fortran</a> (1957).</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -1392,7 +1400,7 @@ $$
 <p>Montrez que $M^c(n) = g(n, c)$ avec :</p>
 <div>
 $$
-g(n, k) = \left\{
+g(n, c) = \left\{
     \begin{array}{ll}
         n & \mbox{si } c = 0 \\
         g(n-10, c-1) & \mbox{si } n > 100 \mbox{ et } c \neq 0 \\

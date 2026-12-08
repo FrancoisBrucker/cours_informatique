@@ -323,6 +323,18 @@ $$
 <p>Comme <code class="language-">c</code> vaut initialement <code class="language-">n - 1</code>, le nombre de fois où l'on rentre dans la boucle est de l'ordre de $\mathcal{O}(\log_2(n))$ donc en $\mathcal{O}(\ln(n))$ (puisque $\log_2(n) = \ln(n)/\ln(2)$).</p>
 <p>Comme les autres lignes sont en $\mathcal{O}(1)$ on a une complexité de l'algorithme en $\mathcal{O}(\ln(n))$.</p>
 <p><a href="../../../2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#importance-log">Cette complexité est très faible !</a></p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>L'exposant $n$ s'écrit avec $m = \lceil\log_2(n+1)\rceil$ bits. En fonction de <a href="../../../2-complexit%C3%A9s/d%C3%A9finitions-et-mesure/d%C3%A9finitions/#valeur-ou-taille">la taille de l'entrée</a> (et en considérant toujours qu'une multiplication est en $\mathcal{O}(1)$) :</p>
+<ul>
+<li>l'exponentiation indienne est en $\mathcal{O}(m)$ : linéaire en la taille de l'exposant,</li>
+<li>l'algorithme naïf est en $\mathcal{O}(n) = \mathcal{O}(2^m)$ : exponentiel en la taille de l'exposant.</li>
+</ul>
+</div>
+</div>
 <h2 id="complexite-du-probleme">Complexité du problème</h2>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">

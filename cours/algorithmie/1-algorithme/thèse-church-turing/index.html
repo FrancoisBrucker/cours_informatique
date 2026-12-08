@@ -98,7 +98,7 @@
   </div>
   
 
-  <p>Le pseudo-code permet d'écrire des programmes sur papier que l'on peut exécuter dans sa tête aidé d'un papier et d'un crayon. Les langages de programmation permettent d'exécuter du code sur un ordinateur en utilisant <a href="https://fr.wikipedia.org/wiki/Langage_de_programmation">un langage de programmation</a>.</p>
+  <p>Le pseudo-code permet d'écrire des programmes sur papier que l'on peut exécuter dans sa tête aidé d'un papier et d'un crayon. Les <a href="https://fr.wikipedia.org/wiki/Langage_de_programmation">langages de programmation</a> permettent quant à eux d'exécuter du code sur un ordinateur.</p>
 <p>Pour la plupart d'entre eux, il est facile de transcrire le pseudo-code en code pouvant être exécuté, on a alors l'implication suivante :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -258,8 +258,8 @@
 </tbody>
 </table>
 <p>Par l'automate :</p>
-<p><img src="1RB1LB_1LA0LC_1RZ1LD_1RD0RA.png" alt="1RB1LB_1LA0LC_1RZ1LD_1RD0RA">
-Une machine c'est donc un <strong>programme</strong> (la fonction de transition) qui agit à partir de <strong>données</strong> (le ruban). Une machine de Turing n'a d'intérêt que si elle est <strong>exécutée</strong> :</p>
+<p><img src="1RB1LB_1LA0LC_1RZ1LD_1RD0RA.png" alt="1RB1LB_1LA0LC_1RZ1LD_1RD0RA"></p>
+<p>Une machine c'est donc un <strong>programme</strong> (la fonction de transition) qui agit à partir de <strong>données</strong> (le ruban). Une machine de Turing n'a d'intérêt que si elle est <strong>exécutée</strong> :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -526,7 +526,7 @@ $$
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>Définition</strong></div>
 <div class="pl-8 mr-8">
-<p>Pour un $\lambda$-terme $u$ on définit ses <strong><em>variables libres $\operatorname{fv}(u)$</em></strong>  (<em>free variable</em>) et ses <strong><em>variables liées $\operatorname{bv}(u)$</em></strong> (<em>bound variable</em>) récursivement :</p>
+<p>Pour un $\lambda$-terme $u$ on définit ses <strong><em>variables libres $\operatorname{fv}(u)$</em></strong> (<em>free variable</em>) et ses <strong><em>variables liées $\operatorname{bv}(u)$</em></strong> (<em>bound variable</em>) récursivement :</p>
 <ul>
 <li>$\operatorname{fv}(x) = \{x\}$ et $\operatorname{bv}(x) = \emptyset$ si $x$ est une variable,</li>
 <li>$\operatorname{fv}(uv) = \operatorname{fv}(u) \cup \operatorname{fv}(v)$ et $\operatorname{bv}(uv) = \operatorname{bv}(u) \cup \operatorname{bv}(v)$ pour deux $\lambda$-termes $u$ et $v$</li>
@@ -566,7 +566,7 @@ $$
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>Définition</strong></div>
 <div class="pl-8 mr-8">
-<p>Soit $\lambda x \cdot u$ une abstraction et $y$ une variable tels que $x, y \notin \operatorname{bv}(u)$, un <strong><em>$\alpha$-renommage</em></strong> est l'opération qui consiste à remplacer : $\lambda x \cdot u$ par $\lambda y \cdot u[x \coloneqq y]$.</p>
+<p>Soit $\lambda x \cdot u$ une abstraction et $y$ une variable tels que $x, y \notin \operatorname{bv}(u)$ et $y \notin \operatorname{fv}(u)$, un <strong><em>$\alpha$-renommage</em></strong> est l'opération qui consiste à remplacer : $\lambda x \cdot u$ par $\lambda y \cdot u[x \coloneqq y]$.</p>
 </div>
 </div>
 <p>Toutes ces précautions nous permettent de définir proprement une &quot;<em>exécution</em>&quot; d'un $\lambda$-terme, appelée $\beta$-réduction :</p>
@@ -658,7 +658,7 @@ $$
 $$
 </div>
 <p>L'abstraction $\operatorname{dbl}$ peut être réduite par des entiers pour recréer d'autres entiers. En lambda calcul un type d'objet est une famille d'abstractions qui peut être appliquée à d'autres abstractions les acceptant. Définir des types, des objets et des algorithmes est donc identique : ce sont des abstractions.</p>
-<p>Cet exemple avec des entiers se généralise aux boucles, conditions et même à la récursion. On peut ainsi coder tout ce que l'on peut faire avec un pseudo-code, et cela s'implémente en pratique sous forme du paradigme de programmation appelé <strong><em>programmation fonctionnelle</em></strong>. L'un des tout premiers langages de programmation, <a href="https://fr.wikipedia.org/wiki/Lisp">le LISP</a> (1958), était d'ailleurs de ce type car faire un interpréteur pour ce type de programmation est &quot;facile&quot;. Actuellement, les principaux représentants de ce style de programmation sont le <a href="https://www.haskell.org/">Haskell</a> ou encore le <a href="https://ocaml.org/">Ocaml</a>.</p>
+<p>Cet exemple avec des entiers se généralise aux boucles, conditions et même à la récursion. On peut ainsi coder tout ce que l'on peut faire avec un pseudo-code, et cela s'implémente en pratique sous forme du paradigme de programmation appelé <strong><em>programmation fonctionnelle</em></strong>. L'un des tout premiers langages de programmation, <a href="https://fr.wikipedia.org/wiki/Lisp">le LISP</a> (1958), était d'ailleurs de ce type car faire un interpréteur pour ce type de programmation est &quot;facile&quot;. Actuellement, les principaux représentants de ce style de programmation sont le <a href="https://www.haskell.org/">Haskell</a> ou encore l'<a href="https://ocaml.org/">OCaml</a>.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>

@@ -106,8 +106,8 @@
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>Définition</strong></div>
 <div class="pl-8 mr-8">
-<p>Un <strong><em>algorithme</em></strong> est une suite d'instructions de pseudo-code qui, à partir de paramètres d'entrée de type déterminé, rend une sortie de type déterminé. En pseudocode comme un bloc :</p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token builtin">algorithme</span> <span class="token operator">&lt;</span>nom<span class="token operator">></span><span class="token punctuation">(</span><span class="token operator">&lt;</span>nom paramètre<span class="token operator">></span><span class="token punctuation">:</span> <span class="token operator">&lt;</span><span class="token keyword">type</span> paramètre<span class="token operator">></span><span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token operator">&lt;</span><span class="token keyword">type</span> de sortie<span class="token operator">></span>
+<p>Un <strong><em>algorithme</em></strong> est une suite d'instructions de pseudo-code qui, à partir de paramètres d'entrée de type déterminé, rend une sortie de type déterminé. En pseudo-code, il s'écrit comme un bloc :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token builtin">algorithme</span> <span class="token operator">&lt;</span>nom<span class="token operator">></span><span class="token punctuation">(</span><span class="token operator">&lt;</span>nom paramètre<span class="token operator">></span><span class="token punctuation">:</span> <span class="token operator">&lt;</span><span class="token keyword">type</span> paramètre<span class="token operator">></span><span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token operator">&lt;</span><span class="token keyword">type</span> de sortie<span class="token operator">></span><span class="token punctuation">:</span>
     <span class="token comment"># ... instructions</span>
 
     <span class="token keyword">rendre</span> <span class="token operator">&lt;</span>objet<span class="token operator">></span></code></pre>
@@ -119,7 +119,7 @@
 </ul>
 </div>
 </div>
-<p>Considérons par exemple la description de  l'algorithme de recherche d'un élément dans une liste :</p>
+<p>Considérons par exemple la description de l'algorithme de recherche d'un élément dans une liste :</p>
 <pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : recherche
 Entrées :
     T : un tableau d'entiers
@@ -147,7 +147,7 @@ Programme :
 <li>puis ses 2 paramètres d'entrée. Chaque paramètre est décrit par son nom suivi de son type.</li>
 <li>enfin, le type de sortie de l'algorithme qu'on fait précéder d'une flèche.</li>
 </ol>
-<p>Si on a besoin d'informations supplémentaires pour qu'un lecteur puisse mieux comprendre le pseudo-code on peut ajouter des commentaires en les faisant commencer par un <code class="language-">#</code>.  Ne mettez pas trop de commentaires, normalement le pseudo-code et le nom des variables doivent suffire. On a ici juste décrit ce que fait l'algorithme avec ses paramètres d'entrée.</p>
+<p>Si on a besoin d'informations supplémentaires pour qu'un lecteur puisse mieux comprendre le pseudo-code on peut ajouter des commentaires en les faisant commencer par un <code class="language-">#</code>. Ne mettez pas trop de commentaires, normalement le pseudo-code et le nom des variables doivent suffire. On a ici juste décrit ce que fait l'algorithme avec ses paramètres d'entrée.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
@@ -205,7 +205,7 @@ Programme :
         <span class="token keyword">si</span> <span class="token variable parameter">e</span> <span class="token operator">==</span> <span class="token variable parameter">x</span><span class="token punctuation">:</span>
             <span class="token keyword">rendre</span> <span class="token boolean">Vrai</span>
     <span class="token keyword">rendre</span> <span class="token boolean">Faux</span></code></pre>
-<p>On peut utiliser le pseudo code de nom <em>recherche</em> dans d'autres pseudo-codes comme une fonction. Par exemple :</p>
+<p>On peut utiliser le pseudo-code de nom <em>recherche</em> dans d'autres pseudo-codes comme une fonction. Par exemple :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode">
 <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">T</span> <span class="token type class-name">[]int</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">]</span>
 <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">trouve</span></span> <span class="token operator">←</span> recherche<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">)</span>
@@ -318,7 +318,7 @@ Programme :
 <li>lors de l'exécution de la fonction <code class="language-">modif</code> la <strong>variable</strong> <code class="language-">U</code> va être associée à l'<strong>objet</strong> tableau de l'algorithme : la variable <code class="language-">T</code> de l'algorithme est différente de la variable <code class="language-">U</code> de la fonction mais est associée au <strong>même</strong> objet.</li>
 <li>on associe à la variable d'indice 2 de l'objet tableau un nouvel entier valant 3 : on a modifié le tableau défini dans l'algorithme.</li>
 </ul>
-<p>Les tableaux sont les seuls objets définis en pseudo-code qui peuvent être modifiés, ce n'est pas le cas ni des 5 types basiques ni des chaînes.</p>
+<p>Les tableaux sont les seuls objets définis en pseudo-code qui peuvent être modifiés, ce n'est le cas ni des 5 types basiques ni des chaînes.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
@@ -342,7 +342,7 @@ Programme :
 <li>le type de chacun de ses paramètres</li>
 <li>le type de sortie</li>
 </ul>
-<p>On le représente ainsi :</p>
+<p>On la représente ainsi :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token operator">&lt;</span>nom de l'<span class="token builtin">algorithme</span><span class="token operator">></span><span class="token punctuation">(</span><span class="token operator">&lt;</span><span class="token keyword">type</span> premier paramètre<span class="token operator">></span><span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">,</span> <span class="token operator">&lt;</span><span class="token keyword">type</span> dernier paramètre<span class="token operator">></span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token operator">&lt;</span><span class="token keyword">type</span> de sortie<span class="token operator">></span></code></pre>
 <p>Ou, lorsque le nom des paramètres peut être utile on pourra les ajouter ainsi :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token operator">&lt;</span>nom de l'<span class="token builtin">algorithme</span><span class="token operator">></span><span class="token punctuation">(</span><span class="token operator">&lt;</span>nom premier paramètre<span class="token operator">></span><span class="token punctuation">:</span> <span class="token operator">&lt;</span><span class="token keyword">type</span> premier paramètre<span class="token operator">></span><span class="token punctuation">,</span> <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">,</span> <span class="token operator">&lt;</span>nom dernier paramètre<span class="token operator">></span><span class="token punctuation">:</span> <span class="token operator">&lt;</span><span class="token keyword">type</span> dernier paramètre<span class="token operator">></span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token operator">&lt;</span><span class="token keyword">type</span> de sortie<span class="token operator">></span></code></pre>

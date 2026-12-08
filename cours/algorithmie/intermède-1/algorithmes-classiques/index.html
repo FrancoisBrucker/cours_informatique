@@ -361,7 +361,7 @@ $$
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>En utilisant le fait que les deux racines du polynôme $P(X) = X^2 -X-1$ sont $\phi_+ = \frac{1 + \sqrt{5}}{2}$ et $\phi_- = \frac{1 - \sqrt{5}}{2}$, montrez que pour $n&gt;0$ :</p>
+<p>En utilisant le fait que les deux racines du polynôme $P(X) = X^2 -X-1$ sont $\phi_+ = \frac{1 + \sqrt{5}}{2}$ et $\phi_- = \frac{1 - \sqrt{5}}{2}$, montrez que pour $n&gt;1$ :</p>
 <div>
 $$
 \begin{cases}
@@ -479,11 +479,11 @@ $$
 </div>
 <p>Sa complexité est rédhibitoire.</p>
 <h3 id="recursif-terminal">Récursif terminal</h3>
-<p>L'algorithme récursif est sous optimal car il recalcule plein de fois la même chose. Pour calculer $F(n)$ il calcule deux fois $F(n-2)$, une fois dans la somme et une fois dans le calcul de $F(n-1)$.</p>
+<p>L'algorithme récursif est sous-optimal car il recalcule plein de fois la même chose. Pour calculer $F(n)$ il calcule deux fois $F(n-2)$, une fois dans la somme et une fois dans le calcul de $F(n-1)$.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Utilisez <a href="../../1-algorithme/projet/#accumulateur">la transformation en récursion terminale</a> qui consiste à stocker les variables nécessaires au calcul récursif dans des paramètres (il faudra ici stocker 2 résultats intermédiaires, $F(n-1)$ et $F(n-2)$) pour améliorer la complexité de  l'algorithme récursif.</p>
+<p>Utilisez <a href="../../1-algorithme/projet/#accumulateur">la transformation en récursion terminale</a> qui consiste à stocker les variables nécessaires au calcul récursif dans des paramètres (il faudra ici stocker 2 résultats intermédiaires, $F(n-1)$ et $F(n-2)$) pour améliorer la complexité de l'algorithme récursif.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -517,7 +517,7 @@ $$
 <span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">fibonacci_rec</span><span class="token punctuation">(</span><span class="token parameter variable">n</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
     <span class="token keyword">rendre</span> fibonacci_rec_terminale<span class="token punctuation">(</span><span class="token variable parameter">n</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">)</span>
 </code></pre>
-<p>L'algorithme se termine  puisque le paramètre d'arrêt de la récursion, <code class="language-">n</code>, décroît strictement à chaque appel.</p>
+<p>L'algorithme se termine puisque le paramètre d'arrêt de la récursion, <code class="language-">n</code>, décroît strictement à chaque appel.</p>
 <p>Par une récurrence triviale sur <code class="language-">n</code>, les paramètres <code class="language-">acc_n_1</code> et <code class="language-">acc_n_2</code> de l'appel de <code class="language-">fibonacci_rec_terminale(n - i, acc_n_1, acc_n_2)</code> valent :</p>
 <ul>
 <li><code class="language-">acc_n_1</code> vaut $F(i + 2)$</li>
@@ -639,7 +639,7 @@ $$
 </ul>
 </blockquote>
 <p>Un entier écrit sous forme binaire peut s'écrire comme un tableau $N$ composé de bits (entier valant 0 ou 1). Par exemple l'entier 19 s'écrira $N = [1, 1, 0, 0, 1]$ avec $19 = \sum_i N[i] \cdot 2^i$</p>
-<p>L'algorithme <code class="language-">successeur(N: []bit) → ∅</code> suivant prend en paramètre un entier écrit sous sa forme binaire et qui <strong>le modifie</strong> pour que sa valeur soit l'entier suivant. L'algorithme  n'augmente pas la taille en bits de l'entier passé et donc <code class="language-">successeur([1, 1, 1, 1])</code> change le tableau en entrée en <code class="language-">[0, 0, 0, 0]</code>.</p>
+<p>L'algorithme <code class="language-">successeur(N: []bit) → ∅</code> suivant prend en paramètre un entier écrit sous sa forme binaire et qui <strong>le modifie</strong> pour que sa valeur soit l'entier suivant. L'algorithme n'augmente pas la taille en bits de l'entier passé et donc <code class="language-">successeur([1, 1, 1, 1])</code> change le tableau en entrée en <code class="language-">[0, 0, 0, 0]</code>.</p>
 <p>Cette fonction permet d'écrire le code suivant :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">n</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">]</span>
 successeur<span class="token punctuation">(</span><span class="token variable parameter">n</span><span class="token punctuation">)</span>
@@ -766,10 +766,10 @@ successeur<span class="token punctuation">(</span><span class="token variable pa
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Montrez que le nombre moyen d'itérations de la boucle <code class="language-">tant que</code> sous un modèle que vous expliciterez, vaut :</p>
+<p>Montrez que le nombre moyen d'itérations de la boucle <code class="language-">tant que</code> sous un modèle que vous expliciterez, vaut (avec $n = N.\mbox{\small longueur}$) :</p>
 <div>
 $$
-W_\text{moy}(N) = \mathcal{O}(1) \cdot \sum_{i=0}^{N-1} i \cdot \frac{1}{2^{i+1}}
+W_\text{moy}(n) = \mathcal{O}(1) \cdot \sum_{i=0}^{n-1} i \cdot \frac{1}{2^{i+1}}
 $$
 </div>
 </div>
@@ -804,7 +804,7 @@ $$
 <p>Le nombre moyen d'itérations dans la boucle vaut alors :</p>
 <div>
 $$
-W_\text{moy}(N) = \mathcal{O}(1) \cdot \sum_{i=0}^{N-1} i \cdot \frac{1}{2^{i+1}}
+W_\text{moy}(n) = \mathcal{O}(1) \cdot \sum_{i=0}^{n-1} i \cdot \frac{1}{2^{i+1}}
 $$
 </div>
 </div>
@@ -833,7 +833,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>On a vu que $\sum_{i=0}^{+\infty} i \cdot \frac{1}{2^{i}} = 2$, donc $\sum_{i=0}^{N-1} i \cdot \frac{1}{2^{i+1}} \leq \frac{1}{2}\sum_{i=0}^{N-1} i \cdot \frac{1}{2^{i}} \leq \frac{1}{2}\sum_{i=0}^{+\infty} i \cdot \frac{1}{2^{i}} \leq 1$. Ceci montre que $W_\text{moy}(N) \leq \mathcal{O}(1)$.</p>
+<p>On a vu que $\sum_{i=0}^{+\infty} i \cdot \frac{1}{2^{i}} = 2$, donc $\sum_{i=0}^{n-1} i \cdot \frac{1}{2^{i+1}} \leq \frac{1}{2}\sum_{i=0}^{n-1} i \cdot \frac{1}{2^{i}} \leq \frac{1}{2}\sum_{i=0}^{+\infty} i \cdot \frac{1}{2^{i}} \leq 1$. Ceci montre que $W_\text{moy}(n) \leq \mathcal{O}(1)$.</p>
 </div>
 </details>     
 </div>
@@ -877,7 +877,7 @@ $$
 <span class="highlight-line">    <span class="token keyword">else</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">        <span class="token keyword">for</span> x <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">            N<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> x</span>
-<span class="highlight-line">            tous_rec<span class="token punctuation">(</span>N<span class="token punctuation">,</span> i <span class="token operator">-</span>  <span class="token number">1</span><span class="token punctuation">)</span></span>
+<span class="highlight-line">            tous_rec<span class="token punctuation">(</span>N<span class="token punctuation">,</span> i <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span></span>
 <span class="highlight-line"></span>
 <span class="highlight-line"><span class="token keyword">def</span> <span class="token function">tous</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">    N <span class="token operator">=</span> n <span class="token operator">*</span> <span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span></span>
@@ -946,7 +946,7 @@ $$
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Modifiez <code class="language-">tous(n: int) → ∅</code> pour afficher l'ensemble des jets de $n$ dés à 6 faces ?</p>
+<p>Modifiez <code class="language-">tous(n: int) → ∅</code> pour afficher l'ensemble des jets de $n$ dés à 6 faces.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -987,7 +987,7 @@ $$
 <span class="highlight-line">    <span class="token keyword">else</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">        <span class="token keyword">for</span> x <span class="token keyword">in</span> <span class="token punctuation">[</span><span class="token string">"⚀"</span><span class="token punctuation">,</span> <span class="token string">"⚁"</span><span class="token punctuation">,</span> <span class="token string">"⚂"</span><span class="token punctuation">,</span> <span class="token string">"⚃"</span><span class="token punctuation">,</span> <span class="token string">"⚄"</span><span class="token punctuation">,</span> <span class="token string">"⚅"</span><span class="token punctuation">]</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">            N<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> x</span>
-<span class="highlight-line">            tous_rec<span class="token punctuation">(</span>N<span class="token punctuation">,</span> i <span class="token operator">-</span>  <span class="token number">1</span><span class="token punctuation">)</span></span>
+<span class="highlight-line">            tous_rec<span class="token punctuation">(</span>N<span class="token punctuation">,</span> i <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">)</span></span>
 <span class="highlight-line"></span>
 <span class="highlight-line"><span class="token keyword">def</span> <span class="token function">tous</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">    N <span class="token operator">=</span> n <span class="token operator">*</span> <span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span></span>
@@ -1083,7 +1083,7 @@ $$
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">permutation</span><span class="token punctuation">(</span><span class="token parameter variable">S</span><span class="token punctuation">:</span> <span class="token type class-name">[]char</span><span class="token punctuation">,</span> <span class="token parameter variable">k</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]char</span></span><span class="token punctuation">:</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">S2</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">S</span><span class="token punctuation">.</span>longueur<span class="token punctuation">]</span><span class="token builtin">char</span>
 
-    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">k</span> <span class="token punctuation">[</span><span class="token punctuation">:</span>
+    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">k</span><span class="token punctuation">[</span><span class="token punctuation">:</span>
         <span class="token variable parameter">S2</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">S</span><span class="token punctuation">[</span><span class="token variable parameter">S</span><span class="token punctuation">.</span>longueur<span class="token operator">-</span><span class="token variable parameter">k</span> <span class="token operator">+</span> <span class="token variable parameter">i</span><span class="token punctuation">]</span>
     <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token variable parameter">k</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">S</span><span class="token punctuation">.</span>longueur<span class="token punctuation">[</span><span class="token punctuation">:</span>
         <span class="token variable parameter">S2</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">S</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">-</span><span class="token variable parameter">k</span><span class="token punctuation">]</span>
@@ -1149,7 +1149,7 @@ remarquer que permuter circulairement $L$ revient à prendre les $k$ dernières 
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Comme $(A^R)^R =  A$ et $(AB)^R = B^RA^R$, on a :</p>
+<p>Comme $(A^R)^R = A$ et $(AB)^R = B^RA^R$, on a :</p>
 <div>
 $$
 (A^RB^R)^R = ((B^R)^R)((A^R)^R) = BA
@@ -1299,8 +1299,8 @@ $i^{\star}$ le plus petit indice tel que $S_i[i^{\star}:]$ est un tableau rangé
 <li>$i_1 = i^\star - 1$</li>
 <li>$i_2 \geq i^\star$ l'indice tel que :
 <ul>
-<li>$S_i[i_1] &lt;  S_i[i_2]$</li>
-<li>$S_i[i_2] \leq  S_i[j]$ pour tout $j \geq i^\star$ tel que $S_i[i_1] &lt; S_i[j]$ ($S_i[i_2]$ est le plus petit élément de $S_i[i^\star:]$ plus grand que $S_i[i_1]$)</li>
+<li>$S_i[i_1] &lt; S_i[i_2]$</li>
+<li>$S_i[i_2] \leq S_i[j]$ pour tout $j \geq i^\star$ tel que $S_i[i_1] &lt; S_i[j]$ ($S_i[i_2]$ est le plus petit élément de $S_i[i^\star:]$ plus grand que $S_i[i_1]$)</li>
 </ul>
 </li>
 </ul>
@@ -1489,7 +1489,7 @@ tous<span class="token punctuation">(</span>n<span class="token punctuation">)</
 </div>
 </details>     
 </div>
-<p>Pour $n =4$ on aura :</p>
+<p>Pour $n = 4$ on aura :</p>
 <pre class="language-text" tabindex="0" data-language="text"><code class="language-text">[0, 1, 2, 3]
 [0, 1, 3, 2]
 [0, 2, 1, 3]
@@ -1765,7 +1765,7 @@ $$
 </div>
 </details>     
 </div>
-<p>Knuth analyse en détails cet algorithme dans le tome 2 (partie 3.5.2) de <a href="https://fr.wikipedia.org/wiki/The_Art_of_Computer_Programming">the art of computer programming</a>. Comme à chaque fois avec Knuth : les résultats sont précis, intéressants et très bien écrits. Je ne peux que vous conseiller d'aller y jeter un coup d'œil : nous ne ferons en effet ici qu'effleurer le sujet.</p>
+<p>Knuth analyse en détail cet algorithme dans le tome 2 (partie 3.5.2) de <a href="https://fr.wikipedia.org/wiki/The_Art_of_Computer_Programming">The Art of Computer Programming</a>. Comme à chaque fois avec Knuth : les résultats sont précis, intéressants et très bien écrits. Je ne peux que vous conseiller d'aller y jeter un coup d'œil : nous ne ferons en effet ici qu'effleurer le sujet.</p>
 <p>Avant de prouver sa complexité, commencez par :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -1850,7 +1850,7 @@ $$
 </details>     
 </div>
 <h3 id="pgcd-et-fibonacci">Pgcd et Fibonacci</h3>
-<p>On va maintenant montrer que la complexité de la version avec le modulo  est atteinte. Pour cela, exhibons d'étranges propriétés des éléments de <a href="#fibonacci">la suite de Fibonacci</a>.</p>
+<p>On va maintenant montrer que la complexité de la version avec le modulo est atteinte. Pour cela, exhibons d'étranges propriétés des éléments de <a href="#fibonacci">la suite de Fibonacci</a>.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
@@ -1882,7 +1882,7 @@ $$
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Il y a de l'ordre de $n$ récursions de l'algorithme récursif utilisant le modulo pour calculer le pgcd de  $F(n+1)$ et $F(n)$.</p>
+<p>Il y a de l'ordre de $n$ récursions de l'algorithme récursif utilisant le modulo pour calculer le pgcd de $F(n+1)$ et $F(n)$.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -1930,10 +1930,10 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Montrer que ces nombres sont minimaux se fait simplement par récurrence sur le nombre  de récursions.</p>
+<p>Montrer que ces nombres sont minimaux se fait simplement par récurrence sur le nombre de récursions.</p>
 <ul>
 <li><strong>initialisation</strong>. Pour qu'il y ait au moins 1 récursion, il faut que $a \geq b \geq 1 = F(2) = F(1) &gt; 0$.</li>
-<li><strong>récurrence</strong>. On suppose que pour faire au moins $k$ récursions il faut que  $a \geq F(k+1)$ et  $b \geq F(k)$. Soit $a \geq b$ deux entiers tels que <code class="language-">pgcd_mod(a, b)</code> effectue $k+1$ récursions. Ceci implique que <code class="language-">pgcd_mod(b, a % b)</code> effectue $k$ récursions, par hypothèse de récurrence on a alors que $b \geq F(k+1)$ et $a {\small \%} b \geq F(k)$ et donc $a \geq F(k+1) + F(k) = F(k+2)$.</li>
+<li><strong>récurrence</strong>. On suppose que pour faire au moins $k$ récursions il faut que $a \geq F(k+1)$ et $b \geq F(k)$. Soit $a \geq b$ deux entiers tels que <code class="language-">pgcd_mod(a, b)</code> effectue $k+1$ récursions. Ceci implique que <code class="language-">pgcd_mod(b, a % b)</code> effectue $k$ récursions, par hypothèse de récurrence on a alors que $b \geq F(k+1)$ et $a {\small \%} b \geq F(k)$ et donc $a \geq F(k+1) + F(k) = F(k+2)$.</li>
 </ul>
 <p>Cette propriété permet de borner le nombre de récursions grâce à $b$ ! Pour qu'il y ait au moins $n$ récursions, il faut que $a \geq b \geq F(n)$.</p>
 </div>
@@ -1965,6 +1965,19 @@ $$
 <p>Comme $F(n) = \Omega((\sqrt{2})^n)$, avoir au moins $n$ récursions implique $\min(a, b) \geq F(n) \geq K \cdot (\sqrt{2})^n$ et donc $n \leq 2\log_2(\min(a, b)) + \mathcal{O}(1)$ : le nombre de récursions et donc la complexité de <code class="language-">pgcd_mod(a, b)</code> est en $\mathcal{O}(\ln(\min(a, b)))$. Ce qui est à comparer à l'algorithme avec des soustractions dont la complexité était $\mathcal{O}(\max(a, b))$.</p>
 </div>
 </details>     
+</div>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Mesurées en fonction de <a href="../../2-complexit%C3%A9s/d%C3%A9finitions-et-mesure/d%C3%A9finitions/#valeur-ou-taille">la taille des entrées</a> (le nombre $m$ de bits nécessaires pour écrire $a$ et $b$) et non de leurs valeurs, ces complexités deviennent :</p>
+<ul>
+<li>$\mathcal{O}(m)$ pour l'algorithme avec modulo : il est linéaire en la taille des entrées,</li>
+<li>$\mathcal{O}(2^m)$ pour l'algorithme avec des soustractions : il est exponentiel en la taille des entrées.</li>
+</ul>
+<p>C'est pour cela que l'algorithme d'Euclide avec modulo peut être utilisé avec les très grands entiers de la cryptographie (plusieurs milliers de bits) alors que la version avec soustractions est inutilisable.</p>
+</div>
 </div>
 <p>Si cela vous intéresse, vous pouvez jeter un petit coup d'œil au lien suivant qui liste quelques propriétés liées au pgcd des nombres de la suite de Fibonacci :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">

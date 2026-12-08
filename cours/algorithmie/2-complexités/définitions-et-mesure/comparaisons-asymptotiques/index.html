@@ -196,7 +196,7 @@
 <p>Montrez que :</p>
 <ul>
 <li>si $f(n) = \mathcal{O}(g(n))$ alors une fonction en $\mathcal{O}(f(n) + g(n) + h(n))$ est également en $\mathcal{O}(g(n) + h(n))$,</li>
-<li>si $g(n) = \Omega(f(n))$ alors une fonction en $\mathcal{O}(f(n) + g(n) + h(n))$ est également en $\mathcal{O}(g(n) + h(n))$,</li>
+<li>si $g(n) = \Omega(f(n))$ alors une fonction en $\mathcal{O}(f(n) + g(n) + h(n))$ est également en $\mathcal{O}(g(n) + h(n))$.</li>
 </ul>
 </div>
 </div>
@@ -295,7 +295,7 @@ $$
 <div class="mx-8 pb-2">
 <ul>
 <li>Comme $\alpha = \alpha\cdot 1$ on a $\alpha = \mathcal{O}(1)$.</li>
-<li>Si $f(n) = \mathcal{O}(\beta)$ il existe $C_0$ et $N_0$ tels que pour tout $n &gt; N_0$ on ait $\alpha \cdot f(n) \leq \alpha \cdot C_0 \cdot \beta$, donc  $\alpha \cdot f(n) \leq (\alpha \cdot C_0 \cdot \beta) \cdot 1$ : $\alpha \cdot f(n) = \mathcal{O}(1)$.</li>
+<li>Si $f(n) = \mathcal{O}(\beta)$ il existe $C_0$ et $N_0$ tels que pour tout $n &gt; N_0$ on ait $\alpha \cdot f(n) \leq \alpha \cdot C_0 \cdot \beta$, donc $\alpha \cdot f(n) \leq (\alpha \cdot C_0 \cdot \beta) \cdot 1$ : $\alpha \cdot f(n) = \mathcal{O}(1)$.</li>
 </ul>
 </div>
 </details>     
@@ -350,7 +350,7 @@ $$
 <p>Par hypothèse il existe $N_1$ tel que $g(n) \geq 1$ pour $n \geq N_1$.</p>
 <ul>
 <li>Si $f(n) = \mathcal{O}(\alpha \cdot g(n) + \beta)$ il existe $C_0$ et $N_0$ tels que pour tout $n\geq N_0$ on ait $f(n) \leq C_0 \cdot (\alpha \cdot g(n) + \beta) = C_0 \cdot \alpha \cdot g(n) + C_0 \cdot \beta$, donc $f(n) \leq (C_0 \cdot \alpha  + C_0 \cdot \beta) \cdot g(n)$ pour $n \geq \max(N_0, N_1)$ : $f(n) = \mathcal{O}(g(n))$.</li>
-<li>Réciproquement, si $f(n) = \mathcal{O}(g(n))$ il existe $C_0$ et $N_0$ tels que pour tout $n\geq N_0$ on ait $f(n) \leq C_0\cdot g(n)$,  donc $f(n) \leq \max(1, \frac{1}{\min(\alpha, \beta)}) \cdot C_0 (\alpha g(n) + \beta)$ pour $n \geq \max(N_0, N_1)$ : $f(n) = \mathcal{O}(\alpha \cdot g(n) + \beta)$.</li>
+<li>Réciproquement, si $f(n) = \mathcal{O}(g(n))$ il existe $C_0$ et $N_0$ tels que pour tout $n\geq N_0$ on ait $f(n) \leq C_0\cdot g(n)$, donc $f(n) \leq \max(1, \frac{1}{\min(\alpha, \beta)}) \cdot C_0 (\alpha g(n) + \beta)$ pour $n \geq \max(N_0, N_1)$ : $f(n) = \mathcal{O}(\alpha \cdot g(n) + \beta)$.</li>
 </ul>
 </div>
 </details>     
@@ -401,7 +401,7 @@ $$
 <ul>
 <li>ligne 1 : une affectation ($\mathcal{O}(1)$) et $n-1$ itérations ($\mathcal{O}(n)$) :</li>
 <li>ligne 2 : une instruction élémentaire ($\mathcal{O}(1)$) d'une variable qu'il faut aller récupérer $\mathcal{O}(1)$ de total $\mathcal{O}(1) + \mathcal{O}(1) = \mathcal{O}(1 + 1) = \mathcal{O}(2) = \mathcal{O}(1)$</li>
-<li>total : $\mathcal{O}(n) \cdot (\mathcal{O}(1) + \mathcal{O}(1)) = \mathcal{O}(n) \cdot (\mathcal{O}(1)) =  \mathcal{O}(n)$</li>
+<li>total : $\mathcal{O}(n) \cdot (\mathcal{O}(1) + \mathcal{O}(1)) = \mathcal{O}(n) \cdot (\mathcal{O}(1)) = \mathcal{O}(n)$</li>
 </ul>
 <p>et</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">i</span></span> <span class="token operator">←</span> <span class="token number">2</span>
@@ -506,8 +506,8 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Si $f(N) = \mathcal{O}(g(N))$, il existe $c_0$ et $N_0$ tels que $f(N) \leq c_0 \cdot g(N)$ pour $N &gt; N_0$. Les fonctions étant positives, on a $c_0 &gt; 0$ et donc $\frac{1}{c_0} \cdot f(N) \leq  g(N)$ pour $N &gt; N_0$ : $g(N) = \Omega(f(N))$</p>
-<p>Réciproquement, si $g(N) = \Omega(f(N))$, il existe $c_0$ et $N_0$ tels que $c_0 \cdot f(N) \leq g(N)$ pour $N &gt; N_0$. Les fonctions étant positives, on a $c_0 &gt; 0$ et donc $\frac{1}{c_0} \cdot g(N) \geq  f(N)$ pour $N &gt; N_0$ : $f(N) = \mathcal{O}(g(N))$</p>
+<p>Si $f(N) = \mathcal{O}(g(N))$, il existe $c_0$ et $N_0$ tels que $f(N) \leq c_0 \cdot g(N)$ pour $N &gt; N_0$. Les fonctions étant positives, on a $c_0 &gt; 0$ et donc $\frac{1}{c_0} \cdot f(N) \leq g(N)$ pour $N &gt; N_0$ : $g(N) = \Omega(f(N))$</p>
+<p>Réciproquement, si $g(N) = \Omega(f(N))$, il existe $c_0$ et $N_0$ tels que $c_0 \cdot f(N) \leq g(N)$ pour $N &gt; N_0$. Les fonctions étant positives, on a $c_0 &gt; 0$ et donc $\frac{1}{c_0} \cdot g(N) \geq f(N)$ pour $N &gt; N_0$ : $f(N) = \mathcal{O}(g(N))$</p>
 </div>
 </details>     
 </div>
@@ -571,7 +571,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>si $f(n)$ est en $\Theta(g(n))$, alors :</p>
+<p>Si $f(n)$ est en $\Theta(g(n))$, alors :</p>
 <ul>
 <li>$f(n) = \mathcal{O}(g(n))$ donc $g(n)$ est en $\Omega(f(n))$</li>
 <li>$f(n) = \Omega(g(n))$ donc $g(n)$ est en $\mathcal{O}(f(n))$</li>

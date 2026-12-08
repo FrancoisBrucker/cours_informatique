@@ -155,7 +155,7 @@
 <div class="mx-8 pb-2">
 <p>On donne trois preuves possibles.</p>
 <h4 id="en-reprenant-la-definition">En reprenant la définition</h4>
-<p>Si la première condition ($i=0$) est vérifiée, le tableau contient un col. On la suppose donc non vérifiée : $T[0] &gt; T[1]$. De même, si la seconde condition ($i=n-1$) est vérifiée, le tableau contient également un col. Supposons la donc également non vérifiée : $T[n-2] &lt; T[n-1]$.</p>
+<p>Si la première condition ($i=0$) est vérifiée, le tableau contient un col. On la suppose donc non vérifiée : $T[0] &gt; T[1]$. De même, si la seconde condition ($i=n-1$) est vérifiée, le tableau contient également un col. Supposons-la donc également non vérifiée : $T[n-2] &lt; T[n-1]$.</p>
 <p>Les deux conditions précédentes montrent qu'il existe $n-1 &gt; i^\star &gt; 0$ le plus petit indice tel que $T[i^\star] \leq T[i^\star +1]$. On a alors : $T[i^\star -1] &gt; T[i^\star ] \leq T[i^\star +1]$ et $i^\star$ est un col.</p>
 <h4 id="on-utilise-une-astuce">On utilise une astuce</h4>
 <p>Un tableau d'entiers possède forcément un élément minimum. Il existe donc $i^\star$ tel que $T[i^\star] \leq T[i]$ pour tout $0 \leq i &lt; n$. De là :</p>
@@ -226,7 +226,7 @@
 <span class="highlight-line">    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">[</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">        <span class="token keyword">si</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">≤</span> min<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">            <span class="token keyword">rendre</span> <span class="token variable parameter">i</span></span></code></pre>
-<p>Sa complexité dans le cas le pire a lieu pour les tableaux dont le premier et seul col se trouve à l'avant dernier indice (comme pour la liste $[5, 4, 3, 2, 1, 2]$ par exemple), forçant l'algorithme à :</p>
+<p>Sa complexité dans le cas le pire a lieu pour les tableaux dont le premier et seul col se trouve à l'avant-dernier indice (comme pour la liste $[5, 4, 3, 2, 1, 2]$ par exemple), forçant l'algorithme à :</p>
 <ul>
 <li>faire échouer le 1er test de la ligne 2 en $\mathcal{O}(1)$ opérations</li>
 <li>faire échouer le 2e test de la ligne 5 en $\mathcal{O}(1)$ opérations</li>
@@ -397,14 +397,15 @@ $$</p>
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>On peut prendre un tableau trié par ordre croissant (un unique col en première position) ou décroissant (un unique col en dernière position) pour forcer la récursion à aller jusqu'à des tableau de longueur 1.</p>
+<p>Attention, un tableau trié ne convient pas : son col est trouvé dès les premiers tests, en $\mathcal{O}(1)$ opérations.</p>
+<p>On peut en revanche prendre un tableau strictement décroissant sauf pour son dernier élément, par exemple $T = [n-2, n-3, \dots, 1, 0, n]$. Les deux premiers tests échouent et l'unique col est à l'indice $n-2$ : à chaque itération <code class="language-">milieu</code> n'est pas un col et <code class="language-">début</code> prend la valeur <code class="language-">milieu</code>, ce qui divise par 2 l'intervalle de recherche jusqu'à ce que <code class="language-">milieu</code> vaille $n-2$. Il faut donc de l'ordre de $\log_2(n)$ itérations.</p>
 </div>
 </details>     
 </div>
 <h2 id="recherche-de-sous-mots"><span id="sous-mot"></span> Recherche de sous-mots</h2>
 <p>On va analyser un algorithme permettant de rechercher des sous-mots d'<a href="../../1-algorithme/bases-th%C3%A9oriques/d%C3%A9finition/#d%C3%A9finition-mot">un mot d'un alphabet $\mathcal{A}^\star$</a>. Si $m = m_0 \dots m_p$ est un mot de $\mathcal{A}^\star$, un mot $n = n_0\dots n_q$ est un sous-mot de $m$ s'il existe $0\leq i \leq p - q$ tel que $m_{i + k} = n_{k}$ pour tous $0\leq k \leq q$.</p>
 <div id="algorithme-sous-mot"></div>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">sous_mot</span><span class="token punctuation">(</span><span class="token parameter variable">m</span><span class="token punctuation">:</span> <span class="token type class-name">str</span><span class="token punctuation">,</span> <span class="token parameter variable">n</span><span class="token punctuation">:</span> <span class="token type class-name">str</span><span class="token punctuation">)</span>  <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span></span>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">sous_mot</span><span class="token punctuation">(</span><span class="token parameter variable">m</span><span class="token punctuation">:</span> <span class="token type class-name">str</span><span class="token punctuation">,</span> <span class="token parameter variable">n</span><span class="token punctuation">:</span> <span class="token type class-name">str</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span></span>
 <span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">j</span></span> <span class="token operator">←</span> <span class="token number">0</span></span>
 <span class="highlight-line">    <span class="token keyword">si</span> <span class="token variable parameter">n</span><span class="token punctuation">.</span>longueur <span class="token operator">></span> <span class="token variable parameter">m</span><span class="token punctuation">.</span>longueur<span class="token punctuation">:</span></span>
 <span class="highlight-line">        <span class="token keyword">rendre</span> <span class="token boolean">Faux</span></span>
@@ -416,7 +417,7 @@ $$</p>
 <span class="highlight-line">        <span class="token keyword">sinon</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">            <span class="token variable parameter">j</span> <span class="token operator">←</span> <span class="token number">0</span></span>
 <span class="highlight-line">    <span class="token keyword">rendre</span> <span class="token boolean">Faux</span></span></code></pre>
-<p>Notez que l'algorithme <code class="language-">sous_mot(m: str, n: str)  → bool</code> ne plantera jamais grâce à l'utilisation de l'instruction <code class="language-">(j &lt; n.longueur) ET ...</code> ligne 6. En effet, si ce test est faux (donc $j \geq n.\text{\small longueur}$) le pseudocode n'évaluera jamais la partie droite de l'instruction <code class="language-">ET</code> et rendra directement <code class="language-">Faux</code> (une instruction <code class="language-">ET</code> n'est vraie que si sa partie gauche et sa partie droite le sont). De là on garantit que les lectures <code class="language-">m[i + j]</code> et <code class="language-">n[j]</code> seront correctes puisque $m.\text{\small longueur} \geq n.\text{\small longueur}$,  $0 \leq j &lt; n.\text{\small longueur}$ et $0 \leq i \leq  m.\text{\small longueur} - n.\text{\small longueur}$.</p>
+<p>Notez que l'algorithme <code class="language-">sous_mot(m: str, n: str) → bool</code> ne plantera jamais grâce à l'utilisation de l'instruction <code class="language-">(j &lt; n.longueur) ET ...</code> ligne 6. En effet, si ce test est faux (donc $j \geq n.\text{\small longueur}$) le pseudo-code n'évaluera jamais la partie droite de l'instruction <code class="language-">ET</code> et rendra directement <code class="language-">Faux</code> (une instruction <code class="language-">ET</code> n'est vraie que si sa partie gauche et sa partie droite le sont). De là on garantit que les lectures <code class="language-">m[i + j]</code> et <code class="language-">n[j]</code> seront correctes puisque $m.\text{\small longueur} \geq n.\text{\small longueur}$, $0 \leq j &lt; n.\text{\small longueur}$ et $0 \leq i \leq m.\text{\small longueur} - n.\text{\small longueur}$.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
@@ -426,11 +427,11 @@ $$</p>
 <p>Le garde-fou de la ligne 6 s'appelle une <strong><em>sentinelle</em></strong>. C'est une technique utile à connaître pour simplifier le pseudo-code.</p>
 </div>
 </div>
-<p>La remarque précédente nous assurant que le pseudo-code du programme <code class="language-">sous_mot(m: str, n: str)  → bool</code> est correct, à vous de montrer qu'il fait bien ce qu'il est censé faire :</p>
+<p>La remarque précédente nous assurant que le pseudo-code du programme <code class="language-">sous_mot(m: str, n: str) → bool</code> est correct, à vous de montrer qu'il fait bien ce qu'il est censé faire :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Montrez que l'algorithme <code class="language-">sous_mot(m: str, n: str)  → bool</code> rend <code class="language-">Vrai</code> si et seulement si <code class="language-">n</code> est un sous-mot de <code class="language-">m</code>.</p>
+<p>Montrez que l'algorithme <code class="language-">sous_mot(m: str, n: str) → bool</code> rend <code class="language-">Vrai</code> si et seulement si <code class="language-">n</code> est un sous-mot de <code class="language-">m</code>.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -465,7 +466,7 @@ $$</p>
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
 <ul>
-<li>Donnez la complexité min et max de l'algorithme <code class="language-">sous_mot(m: str, n: str)  → bool</code> à partir de paramètres que vous définirez.</li>
+<li>Donnez la complexité min et max de l'algorithme <code class="language-">sous_mot(m: str, n: str) → bool</code> à partir de paramètres que vous définirez.</li>
 <li>donnez des exemples pour lesquels la complexité min et max est atteinte.</li>
 </ul>
 </div>
@@ -501,7 +502,7 @@ $$</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Montrez que la complexité en moyenne de l'algorithme <code class="language-">sous_mot(m: str, n: str)  → bool</code> vaut :</p>
+<p>Montrez que la complexité en moyenne de l'algorithme <code class="language-">sous_mot(m: str, n: str) → bool</code> vaut :</p>
 <div>
 $$
 \begin{array}{c}
@@ -542,7 +543,7 @@ $$
 $$
 \begin{array}{lclr}
 \mathbb{E}[X] &=& \sum\limits_{j=0}^{n.\text{\small longueur}}P(X \geq j) & \text{on a } E[Y] = \sum\limits_{k\geq 1} P(Y \geq k) \text{ pour toute variable aléatoire à valeurs entières positives }Y\\
-&=&  \sum\limits_{j=0}^{n.\text{\small longueur}} p^j
+&=& \sum\limits_{j=0}^{n.\text{\small longueur}} p^j
 \end{array}
 $$
 </div>
@@ -601,7 +602,7 @@ $$
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Corollaire</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Si $\vert \alpha \vert &lt;1 $ alors pour tout $k$:</p>
+<p>Si $0 \leq \alpha &lt; 1$ alors pour tout $k$ :</p>
 <div>
 $$
 \sum_{i=0}^{k}\alpha^i \leq \lim_{k \to +\infty}\sum_{i=0}^{k}\alpha^i = \frac{1}{1-\alpha}
@@ -613,7 +614,7 @@ $$
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Montrez que la complexité en moyenne de l'algorithme <code class="language-">sous_mot(m: str, n: str)  → bool</code> vaut : $\mathcal{O}(m.\text{\small longueur})$</p>
+<p>Montrez que la complexité en moyenne de l'algorithme <code class="language-">sous_mot(m: str, n: str) → bool</code> vaut : $\mathcal{O}(m.\text{\small longueur})$</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -699,7 +700,7 @@ $$
 <p>On suppose la propriété vraie pour une longueur de $n$ et on considère un tableau de longueur $n+1$. On a alors 3 cas :</p>
 <ul>
 <li>soit <code class="language-">inf ≥ k</code> et il y a au moins $k$ éléments strictement plus petits que <code class="language-">T[0]</code>, le $k$-ème plus petit élément de <code class="language-">T</code> est le $k$-ème plus petit élément de <code class="language-">[x pour chaque x de T[1:] si x &lt; T[0]]</code> qui est trouvé par la récursion par hypothèse de récurrence,</li>
-<li>soit <code class="language-">inf &lt; k</code> et <code class="language-">k-inf-1 &gt; 0</code>. <code class="language-">T[0]</code> est alors le <code class="language-">inf + 1</code> ème plus petit élément de $T$ et le $k$-ème plus petit élément de <code class="language-">T</code> est le <code class="language-">k-inf-1</code>-ème plus petit élément de <code class="language-">[x pour chaque x de T[1:] si x ≥ T[0]]</code> qui est trouvé par la récursion par hypothèse de récurrence,</li>
+<li>soit <code class="language-">inf &lt; k</code> et <code class="language-">k-inf-1 &gt; 0</code>. <code class="language-">T[0]</code> est alors le <code class="language-">inf + 1</code>-ème plus petit élément de $T$ et le $k$-ème plus petit élément de <code class="language-">T</code> est le <code class="language-">k-inf-1</code>-ème plus petit élément de <code class="language-">[x pour chaque x de T[1:] si x ≥ T[0]]</code> qui est trouvé par la récursion par hypothèse de récurrence,</li>
 <li>soit <code class="language-">k = inf + 1</code> et <code class="language-">T[0]</code> est le $k$-ème plus petit élément de <code class="language-">T</code>.</li>
 </ul>
 </div>
@@ -889,20 +890,42 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>On a l'équation $X_k(T) = \Theta(T.\text{\small longueur}) + X_{k'}(T')$, mais on pourrait compter précisément le nombre d'opérations et avoir l'équation exacte : $X_k(T) = \alpha \cdot (T.\text{\small longueur}) + \beta + X_{k'}(T')$.</p>
-<p>De là :</p>
+<p>On a l'équation $X_k(T) = \Theta(T.\text{\small longueur}) + X_{k'}(T')$, mais on pourrait compter précisément le nombre d'opérations et avoir l'équation exacte : $X_k(T) = \alpha \cdot (T.\text{\small longueur}) + \beta + X_{k'}(T')$ avec $\alpha, \beta \geq 0$ (et $X_k(T) = \alpha \cdot (T.\text{\small longueur}) + \beta$ s'il n'y a pas de récursion).</p>
+<p>Si $T$ est une permutation aléatoire de $[1 .. n]$ et que $T[0] = i$ (ce qui arrive avec probabilité $\frac{1}{n}$) :</p>
+<ul>
+<li>si $i &lt; k$ on recommence avec les $n - i$ éléments plus grands que $i$ et $k' = k - i$,</li>
+<li>si $i = k$ il n'y a pas de récursion,</li>
+<li>si $i &gt; k$ on recommence avec les $i - 1$ éléments plus petits que $i$ et $k' = k$.</li>
+</ul>
+<p>Dans les deux cas de récursion, le tableau $T'$ est une permutation aléatoire de ses éléments. En notant $S_n(k)$ la somme $\sum_{i = 1}^{k-1}C(n-i, k-i) + \sum_{j = k}^{n-1}C(j, k)$ (on a posé $j = i - 1$ dans la seconde somme), on obtient pour tout $1 \leq k \leq n$ :</p>
+<div>
+$$
+C(n, k) = \alpha \cdot n + \beta + \frac{1}{n} \cdot S_n(k)
+$$
+</div>
+<p>Montrons par récurrence forte sur $n$ que $C(n+1, k) \geq C(n, k)$ pour tout $1 \leq k \leq n$. On suppose que $C(m+1, k') \geq C(m, k')$ pour tout $m &lt; n$ et tout $1 \leq k' \leq m$.</p>
+<p>Comparons $S_{n+1}(k) = \sum_{i = 1}^{k-1}C(n+1-i, k-i) + \sum_{j = k}^{n}C(j, k)$ et $S_n(k)$ :</p>
+<ul>
+<li>par hypothèse de récurrence, $C(n+1-i, k-i) \geq C(n-i, k-i)$ pour tout $1 \leq i \leq k-1$,</li>
+<li>la seconde somme de $S_{n+1}(k)$ contient tous les termes de celle de $S_n(k)$ plus le terme $C(n, k)$.</li>
+</ul>
+<p>On a donc $S_{n+1}(k) \geq S_n(k) + C(n, k)$. De plus, comme $\alpha, \beta \geq 0$, on a $C(n, k) \geq \frac{1}{n}\cdot S_n(k)$, c'est-à-dire $n \cdot C(n, k) \geq S_n(k)$, ce qui donne :</p>
+<div>
+$$
+\frac{S_n(k) + C(n, k)}{n+1} - \frac{S_n(k)}{n} = \frac{n \cdot C(n, k) - S_n(k)}{n(n+1)} \geq 0
+$$
+</div>
+<p>On en conclut :</p>
 <div>
 $$
 \begin{array}{lcl}
-C(n+1, k) &=  & \alpha \cdot (n+1) + \beta + \frac{1}{n+1}(\sum_{i = 1}^{k-1}C(n-i, k-i) + \sum_{i = k+1}^{n}C(i, k))\\
-&=& \alpha \cdot (n+1) + \beta + \frac{1}{n+1}(n \cdot (C(n, k) - \alpha \cdot (n) - \beta) + C(n, k))\\
-&=& \alpha \cdot (n+1) + \beta - \frac{n}{n+1} \alpha - \frac{1}{n+1} \cdot \beta + C(n, k)\\
-&=& \alpha \cdot n - \frac{1}{n+1} \alpha + \frac{n}{n+1} \cdot \beta + C(n, k)\\
-&\geq&  C(n, k)\\
+C(n+1, k) - C(n, k) &=& \alpha + \frac{1}{n+1}\cdot S_{n+1}(k) - \frac{1}{n}\cdot S_n(k)\\
+&\geq& \alpha + \frac{S_n(k) + C(n, k)}{n+1} - \frac{S_n(k)}{n}\\
+&\geq& 0
 \end{array}
 $$
 </div>
-<p>Puis comme $C(n, k)= \max_k C(n, k)$, il existe $k^\star$ tel que $C(n)= C(n, k^\star)$ ce qui permet de conclure puisque : $C(n)= C(n, k^\star) \leq C(n+1, k^\star) \leq C(n+1)$</p>
+<p>Puis comme $C(n) = \max_k C(n, k)$, il existe $k^\star$ tel que $C(n)= C(n, k^\star)$ ce qui permet de conclure puisque : $C(n)= C(n, k^\star) \leq C(n+1, k^\star) \leq C(n+1)$</p>
 </div>
 </details>     
 </div>
@@ -980,8 +1003,8 @@ $$
 $$
 \begin{array}{lcl}
 C(n, k) &=& \mathbb{E}[X_k]\\
-&=& \Theta(n) + \frac{1}{n}(\sum_{i = 1}^{k-1}C(n-i, k-i) + \sum_{i = k+1}^{n-1}C(i, k))\\
-&\leq& \Theta(n) + \frac{1}{n}(\sum_{i = 1}^{k-1}C(n-i) + \sum_{i = k+1}^{n-1}C(i))\\
+&=& \Theta(n) + \frac{1}{n}(\sum_{i = 1}^{k-1}C(n-i, k-i) + \sum_{i = k}^{n-1}C(i, k))\\
+&\leq& \Theta(n) + \frac{1}{n}(\sum_{i = 1}^{k-1}C(n-i) + \sum_{i = k}^{n-1}C(i))\\
 &\leq& \Theta(n) + \frac{1}{n}(\sum_{i = 1}^{k-1}C(n-i) + \sum_{i = k}^{n}C(i))\\
 \end{array}
 $$
@@ -1022,7 +1045,7 @@ $$
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Déduire de la question précédente que  :</p>
+<p>Déduire de la question précédente que :</p>
 <div>
 $$
 C(n) = \Theta(n)
@@ -1053,7 +1076,7 @@ $$
 \begin{array}{lcl}
 C(n) &\leq& \Theta(n) + C(\frac{3n}{4})\\
 &\leq& \Theta(n) + \Theta(\frac{3n}{4}) + C(n\cdot (\frac{3}{4})^2)\\
-&\leq& \Theta(n) + \dots +\Theta(n\cdot (\frac{3}{4})^i)  + \dots + \Theta(n\cdot (\frac{3}{4})^{\log_{4/3}(n)}) + C(1)\\
+&\leq& \Theta(n) + \dots +\Theta(n\cdot (\frac{3}{4})^i) + \dots + \Theta(n\cdot (\frac{3}{4})^{\log_{4/3}(n)}) + C(1)\\
 &\leq& \Theta(n\sum\limits_{i = 0}^{\log_{4/3}(n)} (3/4)^i) \\
 \end{array}
 $$

@@ -519,7 +519,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Commençons par supprimer le $\mathcal{O}(1)$ de nos équation pour se ramener à un cas bien défini. Notons $c &gt; 0$ la constante du $\mathcal{O}(1)$ de la formule de récurrence. On a alors $C(n) = c + a\cdot C(n - 1) + b\cdot C(n - 2)$ pour $n &gt; 2$. On pose alors $\gamma = \frac{c}{a + b - 1}$ ($\gamma  &gt; 0$ car $a + b \geq 2$) et $D(n) = C(n) + \gamma$, ce qui donne pour $n &gt; 2$ :</p>
+<p>Commençons par supprimer le $\mathcal{O}(1)$ de nos équations pour se ramener à un cas bien défini. Notons $c &gt; 0$ la constante du $\mathcal{O}(1)$ de la formule de récurrence (<em>n.b.</em> si ce nombre varie entre un min $c_1$ et un max $c_2$ on peut faire un encadrement en prenant $c = c_1$ puis $c=c_2$ ce qui ne changera pas le résultat en $\Theta$). On a alors $C(n) = c + a\cdot C(n - 1) + b\cdot C(n - 2)$ pour $n &gt; 2$. On pose alors $\gamma = \frac{c}{a + b - 1}$ ($\gamma &gt; 0$ car $a + b &gt; 1$) et $D(n) = C(n) + \gamma$, ce qui donne pour $n &gt; 2$ :</p>
 <div>
 $$
 \begin{array}{lcl}
@@ -535,7 +535,7 @@ $$
 \min(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^n \leq D(n) \leq \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^n
 $$
 </div>
-<p>C'est vrai pour $n = 1$ et $n = 2$ car $\varphi &gt; 1$ ($P(x)$ est croissant pour $x\geq 0$ et comme $P(1) = 1 - a - b &lt; 0$ sa plus grande racine $\varphi$ est donc strictement plus grande)</p>
+<p>C'est vrai pour $n = 1$ et $n = 2$. Notez de plus que $\varphi &gt; 1$ : comme $P(1) = 1 - a - b &lt; 0$ et que $P(x)$ tend vers $+\infty$ lorsque $x$ tend vers $+\infty$, $P$ a une racine strictement plus grande que 1.</p>
 <p>On suppose l'encadrement vrai pour $n - 1$ et $n - 2$. Pour $n$, comme $a$ et $b$ sont positifs :</p>
 <div>
 $$
@@ -544,7 +544,7 @@ D(n) &=& a\cdot D(n - 1) + b\cdot D(n - 2)\\
 & \leq& \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot (a\cdot\varphi^{n-1} + b\cdot\varphi^{n-2})\\
 && \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^{n-2}\cdot(a\cdot\varphi + b)\\
 && \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^{n-2}\cdot\varphi^2&\text{comme }P(\varphi) = 0\text{ on a } \varphi^2 = a\cdot\varphi + b\\
-&& M\cdot\varphi^n
+&& \max(\frac{D(1)}{\varphi}, \frac{D(2)}{\varphi^2})\cdot\varphi^n
 \end{array}
 $$
 </div>
@@ -563,7 +563,7 @@ $$
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>L'hypothèse $a + b \geq 2$ est nécessaire : si $a + b = 1$ on a $\varphi = 1$ alors que $C(n) = \Theta(n)$ (par exemple $C(n) = \mathcal{O}(1) + C(n - 1)$ du premier exercice).</p>
+<p>L'hypothèse $a + b &gt; 1$ est nécessaire : si $a + b = 1$ on a $\varphi = 1$ alors que $C(n) = \Theta(n)$ (par exemple $C(n) = \mathcal{O}(1) + C(n - 1)$ du premier exercice).</p>
 </div>
 </div>
 <p>Terminons cette partie avec un piège classique dans lequel tombent (pratiquement tous) les débutants :</p>

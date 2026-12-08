@@ -111,13 +111,13 @@
 <li><strong><em>complexité constante</em></strong> si $C(n) \sim_{+\infty} K$</li>
 <li><strong><em>complexité logarithmique</em></strong> si $C(n) \sim_{+\infty} K\cdot \ln(n)$</li>
 <li><strong><em>complexité linéaire</em></strong> si $C(n) \sim_{+\infty} K\cdot n$</li>
-<li><strong><em>complexité polynomiale</em></strong> $C(n) \sim_{+\infty} K\cdot n^k$</li>
-<li><strong><em>complexité exponentielle</em></strong> $C(n) \sim_{+\infty} K\cdot k^n$</li>
+<li><strong><em>complexité polynomiale</em></strong> si $C(n) \sim_{+\infty} K\cdot n^k$</li>
+<li><strong><em>complexité exponentielle</em></strong> si $C(n) \sim_{+\infty} K\cdot k^n$</li>
 </ul>
 </div>
 </div>
 <p>Les types de complexités ci-dessus sont rangés par ordre, de la moins grande à la plus grande.</p>
-<p>Remarquez que si $n$ représente la taille des données, un algorithme de complexité linéaire nécessite de lire toutes les données au plus un nombre constant de fois pour s'exécuter, alors qu'un algorithme de complexité logarithmique n'a même pas besoin de lire une fois toutes les données pour s'exécuter ! Ceci n'est souvent possible que si les données en entrées ont une structure très particulière. Par exemple pour le problème de la recherche d'une valeur particulière dans un tableau :</p>
+<p>Remarquez que si $n$ représente la taille des données, un algorithme de complexité linéaire nécessite de lire toutes les données au plus un nombre constant de fois pour s'exécuter, alors qu'un algorithme de complexité logarithmique n'a même pas besoin de lire une fois toutes les données pour s'exécuter ! Ceci n'est souvent possible que si les données en entrée ont une structure très particulière. Par exemple pour le problème de la recherche d'une valeur particulière dans un tableau :</p>
 <ul>
 <li>trouver cette valeur nécessite un temps linéaire si on utilise notre algorithme <code class="language-">recherche</code>,</li>
 <li>trouver cette valeur nécessite un temps logarithmique si le tableau est un tableau trié et qu'on utilise l'algorithme de <a href="https://fr.wikipedia.org/wiki/Recherche_dichotomique">recherche dichotomique</a></li>
@@ -208,7 +208,7 @@
 <tr>
 <td>$2^n$</td>
 <td>1 ms</td>
-<td>1s</td>
+<td>1 s</td>
 <td>17.9 min</td>
 <td>12.7 jours</td>
 <td>35.7 ans</td>
@@ -231,7 +231,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Pour générer le tableau, on voit que le temps $t$ pour exécuter 1 opération est de .001ms (on regarde la ligne de complexité linéaire : pour $n=10$ on prend 0.01 ms, donc 1 opération nécessite $0.01/10ms$). Le temps pris pour exécuter $f(n)$ opérations avec une entrée de taille de $n$ est alors : $t \cdot f(n)$</p>
+<p>Pour générer le tableau, on voit que le temps $t$ pour exécuter 1 opération est de 0.001 ms (on regarde la ligne de complexité linéaire : pour $n=10$ on prend 0.01 ms, donc 1 opération nécessite $0.01/10$ ms). Le temps pris pour exécuter $f(n)$ opérations avec une entrée de taille de $n$ est alors : $t \cdot f(n)$</p>
 </div>
 </div>
 <h2 id="nombre-de-problemes-resolus-par-heure">Nombre de problèmes résolus par heure</h2>

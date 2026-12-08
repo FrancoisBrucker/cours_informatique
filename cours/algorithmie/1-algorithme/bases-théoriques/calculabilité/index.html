@@ -154,7 +154,7 @@
 Entrée :
     n : un entier
 Programme :
-    si n vaut 0
+    si n vaut 0:
         rendre e
     sinon:
         rendre 0</code></pre>
@@ -349,7 +349,7 @@ Programme :
   <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p><a href="https://fr.wikipedia.org/wiki/Nombre_r%C3%A9el_calculable">Page Wikipédia sur les réels calculables</a>, des nombres calculables.</p>
+<p><a href="https://fr.wikipedia.org/wiki/Nombre_r%C3%A9el_calculable">Page Wikipédia sur les nombres réels calculables</a>.</p>
 </div>
 </div>
 <p>En conclusion :</p>
@@ -359,7 +359,7 @@ Programme :
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
 <div class="pl-8 mr-8">
-<p>La quasi-totalité des nombres réels utilisés en mathématiques en tant que tels ($\pi$, $e$, etc) ou comme résultat de fonctions sont calculables : il existe un algorithme prenant un entier $i$ en paramètre et qui rend sa $i$ème décimale.</p>
+<p>La quasi-totalité des nombres réels utilisés en mathématiques en tant que tels ($\pi$, $e$, etc.) ou comme résultat de fonctions sont calculables : il existe un algorithme prenant un entier $i$ en paramètre et qui rend sa $i$ème décimale.</p>
 </div>
 </div>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
@@ -549,7 +549,7 @@ $$
 </div>
 </details>     
 </div>
-<p>Un cas d'usage classique est une fonction qui admet <a href="https://fr.wikipedia.org/wiki/Formulaire_de_d%C3%A9veloppements_en_s%C3%A9ries">un développement en séries entières</a> comme quasi toutes les fonctions mathématiques usuelles (comme $x \mapsto \cos(x)$, $x \mapsto \sin(x)$, $x \mapsto \sqrt{x}$, etc)  :</p>
+<p>Un cas d'usage classique est une fonction qui admet <a href="https://fr.wikipedia.org/wiki/Formulaire_de_d%C3%A9veloppements_en_s%C3%A9ries">un développement en séries entières</a> comme quasi toutes les fonctions mathématiques usuelles (comme $x \mapsto \cos(x)$, $x \mapsto \sin(x)$, $x \mapsto \sqrt{x}$, etc.) :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
@@ -599,6 +599,14 @@ Programme :
 </div>
 </div>
 <h4 id="fonction-ecran-de-fumee">Fonction écran de fumée</h4>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p><a href="https://arxiv.org/pdf/cs/9301113">Textbook Examples of Recursion, D. Knuth</a></p>
+</div>
+</div>
 <p><span id="fonction-Takeuchi"></span></p>
 <p>La <a href="https://fr.wikipedia.org/wiki/Fonction_de_Takeuchi">fonction de Takeuchi</a> est surprenante, bien malin qui sait ce qu'elle fait juste en la regardant.</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
@@ -607,7 +615,7 @@ Programme :
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>Définition</strong></div>
 <div class="pl-8 mr-8">
-<p>La <a href="https://fr.wikipedia.org/wiki/Fonction_de_Takeuchi">fonction de Takeuchi</a> est définie pour tous entiers positifs $x$, $y$ et $z$ telle que :</p>
+<p>La <a href="https://fr.wikipedia.org/wiki/Fonction_de_Takeuchi">fonction de Takeuchi</a> est définie pour tous entiers relatifs $x$, $y$ et $z$ tels que :</p>
 <div>
 $$
 \tau(x, y, z) = \left\{
@@ -625,72 +633,7 @@ $$
 <li>la véracité de la définition</li>
 <li>que le nombre de récursions n'est pas infini</li>
 </ol>
-<p>Faisons la première proposition avec un exercice :</p>
-<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-<div class="pl-8 mr-8">
-<p>Montrez par récurrence sur $k = x+y+z$ que si la définition de la fonction de Takeuchi est bien définie (le nombre de récursions est fini), alors :</p>
-<div>
-$$
-\tau(x, y, z) = \left\{
-    \begin{array}{ll}
-        y & \mbox{si } x \leq y\\
-        z & \mbox{si } x > y \mbox{ et } y \leq z\\
-        x & \mbox{si } x > y \mbox{ et } y > z\\
-    \end{array}
-\right.
-$$
-</div>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details class="group">
-<summary class="list-none py-0.5">
-<svg class="group-open:hidden absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="group-open:block hidden absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>corrigé</p>
-</div>
-<svg class="group-open:hidden inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>On suppose que $\tau(x, y, z)$ existe pour tous $x, y, z \in \mathbb{N}$. On montre le résultat par récurrence sur $x+y+z= k$.</p>
-<p>Si $x+y+z=0$, on a $x=y=z=0$ et $\tau(0, 0, 0) = 0$, la récurrence est vérifiée. On suppose la récurrence vraie pour $x+y+z=k$.</p>
-<p>Pour $x+y+z=k+1$, on analyse tous les cas possibles :</p>
-<ul>
-<li>$x \leq y$ : Ok</li>
-<li>$x &gt; y$ et $y \leq
-z$ : On a $\tau(x, y, z) = \tau(\tau(x-1, y, z), \tau(y-1, z, x), \tau(z-1, x, y))$ :
-<ul>
-<li>on a $y-1 \leq z$ donc (par hypothèse de récurrence) $\tau(y-1, z, x) = z$</li>
-<li>soit $x-1 &gt; y$ et $y \leq z$ et alors (par hypothèse de récurrence) $\tau(x-1, y, z) = z$ : $\tau(x, y, z) = \tau(z, z, ?) = z$</li>
-<li>soit $x-1 \leq y$ et alors (par hypothèse de récurrence) $\tau(x-1, y, z) = y$ : $\tau(y, z, ?) = z$ (puisque $y \leq z$)</li>
-</ul>
-</li>
-<li>$x &gt; y &gt; z$ : On a $\tau(x, y, z) = \tau(\tau(x-1, y, z), \tau(y-1, z, x), \tau(z-1, x, y))$
-<ul>
-<li>on a $z-1 &lt; y&lt; x$ et donc $\tau(x, y, z) =  \tau(\tau(x-1, y, z), \tau(y-1, z, x), x)$</li>
-<li>on procède de même que précédemment en analysant tous les cas :
-<ul>
-<li>$x-1 &gt; y$ et $y-1&gt;z$ : $\tau(x, y, z) = \tau(x-1, x, x) = x$</li>
-<li>$x-1 &gt; y$ et $y-1=z$ : $\tau(x, y, z) = \tau(x-1, z, x) = x$</li>
-<li>$x-1 = y$ et $y-1&gt;z$ : $\tau(x, y, z) = \tau(y, x, x) = x$</li>
-<li>$x-1 = y$ et $y-1=z$ : $\tau(x, y, z) = \tau(y, z, x) = x$</li>
-</ul>
-</li>
-</ul>
-</li>
-</ul>
-</div>
-</details>     
-</div>
-<p>Il nous reste à montrer que le nombre d'itérations est bien fini. Ce n'est en effet pas parce que l'équation de récurrence admet une solution qu'on peut la calculer avec un algorithme, c'est-à-dire en temps fini. On utilise pour cela l'exercice précédent et une récurrence :</p>
+<p>La proposition suivante le montre. Sa démonstration n'est pas triviale mais est accessible si vous connaissez bien le principe de la preuve par récurrence. Outre la démonstration, elle montre que ses valeurs sont toutes évidentes, mais bien malin qui aurait pu le deviner !</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -698,7 +641,7 @@ z$ : On a $\tau(x, y, z) = \tau(\tau(x-1, y, z), \tau(y-1, z, x), \tau(z-1, x, y
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>La fonction $\tau(x, y, z)$ de Takeuchi est bien définie en un nombre fini de récursions et sa valeur vaut :</p>
+<p>La fonction $\tau(x, y, z)$ de Takeuchi est bien définie pour tous triplets d'entiers relatifs et sa valeur vaut :</p>
 <div>
 $$
 \tau(x, y, z) = \left\{
@@ -729,33 +672,54 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>On va encore une fois le prouver par récurrence sur $x+y+z= k$.</p>
-<p>Si $x+y+z=0$, on a $x=y=z=0$ et $\tau(0, 0, 0) = 0$ en 0 récursion puisque $x \leq y$, la récurrence est vérifiée. On suppose la récurrence vraie pour $x+y+z=k$.</p>
-<p>Pour $x+y+z=k+1$, on analyse tous les cas possibles :</p>
+<p>On ne peut pas faire ici une simple récurrence sur $x+y+z$ : les trois appels internes $\tau(x-1, y, z)$, $\tau(y-1, z, x)$ et $\tau(z-1, x, y)$ ont bien une somme de paramètres plus petite, mais pas forcément l'appel externe. Par exemple le calcul de $\tau(5, 1, 0)$ nécessite celui de $\tau(4, 0, 5)$, dont la somme des paramètres est plus grande.</p>
+<p>Si $x\leq y$ l'algorithme renvoie $y$ en une seule étape sans appel récursif. On se concentre donc sur $x &gt; y$. On associe au triplet $(x, y, z)$ le triplet d'entiers :</p>
+<div>
+$$
+\mu(x, y, z) = (\max(x, y, z) - \min(x, y, z), t, x - y) \text{ avec } t = 
+\begin{cases}
+1 & \text{si } y > z\\ 
+0 & \text{sinon}
+\end{cases}
+$$
+</div>
+<p>Que l'on peut ranger par <a href="https://fr.wikipedia.org/wiki/Ordre_lexicographique">ordre lexicographique</a>. En effet, il n'existe qu'un nombre fini de triplets $\mu(x, y, z)$ ayant comme premier nombre $k$ puisque $t\in \{0, 1\}$ et $-k\leq x-y \leq k$ (il y a en revanche un nombre infini de triplets $(x, y, z)$ tels que $\mu(x, y, z)[0] = k$ mais ça on s'en fiche).</p>
+<p>On montre alors par récurrence sur $\mu(x, y, z)$ que la fonction $\tau(x, y, z)$ a un nombre fini de récursions et vaut les valeurs annoncées.</p>
+<p>Pour $\mu(x, y, z) = (0, 0, 0)$ on a $x = y$ et dans ce cas $\tau(x, y, z) = y$ sans récursion.</p>
+<p>On suppose maintenant la propriété vraie pour tous les triplets $(x, y, z)$ tels que $\mu(x, y, z) \leq (a, b, c)$. Soit alors un triplet $(x, y, z)$ tel que $\mu(x, y, z)$ soit le successeur de $(a, b, c)$ dans l'ordre lexicographique. Ce successeur vaut :</p>
 <ul>
-<li>
-<p>$x \leq y$ : Ok en 0 récursion</p>
-</li>
-<li>
-<p>$x &gt; y$ et $y \leq z$ : On a $\tau(x, y, z) = \tau(\tau(x-1, y, z), \tau(y-1, z, x), \tau(z-1, x, y))$. Par hypothèse de récurrence $\tau(x-1, y, z)$, $\tau(y-1, z, x)$ et $\tau(z-1, x, y)$ existent et ne peuvent valoir (exercice précédent) que :</p>
+<li>$(a, b, c + 1)$ si $c &lt; a$.</li>
+<li>$(a, 1, -a)$ si $c = a$ et $b=0$ : on a $x\leq y$ et $\tau(x, y, z) = y$</li>
+<li>$(a+1, 0, -(a+1))$ si $c = a$ et $b=1$ : on a $x\leq y$ et $\tau(x, y, z) = y$</li>
+</ul>
+<p>Le seul cas d'intérêt est donc $(a, b, c + 1)$ et $0\leq c$ (si $c&lt; 0$ $x\leq y$ et $\tau(x, y, z) = y$), qui se sépare encore en deux sous-cas selon la valeur de $b$:</p>
+<ol>
+<li>$b = 0$, c'est-à-dire $y \leq z$  (et $x &gt; y$ puisque $0\leq c$)</li>
+<li>$b = 1$, c'est-à-dire $y &gt; z$ (et $x &gt; y$ puisque $0\leq c$)</li>
+</ol>
+<p>On note $r_1 = \tau(x-1, y, z)$, $r_2 = \tau(y-1, z, x)$ et $r_3 = \tau(z-1, x, y)$ les trois appels internes. On a alors $\tau(x, y, z) = \tau(r_1, r_2, r_3)$.</p>
+<p>Cas 1 ($y \leq z$ et $x &gt; y$) :</p>
 <ul>
-<li>$\tau(y-1, z, x) = z$</li>
-<li>soit $x-1 &gt; y$ et $y \leq z$ et alors (par hypothèse de récurrence) $\tau(x-1, y, z) = z$</li>
-<li>soit $x-1 \leq y$ et alors (par hypothèse de récurrence) $\tau(x-1, y, z) = y$</li>
+<li>$r_2 = z$ sans récursion puisque $y - 1 &lt; z$.</li>
+<li>si $x - 1 \leq y$, $r_1 = y$ sans récursion. Sinon $x-1 &gt; y$ et $y \leq z$, et $\mu(x-1, y, z) = (\max(x-1, z) - y, 0, x - 1 - y)$ est strictement plus petit que $\mu(x, y, z) = (a, 0, x-y)$ : par hypothèse de récurrence, le calcul est fini et $r_1 = z$.</li>
+<li>si $z - 1 \leq x$, $r_3 = x$ sans récursion. Sinon $z - 1 &gt; x &gt; y$, donc $z$ est le maximum de $x$, $y$ et $z$ et l'écart de $(z-1, x, y)$ vaut $z - 1 - y &lt; z - y = a$ : par hypothèse de récurrence, le calcul est fini (et $r_3 = z - 1$).</li>
+<li>comme $r_1 \leq z = r_2$, l'appel externe $\tau(r_1, r_2, r_3)$ vaut $z$ sans récursion.</li>
 </ul>
-<p>On a alors soit $\tau(x, y, z) = \tau(z, z, ?)$, soit $\tau(x, y, z) = \tau(y, z, ?)$ ce qui donne sans nouvelle récursion $\tau(x, y, z) = \tau(z, z, ?) = \tau(y, z, ?) = z$ (on a $y \leq z$).</p>
-</li>
-<li>
-<p>$x &gt; y &gt; z$ : On a $\tau(x, y, z) = \tau(\tau(x-1, y, z), \tau(y-1, z, x), \tau(z-1, x, y))$. Par hypothèse de récurrence $\tau(x-1, y, z)$, $\tau(y-1, z, x)$ et $\tau(z-1, x, y)$ existent et ne peuvent valoir (exercice précédent) que :</p>
+<p>Cas 2 ($x &gt; y &gt; z$) :</p>
 <ul>
-<li>$\tau(z-1, x, y) = x$</li>
-<li>$x-1 &gt; y$ et $y-1&gt;z$ : $\tau(x, y, z) = \tau(x-1, x, x)$. Comme $x-1 \leq x$ on a $\tau(x, y, z) = x$ sans nouvelle récursion.</li>
-<li>$x-1 = y$ et $y-1&gt;z$ : $\tau(x, y, z) = \tau(y, x, x)$. Comme $x &gt; y$ on a $\tau(x, y, z) = x$ sans nouvelle récursion</li>
-<li>$x-1 &gt; y$ et $y-1=z$ : $\tau(x, y, z) = \tau(x-1, z, x)$. On a $x-1 &gt; z$ et $z \leq x$, on est ramené au cas précédent ($x &gt; y$ et $y \leq z$) qui converge avec une récursion en plus</li>
-<li>$x-1 = y$ et $y-1=z$ : $\tau(x, y, z) = \tau(y, z, x)$. On a $y &gt; z$ et $z \leq x$, on est ramené au cas précédent ($x &gt; y$ et $y \leq z$) qui converge avec une récursion en plus.</li>
+<li>$r_3 = x$ sans récursion puisque $z - 1 &lt; x$.</li>
+<li>si $x - 1 = y$, $r_1 = y$ sans récursion. Sinon $x - 1 &gt; y &gt; z$ et l'écart de $(x-1, y, z)$ vaut $x - 1 - z &lt; a$ : par hypothèse de récurrence, le calcul est fini et $r_1 = x - 1$.</li>
+<li>si $y - 1 = z$, $r_2 = z$ sans récursion. Sinon $y - 1 &gt; z$ et $z \leq x$ : l'écart de $(y-1, z, x)$ vaut $x - z = a$ mais son $t$ vaut 0 : sa mesure est strictement plus petite. Par hypothèse de récurrence, le calcul est fini et $r_2 = x$.</li>
+<li>il reste l'appel externe $\tau(r_1, r_2, r_3)$, avec $r_3 = x$ :
+<ul>
+<li>$x-1 &gt; y$ et $y-1&gt;z$ : $\tau(x-1, x, x) = x$ sans récursion.</li>
+<li>$x-1 = y$ et $y-1&gt;z$ : $\tau(y, x, x) = x$ sans récursion puisque $y &lt; x$.</li>
+<li>$x-1 &gt; y$ et $y-1=z$ : $\tau(x-1, z, x)$ avec $x - 1 &gt; z$ et $z \leq x$. Son écart vaut $x - z = a$ et son $t$ vaut 0 : par hypothèse de récurrence, le calcul est fini et vaut $x$.</li>
+<li>$x-1 = y$ et $y-1=z$ : $\tau(y, z, x)$ avec $y &gt; z$ et $z \leq x$. Son écart vaut $x - z = a$ et son $t$ vaut 0 : par hypothèse de récurrence, le calcul est fini et vaut $x$.</li>
 </ul>
 </li>
 </ul>
+<p>Dans tous les cas, $\tau(x, y, z)$ se calcule en un nombre fini de récursions et vaut la valeur annoncée.</p>
 </div>
 </details>     
 </div>
@@ -770,6 +734,26 @@ $$
 <p>Lorsque vous essayez de résoudre un problème avec un algorithme, essayez toujours de trouver la solution la plus simple possible. Vous verrez que souvent, sans réfléchir on va produire la version compliquée plutôt que la version simple.</p>
 </div>
 </div>
+<p>Pour la bonne bouche, exécutez le code python ci-après qui calcule la fonction de Takeuchi et rend le nombre de récursions utilisé :</p>
+<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">tak</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span> y<span class="token punctuation">,</span> z<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">if</span> x <span class="token operator">&lt;=</span> y<span class="token punctuation">:</span>
+        <span class="token keyword">return</span> y
+    <span class="token keyword">return</span> z <span class="token keyword">if</span> y <span class="token operator">&lt;=</span> z <span class="token keyword">else</span> x
+
+
+
+<span class="token keyword">def</span> <span class="token function">nb_appels_tak</span><span class="token punctuation">(</span>x<span class="token punctuation">,</span> y<span class="token punctuation">,</span> z<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">if</span> x <span class="token operator">&lt;=</span> y<span class="token punctuation">:</span>
+        <span class="token keyword">return</span> <span class="token number">1</span>
+
+    appels_internes <span class="token operator">=</span> nb_appels_tak<span class="token punctuation">(</span>x <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">,</span> y<span class="token punctuation">,</span> z<span class="token punctuation">)</span> <span class="token operator">+</span> nb_appels_tak<span class="token punctuation">(</span>y <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">,</span> z<span class="token punctuation">,</span> x<span class="token punctuation">)</span> <span class="token operator">+</span> nb_appels_tak<span class="token punctuation">(</span>z <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">,</span> x<span class="token punctuation">,</span> y<span class="token punctuation">)</span>
+    appel_externe <span class="token operator">=</span> nb_appels_tak<span class="token punctuation">(</span>tak<span class="token punctuation">(</span>x <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">,</span> y<span class="token punctuation">,</span> z<span class="token punctuation">)</span><span class="token punctuation">,</span> tak<span class="token punctuation">(</span>y <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">,</span> z<span class="token punctuation">,</span> x<span class="token punctuation">)</span><span class="token punctuation">,</span> tak<span class="token punctuation">(</span>z <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">,</span> x<span class="token punctuation">,</span> y<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> <span class="token number">1</span> <span class="token operator">+</span> appels_internes <span class="token operator">+</span> appel_externe
+
+
+<span class="token keyword">print</span><span class="token punctuation">(</span>nb_appels_tak<span class="token punctuation">(</span><span class="token number">11</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">12</span><span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># 27091401</span>
+</code></pre>
+<p>Notez que <code class="language-">tak(11, 0, 12)</code> fait plus de 27 millions de récursions avant de rendre 12.</p>
 <h2 id="non-calculabilite"><span id="non-calculable"></span>Non calculabilité</h2>
 <p>Trouver une fonction ou un nombre qu'on ne peut pas calculer est un exercice mental compliqué. En effet, si l'on pense à un nombre précis, on lui associe une définition et donc très souvent un moyen de le construire. Mais ces objets existent puisqu'il y a strictement plus de fonctions et de réels que d'algorithmes.</p>
 <p>Nous allons donner un exemple de chaque ci-après.</p>

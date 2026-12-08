@@ -154,7 +154,7 @@ $$
 </div>
 </div>
 <p>Si le bloc d'instructions est une suite d'instructions de complexité $\mathcal{O}(1)$, on pourra ne pas en tenir compte dans le calcul et la complexité est alors égale à la taille de la structure.</p>
-<p>Exemple le calcul de :</p>
+<p>Exemple : le calcul de :</p>
 <div>
 $$
 \sum\limits_{1\leq i \leq n}i
@@ -256,7 +256,7 @@ $$
 <p>La complexité des boucles imbriquées est le produit du nombre de fois où l'on rentre dans chaque boucle pris indépendamment multiplié par la complexité du bloc d'instructions.</p>
 </div>
 </div>
-<p>Exemple le calcul de :</p>
+<p>Exemple : le calcul de :</p>
 <div>
 $$
 \sum\limits_{1\leq i \leq n}(\sum\limits_{1\leq j \leq n} (i+j))
@@ -470,7 +470,7 @@ $$
 <p>Déroulez l'algorithme <code class="language-">recherche_dichotomique(T: []int, x: int) → bool</code> pour ces différentes valeurs de <code class="language-">T</code> et de <code class="language-">x</code> :</p>
 <ul>
 <li><code class="language-">T = [1, 3, 7]</code> et <code class="language-">x = 7</code> ou <code class="language-">x = 8</code> l'algorithme fonctionne</li>
-<li><code class="language-">T =[1, 3, 3, 7]</code> et <code class="language-">x = 7</code> ou <code class="language-">x = 9</code> l'algorithme fonctionne</li>
+<li><code class="language-">T = [1, 3, 3, 7]</code> et <code class="language-">x = 7</code> ou <code class="language-">x = 9</code> l'algorithme fonctionne</li>
 </ul>
 </div>
 </div>
@@ -652,7 +652,7 @@ $$
 <p>Pour se fixer les idées, et comme tous les log sont proportionnels, pensez à la différence entre :</p>
 <ul>
 <li>$t = 4.35 \cdot 10^{17}$ secondes qui est l'âge estimé de l'univers ($1.38 \cdot 10^8$ siècles),</li>
-<li>$\log_{10}(t) \simeq 17.65$ secondes qui est la durée moyenne que prend un mammifère pour faire pipi (on peut en effet estimer cette durée à 21s±13s selon une étude menée par Yang et Hu en 2014 et qui a été récompensée par le <a href="https://fr.wikipedia.org/wiki/Prix_Ig-Nobel">Ig Nobel</a> de physique en 2015)</li>
+<li>$\log_{10}(t) \simeq 17.64$ secondes qui est la durée moyenne que prend un mammifère pour faire pipi (on peut en effet estimer cette durée à 21 s ± 13 s selon une étude menée par Yang et Hu en 2014 et qui a été récompensée par le <a href="https://fr.wikipedia.org/wiki/Prix_Ig-Nobel">Ig Nobel</a> de physique en 2015)</li>
 </ul>
 </div>
 </div>
@@ -954,7 +954,7 @@ $$
 </div>
 </details>     
 </div>
-<h2 id="exemple-2-plus-longue-sous-sequence-croissante">Exemple 2 : plus longue sous-séquence croissante.</h2>
+<h2 id="exemple-2-plus-longue-sous-sequence-croissante">Exemple 2 : plus longue sous-séquence croissante</h2>
 <p>Pour illustrer les boucles imbriquées on va étudier l'algorithme suivant qui rend la longueur $k$ de la plus grande suite d'indices $i_1 &lt; i_2 &lt; \dots &lt; i_k$ telle que $T[i_1] &lt; \dots &lt; T[i_j] &lt; \dots &lt; T[i_k]$.</p>
 <p>Par exemple si $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$, une plus longue sous-suite strictement croissante vaut : $[2, 3, 6, 9]$, mais il y en a d'autres comme par exemple $[2, 3, 6, 7]$.</p>
 <p>On pourrait essayer de chercher toutes les sous-suites strictement croissantes puis de prendre la plus grande, mais il peut y en avoir beaucoup puisque si $T$ est déjà trié (avec des valeurs deux à deux différentes) toute suite strictement croissante d'indices de $[0 .. n[$ va fonctionner et il y en a $\sum_{k=0}^n\binom{n}{k} = 2^n$ (puisque $(1 + 1)^n = \sum_{k=0}^n\binom{n}{k}1^{k}\cdot 1^{n-k}$).</p>
@@ -964,7 +964,7 @@ $$
 <li>soit la réponse correspond au maximum des réponses pour les tableaux $T[:i+1]$ plus 1, pour tout $i$ tel que $T[i] &lt; T[-1]$.</li>
 </ul>
 <p>Cela s'écrit en pseudo-code ainsi :</p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">max_sous_séquence_fin</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span>  <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">max_sous_séquence_fin</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
     <span class="token keyword">si</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">:</span>
         <span class="token keyword">rendre</span> <span class="token number">1</span>
     
@@ -977,7 +977,7 @@ $$
                 <span class="token variable parameter">n</span> <span class="token operator">←</span> <span class="token variable parameter">temp</span> <span class="token operator">+</span> <span class="token number">1</span>
     <span class="token keyword">rendre</span> <span class="token variable parameter">n</span></code></pre>
 <p>Et on en déduit l'algorithme suivant :</p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">max_sous_séquence</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span>  <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">max_sous_séquence</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">n</span></span> <span class="token operator">←</span> max_sous_séquence_fin<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">)</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">temp</span> <span class="token type class-name">int</span></span>
     <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">[</span><span class="token punctuation">:</span>
@@ -987,7 +987,7 @@ $$
     <span class="token keyword">rendre</span> <span class="token variable parameter">n</span></code></pre>
 <p>Mais cet algorithme est loin d'être optimal. Par exemple pour notre tableau : $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$ on va recalculer <code class="language-">max_sous_séquence_fin(T[:i+1])</code> pour $0\leq i \leq 6$ lors du calcul de <code class="language-">max_sous_séquence_fin(T[:7+1])</code> et de <code class="language-">max_sous_séquence_fin(T[:8+1])</code>. Et ce n'est pas la seule répétition !</p>
 <p>Pour éviter tous ces re-calculs on va utiliser <a href="https://fr.wikipedia.org/wiki/M%C3%A9mo%C3%AFsation">la mémoïsation</a> : on stocke les valeurs déjà calculées ce qui permet d'écrire l'algorithme itératif suivant :</p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">max_sous_séquence</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span>  <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span></span>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">max_sous_séquence</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span></span>
 <span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">memoisation</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">_</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">[</span><span class="token punctuation">]</span></span>
 <span class="highlight-line"></span>
 <span class="highlight-line">    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">[</span><span class="token punctuation">:</span></span>
@@ -1303,7 +1303,7 @@ $$
 N(n+1) = 1 + 2 \cdot N(n) = 1 + 2 \cdot (2^n-1) = 1+ 2^{n+1}-2 = 2^{n+1}-1
 $$
 </div>
-<p>Comme, hors déplacement, l'algorithme effectue $\Theta(1)$ opérations, la complexité $C(n)$ de l'algorithme vaut $C(n) = \Theta(1) \cdot N(n) + \Theta(1)$ (le dernier $\mathcal{O}(1)$ vient du fait que pour $n =0$ il n'y a pas de déplacement mais tout de même $\Theta(1)$ opérations).</p>
+<p>Comme, hors déplacement, l'algorithme effectue $\Theta(1)$ opérations, la complexité $C(n)$ de l'algorithme vaut $C(n) = \Theta(1) \cdot N(n) + \Theta(1)$ (le dernier $\Theta(1)$ vient du fait que pour $n =0$ il n'y a pas de déplacement mais tout de même $\Theta(1)$ opérations).</p>
 <p>On a donc au final une complexité valant :</p>
 <div>
 $$
@@ -1312,9 +1312,9 @@ $$
 </div>
 <p>De plus, on ne peut pas faire mieux. Si $D(n)$ est le nombre de déplacements pour résoudre le problème de la tour de Hanoï, il faut au moins :</p>
 <ol>
-<li>déplacer une tour de $n-1$ éléments pour pouvoir déplacer le dernier disque  : nombre de déplacements $D(n-1)$</li>
+<li>déplacer une tour de $n-1$ éléments pour pouvoir déplacer le dernier disque : nombre de déplacements $D(n-1)$</li>
 <li>déplacer le dernier disque</li>
-<li>re-déplacer une tour de $n-1$ éléments sur le dernier disque : nombre de déplacements  $D(n-1)$</li>
+<li>re-déplacer une tour de $n-1$ éléments sur le dernier disque : nombre de déplacements $D(n-1)$</li>
 </ol>
 <p>Donc $D(n) \geq 1 + 2 \cdot D(n-1)$ pour tout algorithme. Comme on a l'égalité pour notre algorithme, il est optimal.</p>
 

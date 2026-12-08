@@ -170,9 +170,9 @@
 <ul>
 <li>3 instructions pour la première ligne : création de variable, de la chaîne et son affectation</li>
 <li>3 instructions pour la deuxième ligne : création de variable, de l'entier et son affectation</li>
-<li>4 instructions pour la troisième ligne : recherche de la variable, création de l'entier,  test et saut si nécessaire</li>
+<li>4 instructions pour la troisième ligne : recherche de la variable, création de l'entier, test et saut si nécessaire</li>
 <li>2 instructions pour la quatrième ligne : recherche de la variable et affichage</li>
-<li>4 instructions pour la cinquième ligne : recherche de la variable, création de l'entier,  addition et affectation</li>
+<li>4 instructions pour la cinquième ligne : recherche de la variable, création de l'entier, addition et affectation</li>
 </ul>
 <p>Mais comme les lignes 4 et 5 sont exécutées 10000 fois et la ligne 3 10001 fois (ne pas oublier le test final lorsque $i &gt; 10000$), la complexité du pseudo-code vaut :</p>
 <div>
@@ -261,7 +261,7 @@ $$
 <ul>
 <li>création et initialisation à <code class="language-">∅</code> d'un tableau à 3 indices</li>
 <li>création de 3 entiers : 3 instructions</li>
-<li>affectation des 3 entiers aux indices du tableau :  3 instructions</li>
+<li>affectation des 3 entiers aux indices du tableau : 3 instructions</li>
 <li>affectation du tableau à une variable : 1 instruction</li>
 </ul>
 </li>
@@ -423,14 +423,14 @@ $$
 \end{align}
 $$
 </div>
-<p>Cependant, en règle générale, la complexité dépend trop profondément de la nature même de ses entrées pour empêcher d'en tirer une allure générale. Par exemple l'algorithme suivant qui cherche si une valeur <code class="language-">x</code> est dans un tableau <code class="language-">T</code> :</p>
+<p>Cependant, en règle générale, la complexité dépend trop profondément de la nature même de ses entrées pour permettre d'en tirer une allure générale. Par exemple l'algorithme suivant qui cherche si une valeur <code class="language-">x</code> est dans un tableau <code class="language-">T</code> :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">recherche</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span></span>
 <span class="highlight-line">    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">e</span> <span class="token mot-boucle keyword">de</span></span> <span class="token variable parameter">T</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">        <span class="token keyword">si</span> <span class="token variable parameter">e</span> <span class="token operator">==</span> <span class="token variable parameter">x</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">            <span class="token keyword">rendre</span> <span class="token boolean">Vrai</span></span>
 <span class="highlight-line">    <span class="token keyword">rendre</span> <span class="token boolean">Faux</span></span></code></pre>
 <p>La complexité de cet algorithme va dépendre de l'endroit où se trouve la valeur dans le tableau. Si l'on utilise la longueur $n$ du tableau comme paramètre de complexité, sa complexité ira de 11 lorsque la valeur est le premier élément du tableau (les deux affectations des paramètres <code class="language-">T</code> et <code class="language-">x</code> ; la création de <code class="language-">e</code> ; trouver <code class="language-">T[0]</code> puis l'affecter à <code class="language-">e</code> ; deux lectures, une opération booléenne et un test ; une création d'objet puis un retour) à $6\cdot n + 5$ si la valeur n'est pas dans le tableau (les deux affectations des paramètres ; la création de <code class="language-">e</code> ; $2n$ instructions de l'affectation de la boucle <code class="language-">pour chaque</code> ; $2n$ lectures, $n$ opérations booléennes et $n$ tests ; une création d'objet puis un retour). La complexité de l'algorithme est alors $C(i) = 6i + 5$ où $i$ est la position de la valeur dans le tableau.</p>
-<p>Lorsque l'on utilise un algorithme on n'a jamais beaucoup de connaissances <em>a priori</em> sur ses entrées. Pour l'algorithme <code class="language-">rechercher</code> on sait que l'on a un tableau et un entier en paramètres mais pas la nature des entiers contenus dans le tableau. Avoir une complexité qui dépend des valeurs contenues dans le tableau est donc inutile en pratique. Il est plus intéressant de connaître la complexité de l'algorithme pour un tableau d'une longueur donnée.</p>
+<p>Lorsque l'on utilise un algorithme on n'a jamais beaucoup de connaissances <em>a priori</em> sur ses entrées. Pour l'algorithme <code class="language-">recherche</code> on sait que l'on a un tableau et un entier en paramètres mais pas la nature des entiers contenus dans le tableau. Avoir une complexité qui dépend des valeurs contenues dans le tableau est donc inutile en pratique. Il est plus intéressant de connaître la complexité de l'algorithme pour un tableau d'une longueur donnée.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
@@ -448,7 +448,7 @@ $$
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>Définition</strong></div>
 <div class="pl-8 mr-8">
-<p><strong><em>la taille des entrées d'un algorithme</em></strong> est le nombre de cases mémoires nécessaires pour stocker toutes ses entrées.</p>
+<p><strong><em>La taille des entrées d'un algorithme</em></strong> est le nombre de cases mémoires nécessaires pour stocker toutes ses entrées.</p>
 </div>
 </div>
 <p>Dans la partie pseudo-code on a considéré deux types de données :</p>
@@ -479,15 +479,40 @@ $$
 <div class="pl-8 mr-8">
 <p>Lorsque l'on donne une complexité en fonction d'un paramètre, il faut :</p>
 <ul>
-<li>obligatoirement l'<strong>expliciter</strong> (taille des données, valeur d'une entrée, etc)</li>
+<li>obligatoirement l'<strong>expliciter</strong> (taille des données, valeur d'une entrée, etc.)</li>
 <li>s'assurer que l'on peut calculer ce paramètre pour <strong>toutes les entrées</strong></li>
-<li>ne pas oublier que la complexité est le <strong>maximum</strong> du nombre d'instructions pour les exécutions de l'algorithme avec des entrées de paramètre constant (même taille de donnée, même valeur d'entrée, etc)</li>
+<li>ne pas oublier que la complexité est le <strong>maximum</strong> du nombre d'instructions pour les exécutions de l'algorithme avec des entrées de paramètre constant (même taille de donnée, même valeur d'entrée, etc.)</li>
 </ul>
 </div>
 </div>
+<h3 id="valeur-ou-taille-d-un-entier"><span id="valeur-ou-taille"></span>Valeur ou taille d'un entier</h3>
+<p>On a pris le parti en algorithmie de considérer qu'un entier prend une taille de 1 case mémoire. Ceci n'est bien sûr pas le cas en réalité puisqu'un programme ne manipule que des bits. Un entier est donc en réalité de type <code class="language-">[]bit</code> et les manipuler prend donc toujours leur taille en compte ($\lceil\log_2(n)\rceil$ bits pour stocker l'entier $n$) : plus ils sont grands plus ça va prendre du temps.</p>
+<p>Cependant la très grande majorité des algorithmes manipulant des entiers sera linéaire en leur taille et donc cela ne change rien de considérer partout qu'ils sont de taille 1. Enfin, de façon pratique, les entiers manipulés seront toujours de taille bornée (actuellement un processeur travaille sur des entiers codés sur 64 bits et permet donc de travailler avec des entiers allant jusqu'à $2^{64} - 1 = 18446744073709551615$) et donc notre approximation est correcte.</p>
+<p>Là où ça va jouer c'est qu'une complexité polynomiale en la valeur $n$ d'un entier est exponentielle en sa taille $m = \log_2(n)$ :</p>
+<ul>
+<li>la complexité de <code class="language-">fibonacci(n)</code> vaut $18n - 20 = \Theta(n)$ en fonction de la valeur de $n$, mais $\Theta(2^m)$ en fonction de sa taille,</li>
+<li>tester si $n$ est premier en essayant tous les diviseurs de $2$ à $\sqrt{n}$ nécessite $\mathcal{O}(\sqrt{n})$ divisions, ce qui semble raisonnable. Mais c'est $\mathcal{O}(2^{m/2})$ en fonction de la taille : pour un entier de 4096 bits (la taille des clés <a href="https://fr.wikipedia.org/wiki/Chiffrement_RSA">RSA</a> recommandée pour une bonne sécurité) il faudrait de l'ordre de $2^{2048}$ divisions.</li>
+</ul>
+<p>Si nos complexités sont liées à des valeurs, on cherchera ainsi à trouver des algorithmes linéaires en leur taille donc de l'ordre de $\log_2(n)$ opérations.</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<p>Supposer qu'un entier tient sur une case mémoire est une convention qui est :</p>
+<ul>
+<li>légitime en algorithmie,</li>
+<li>en pratique très souvent vérifiée,</li>
+<li>simplifie grandement les calculs.</li>
+</ul>
+<p><strong>Mais</strong> : une complexité donnée en fonction de la <strong>valeur</strong> d'un entier $n$ n'est polynomiale en la <strong>taille</strong> de l'entrée que si elle est polynomiale en $\ln(n)$.</p>
+</div>
+</div>
+<p>Lorsque cette approximation n'est plus valable (lorsque l'on étudiera <a href="../../../probl%C3%A8mes-NP/">la classe des problèmes NP</a> par exemple) nos algorithmes prendront directement des <code class="language-">[]bit</code> en paramètre ce qui permet de conserver notre modèle intact.</p>
 <h2 id="autres-types-de-complexites">Autres types de complexités</h2>
 <p>Lorsque l'on parle de complexité d'un algorithme ce sera toujours en utilisant la définition précédente. Il existe cependant d'autres types de complexité que l'on pourra utiliser.</p>
-<h2 id="complexite-min">Complexité min</h2>
+<h3 id="complexite-min">Complexité min</h3>
 <p>Lorsqu'à paramètre fixé le nombre d'instructions varie selon les paramètres utilisés (l'algorithme <code class="language-">recherche</code> par exemple), la complexité prend le maximum ($6N+5$ où $N$ est la taille du tableau en entrée pour l'algorithme <code class="language-">recherche</code>) mais il peut être utile de connaître le minimum ($11$ pour l'algorithme <code class="language-">recherche</code>, indépendant de la taille du tableau en entrée) pour voir la variation de ce nombre en fonction des entrées.</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -498,7 +523,7 @@ $$
 <p><strong><em>La complexité minimum</em></strong> $C_{\min}(N)$ d'un algorithme $A(p_1, \dots, p_m)$ est le nombre minimum d'instructions élémentaires effectuées pour exécuter l'algorithme $A$ avec des entrées de paramètre $N$.</p>
 </div>
 </div>
-<h2 id="complexite-en-temps"><span id="complexité-temps"></span>Complexité en temps</h2>
+<h3 id="complexite-en-temps"><span id="complexité-temps"></span>Complexité en temps</h3>
 <p>Lorsqu'un algorithme est codé, on peut l'exécuter et mesurer son temps d'exécution. On peut alors définir la <strong><em>complexité en temps</em></strong> d'exécution d'un code :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -520,7 +545,7 @@ $$
 </div>
 </div>
 <p>Si l'on connaît le jeu de paramètres d'entrée réalisant la complexité $C(N)$ d'un algorithme, on peut alors exécuter le code qui lui est associé et mesurer son temps d'exécution pour tracer la courbe de la complexité.</p>
-<h2 id="complexite-spatiale">Complexité spatiale</h2>
+<h3 id="complexite-spatiale">Complexité spatiale</h3>
 <p>Enfin, l'autre paramètre utile que l'on mesure est le nombre de cases mémoires utilisées par l'algorithme, c'est-à-dire la taille des variables dont il a eu besoin pour fonctionner.</p>
 <div id="complexité-spatiale"></div>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
