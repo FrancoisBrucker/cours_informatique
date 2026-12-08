@@ -128,7 +128,7 @@ La première égalité est uniquement une application numérique et la seconde r
 La seconde série a [une interprétation géométrique](https://fr.wikipedia.org/wiki/1/2_%2B_1/4_%2B_1/8_%2B_1/16_%2B_%E2%8B%AF)
 {% endinfo %}
 
-Une variation classique de la série géométrique, vue par exemple dans le calcul du tri rapide pour $r=2$ est :
+Une variation classique de la série géométrique, que l'on retrouve parfois dans le calcul de complexités est :
 
 <div>
 $$

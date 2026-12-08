@@ -268,8 +268,6 @@ algorithme f(n: int) → int:
         rendre 1
     rendre f(n // 2) * f(n // 4)
 ```
-
-Calculer sa complexité via un encadrement et en utilisant les équations précédentes
 {% endexercice %}
 {% details "corrigé" %}
 
@@ -292,6 +290,21 @@ C(1) = \mathcal{O}(1)
 $$
 </div>
 
+{% enddetails %}
+
+{% exercice %}
+
+En déduire que l'on a l'encadrement suivant :
+
+<div>
+$$
+\Omega(\sqrt{n}) = C(n) = \mathcal{O}(n)
+$$
+</div>
+
+{% endexercice %}
+{% details "corrigé" %}
+
 La complexité est croissante, on peut donc écrire :
 
 <div>
@@ -302,13 +315,9 @@ $$
 $$
 </div>
 
-L'équation de droite a été résolue précédemment et donne $C(n) = \mathcal{O}(n)$. L'équation de gauche se résout de la même manière en prenant $p = \log_4(n)$ : on obtient $\Theta(2^{\log_4(n)}) = \Theta(\sqrt{n})$. On a donc l'encadrement :
+L'équation de droite a été résolue précédemment et donne $C(n) = \mathcal{O}(n)$. L'équation de gauche se résout de la même manière en prenant $p = \log_4(n)$ : on obtient $\Theta(2^{\log_4(n)}) = \Theta(\sqrt{n})$. On a donc bien l'encadrement demandé.
 
-<div>
-$$
-C(n) = \Omega(\sqrt{n}) \text{ et } C(n) = \mathcal{O}(n)
-$$
-</div>
-
-Attention, $C(n)$ n'est **pas** en $\Theta(n)$ ! En cherchant une solution de la forme $C(n) = n^\alpha$ on trouve que $\alpha$ doit vérifier $2^{-\alpha} + 4^{-\alpha} = 1$, c'est-à-dire $2^{-\alpha} = \frac{\sqrt{5}-1}{2}$. La complexité est donc en $\Theta(n^{\log_2(\varphi)})$ avec $\varphi = \frac{1+\sqrt{5}}{2}$ le nombre d'or, soit environ $\Theta(n^{0.69})$.
 {% enddetails %}
+{% info %}
+En cherchant une solution de la forme $C(n) = \Theta(n^\alpha)$, comme $C(n) = \mathcal{O}(1) + C(\frac{n}{2}) + C(\frac{n}{4})$, on doit avoir $n^\alpha = (\frac{n}{2})^\alpha + (\frac{n}{4})^\alpha$. Donc $\alpha$ doit vérifier $\frac{1}{2^\alpha} + \frac{1}{4^\alpha} = 1$, ce qui implique que $2^{-\alpha}$ doit être une racine de $P(x) = x^2 + x -1$. On en conclut que $2^{-\alpha} = \frac{\sqrt{5}-1}{2}$ (seule racine positive). Or $\frac{\sqrt{5}-1}{2} = \frac{1}{\varphi}$ avec $\varphi = \frac{1+\sqrt{5}}{2}$ [le nombre d'or](https://fr.wikipedia.org/wiki/Nombre_d%27or). On a donc $2^\alpha = \varphi$ et la complexité $C(n)$ est en $\Theta(n^{\log_2(\varphi)})$, soit environ $\Theta(n^{0.69})$.
+{% endinfo %}

@@ -9,7 +9,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-Le mot algorithme vient du nom latinisé (_Algoritmi_) d'un savant persan du 9ème siècle (né vers 780 et mort en 850 à Bagdad) nommé [Al-Khwârizmî](https://fr.wikipedia.org/wiki/Al-Khw%C3%A2rizm%C3%AE) qui a publié le premier manuel d'algèbre connu à ce jour. On doit le premier programme informatique publié à [Ada Lovelace](https://fr.wikipedia.org/wiki/Ada_Lovelace) (1815-1852), qui est ainsi la première informaticienne de l'histoire.
+Le mot algorithme vient du nom latinisé (_Algoritmi_) d'un savant persan du 9ème siècle (né vers 780 et mort en 850 à Bagdad) nommé [Al-Khwârizmî](https://fr.wikipedia.org/wiki/Al-Khw%C3%A2rizm%C3%AE) qui a publié le premier manuel d'algèbre connu à ce jour. On doit le premier programme informatique publié à [Ada Lovelace](https://fr.wikipedia.org/wiki/Ada_Lovelace) (1815-1852), qui est ainsi le premier informaticien·ne de l'histoire.
 
 On va montrer quelques propriétés générales d'un programme et d'un algorithme.
 

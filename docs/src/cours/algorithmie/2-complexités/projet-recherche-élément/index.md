@@ -229,9 +229,7 @@ Donnez un cas où cette complexité est atteinte.
 {% endexercice %}
 {% details "corrigé" %}
 
-Il existe des tableaux ayant tous un unique col en position $i$ pour tout $0 \leq i < n$, les tableaux $[0, -1, \dots, -i, -i+1, -i +2, \dots, -i + (n - i - 1)]$. On peut donc s'arranger pour qu'il force l'algorithme à pousser les itérations au maximum.
-
-Pour l'algorithme du corrigé on peut le mettre en deuxième ou en avant-dernière position (indice 1 ou $n-2$) : la dichotomie devra alors aller jusqu'au bout.
+On peut prendre un tableau trié par ordre croissant (un unique col en première position) ou décroissant (un unique col en dernière position) pour forcer la récursion à aller jusqu'à des tableau de longueur 1.
 
 {% enddetails %}
 
