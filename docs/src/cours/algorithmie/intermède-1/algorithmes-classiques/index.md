@@ -28,13 +28,13 @@ Adaptez l'algorithme du cours pour résoudre ce nouveau problème.
 On adapte l'algorithme connu en gardant le nom des piquets. On doit prendre en compte uniquement les déplacements :
 
 ```pseudocode/
-fonction déplace(départ: []int, arrivée: []int) → ∅:
+fonction déplace(départ: []int, arrivée: []int):
     ref disque ← départ[départ[0]]
     départ[0] ← départ[0] - 1
     arrivée[0] ← arrivée[0] + 1
     arrivée[arrivée[0]] ← disque
 
-algorithme Hanoï(nombre: int, départ: []int, arrivée: []int, intermédiaire: []int) → ∅:
+algorithme Hanoï(nombre: int, départ: []int, arrivée: []int, intermédiaire: []int):
     si nombre > 0:
         Hanoï(nombre - 1, départ, arrivée, intermédiaire)  # déplace n-1 à arrivée
         déplace(départ, intermédiaire)                     # place le plus grand disque au milieu
@@ -397,7 +397,7 @@ Les fonctions qui ne rendent rien modifient souvent leurs paramètres.
 ### <span id="successeur"></span>L'algorithme
 
 ```pseudocode
-algorithme successeur(N: []bit) → ∅:
+algorithme successeur(N: []bit):
     ref i ← 0
 
     tant que (i ≤ N.longueur - 1) ET (N[i] == 1):
@@ -506,7 +506,7 @@ On verra dans l'exercice sur [les permutations](./#permutations) que ceci est to
 <span id="algorithme-compteur-binaire-rec"></span>
 
 ```pseudocode
-fonction tous_rec(N: []bit, i: int) → ∅:
+fonction tous_rec(N: []bit, i: int):
 
     si i == -1:
         affiche à l'écran N
@@ -515,7 +515,7 @@ fonction tous_rec(N: []bit, i: int) → ∅:
             N[i] ← x
             tous_rec(N, i - 1)
 
-algorithme tous(n: int) → ∅:
+algorithme tous(n: int):
     ref N ← [n]bit
 
     tous_rec(N, N.longueur-1)
@@ -567,7 +567,7 @@ Modifiez `tous(n: int) → ∅`{.language-} pour afficher l'ensemble des jets de
 Clairement, l'algorithme suivant fonctionne :
 
 ```pseudocode
-fonction tous_rec(N: []char, i: int) → ∅:
+fonction tous_rec(N: []char, i: int):
 
     si i == -1:
         affiche à l'écran N
@@ -576,7 +576,7 @@ fonction tous_rec(N: []char, i: int) → ∅:
             N[i] ← x
             tous_rec(N, i-1)
 
-algorithme tous(n: int) → ∅:
+algorithme tous(n: int):
     ref N ← [n]char
 
     tous_rec(N, n-1)
@@ -680,7 +680,7 @@ Donnez un algorithme `retournement(S: []char) → ∅`{.language-} en $\mathcal{
 On échange deux à deux les éléments symétriques du tableau :
 
 ```pseudocode
-algorithme retournement(S: []char) → ∅:
+algorithme retournement(S: []char):
     pour chaque i de [0 .. S.longueur // 2[:
         S[i], S[S.longueur - 1 - i] ← S[S.longueur - 1 - i], S[i]
 
@@ -712,7 +712,7 @@ Déduisez-en un algorithme de complexité $\mathcal{O}(n)$ qui permute une liste
 Attention, en pseudo-code une tranche `S[i:j]`{.language-} est un **nouveau** tableau : retourner une tranche ne modifie pas `S`{.language-}. On commence donc par généraliser l'algorithme `retournement`{.language-} pour qu'il retourne sur place la partie `S[début:fin]`{.language-} du tableau :
 
 ```pseudocode
-algorithme retournement_partiel(S: []char, début: int, fin: int) → ∅:
+algorithme retournement_partiel(S: []char, début: int, fin: int):
     pour chaque i de [0 .. (fin - début) // 2[:
         S[début + i], S[fin - 1 - i] ← S[fin - 1 - i], S[début + i]
 ```
@@ -722,7 +722,7 @@ L'algorithme de permutation est alors tout simple :
 <span id="algorithme-permutation"></span>
 
 ```pseudocode
-algorithme permutation(S: []char, k: int) → ∅:
+algorithme permutation(S: []char, k: int):
     retournement_partiel(S, 0, S.longueur - k)           # A devient A^R
     retournement_partiel(S, S.longueur - k, S.longueur)  # B devient B^R
     retournement_partiel(S, 0, S.longueur)               # (A^R B^R)^R = BA
@@ -833,7 +833,7 @@ Implémentez la fonction successeur qui prend une permutation de $S$ en entrée 
 
 
 ```pseudocode/
-algorithme successeur(T: []int) → ∅:
+algorithme successeur(T: []int):
     ref i ← T.longueur - 2
     tant que (i ≥ 0) ET (T[i] > T[i + 1]):
         i ← i - 1
@@ -895,7 +895,7 @@ On peut maintenant énumérer toutes les permutations par l'algorithme suivant :
 
 
 ```pseudocode
-algorithme tous(n: int) → ∅:
+algorithme tous(n: int):
     ref S ← [0 .. n[
     pour chaque _ de [1 .. n!]:
         affiche S

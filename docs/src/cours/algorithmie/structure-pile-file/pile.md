@@ -47,7 +47,7 @@ structure Pile<T>:
 
     (données: []T) ← []T{longueur: capacité}
 
-méthode (p:Pile<T>) empile(donnée: T) → ∅:
+méthode (p:Pile<T>) empile(donnée: T):
     p.données[p.longueur] ← donnée
     p.longueur ← p.longueur + 1
 

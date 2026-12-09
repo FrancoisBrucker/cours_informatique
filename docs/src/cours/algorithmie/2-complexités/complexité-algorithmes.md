@@ -960,13 +960,13 @@ On pourra supposer qu'on a un algorithme `Hanoï(nombre, départ, arrivée, inte
 Le programme suivant permet de résoudre le problème consistant à déplacer $n$ disques de la tour `A`{.language-} à la tour `C`{.language-}
 
 ```pseudocode/
-fonction déplace(départ: []int, arrivée: []int) → ∅:
+fonction déplace(départ: []int, arrivée: []int):
     ref disque ← départ[départ[0]]
     départ[0] ← départ[0] - 1 
     arrivée[0] ← arrivée[0] + 1 
     arrivée[arrivée[0]] ← disque
 
-algorithme Hanoï(nombre: int, départ: []int, arrivée: []int, intermédiaire: []int) → ∅:
+algorithme Hanoï(nombre: int, départ: []int, arrivée: []int, intermédiaire: []int):
     si nombre > 0:
         Hanoï(nombre - 1, départ, intermédiaire, arrivée)  # déplace n-1 à intermédiaire
         déplace(départ, arrivée)                           # place le premier disque

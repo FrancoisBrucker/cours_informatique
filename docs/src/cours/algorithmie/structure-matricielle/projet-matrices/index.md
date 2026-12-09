@@ -243,7 +243,7 @@ Utilisez le dans `binom(n: int, k:int) → int`{.language-}.
 <span id="algorithme-binom"></span>
 
 ```pseudocode
-fonction ligne_suivante(l: []int, n: int, k: int) → ∅:
+fonction ligne_suivante(l: []int, n: int, k: int):
     de j=min(n, k) à j=1 par pas de -1:
         l[j] ← l[j] + l[j-1]
 

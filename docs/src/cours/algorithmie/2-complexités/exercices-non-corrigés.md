@@ -292,7 +292,7 @@ $$
 </div>
 
 ```pseudocode
-algorithme mul2(T: []bit) → ∅:
+algorithme mul2(T: []bit):
     pour chaque i de retournement de [1 .. T.longueur - 1]:
         T[i] ← T[i-1]
     T[0] ← 0

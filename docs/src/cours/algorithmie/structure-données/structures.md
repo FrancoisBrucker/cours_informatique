@@ -76,7 +76,7 @@ x ← Point{x: 3.1, y:0.0}
 Par rapport au tuple, les attributs sont des variables et possèdent ainsi des noms, ce qui rend l'accès aux attributs bien plus simple :
 
 ```pseudocode
-algorithme affiche_point(p: Point) → ∅:
+algorithme affiche_point(p: Point):
     affiche à l'écran p.x
     affiche à l'écran p.y
 ```
@@ -84,7 +84,7 @@ algorithme affiche_point(p: Point) → ∅:
 De plus, contrairement à un tuple, on peut tout à fait modifier les attributs d'un objet. Par exemple la fonction :
 
 ```pseudocode
-algorithme additionne_point(p1: Point, p2: Point) → ∅:
+algorithme additionne_point(p1: Point, p2: Point):
     p1.x ← p1.x + p2.x
     p1.y ← p1.y + p2.y
 ```
@@ -196,7 +196,7 @@ structure Point:
     x: float ← 0.0
     y: float ← 0.0
 
-méthode (self: Point) addition(p: Point) → ∅:
+méthode (self: Point) addition(p: Point):
     self.x ← self.x + p.x
     self.y ← self.y + p.y
 

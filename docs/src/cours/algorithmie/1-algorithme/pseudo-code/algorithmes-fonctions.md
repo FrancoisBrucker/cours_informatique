@@ -31,6 +31,7 @@ Il est défini avec :
 
 {% enddefinition %}
 
+
 Considérons par exemple la description de l'algorithme de recherche d'un élément dans une liste :
 
 ```text
@@ -98,6 +99,20 @@ L'affichage à l'écran est une **information donnée à l'utilisateur**, l'algo
 Pour distinguer le retour de fonction d'un affichage supprimez tous les affichages de votre pseudo-code et il doit continuer de fonctionner.
 {% endretenir %}
 
+Enfin, certains algorithmes ne vont rien rendre, soit parce qu'ils modifient leurs paramètres ou qu'ils ne font que des affichages. Dans ce cas leur type de sortie sera `∅`{.language-}. Par exemple :
+
+```pseudocode
+algorithme bonjour(prénom: str): 
+    affiche "bonjour ", prénom
+```
+
+Par abus de notation, on écrira juste :
+
+```pseudocode
+algorithme bonjour(prénom: str): 
+    affiche "bonjour ", prénom
+```
+
 ## Fonctions
 
 Dans un programme, de nombreuses phases sont répétées à divers endroits du code (sommer ou multiplier des vecteurs 3D dans un moteur physique par exemple). Pour éviter de devoir replacer toutes ces instructions à chaque fois on définit des _sous-programmes_ réutilisables à volonté, appelés **_fonctions_**.
@@ -123,9 +138,7 @@ sortie ← <nom fonction>(<paramètre 1>, ..., <paramètre n>)
 On peut définir des fonctions puis les utiliser ensuite comme dans tout langage de programmation. Considérons l'algorithme de recherche :
 
 ```pseudocode
-algorithme recherche(t: []int,
-                     x: int
-                    ) → bool:
+algorithme recherche(t: []int, x: int) → bool:
 
     pour chaque e de t:
         si e == x:
@@ -181,16 +194,16 @@ algorithme exorcisme(T: []int) → str:
 Que va afficher l'exécution de l'algorithme suivant :
 
 ```pseudocode/
-fonction affiche_double(e: int) → ∅:
+fonction affiche_double(e: int):
 
     ref x ← 2 * e
     affiche x
 
-algorithme calculatrice() → ∅:
+algorithme calculatrice():
 
     ref x int
 
-    x ← demande un entier à l'utilisateur
+    x ← donne int
     affiche_double(x)
     affiche x
 ```
@@ -213,11 +226,11 @@ Les objets sont communs à toutes les exécutions d'un même algorithme. Ils peu
 Par exemple :
 
 ```pseudocode
-fonction modif(U: []int) → ∅:
+fonction modif(U: []int):
 
     U[2] ← U[0] + U[1]
 
-algorithme tableau() → ∅:
+algorithme tableau():
 
     ref T ← [3]int
 

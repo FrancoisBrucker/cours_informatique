@@ -40,11 +40,11 @@ L'intérêt de ce double lien est que l'pon peut maintenant créer des méthodes
 <span id="structure-liste-chaînée"></span>
 
 ```pseudocode
-méthode (l Maillon<T>) ajoute(M: Maillon<T>) → ∅:
+méthode (l Maillon<T>) ajoute(M: Maillon<T>):
     l.suivant = M
     M.précédent = l
 
-fonction supprime(M: Maillon<T>) → ∅:
+fonction supprime(M: Maillon<T>):
     si M.précédent ≠ ∅:
         M.précédent.suivant ← M.suivant
     M.précédent ← ∅

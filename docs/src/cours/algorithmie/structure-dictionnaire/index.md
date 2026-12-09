@@ -43,9 +43,9 @@ structure Ensemble<T>:
     T: Dictionnaire<T, bool>
 
 
-méthode (e: ensemble<T>) add(x: K) → ∅:
+méthode (e: ensemble<T>) add(x: K):
     e.T[x] ← Vrai
-méthode (e: ensemble<T>) delete(x: T) → ∅: # supprime x de self = e.delete(x)
+méthode (e: ensemble<T>) delete(x: T): # supprime x de self = e.delete(x)
     e.T.delete(x)
 
 méthode (e: ensemble<T>) in(x: T) → bool:  # x est dans self = self.in(x)

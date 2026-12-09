@@ -54,7 +54,7 @@ méthode (d: Dictionnaire<K, V>) f(clé: K) → [0 .. m[
 
 méthode (d: Dictionnaire<K, V>) get(clé: K) → V:  # valeur ← d[clé] = valeur ← d.get(clé)
     rendre d.T[d.f(clé)]
-méthode (d: Dictionnaire<K, V>) set(clé: K, valeur: V) → ∅:  # d[clé] ← valeur = d.set(clé, valeur)
+méthode (d: Dictionnaire<K, V>) set(clé: K, valeur: V):  # d[clé] ← valeur = d.set(clé, valeur)
     d.T[d.f(clé)] ← valeur
 
 ```
@@ -141,7 +141,7 @@ méthode (d: Dictionnaire<K, V>) get(clé: K) → V:  # valeur ← d[clé] = val
         si c == clé:
             rendre v
 
-méthode (d: Dictionnaire<K, V>) set(clé: K, valeur: V) → ∅:  # d[clé] ← valeur = d.set(clé, valeur)
+méthode (d: Dictionnaire<K, V>) set(clé: K, valeur: V):  # d[clé] ← valeur = d.set(clé, valeur)
     ref l ← d.T[d.f(clé)]
     pour chaque i de [0 à l.longueur[ :
         c, v ← l[i]
@@ -157,7 +157,7 @@ méthode (d: Dictionnaire<K, V>) in(clé: K) → bool:  # x est dans d = d.in(x)
         si c == clé:
             rendre Vrai
     rendre Faux
-méthode (d: Dictionnaire<K, V>)  delete(clé: K) → ∅:  # supprime x de self = self.delete(x)
+méthode (d: Dictionnaire<K, V>)  delete(clé: K):  # supprime x de self = self.delete(x)
     ref l ← d.T[d.f(clé)]
     pour chaque i de [0 .. l.longueur[:
         ref c, v ← l[i]
@@ -259,7 +259,7 @@ méthode (d: Dictionnaire<K, V>) get(clé: K) → V:  # valeur ← d[clé] = val
         si c == clé:
             rendre v
 
-méthode (d: Dictionnaire<K, V>) set(clé: K, valeur: V) → ∅:  # d[clé] ← valeur = d.set(clé, valeur)
+méthode (d: Dictionnaire<K, V>) set(clé: K, valeur: V):  # d[clé] ← valeur = d.set(clé, valeur)
     ref l ← d.T[d.f(clé, d.capacité)]
     pour chaque i de [0 à l.longueur[ :
         c, v ← l[i]
@@ -275,7 +275,7 @@ méthode (d: Dictionnaire<K, V>) in(clé: K) → bool:  # x est dans d = d.in(x)
         si c == clé:
             rendre Vrai
     rendre Faux
-méthode (d: Dictionnaire<K, V>)  delete(clé: K) → ∅:  # supprime x de self = self.delete(x)
+méthode (d: Dictionnaire<K, V>)  delete(clé: K):  # supprime x de self = self.delete(x)
     ref l ← d.T[d.f(clé, d.capacité)]
     pour chaque i de [0 .. l.longueur[:
         ref c, v ← l[i]
@@ -313,7 +313,7 @@ méthode (d: Dictionnaire<K, V>) get(clé: K) → V:  # valeur ← d[clé] = val
         si c == clé:
             rendre v
 
-méthode (d: Dictionnaire<K, V>) set(clé: K, valeur: V) → ∅:  # d[clé] ← valeur = d.set(clé, valeur)
+méthode (d: Dictionnaire<K, V>) set(clé: K, valeur: V):  # d[clé] ← valeur = d.set(clé, valeur)
     ref l ← d.T[d.f(clé, d.capacité)]
     pour chaque i de [0 à l.longueur[ :
         c, v ← l[i]
@@ -342,7 +342,7 @@ méthode (d: Dictionnaire<K, V>) in(clé: K) → bool:  # x est dans d = d.in(x)
         si c == clé:
             rendre Vrai
     rendre Faux
-méthode (d: Dictionnaire<K, V>)  delete(clé: K) → ∅:  # supprime x de self = self.delete(x)
+méthode (d: Dictionnaire<K, V>)  delete(clé: K):  # supprime x de self = self.delete(x)
     ref l ← d.T[d.f(clé, d.capacité)]
     pour chaque i de [0 .. l.longueur[:
         ref c, v ← l[i]

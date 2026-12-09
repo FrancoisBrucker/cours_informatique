@@ -59,7 +59,7 @@ On peut utiliser l'algorithme suivant, qui modifie le tableau passé en paramèt
 <span id="algorithme-tri-paquet"></span>
 
 ```pseudocode
-algorithme tri_paquet(E: []int, f:(int) → int) → ∅:
+algorithme tri_paquet(E: []int, f:(int) → int):
     ref m ← max(f(x) | x de E)
     (T = []int) ← []int{longueur: m + 1}
     T[:] ← ∅  # ou m + 1 si on a pas accès à ∅ pour un tableau d'entiers
@@ -102,7 +102,7 @@ Cet algorithme est utile si on doit trier des objets via une fonction $f: \mathc
 Si l'on veut trier des entiers pouvant être égaux, on peut utiliser l'algorithme suivant qui compte dans $T[i]$ le nombre de fois où $i$ est présent dans $E$.
 
 ```pseudocode
-algorithme tri_paquet(E: []int) → ∅:
+algorithme tri_paquet(E: []int):
     m ← max(x | x de E)
     T ← un nouveau tableau d'entier de taille m + 1
     T[:] ← 0  # ou m + 1 si on a pas accès à ∅ pour un tableau d'entiers

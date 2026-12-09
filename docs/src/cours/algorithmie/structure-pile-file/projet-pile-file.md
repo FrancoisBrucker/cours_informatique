@@ -35,7 +35,7 @@ Vous pourrez utiliser une troisième pile.
 On utilise une troisième pile où on va placer tous les nombres impairs :
 
 ```pseudocode
-algorithme parité(P1: Pile<int>, P2: Pile<int>) → ∅:
+algorithme parité(P1: Pile<int>, P2: Pile<int>):
     ref P3 ← Pile<int>{capacité: P1.capacité}
     ref x int
 
@@ -101,7 +101,7 @@ En utilisant uniquement une file, donnez un algorithme de complexité $\mathcal{
 {% details "corrigé" %}
 
 ```pseudocode
-algorithme permutation(T: []int, k: int) → ∅:
+algorithme permutation(T: []int, k: int):
     ref F ← File<int>{capacité: T.longueur}
 
     pour chaque i de [0 .. T.longueur[:

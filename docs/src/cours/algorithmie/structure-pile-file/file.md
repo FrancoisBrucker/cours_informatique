@@ -54,7 +54,7 @@ structure File<T>:
     début: int ← capacité - 1
     fin: int ← 0
 
-méthode (f: File<T>) enfile(donnée: T) → ∅:
+méthode (f: File<T>) enfile(donnée: T):
     f.données[f.fin] ← donnée
     f.fin ← (f.fin + 1) % f.capacité
 
@@ -217,7 +217,7 @@ Cet exemple montre l'usage classique d'une file. On traite de façon différée 
 ```pseudocode
 ref buffer ← File<int>{capacité: n}
 
-fonction écrire(donnée: int) → ∅:
+fonction écrire(donnée: int):
     buffer.enfile(donnée)
 
 fonction lire() → int:
@@ -257,7 +257,7 @@ Dans les cas réels, les données sont envoyés par _burst_ continu de $K$ entie
 On peut aussi utiliser la file comme outil d'énumération. Par exemple pour faire un compteur :
 
 ```pseudocode
-algorithme compteur(n: int) → ∅:
+algorithme compteur(n: int):
     F ← File<str> {capacité: K}
     F.enfile("1")
     ref i ← 1

@@ -122,7 +122,7 @@ algorithme composition(n : int,
                        x: []int,         # un tableau de m entiers
                        f: ([]int) → ∅,   # une fonction à n paramètres
                        g: [([]int) → ∅]. # un tableau de n fonctions à m paramètres
-                       ) → ∅:
+                       ):
     y ← un tableau de taille n entiers
     pour chaque i de [0 .. n[:
         y[i] ← g[i](x)

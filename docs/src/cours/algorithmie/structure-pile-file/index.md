@@ -84,7 +84,7 @@ structure Deque<T>:
     début: int ← capacité - 1
     fin: int ← 0
 
-méthode (d: Deque<T>) enfile(donnée: T) → ∅:
+méthode (d: Deque<T>) enfile(donnée: T):
     d.données[d.fin] ← donnée
     d.fin ← (d.fin + 1) % d.capacité
 
@@ -95,7 +95,7 @@ méthode (d: Deque<T>) défile() → T:
     d.début ← (f.début + 1) % d.capacité
     rendre d.données[début]
 
-méthode (d: Deque<T>) empile(donnée: T) → ∅:
+méthode (d: Deque<T>) empile(donnée: T):
         d.données[d.fin] ← donnée
         d.fin ← (d.fin + 1) % d.capacité
 méthode (d: Deque<T>) dépile() → T:

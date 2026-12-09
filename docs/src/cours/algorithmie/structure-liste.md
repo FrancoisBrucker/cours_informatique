@@ -28,10 +28,10 @@ structure Liste<T>:
 méthode (self: Liste<T>) get(i: int) → T:  # valeur ← self[i] = valeur ← self.get(i)
     rendre self.données[i]
 
-méthode (self: Liste<T>) set(i: int, valeur: T) → ∅:  # self[i] ← valeur = self.set(i, valeur)
+méthode (self: Liste<T>) set(i: int, valeur: T):  # self[i] ← valeur = self.set(i, valeur)
     self.données[i] ← valeur
 
-méthode (self: Liste<T>) append(x: T)  → ∅:
+méthode (self: Liste<T>) append(x: T) :
     si self.longueur == self.capacité:
         ref T2 ← self.données
         self.capacité ← 2 * self.capacité 
@@ -45,7 +45,7 @@ méthode (self: Liste<T>) pop()  → T:
             self.longueur ← self.longueur - 1
             rendre self.données[self.longueur]
 
-méthode (self: Liste<T>) insert(pos: int, x: T) → ∅:
+méthode (self: Liste<T>) insert(pos: int, x: T):
     self.append(∅)
     pour chaque i de [self.longueur - 1 .. pos + 1] par pas de -1:
         self.données[i] ← self.données[i-1]
@@ -290,7 +290,7 @@ Pour cet exercice, l'ordre doit être conservé.
 {% details "corrigé" %}
 
 ```pseudocode
-algorithme suppression_indice(L: Liste<T>, i: indice) → ∅:
+algorithme suppression_indice(L: Liste<T>, i: indice):
     pour chaque j de [i + 1 .. L.longueur[:
         L[j-1] ← L[j]
     L.pop()
@@ -316,7 +316,7 @@ Pour cet exercice, on ne se préoccupe pas de l'ordre des éléments dans la lis
 Puisqu'on ne se préoccupe pas de l'ordre entre éléments, on échange l'élément à supprimer avec le dernier de la liste puis on pop.
 
 ```pseudocode
-algorithme suppression_indice(L: Liste<T>, i: indice) → ∅:
+algorithme suppression_indice(L: Liste<T>, i: indice):
     L[i], L[-1] ← L[-1], L[i]
     L.pop()
 ```
@@ -342,7 +342,7 @@ Pour cet exercice, l'ordre doit être conservé.
 On décale les éléments petit à petit.
 
 ```pseudocode
-algorithme suppression_indice(L: Liste<T>, v: T) → ∅:
+algorithme suppression_indice(L: Liste<T>, v: T):
     j ← 0
     i ← 0
     tant que i + j < L.longueur:

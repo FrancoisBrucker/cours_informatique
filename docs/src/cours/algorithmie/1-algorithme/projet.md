@@ -551,7 +551,7 @@ Qui **modifie le tableau** passé en entrée (il ne rend rien !) de telle sorte 
 {% details "corrigé" %}
 
 ```pseudocode/
-algorithme retournement_indice(T: []int, i: int) → ∅:
+algorithme retournement_indice(T: []int, i: int):
     si T.longueur - 1 - i > i:
         ref temp ← T[i]
         T[i] ← T[T.longueur - 1 - i]
@@ -585,10 +585,10 @@ Encapsulez la fonction récursive `retournement_indice(t: []int, i: int) → ∅
 {% details "corrigé" %}
 
 ```pseudocode
-fonction retournement_indice(T: []int, i: int) → ∅:
+fonction retournement_indice(T: []int, i: int):
     ...  # code de la fonction récursive
 
-algorithme retournement(T: []int) → ∅:
+algorithme retournement(T: []int):
     retournement_indice(T, 0)
 ```
 
@@ -601,7 +601,7 @@ En déduire un algorithme itératif permettant de retourner un tableau.
 {% details "corrigé" %}
 
 ```pseudocode
-algorithme retournement_indice(t: []int, i: int) → ∅:
+algorithme retournement_indice(t: []int, i: int):
     ref temp int
     tant que (t.longueur - 1 - i > i):
         temp ← t[i]
@@ -614,7 +614,7 @@ algorithme retournement_indice(t: []int, i: int) → ∅:
 Et donc en simplifiant l'écriture :
 
 ```pseudocode
-algorithme retournement(t: []int) → ∅:
+algorithme retournement(t: []int):
     ref i ← 0
     tant que (t.longueur - 1 - i > i):
         t[i], t[t.longueur - 1 - i] ← t[t.longueur - 1 - i], t[i] 

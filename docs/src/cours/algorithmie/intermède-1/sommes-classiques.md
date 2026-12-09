@@ -451,6 +451,9 @@ $$
 
 En passant à l'exponentielle, l'encadrement précédent donne aussi $e\cdot(\frac{n}{e})^n \leq n! \leq \frac{(n+1)^{n+1}}{e^n}$.
 {% endinfo %}
+
+<div id="fact-n-ln-n"></div>
+
 {% exercice %}
 Déduire de l'exercice précédent que :
 
