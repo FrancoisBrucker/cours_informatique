@@ -1426,10 +1426,10 @@ $i^{\star}$ le plus petit indice tel que $S_i[i^{\star}:]$ est un tableau rangé
 <p>On peut maintenant énumérer toutes les permutations par l'algorithme suivant :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">tous</span><span class="token punctuation">(</span><span class="token parameter variable">n</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">∅</span></span><span class="token punctuation">:</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">S</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">n</span><span class="token punctuation">[</span>
-    <span class="token keyword">affiche</span> <span class="token variable parameter">S</span>
-    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">_</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">2</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">n</span>!<span class="token punctuation">]</span><span class="token punctuation">:</span>
-        successeur<span class="token punctuation">(</span><span class="token variable parameter">S</span><span class="token punctuation">)</span>
+    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">_</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">n</span>!<span class="token punctuation">]</span><span class="token punctuation">:</span>
         <span class="token keyword">affiche</span> <span class="token variable parameter">S</span>
+        successeur<span class="token punctuation">(</span><span class="token variable parameter">S</span><span class="token punctuation">)</span>
+        
 
 <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">n</span></span> <span class="token operator">←</span> <span class="token keyword">donne</span> <span class="token builtin">int</span>
 tous<span class="token punctuation">(</span><span class="token variable parameter">n</span><span class="token punctuation">)</span>
@@ -1479,10 +1479,10 @@ tous<span class="token punctuation">(</span><span class="token variable paramete
 
     S <span class="token operator">=</span> <span class="token builtin">list</span><span class="token punctuation">(</span><span class="token builtin">range</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">)</span>
     
-    <span class="token keyword">print</span><span class="token punctuation">(</span>S<span class="token punctuation">)</span>
-    <span class="token keyword">for</span> _ <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token number">2</span><span class="token punctuation">,</span> factorial<span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-        successeur<span class="token punctuation">(</span>S<span class="token punctuation">)</span>
+    <span class="token keyword">for</span> _ <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> factorial<span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
         <span class="token keyword">print</span><span class="token punctuation">(</span>S<span class="token punctuation">)</span>
+        successeur<span class="token punctuation">(</span>S<span class="token punctuation">)</span>
+        
 
 n <span class="token operator">=</span> <span class="token builtin">int</span><span class="token punctuation">(</span><span class="token builtin">input</span><span class="token punctuation">(</span><span class="token string">"Donnez un entier : "</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
 tous<span class="token punctuation">(</span>n<span class="token punctuation">)</span></code></pre>
