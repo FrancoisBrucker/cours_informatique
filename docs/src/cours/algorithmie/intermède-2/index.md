@@ -14,6 +14,11 @@ eleventyComputed:
 > avec problème à résoudre classique.
 
 > TBD projet aléatoire
+> TBD projet permutation :
+> 1. successeur sur [0 .. n[ puis refaire sur tableau = n n!
+> 2. yates = n!  mais 2 * le nb de permutation
+> 3. algo opti.
+
 <!-- et 1 L1 25-26
 
 ## {2, 3}-SUM

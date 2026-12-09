@@ -71,3 +71,7 @@ on est allé un peut vite
 > donc ici juste complexité en moyenne qui est utile + proba que ça prenne plus que K opérations.
 
 > enfin, il n'existe pas d'algo qui marche avec une complexité sauf pour les puissance de 2. Si on veut ce genre de chose il faut soit tricher soit ruser. Commençons par tricher, ie. presque équiprobable.
+
+## Randomized algorithms
+
+> TBD une intro introductive.

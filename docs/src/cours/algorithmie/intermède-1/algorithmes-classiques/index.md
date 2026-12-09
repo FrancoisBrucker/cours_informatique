@@ -897,10 +897,10 @@ On peut maintenant énumérer toutes les permutations par l'algorithme suivant :
 ```pseudocode
 algorithme tous(n: int) → ∅:
     ref S ← [0 .. n[
-    affiche S
-    pour chaque _ de [2 .. n!]:
-        successeur(S)
+    pour chaque _ de [1 .. n!]:
         affiche S
+        successeur(S)
+        
 
 ref n ← donne int
 tous(n)
@@ -936,10 +936,10 @@ def tous(n):
 
     S = list(range(n))
     
-    print(S)
-    for _ in range(2, factorial(n)+1):
-        successeur(S)
+    for _ in range(1, factorial(n)+1):
         print(S)
+        successeur(S)
+        
 
 n = int(input("Donnez un entier : "))
 tous(n)
@@ -1148,7 +1148,6 @@ Comme les $\mathcal{O}$ sont des majorants, on a donc également $C(a, b) = \mat
 
 
 {% enddetails %}
-
 
 ### Avec un modulo
 

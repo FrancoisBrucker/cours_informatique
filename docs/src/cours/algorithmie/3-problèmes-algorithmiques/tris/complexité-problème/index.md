@@ -46,9 +46,43 @@ Classiquement, pour trouver une borne maximum à un problème algorithmique dont
 Mettons en œuvre cette stratégie en utilisant notre [algorithme `successeur`{.language-}](../../../intermède-1/algorithmes-classiques/#algorithme-successeur)
 
 ```pseudocode
+algorithme successeur(T: []int) → ∅:
+    ref i ← T.longueur - 2
+    tant que (i ≥ 0) ET (T[i] > T[i + 1]):
+        i ← i - 1
 
+    ref i₁ ← i
+    ref i* ← i + 1
 
+    i ← i*
+    ref j ← T.longueur - 1
+    tant que (i < j):
+        T[i], T[j] ← T[j], T[i]
+        i ← i + 1
+        j ← j - 1
+
+    
+    pour chaque i₂ de [i* .. T.longueur[:
+        si T[i₂] > T[i₁]:
+            T[i₂], T[i₁] ← T[i₁], T[i₂]
+            rendre ∅
+
+algorithme tri(T: []int) → []int:
+    ref n ← T.longueur
+    ref S ← [0 .. n[
+
+    ref T' ← [n]int
+    
+    pour chaque _ de [1 .. n!]:
+        pour chaque i de [0 .. n[:
+            T'[i] ← T[S[i]]
+            si est_trié(T'):
+                rendre T'
+
+        successeur(S)
 ```
+
+
 > TBD ici
 
 
