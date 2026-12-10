@@ -175,13 +175,13 @@
 <p>Qui permet de prouver qu'à la fin de la boucle principale, le tableau est trié.</p>
 <h2 id="complexites"><span id="complexités-sélection"></span> Complexités</h2>
 <p>On suppose que la taille du tableau est $n$.</p>
-<p>Allons plus vite pour la complexité :</p>
+<p>La complexité de l'algorithme est aisée :</p>
 <ul>
 <li>toutes les instructions sont en $\mathcal{O}(1)$</li>
 <li>la boucle principale effectue $\mathcal{O}(n)$ itérations ($n-1$ exactement mais ce n'est pas important)</li>
 <li>la boucle intérieure fait $n-i-1$ itérations</li>
 </ul>
-<p>Le nombre d'itérations de la boucle intérieure n'est pas constant, mais il décroît puisque $i$ augmente à chaque itération de la boucle <code class="language-">pour chaque</code> de la ligne 3. On peut alors utiliser <a href="../../../2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#r%C3%A8gle-croissance">la règle de croissance</a> pour utiliser le maximum, $n-1$, pour le calcul de la complexité.</p>
+<p>Le nombre d'itérations de la boucle intérieure n'est pas constant, mais il décroît puisque $i$ augmente à chaque itération de la boucle <code class="language-">pour chaque</code> de la ligne 3. On peut alors utiliser <a href="../../../../2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#r%C3%A8gle-croissance">la règle de croissance</a> pour utiliser le maximum, $n-1$, pour le calcul de la complexité.</p>
 <p>Ce qui donne une complexité de :</p>
 <div>
 $$

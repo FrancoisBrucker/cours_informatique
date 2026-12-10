@@ -153,16 +153,6 @@
 <p><a href="tris-simples/">Tris simples</a></p>
 </div>
 </div>
-<!-- TBD
-
-- Séparer versions naïves + TP des méthodes optimales +  TP
-
-
-- tri par monotonie, voir comment on peut l'améliorer en in place  et finir sur tim sort 
-
-- parler du bogus sort qui ne termine pas forcément, que en probabilité.
-- attention, pas dans le modèle : pas d'aléatoire dans l'informatique.
--->
 <h2 id="algorithmes-de-tris-optimaux"><span id="tris-optimaux"></span>Algorithmes de tris optimaux</h2>
 <h3 id="tri-fusion">Tri fusion</h3>
 <p>Le tri fusion utilise une technique de création d'algorithme classique nommée <em>diviser pour régner</em> et nous utiliserons le très utile <em>master theorem</em> pour en calculer la complexité.</p>
@@ -175,6 +165,14 @@
 </div>
 </div>
 <h3 id="tri-de-python">Tri de python</h3>
+<!-- TBD
+
+ projet tri optimaux : tri par monotonie, voir comment on peut l'améliorer en in place  et finir sur tim sort 
+
+ Tri par patience
+On distribue les cartes en piles décroissantes, chaque carte allant sur la pile la plus à gauche possible (glouton). Le théorème qui suit est joli : le nombre de piles est égal à la longueur de la plus longue sous-suite croissante. On obtient ainsi un algorithme en O(n log n) pour la LIS, et ce tri fait le lien avec la partie II.
+
+-->
 <p><a href="https://en.wikipedia.org/wiki/Timsort">L'algorithme timsort</a> est l'algorithme utilisé par python pour trier des listes :</p>
 <pre class="language-python" tabindex="0" data-language="python"><code class="language-python">T <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">]</span>
 T<span class="token punctuation">.</span>sort<span class="token punctuation">(</span><span class="token punctuation">)</span>
