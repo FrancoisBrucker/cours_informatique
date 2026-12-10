@@ -11,7 +11,7 @@ eleventyComputed:
 
 Le tri par insertion est un exemple d'algorithme dont les complexités minimum et maximum sont très différentes. Il est alors nécessaire de calculer la complexité en moyenne pour avoir une idée de la complexité attendue pour un tableau aléatoire (_ie_ inconnu).
 
-Cet algorithme est une extension de [l'algorithme `est_trie`{.language-}](../reconnaissance/#algorithme-est-trie). Plutôt que de rendre `Faux`{.language-} il répare. L'algorithme `est_trie`{.language-} répond `Faux`{.language-} au plus petit `i`{.language-} tel que `T[i] < T[i-1]`{.language-}. On est alors dans le cas où :
+Cet algorithme est une extension de [l'algorithme `est_trie`{.language-}](../../reconnaissance/#algorithme-est-trie). Plutôt que de rendre `Faux`{.language-} il répare. L'algorithme `est_trie`{.language-} répond `Faux`{.language-} au plus petit `i`{.language-} tel que `T[i] < T[i-1]`{.language-}. On est alors dans le cas où :
 
 - `T[:i]`{.language-} est trié
 - et `T[i] < T[i-1]`{.language-}
@@ -127,7 +127,7 @@ Comme $K_i$ n'est pas constant pour chaque itération de la boucle principale `p
 On a donc 2 cas extrêmes pour le calcul :
 
 1. $K_i = 0$ à chaque itération et on peut considérer que $K_i = K=0$ pour tout $i$ dans le cas le plus favorable
-2. $K_i$ croît de $1$ à $n-1$ à chaque itération : [la règle de croissance](../../../2-complexités/complexité-algorithmes/#règle-croissance) nous indique qu'on peut considérer que $K_i = K=\mathcal{O}(n)$ pour tout $i$ dans le cas le moins favorable
+2. $K_i$ croît de $1$ à $n-1$ à chaque itération : [la règle de croissance](../../../../2-complexités/complexité-algorithmes/#règle-croissance) nous indique qu'on peut considérer que $K_i = K=\mathcal{O}(n)$ pour tout $i$ dans le cas le moins favorable
 
 Ce qui donne une complexité de :
 
@@ -139,38 +139,47 @@ La complexité de l'algorithme `insertion`{.language-} est ($n$ est la taille du
 
 {% endnote %}
 
-La complexité min est différente de la complexité maximale. On va donc calculer la complexité en moyenne pour connaître la complexité pour des données _standard_.
-Pour savoir ce que veut dire _standard_, il faut déterminer le modèle de données : prenons-le équiprobable.
+La complexité min est différente de la complexité maximale. On va donc calculer la complexité en moyenne pour connaître la complexité pour des données _standard_. 
 
-Cela signifie que pour chaque itération $i$ :
+On va prendre [le modèle aléatoire](../../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire) qu'on a déjà beaucoup utilisé pour nos calculs.
 
-- `T[i]`{.language-} sera bien placé pour une proportion de $\frac{1}{i + 1}$ tableaux et on aura $K_i = \mathcal{O}(1)$ pour ceux-ci.
-- `T[i]`{.language-} devra être positionné en $i-1$ pour une proportion de $\frac{1}{i + 1}$ tableaux, et on aura $K_i = 2\cdot\mathcal{O}(1)$ pour ceux-ci.
-- ...
-- `T[i]`{.language-} devra être positionné en $i-j$ pour une proportion de $\frac{1}{i + 1}$ tableaux, et on aura $K_i = j\cdot\mathcal{O}(1)$ pour ceux-ci.
-- ...
-- `T[i]`{.language-} devra être positionné en $0$ pour une proportion de $\frac{1}{i + 1}$ tableaux, et on aura $K_i = i\cdot\mathcal{O}(1)$ pour ceux-ci.
+Sous ce modèle, l'intuition (forgée par tous les exemples que l'on a déjà vu) nous murmure que si les valeurs du tableau sont au départ uniformément réparties on va remonter de la moitié des $i$ cases possibles à chaque itération puisque.
+
+Montrons le précisément :
+
 
 {% note "**Proposition**" %}
-Le nombre moyen d'itérations de $K_i$ est égal à $\widehat{K_i} = \frac{i}{2}$
-{% endnote %}
-{% details "preuve intuitive", "open" %}
-Si les données sont équiprobables, la boucle tant que remontera en moyenne de $\frac{i}{2}$ cases chaque `T[i]`{.language-}.
-{% enddetails %}
-{% details "preuve" %}
+Le nombre moyen d'itérations de $K_i$ est égal à 
 
-On suppose que le tableau en entrée suive [le modèle aléatoire](../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire) et on calcule l'espérance $\widehat{K_i}$ de $K_i$ en sommant pour chaque cas le nombre d'itérations multiplié par sa probabilité. Comme le nombre d'itérations de la remontée dépend de la valeur de $T[i]$ par rapport aux éléments de $T[:i]$, l'algorithme fait :
+<div>
+$$
+\mathbb{E}[K_i] = \frac{i}{2}
+$$
+</div>
+{% endnote %}
+{% details "preuve", "open" %}
+
+Comme $K_i$ prend ses valeurs dans $\mathbb{N}$, [on a](/cours/misc/probabilités/#espérance-N) : 
+
+<div>
+$$
+\mathbb{E}[K_i] = \sum_{k\geq 0}(k\cdot\Pr[K_i = k])
+$$
+</div>
+
+Comme $K_i$ dépend uniquement de la valeur de $T[i]$ par rapport aux éléments de $T[:i]$ originels, l'algorithme fait :
 
 - $i$ remontées si $T[i]$ est le plus petit élément de $T[:i+1]$
 - ...
 - $0$ remontée si $T[i]$ est le plus grand élément de $T[:i+1]$
 
-La probabilité de faire $k$ remontées est donc égale à la probabilité que $T[i]$ soit le $i-k + 1$ ème plus petit élément de $T[:i+1]$. [Cette probabilité est toujours la même](../../../2-complexités/complexité-moyenne/#proba-k-tableau-aléatoire) et vaut $\frac{1}{i+1}$ puisque tout se passe comme si on avait une permutation d'un tableau de taille $i+1$ ($T[:i+1]$). Ce qui donne le calcul :
+La probabilité de faire $k$ remontées est donc égale à la probabilité que $T[i]$ soit le $i-k + 1$ ème plus petit élément de $T[:i+1]$. [Cette probabilité est toujours la même](../../../../2-complexités/complexité-moyenne/#proba-k-tableau-aléatoire) et vaut $\frac{1}{i+1}$ puisque tout se passe comme si on avait une permutation d'un tableau de taille $i+1$ ($T[:i+1]$). Donc :
 
 <div>
 $$
 \begin{array}{lcl}
-\widehat{K_i} &=& \sum_{k=0}^{i}(\frac{1}{i+1}\cdot k)\\
+\mathbb{E}[K_i] &=& \sum_{k=0}^{i}(k \cdot \frac{1}{i+1})\\
+ &=& \frac{1}{i+1} \cdot \sum_{k=0}^{i}k\
 &=& \frac{1}{i+1}\cdot \frac{(i+1)\cdot i}{2}\\
 &=& \frac{i}{2}\\
 \end{array}
@@ -178,32 +187,26 @@ $$
 </div>
 {% enddetails %}
 
-On en conclut que le nombre moyen d'itérations dans la boucle `tant que`{.language-}, $\widehat{K_i}$, va croître de 0 à $\frac{n}{2}$ et on peut utiliser [la règle de croissance](../../../2-complexités/complexité-algorithmes/#règle-croissance) pour considérer que la complexité moyenne du tri par insertion vaut $C_\text{moyenne}(n) = \widehat{K} \cdot n$ avec $\widehat{K} = \frac{n}{2}$. On en conclut que :
+
+On en conclut que le nombre moyen d'itérations dans la boucle `tant que`{.language-}  va croître de 0 à $\frac{n}{2}$ et on peut utiliser [la règle de croissance](../../../../2-complexités/complexité-algorithmes/#règle-croissance) pour considérer que la complexité moyenne du tri par insertion vaut $C_\text{moyenne}(n) = \mathbb{E}[K_n] \cdot n =  \frac{n^2}{2}$.
 
 {% note "**Proposition**" %}
 La **complexité en moyenne** de l'algorithme `insertion`{.language-} est $\Theta(n^2)$ où $n$ est la taille du tableau passé en entrée.
 {% endnote %}
 
-Le cas le meilleur arrive très rarement par rapport au cas le pire (parmi les $n!$ ordres possibles, il y en a très peu qui sont presque triés). Cependant, **si l'on change le modèle de données** et que l'on considère des tableaux _presque triés_, la complexité en moyenne va être de l'ordre de la complexité minimale, à savoir : $\mathcal{O}(n)$
+La complexité en moyenne est égale à la complexité maximale : le cas le meilleur arrive très rarement par rapport au cas le pire (parmi les $n!$ ordres possibles, il y en a très peu qui sont presque triés). 
+
+Cependant, **si l'on change le modèle de données** et que l'on considère des tableaux _presque triés_, la complexité en moyenne va être de l'ordre de la complexité minimale, à savoir : $\mathcal{O}(n)$
 
 {% retenir %}
 On utilise le tri par insertion lorsque nos données seront presque toujours soit déjà triées soit très peu en désordre.
 {% endretenir %}
 
-Ce calcul de complexité est à rapprocher de la proposition suivante, qui va se révéler très utile :
+En algorithmie tout est toujours affaire de contexte, et même un algorithme mauvais dans le cas général peut se révéler très utile dans des cas spécifiques :
 
-<span id="modèle-aléatoire-50"></span>
-
-{% note "**Proposition**" %}
-Soit $T$ un tableau suivant [le modèle aléatoire](../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire), il y a en moyenne 50% d'éléments de $T[1:]$ qui sont strictement plus grands que $T[0]$.
-
-{% endnote %}
-{% details "preuve", "open" %}
-Soit $T$ un tableau suivant [le modèle aléatoire](../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire).
-
-Comme ${\Pr}(T[0] < T[i]) = \frac{1}{2}$ pour tout $0 < i < T.\mbox{\small longueur}$, par linéarité de l'espérance, l'espérance de $\vert \\{i \mid i > 0, T[i] > T[0]\\} \vert$ vaut $(T.\mbox{\small longueur} - 1)/2$.
-
-{% enddetails %}
+{% retenir %}
+Choisissez toujours vos algorithmes selon la valeurs de ses paramètres.
+{% endretenir %}
 
 ## Optimisation
 

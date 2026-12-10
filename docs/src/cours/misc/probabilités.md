@@ -395,6 +395,8 @@ Si la partition $(A_i)$ est finie ou dénombrable on peut rassembler ceux qui on
 
 Une variation de la proposition précédente pour des variables aléatoires prenant des valeurs entières, très utilisée en pratique :
 
+<div id="espérance-N"></div>
+
 {% note "**Proposition**" %}
 Soit $X$ une variable aléatoire (discrète admettant une espérance) prenant ses valeurs dans $\mathbb{N}$. On a :
 

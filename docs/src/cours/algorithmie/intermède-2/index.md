@@ -19,6 +19,10 @@ eleventyComputed:
 > 2. yates = n!  mais 2 * le nb de permutation
 > 3. algo opti.
 
+> TBD utilisation de tri dans la résolution de problèmes. Dire souvent utile.
+> TBD bogus sort ici. Avec permutation de tableaux. 
+> TBD : Plus grand nombre par concaténation. Avec [3, 30, 34, 5, 9], on obtient 9534330. On trie avec « a avant b si ab > ba ». Le cœur de l'exercice est de prouver que cette relation est transitive : on peut le faire en voyant ab > ba ⟺ a/(10^{|a|} − 1) > b/(10^{|b|} − 1).
+
 <!-- et 1 L1 25-26
 
 ## {2, 3}-SUM

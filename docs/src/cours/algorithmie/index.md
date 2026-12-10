@@ -77,7 +77,7 @@ Briques de base que toute personne créant ou codant des algorithmes devrait con
 
 ### <span id="intermède-2"></span>Intermède II
 
-> Chaines de caractères ? On a en a déjà vu quelques uns
+> Chaines de caractères ? On a en a déjà vu quelques uns <https://www.youtube.com/watch?v=sTVdTrb5Sno>
 > projet mélange
 
 > Partie V : structure de données linéaires. Matrices, tableaux de tableaux

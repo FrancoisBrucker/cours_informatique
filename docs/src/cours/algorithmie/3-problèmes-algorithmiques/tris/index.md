@@ -52,17 +52,6 @@ Deux algorithmes simples pour trier un tableau.
 [Tris simples](./tris-simples/)
 {% endaller %}
 
-<!-- TBD
-
-- Séparer versions naïves + TP des méthodes optimales +  TP
-
-
-- tri par monotonie, voir comment on peut l'améliorer en in place  et finir sur tim sort 
-
-- parler du bogus sort qui ne termine pas forcément, que en probabilité.
-- attention, pas dans le modèle : pas d'aléatoire dans l'informatique.
--->
-
 ## <span id="tris-optimaux"></span>Algorithmes de tris optimaux
 
 ### Tri fusion
@@ -74,6 +63,16 @@ Le tri fusion utilise une technique de création d'algorithme classique nommée 
 {% endaller %}
 
 ### Tri de python
+
+
+<!-- TBD
+
+ projet tri optimaux : tri par monotonie, voir comment on peut l'améliorer en in place  et finir sur tim sort 
+
+ Tri par patience
+On distribue les cartes en piles décroissantes, chaque carte allant sur la pile la plus à gauche possible (glouton). Le théorème qui suit est joli : le nombre de piles est égal à la longueur de la plus longue sous-suite croissante. On obtient ainsi un algorithme en O(n log n) pour la LIS, et ce tri fait le lien avec la partie II.
+
+-->
 
 [L'algorithme timsort](https://en.wikipedia.org/wiki/Timsort) est l'algorithme utilisé par python pour trier des listes :
 

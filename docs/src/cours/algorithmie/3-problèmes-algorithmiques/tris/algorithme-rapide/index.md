@@ -258,6 +258,24 @@ On a utilisé le fait que $\sum_{1 \leq k \leq K}k\cdot 2^{k-1} = (K-1)2^{K} + 1
 
 ### <span id="tri-rapide-complexité-moyenne"></span>Complexité en moyenne du tri rapide
 
+
+> TBD ici prop
+<span id="modèle-aléatoire-50"></span>
+
+{% note "**Proposition**" %}
+Soit $T$ un tableau suivant [le modèle aléatoire](../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire), il y a en moyenne 50% d'éléments de $T[1:]$ qui sont strictement plus grands que $T[0]$.
+
+{% endnote %}
+{% details "preuve", "open" %}
+Soit $T$ un tableau suivant [le modèle aléatoire](../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire).
+
+Comme ${\Pr}(T[0] < T[i]) = \frac{1}{2}$ pour tout $0 < i < T.\mbox{\small longueur}$, par linéarité de l'espérance, l'espérance de $\vert \\{i \mid i > 0, T[i] > T[0]\\} \vert$ vaut $(T.\mbox{\small longueur} - 1)/2$.
+
+{% enddetails %}
+
+
+
+
 {% note "**Proposition**" %}
 La complexité en moyenne du tri rapide est en $\Theta(n\ln(n))$ avec $n$ la taille du tableau à trier.
 {% endnote %}
