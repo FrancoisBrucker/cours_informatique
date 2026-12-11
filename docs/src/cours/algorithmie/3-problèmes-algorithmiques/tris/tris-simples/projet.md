@@ -197,26 +197,81 @@ C'est exactement la même preuve que précédemment en remarquant qu'à la fin d
 
 Hamid Sarbazi-Azad l'a proposé en 2000 sous le nom de stupid sort. Dick Grune l'a ensuite rebaptisé gnome sort, avec cette image :
 
-> Un nain de jardin trie une rangée de pots de fleurs. S'il regarde deux pots dans le bon ordre, il avance d'un pas. Sinon, il les échange et recule d'un pas. Arrivé au début de la rangée, il avance. Il s'arrête quand il a dépassé le dernier pot.
+> Un nain de jardin trie une rangée de pots de fleurs. Il commence en étant placé devant le premier pot. Si le pot devant lequel il est placé et le suivant sont dans le bon ordre, il avance d'un pas, sinon il les inverse et recule d'un pas s'il n'est pas devant le premier pot. Il s'arrête quand il est placé devant le dernier pot.
 
 {% exercice %}
-Montrer que la technique du nain de jardin est une technique de tri légitime.
+On modélise la rangée de pots par un tableau `T`{.language-} de taille $n$ et la position du nain par un indice `p`{.language-} (initialement `p = 0`{.language-}).
+
+Donnez un invariant vérifié après chaque déplacement du nain.
 {% endexercice %}
 {% details "corrigé" %}
-> TBD
+On va montrer l'invariant :
+
+> après chaque déplacement le tableau `T[:p+1]`{.language-} est trié. Avec `p`{.language-} la position du nain.
+
+Le premier déplacement du nain est forcément une avancée de la position 0 à la position 1 (il ne recule pas devant le premier pot), qui n'a lieu que si $T[0] \leq T[1]$ : l'invariant est donc vérifié après le premier déplacement. Si l'invariant est vérifié à l'étape $i$ (le nain se trouve à la position $p_i$ après son déplacement), à l'étape $i+1$ on a trois choix :
+
+- soit $T[p_i] > T[p_{i}+1]$ et $p_i = 0$ : le nain échange les deux pots sans se déplacer, $p_{i+1} = 0$ et on a bien $T[:p_{i+1}+1] = T[:1]$ qui est trié,
+- soit $T[p_i] > T[p_{i}+1]$ et $p_i > 0$ : l'échange ne modifie pas $T[:p_i]$ et comme $p_{i+1} = p_i - 1$ on a bien $T[:p_i] = T[:p_{i+1}+1]$ qui est trié,
+- soit $T[p_i] \leq T[p_{i}+1]$ et comme $p_{i+1} = p_i + 1$ on a bien $T[:(p_{i}+1)+1] = T[:p_{i+1}+1]$ qui est trié.
 {% enddetails %}
 
 {% exercice %}
-Implémentez l'algorithme du tri du nain de jardin et donnez sa complexité.
+Montrez que cette méthode va bien s'arrêter à un moment et que les pots de fleurs seront bien triés. Donnez les complexités minimale et maximale de cette approche.
+{% endexercice %}
+{% info %}
+Vous pourrez utiliser le nombre d'inversions $\text{inv}(T)$ du tableau, c'est-à-dire le nombre de couples $(i, j)$ avec $i < j$ tels que $T[i] > T[j]$.
+{% endinfo %}
+
+{% details "corrigé" %}
+
+Lorsque le nain avance, les pots avant lui sont rangés par taille croissante. Lorsqu'il recule plusieurs fois consécutives, il emmène avec lui toujours le même pot, plus petit que tous ceux avec lesquels il a été échangé. _In fine_, soit il arrive au début de la rangée, soit devant un pot de taille inférieure ou égale, et le pot est bien placé. Les étapes suivantes le feront avancer jusqu'à la position juste après celle qu'il avait avant de reculer.
+
+Formalisons ceci en montrant que le nombre d'inversions du tableau n'augmente jamais et diminue à chaque échange. En effet, échanger deux pots voisins mal rangés supprime exactement cette inversion sans modifier l'ordre relatif des autres couples de pots. Après chaque étape, on a donc soit :
+
+- $\text{inv}(T)$ a diminué de 1 et le nain n'a pas bougé (il était devant le premier pot),
+- $\text{inv}(T)$ a diminué de 1 et le nain a reculé d'un pas,
+- $\text{inv}(T)$ est resté le même et le nain a avancé d'un pas.
+
+Ceci montre que la quantité suivante, qui est un entier positif ou nul, diminue strictement après chaque étape (de $2 - 1 = 1$, de 2 et de 1 respectivement) :
+
+<div>
+$$
+f = 2 \cdot \text{inv}(T) + (n - 1 - p)
+$$
+</div>
+
+L'algorithme s'arrête donc forcément. À l'arrêt, le nain est devant le dernier pot : on a $p = n-1$ et l'invariant de l'exercice précédent montre que $T[:n] = T$ est trié.
+
+Comme $\text{inv}(T) \leq \frac{n(n-1)}{2}$, la valeur initiale de $f$ est au plus $n(n-1) + n - 1$ : le nombre d'étapes est en $\mathcal{O}(n^2)$ avec $n$ la taille du tableau. Cet ordre de grandeur est atteint pour un tableau trié par ordre décroissant : chacun des $\frac{n(n-1)}{2}$ couples est une inversion et chaque échange n'en supprime qu'une, il faut donc au moins $\frac{n(n-1)}{2}$ étapes. La complexité est donc de $\Theta(n^2)$ dans le pire des cas. Enfin, quel que soit le tableau, le nain doit avancer au moins $n-1$ fois pour aller du premier au dernier pot. Pour un tableau déjà trié, il ne fait qu'avancer : la complexité est de $\Theta(n)$ dans le meilleur des cas.
+{% enddetails %}
+
+{% exercice %}
+Implémentez l'algorithme du tri du nain.
 {% endexercice %}
 {% details "corrigé" %}
-> TBD
+
+```pseudocode
+algorithme tri(T :[]int):
+    p ← 0
+
+    tant que p < T.longueur - 1:
+        si T[p] > T[p+1]:
+            T[p], T[p+1] ← T[p+1], T[p]
+            si p > 0:
+                p ← p - 1
+        sinon:
+            p ← p + 1
+
+```
 {% enddetails %}
 {% exercice %}
-Ce tri ressemble àun tri connu. Le quel ?
+Ce tri ressemble à un tri connu. Lequel ?
 {% endexercice %}
 {% details "corrigé" %}
-> TBD
+C'est le tri par insertion écrit avec une seule boucle. Lorsque le nain recule, il fait exactement ce que fait la boucle interne du tri par insertion (version par échanges) : il ramène le pot mal placé jusqu'à sa place. La seule différence est qu'ensuite il refait le chemin en avançant pas à pas, alors que le tri par insertion reprend directement là où il s'était arrêté.
+
+Les deux algorithmes effectuent d'ailleurs exactement le même nombre d'échanges : le nombre d'inversions du tableau.
 {% enddetails %}
 
 ## Tri du Drapeau Hollandais

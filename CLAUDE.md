@@ -125,7 +125,17 @@ A custom Prism language `pseudocode` (in `config/pseudocode.js`) is registered f
 
 ### Math
 
-MathJax is loaded client-side in `src/_includes/layout/base.njk` (served from `dist/assets/node_modules/mathjax`, hence `npm run node-modules-front`). Inline math: `$…$` or `\(…\)`; display math: `$$…$$`. The `eleventy-plugin-mathjax` import in `config/markdown/index.js` is commented out and unused.
+MathJax is loaded client-side in `src/_includes/layout/base.njk` (served from `dist/assets/node_modules/mathjax`, hence `npm run node-modules-front`). Inline math: `$…$` or `\(…\)`; display math: `$$…$$`, which must always be wrapped in a `<div>` block, each tag on its own line:
+
+```markdown
+<div>
+$$
+f = 2 \cdot \text{inv}(T) + (n - 1 - p)
+$$
+</div>
+```
+
+The `eleventy-plugin-mathjax` import in `config/markdown/index.js` is commented out and unused.
 
 ### Bulk edits
 
