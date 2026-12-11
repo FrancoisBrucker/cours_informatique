@@ -189,7 +189,39 @@ C'est exactement la même preuve que précédemment en remarquant qu'à la fin d
 
 {% enddetails %}
 
+## Tri du nain de jardin
+
+{% lien %}
+<https://en.wikipedia.org/wiki/Gnome_sort>
+{% endlien %}
+
+Hamid Sarbazi-Azad l'a proposé en 2000 sous le nom de stupid sort. Dick Grune l'a ensuite rebaptisé gnome sort, avec cette image :
+
+> Un nain de jardin trie une rangée de pots de fleurs. S'il regarde deux pots dans le bon ordre, il avance d'un pas. Sinon, il les échange et recule d'un pas. Arrivé au début de la rangée, il avance. Il s'arrête quand il a dépassé le dernier pot.
+
+{% exercice %}
+Montrer que la technique du nain de jardin est une technique de tri légitime.
+{% endexercice %}
+{% details "corrigé" %}
+> TBD
+{% enddetails %}
+
+{% exercice %}
+Implémentez l'algorithme du tri du nain de jardin et donnez sa complexité.
+{% endexercice %}
+{% details "corrigé" %}
+> TBD
+{% enddetails %}
+{% exercice %}
+Ce tri ressemble àun tri connu. Le quel ?
+{% endexercice %}
+{% details "corrigé" %}
+> TBD
+{% enddetails %}
+
 ## Tri du Drapeau Hollandais
+
+> TBD a faire bien.
 
 {% lien %}
 <https://fr.wikipedia.org/wiki/Probl%C3%A8me_du_drapeau_hollandais>
@@ -199,22 +231,146 @@ C'est exactement la même preuve que précédemment en remarquant qu'à la fin d
 [Dijkstra, A Discipline of Programming (Prentice-Hall, 1976) chapitre 14](https://seriouscomputerist.atariverse.com/media/pdf/book/Discipline%20of%20Programming.pdf)
 {% endlien %}
 
+Originellement posé pour des couleurs ordonnées selon le drapeau hollandais, on va généraliser ici le problème en cherchant à trier des tableaux avec un nombre fixé de valeurs différentes. On va chercher des algorithmes optimaux utilisant uniquement 2 opérations possibles sur le tableau :
+
+- lire la valeur à un indice,
+- échanger deux valeurs.
+
 ### Deux couleurs
 
-0 et 1 
-> TBD echanges monter et descente. Donner invariant et créer algo.
-> TBD nb d'échanges est minimal
+
+> TBD opti nb d'échanges :
+> 1. si m == nb 0 montrez que le nb min d'échange est ...
+> 2. faire un algo qui le fait (il commence par compter puis)
+> 3. nb de lectures ?
+>
+> TBD opti lecture
+>  1. montrer que nb lecture > n-2
+>  2. algo invariant == ok
+>  3. faire algo
+>
+> tbd hoare un et presque l'autre.
+
+> montrer que le 1er ne fait pas le 2eme et que le deuxième ne fait pas le premier.
+
+On suppose dans cette partie que l'on a un tableau constitués de 0 et de 1.
+
+{% exercice %}
+On suppose que l'on possède un algorithme possédant une boucle avec l'invariant suivant :
+
+> à la fin de chaque itération `T[0 : i₀]`{.language-} ne contient que des 0 et T[i₁+1:] ne contient que des 1.
+
+Que doit valoir `i₀`{.language-} et `i₁`{.language-} pour le tableau soit trié à la fin de la boucle ?
+{% endexercice %}
+{% details "corrigé" %}
+
+On a forcément `i₀ ≤ i₁`{.language-} et pour que l'algorithme soit un algorithme de tri, il faut qu'à la fin de la boucle `i₀ = i₁`{.language-}. En effet à ce moment là :
+
+- `T[0 : i₀]`{.language-} ne contient que des 0
+- `T[i₁+1:]`{.language-} ne contient que des 1
+- quelque soit la valeur de `T[i₀] = T[i₁]`{.language-} le tableau sera trié.
+
+{% enddetails %}
+{% exercice %}
+Proposez un algorithme de tri de tableaux de bits :
+
+- in place,
+- respectant l'invariant précédent,
+- effectuant au plus le nombre de 0 échanges.
+- lisant au plus `T.longueur - 1`{.language-} cases du tableau
+{% endexercice %}
+{% details "corrigé" %}
+
+
+```pseudo-code
+algorithme tri_2(T: []bit):
+    ref i₀ ← 0
+    ref i₁ ← T.longueur - 1
+
+    tant que i₀ < i₁:
+        si T[i₀] == 1:
+            T[i₀], T[i₁] ← T[i₁], T[i₀]
+            i₁ ← i₁ - 1
+        sinon:
+            i₀ ← i₀ + 1
+```
+
+L'invariant de boucle est trivialement vérifié à chaque itération.
+
+L'algorithme s'arrête forcément puisqu'à chaque itération `|i₀ - i₁|`{.language-} diminue strictement. Comme au départ  `|i₀ - i₁| = T.longueur - 1`{.language-}, on aura au pire un nombre linéaire d'opérations.
+
+Comme lors de l'arrêt on a `i₀ = i₁`{.language-}, le tableau sera bien trié.
+
+{% enddetails %}
+{% exercice %}
+Démontrez que votre algorithme est optimal en nombre de lectures mais pas en nombre d'échange.
+
+{% endexercice %}
+{% details "corrigé" %}
+Notre algorithme visite $n-1$ cases du tableau de longueur $n$ en entrée et effectue au pire le nombre de 0 du tableau échanges.
+
+- si un algorithme de tri visitait toutes les cases d'un tableau à part 2, on pourrait avoir un 1 dans celle de plus petite indice et un 0 dans l'autre et le tableau ne serait pas trié
+- s'il y a strictement moins de la moitié de 0 dans le tableau et qu'ils sont en queue de tableau il faut bien tous les déplacer.
+
+{% enddetails %}
 
 ### Trois couleurs
 
-0, 1 et 2.
+Corsons un peu le problème et autorisons nous une valeur de plus. Soit un tableau d'entier pouvant prendre ses valeurs dans 0 ($n_0$ valeurs), 1 ($n_1$ valeurs) ou 2 ($n_2$ valeurs).
+
+{% exercice %}
+Généralisez l'algorithme précédent pour qu'il puisse trier des tableaux prenant leurs valeurs dans $\\{0, 1, 2\\}$ et qu'il satisfasse l'invariant suivant :
+
+> à la fin de chaque itération,  `T[:i₀]`{.language-} ne contient que des 0, `T[i₀ + 1:i₁]`{.language-} que des 1,  et `T[i₂+1:]`{.language-} ne contient que des 2.
+
+{% endexercice %}
+{% details "corrigé" %}
+
+
+```pseudo-code
+algorithme tri_3(T: []int):
+    ref i₀ ← 0
+    ref i₁ ← 1
+    ref i₂ ← T.longueur - 1
+
+    tant que i₁ < i₂:
+        si T[i₀] == 1:
+            T[i₀], T[i₁] ← T[i₁], T[i₀]
+            i₁ ← i₁ + 1
+        sinon si T[i₀] == 2:
+            T[i₀], T[i₂] ← T[i₂], T[i₀]
+            i₂ ← i₂ - 1
+        sinon :
+            i₀ ← i₀ + 1
+    si T[i₀] == 0 et T[i₂] == 0:
+        T[i₀ + 1], T[i₂] ← T[i₂], T[i₀ + 1]
+    sinon si (T[i₂] == 0) OU (T[i₀] == 2 et T[i₂] == 1):
+        T[i₀], T[i₂] ← T[i₂], T[i₀]
+    sinon si T[i₀] == 2 et T[i₂] == 2:
+        T[i₀], T[i₂-1] ← T[i₂-1], T[i₀]
+
+```
+
+
+
+{% enddetails %}
+
+
+
+On maintient trois indices lo, mid, hi avec l'invariant suivant :
+
+
+```pseudocode
+n₀, n₁, n₂
+```
+
 > Dijkstra. Couper en 3 ne diminue pas la complexité.
 
-## Tri du nain de jardin
 
-<https://en.wikipedia.org/wiki/Gnome_sort>
+### $k$ couleurs
 
-Hamid Sarbazi-Azad l'a proposé en 2000 sous le nom de stupid sort. Dick Grune l'a ensuite rebaptisé gnome sort, avec cette image : un nain de jardin trie une rangée de pots de fleurs. S'il regarde deux pots dans le bon ordre, il avance d'un pas. Sinon, il les échange et recule d'un pas. Arrivé au début de la rangée, il avance. Il s'arrête quand il a dépassé le dernier pot.
+Souvent en informatique, la complexité de résolution vient lorsque l'on passe de 2 à 3. Ensuite, c'est un peu pareil qu'à trois. Vérifiez cet adage en exhibant des algorithmes optimaux pour trier des tableaux à au plus $k$ valeurs différentes.
+
 
 ## Réseau de comparateurs
 
@@ -223,7 +379,8 @@ Hamid Sarbazi-Azad l'a proposé en 2000 sous le nom de stupid sort. Dick Grune l
 > TBD thm sur les 0-1
 > TBD application Stooge sort
 
-## Tri par cycles
+## Cycle sort
 
-> TBD <https://en.wikipedia.org/wiki/Cycle_sort>
-> En algorithmique, le tri par cycles (cycle sort) est un algorithme de tri sur place qui minimise le nombre total d'écritures en mémoire.
+<https://en.wikipedia.org/wiki/Cycle_sort>
+
+opti en nb d'écriture <https://www.youtube.com/watch?v=jTN7vLqzigc>

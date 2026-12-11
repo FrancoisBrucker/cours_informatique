@@ -22,6 +22,7 @@ Dernière partie en python avant d'apprendre un nouveau langage. On montre comme
 
 ## Coder avec la mémoire
 
+> TBD agent et code <https://www.youtube.com/watch?v=T--PEk43IuU>
 > TBD 
 >
 > le go <https://google.github.io/styleguide/go/>
