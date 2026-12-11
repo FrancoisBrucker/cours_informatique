@@ -10,7 +10,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-Il existe une vaste gamme d'algorithme de tris. Nous allons en voir quelques uns mais il en existe de nombreux autres !
+Il existe une vaste gamme d'algorithme de tris. Nous allons en voir quelques uns mais il en existe de nombreux autres ! Cela va nous faire également travailler nos invariant.
 
 ## Tri à bulles
 
@@ -438,4 +438,4 @@ Souvent en informatique, la complexité de résolution vient lorsque l'on passe 
 
 <https://en.wikipedia.org/wiki/Cycle_sort>
 
-opti en nb d'écriture <https://www.youtube.com/watch?v=jTN7vLqzigc>
+> TBD opti en nb d'écriture <https://www.youtube.com/watch?v=jTN7vLqzigc>
