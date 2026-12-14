@@ -1154,6 +1154,21 @@ article .fichier {
   text-decoration-thickness: 1px;
 }
 
+article pre:has(+ .bloc-code) {
+  margin-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+article pre + .bloc-code {
+  margin-top: 0;
+  margin-bottom: 1.5em;
+  border-top-right-radius: 0;
+  /* même ombre que le bloc ``` (voir pre plus bas) pour qu'elle se prolonge autour de la balise */
+  filter: none;
+  box-shadow: 4px 4px 2px 1px #858585;
+}
+
 blockquote {
   border-left-width: 8px;
 }
@@ -1271,10 +1286,6 @@ a:not([class]):active,
   display: inline-flex;
 }
 
-.hidden {
-  display: none;
-}
-
 .size-6 {
   width: 1.5rem;
   height: 1.5rem;
@@ -1364,6 +1375,11 @@ a:not([class]):active,
   border-style: solid;
 }
 
+.border-\[\#7c7f93\] {
+  --tw-border-opacity: 1;
+  border-color: rgb(124 127 147 / var(--tw-border-opacity));
+}
+
 .border-amber-600 {
   --tw-border-opacity: 1;
   border-color: rgb(217 119 6 / var(--tw-border-opacity));
@@ -1427,6 +1443,11 @@ a:not([class]):active,
 .border-yellow-500 {
   --tw-border-opacity: 1;
   border-color: rgb(234 179 8 / var(--tw-border-opacity));
+}
+
+.bg-\[\#dce0e8\] {
+  --tw-bg-opacity: 1;
+  background-color: rgb(220 224 232 / var(--tw-bg-opacity));
 }
 
 .bg-amber-100 {
@@ -1544,6 +1565,11 @@ a:not([class]):active,
   font-weight: 700;
 }
 
+.text-\[\#4c4f69\] {
+  --tw-text-opacity: 1;
+  color: rgb(76 79 105 / var(--tw-text-opacity));
+}
+
 .text-amber-600 {
   --tw-text-opacity: 1;
   color: rgb(217 119 6 / var(--tw-text-opacity));
@@ -1631,6 +1657,30 @@ table.no-border tr {
 
 details p {
   margin-bottom: 0px;
+}
+
+/* icônes du shortcode details : ne dépendent que du details parent direct (gère les details imbriqués) */
+
+details:not([open]) > summary > .details-open,
+details[open] > summary > .details-closed {
+  display: none;
+}
+
+/* balise {% code %} placée juste sous un bloc ``` : collée au bloc, l'espace passe après */
+
+.prose pre:has(+ .bloc-code) {
+  margin-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.prose pre + .bloc-code {
+  margin-top: 0;
+  margin-bottom: 1.5em;
+  border-top-right-radius: 0;
+  /* même ombre que le bloc ``` (voir pre plus bas) pour qu'elle se prolonge autour de la balise */
+  filter: none;
+  box-shadow: 4px 4px 2px 1px #858585;
 }
 
 a.interne,
@@ -1895,12 +1945,4 @@ article h3[id] {
 .last\:after\:content-\[\'\2022\'\]:last-child::after {
   --tw-content: '•';
   content: var(--tw-content);
-}
-
-.group[open] .group-open\:block {
-  display: block;
-}
-
-.group[open] .group-open\:hidden {
-  display: none;
 }
