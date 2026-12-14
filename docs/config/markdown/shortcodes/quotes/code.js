@@ -1,7 +1,7 @@
 import {renderDetails} from "./details.js";
 
 // gris du thème Prism Catppuccin Latte utilisé pour les blocs de code
-const COULEURS_CODE = {bord: "bloc-code border-[#7c7f93]", fond: "bg-[#dce0e8]", icone: "text-[#4c4f69]"};
+const COULEURS_CODE = {bord: "bloc-code border-[#4c4f69]", fond: "bg-[#e6e9ef]", icone: "text-[#4c4f69]"};
 
 // Bloc de code dépliable, rendu comme un details :
 //   {% code %}                   -> intitulé « code »

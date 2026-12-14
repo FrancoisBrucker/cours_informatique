@@ -209,6 +209,15 @@ def tri_permutation(T):
                 T[i], T[j] = T[j], T[i]
 ```
 {% endcode %}
+{% code "python" %}
+```python
+def tri_permutation(T):
+    for i in range(len(T)):
+        for j in range(len(T)):
+            if T[i] < T[j]:
+                T[i], T[j] = T[j], T[i]
+```
+{% endcode %}
 
 
 {% exercice %}
@@ -262,11 +271,11 @@ Lorsque le nain avance, les pots avant lui sont rangés par taille croissante. L
 
 Formalisons ceci en montrant que le nombre d'inversions du tableau n'augmente jamais et diminue à chaque échange. En effet, échanger deux pots voisins mal rangés supprime exactement cette inversion sans modifier l'ordre relatif des autres couples de pots. Après chaque étape, on a donc soit :
 
-- $\text{inv}(T)$ a diminué de 1 et le nain n'a pas bougé (il était devant le premier pot),
-- $\text{inv}(T)$ a diminué de 1 et le nain a reculé d'un pas,
-- $\text{inv}(T)$ est resté le même et le nain a avancé d'un pas.
+1. $\text{inv}(T)$ a diminué de 1 et le nain n'a pas bougé (il était devant le premier pot),
+2. $\text{inv}(T)$ a diminué de 1 et le nain a reculé d'un pas,
+3. $\text{inv}(T)$ est resté le même et le nain a avancé d'un pas.
 
-Ceci montre que la quantité suivante, qui est un entier positif ou nul, diminue strictement après chaque étape (de $2 - 1 = 1$, de 2 et de 1 respectivement) :
+Ceci montre que la quantité suivante, qui est un entier positif ou nul, diminue strictement après chaque étape (de $2 - 1 = 1$ pour le premier cas, de 2 pour le second et de 1 pour le troisième cas) :
 
 <div>
 $$
@@ -332,8 +341,8 @@ Les deux algorithmes effectuent d'ailleurs exactement le même nombre d'échange
 
 Originellement posé pour des couleurs ordonnées selon le drapeau hollandais, on va généraliser ici le problème en cherchant à trier des tableaux avec un nombre fixé de valeurs différentes. On va chercher des algorithmes optimaux utilisant uniquement 2 opérations possibles sur le tableau :
 
-- lire la valeur à un indice,
-- échanger deux valeurs.
+- lire la valeur $T[i]$,
+- échanger les valeurs $T[i]$ et $T[j]$ pour $i \neq j$.
 
 Cela peut sembler réducteur de considérer des tableaux avec un nombre fixé de différences mais c'est souvent le cas lorsqu'on associe des clés à chaque valeurs et que l'on trie par rapport à celle là. Par exemple une liste d'adresses triées par le numéro de la rue ou plus généralement une les élément d'une base base de donnée selon le résultat d'une requête.
 
@@ -349,7 +358,7 @@ En python, on peut utiliser l'attribut `key`{.language-} de la [méthode `sort`{
 [45, 3, 99, 6, 60, 48, 79, 94, 88, 94, 67, 31, 31, 32, 83, 59, 83, 20, 14, 47]
 ```
 
-Le tableau est trié selon la clé `x % 3`{.language-}, calculée par la [fonction lambda](/cours/coder-et-développer/apprendre-programmation/concepts/fondements-programmation/écrire-fonctions/#lambda) `lambda x: x % 3`{.language-}. Cette clé ne prend que 3 valeurs différentes : on obtient d'abord les multiples de 3, puis les nombres dont le reste vaut 1, puis ceux dont le reste vaut 2. Cerise sur le gâteau, les nombres de même clé restent dans leur ordre initial car le tri de python est [stable](../../#tri-stable) : 
+Le tableau est trié selon la clé `x % 3`{.language-}, calculée par la [fonction lambda](/cours/coder-et-développer/apprendre-programmation/concepts/fondements-programmation/écrire-fonctions/#lambda) `lambda x: x % 3`{.language-}. Cette clé ne prend que 3 valeurs différentes : on obtient d'abord les multiples de 3, puis les nombres dont le reste vaut 1, puis ceux dont le reste vaut 2. Cerise sur le gâteau, les nombres de même clé restent dans leur ordre initial car le tri de python est stable : 
 
 <span id="tri-stable"></span>
 
@@ -368,26 +377,61 @@ Pour un tableau $T$ donné, combien d'échanges au minimum doit-on faire pour le
 {% endexercice %}
 {% details "corrigé" %}
 
-il faut au minimum effectuer $p$ échanges, avec $p$ le nombres de 1 dans $T[:m]$ (égal au nombre de 0 dans $T[:m]$) puisqu'à la fin de l'algorithme le tableau $T[:m]$ doit être rempli de 0.
+il faut au minimum effectuer $p$ échanges, avec $p$ le nombres de 1 dans $T[:m]$ (égal au nombre de 0 dans $T[m:]$) puisqu'à la fin de l'algorithme le tableau $T[:m]$ doit être rempli de 0.
 {% enddetails %}
 
 {% exercice %}
-Proposez un algorithme simple permettant de réaliser ce minimum. Combien de lecture fait-il ?
+Proposez un algorithme **simple** permettant de réaliser ce minimum. Combien de lecture fait-il ?
 {% endexercice %}
 {% details "corrigé" %}
 
 ```pseudocode
-algorithme tri_01_1(T: []int):
+algorithme tri_01_naif(T: []int):
     ref m ← 0
+    pour chaque x de T:
+        si x == 0:
+            m ← m + 1
+
+    ref j ← T.longueur - 1
+    pour chaque i de [0 .. m[:
+        si T[i] == 1:
+            tant que T[j] == 1:
+                j ← j - 1
+            T[i], T[j] ← T[j], T[i]
+            j ← j - 1
 ```
+
+On compte d'abord le nombre $m$ de 0 du tableau : il faut lire les $n = T.\texttt{longueur}$ cases.
+
+On parcourt ensuite $T[:m]$ de gauche à droite. Chaque 1 rencontré est échangé avec le 0 de $T[m:]$ le plus à droite : l'indice $j$ part de la fin du tableau et saute les 1, qui sont déjà bien placés. Comme $T[:m]$ contient autant de 1 que $T[m:]$ contient de 0, on trouve toujours un 0 avec $j \geq m$. On fait donc exactement $p$ échanges, ce qui est le minimum.
+
+Cette deuxième phase relit $m$ cases dans $T[:m]$, plus au plus $n - m$ cases dans $T[m:]$. Au total, l'algorithme fait au pire $2n$ lectures.
 
 {% enddetails %}
 
+On peut fair mieux en nombre de lectures en utilisant l'invariant suivant :
+
+> **au début de chaque itération** `T[0 : i₀]`{.language-} ne contient que des 0 et `T[i₀:i₁]`{.language-} ne contient que des 1.
+
+{% exercice %}
+Montrer que si l'on possède l'invariant suivant alors on peut créer une boucle qui le maintient et trie le tableau en :
+- `T.longueur - i₁`{.language-} lectures,
+- `m -i₀`{.language-} échanges,
+{% endexercice %}
+{% details "corrigé" %}
+> TBD
+{% enddetails %}
+{% exercice %}
+Déduire de la question précédente un algorithme optimal en no,bre d'échanges et faisant `T.longueur`{.language-} lectures permettant de trier un tableau rempli de 0 et de 1.
+{% endexercice %}
+{% details "corrigé" %}
+> TBD
+{% enddetails %}
 
 #### Nombre minimum de lecture
 
 {% exercice %}
-Montrez que tout algorithme devant trier un tableau $T$ de valeurs 0 et 1 devra faire au moins $T.\texttt{longueur}-2$ lectures.
+Montrez que tout algorithme devant trier un tableau $T$ de valeurs 0 et 1 devra faire au moins $T.\texttt{longueur}-1$ lectures.
 {% endexercice %}
 {% details "corrigé" %}
 
@@ -418,7 +462,7 @@ On suppose dans cette partie que l'on a un tableau constitués de 0 et de 1.
 {% exercice %}
 On suppose que l'on possède un algorithme possédant une boucle avec l'invariant suivant :
 
-> à la fin de chaque itération `T[0 : i₀]`{.language-} ne contient que des 0 et T[i₁+1:] ne contient que des 1.
+> **à la fin de chaque itération** `T[0 : i₀]`{.language-} ne contient que des 0 et T[i₁+1:] ne contient que des 1.
 
 Que doit valoir `i₀`{.language-} et `i₁`{.language-} pour le tableau soit trié à la fin de la boucle ?
 {% endexercice %}
