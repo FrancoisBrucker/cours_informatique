@@ -80,6 +80,27 @@ details p {
   @apply mb-0;
 }
 
+/* icônes du shortcode details : ne dépendent que du details parent direct (gère les details imbriqués) */
+details:not([open]) > summary > .details-open,
+details[open] > summary > .details-closed {
+  display: none;
+}
+
+/* balise {% code %} placée juste sous un bloc ``` : collée au bloc, l'espace passe après */
+.prose pre:has(+ .bloc-code) {
+  margin-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.prose pre + .bloc-code {
+  margin-top: 0;
+  margin-bottom: 1.5em;
+  border-top-right-radius: 0;
+  /* même ombre que le bloc ``` (voir pre plus bas) pour qu'elle se prolonge autour de la balise */
+  filter: none;
+  box-shadow: 4px 4px 2px 1px #858585;
+}
+
 a.interne,
 a.interne:visited,
 .interne a,

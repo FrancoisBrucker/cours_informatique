@@ -54,7 +54,7 @@ affiche A, B, C
 Hanoï(n, A, C, B)
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 On n'a pas besoin d'utiliser le premier indice comme longueur de tableau, on utilise directement la fonction `len`{.language-}
 
@@ -84,7 +84,7 @@ C = []
 print(A, B, C)
 Hanoi(len(A), A, C, B)
 ```
-{% enddetails %}
+{% endcode %}
 {% enddetails %}
 {% exercice %}
 Quelle est sa complexité ?
@@ -408,7 +408,7 @@ algorithme successeur(N: []bit):
         N[i] ← 1
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 ```python/
 def successeur(N):
@@ -422,7 +422,7 @@ def successeur(N):
         N[i] = 1
 ```
 
-{% enddetails %}
+{% endcode %}
 
 {% exercice %}
 Démontrez que l'algorithme précédent répond aux spécifications.
@@ -521,7 +521,7 @@ algorithme tous(n: int):
     tous_rec(N, N.longueur-1)
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 ```python/
 def tous_rec(N, i):
@@ -539,7 +539,7 @@ def tous(n):
 tous(5)
 ```
 
-{% enddetails %}
+{% endcode %}
 
 {% exercice %}
 Montrez que l'algorithme ci-dessus est une façon récursive d'afficher tous les nombres binaires à $n$ bits.
@@ -855,7 +855,7 @@ algorithme successeur(T: []int):
             rendre ∅
 ```
 
-{% details "code python" %}
+{% code "python" %}
 ```python
 def successeur(T):
     i = len(T) - 2
@@ -878,7 +878,7 @@ def successeur(T):
             T[i2], T[i1] = T[i1], T[i2]
             return
 ```
-{% enddetails %}
+{% endcode %}
 
 Cet algorithme est bien exact car :
 
@@ -906,7 +906,7 @@ ref n ← donne int
 tous(n)
 
 ```
-{% details "code python" %}
+{% code "python" %}
 ```python
 from math import factorial
 
@@ -945,7 +945,7 @@ n = int(input("Donnez un entier : "))
 tous(n)
 ```
 
-{% enddetails %}
+{% endcode %}
 
 Pour $n = 4$ on aura :
 

@@ -982,7 +982,7 @@ ref C ← [0] + [0 pour chaque _ de [1 .. n]]
 affiche A, B, C
 Hanoï(n, A, C, B)
 ```
-{% details "code python" %}
+{% code "python" %}
 
 On n'a pas besoin d'utiliser le premier indice comme longueur de tableau, on utilise directement la fonction `len`{.language-}
 
@@ -1009,7 +1009,7 @@ C = []
 print(A, B, C)
 Hanoi(len(A), A, C, B)
 ```
-{% enddetails %}
+{% endcode %}
 
 L'algorithme `déplace(départ: []int, arrivée: []int)`{.language-} va bien déplacer le dernier élément de la tour `départ`{.language-} (le premier élément d'une tour est son nombre d'éléments qui est également son indice dans le tableau).
 

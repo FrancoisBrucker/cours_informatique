@@ -171,7 +171,7 @@ algorithme trouve_vite(T: []int) → int:    # T.longueur > 1
             début ← milieu
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 ```python/
 def trouve_vite(T):
@@ -196,7 +196,7 @@ def trouve_vite(T):
 
 ```
 
-{% enddetails %}
+{% endcode %}
 
 La preuve d'existence de la première question montre que pour tout $i + 1 < j$, si $T[i] > T[i+1]$ et $T[j] > T[j-1]$, alors il existe un indice $i < k < j$ tel que $k$ soit un col du tableau.
 

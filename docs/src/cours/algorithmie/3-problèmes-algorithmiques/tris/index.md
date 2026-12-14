@@ -54,6 +54,12 @@ Deux algorithmes simples pour trier un tableau.
 
 ## <span id="tris-optimaux"></span>Algorithmes de tris optimaux
 
+## Cycle sort
+
+<https://en.wikipedia.org/wiki/Cycle_sort>
+
+> TBD opti en nb d'écriture <https://www.youtube.com/watch?v=jTN7vLqzigc>
+
 ### Tri fusion
 
 Le tri fusion utilise une technique de création d'algorithme classique nommée _diviser pour régner_ et nous utiliserons le très utile _master theorem_ pour en calculer la complexité.

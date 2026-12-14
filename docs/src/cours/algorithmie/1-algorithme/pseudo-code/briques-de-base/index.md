@@ -339,7 +339,6 @@ Attention cependant :
 On ne peut utiliser une variable qu'après l'avoir affectée. Utiliser une variable qui n'a été que définie est interdit en algorithmie.
 {% endretenir %}
 
-
 ### Type d'un objet
 
 On aura parfois besoin de connaître le type d'un objet pour définir une variable du même type. On suppose qu'il existera toujours une opération unaire spéciale nommée `type`{.language-} qui rend le type de l'objet passé en paramètre, et que l'on pourra utiliser dans les déclarations de variables. Par exemple `type 42`{.language-} va rendre `int`{.language-}. Ceci permet d'écrire :
@@ -805,7 +804,7 @@ pour chaque x de [1 .. 3]:
         affiche "x = " x "; y = " y
 ```
 
-{% details "code python" %}
+{% code "python" %}
 ```python
 for x in range(1, 4):
     for y in range(4):
@@ -816,7 +815,7 @@ for x in range(1, 4):
 
 ```
 
-{% enddetails %}
+{% endcode %}
 
 Va afficher :
 

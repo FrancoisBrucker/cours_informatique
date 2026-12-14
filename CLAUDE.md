@@ -86,6 +86,7 @@ All are paired shortcodes (content between open/close tags, rendered as markdown
 | `{% faire %}...{% endfaire %}` | Action/task callout |
 | `{% exercice %}...{% endexercice %}` | Exercise block |
 | `{% details "Title" %}...{% enddetails %}` | Collapsible section |
+| `{% code %}`, `{% code "python" %}`, `{% code "python", "open" %}` ...`{% endcode %}` | Collapsible code section (a `details`) titled "code" + optional label ("code python"); 2nd arg `"open"` opens it by default |
 | `{% prerequis "Label" %}...{% endprerequis %}` | Prerequisites block |
 | `{% lien %}...{% endlien %}` | Related links |
 | `{% chemin %}...{% endchemin %}` | File path display |
@@ -108,7 +109,7 @@ External links are detected automatically: any link whose `href` starts with `ht
 [Some site](https://example.com/)
 ```
 
-Internal links must therefore be relative (not absolute `https://…` URLs to the site itself). The `.externe` class still exists to force external styling on a link (or on all links inside an element) when needed.
+Internal links must therefore never be absolute `https://…` URLs to the site itself. Links within the same course are relative (`../algorithme-sélection`); links to another course start with `/` from the site root (`/cours/coder-et-développer/…/écrire-fonctions/#lambda`), not with a long chain of `../`. The `.externe` class still exists to force external styling on a link (or on all links inside an element) when needed.
 
 Other markdown-it-attrs classes:
 

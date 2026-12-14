@@ -44,7 +44,7 @@ algorithme rapide(T: []int) → []int:
     rendre T1' + [T[0]] + T2'
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 En utilisant [des _list comprehensions_](/cours/coder-et-développer/apprendre-programmation/concepts/conteneurs/listes/#list-comprehension) de python, le code est plus compact et plus clair que sa version en pseudocode :
 
@@ -63,7 +63,7 @@ def rapide(T):
 
 Les _list comprehension_ sont un moyen clair et efficace de générer des listes. Utilisez-les !
 
-{% enddetails %}
+{% endcode %}
 
 Remarquez que l'on a commis quelques abus de notation dans la création du tableau. On peut le faire car :
 

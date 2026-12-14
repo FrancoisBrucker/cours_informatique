@@ -42,7 +42,7 @@ Nous allons utiliser la classe `Dé`{.language-} qui nous a accompagné tout au 
 {% lien %}
 [Projet Dé héritage](../../../apprendre-programmation/programmation-objet/projet-objets-dés-héritage/)
 {% endlien %}
-{% details "code", "open" %}
+{% code "python", "open" %}
 
 Fichier `dés.py`{.language}
 ```python 
@@ -107,7 +107,7 @@ for _ in range(1000):
 print('1000 lancers :', d_6.moyenne(), d_20.moyenne())
 ```
 
-{% enddetails %}
+{% endcode %}
 
 ## Créer des objets grâce à une factory
 

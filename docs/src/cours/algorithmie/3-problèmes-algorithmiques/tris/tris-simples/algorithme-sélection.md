@@ -26,7 +26,7 @@ algorithme sélection(T: []int):
         T[i], T[min_index] ← T[min_index], T[i]
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 def sélection(T):
@@ -38,7 +38,7 @@ def sélection(T):
         T[i], T[min_index] = T[min_index], T[i]
 ```
 
-{% enddetails  %}
+{% endcode %}
 
 L'algorithme `sélection`{.language-} **modifie** le tableau passé en paramètre.
 

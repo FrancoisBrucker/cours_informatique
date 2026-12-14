@@ -83,7 +83,7 @@ algorithme est_une_suite_additive(T: []int) → bool:
 ```
 
 {% enddetails %}
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 def est_une_suite_additive(T):
@@ -102,7 +102,7 @@ def est_une_suite_additive(T):
 
     return True
 ```
-{% enddetails %}
+{% endcode %}
 
 Cet algorithme ne rend pas 
 {% faire %}

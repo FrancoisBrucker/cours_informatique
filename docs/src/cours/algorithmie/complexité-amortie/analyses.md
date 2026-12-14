@@ -45,7 +45,7 @@ algorithme tous(n: int) → vide:
 
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 def successeur(N):
@@ -66,7 +66,7 @@ def tous(n):
         print(N)
 ```
 
-{% enddetails %}
+{% endcode %}
 
 À un nombre `N`{.language-} écrit au format binaire donné, `successeur(N)`{.language-} va l'incrémenter de 1.
 

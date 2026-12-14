@@ -55,7 +55,7 @@ algorithme pgcd(a: int, b: int) → int:  # a, b > 0
     
     rendre pgcd
 ```
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 def pgcd(a, b):
@@ -67,7 +67,7 @@ def pgcd(a, b):
     return pgcd
 ```
 
-{% enddetails %}
+{% endcode %}
 
 Lorsque l'on construit un algorithme itératif, il faut faire attention au fait que les boucles finissent bien. C'est bien sûr toujours le cas avec les boucles de type `pour chaque`{.language-} mais pour des boucles de type `tant que`{.language-} ce n'est pas toujours évident.
 
@@ -98,7 +98,7 @@ algorithme pgcd(a: int, b: int) → int:  # a, b ≥ 0
     sinon:
         rendre pgcd(a, b - a)
 ```
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 def pgcd(a, b):
@@ -118,7 +118,7 @@ def pgcd(a, b):
         return pgcd(a, b - a)
 ```
 
-{% enddetails %}
+{% endcode %}
 
 À chaque récursion soit $a$ soit $b$ ([ou les deux](https://www.youtube.com/watch?v=mIUwEoG7ssM&t=59s)) diminue strictement : à chaque itération on se rapproche donc des deux cas sans récursion qui mettent fin à l'algorithme.
 
@@ -225,7 +225,7 @@ algorithme pgcd(a: int, b: int) → int:  # a, b ≥ 0
     sinon:
         rendre pgcd(max(a, b) - min(a, b), min(a, b))
 ```
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 def pgcd(a, b):
@@ -235,7 +235,7 @@ def pgcd(a, b):
         return pgcd(max(a, b) - min(a, b), min(a, b))
 ```
 
-{% enddetails %}
+{% endcode %}
 
 
 Il est écrit sous forme terminale et est donc équivalent à l'algorithme itératif suivant :

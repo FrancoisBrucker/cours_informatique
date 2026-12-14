@@ -223,7 +223,7 @@ On voit bien que la complexité moyenne est entre la complexité minimale et max
 {% info %}
 Le code qui a permis de générer le graphique est ci-dessous. Il est en python et utilise les modules <https://matplotlib.org/> et <https://numpy.org/>. Nous allons faire un projet pour détailler tout ça.
 
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 from time import perf_counter_ns
@@ -307,7 +307,7 @@ ax.legend(handles=(p1, p2, p3))
 
 plt.show()
 ```
-{% enddetails %}
+{% endcode %}
 {% endinfo %}
 
 ## Modèle probabiliste
@@ -522,7 +522,7 @@ On voit bien que la complexité moyenne est très faible malgré la taille de ta
 {% info %}
 Le code qui a permis de générer le graphique est ci-dessous. Il est en python et utilise les modules <https://matplotlib.org/> et <https://numpy.org/>. Nous allons faire un projet pour détailler tout ça.
 {% endinfo %}
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 from time import perf_counter_ns
@@ -582,4 +582,4 @@ ax.legend(handles=(p1, ))
 
 plt.show()
 ```
-{% enddetails %}
+{% endcode %}

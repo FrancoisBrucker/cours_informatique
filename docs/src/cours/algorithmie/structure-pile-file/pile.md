@@ -261,7 +261,7 @@ algorithme fact(n):
     rendre r
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 def fact(n):
@@ -282,7 +282,7 @@ def fact(n):
     return r
 ```
 
-{% enddetails %}
+{% endcode %}
 
 Remarquez comment la variable pos permet de rediriger les différents appels récursifs. À chaque nouvel appel récursif on empile deux choses :
 
@@ -309,7 +309,7 @@ algorithme fact(n):
     rendre r
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 def fact(n):
@@ -329,7 +329,7 @@ def fact(n):
     return r
 ```
 
-{% enddetails %}
+{% endcode %}
 
 #### Fibonacci
 
@@ -382,7 +382,7 @@ algorithme fibo(n):
     rendre r
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 def fibo(n):
@@ -407,7 +407,7 @@ def fibo(n):
     return r
 ```
 
-{% enddetails %}
+{% endcode %}
 
 Cette approche ne diminue pas la complexité, elle ne fait que la réécrire itérativement : il faut une taille de pile exponentielle (on a mis $2^n$). La complexité de l'algorithme itératif précédent est donc tout autant catastrophique que l'algorithme récursif initial.
 
@@ -440,7 +440,7 @@ algorithme fibo(n):
     rendre r
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 def fibo(n):
@@ -463,5 +463,5 @@ def fibo(n):
     return r
 ```
 
-{% enddetails %}
+{% endcode %}
 {% enddetails %}

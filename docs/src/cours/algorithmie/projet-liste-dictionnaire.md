@@ -164,7 +164,7 @@ On pose ensuite p[i+2] = C/2 + d[i] pour 0 ≤ i < n-2.
 {% faire %}
 Implémentez en python les 3 algorithmes précédent pour montrer voir la rapidité croissantes avec laquelle ces problèmes sont traités
 {% endfaire %}
-{% details "code python des trois algorithmes" %}
+{% code "python des trois algorithmes" %}
 
 ```python
 def recherche(p, C):
@@ -206,7 +206,7 @@ def recherche(p, C):
     return None
 ```
 
-{% enddetails %}
+{% endcode %}
 
 ## Tri par monotonie
 

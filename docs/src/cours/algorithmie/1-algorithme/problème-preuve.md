@@ -115,7 +115,7 @@ algorithme factorielle(n: int     # n ≥ 1
     rendre n * f
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 def factorielle(n):
@@ -125,7 +125,7 @@ def factorielle(n):
     return n * f
 ```
 
-{% enddetails %}
+{% endcode %}
 
 
 ### Finitude
@@ -180,7 +180,7 @@ algorithme factorielle(n: int) → int:
     rendre r
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 def factorielle(n):
@@ -194,7 +194,7 @@ def factorielle(n):
 
 On utilise la possibilité que donne python d'écrire `x += y`{.language-} (_resp._ `x -= y`{.language-}, `x *= y`{.language-} ou encore `x /= y`{.language-}) à la place de `x = x + y`{.language-} (_resp._ `x = x - y`{.language-}, `x = x * y`{.language-}, `x = x / y`{.language-}).
 
-{% enddetails %}
+{% endcode %}
 
 On voit que la forme d'un algorithme itératif est inversée par rapport à un algorithme récursif.
 
@@ -373,7 +373,7 @@ algorithme maximum(T: []int) → int:
     rendre m
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 def maximum(T):
@@ -384,7 +384,7 @@ def maximum(T):
     return m
 ```
 
-{% enddetails %}
+{% endcode %}
 
 ### 1. Comprendre l'algorithme
 
@@ -413,7 +413,7 @@ algorithme maximum(T: []int) → int:
     rendre m
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 def maximum(T):
@@ -425,7 +425,7 @@ def maximum(T):
     return m
 ```
 
-{% enddetails %}
+{% endcode %}
 
 Ce qui permet d'écrire l'invariant :
 

@@ -195,7 +195,7 @@ On obtient la machine suivante :
 
 {% faire %}
 Exécutez la machine précédente sur <https://turingmachine.io/> et attendez qu'elle s'arrête. Son code dans le format du site est ci-après :
-{% details "code" %}
+{% code %}
 ```text
 blank: 0
 start state: START
@@ -259,7 +259,7 @@ table:
 
   STOP:
 ```
-{% enddetails %}
+{% endcode %}
 {% endfaire %}
 
 ## Lambda calcul
@@ -457,7 +457,7 @@ Comme le jeu de la vie est Turing complet, on peut coder le doublement de bâton
 
 {% faire %}
 Copiez/collez le code suivant dans <https://copy.sh/life/> pour tester par vous-même.
-{% details "code" %}
+{% code %}
 
 Doublement de 3 bâtons au [format RLE](https://conwaylife.com/wiki/Run_Length_Encoded).
 
@@ -472,7 +472,7 @@ x = 231, y = 164, rule = B3/S23
 
 Le code a été créé par Claude.
 
-{% enddetails %}
+{% endcode %}
 {% endfaire %}
 
 Le mode de fonctionnement est très proche d'un ordinateur. On a deux générateurs de [planeurs](https://fr.wikipedia.org/wiki/Planeur_(jeu_de_la_vie)) (en haut à gauche et à droite) cadencés à la même fréquence. Notre entrée (les 3 planeurs en bas à gauche) va retarder le générateur de gauche pour ne produire que 6 planeurs en sortie (en bas à droite). C'est malin et se généralise à tout algorithme.

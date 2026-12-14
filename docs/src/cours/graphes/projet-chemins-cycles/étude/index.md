@@ -50,7 +50,7 @@ Alors que dans la figure de gauche on peu au minimum supprimer 4 tronçons (tous
 Nous allons dans les exemples qui suivent utiliser le même jeu de données. Nous avons généré en python 100 points en deux dimensions dont les abscisses et ordonnées sont entre 0 et 1.
 
 ![100 villes](100_points.png)
-{% details "code python" %}
+{% code "python" %}
 Code python pour générer les 100 villes que l'on stocke dans un [dictionnaire](../../../algorithmie/structure-dictionnaire/dictionnaire) :
 
 ```python
@@ -99,7 +99,7 @@ for x, y in segments:
 plt.show()
 ```
 
-{% enddetails %}
+{% endcode %}
 
 Pour ce qui va suivre, une hypothèse souvent utilisée est :
 
@@ -277,7 +277,7 @@ L'étude précédente nous indique d'ores et déjà que :
 Pour nos 100 villes, on trouve :
 
 ![kruskal](./kruskal.png)
-{% details "code python de l'affichage" %}
+{% code "python de l'affichage" %}
 
 On suppose que l'algorithme de Kruskal nous rend une liste `tronçons`{.language-} dont les éléments sont des couples $(v1, v2)$ avec $v1$ et $v2$ des noms de villes.
 
@@ -321,7 +321,7 @@ for x, y in tronçons:
 plt.show()
 ```
 
-{% enddetails  %}
+{% endcode %}
 
 Avant de montrer que l'algorithme de Kruskal est optimal, commençons par montrer une propriété intéressante de ce réseau :
 

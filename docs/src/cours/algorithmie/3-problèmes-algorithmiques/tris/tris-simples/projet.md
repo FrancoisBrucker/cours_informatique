@@ -1,7 +1,7 @@
 ---
 layout: layout/post.njk
 
-title: "Projet : Tris simples"
+title: "Projet : Tris (simples)"
 
 eleventyComputed:
   eleventyNavigation:
@@ -10,7 +10,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-Il existe une vaste gamme d'algorithme de tris. Nous allons en voir quelques uns mais il en existe de nombreux autres ! Cela va nous faire également travailler nos invariant.
+Il existe une vaste gamme d'algorithmes de tri. Nous allons en voir quelques-uns mais il en existe de nombreux autres ! Cela va également nous faire travailler nos invariants.
 
 ## Tri à bulles
 
@@ -24,7 +24,7 @@ Le tri à bulles est très aimé des étudiants mais inefficace. Son procédé e
 
 ```pseudocode
 algorithme bulles_naif(T: []int):
-    répéter T.longueur -1 fois:  # boucle principale
+    pour chaque _ de [1 .. T.longueur -1]:  # boucle principale
         pour chaque i de [0 .. T.longueur -1[:  # boucle intérieure
             si T[i] > T[i+1]:
                 T[i], T[i+1] ← T[i+1], T[i]
@@ -54,7 +54,7 @@ Lors de la $k$ème itération, il arrivera une itération de la boucle intérieu
 
 {% enddetails %}
 {% exercice %}
-En déduire que l'algorithme du tri à bulles est un tri
+En déduire que l'algorithme du tri à bulles est un tri.
 {% endexercice %}
 {% details "corrigé" %}
 En utilisant l'invariant, au bout des $T.\mbox{\small longueur} -1$ itérations de la boucle principale les $T.\mbox{\small longueur} -1$ plus grandes valeurs de $T$ sont triées aux $T.\mbox{\small longueur} -1$ dernières places de $T$. La plus petite valeur de $T$ est donc aussi en première place et le tableau $T$ est trié.
@@ -79,7 +79,7 @@ On obtient alors l'algorithme suivant :
 algorithme bulles(T: []int):
     ref trié bool
 
-    répéter T.longueur -1 fois:  # boucle principale
+    pour chaque _ de [1 .. T.longueur -1]:  # boucle principale
         trié ← Vrai
         pour chaque i de [0 .. T.longueur -1[:  # boucle intérieure
             si T[i] > T[i+1]:
@@ -89,6 +89,19 @@ algorithme bulles(T: []int):
             rendre ∅
 ```
 
+{% code "python" %}
+```python
+def bulles(T):
+    for _ in range(len(T) - 1):
+        trié = True
+        for i in range(len(T) - 1):
+            if T[i + 1] < T[i]:
+                T[i + 1], T[i] = T[i], T[i + 1]
+                trié = False
+        if trié:
+            return
+```
+{% endcode %}
 {% enddetails %}
 
 ## Tri par permutation
@@ -115,6 +128,16 @@ algorithme sélection(T: []int):
             si T[j] < T[i]:
                 T[i], T[j] ← T[j], T[i]
 ```
+
+{% code "python" %}
+```python
+def sélection(T):
+    for i in range(len(T)):
+        for j in range(i+1, len(T)):
+            if T[j] < T[i]:
+                T[i], T[j] = T[j], T[i]
+```
+{% endcode %}
 
 {% exercice %}
 Pourquoi ?
@@ -177,6 +200,16 @@ algorithme tri_permutation(T: []int):
             si T[i] < T[j]:
                 T[i], T[j] ← T[j], T[i]
 ```
+{% code "python" %}
+```python
+def tri_permutation(T):
+    for i in range(len(T)):
+        for j in range(len(T)):
+            if T[i] < T[j]:
+                T[i], T[j] = T[j], T[i]
+```
+{% endcode %}
+
 
 {% exercice %}
 Pourquoi ?
@@ -252,8 +285,8 @@ Implémentez l'algorithme du tri du nain.
 {% details "corrigé" %}
 
 ```pseudocode
-algorithme tri(T :[]int):
-    p ← 0
+algorithme tri_nain_de_jardin(T: []int):
+    ref p ← 0
 
     tant que p < T.longueur - 1:
         si T[p] > T[p+1]:
@@ -262,8 +295,21 @@ algorithme tri(T :[]int):
                 p ← p - 1
         sinon:
             p ← p + 1
-
 ```
+{% code "python" %}
+```python
+def tri_nain_de_jardin(T):
+    p = 0
+    while p < len(T) - 1:
+        if T[p] > T[p + 1]:
+            T[p], T[p+1] = T[p+1], T[p]
+            if p > 0:
+                p -= 1
+        else:
+            p += 1
+```
+{% endcode %}
+
 {% enddetails %}
 {% exercice %}
 Ce tri ressemble à un tri connu. Lequel ?
@@ -275,8 +321,6 @@ Les deux algorithmes effectuent d'ailleurs exactement le même nombre d'échange
 {% enddetails %}
 
 ## Tri du Drapeau Hollandais
-
-> TBD a faire bien.
 
 {% lien %}
 <https://fr.wikipedia.org/wiki/Probl%C3%A8me_du_drapeau_hollandais>
@@ -291,7 +335,68 @@ Originellement posé pour des couleurs ordonnées selon le drapeau hollandais, o
 - lire la valeur à un indice,
 - échanger deux valeurs.
 
+Cela peut sembler réducteur de considérer des tableaux avec un nombre fixé de différences mais c'est souvent le cas lorsqu'on associe des clés à chaque valeurs et que l'on trie par rapport à celle là. Par exemple une liste d'adresses triées par le numéro de la rue ou plus généralement une les élément d'une base base de donnée selon le résultat d'une requête.
+
+En python, on peut utiliser l'attribut `key`{.language-} de la [méthode `sort`{.language-}](https://docs.python.org/fr/3/library/stdtypes.html#list.sort) :
+
+```python
+>>> import random
+>>> T = [random.randrange(100) for _ in range(20)]
+>>> T
+[79, 32, 94, 45, 88, 94, 83, 67, 3, 59, 99, 31, 83, 6, 20, 14, 47, 60, 31, 48]
+>>> T.sort(key=lambda x: x % 3)
+>>> T
+[45, 3, 99, 6, 60, 48, 79, 94, 88, 94, 67, 31, 31, 32, 83, 59, 83, 20, 14, 47]
+```
+
+Le tableau est trié selon la clé `x % 3`{.language-}, calculée par la [fonction lambda](/cours/coder-et-développer/apprendre-programmation/concepts/fondements-programmation/écrire-fonctions/#lambda) `lambda x: x % 3`{.language-}. Cette clé ne prend que 3 valeurs différentes : on obtient d'abord les multiples de 3, puis les nombres dont le reste vaut 1, puis ceux dont le reste vaut 2. Cerise sur le gâteau, les nombres de même clé restent dans leur ordre initial car le tri de python est [stable](../../#tri-stable) : 
+
+<span id="tri-stable"></span>
+
+{% definition %}
+Un algorithme de tri est **_stable_** si deux éléments égaux (ou de même clé) du tableau en entrée sont dans le même ordre relatif dans le tableau en sortie : si $T[i] = T[j]$ avec $i < j$, l'élément $T[i]$ sera placé avant l'élément $T[j]$ dans le tableau trié.
+{% enddefinition %}
+
 ### Deux couleurs
+
+Nous allons chercher plusieurs algorithmes permettant de trier optimalement (en nombre de lectures ou en nombres d'échanges) des tableaux prenant uniquement deux valeurs 0 et 1.
+
+#### Nombre minimum d'échanges
+
+{% exercice %}
+Pour un tableau $T$ donné, combien d'échanges au minimum doit-on faire pour le trier ?
+{% endexercice %}
+{% details "corrigé" %}
+
+il faut au minimum effectuer $p$ échanges, avec $p$ le nombres de 1 dans $T[:m]$ (égal au nombre de 0 dans $T[:m]$) puisqu'à la fin de l'algorithme le tableau $T[:m]$ doit être rempli de 0.
+{% enddetails %}
+
+{% exercice %}
+Proposez un algorithme simple permettant de réaliser ce minimum. Combien de lecture fait-il ?
+{% endexercice %}
+{% details "corrigé" %}
+
+```pseudocode
+algorithme tri_01_1(T: []int):
+    ref m ← 0
+```
+
+{% enddetails %}
+
+
+#### Nombre minimum de lecture
+
+{% exercice %}
+Montrez que tout algorithme devant trier un tableau $T$ de valeurs 0 et 1 devra faire au moins $T.\texttt{longueur}-2$ lectures.
+{% endexercice %}
+{% details "corrigé" %}
+
+Si l'algorithme fait au plus $T.\texttt{longueur}-2$ lectures pour l'algorithme $T$, il existe $i$ et $j$ tels que le contenu de $T[i]$ et $T[j]$ est inconnu de l'algorithme (même s'il procède à des échanges).
+
+On peut alors supposer sans perte de généralité qu'à la fin de l'algorithme le contenu de $T[i]$ se trouve en $T[i']$ et le contenu de $T[j]$ se trouve en $T[j']$ avec $i' < j'$.
+
+Si l'algorithme tri bien $T$ il ne pourra pas trier le tableau $T'$ identique à $T$ sauf en $i$, $T'[i] = 1$, et en $j$, $T'[j] = 0$.
+{% enddetails %}
 
 
 > TBD opti nb d'échanges :
@@ -433,9 +538,3 @@ Souvent en informatique, la complexité de résolution vient lorsque l'on passe 
 > TBD généralisation (citer knuth)
 > TBD thm sur les 0-1
 > TBD application Stooge sort
-
-## Cycle sort
-
-<https://en.wikipedia.org/wiki/Cycle_sort>
-
-> TBD opti en nb d'écriture <https://www.youtube.com/watch?v=jTN7vLqzigc>

@@ -41,7 +41,7 @@ algorithme factorielle_variante(n: int) → int:
     rendre r
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 def factorielle_variante(n):
@@ -53,7 +53,7 @@ def factorielle_variante(n):
     return r
 ```
 
-{% enddetails %}
+{% endcode %}
 
 Vous allez démontrer que cet algorithme calcule également la factorielle :
 
@@ -110,7 +110,7 @@ algorithme division_euclidienne(a: int,
     rendre [q, r]
 ```
 
-{% details "code python" %}
+{% code "python" %}
 
 ```python
 def division_euclidienne(a, b):
@@ -123,7 +123,7 @@ def division_euclidienne(a, b):
 ```
 
 Le retour de la fonction python est un [tuple](https://docs.python.org/fr/3/tutorial/datastructures.html#tuples-and-sequences) à 2 éléments (c'est-à-dire un tableau à 2 éléments que l'on ne peut pas modifier).
-{% enddetails %}
+{% endcode %}
 
 Le retour de notre algorithme est un tableau à deux éléments.
 

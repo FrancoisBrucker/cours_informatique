@@ -78,7 +78,6 @@ En pseudo-code on ne se permettra cependant jamais d'affecter une variable avant
 
 {% endattention %}
 
-
 ### Affectations multiples
 
 {% definition "**Abus de notation**" %}
@@ -295,5 +294,3 @@ Si on n'utilise pas la variable de boucle on utilise une variable muette `_` :
 pour chaque _ de [1 .. k]:
     # ...
 ```
-
-
