@@ -1156,17 +1156,44 @@ article .fichier {
 
 article pre:has(+ .bloc-code) {
   margin-bottom: 0;
+  border-bottom: 0;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
 }
 
-article pre + .bloc-code {
+article pre + .bloc-code,article .bloc-code + .bloc-code {
   margin-top: 0;
   margin-bottom: 1.5em;
   border-top-right-radius: 0;
+}
+
+article pre + .bloc-code,article pre + .bloc-code + .bloc-code,article pre + .bloc-code + .bloc-code + .bloc-code {
+  /* même contour que le bloc ``` (voir pre plus bas) */
+  /* ni bord en haut de la balise ni en bas du bloc précédent : un seul contour entoure le tout */
+  /* coins du bas arrondis comme ceux d'un bloc ``` seul (annulés plus bas si une balise suit) */
+  /* même ombre que le bloc ``` (voir pre plus bas) pour qu'elle se prolonge autour de la balise */
+  /* même contour que le bloc ``` (voir pre plus bas) */
+  /* ni bord en haut de la balise ni en bas du bloc précédent : un seul contour entoure le tout */
+  /* coins du bas arrondis comme ceux d'un bloc ``` seul (annulés plus bas si une balise suit) */
+  /* même ombre que le bloc ``` (voir pre plus bas) pour qu'elle se prolonge autour de la balise */
+  /* même contour que le bloc ``` (voir pre plus bas) */
+  border-color: #4c4f69;
+  /* ni bord en haut de la balise ni en bas du bloc précédent : un seul contour entoure le tout */
+  border-style: solid;
+  border-width: 0 1px 1px 8px;
+  /* coins du bas arrondis comme ceux d'un bloc ``` seul (annulés plus bas si une balise suit) */
+  border-bottom-left-radius: 0.375rem;
+  border-bottom-right-radius: 0.375rem;
   /* même ombre que le bloc ``` (voir pre plus bas) pour qu'elle se prolonge autour de la balise */
   filter: none;
   box-shadow: 4px 4px 2px 1px #858585;
+}
+
+article .bloc-code:has(+ .bloc-code),article .bloc-code + .bloc-code:has(+ .bloc-code) {
+  margin-bottom: 0;
+  border-bottom-width: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 blockquote {
@@ -1375,9 +1402,9 @@ a:not([class]):active,
   border-style: solid;
 }
 
-.border-\[\#7c7f93\] {
+.border-\[\#4c4f69\] {
   --tw-border-opacity: 1;
-  border-color: rgb(124 127 147 / var(--tw-border-opacity));
+  border-color: rgb(76 79 105 / var(--tw-border-opacity));
 }
 
 .border-amber-600 {
@@ -1445,9 +1472,9 @@ a:not([class]):active,
   border-color: rgb(234 179 8 / var(--tw-border-opacity));
 }
 
-.bg-\[\#dce0e8\] {
+.bg-\[\#e6e9ef\] {
   --tw-bg-opacity: 1;
-  background-color: rgb(220 224 232 / var(--tw-bg-opacity));
+  background-color: rgb(230 233 239 / var(--tw-bg-opacity));
 }
 
 .bg-amber-100 {
@@ -1670,17 +1697,45 @@ details[open] > summary > .details-closed {
 
 .prose pre:has(+ .bloc-code) {
   margin-bottom: 0;
+  border-bottom: 0;
   border-bottom-left-radius: 0;
   border-bottom-right-radius: 0;
 }
 
-.prose pre + .bloc-code {
+.prose pre + .bloc-code,
+.prose .bloc-code + .bloc-code {
   margin-top: 0;
   margin-bottom: 1.5em;
   border-top-right-radius: 0;
+}
+
+/* balises {% code %} à la suite d'un bloc ``` (jusqu'à 3) : même contour et même ombre que lui */
+
+.prose pre + .bloc-code,
+.prose pre + .bloc-code + .bloc-code,
+.prose pre + .bloc-code + .bloc-code + .bloc-code {
+  /* même contour que le bloc ``` (voir pre plus bas) */
+  border-color: #4c4f69;
+  /* ni bord en haut de la balise ni en bas du bloc précédent : un seul contour entoure le tout */
+  border-style: solid;
+  border-width: 0 1px 1px 8px;
+  /* coins du bas arrondis comme ceux d'un bloc ``` seul (annulés plus bas si une balise suit) */
+  border-bottom-left-radius: 0.375rem;
+  border-bottom-right-radius: 0.375rem;
   /* même ombre que le bloc ``` (voir pre plus bas) pour qu'elle se prolonge autour de la balise */
   filter: none;
   box-shadow: 4px 4px 2px 1px #858585;
+}
+
+/* balise {% code %} suivie d'une autre : collées, l'espace passe après la dernière.
+   Le 2e sélecteur est plus spécifique que « pre + .bloc-code + .bloc-code » ci-dessus. */
+
+.prose .bloc-code:has(+ .bloc-code),
+.prose .bloc-code + .bloc-code:has(+ .bloc-code) {
+  margin-bottom: 0;
+  border-bottom-width: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 a.interne,
@@ -1783,6 +1838,8 @@ a.fichier:visited {
 pre {
   counter-reset: lineNumber;
   box-shadow: 4px 4px 2px 1px #858585;
+  /* contour de la couleur du texte du thème Catppuccin Latte */
+  border: 1px solid #4c4f69;
 }
 
 code .highlight-line:before {
