@@ -103,7 +103,7 @@
 <p><span id="algorithme-tri-sélection"></span></p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">sélection</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">min_index</span> <span class="token type class-name">int</span></span>
-    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">[</span><span class="token punctuation">:</span>  <span class="token comment"># boucle principale</span>
+    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">[</span><span class="token punctuation">:</span>  <span class="token comment"># boucle principale</span>
         <span class="token variable parameter">min_index</span> <span class="token operator">←</span> <span class="token variable parameter">i</span>
         <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">j</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token variable parameter">i</span> <span class="token operator">+</span> <span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">[</span><span class="token punctuation">:</span>  <span class="token comment"># boucle intérieure</span>
             <span class="token keyword">si</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">min_index</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
@@ -136,7 +136,7 @@
 </div>
 </details>     
 </div>
-<p>L'algorithme <code class="language-">sélection</code> <strong>modifie</strong> le tableau passé en paramètre : c'est <a href="../../#d%C3%A9finition-in-place">un tri in place</a>.</p>
+<p>L'algorithme <code class="language-">sélection</code> <strong>modifie</strong> le tableau passé en paramètre : c'est un tri <em>in place</em> :</p>
 <p><span id="définition-in-place"></span></p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -170,9 +170,9 @@
 </ol>
 <p>On a alors clairement l'invariant de boucle :</p>
 <blockquote>
-<p><strong>Invariant de boucle :</strong> À la fin de chaque étape $i$ de l'algorithme les $i$ plus petites valeurs du tableau sont triées aux $i$ premiers indices du tableau.</p>
+<p><strong>Invariant de boucle :</strong> À la fin de chaque étape $i$ de l'algorithme les $i+1$ plus petites valeurs du tableau sont triées aux $i+1$ premiers indices du tableau.</p>
 </blockquote>
-<p>Qui permet de prouver qu'à la fin de la boucle principale, le tableau est trié.</p>
+<p>Qui permet de prouver qu'à la fin de la boucle principale, le tableau est trié : après la dernière étape ($i = n-2$ avec $n$ la taille du tableau), les $n-1$ plus petites valeurs sont triées aux $n-1$ premiers indices, la dernière case contient donc la plus grande valeur.</p>
 <h2 id="complexites"><span id="complexités-sélection"></span> Complexités</h2>
 <p>On suppose que la taille du tableau est $n$.</p>
 <p>La complexité de l'algorithme est aisée :</p>

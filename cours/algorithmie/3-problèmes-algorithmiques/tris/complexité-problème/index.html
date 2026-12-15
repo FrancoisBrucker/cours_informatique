@@ -183,15 +183,15 @@
     <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">_</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">n</span>!<span class="token punctuation">]</span><span class="token punctuation">:</span>
         <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">n</span><span class="token punctuation">[</span><span class="token punctuation">:</span>
             <span class="token variable parameter">T'</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">S</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">]</span>
-            <span class="token keyword">si</span> est_trié<span class="token punctuation">(</span><span class="token variable parameter">T'</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-                <span class="token keyword">rendre</span> <span class="token variable parameter">T'</span>
+        <span class="token keyword">si</span> est_trie<span class="token punctuation">(</span><span class="token variable parameter">T'</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            <span class="token keyword">rendre</span> <span class="token variable parameter">T'</span>
 
         successeur<span class="token punctuation">(</span><span class="token variable parameter">S</span><span class="token punctuation">)</span></code></pre>
 <p>La complexité totale de l'algorithme <code class="language-">tri(T: []int) → []int</code> vaut :</p>
 <ul>
 <li>la complexité de <strong>tous</strong> les appels à <code class="language-">successeur</code> que l'on avait estimé à $\Theta(n!)$,</li>
 <li>les créations du tableau <code class="language-">T'</code> en $\Theta(n\cdot n!)$,</li>
-<li>les tests avec <code class="language-">est_trié</code> en $\Theta(n\cdot n!)$,</li>
+<li>les tests avec <code class="language-">est_trie</code> en $\Theta(n\cdot n!)$,</li>
 </ul>
 <p>On a donc une complexité totale en $\Theta(n\cdot n!)$. Ce n'est pas terrible mais au moins on a un algorithme qui résout notre problème et donne une borne max :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">

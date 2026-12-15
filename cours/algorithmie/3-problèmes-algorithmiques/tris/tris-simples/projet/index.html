@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Projet : Tris (simples)</title>
+    <title>Projet : tris simples</title>
 
     
 
@@ -71,7 +71,7 @@
       
 <article data-pagefind-body="">
 
-  <h1>Projet : Tris (simples)</h1>
+  <h1>Projet : tris simples</h1>
   <div data-pagefind-ignore="">
     
 
@@ -88,7 +88,7 @@
 </svg>
 <div class="pl-8 mr-8">
 
-<a class="interne" href="/cours_informatique/cours/">Cours</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/">Algorithmie</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/">Complexité de problèmes algorithmiques</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/">Problème du tri</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/tris-simples/">Tris simples</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/tris-simples/projet/">Projet : Tris (simples)</a>
+<a class="interne" href="/cours_informatique/cours/">Cours</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/">Algorithmie</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/">Complexité de problèmes algorithmiques</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/">Problème du tri</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/tris-simples/">Tris simples</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/tris-simples/projet/">Projet : tris simples</a>
 
 </div>
 </div>
@@ -108,7 +108,7 @@
 <p><a href="https://fr.wikipedia.org/wiki/Tri_%C3%A0_bulles">Le tri à bulles</a></p>
 </div>
 </div>
-<p>Le tri à bulles est très aimé des étudiants mais inefficace. Son procédé est similaire au tri par sélection dans le sens où au bout de la $i$ème itération les $i$ plus grandes valeurs du tableau sont à leur place. C'est <a href="../../#d%C3%A9finition-in-place">un tri in place</a>. Pour obtenir cela il va procéder par une série d'inversions :</p>
+<p>Le tri à bulles est très aimé des étudiants (et <a href="https://www.youtube.com/watch?v=1nnj7r1wCD4&amp;t=431s">d'un ancien président états-unien</a>) mais inefficace. Son procédé est similaire au tri par sélection dans le sens où au bout de la $i$ème itération les $i$ plus grandes valeurs du tableau sont à leur place. C'est <a href="../algorithme-s%C3%A9lection/#d%C3%A9finition-in-place">un tri in place</a>. Pour obtenir cela il va procéder par une série d'inversions :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">bulles_naif</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span>
     <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">_</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">:</span>  <span class="token comment"># boucle principale</span>
         <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">[</span><span class="token punctuation">:</span>  <span class="token comment"># boucle intérieure</span>
@@ -1583,6 +1583,132 @@ $$
 </div>
 </details>     
 </div>
+<p>Pour terminer, voyons ce que donne cet algorithme pour des tableaux d'entiers positifs quelconques.</p>
+<div id="algorithme-tri-dijkstra"></div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>En utilisant l'algorithme <code class="language-">tri_k_dijkstra(T: []int, k: int)</code>, écrivez l'algorithme <code class="language-">tri_dijkstra(T: []int)</code> qui trie un tableau $T$ de $n$ entiers positifs.</p>
+<p>Donnez ses complexités temporelle et en mémoire.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Les valeurs de $T$ sont dans $\{0, \dots, \max(T)\}$ : il suffit de calculer $\max(T)$ puis de trier le tableau avec $k = \max(T) + 1$.</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">tri_dijkstra</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">M</span></span> <span class="token operator">←</span> <span class="token number">0</span>
+    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">x</span> <span class="token mot-boucle keyword">de</span></span> <span class="token variable parameter">T</span><span class="token punctuation">:</span>
+        <span class="token keyword">si</span> <span class="token variable parameter">x</span> <span class="token operator">></span> <span class="token variable parameter">M</span><span class="token punctuation">:</span>
+            <span class="token variable parameter">M</span> <span class="token operator">←</span> <span class="token variable parameter">x</span>
+
+    tri_k_dijkstra<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">M</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span></code></pre>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 bloc-code border-[#4c4f69] bg-[#e6e9ef]">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>code python</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">tri_dijkstra</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    M <span class="token operator">=</span> <span class="token number">0</span>
+    <span class="token keyword">for</span> x <span class="token keyword">in</span> T<span class="token punctuation">:</span>
+        <span class="token keyword">if</span> x <span class="token operator">></span> M<span class="token punctuation">:</span>
+            M <span class="token operator">=</span> x
+
+    tri_k_dijkstra<span class="token punctuation">(</span>T<span class="token punctuation">,</span> M <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span></code></pre>
+</div>
+</details>     
+</div>
+<p><strong>Complexité temporelle.</strong> Le calcul de $\max(T)$ est en $\mathcal{O}(n)$. L'algorithme <code class="language-">tri_k_dijkstra</code> crée le tableau <code class="language-">début</code> en $\mathcal{O}(\max(T))$ puis fait $n$ itérations, chacune contenant une boucle <code class="language-">tant que</code> d'au plus $\lfloor (\max(T)+1)/2 \rfloor$ itérations en $\mathcal{O}(1)$. La complexité temporelle est donc en $\mathcal{O}(n + \max(T) + n \cdot \max(T)) = \mathcal{O}(n \cdot \max(1, \max(T)))$.</p>
+<p><strong>Complexité en mémoire.</strong> En plus du tableau $T$, qui est modifié directement, l'algorithme utilise un nombre constant de variables et le tableau <code class="language-">début</code> de taille $\max(T) + 2$ : la complexité en mémoire supplémentaire est en $\mathcal{O}(\max(T))$. L'algorithme n'est donc <a href="../algorithme-s%C3%A9lection/#d%C3%A9finition-in-place">in place</a> que si $\max(T)$ est borné par une constante.</p>
+</div>
+</details>     
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>L'algorithme <code class="language-">tri_dijkstra</code> contredit-il le fait que <a href="../../complexit%C3%A9-probl%C3%A8me/#complexit%C3%A9-probl%C3%A8me">la complexité du problème du tri est en $\Theta(n\ln(n))$</a> ?</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Non. La complexité de <code class="language-">tri_dijkstra</code> dépend de $\max(T)$, qui n'est pas borné : il peut être aussi grand que l'on veut. Pour un tableau de taille $n$, il peut par exemple valoir $2^n$ et la complexité est alors en $\mathcal{O}(n \cdot 2^n)$, bien plus que $n\ln(n)$ et même que $n^2$, la complexité <a href="../algorithme-s%C3%A9lection/#complexit%C3%A9s-s%C3%A9lection">du tri par sélection</a>.</p>
+</div>
+</details>     
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Quand est-il intéressant d'utiliser l'algorithme <code class="language-">tri_dijkstra</code> ?</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Lorsque $\max(T)$ est petit :</p>
+<ul>
+<li>en temps, la complexité $\mathcal{O}(n \cdot \max(T))$ est meilleure que $\mathcal{O}(n\ln(n))$ dès que $\max(T)$ est négligeable devant $\ln(n)$, et elle est linéaire si $\max(T)$ est une constante,</li>
+<li>en mémoire, le tableau <code class="language-">début</code> de taille $\max(T) + 2$ reste petit.</li>
+</ul>
+<p>Attention, $\max(T)$ ne dépend pas du nombre de valeurs différentes du tableau mais de sa plus grande valeur : le tableau <code class="language-">[0, 1000000]</code> ne contient que deux valeurs mais nécessite un tableau <code class="language-">début</code> d'un million de cases et jusqu'à un demi-million d'itérations de la boucle <code class="language-">tant que</code> pour une seule lecture.</p>
+</div>
+</details>     
+</div>
+<p>En pratique, on utilise souvent une variante de l'algorithme <code class="language-">tri_dijkstra</code> : plutôt que de déplacer les zones des différentes valeurs au fur et à mesure de la lecture, on répartit les éléments du tableau dans des paquets selon leur valeur (ou leur clé), puis on concatène les paquets dans l'ordre. C'est le <a href="https://fr.wikipedia.org/wiki/Tri_par_paquets">tri par paquets (<em>bucket sort</em>)</a>.</p>
 
 
 </article>
