@@ -80,6 +80,11 @@ details p {
   @apply mb-0;
 }
 
+/* un exercice est toujours séparé de ce qui le précède (notamment du corrigé de l'exercice précédent) */
+.prose .exercice {
+  margin-top: 1.25em;
+}
+
 /* icônes du shortcode details : ne dépendent que du details parent direct (gère les details imbriqués) */
 details:not([open]) > summary > .details-open,
 details[open] > summary > .details-closed {

@@ -28,6 +28,14 @@ Commençons par définir le problème :
 
 {% endnote %}
 
+Souvent les algorithme de tri vont modifier le tableau en entrée. La sortie est donc aussi l'entrée. Ce genre de tris sont appelés _tri in place_ :
+
+<div id="définition-in-place"></div>
+
+{% definition %}
+Un algorithme est dit  **_in place_** s'il modifie ses entrées. Habituellement ils ne rendent rien.
+{% enddefinition %}
+
 ## Reconnaissance
 
 Commençons par travailler sur un problème connexe au problème du tri, celui de savoir si un tableau d'entiers est trié ou non. Le problème du tri présuppose en effet que l'on sache ce qu'est un tableau trié et, en creux, qu'on puisse vérifier (rapidement) qu'un tableau est trié ou non.

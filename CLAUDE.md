@@ -120,6 +120,13 @@ Other markdown-it-attrs classes:
 
 A custom Prism language `pseudocode` (in `config/pseudocode.js`) is registered for algorithm pseudocode with French keywords (`algorithme`, `si/sinon`, `tant que`, `pour`, etc.). Use it with a ```` ```pseudocode ```` fenced block.
 
+The pseudocode syntax is defined by the course itself in `src/cours/algorithmie/1-algorithme/pseudo-code/` (`briques-de-base/index.md` for the base syntax, `abus.md` for allowed shorthands, `algorithmes-fonctions.md` for algorithms and functions). Read it before writing pseudocode and stick to it. In particular:
+
+- variables: `ref x int`, or `ref x ← 0` with initialization; multiple assignment `a, b ← b, a` is allowed;
+- arrays only, no tuples or other structures: type `[]int`; creation `[n]int` (cells are `∅` and must be initialized, e.g. `T[:] ← 0`); literals `[0, 0, 0]` or ranges `[a .. b[`; slices `T[i:j]`; length `T.longueur`;
+- comparisons `==`, `≠`, `<`, `>`, `≤`, `≥`; logic `et`, `ou`, `non`;
+- loops: `pour chaque x de T:`, `pour chaque i de [a .. b[:`, `tant que …:`; signatures `algorithme nom(T: []int, x: int) → bool:` with `rendre`.
+
 ### Table of contents
 
 `src/_includes/toc.njk` (included at the end of `post.njk`) builds a floating "Sommaire" client-side from the article's `h2`/`h3` headings, ignoring headings inside `<details>`, and adds an `id` to headings that lack one. It is fixed top-left, closed by default, and toggled by its button; the active section is highlighted on scroll. It also moves the header's scroll-to-top/bottom arrow buttons to the right of the "Sommaire" button. Pages with fewer than two headings get no TOC, and the arrows stay in the header. Styles are under `#toc` in `src/assets/stylesheets/main.css`.
@@ -135,6 +142,8 @@ f = 2 \cdot \text{inv}(T) + (n - 1 - p)
 $$
 </div>
 ```
+
+When introducing a notation (defining a quantity), use `:=` written `\coloneqq`, not `=`: `$r \coloneqq |c_{01} - c_{10}|$`. Keep `=` for equalities that are stated or proved.
 
 The `eleventy-plugin-mathjax` import in `config/markdown/index.js` is commented out and unused.
 

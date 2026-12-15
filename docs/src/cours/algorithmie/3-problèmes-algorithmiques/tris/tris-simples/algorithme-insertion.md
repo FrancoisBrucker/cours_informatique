@@ -43,7 +43,7 @@ algorithme insertion(T: []int) :
             j ← j - 1
 ```
 
-L'algorithme `insertion`{.language-}, comme l'algorithme `sélection`{.language-}, **modifie** le tableau passé en paramètre.
+L'algorithme `insertion`{.language-}, comme l'algorithme `sélection`{.language-}, **modifie** le tableau passé en paramètre : c'est [un tri in place](../../#définition-in-place).
 
 Pour garantir que `T[j - 1]`{.language-} soit toujours valide (il faut que $j-1 \geq 0$), on place en tête de la condition `(T[j] < T[j - 1])`{.language-} de la ligne 5 [la sentinelle](https://en.wikipedia.org/wiki/Sentinel_value) `(j > 0)`{.language-}. Les deux conditions étant liées par un `ET`{.language-}, le pseudo-code (comme python et la plupart des langages de programmation) n'évaluera la seconde condition **que si la première est vérifiée** (un `ET`{.language-} ne peut être vrai que si les deux conditions sont vraies. Si la première condition est fausse, il est impossible que le `ET`{.language-} soit vrai il est donc inutile de vérifier la seconde condition).
 

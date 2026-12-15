@@ -40,7 +40,7 @@ def sélection(T):
 
 {% endcode %}
 
-L'algorithme `sélection`{.language-} **modifie** le tableau passé en paramètre.
+L'algorithme `sélection`{.language-} **modifie** le tableau passé en paramètre : c'est [un tri in place](../../#définition-in-place).
 
 <span id="définition-in-place"></span>
 

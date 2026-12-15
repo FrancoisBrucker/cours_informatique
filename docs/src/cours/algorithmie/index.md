@@ -67,6 +67,7 @@ Briques de base que toute personne créant ou codant des algorithmes devrait con
 [Problèmes algorithmiques](./3-problèmes-algorithmiques/)
 {% endaller %}
 
+
 ### <span id="partie-4"></span>Partie IV : Aléatoire en algorithmie
 
 {% aller %}
@@ -75,14 +76,21 @@ Briques de base que toute personne créant ou codant des algorithmes devrait con
 
 > TBD ajouter permutations ET MPCI 2025
 
+
+
 ### <span id="intermède-2"></span>Intermède II
 
 > Chaines de caractères ? On a en a déjà vu quelques uns <https://www.youtube.com/watch?v=sTVdTrb5Sno>
 > projet mélange
 
-> Partie V : structure de données linéaires. Matrices, tableaux de tableaux
-> pile file et listes chaînées
+### <span id="partie-5"></span>Partie V : Composition de types
 
+> Partie V : structure de données linéaires. Matrices, tableaux de tableaux
+
+### <span id="partie-6"></span>Partie VI : Structures de données
+
+> TBD définition
+> TBD pile file et listes chaînées
 
 ### <span id="intermède-3"></span>Intermède III
 
@@ -93,10 +101,16 @@ Briques de base que toute personne créant ou codant des algorithmes devrait con
 
 > - ajouter [suites additive](./projet-suite-additive/) comme projet sur les matrices et les listes de listes.
 
+### <span id="partie-7"></span>Partie VII : Listes et dictionnaires
+
 > Partie V : listes ensembles et dictionnaire
 > > TBD filtre de XXXX pour les bases de données
 > TBD IV structure de données :
 >   ne pas parler de complexité amortie. Juste faire calcul avec augmentation
+
+
+### <span id="partie-6"></span>Partie VIII : Complexité amortie
+
 
 > Partie VI : complexité amortie
 > - complexité amortie
@@ -104,13 +118,12 @@ Briques de base que toute personne créant ou codant des algorithmes devrait con
 > - liste ajout et suppression
 > - KMP avec analyse amortie (dire hypothèse de la complexité en moyenne de l'algorithme fait partie II pas réaliste pour des mots d'une langue humaine (mots pas équiprobables !). Plein de mots commencent pareil. Donc on doit trouver un algo linéaire au max)
 
-> TBD intermède 3
+### <span id="intermède-4"></span>Intermède IV
+
 > > 
 > Intermède III : problèmes classiques (mais dur)
 > - médiane en temps linéaire
 > - col de matrices
-> - union-find
-> - plus petit ancêtre commun en O(1) <https://www.youtube.com/watch?v=IePrsH3gU_A>
 > - algorithme permutation heap
 
 
@@ -119,6 +132,8 @@ Briques de base que toute personne créant ou codant des algorithmes devrait con
 
 > Partie VI : structures arborées
 > TBD : huffman
+> - union-find
+> - plus petit ancêtre commun en O(1) <https://www.youtube.com/watch?v=IePrsH3gU_A>
 
 > Partie VIII : Structure des problèmes algorithmique
 > TBD en chantier : les parties I et II migrent vers les liens ci-dessus

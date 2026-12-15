@@ -10,6 +10,18 @@ eleventyComputed:
 ---
 
 
+> TBD rappel 0/1. Cet algorithme est la **_partition de Hoare_**, proposée par Tony Hoare en 1961. on y sépare le tableau entre les valeurs plus petites et plus grandes qu'un pivot, ce qui revient à trier un tableau de 0 et de 1 en remplaçant chaque valeur par le résultat de sa comparaison au pivot.
+>
+> {% lien %}
+> [Partition de Hoare](https://en.wikipedia.org/wiki/Quicksort#Hoare_partition_scheme)
+> partition de Lomuto
+> <https://www.geeksforgeeks.org/dsa/hoares-vs-lomuto-partition-scheme-quicksort/>
+> [lomuto](../tris-simples/projet/#partitionnement-lomuto)
+> [hoare](../tris-simples/projet/#partitionnement-hoare)
+> {% endlien %}
+
+
+
 Le tri rapide est un algorithme qui a été très utilisé par le passé. On le montre encore maintenant car c'est un exemple [d'algorithme diviser pour régner](../algorithme-fusion/) et, surtout, le calcul de ses complexités est très intéressant.
 
 Le principe est ici de séparer le tableau en entrée `T`{.language-} en 2 tableaux `T1`{.language-} et `T2`{.language-} et une valeur nommée `pivot`{.language-} de telle sorte que :

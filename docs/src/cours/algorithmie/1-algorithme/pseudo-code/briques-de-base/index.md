@@ -146,12 +146,12 @@ Les opérations correspondent au second moyen de créer des objets. Par exemple 
   - arithmétique : addition (`x + y`{.language-}), soustraction (`x - y`{.language-}), multiplication (`x * y`{.language-}), division (`x / y`{.language-})
   - opérations usuelles comme prendre la valeur entière, la valeur absolue, ...
   - la division entière de deux nombres (`//`{.language-}) et le modulo (`mod`{.language-} ou `%`{.language-}) qui correspond au reste de la division entière
-  - logique : égalité (avec le signe `==`{.language-}), plus petit que (`<`{.language-}), plus grand que (`>`{.language-}), plus petit ou égal (`≤`{.language-}), plus grand ou égal (`≥`{.language-})
+  - logique : égalité (avec le signe `==`{.language-}), différence (avec le signe `≠`{.language-}), plus petit que (`<`{.language-}), plus grand que (`>`{.language-}), plus petit ou égal (`≤`{.language-}), plus grand ou égal (`≥`{.language-})
   - comparaisons : maximum (`max(x, y)`{.language-}), minimum (`min(x, y)`{.language-})
 - pour les caractères :
-  - logique : égalité (avec le signe `==`{.language-})
+  - logique : égalité (avec le signe `==`{.language-}), différence (avec le signe `≠`{.language-})
 - pour les chaînes de caractères :
-  - logique : égalité (avec le signe `==`{.language-}), plus petit que (`<`{.language-}), plus grand que (`>`{.language-}), plus petit ou égal (`≤`{.language-}), plus grand ou égal (`≥`{.language-}) en utilisant l'[ordre du dictionnaire](https://fr.wikipedia.org/wiki/Ordre_lexicographique)
+  - logique : égalité (avec le signe `==`{.language-}), différence (avec le signe `≠`{.language-}), plus petit que (`<`{.language-}), plus grand que (`>`{.language-}), plus petit ou égal (`≤`{.language-}), plus grand ou égal (`≥`{.language-}) en utilisant l'[ordre du dictionnaire](https://fr.wikipedia.org/wiki/Ordre_lexicographique)
   - opération de concaténation (avec l'opérateur `+`{.language-}) : `"comment vas-tu" + " yau d’poêle ?"`{.language-} vaut la chaîne de caractères `"comment vas-tu yau d’poêle ?"`{.language-}
 - opérations sur les bits et les booléens :
   - "négation logique" (non, `NON`{.language-}, `NOT`{.language-} ou encore $\neg$),

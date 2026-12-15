@@ -30,7 +30,7 @@ La prochaine méthode de tri, par insertion, va nécessiter d'utiliser une nouve
 ## On s'entraîne
 
 {% aller %}
-[Projet : algorithmes de tri simple](./projet)
+[Projet : algorithmes de tris simples](./projet)
 {% endaller %}
 
 {% aller %}
