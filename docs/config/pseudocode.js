@@ -1,7 +1,7 @@
 // Langage Prism « pseudocode » pour la coloration du pseudo-code (mots-clés en français).
 
 // expressions de type : int, []int, {}Sommet, Liste<T>, ∅, (int, int), (int) → int
-const TYPE_SIMPLE = String.raw`(?:\[\]|\{\})*(?:∅|[\p{L}_][\p{L}\p{N}_]*(?:<[^<>\n]*>)?)`;
+const TYPE_SIMPLE = String.raw`(?:\[\]|\{\})*(?:∅|[\p{L}_][\p{L}\p{N}_]*'*(?:<[^<>\n]*>)?)`;
 const TUPLE = String.raw`(?:\[\]|\{\})*\((?:[^()\n]|\([^()\n]*\))*\)`;
 const TYPE = String.raw`(?:${TUPLE}(?:[ \t]*→[ \t]*(?:${TUPLE}|${TYPE_SIMPLE}))?|${TYPE_SIMPLE})`;
 const typeInside = {
@@ -21,7 +21,7 @@ const grammaire = {
   },
   // définition de variables : ref a type, ref a, b, c []type
   'definition': {
-    pattern: RegExp(String.raw`\bref[ \t]+[\p{L}_][\p{L}\p{N}_']*(?:[ \t]*,[ \t]*[\p{L}_][\p{L}\p{N}_']*)*(?:[ \t]+${TYPE})?`, "u"),
+    pattern: RegExp(String.raw`\bref[ \t]+[\p{L}_][\p{L}\p{N}_]*'*(?:[ \t]*,[ \t]*[\p{L}_][\p{L}\p{N}_]*'*)*(?:[ \t]+${TYPE})?`, "u"),
     greedy: true,
     inside: {
       'ref': {
@@ -51,7 +51,7 @@ const grammaire = {
   // définition : algorithme nom(p1: type1, p2: []type2) → type:
   //              méthode (self: Liste<T>) nom(p: (int) → int) → (int, int):
   'signature': {
-    pattern: RegExp(String.raw`(^|\s)(?:algorithme|fonction|programme|méthode)[ \t]+(?:\([^()]*\)[ \t]*)?[\p{L}_][\p{L}\p{N}_'-]*[ \t]*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)(?:[ \t]*→[ \t]*${TYPE})?`, "u"),
+    pattern: RegExp(String.raw`(^|\s)(?:algorithme|fonction|programme|méthode)[ \t]+(?:\([^()]*\)[ \t]*)?[\p{L}_][\p{L}\p{N}_-]*'*[ \t]*\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)(?:[ \t]*→[ \t]*${TYPE})?`, "u"),
     lookbehind: true,
     greedy: true,
     inside: {
@@ -64,9 +64,9 @@ const grammaire = {
         alias: 'class-name',
         inside: typeInside
       },
-      'function': /[\p{L}_][\p{L}\p{N}_'-]*(?=[ \t]*\()/u,
+      'function': /[\p{L}_][\p{L}\p{N}_-]*'*(?=[ \t]*\()/u,
       'parameter': {
-        pattern: /[\p{L}_][\p{L}\p{N}_']*(?=\s*[:,)])/u,
+        pattern: /[\p{L}_][\p{L}\p{N}_]*'*(?=\s*[:,)])/u,
         alias: 'variable'
       },
       'operator': /→/,
@@ -75,7 +75,7 @@ const grammaire = {
   },
   // type tableau ou ensemble hors signature : []int, [][]bool, {}T
   'type': {
-    pattern: /(?:\[\]|\{\})+[\p{L}_][\p{L}\p{N}_]*/u,
+    pattern: /(?:\[\]|\{\})+[\p{L}_][\p{L}\p{N}_]*'*/u,
     alias: 'class-name'
   },
   'class-name': {
@@ -96,14 +96,14 @@ export default grammaire;
 
 // Coloration des variables déclarées dans un bloc pseudocode :
 // paramètres de la signature, `ref x type`, `x: type` en début de ligne, `pour (chaque) x de`.
-const IDENT = /[\p{L}_][\p{L}\p{N}_']*/gu;
+const IDENT = /[\p{L}_][\p{L}\p{N}_]*'*/gu;
 const RESERVES = new Set(["algorithme", "fonction", "programme", "méthode", "structure", "attributs", "méthodes",
   "ref", "type", "si", "sinon", "pour", "chaque", "de", "rendre", "répéter", "tant", "que", "et", "ou", "ET", "OU", "affiche", "donne",
   "self", "break", "continue", "tout", "toute", "un", "une", "else", "Else", "Vrai", "Faux", "Type", "entier", "chiffre", "booléen", "bit", "réel", "caractère", "chaîne"]);
 const BOUCLE = /\bpour[ \t]+(?:chaque|tout|toute)[ \t]+(\((?:[^()\n]|\([^()\n]*\))*\)|[^():\n]+?)[ \t]+de\b/gu;
-const DEFINITION = /\bref[ \t]+([\p{L}_][\p{L}\p{N}_']*(?:[ \t]*,[ \t]*[\p{L}_][\p{L}\p{N}_']*)*)/gu;
+const DEFINITION = /\bref[ \t]+([\p{L}_][\p{L}\p{N}_]*'*(?:[ \t]*,[ \t]*[\p{L}_][\p{L}\p{N}_]*'*)*)/gu;
 const DECLARATIONS = [
-  /(?:^|[(,])[ \t]*([\p{L}_][\p{L}\p{N}_']*)[ \t]*:(?!=)/gmu,            // paramètres, x: type
+  /(?:^|[(,])[ \t]*([\p{L}_][\p{L}\p{N}_]*'*)[ \t]*:(?!=)/gmu,            // paramètres, x: type
 ];
 
 function variablesDéclarées(code) {

@@ -52,62 +52,10 @@ Quelques algorithmes simples (mais loin d'être simplistes) pour trier un tablea
 [Tris simples](./tris-simples/)
 {% endaller %}
 
-## <span id="tris-optimaux"></span>Algorithmes de tris optimaux
+## <span id="tris-optimaux"></span>Algorithmes de tri optimaux
 
-## Cycle sort
-
-<https://en.wikipedia.org/wiki/Cycle_sort>
-
-> TBD opti en nb d'écriture <https://www.youtube.com/watch?v=jTN7vLqzigc>
-
-### Tri fusion
-
-Le tri fusion utilise une technique de création d'algorithme classique nommée _diviser pour régner_ et nous utiliserons le très utile _master theorem_ pour en calculer la complexité.
+Quelques algorithmes optimaux de tris :
 
 {% aller %}
-[Algorithme du tri fusion](./algorithme-fusion)
-{% endaller %}
-
-### Tri de python
-
-
-<!-- TBD
-
- projet tri optimaux : tri par monotonie, voir comment on peut l'améliorer en in place  et finir sur tim sort 
-
- Tri par patience
-On distribue les cartes en piles décroissantes, chaque carte allant sur la pile la plus à gauche possible (glouton). Le théorème qui suit est joli : le nombre de piles est égal à la longueur de la plus longue sous-suite croissante. On obtient ainsi un algorithme en O(n log n) pour la LIS, et ce tri fait le lien avec la partie II.
-
--->
-
-[L'algorithme timsort](https://en.wikipedia.org/wiki/Timsort) est l'algorithme utilisé par python pour trier des listes :
-
-```python
-T = [1, 3, 2, 6, 4, 5]
-T.sort()
-
-print(T)
-```
-
-Ce tri modifie directement la liste (la méthode `sort`{.language-} ne rend rien) mais n'est pas **in place** au sens strict puisqu'il peut utiliser jusqu'à $n/2$ cases mémoire supplémentaires. C'est un mix entre le tri fusion et le tri par insertion. C'est un tri très efficace puisque :
-
-{% note "**Complexités du timsort**" %}
-Pour un tableau de taille $n$, [l'algorithme timsort](https://en.wikipedia.org/wiki/Timsort) a :
-
-- une complexité de $\mathcal{O}(n\ln(n))$
-- une complexité min de $\mathcal{O}(n)$ pour les tableaux (_presque_) triés
-- une complexité en moyenne de $\mathcal{O}(n\ln(n))$
-
-{% endnote %}
-
-{% info %}
-Ne perdez donc pas de temps à recoder un algorithme de tri : utilisez celui de python !
-{% endinfo %}
-
-## Cas du tri rapide
-
-Le tri rapide est, malgré sa simplicité apparente, le plus difficile à implémenter proprement et pour en calculer la complexité. Il vous apprendra à avoir une intuition de la complexité d'un algorithme.
-
-{% aller %}
-[Algorithme du tri rapide](./algorithme-rapide)
+[Tris optimaux](./tris-optimaux/)
 {% endaller %}

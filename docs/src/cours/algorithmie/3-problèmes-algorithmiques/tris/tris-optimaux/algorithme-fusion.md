@@ -19,12 +19,14 @@ Un algorithme de la forme **_diviser pour régner_** fonctionne en deux parties 
 Comme il s'utilise lui-même pour résoudre les sous-problèmes, sa forme générale est :
 
 ```pseudocode
-algorithme résolution(données):
-    À partir de données créer k données_partielles_i (1 ≤ i ≤ k)
-    pour chaque i  de [1 .. k]:
-        solution_i ← résolution(données_partielles_i)
 
-    solution ← combiner(solution_1, ..., solution_k)
+fonction création_données_sous_problèmes(données: T) → []T                    # dépend de l'algorithme
+fonction combiner_solutions_sous_problèmes(données_sous_problèmes: []T') → T'  # dépend de l'algorithme
+
+algorithme diviser_pour_régner(données: T) → T':
+    ref données_sous_problèmes ← création_données_sous_problèmes(données)
+    ref solutions_sous_problèmes ← [diviser_pour_régner(d) pour chaque d de données_sous_problèmes]
+    ref solution ← combiner(solutions_sous_problèmes)
 
     rendre solution
 ```
