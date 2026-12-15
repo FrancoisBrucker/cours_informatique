@@ -1154,6 +1154,10 @@ article .fichier {
   text-decoration-thickness: 1px;
 }
 
+article .exercice {
+  margin-top: 1.25em;
+}
+
 article pre:has(+ .bloc-code) {
   margin-bottom: 0;
   border-bottom: 0;
@@ -1684,6 +1688,12 @@ table.no-border tr {
 
 details p {
   margin-bottom: 0px;
+}
+
+/* un exercice est toujours séparé de ce qui le précède (notamment du corrigé de l'exercice précédent) */
+
+.prose .exercice {
+  margin-top: 1.25em;
 }
 
 /* icônes du shortcode details : ne dépendent que du details parent direct (gère les details imbriqués) */
