@@ -9,17 +9,15 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-<!-- 
-> TBD refaire en :
->
-> - utilisant numpy pour les indices
-> - faire des fonctions qui génèrent des tableaux
->
- -->
-
-On code des tris et on vérifie que nos algorithmes fonctionnent.
+On code des tris, on vérifie que nos algorithmes fonctionnent puis on mesure expérimentalement leurs complexités.
 
 ## Mise en place
+
+On va utiliser les méthodes d'écriture de code déjà vues. Pour une piqûre de rappel :
+
+{% prerequis %}
+[Écrire du code](/cours/coder-et-développer/apprendre-programmation/coder-projets/écrire-code/)
+{% endprerequis %}
 
 ### Structures
 
@@ -73,141 +71,197 @@ def test_sélection_décroissant():
 
 {% endattention %}
 
-### Complexités min et max
+## Mesure de complexité
 
-Nous allons (enfin plutôt, vous allez) afficher les complexités temporelles des différents algorithmes de tri que vous avez codés.
+On va procéder exactement comme pour le projet exponentiation :
 
-Pour faire cela, on utilisera ce que nous avons fait pendant [le projet exponentiation](../../exponentiation/implémentation-code/). Donc :
+{% prerequis %}
 
-{% aller %}
+- [Mesures de complexités](../../../../2-complexités/complexité-code/)
+- [Projet exponentiation](../../../exponentiation/implémentation-code/)
 
-Relisez [le projet exponentiation](../../exponentiation/implémentation-code/) pour pouvoir rapidement trouver les informations nécessaires pour résoudre les questions suivantes.
+{% endprerequis %}
 
-{% endaller %}
-
-Maintenant que vous êtes prêts, on peut commencer :
-
-{% faire %}
-Créez un fichier `mesure.py`{.fichier} et codez-y une fonction `donne_pas(K, N_min, N_max)`{.language-} qui rend une liste de `K`{.language-} entiers régulièrement espacés allant de `N_min`{.language-} à `N_max`{.language-} (comme le fait `np.linspace`{.language-} dans [la partie sur la mesure du temps](../../../2-complexités/complexité-code/#fichier-mesure-temps)). Vous n'oublierez pas ses tests.
-{% endfaire %}
-
-Pour étudier les complexités de ces deux tris, on va créer un fichier à part :
+### Fichiers de mesure
 
 {% faire %}
-Créez un fichier `main_tris_basiques.py`{.fichier}.
+
+1. Ajoutez au projet le fichier `mesure_temps.py`{.fichier} que vous avez utilisé dans le [projet exponentiation](../../../exponentiation/implémentation-code/).
+2. Ajoutez-lui la fonction `affiche_complexité_3(N, c_min, c_moy, c_max)`{.language-} qui affiche les 3 courbes de complexité sur un même graphique (c'est la fonction `affiche_complexité`{.language-} de [la partie sur la représentation graphique](../../../../2-complexités/complexité-code/#representation-graphique)).
+
 {% endfaire %}
 
-#### Tri par sélection
+Les complexités des tris dépendent de la taille du tableau à trier mais aussi de l'ordre de ses éléments. On aura besoin de trois types de tableaux :
 
 {% exercice %}
-Créez dans le fichier `mesure.py`{.fichier} une fonction `temps_sélection(T: []int) -> float`{.language-} qui, à partir d'un tableau $T$ en entrée, rend le temps mis pour exécuter cet algorithme avec le tableau donné.
+Créez un fichier `tableaux.py`{.fichier} contenant les trois fonctions suivantes, chacune rendant un tableau contenant les $n$ premiers entiers :
+
+- `tableau_croissant(n)`{.language-} : les entiers sont rangés par ordre croissant
+- `tableau_décroissant(n)`{.language-} : les entiers sont rangés par ordre décroissant
+- `tableau_aléatoire(n)`{.language-} : les entiers sont placés à des positions aléatoires
+
+Vous n'oublierez pas leurs tests dans le fichier `test_tableaux.py`{.fichier}.
+{% endexercice %}
+{% info %}
+Vous pourrez utiliser les techniques de [création de listes classiques](/cours/coder-et-développer/apprendre-programmation/concepts/conteneurs/listes/#listes-classiques) pour créer ces listes et la fonction [`random.shuffle`{.language-}](https://docs.python.org/fr/3/library/random.html#random.shuffle) pour les mélanger.
+{% endinfo %}
+
+### Des algorithmes qui modifient leurs paramètres
+
+Pour mesurer le temps mis par un algorithme, on utilise la fonction `calcul`{.language-} du fichier `mesure_temps.py`{.fichier}. Elle exécute l'algorithme `rep`{.language-} fois **avec les mêmes paramètres** et rend le temps minimum.
+
+{% exercice %}
+Pourquoi le code suivant ne mesure-t-il pas la complexité maximale du tri par insertion ?
+
+```python
+def calcule_max_insertion(n):
+    return calcul(insertion, (tableau_décroissant(n),), rep=5)
+```
 
 {% endexercice %}
 {% details "solution" %}
 
+La première exécution de `insertion`{.language-} trie le tableau passé en paramètre. Les 4 exécutions suivantes trient donc un tableau trié par ordre croissant, c'est-à-dire la complexité minimale. Comme la fonction `calcul`{.language-} rend le minimum des temps mesurés, on mesure la complexité minimale de l'algorithme et non sa complexité maximale.
+
+{% enddetails %}
+
+Pour que chaque exécution trie le même tableau, on mesure une fonction qui trie une **copie** du tableau :
+
 ```python
-import time
+def insertion_copie(T):
+    insertion(list(T))
+```
 
-def temps_sélection(T):
-    t1 = time.perf_counter()
-    sélection(T)
-    t2 = time.perf_counter()
+{% info %}
+La copie d'un tableau de taille $n$ est de complexité $\mathcal{O}(n)$, ce qui ne change pas les complexités des tris qui sont toutes au moins linéaires.
+{% endinfo %}
 
-    delta = t2 - t1
+### Tri par sélection
 
-    return delta
+{% faire %}
+Créez un fichier `main_sélection.py`{.fichier} qui contiendra le code de mesure du tri par sélection.
+{% endfaire %}
+
+Le tri par sélection effectue le même nombre d'opérations pour tous les tableaux de même taille : ses complexités minimale, maximale et en moyenne sont égales. Une seule mesure suffit donc :
+
+{% exercice %}
+Dans le fichier `main_sélection.py`{.fichier}, créez la fonction `calcule_max_sélection(n)`{.language-} qui rend le temps mis pour trier le tableau `tableau_croissant(n)`{.language-} avec le tri par sélection.
+{% endexercice %}
+{% details "solution" %}
+
+```python
+def sélection_copie(T):
+    sélection(list(T))
+
+
+def calcule_max_sélection(n):
+    return calcul(sélection_copie, (tableau_croissant(n),), rep=5)
 ```
 
 {% enddetails %}
 
-Puis on va adapter ce que l'on a fait pour l'exponentiation. Comme le tri par sélection prend le même nombre d'opérations pour trier tous les tableaux de même taille, cela va être facile.
+{% faire %}
+Dans le fichier `main_sélection.py`{.fichier}, déterminez la taille `N_max`{.language-} du tableau à trier pour que le tri par sélection prenne 0.1 seconde.
+{% endfaire %}
+{% info %}
+Je trouve `N_max = 4096`{.language-} sur mon ordinateur.
+{% endinfo %}
 
 {% faire %}
-Vérifiez qu'il faut environ 1 seconde pour trier un tableau de taille $N = 8000$ avec le tri par sélection.
+Dans le fichier `main_sélection.py`{.fichier}, procédez comme dans le cours pour mesurer la complexité du tri par sélection (faites 10 mesures) et affichez sa courbe de complexité.
 {% endfaire %}
 
-Puis on procède aux mesures :
+La complexité du tri par sélection est en $\Theta(n^2)$. Vérifiez-le :
 
 {% faire %}
-Ajoutez au programme du fichier `main_tris_basiques.py`{.fichier} deux nouvelles listes :
+Vérifiez que le rapport entre le temps mesuré et le carré de la taille du tableau reste à peu près constant.
+{% endfaire %}
+{% info %}
+Je trouve un rapport qui varie entre 7 et 10 sur mon ordinateur.
+{% endinfo %}
 
-- la liste `taille_tableau`{.language-} qui est le retour de la fonction `donne_pas(20, 1, N)`{.language-} (avec $N=8000$)
-- la liste `mesures_temps_sélection`{.language-} telle que `mesures_temps_sélection[i]`{.language-} corresponde au temps mis pour exécuter le tri sélection avec le tableau `list(range(taille_tableau[i]))`{.language-}
-  {% endfaire %}
-
-Affichez le tableau `mesures_temps_sélection`{.language-} et vérifiez que le temps augmente bien lorsque la taille augmente. Précisons un peu cette augmentation :
+### Tri par insertion
 
 {% faire %}
-Vérifiez que le rapport `mesures_temps_sélection[i] / (taille_tableau[i]) ** 2`{.language-} reste à peu près constant.
+Créez un fichier `main_insertion.py`{.fichier} qui contiendra le code de mesure du tri par insertion.
 {% endfaire %}
 
-#### Tri par insertion
+Le tri par insertion n'effectue pas le même nombre d'opérations pour tous les tableaux de même taille :
+
+- les tableaux triés par ordre croissant donnent la complexité minimale, en $\Theta(n)$
+- les tableaux triés par ordre décroissant donnent la complexité maximale, en $\Theta(n^2)$
+- la complexité en moyenne est en $\Theta(n^2)$
 
 {% exercice %}
-Créez dans le fichier `mesure.py`{.fichier} une fonction `temps_insertion(T: []int) -> float`{.language-} qui, à partir d'un tableau $T$ en entrée, rend le temps mis pour exécuter cet algorithme avec le tableau donné.
+Dans le fichier `main_insertion.py`{.fichier}, créez les fonctions :
 
+- `calcule_min_insertion(n)`{.language-}
+- `calcule_max_insertion(n)`{.language-}
+- `calcule_moyenne_insertion(n, rep=10)`{.language-}
+
+qui rendent respectivement les temps minimum, maximum et moyen du tri par insertion pour un tableau de taille $n$.
 {% endexercice %}
+{% details "solution" %}
 
-Le tri par insertion ne prend pas le même nombre d'opérations quel que soit le tableau :
+```python
+def insertion_copie(T):
+    insertion(list(T))
 
-- les tableaux triés par ordre croissant prendront de l'ordre de $\mathcal{O}(n)$ opérations où $n$ est la taille du tableau
-- les tableaux triés par ordre décroissant prendront de l'ordre de $\mathcal{O}(n^2)$ opérations où $n$ est la taille du tableau
 
-Vérifiez-le expérimentalement :
+def calcule_min_insertion(n):
+    return calcul(insertion_copie, (tableau_croissant(n),), rep=5)
+
+
+def calcule_max_insertion(n):
+    return calcul(insertion_copie, (tableau_décroissant(n),), rep=5)
+
+
+def calcule_moyenne_insertion(n, rep=10):
+    t = 0
+    for _ in range(rep):
+        t += calcul(insertion_copie, (tableau_aléatoire(n),), rep=5)
+    return t / rep
+```
+
+{% enddetails %}
 
 {% faire %}
-Ajoutez au programme du fichier `main_tris_basiques.py`{.fichier} deux nouvelles listes :
+Dans le fichier `main_insertion.py`{.fichier} :
 
-- la liste `taille_tableau`{.language-} qui est le retour de la fonction `donne_pas(20, 1, N)`{.language-} (avec $N=8000$)
-- la liste `mesures_temps_insertion_croissant`{.language-} telle que `mesures_temps_insertion_croissant[i]`{.language-} corresponde au temps mis pour exécuter le tri insertion avec le tableau `list(range(taille_tableau[i]))`{.language-}
-- la liste `mesures_temps_insertion_décroissant`{.language-} telle que `mesures_temps_insertion_décroissant[i]`{.language-} corresponde au temps mis pour exécuter le tri insertion avec le tableau `list(range(taille_tableau[i] - 1, -1, -1))`{.language-}
-  {% endfaire %}
+1. déterminez la taille `N_max`{.language-} du tableau à trier pour que la complexité maximale du tri par insertion prenne 0.1 seconde
+2. procédez comme dans le cours pour mesurer les complexités minimale, maximale et en moyenne du tri par insertion (faites 10 mesures)
+3. affichez les 3 courbes de complexité sur un même graphique
 
-Affichez les tableaux `mesures_temps_insertion_croissant`{.language-} et `mesures_temps_insertion_décroissant`{.language-}. Le premier doit augmenter moins vite que le second :
+{% endfaire %}
+{% info %}
+Les mesures de la complexité en moyenne prennent du temps (de l'ordre de la minute chez moi). Si vous voulez accélérer le processus, diminuez le nombre de répétitions ou le nombre d'essais pour la moyenne.
+{% endinfo %}
+
+La complexité minimale est tellement plus petite que les deux autres que sa courbe semble plate :
+
+{% faire %}
+Affichez la courbe de complexité minimale seule.
+{% endfaire %}
+
+Vérifions enfin les complexités théoriques :
 
 {% faire %}
 Vérifiez que :
 
-- le rapport `mesures_temps_insertion_croissant[i] / (taille_tableau[i])`{.language-} reste à peu près constant
-- le rapport `mesures_temps_insertion_décroissant[i] / (taille_tableau[i] ** 2)`{.language-} reste à peu près constant
-  {% endfaire %}
+- le rapport entre la complexité minimale mesurée et la taille du tableau reste à peu près constant
+- le rapport entre la complexité maximale mesurée et le carré de la taille du tableau reste à peu près constant
+- le rapport entre la complexité maximale mesurée et la complexité en moyenne mesurée reste à peu près constant
 
-### Complexité en moyenne
-
-Pour connaître l'espérance de la complexité, il faut calculer la complexité en moyenne de l'algorithme. Pour cela il faut pouvoir créer un tableau aléatoire et calculer le temps mis pour le trier. Pour éviter tout cas particulier, on fait des moyennes de mesures.
-
-{% exercice %}
-Créez dans le fichier `mesure.py`{.fichier} la fonction `tableau_aléatoire(n)`{.language-} qui rend un tableau de taille $n$ contenant les $n$ premiers entiers placés à des positions aléatoires.
-{% endexercice %}
-{% info %}
-Vous pourrez utiliser les techniques de [création de listes classiques](/cours/coder-et-développer/apprendre-programmation/concepts/conteneurs/listes/#listes-classiques) pour créer ces listes.
-{% endinfo %}
-
-Nous allons utiliser cette fonction pour mesurer le temps moyen du tri insertion :
-{% faire %}
-Ajoutez au programme du fichier `main_tris_basiques.py`{.fichier} la liste `mesures_temps_insertion_moyen`{.language-} telle que `mesures_temps_insertion_moyen[i]`{.language-} corresponde au temps mis pour exécuter le tri insertion avec le tableau `tableau_aléatoire(taille_tableau[i])`{.language-}.
 {% endfaire %}
 
-Le temps moyen du tri insertion doit être comparable au temps maximum. Vérifiez-le :
-
-{% faire %}
-Vérifiez que le rapport `mesures_temps_insertion_décroissant[i] / mesures_temps_insertion_moyen[i]`{.language-} reste à peu près constant
-{% endfaire %}
-
-### Graphiques
-
-Nous allons faire comme pour [le projet exponentiation](../../exponentiation/implémentation-code/) et afficher nos mesures de temps. Si vous n'aviez pas fait la partie graphique de ce projet, commencez par relire [la partie consacrée à la représentation graphique](../../../2-complexités/complexité-code/#representation-graphique) et [le projet de mesure des complexités](../../../2-complexités/projet-complexité-code/) pour installer matplotlib.
-
 {% exercice %}
-En utilisant le code du projet exponentiation, affichez sur un même graphique (l'abscisse est le tableau `taille_tableau`{.language-}) :
-
-- le tableau `mesures_temps_insertion_croissant`{.language-}
-- le tableau `mesures_temps_insertion_décroissant`{.language-}
-- le tableau `mesures_temps_insertion_moyen`{.language-}
-
+Je trouve un rapport entre complexité maximale et complexité en moyenne d'environ $2$. Pourquoi ?
 {% endexercice %}
+{% details "solution" %}
 
-L'allure des 3 courbes est-elle conforme aux résultats théoriques de complexité ?
+Pour un tableau trié par ordre décroissant, l'élément $T[i]$ remonte de $i$ cases. Pour un tableau aléatoire, [il remonte en moyenne de $\frac{i}{2}$ cases](../algorithme-insertion/#complexités-insertion) : la boucle `tant que`{.language-} effectue en moyenne deux fois moins d'itérations.
+
+{% enddetails %}
 
 ## Tri à bulles
 
@@ -218,52 +272,20 @@ Implémentez [le tri à bulles optimisé](https://fr.wikipedia.org/wiki/Tri_%C3%
 
 ### Complexités du tri à bulles
 
-{% exercice %}
-Créez dans le fichier `mesure.py`{.fichier} une fonction `temps_bulles(T: []int) -> float`{.language-} qui, à partir d'un tableau $T$ en entrée, rend le temps mis pour exécuter cet algorithme avec le tableau donné.
+Les complexités maximale (pour les tableaux triés par ordre décroissant) et en moyenne du tri à bulles optimisé sont en $\Theta(n^2)$ où $n$ est la taille du tableau et la complexité minimale (pour les tableaux triés par ordre croissant) est en $\Theta(n)$. Vérifiez-le expérimentalement :
 
+{% exercice %}
+En procédant comme pour le tri par insertion, affichez dans un fichier `main_bulles.py`{.fichier} les courbes des complexités minimale, maximale et en moyenne du tri à bulles et vérifiez les complexités théoriques.
 {% endexercice %}
-{% info %}
-Pour ne pas refaire la même chose que pour le calcul de la complexité en moyenne du tri par `insertion`{.language-}, vous pourrez utiliser le fait que l'on peut passer une fonction en paramètre d'une autre !
-
-Vous pourrez ainsi utiliser l'exemple ci-dessous qui crée une fonction de mesure de temps générique :
-
-```python
-import random
-import time
-
-def temps_tri(fonction_tri, T):
-    d = time.perf_counter()
-    fonction_tri(T)
-    f = time.perf_counter()
-
-    return f - d
-
-
-def temps_insertion(T):
-    return temps_tri(insertion, T)  # en supposant qu'une fonction insertion existe
-
-
-def temps_sélection(T):
-    return temps_tri(sélection, T)  # en supposant qu'une fonction sélection existe
-
-
-def temps_bulles(T):
-    return temps_tri(bulles, T)  # en supposant qu'une fonction bulles existe
-```
-
-{% endinfo %}
-
-Les complexités maximale (pour les tableaux triés par ordre décroissant) et moyenne du tri à bulles optimisé sont de $\mathcal{O}(n^2)$ opérations où $n$ est la taille du tableau et la complexité minimale (pour les tableaux triés par ordre croissant) de $\mathcal{O}(n)$ opérations. Vérifiez-le expérimentalement :
 
 {% exercice %}
-
-Dans un fichier `main_bulles.py`{.fichier}, affichez le graphique des complexités minimale, maximale et moyenne pour le tri à bulles.
-
+Comparez les complexités en moyenne du tri par insertion et du tri à bulles. Lequel de ces deux tris utiliseriez-vous ?
 {% endexercice %}
 
 ## Visualisation
 
 Cette partie va vous montrer comment un tri se trie. Chaque tri est différent et vous allez le _voir_.
+
 {% faire %}
 Copiez le code suivant dans un fichier `main_visu.py`{.fichier} :
 

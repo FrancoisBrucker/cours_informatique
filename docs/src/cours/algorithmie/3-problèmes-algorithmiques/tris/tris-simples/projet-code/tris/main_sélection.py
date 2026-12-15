@@ -1,41 +1,32 @@
-import time
-import matplotlib.pyplot as plt
+import numpy as np
 
+from mesure_temps import calcul, calcul_n_max, affiche_complexité
+from tableaux import tableau_croissant
 from tris import sélection
-from mesure import temps_sélection
 
 
-def tableau_max_sélection(n):
-    return list(range(n))
+def sélection_copie(T):
+    sélection(list(T))
 
 
-def temps_max_sélection(d):
-    n = 1
-    T = tableau_max_sélection(n)
-    delta = temps_sélection(T)
-
-    while delta < d:
-        n = 2 * n
-        T = tableau_max_sélection(n)
-        delta = temps_sélection(T)
-
-    return n
+def calcule_max_sélection(n):
+    return calcul(sélection_copie, (tableau_croissant(n),), rep=5)
 
 
-d = 1
-n = temps_max_sélection(d)
-tailles = list(range(1, n, n // 20))
+N_min = 1
 
-print("n =", n, " pour d =", d, " seconde ; len(x) =", len(tailles))
+T_max = 10**8  # 0.1s
+N_max = calcul_n_max(calcule_max_sélection, N_min, T_max)
+print("Pour", T_max / 10**9, "seconde, N_max =", N_max)
 
-t1 = time.perf_counter()
-temps_max = [temps_sélection(tableau_max_sélection(i)) for i in tailles]
-t2 = time.perf_counter()
-print("temps total de calcul : ", t2 - t1, " secondes.")
+K = 10
+Ns = [int(n) for n in np.linspace(N_min, N_max, K)]
+print(Ns)
 
-fig, ax = plt.subplots(figsize=(20, 5))
-ax.set_title("complexité du tri par selection")
+c_max = []
+for n in Ns:
+    print("taille", n)
+    c_max.append(calcule_max_sélection(n))
+    print("     max :", c_max[-1], "; rapport :", c_max[-1] / n**2)
 
-ax.plot(tailles, temps_max)
-
-plt.show()
+affiche_complexité(Ns, c_max)

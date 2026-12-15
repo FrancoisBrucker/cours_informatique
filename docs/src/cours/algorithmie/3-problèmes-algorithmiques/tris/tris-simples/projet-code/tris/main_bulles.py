@@ -1,42 +1,45 @@
+import numpy as np
 
-import matplotlib.pyplot as plt
-import seaborn as sns
-sns.set_theme()
-
-from mesure import temps_générique_moyen, temps_générique
+from mesure_temps import calcul, calcul_n_max, affiche_complexité, affiche_complexité_3
+from tableaux import tableau_croissant, tableau_décroissant, tableau_aléatoire
 from tris import bulles
 
-MIN, MAX = 1, 2000
-PAS = 10
+def bulles_copie(T):
+    bulles(list(T))
 
-taille = []
-temps1 = []
-temps2 = []
-temps3 = []
+def calcule_min_bulles(n):
+    return calcul(bulles_copie, (tableau_croissant(n),), rep=5)
 
-for x in range(MIN, MAX, PAS):
-    taille.append(x)
+def calcule_max_bulles(n):
+    return calcul(bulles_copie, (tableau_décroissant(n),), rep=5)
 
-    tab = list(range(x))
-    temps1.append(temps_générique(bulles, tab))
+def calcule_moyenne_bulles(n, rep=10):
+    t = 0
+    for _ in range(rep):
+        t += calcul(bulles_copie, (tableau_aléatoire(n),), rep=5)
+    return t / rep
 
-    tab.reverse()
-    temps2.append(temps_générique(bulles, tab))
-    
-    temps3.append(temps_générique_moyen(bulles, tab))
+N_min = 1
 
-fig, ax = plt.subplots(figsize=(20, 5))
+T_max = 10**8  # 0.1s
+N_max = calcul_n_max(calcule_max_bulles, N_min, T_max)
+print("Pour", T_max / 10**9, "seconde, N_max =", N_max)
 
-ax.set_xlim(0, MAX)
+K = 10
+Ns = [int(n) for n in np.linspace(N_min, N_max, K)]
+print(Ns)
 
-ax.set_title("complexité du tri par bulles")
+c_min = []
+c_moy = []
+c_max = []
+for n in Ns:
+    print("taille", n)
+    c_min.append(calcule_min_bulles(n))
+    print("     min :", c_min[-1], "; rapport :", c_min[-1] / n)
+    c_max.append(calcule_max_bulles(n))
+    print("     max :", c_max[-1], "; rapport :", c_max[-1] / n**2)
+    c_moy.append(calcule_moyenne_bulles(n))
+    print("     moy :", c_moy[-1], "; max / moy :", c_max[-1] / c_moy[-1])
 
-
-ax.plot(taille, temps1, label="min")
-ax.plot(taille, temps2, label="max")
-ax.plot(taille, temps3, label="moy")
-
-ax.set_title("complexité du tri par insertion")
-ax.legend(loc='upper left', bbox_to_anchor=(1, 1))
-
-plt.show()
+affiche_complexité_3(Ns, c_min, c_moy, c_max)
+affiche_complexité(Ns, c_min)
