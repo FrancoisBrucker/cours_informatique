@@ -18,7 +18,7 @@ On en déduit l'algorithme en pseudo-code suivant :
 ```pseudocode
 algorithme sélection(T: []int):
     ref min_index int
-    pour chaque i de [0 .. T.longueur[:  # boucle principale
+    pour chaque i de [0 .. T.longueur - 1[:  # boucle principale
         min_index ← i
         pour chaque j de [i + 1 .. T.longueur[:  # boucle intérieure
             si T[j] < T[min_index]:
@@ -40,7 +40,7 @@ def sélection(T):
 
 {% endcode %}
 
-L'algorithme `sélection`{.language-} **modifie** le tableau passé en paramètre : c'est [un tri in place](../../#définition-in-place).
+L'algorithme `sélection`{.language-} **modifie** le tableau passé en paramètre : c'est un tri _in place_ :
 
 <span id="définition-in-place"></span>
 
@@ -68,9 +68,9 @@ Le principe de fonctionnement est clair :
 
 On a alors clairement l'invariant de boucle :
 
-> **Invariant de boucle :** À la fin de chaque étape $i$ de l'algorithme les $i$ plus petites valeurs du tableau sont triées aux $i$ premiers indices du tableau.
+> **Invariant de boucle :** À la fin de chaque étape $i$ de l'algorithme les $i+1$ plus petites valeurs du tableau sont triées aux $i+1$ premiers indices du tableau.
 
-Qui permet de prouver qu'à la fin de la boucle principale, le tableau est trié.
+Qui permet de prouver qu'à la fin de la boucle principale, le tableau est trié : après la dernière étape ($i = n-2$ avec $n$ la taille du tableau), les $n-1$ plus petites valeurs sont triées aux $n-1$ premiers indices, la dernière case contient donc la plus grande valeur.
 
 ## <span id="complexités-sélection"></span> Complexités
 

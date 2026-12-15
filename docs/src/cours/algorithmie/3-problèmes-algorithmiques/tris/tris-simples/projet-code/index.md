@@ -1,6 +1,6 @@
 ---
 layout: layout/post.njk
-title: "Projet : tris simples"
+title: "Projet (code) : tris simples"
 
 eleventyComputed:
   eleventyNavigation:
@@ -9,7 +9,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-On code des tris, on vérifie que nos algorithmes fonctionnent puis on mesure expérimentalement leurs complexités.
+On étudie d'abord le tri par insertion : on vérifie qu'il fonctionne, on mesure expérimentalement ses complexités, en particulier sa complexité en moyenne, puis on le visualise. On compare ensuite sa visualisation à celle du tri par sélection, puis à celles d'autres tris simples.
 
 ## Mise en place
 
@@ -41,57 +41,59 @@ On va utiliser les méthodes d'écriture de code déjà vues. Pour une piqûre d
 
 {% endfaire %}
 
-## Tris basiques
+## Tri par insertion
 
-En reprenant le code du cours :
+### Code et tests
+
+On ne code pas le tri : on copie/colle le code python du cours. Il faut en revanche vérifier qu'il fonctionne.
 
 {% faire %}
-Implémentez :
-
-- l'algorithme du tri `sélection`{.language-} et ses tests
-- l'algorithme du tri `insertion`{.language-} et ses tests
-
+Recopiez dans le fichier `tris.py`{.fichier} le code python de [la version optimisée du tri par insertion](../algorithme-insertion/#optimisation) (fonction `insertion`{.language-}).
 {% endfaire %}
 
-Pour les tests des algorithmes de tri, vous pouvez par exemple utiliser 3 tableaux différents :
+{% exercice %}
+Écrivez dans le fichier `test_tris.py`{.fichier} les tests de la fonction `insertion`{.language-}.
+{% endexercice %}
+
+Pour tester un algorithme de tri, vous pouvez par exemple utiliser 3 tableaux différents :
 
 - le tableau des $3$ premiers entiers triés par ordre croissant
 - le tableau des $3$ premiers entiers triés par ordre décroissant
 - le tableau des $3$ premiers entiers mélangés (choisissez une permutation)
 
 {% attention %}
-Les deux fonctions [`sélection`{.language-}](../algorithme-sélection) et [`insertion`{.language-}](../algorithme-insertion) du cours sur les tris ne rendent rien. Elles **modifient** leurs paramètres. Pour tester de telles fonctions, il faut créer un objet dont on va tester s'il est bien modifié après être passé en paramètre de la fonction à tester. Le test suivant par exemple vérifie que la fonction `sélection`{.language-} trie bien un tableau trié par ordre décroissant :
+La fonction `insertion`{.language-} ne rend rien. Elle **modifie** son paramètre. Pour tester de telles fonctions, il faut créer un objet dont on va tester s'il est bien modifié après être passé en paramètre de la fonction à tester. Le test suivant par exemple vérifie que la fonction `insertion`{.language-} trie bien un tableau trié par ordre décroissant :
 
 ```python
-def test_sélection_décroissant():
+def test_insertion_décroissant():
     t = [3, 2, 1]
-    sélection(t)
+    insertion(t)
     assert t == [1, 2, 3]
 ```
 
 {% endattention %}
 
-## Mesure de complexité
+### Complexités
 
-On va procéder exactement comme pour le projet exponentiation :
+On va utiliser ce que l'on a fait lorsque l'on a appris à mesurer des complexités :
 
 {% prerequis %}
 
-- [Mesures de complexités](../../../../2-complexités/complexité-code/)
-- [Projet exponentiation](../../../exponentiation/implémentation-code/)
+[Mesures de complexités](/cours/algorithmie/2-complexités/complexité-code/)
 
 {% endprerequis %}
 
-### Fichiers de mesure
+On va procéder comme on l'a déjà fait avec [le projet exponentiation](/cours/algorithmie/3-problèmes-algorithmiques/exponentiation/implémentation-code/).
+
+#### Fichiers de mesure
 
 {% faire %}
 
-1. Ajoutez au projet le fichier `mesure_temps.py`{.fichier} que vous avez utilisé dans le [projet exponentiation](../../../exponentiation/implémentation-code/).
-2. Ajoutez-lui la fonction `affiche_complexité_3(N, c_min, c_moy, c_max)`{.language-} qui affiche les 3 courbes de complexité sur un même graphique (c'est la fonction `affiche_complexité`{.language-} de [la partie sur la représentation graphique](../../../../2-complexités/complexité-code/#representation-graphique)).
+Ajoutez au projet [le fichier `mesure_temps.py`{.fichier}](/cours/algorithmie/2-complexités/complexité-code/#fichier-mesure-temps). Sa fonction `affiche_complexité(N, c_min, c_moy, c_max)`{.language-} affiche les 3 courbes de complexité sur un même graphique.
 
 {% endfaire %}
 
-Les complexités des tris dépendent de la taille du tableau à trier mais aussi de l'ordre de ses éléments. On aura besoin de trois types de tableaux :
+La complexité du tri par insertion dépend de la taille du tableau à trier mais aussi de l'ordre de ses éléments. On aura besoin de trois types de tableaux :
 
 {% exercice %}
 Créez un fichier `tableaux.py`{.fichier} contenant les trois fonctions suivantes, chacune rendant un tableau contenant les $n$ premiers entiers :
@@ -106,7 +108,7 @@ Vous n'oublierez pas leurs tests dans le fichier `test_tableaux.py`{.fichier}.
 Vous pourrez utiliser les techniques de [création de listes classiques](/cours/coder-et-développer/apprendre-programmation/concepts/conteneurs/listes/#listes-classiques) pour créer ces listes et la fonction [`random.shuffle`{.language-}](https://docs.python.org/fr/3/library/random.html#random.shuffle) pour les mélanger.
 {% endinfo %}
 
-### Des algorithmes qui modifient leurs paramètres
+#### Des algorithmes qui modifient leurs paramètres
 
 Pour mesurer le temps mis par un algorithme, on utilise la fonction `calcul`{.language-} du fichier `mesure_temps.py`{.fichier}. Elle exécute l'algorithme `rep`{.language-} fois **avec les mêmes paramètres** et rend le temps minimum.
 
@@ -133,54 +135,10 @@ def insertion_copie(T):
 ```
 
 {% info %}
-La copie d'un tableau de taille $n$ est de complexité $\mathcal{O}(n)$, ce qui ne change pas les complexités des tris qui sont toutes au moins linéaires.
+La copie d'un tableau de taille $n$ est de complexité $\mathcal{O}(n)$, ce qui ne change pas les complexités du tri par insertion qui sont toutes au moins linéaires.
 {% endinfo %}
 
-### Tri par sélection
-
-{% faire %}
-Créez un fichier `main_sélection.py`{.fichier} qui contiendra le code de mesure du tri par sélection.
-{% endfaire %}
-
-Le tri par sélection effectue le même nombre d'opérations pour tous les tableaux de même taille : ses complexités minimale, maximale et en moyenne sont égales. Une seule mesure suffit donc :
-
-{% exercice %}
-Dans le fichier `main_sélection.py`{.fichier}, créez la fonction `calcule_max_sélection(n)`{.language-} qui rend le temps mis pour trier le tableau `tableau_croissant(n)`{.language-} avec le tri par sélection.
-{% endexercice %}
-{% details "solution" %}
-
-```python
-def sélection_copie(T):
-    sélection(list(T))
-
-
-def calcule_max_sélection(n):
-    return calcul(sélection_copie, (tableau_croissant(n),), rep=5)
-```
-
-{% enddetails %}
-
-{% faire %}
-Dans le fichier `main_sélection.py`{.fichier}, déterminez la taille `N_max`{.language-} du tableau à trier pour que le tri par sélection prenne 0.1 seconde.
-{% endfaire %}
-{% info %}
-Je trouve `N_max = 4096`{.language-} sur mon ordinateur.
-{% endinfo %}
-
-{% faire %}
-Dans le fichier `main_sélection.py`{.fichier}, procédez comme dans le cours pour mesurer la complexité du tri par sélection (faites 10 mesures) et affichez sa courbe de complexité.
-{% endfaire %}
-
-La complexité du tri par sélection est en $\Theta(n^2)$. Vérifiez-le :
-
-{% faire %}
-Vérifiez que le rapport entre le temps mesuré et le carré de la taille du tableau reste à peu près constant.
-{% endfaire %}
-{% info %}
-Je trouve un rapport qui varie entre 7 et 10 sur mon ordinateur.
-{% endinfo %}
-
-### Tri par insertion
+#### Mesures
 
 {% faire %}
 Créez un fichier `main_insertion.py`{.fichier} qui contiendra le code de mesure du tri par insertion.
@@ -229,21 +187,12 @@ def calcule_moyenne_insertion(n, rep=10):
 Dans le fichier `main_insertion.py`{.fichier} :
 
 1. déterminez la taille `N_max`{.language-} du tableau à trier pour que la complexité maximale du tri par insertion prenne 0.1 seconde
-2. procédez comme dans le cours pour mesurer les complexités minimale, maximale et en moyenne du tri par insertion (faites 10 mesures)
+2. procédez comme dans le cours pour mesurer les complexités minimale, maximale et en moyenne du tri par insertion (faites 6 mesures, c'est-à-dire `K = 6`{.language-})
 3. affichez les 3 courbes de complexité sur un même graphique
 
 {% endfaire %}
-{% info %}
-Les mesures de la complexité en moyenne prennent du temps (de l'ordre de la minute chez moi). Si vous voulez accélérer le processus, diminuez le nombre de répétitions ou le nombre d'essais pour la moyenne.
-{% endinfo %}
 
-La complexité minimale est tellement plus petite que les deux autres que sa courbe semble plate :
-
-{% faire %}
-Affichez la courbe de complexité minimale seule.
-{% endfaire %}
-
-Vérifions enfin les complexités théoriques :
+La complexité minimale est tellement plus petite que les deux autres que sa courbe semble plate. Vérifions les complexités théoriques :
 
 {% faire %}
 Vérifiez que :
@@ -263,28 +212,9 @@ Pour un tableau trié par ordre décroissant, l'élément $T[i]$ remonte de $i$ 
 
 {% enddetails %}
 
-## Tri à bulles
+### Visualisation
 
-{% exercice %}
-Implémentez [le tri à bulles optimisé](https://fr.wikipedia.org/wiki/Tri_%C3%A0_bulles) dans le fichier `tris.py`{.fichier} (nommez l'algorithme `bulles`) et ses tests dans le fichier `test_tris.py`{.fichier}.
-
-{% endexercice %}
-
-### Complexités du tri à bulles
-
-Les complexités maximale (pour les tableaux triés par ordre décroissant) et en moyenne du tri à bulles optimisé sont en $\Theta(n^2)$ où $n$ est la taille du tableau et la complexité minimale (pour les tableaux triés par ordre croissant) est en $\Theta(n)$. Vérifiez-le expérimentalement :
-
-{% exercice %}
-En procédant comme pour le tri par insertion, affichez dans un fichier `main_bulles.py`{.fichier} les courbes des complexités minimale, maximale et en moyenne du tri à bulles et vérifiez les complexités théoriques.
-{% endexercice %}
-
-{% exercice %}
-Comparez les complexités en moyenne du tri par insertion et du tri à bulles. Lequel de ces deux tris utiliseriez-vous ?
-{% endexercice %}
-
-## Visualisation
-
-Cette partie va vous montrer comment un tri se trie. Chaque tri est différent et vous allez le _voir_.
+Voyons maintenant comment le tri par insertion trie un tableau.
 
 {% faire %}
 Copiez le code suivant dans un fichier `main_visu.py`{.fichier} :
@@ -323,19 +253,57 @@ random.shuffle(tab)
 print(tab)
 
 ax.plot(tab, 'ro')
-insertion_visu(tab)
+insertion_visu(list(tab))  # on trie une copie pour garder tab
 
 print(tab)
 ```
 
 {% endfaire %}
 
-Le code précédent modifie l'algorithme `insertion`{.language-} pour qu'il affiche dans un graphique le tableau après chaque modification.
+Le code précédent modifie [la version optimisée de l'algorithme `insertion`{.language-}](../algorithme-insertion/#optimisation), qui décale les éléments au lieu de les échanger, pour qu'il affiche dans un graphique le tableau après chaque modification.
 
 {% faire %}
-
-1. Exécutez le code précédent, et comprenez pourquoi il fonctionne.
-2. Ajoutez une modification du tri par `sélection`{.language-} pour le voir trier le même tableau et voir les différences entre les deux algorithmes.
-3. Ajoutez une modification du tri par `bulles`{.language-} pour le voir trier le même tableau et voir les différences entre les trois algorithmes.
-
+Exécutez le code précédent, et comprenez pourquoi il fonctionne.
 {% endfaire %}
+
+## Tri par sélection
+
+On se propose maintenant d'ajouter un autre tri à la visualisation pour voir comment il trie.
+
+{% faire %}
+Dans le fichier `main_visu.py`{.fichier}, ajoutez une fonction `sélection_visu`{.language-} : le code python [du tri par sélection](../algorithme-sélection/#algorithme-tri-sélection) modifié pour afficher le tableau après chaque modification. Utilisez-la pour voir le tri par sélection trier le même tableau que le tri par insertion.
+{% endfaire %}
+
+{% exercice %}
+Comparez les visualisations du tri par insertion et du tri par sélection. Quelle différence voyez-vous ?
+{% endexercice %}
+{% details "solution" %}
+
+Le tri par sélection place à chaque itération le plus petit élément restant à sa place définitive : le début du tableau se remplit avec les plus petites valeurs, dans l'ordre, [et n'est plus modifié ensuite](../algorithme-sélection/#preuve-sélection).
+
+Le tri par insertion insère à chaque itération l'élément suivant dans le début du tableau : ce début est toujours trié, [mais il contient les premiers éléments du tableau initial](../algorithme-insertion/#preuve-insertion) et pas les plus petits. Ses éléments seront encore décalés par les insertions suivantes.
+
+{% enddetails %}
+
+## Pour aller plus loin
+
+Ajoutons d'autres tris à la visualisation : chaque tri est différent et vous allez le _voir_.
+
+{% faire %}
+Dans le fichier `main_visu.py`{.fichier}, ajoutez de la même manière une fonction de visualisation pour chacun des tris suivants, en partant de leur code python :
+
+- [le tri à bulles optimisé](../projet/#algorithme-tr-bulles) : fonction `bulles_visu`{.language-}
+- [le tri par permutation](../projet/#tri-par-permutation) : fonction `tri_permutation_visu`{.language-}
+- [le tri du nain de jardin](../projet/#tri-du-nain-de-jardin) : fonction `tri_nain_de_jardin_visu`{.language-}
+
+Utilisez-les pour voir ces tris trier le même tableau que les tris par insertion et par sélection.
+{% endfaire %}
+
+{% exercice %}
+Comparez les visualisations du tri par insertion et du tri du nain de jardin. Qu'en concluez-vous ?
+{% endexercice %}
+{% details "solution" %}
+
+Les deux tris font remonter chaque élément vers le début du tableau jusqu'à sa place, de la même manière : [le tri du nain de jardin est un tri par insertion écrit avec une seule boucle](../projet/#tri-du-nain-de-jardin). Le tri par insertion décale les éléments plus grands puis place l'élément courant alors que le nain l'échange pas à pas avec son voisin, ce qui donne les mêmes tableaux une fois l'élément placé. Les pas en avant du nain ne modifient pas le tableau : ils n'apparaissent pas dans la visualisation.
+
+{% enddetails %}

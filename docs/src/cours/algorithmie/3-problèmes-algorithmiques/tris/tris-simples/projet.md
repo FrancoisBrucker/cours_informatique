@@ -1,7 +1,7 @@
 ---
 layout: layout/post.njk
 
-title: "Projet : Tris (simples)"
+title: "Projet : tris simples"
 
 eleventyComputed:
   eleventyNavigation:
@@ -18,7 +18,7 @@ Il existe une vaste gamme d'algorithmes de tri. Nous allons en voir quelques-uns
 [Le tri à bulles](https://fr.wikipedia.org/wiki/Tri_%C3%A0_bulles)
 {% endlien %}
 
-Le tri à bulles est très aimé des étudiants mais inefficace. Son procédé est similaire au tri par sélection dans le sens où au bout de la $i$ème itération les $i$ plus grandes valeurs du tableau sont à leur place. C'est [un tri in place](../../#définition-in-place). Pour obtenir cela il va procéder par une série d'inversions :
+Le tri à bulles est très aimé des étudiants (et [d'un ancien président états-unien](https://www.youtube.com/watch?v=1nnj7r1wCD4&t=431s)) mais inefficace. Son procédé est similaire au tri par sélection dans le sens où au bout de la $i$ème itération les $i$ plus grandes valeurs du tableau sont à leur place. C'est [un tri in place](../algorithme-sélection/#définition-in-place). Pour obtenir cela il va procéder par une série d'inversions :
 
 
 ```pseudocode
@@ -962,3 +962,68 @@ Lors d'une itération on lit `v = T[i₁]`{.language-} :
 Comme $h = \lceil k/2 \rceil$, on a $h - 1 \leq \lfloor k/2 \rfloor$ et $k - h = \lfloor k/2 \rfloor$ : chaque lecture entraîne au plus $\lfloor k/2 \rfloor$ échanges.
 
 {% enddetails %}
+
+Pour terminer, voyons ce que donne cet algorithme pour des tableaux d'entiers positifs quelconques.
+
+<div id="algorithme-tri-dijkstra"></div>
+
+{% exercice %}
+En utilisant l'algorithme `tri_k_dijkstra(T: []int, k: int)`{.language-}, écrivez l'algorithme `tri_dijkstra(T: []int)`{.language-} qui trie un tableau $T$ de $n$ entiers positifs.
+
+Donnez ses complexités temporelle et en mémoire.
+{% endexercice %}
+{% details "corrigé" %}
+
+Les valeurs de $T$ sont dans $\\{0, \dots, \max(T)\\}$ : il suffit de calculer $\max(T)$ puis de trier le tableau avec $k = \max(T) + 1$.
+
+```pseudocode
+algorithme tri_dijkstra(T: []int):
+    ref M ← 0
+    pour chaque x de T:
+        si x > M:
+            M ← x
+
+    tri_k_dijkstra(T, M + 1)
+```
+{% code "python" %}
+```python
+def tri_dijkstra(T):
+    M = 0
+    for x in T:
+        if x > M:
+            M = x
+
+    tri_k_dijkstra(T, M + 1)
+```
+{% endcode %}
+
+**Complexité temporelle.** Le calcul de $\max(T)$ est en $\mathcal{O}(n)$. L'algorithme `tri_k_dijkstra`{.language-} crée le tableau `début`{.language-} en $\mathcal{O}(\max(T))$ puis fait $n$ itérations, chacune contenant une boucle `tant que`{.language-} d'au plus $\lfloor (\max(T)+1)/2 \rfloor$ itérations en $\mathcal{O}(1)$. La complexité temporelle est donc en $\mathcal{O}(n + \max(T) + n \cdot \max(T)) = \mathcal{O}(n \cdot \max(1, \max(T)))$.
+
+**Complexité en mémoire.** En plus du tableau $T$, qui est modifié directement, l'algorithme utilise un nombre constant de variables et le tableau `début`{.language-} de taille $\max(T) + 2$ : la complexité en mémoire supplémentaire est en $\mathcal{O}(\max(T))$. L'algorithme n'est donc [in place](../algorithme-sélection/#définition-in-place) que si $\max(T)$ est borné par une constante.
+
+{% enddetails %}
+
+{% exercice %}
+L'algorithme `tri_dijkstra`{.language-} contredit-il le fait que [la complexité du problème du tri est en $\Theta(n\ln(n))$](../../complexité-problème/#complexité-problème) ?
+{% endexercice %}
+{% details "corrigé" %}
+
+Non. La complexité de `tri_dijkstra`{.language-} dépend de $\max(T)$, qui n'est pas borné : il peut être aussi grand que l'on veut. Pour un tableau de taille $n$, il peut par exemple valoir $2^n$ et la complexité est alors en $\mathcal{O}(n \cdot 2^n)$, bien plus que $n\ln(n)$ et même que $n^2$, la complexité [du tri par sélection](../algorithme-sélection/#complexités-sélection).
+
+{% enddetails %}
+
+{% exercice %}
+Quand est-il intéressant d'utiliser l'algorithme `tri_dijkstra`{.language-} ?
+{% endexercice %}
+{% details "corrigé" %}
+
+Lorsque $\max(T)$ est petit :
+
+- en temps, la complexité $\mathcal{O}(n \cdot \max(T))$ est meilleure que $\mathcal{O}(n\ln(n))$ dès que $\max(T)$ est négligeable devant $\ln(n)$, et elle est linéaire si $\max(T)$ est une constante,
+- en mémoire, le tableau `début`{.language-} de taille $\max(T) + 2$ reste petit.
+
+Attention, $\max(T)$ ne dépend pas du nombre de valeurs différentes du tableau mais de sa plus grande valeur : le tableau `[0, 1000000]`{.language-} ne contient que deux valeurs mais nécessite un tableau `début`{.language-} d'un million de cases et jusqu'à un demi-million d'itérations de la boucle `tant que`{.language-} pour une seule lecture.
+
+{% enddetails %}
+
+En pratique, on utilise souvent une variante de l'algorithme `tri_dijkstra`{.language-} : plutôt que de déplacer les zones des différentes valeurs au fur et à mesure de la lecture, on répartit les éléments du tableau dans des paquets selon leur valeur (ou leur clé), puis on concatène les paquets dans l'ordre. C'est le [tri par paquets (_bucket sort_)](https://fr.wikipedia.org/wiki/Tri_par_paquets).

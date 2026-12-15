@@ -76,8 +76,8 @@ algorithme tri(T: []int) → []int:
     pour chaque _ de [1 .. n!]:
         pour chaque i de [0 .. n[:
             T'[i] ← T[S[i]]
-            si est_trié(T'):
-                rendre T'
+        si est_trie(T'):
+            rendre T'
 
         successeur(S)
 ```
@@ -86,7 +86,7 @@ La complexité totale de l'algorithme `tri(T: []int) → []int`{.language-} vaut
 
 - la complexité de **tous** les appels à `successeur`{.language-} que l'on avait estimé à $\Theta(n!)$,
 - les créations du tableau `T'`{.language-} en $\Theta(n\cdot n!)$,
-- les tests avec `est_trié`{.language-} en $\Theta(n\cdot n!)$,
+- les tests avec `est_trie`{.language-} en $\Theta(n\cdot n!)$,
 
 On a donc une complexité totale en $\Theta(n\cdot n!)$. Ce n'est pas terrible mais au moins on a un algorithme qui résout notre problème et donne une borne max :
 

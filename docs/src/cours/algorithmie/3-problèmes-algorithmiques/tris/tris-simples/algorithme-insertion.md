@@ -43,7 +43,20 @@ algorithme insertion(T: []int) :
             j ← j - 1
 ```
 
-L'algorithme `insertion`{.language-}, comme l'algorithme `sélection`{.language-}, **modifie** le tableau passé en paramètre : c'est [un tri in place](../../#définition-in-place).
+{% code "python" %}
+
+```python
+def insertion(T):
+    for i in range(1, len(T)):
+        j = i
+        while (j > 0) and (T[j] < T[j - 1]):
+            T[j], T[j - 1] = T[j - 1], T[j]
+            j -= 1
+```
+
+{% endcode %}
+
+L'algorithme `insertion`{.language-}, comme l'algorithme `sélection`{.language-}, **modifie** le tableau passé en paramètre : c'est [un tri in place](../algorithme-sélection/#définition-in-place).
 
 Pour garantir que `T[j - 1]`{.language-} soit toujours valide (il faut que $j-1 \geq 0$), on place en tête de la condition `(T[j] < T[j - 1])`{.language-} de la ligne 5 [la sentinelle](https://en.wikipedia.org/wiki/Sentinel_value) `(j > 0)`{.language-}. Les deux conditions étant liées par un `ET`{.language-}, le pseudo-code (comme python et la plupart des langages de programmation) n'évaluera la seconde condition **que si la première est vérifiée** (un `ET`{.language-} ne peut être vrai que si les deux conditions sont vraies. Si la première condition est fausse, il est impossible que le `ET`{.language-} soit vrai il est donc inutile de vérifier la seconde condition).
 
@@ -143,7 +156,7 @@ La complexité min est différente de la complexité maximale. On va donc calcul
 
 On va prendre [le modèle aléatoire](../../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire) qu'on a déjà beaucoup utilisé pour nos calculs.
 
-Sous ce modèle, l'intuition (forgée par tous les exemples que l'on a déjà vu) nous murmure que si les valeurs du tableau sont au départ uniformément réparties on va remonter de la moitié des $i$ cases possibles à chaque itération puisque.
+Sous ce modèle, l'intuition (forgée par tous les exemples que l'on a déjà vus) nous murmure que si les valeurs du tableau sont au départ uniformément réparties on va remonter de la moitié des $i$ cases possibles à chaque itération puisque $T[i]$ a autant de chances d'être plus petit que plus grand que chacun des éléments de $T[:i]$.
 
 Montrons le précisément :
 
@@ -179,7 +192,7 @@ La probabilité de faire $k$ remontées est donc égale à la probabilité que $
 $$
 \begin{array}{lcl}
 \mathbb{E}[K_i] &=& \sum_{k=0}^{i}(k \cdot \frac{1}{i+1})\\
- &=& \frac{1}{i+1} \cdot \sum_{k=0}^{i}k\
+ &=& \frac{1}{i+1} \cdot \sum_{k=0}^{i}k\\
 &=& \frac{1}{i+1}\cdot \frac{(i+1)\cdot i}{2}\\
 &=& \frac{i}{2}\\
 \end{array}
@@ -188,7 +201,21 @@ $$
 {% enddetails %}
 
 
-On en conclut que le nombre moyen d'itérations dans la boucle `tant que`{.language-}  va croître de 0 à $\frac{n}{2}$ et on peut utiliser [la règle de croissance](../../../../2-complexités/complexité-algorithmes/#règle-croissance) pour considérer que la complexité moyenne du tri par insertion vaut $C_\text{moyenne}(n) = \mathbb{E}[K_n] \cdot n =  \frac{n^2}{2}$.
+Le nombre moyen d'itérations de la boucle `tant que`{.language-} croît donc de $0$ à $\frac{n-1}{2}$. Par linéarité de l'espérance, le nombre moyen total d'itérations de la boucle `tant que`{.language-} vaut :
+
+<div>
+$$
+\sum_{i=1}^{n-1}\mathbb{E}[K_i] = \sum_{i=1}^{n-1}\frac{i}{2} = \frac{n(n-1)}{4}
+$$
+</div>
+
+C'est la moitié des $\sum_{i=1}^{n-1}i = \frac{n(n-1)}{2}$ itérations du cas le pire, où $K_i = i$. En reprenant le calcul ligne à ligne, la complexité en moyenne du tri par insertion vaut alors :
+
+<div>
+$$
+C_\text{moyenne}(n) = \Theta(n) + \Theta\left(\frac{n(n-1)}{4}\right) = \Theta(n^2)
+$$
+</div>
 
 {% note "**Proposition**" %}
 La **complexité en moyenne** de l'algorithme `insertion`{.language-} est $\Theta(n^2)$ où $n$ est la taille du tableau passé en entrée.
@@ -205,7 +232,7 @@ On utilise le tri par insertion lorsque nos données seront presque toujours soi
 En algorithmie tout est toujours affaire de contexte, et même un algorithme mauvais dans le cas général peut se révéler très utile dans des cas spécifiques :
 
 {% retenir %}
-Choisissez toujours vos algorithmes selon la valeurs de ses paramètres.
+Choisissez toujours vos algorithmes selon la valeur de leurs paramètres.
 {% endretenir %}
 
 ## Optimisation
@@ -224,5 +251,20 @@ algorithme insertion(T: []int) :
             j ← j - 1
         T[j] ← courant
 ```
+
+{% code "python" %}
+
+```python
+def insertion(T):
+    for i in range(1, len(T)):
+        courant = T[i]
+        j = i
+        while (j > 0) and (courant < T[j - 1]):
+            T[j] = T[j - 1]
+            j -= 1
+        T[j] = courant
+```
+
+{% endcode %}
 
 Remarquez qu'elle ne fait pas d'échange à chaque fois. Elle se contente de faire de la place pour l'élément que l'on va insérer en décalant uniquement les valeurs du tableau. Une fois la place trouvée, il suffit de placer l'élément une fois. Finaud, non ?

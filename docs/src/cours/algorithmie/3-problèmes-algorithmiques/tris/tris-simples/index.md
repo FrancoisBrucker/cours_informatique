@@ -10,8 +10,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-
-Deux algorithmes simples pour trier un tableau.
+Quelques algorithmes simples (mais loin d'être simplistes) pour trier un tableau.
 
 ## Étude
 
@@ -30,9 +29,9 @@ La prochaine méthode de tri, par insertion, va nécessiter d'utiliser une nouve
 ## On s'entraîne
 
 {% aller %}
-[Projet : algorithmes de tris simples](./projet)
+[Projet : tris simples](./projet)
 {% endaller %}
 
 {% aller %}
-[Projet (code) : implémentations](./projet-code)
+[Projet (code) : tris simples](./projet-code)
 {% endaller %}

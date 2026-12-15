@@ -28,14 +28,6 @@ Commençons par définir le problème :
 
 {% endnote %}
 
-Souvent les algorithme de tri vont modifier le tableau en entrée. La sortie est donc aussi l'entrée. Ce genre de tris sont appelés _tri in place_ :
-
-<div id="définition-in-place"></div>
-
-{% definition %}
-Un algorithme est dit  **_in place_** s'il modifie ses entrées. Habituellement ils ne rendent rien.
-{% enddefinition %}
-
 ## Reconnaissance
 
 Commençons par travailler sur un problème connexe au problème du tri, celui de savoir si un tableau d'entiers est trié ou non. Le problème du tri présuppose en effet que l'on sache ce qu'est un tableau trié et, en creux, qu'on puisse vérifier (rapidement) qu'un tableau est trié ou non.
@@ -54,7 +46,7 @@ Pouvoir vérifier qu'une solution à un problème en est vraiment une est un poi
 
 ## <span id="tris-simples"></span>Algorithmes de tri simples
 
-Deux algorithmes simples pour trier un tableau.
+Quelques algorithmes simples (mais loin d'être simplistes) pour trier un tableau.
 
 {% aller %}
 [Tris simples](./tris-simples/)
@@ -118,12 +110,4 @@ Le tri rapide est, malgré sa simplicité apparente, le plus difficile à implé
 
 {% aller %}
 [Algorithme du tri rapide](./algorithme-rapide)
-{% endaller %}
-
-## Implémentations
-
-Projet de développement pour voir les tris se trier.
-
-{% aller %}
-[Projet implémentation des algorithmes de tri](./projet-tris)
 {% endaller %}

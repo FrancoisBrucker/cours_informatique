@@ -1,8 +1,6 @@
 import random
 
 import matplotlib.pyplot as plt
-import seaborn as sns
-sns.set_theme()
 
 
 def draw_tab(tab):
@@ -22,7 +20,7 @@ def insertion_visu(T):
             j -= 1
         T[j] = courant
         draw_tab(T)
-    draw_tab(tab)
+    draw_tab(T)
 
 
 def sélection_visu(T):
@@ -33,7 +31,8 @@ def sélection_visu(T):
                 min_index = j
         T[i], T[min_index] = T[min_index], T[i]
         draw_tab(T)
-    draw_tab(tab)
+    draw_tab(T)
+
 
 def bulles_visu(T):
     for i in range(len(T) - 1, 0, -1):
@@ -46,21 +45,44 @@ def bulles_visu(T):
                 draw_tab(T)
         if trié:
             return
-    draw_tab(tab)
+    draw_tab(T)
+
+
+def tri_permutation_visu(T):
+    for i in range(len(T)):
+        for j in range(len(T)):
+            if T[i] < T[j]:
+                T[i], T[j] = T[j], T[i]
+                draw_tab(T)
+    draw_tab(T)
+
+
+def tri_nain_de_jardin_visu(T):
+    p = 0
+    while p < len(T) - 1:
+        if T[p] > T[p + 1]:
+            T[p], T[p + 1] = T[p + 1], T[p]
+            draw_tab(T)
+            if p > 0:
+                p -= 1
+        else:
+            p += 1
+    draw_tab(T)
+
 
 fig, ax = plt.subplots(figsize=(20, 5))
 
 tab = list(range(30))
 random.shuffle(tab)
 
-print(tab)  
+print(tab)
 
 ax.plot(tab, 'ro')
 
 insertion_visu(list(tab))
 sélection_visu(list(tab))
 bulles_visu(list(tab))
-
-draw_tab(tab)
+tri_permutation_visu(list(tab))
+tri_nain_de_jardin_visu(list(tab))
 
 print(tab)
