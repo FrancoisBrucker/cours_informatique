@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Algorithme de tri fusion</title>
+
+    
+
+    <link href="https://prismjs.catppuccin.com/latte.css" rel="stylesheet">
+
+    <link href="/cours_informatique/assets/node_modules/prismjs/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet">
+    <script src="/cours_informatique/assets/node_modules/prismjs/plugins/line-numbers/prism-line-numbers.min.js"></script>
+    
+    <link href="/cours_informatique/assets/stylesheets/main.css" rel="stylesheet">
+
+  </head>
+  <body>
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [
+            [
+              '$', '$'
+            ],
+            [
+              '\\(', '\\)'
+            ]
+          ]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
+
+      function goTop() {
+        window.scrollTo({top: 0});
+      }
+      function goBottom() {
+        window.scrollTo({top: document.body.scrollHeight});
+      }
+    </script>
+    <script type="text/javascript" id="MathJax-script" src="/cours_informatique/assets/node_modules/mathjax/es5/tex-svg-full.js"></script>
+
+    <header class="border-b-2 border-gray-200 mb-4">
+      <div class="max-w-[1200px] mx-auto px-4 relative">
+        <div class="min-h-[50px] flex justify-between items-center">
+          <a class="mx-2 inline-flex items-center gap-1" href="/cours_informatique/"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path></svg>Home</a>
+        </div>
+
+        <div class="min-h-[50px] flex justify-center items-center absolute right-0 top-0">
+          <a class="mx-2 inline-flex items-center gap-1" href="/cours_informatique/recherche/" title="Rechercher dans le site"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"></path></svg>Recherche</a>
+          <button onclick="goTop()" id="myBtn" title="Go to top">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11.25l-3-3m0 0l-3 3m3-3v7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+
+          <button onclick="goBottom()" id="myBtn" title="Go to top">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l3 3m0 0l3-3m-3 3v-7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <main class="max-w-[1200px] mx-auto px-4">
+      
+<article data-pagefind-body="">
+
+  <h1>Algorithme de tri fusion</h1>
+  <div data-pagefind-ignore="">
+    
+
+    
+  </div>
+
+  
+  <div data-pagefind-ignore="">
+
+    
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-purple-500 bg-purple-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-purple-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z"></path>
+</svg>
+<div class="pl-8 mr-8">
+
+<a class="interne" href="/cours_informatique/cours/">Cours</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/">Algorithmie</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/">Complexité de problèmes algorithmiques</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/">Problème du tri</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/tris-optimaux/">Tris optimaux</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/tris-optimaux/algorithme-fusion/">Algorithme de tri fusion</a>
+
+</div>
+</div>
+
+
+    
+  </div>
+  
+
+  <p>Le <a href="https://fr.wikipedia.org/wiki/Tri_fusion">tri fusion</a> est un tri de complexité optimale : $\Theta(n\ln(n))$ opérations où $n$ est la taille de la liste en entrée. Il fonctionne selon le principe algorithmique <a href="https://fr.wikipedia.org/wiki/Diviser_pour_r%C3%A9gner_(informatique)">diviser pour régner</a> :</p>
+<p>Un algorithme de la forme <strong><em>diviser pour régner</em></strong> fonctionne en deux parties :</p>
+<ol>
+<li><strong>résoudre</strong> $k$ sous-problèmes du problème initial</li>
+<li><strong>combiner</strong> les $k$ solutions des sous-problèmes en une solution du problème initial</li>
+</ol>
+<p>Comme il s'utilise lui-même pour résoudre les sous-problèmes, sa forme générale est :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode">
+<span class="token signature"><span class="token builtin">fonction</span> <span class="token function">création_données_sous_problèmes</span><span class="token punctuation">(</span><span class="token parameter variable">données</span><span class="token punctuation">:</span> <span class="token type class-name">T</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]T</span></span>                    <span class="token comment"># dépend de l'algorithme</span>
+<span class="token signature"><span class="token builtin">fonction</span> <span class="token function">combiner_solutions_sous_problèmes</span><span class="token punctuation">(</span><span class="token parameter variable">données_sous_problèmes</span><span class="token punctuation">:</span> <span class="token type class-name">[]T'</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">T'</span></span>  <span class="token comment"># dépend de l'algorithme</span>
+
+<span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">diviser_pour_régner</span><span class="token punctuation">(</span><span class="token parameter variable">données</span><span class="token punctuation">:</span> <span class="token type class-name">T</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">T'</span></span><span class="token punctuation">:</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">données_sous_problèmes</span></span> <span class="token operator">←</span> création_données_sous_problèmes<span class="token punctuation">(</span><span class="token variable parameter">données</span><span class="token punctuation">)</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">solutions_sous_problèmes</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span>diviser_pour_régner<span class="token punctuation">(</span><span class="token variable parameter">d</span><span class="token punctuation">)</span> <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">d</span> <span class="token mot-boucle keyword">de</span></span> <span class="token variable parameter">données_sous_problèmes</span><span class="token punctuation">]</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">solution</span></span> <span class="token operator">←</span> combiner<span class="token punctuation">(</span><span class="token variable parameter">solutions_sous_problèmes</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">rendre</span> <span class="token variable parameter">solution</span></code></pre>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<p>L'intérêt de cette méthode est que si la complexité de la fonction <code class="language-">combiner</code> est faible, c'est à dire s'<strong>il est facile de créer une solution globale à partir de solutions partielles</strong>, la complexité de l'algorithme l'est également.</p>
+</div>
+</div>
+<h2 id="combiner">Combiner</h2>
+<p>Pour un tri, si on scinde le tableau en tableaux plus petits que l'on trie, le but de la fonction <code class="language-">combiner</code> est de créer un tableau trié à partir de tableaux <strong>triés</strong>.</p>
+<p>L'algorithme ci-après le fait de façon optimale, en $\mathcal{O}(\vert T_1 \vert + \vert T_2 \vert)$ :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"></span>
+<span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">combiner</span><span class="token punctuation">(</span><span class="token parameter variable">T₁</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">T₂</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span><span class="token punctuation">:</span></span>
+<span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">i₁</span></span> <span class="token operator">←</span> <span class="token number">0</span></span>
+<span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">i₂</span></span> <span class="token operator">←</span> <span class="token number">0</span></span>
+<span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">T</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">T₁</span><span class="token punctuation">.</span>longueur <span class="token operator">+</span> <span class="token variable parameter">T₂</span><span class="token punctuation">.</span>longueur<span class="token punctuation">]</span><span class="token builtin">int</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line">    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">[</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">        <span class="token keyword">si</span> <span class="token variable parameter">i₂</span> <span class="token operator">==</span> <span class="token variable parameter">T₂</span><span class="token punctuation">.</span>longueur<span class="token punctuation">:</span></span>
+<span class="highlight-line">            <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T₁</span><span class="token punctuation">[</span><span class="token variable parameter">i₁</span><span class="token punctuation">]</span></span>
+<span class="highlight-line">            <span class="token variable parameter">i₁</span> <span class="token operator">←</span> <span class="token variable parameter">i₁</span> <span class="token operator">+</span> <span class="token number">1</span></span>
+<span class="highlight-line">        <span class="token keyword">sinon si</span> <span class="token variable parameter">i₁</span> <span class="token operator">==</span> <span class="token variable parameter">T₁</span><span class="token punctuation">.</span>longueur<span class="token punctuation">:</span></span>
+<span class="highlight-line">            <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T₂</span><span class="token punctuation">[</span><span class="token variable parameter">i₂</span><span class="token punctuation">]</span></span>
+<span class="highlight-line">            <span class="token variable parameter">i₂</span> <span class="token operator">←</span> <span class="token variable parameter">i₂</span> <span class="token operator">+</span> <span class="token number">1</span></span>
+<span class="highlight-line">        <span class="token keyword">sinon si</span> <span class="token variable parameter">T₁</span><span class="token punctuation">[</span><span class="token variable parameter">i₁</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token variable parameter">T₂</span><span class="token punctuation">[</span><span class="token variable parameter">i₂</span><span class="token punctuation">]</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">            <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T₁</span><span class="token punctuation">[</span><span class="token variable parameter">i₁</span><span class="token punctuation">]</span></span>
+<span class="highlight-line">            <span class="token variable parameter">i₁</span> <span class="token operator">←</span> <span class="token variable parameter">i₁</span> <span class="token operator">+</span> <span class="token number">1</span></span>
+<span class="highlight-line">        <span class="token keyword">sinon</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">            <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T₂</span><span class="token punctuation">[</span><span class="token variable parameter">i₂</span><span class="token punctuation">]</span></span>
+<span class="highlight-line">            <span class="token variable parameter">i₂</span> <span class="token operator">←</span> <span class="token variable parameter">i₂</span> <span class="token operator">+</span> <span class="token number">1</span></span>
+<span class="highlight-line">    <span class="token keyword">rendre</span> <span class="token variable parameter">T</span></span></code></pre>
+<h3 id="fonctionnement"><span id="fonctionnement-colle"></span> Fonctionnement</h3>
+<p>On vérifie pour deux petits tableaux <strong>triés</strong>. Les indices <code class="language-">i₁</code> et <code class="language-">i₂</code> marquent les positions possibles du prochain élément à ajouter dans <code class="language-">T</code>. Par exemple pour <code class="language-">T₁=[1, 4, 7]</code> et <code class="language-">T₂=[0, 2, 3, 98]</code>. <code class="language-">T</code> vaudra :</p>
+<ol>
+<li><code class="language-">[0]</code> après la 1ère itération (<code class="language-">i₁=0</code> et <code class="language-">i₂=1</code>)</li>
+<li><code class="language-">[0, 1]</code> après la 2nde itération (<code class="language-">i₁=1</code> et <code class="language-">i₂=1</code>)</li>
+<li><code class="language-">[0, 1, 2]</code> après la 3ème itération (<code class="language-">i₁=1</code> et <code class="language-">i₂=2</code>)</li>
+<li><code class="language-">[0, 1, 2, 3]</code> après la 4ème itération (<code class="language-">i₁=1</code> et <code class="language-">i₂=3</code>)</li>
+<li><code class="language-">[0, 1, 2, 3, 4]</code> après la 5ème itération (<code class="language-">i₁=2</code> et <code class="language-">i₂=3</code>)</li>
+<li><code class="language-">[0, 1, 2, 3, 4, 7]</code> après la 6ème itération (<code class="language-">i₁=3</code> et <code class="language-">i₂=3</code>)</li>
+<li><code class="language-">[0, 1, 2, 3, 4, 7, 98]</code> après la 7ème itération (<code class="language-">i₁=3</code> et <code class="language-">i₂=4</code>)</li>
+</ol>
+<h3 id="preuve"><span id="preuve-colle"></span> Preuve</h3>
+<p>À chaque itération de la boucle, soit <code class="language-">i₁</code> soit <code class="language-">i₂</code> augmente. Au bout des <code class="language-">T.longueur</code> itérations on aura <code class="language-">i₁</code> = <code class="language-">T₁.longueur</code> et <code class="language-">i₂</code> = <code class="language-">T₂.longueur</code>. Les indices <code class="language-">i₁</code> et <code class="language-">i₂</code> marquant les positions possibles du prochain élément à ajouter dans <code class="language-">T</code>, l'invariant de boucle que l'on peut facilement prouver est :</p>
+<blockquote>
+<p><strong>INVARIANT :</strong> À la <strong>fin</strong> de chaque itération, <code class="language-">T[:i]</code> est trié et contient les <code class="language-">i₁</code> premiers éléments de <code class="language-">T₁</code> et les <code class="language-">i₂</code> premiers éléments de <code class="language-">T₂</code></p>
+</blockquote>
+<h3 id="complexites"><span id="complexités-colle"></span> Complexités</h3>
+<p>Allons un peu plus vite :</p>
+<ul>
+<li>on a une boucle <code class="language-">pour chaque</code> de <code class="language-">T₁.longueur + T₂.longueur</code> itérations</li>
+<li>chaque ligne de l'algorithme est en $\mathcal{O}(1)$</li>
+</ul>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Les complexités max et min de <code class="language-">combiner</code> sont en $\Theta(n_1 + n_2)$ avec $n_1$ et $n_2$ les tailles des tableaux <code class="language-">T₁</code> et <code class="language-">T₂</code> respectivement.</p>
+</div>
+</div>
+<p>Faites très attention aux conditions lors de votre implémentation. C'est très souvent source d'erreurs quand on va trop vite :</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Attention</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Montrer que l'algorithme combiner précédent <strong>n'est pas équivalent</strong> à celui-ci :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">combiner_faux</span><span class="token punctuation">(</span><span class="token parameter variable">T₁</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">T₂</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span><span class="token punctuation">:</span></span>
+<span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">i₁</span></span> <span class="token operator">←</span> <span class="token number">0</span></span>
+<span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">i₂</span></span> <span class="token operator">←</span> <span class="token number">0</span></span>
+<span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">T</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">T₁</span><span class="token punctuation">.</span>longueur <span class="token operator">+</span> <span class="token variable parameter">T₂</span><span class="token punctuation">.</span>longueur<span class="token punctuation">]</span><span class="token builtin">int</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line">    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">[</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">        <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">i₂</span> <span class="token operator">==</span> <span class="token variable parameter">T₂</span><span class="token punctuation">.</span>longueur<span class="token punctuation">)</span> <span class="token keyword">OU</span> <span class="token punctuation">(</span><span class="token variable parameter">T₁</span><span class="token punctuation">[</span><span class="token variable parameter">i₁</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token variable parameter">T₂</span><span class="token punctuation">[</span><span class="token variable parameter">i₂</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">            <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T₁</span><span class="token punctuation">[</span><span class="token variable parameter">i₁</span><span class="token punctuation">]</span></span>
+<span class="highlight-line">            <span class="token variable parameter">i₁</span> <span class="token operator">←</span> <span class="token variable parameter">i₁</span> <span class="token operator">+</span> <span class="token number">1</span></span>
+<span class="highlight-line">        <span class="token keyword">sinon</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">            <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T₂</span><span class="token punctuation">[</span><span class="token variable parameter">i₂</span><span class="token punctuation">]</span></span>
+<span class="highlight-line">            <span class="token variable parameter">i₂</span> <span class="token operator">←</span> <span class="token variable parameter">i₂</span> <span class="token operator">+</span> <span class="token number">1</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line">    <span class="token keyword">rendre</span> <span class="token variable parameter">T</span></span></code></pre>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Si <code class="language-">i₂ &lt; T₂.longueur</code> mais que <code class="language-">i₁ = T₁.longueur</code> l'algorithme va planter car il va tenter d'accéder à <code class="language-">T₁[i₁]</code> qui n'existe pas.</p>
+</div>
+</details>     
+</div>
+<h2 id="pseudo-code">Pseudo-code</h2>
+<p>Avec notre fonction <code class="language-">combiner(T₁, T₂)</code> le pseudo code de l'algorithme fusion est :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">fusion</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span><span class="token punctuation">:</span>
+    <span class="token keyword">si</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">&lt;</span> <span class="token number">2</span><span class="token punctuation">:</span>
+        <span class="token keyword">rendre</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token punctuation">]</span>  <span class="token comment"># une copie de T</span>
+    
+    <span class="token comment"># création des sous problèmes</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">milieu</span></span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">//</span> <span class="token number">2</span>         <span class="token comment"># division entière. Attention aux longueurs impaires</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">T₁</span><span class="token punctuation">,</span> <span class="token variable parameter">T₂</span></span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token variable parameter">milieu</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">milieu</span><span class="token punctuation">:</span><span class="token punctuation">]</span>  <span class="token comment"># les tableau ne seront pas de même longueur</span>
+
+    <span class="token comment"># combiner</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">T₁_trié</span><span class="token punctuation">,</span> <span class="token variable parameter">T₂_trié</span></span> <span class="token operator">←</span> fusion<span class="token punctuation">(</span><span class="token variable parameter">T₁</span><span class="token punctuation">)</span><span class="token punctuation">,</span> fusion<span class="token punctuation">(</span><span class="token variable parameter">T₂</span><span class="token punctuation">)</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">T_trié</span></span> <span class="token operator">←</span> combiner<span class="token punctuation">(</span><span class="token variable parameter">T₁_trié</span><span class="token punctuation">,</span> <span class="token variable parameter">T₂_trié</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">rendre</span> <span class="token variable parameter">T_trié</span>
+</code></pre>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 bloc-code border-[#4c4f69] bg-[#e6e9ef]">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>code python</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Les indices <code class="language-">₁</code> et <code class="language-">₂</code> n'étant pas autorisés dans les noms de variables python, on les remplace par <code class="language-">1</code> et <code class="language-">2</code> :</p>
+<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">combiner</span><span class="token punctuation">(</span>T1<span class="token punctuation">,</span> T2<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    i1 <span class="token operator">=</span> i2 <span class="token operator">=</span> <span class="token number">0</span>
+    T <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token boolean">None</span><span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token punctuation">(</span><span class="token builtin">len</span><span class="token punctuation">(</span>T1<span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T2<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token keyword">if</span> i2 <span class="token operator">==</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T2<span class="token punctuation">)</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> T1<span class="token punctuation">[</span>i1<span class="token punctuation">]</span>
+            i1 <span class="token operator">+=</span> <span class="token number">1</span>
+        <span class="token keyword">elif</span> i1 <span class="token operator">==</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T1<span class="token punctuation">)</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> T2<span class="token punctuation">[</span>i2<span class="token punctuation">]</span>
+            i2 <span class="token operator">+=</span> <span class="token number">1</span>
+        <span class="token keyword">elif</span> T1<span class="token punctuation">[</span>i1<span class="token punctuation">]</span> <span class="token operator">&lt;</span> T2<span class="token punctuation">[</span>i2<span class="token punctuation">]</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> T1<span class="token punctuation">[</span>i1<span class="token punctuation">]</span>
+            i1 <span class="token operator">+=</span> <span class="token number">1</span>
+        <span class="token keyword">else</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> T2<span class="token punctuation">[</span>i2<span class="token punctuation">]</span>
+            i2 <span class="token operator">+=</span> <span class="token number">1</span>
+    <span class="token keyword">return</span> T
+
+
+<span class="token keyword">def</span> <span class="token function">fusion</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">if</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span> <span class="token operator">&lt;</span> <span class="token number">2</span><span class="token punctuation">:</span>
+        <span class="token keyword">return</span> T<span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token punctuation">]</span>  <span class="token comment"># une copie de T</span>
+
+    <span class="token comment"># création des sous problèmes</span>
+    milieu <span class="token operator">=</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span>
+    T1<span class="token punctuation">,</span> T2 <span class="token operator">=</span> T<span class="token punctuation">[</span><span class="token punctuation">:</span>milieu<span class="token punctuation">]</span><span class="token punctuation">,</span> T<span class="token punctuation">[</span>milieu<span class="token punctuation">:</span><span class="token punctuation">]</span>
+
+    <span class="token comment"># combiner</span>
+    T1_trié<span class="token punctuation">,</span> T2_trié <span class="token operator">=</span> fusion<span class="token punctuation">(</span>T1<span class="token punctuation">)</span><span class="token punctuation">,</span> fusion<span class="token punctuation">(</span>T2<span class="token punctuation">)</span>
+    T_trié <span class="token operator">=</span> combiner<span class="token punctuation">(</span>T1_trié<span class="token punctuation">,</span> T2_trié<span class="token punctuation">)</span>
+
+    <span class="token keyword">return</span> T_trié</code></pre>
+</div>
+</details>     
+</div>
+<h2 id="preuve-1"><span id="preuve-fusion"></span> Preuve</h2>
+<p>Comme <code class="language-">milieu &lt; T.longueur</code> si <code class="language-">T.longueur &gt; 1</code>, l'algorithme va bien converger et s'arrêter. De plus, comme l'algorithme <code class="language-">combiner</code> est démontré, <code class="language-">fusion</code> est bien un algorithme de tri.</p>
+<h2 id="complexites-1"><span id="complexités-fusion"></span> Complexités</h2>
+<p>La complexité de l'algorithme <code class="language-">fusion</code> est (avec $n$ la taille du tableau passé en entrée) :</p>
+<p>$$C(n) = 2 \cdot C(\frac{n}{2}) + D(n)$$</p>
+<p>Où :</p>
+<ul>
+<li>$C(n)$ est la complexité de l'algorithme fusion pour une liste à $n$ éléments (algorithme <code class="language-">fusion</code>)</li>
+<li>$D(n)$ est la complexité de fusionner deux listes triées en une unique liste triée (algorithme <code class="language-">combiner</code>).</li>
+</ul>
+<p>Comme l'algorithme <code class="language-">combiner</code> est en $\mathcal{O}(n)$, l'équation de récurrence de la complexité est :</p>
+<div>
+$$
+C(n) = 2 \cdot C(\frac{n}{2}) + \mathcal{O}(n)
+$$
+</div>
+<p>Pour connaître la valeur de la complexité on peut utiliser <a href="https://fr.wikipedia.org/wiki/Master_theorem">le master theorem</a> qui est <strong>LE</strong> théorème des complexités pour les algorithmes récursifs. Mais ici pas besoin d'invoquer l'artillerie lourde, puisqu'<a href="../../../../interm%C3%A8de-1/%C3%A9quations-classiques/#%C3%A9quation-2C(n/2)+O(n)">on a déjà fait le calcul dans l'intermède I</a> :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>La complexité de l'algorithme <code class="language-">fusion</code> est $\mathcal{O}(n\ln(n))$ où $n$ est la taille de la liste en entrée (et même $\Theta(n\ln(n))$ puisque <code class="language-">combiner</code> est en $\Theta(n)$)</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<div>
+$$
+\begin{array}{lcl}
+C(n) &=& 2 \cdot C(\frac{n}{2}) + \mathcal{O}(n)\\
+&=& ...\\
+&=& \mathcal{O}(n\ln(n))
+\end{array}
+$$
+</div>
+<p>La résolution complète est <a href="../../../../interm%C3%A8de-1/%C3%A9quations-classiques/#%C3%A9quation-2C(n/2)+O(n)">dans l'intermède I</a>.</p>
+</div>
+</details>     
+</div>
+<p>Tout comme le tri par sélection, le tri fusion a la particularité d'avoir toujours le même ordre de grandeur d'opérations quelle que soit la liste en entrée. Attention cependant, le tri fusion n'est pas in place, il rend un nouveau tableau.</p>
+
+
+</article>
+
+
+<script>
+  (function () {
+    const article = document.querySelector("main article");
+    if (!article) return;
+
+    const headings = Array.from(article.querySelectorAll("h2, h3"))
+      .filter((h) => !h.closest("details"));
+    if (headings.length < 2) return;
+
+    const used = new Set(Array.from(document.querySelectorAll("[id]"), (e) => e.id));
+    function slug(text) {
+      let base = text.normalize("NFD").replace(/[̀-ͯ]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+      let id = base, i = 2;
+      while (used.has(id)) id = base + "-" + i++;
+      used.add(id);
+      return id;
+    }
+
+    const nav = document.createElement("nav");
+    nav.id = "toc";
+    nav.setAttribute("aria-label", "Sommaire");
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = "toc-toggle";
+    button.title = "Sommaire";
+    button.setAttribute("aria-expanded", "false");
+    button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg><span>Sommaire</span>';
+
+    const list = document.createElement("ol");
+    list.id = "toc-list";
+
+    const links = [];
+    headings.forEach((h) => {
+      if (!h.id) h.id = slug(h.textContent);
+      const li = document.createElement("li");
+      li.className = "toc-" + h.tagName.toLowerCase();
+      const a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.className = "toc-link";
+      // copie du contenu du titre (formules comprises), sans liens imbriqués
+      const clone = h.cloneNode(true);
+      clone.querySelectorAll("a").forEach((inner) => inner.replaceWith(...inner.childNodes));
+      a.append(...clone.childNodes);
+      li.appendChild(a);
+      list.appendChild(li);
+      links.push(a);
+    });
+
+    // les flèches haut/bas de l'entête sont déplacées à droite du bouton du sommaire
+    const bar = document.createElement("div");
+    bar.id = "toc-bar";
+    bar.append(button);
+    document.querySelectorAll("header button[onclick]").forEach((b) => {
+      b.classList.add("toc-arrow");
+      bar.append(b);
+    });
+
+    nav.append(bar, list);
+    document.body.appendChild(nav);
+
+    const wide = window.matchMedia("(min-width: 1700px)");
+    function setOpen(open) {
+      nav.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+    }
+    setOpen(false);
+    button.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    list.addEventListener("click", (e) => {
+      if (e.target.closest("a") && !wide.matches) setOpen(false);
+    });
+
+    // mise en évidence de la section courante
+    function update() {
+      let current = 0;
+      headings.forEach((h, i) => {
+        if (h.getBoundingClientRect().top < 100) current = i;
+      });
+      links.forEach((a, i) => a.classList.toggle("active", i === current));
+    }
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => { update(); ticking = false; });
+      }
+    }, { passive: true });
+    update();
+  })();
+</script>
+
+    </main>
+
+    <footer class="min-h-[50px] border-t-2 border-gray-200 mt-4">
+      <div class="max-w-[1200px] mx-auto px-4 relative">
+        <div class="min-h-[50px] flex justify-center items-center">
+          <p>
+            Cours d'informatique de François Brucker
+          </p>
+        </div>
+        <div class="min-h-[50px] flex justify-center items-center absolute right-0 top-0">
+          <a class="mx-2" href="/cours_informatique/about">About</a>
+        </div>
+
+      </div>
+    </footer>
+
+    <script>
+      MathJax
+        .startup
+        .document
+        .getMathItemsWithin(document.body);
+    </script>
+
+  </body>
+</html>
