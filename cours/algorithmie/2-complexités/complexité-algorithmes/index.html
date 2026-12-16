@@ -954,7 +954,7 @@ $$
 </div>
 </details>     
 </div>
-<h2 id="exemple-2-plus-longue-sous-sequence-croissante">Exemple 2 : plus longue sous-séquence croissante</h2>
+<h2 id="exemple-2-plus-longue-sous-sequence-croissante"><span id="plus-longue-sous-séquence"></span>Exemple 2 : plus longue sous-séquence croissante</h2>
 <p>Pour illustrer les boucles imbriquées on va étudier l'algorithme suivant qui rend la longueur $k$ de la plus grande suite d'indices $i_1 &lt; i_2 &lt; \dots &lt; i_k$ telle que $T[i_1] &lt; \dots &lt; T[i_j] &lt; \dots &lt; T[i_k]$.</p>
 <p>Par exemple si $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$, une plus longue sous-suite strictement croissante vaut : $[2, 3, 6, 9]$, mais il y en a d'autres comme par exemple $[2, 3, 6, 7]$.</p>
 <p>On pourrait essayer de chercher toutes les sous-suites strictement croissantes puis de prendre la plus grande, mais il peut y en avoir beaucoup puisque si $T$ est déjà trié (avec des valeurs deux à deux différentes) toute suite strictement croissante d'indices de $[0 .. n[$ va fonctionner et il y en a $\sum_{k=0}^n\binom{n}{k} = 2^n$ (puisque $(1 + 1)^n = \sum_{k=0}^n\binom{n}{k}1^{k}\cdot 1^{n-k}$).</p>
