@@ -373,6 +373,8 @@ La probabilité que $T[i]$ soit le $k$-ème plus petit élément d'un tableau al
 
 Enfin, l'ordre entre les valeurs est également équiprobable :
 
+<div id="ordre-tableau-aléatoire"></div>
+
 {% note "**Proposition**" %}
 Si $T$ est un tableau aléatoire on a pour tout $u \neq v$ :
 

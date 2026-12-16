@@ -74,8 +74,6 @@ C'est effectivement le cas ici puisque les tableaux `T₁`{.language-} et `T₂`
 
 ## <span id="complexités-rapide"></span> Complexités
 
-> TBD ici O(n2) puis un n2 si croissant.
-> 
 On va noter $n$ la taille du tableau $T$. Les lignes de l'algorithme `rapide`{.language-} hors récursions ne sont **pas** en $\mathcal{O}(1)$ :
 
 - les lignes 5 et 6 sont chacune en $\mathcal{O}(n)$
@@ -85,7 +83,7 @@ En ajoutant les lignes 8 et 9 qui effectuent la récursion, on a comme équation
 
 <div>
 $$
-C(n) = \underbracket{\mathcal{O}(n)}_{\mbox{hors r\'ecursion}}{} + \underbracket{C(n_1) + C(n_2)}_{\mbox{r\'ecursions}}{}
+C(n) = \underbracket{\Theta(n)}_{\mbox{hors récursion}}{} + \underbracket{C(n_1) + C(n_2)}_{\mbox{récursions}}{}
 $$
 </div>
 
@@ -94,8 +92,8 @@ Où $n_1$ est la taille du tableau de gauche et $n_2$ celle de droite ($n_1 + n_
 <div>
 $$
 \begin{cases}
-C(n) = \mathcal{O}(n) + \max_{0 \leq i < n}(C(i) + C(n-i-1))\\
-C(1) = \mathcal{O}(1)
+C(n) = \Theta(n) + \max_{0 \leq i < n}(C(i) + C(n-i-1))\\
+C(1) = \Theta(1)
 \end{cases}
 $$
 </div>
@@ -106,12 +104,53 @@ On va montrer que :
 Pour trier un tableau de longueur $n$, les complexités de `rapide`{.language-} sont :
 
 - la complexité (maximale) est $C_{\max}(n) = \Theta(n^2)$,
-- la complexité en moyenne est $C_{\mbox{moy}} =  \Theta(n\ln (n))$,
+- la complexité en moyenne est $C_{\mbox{\scriptsize moy}} =  \Theta(n\ln (n))$,
 - la complexité minimale est $C_{\min}(n) = \Theta(n\ln (n))$,
 
 {% endretenir %}
 
 Retenez les complexités ci-dessus et les raisons intuitives de leurs calculs. Si vous voulez aller plus loin, vous pouvez étudier les preuves formelles, surtout qu'elles sont jolies et vous apprendront à calculer des complexités dans des cas non triviaux.
+
+Commençons par une propriété intuitive (trier un tableau plus grand demande plus de travail) mais qui demande tout de même une preuve :
+
+<span id="croissance-rapide"></span>
+
+{% note "**Proposition**" %}
+Si les opérations hors récursion coûtent exactement $c\cdot n$ opérations pour $n \geq 2$ (avec $c > 0$ une constante) et $d$ opérations pour $n \leq 1$, les complexités minimale $C_{\min}(n)$ et maximale $C_{\max}(n)$ du tri rapide sont des fonctions croissantes de $n$.
+{% endnote %}
+{% details "preuve", "open" %}
+
+Notons $c \cdot n$ (avec $c$ une constante) le nombre d'opérations hors récursion. 
+
+Faisons la preuve pour $C_{\max}$. Pour $n \geq 2$, on a :
+
+<div>
+$$
+\begin{cases}
+C_{\max}(n) = c\cdot n + \max_{0 \leq i < n}(C_{\max}(i) + C_{\max}(n-1-i))\\
+C_{\max}(0) = C_{\max}(1) = d
+\end{cases}
+$$
+</div>
+
+
+Montrons par récurrence forte que $C_{\max}$ est croissante sur $[0 .. n]$ pour tout $n \geq 1$. C'est vrai pour $n = 1$. On a aussi $C_{\max}(2) = 2c + 2d \geq d$, ce qui prouve la propriété pour $n = 2$.
+
+On suppose la propriété vraie pour $n \geq 2$. Un découpage d'un tableau de taille $n$ (pivot exclu) est un couple $(j, n-1-j)$ avec $0 \leq j < n$, et un découpage d'un tableau de taille $n+1$ est un couple $(i, n-i)$ avec $0 \leq i \leq n$. À chaque découpage $(j, n-1-j)$ de $n$ on associe le découpage $(j, n-j)$ de $n+1$, qui coûte plus cher par hypothèse de récurrence :
+
+<div>
+$$
+C_{\max}(j) + C_{\max}(n-1-j) \leq C_{\max}(j) + C_{\max}(n-j)
+$$
+</div>
+
+Le maximum sur les découpages de $n$ est donc plus petit que le maximum sur les découpages de $n+1$. Comme de plus $c\cdot n < c\cdot (n+1)$, on a $C_{\max}(n) \leq C_{\max}(n+1)$.
+
+La preuve pour $C_{\min}$ est identique, en associant cette fois à chaque découpage de $n+1$ un découpage de $n$ moins coûteux, obtenu en retirant un élément d'un des deux côtés.
+
+{% enddetails %}
+
+Intuitivement, un découpage d'un tableau de taille $n+1$ contient un découpage d'un tableau de taille $n$ : il suffit d'enlever un élément d'un des deux côtés.
 
 ### Complexité (maximale) du tri rapide
 
@@ -131,11 +170,11 @@ Pour des tableaux triés, `T₁`{.language-} ou `T₂`{.language-} est vide et l
 <div>
 $$
 \begin{array}{lcl}
-C_{\mbox{tri\'e}}(n) &=& \Theta(n) + C_{\mbox{tri\'e}}(0) +  C_{\mbox{tri\'e}}(n-1)\\
-&=&\Theta(n) + C_{\mbox{tri\'e}}(n-1)\\
-&=& \Theta(n) + \Theta(n-1) + C_{\mbox{tri\'e}}(n-2)\\
+C_{\mbox{\scriptsize  trié}}(n) &=& \Theta(n) + C_{\mbox{\scriptsize  trié}}(0) +  C_{\mbox{\scriptsize  trié}}(n-1)\\
+&=&\Theta(n) + C_{\mbox{\scriptsize  trié}}(n-1)\\
+&=& \Theta(n) + \Theta(n-1) + C_{\mbox{\scriptsize  trié}}(n-2)\\
 &=& ...\\
-&=& \sum_{i=1}^{n}\Theta(i) + C_{\mbox{tri\'e}}(0)\\
+&=& \sum_{i=1}^{n}\Theta(i) + C_{\mbox{\scriptsize  trié}}(0)\\
 &=& \Theta(\sum_{i=1}^{n}i)\\
 &=& \Theta(n^2)\\
 \end{array}
@@ -180,7 +219,7 @@ La complexité minimale du tri rapide est en $\Theta(n\ln(n))$ avec $n$ la taill
 {% endnote %}
 {% details "preuve intuitive", "open" %}
 
-Comme $C(n)$ est une fonction croissante et que $C(n) = \Omega(n)$, la complexité de l'algorithme croît de façon linéaire ou plus. Si la forme de $C(n)$ est sans point d'inflexion, au moins asymptotiquement, la courbe de complexité sera au-dessus de sa tangente : c'est une fonction convexe.
+Comme $C(n)$ est une [fonction croissante](#croissance-rapide) et que $C(n) = \Omega(n)$, la complexité de l'algorithme croît de façon linéaire ou plus. Si la forme de $C(n)$ est sans point d'inflexion, au moins asymptotiquement, la courbe de complexité sera au-dessus de sa tangente : c'est une fonction convexe.
 
 ![croissance convexe](tris-4.png)
 
@@ -250,36 +289,18 @@ C_{\min} = \mathcal{O}(\sum_{x \in T_0}e(x)) = \sum_{1 \leq k \leq K}k\cdot 2^{k
 $$
 </div>
 
-On a utilisé le fait que $\sum_{1 \leq k \leq K}k\cdot 2^{k-1} = (K-1)2^{K} + 1$ ([on l'a démontré](../../../intermède-1/sommes-classiques/#problème-i/2^i)).
+On a utilisé le fait que $\sum_{1 \leq k \leq K}k\cdot 2^{k-1} = (K-1)2^{K} + 1$ ([on l'a démontré](../../../../intermède-1/sommes-classiques/#problème-i/2^i)).
 
 {% enddetails %}
 
 ### <span id="tri-rapide-complexité-moyenne"></span>Complexité en moyenne du tri rapide
-
-
-> TBD ici prop
-<span id="modèle-aléatoire-50"></span>
-
-{% note "**Proposition**" %}
-Soit $T$ un tableau suivant [le modèle aléatoire](../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire), il y a en moyenne 50% d'éléments de $T[1:]$ qui sont strictement plus grands que $T[0]$.
-
-{% endnote %}
-{% details "preuve", "open" %}
-Soit $T$ un tableau suivant [le modèle aléatoire](../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire).
-
-Comme ${\Pr}(T[0] < T[i]) = \frac{1}{2}$ pour tout $0 < i < T.\mbox{\small longueur}$, par linéarité de l'espérance, l'espérance de $\vert \\{i \mid i > 0, T[i] > T[0]\\} \vert$ vaut $(T.\mbox{\small longueur} - 1)/2$.
-
-{% enddetails %}
-
-
-
 
 {% note "**Proposition**" %}
 La complexité en moyenne du tri rapide est en $\Theta(n\ln(n))$ avec $n$ la taille du tableau à trier.
 {% endnote %}
 {% details "preuve intuitive", "open" %}
 
-On utilise [l'argument utilisé](../algorithme-insertion/#modèle-aléatoire-50) pour calculer la complexité en moyenne du tri par insertion. Si le tableau suit le modèle aléatoire, la moitié de `T[1:]`{.language-} est plus grande que `T[0]`{.language-}. De là, en moyenne, on va toujours couper le tableau en 2 parties (plus ou moins) égales.
+Si le tableau suit [le modèle aléatoire](../../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire), chaque élément de `T[1:]`{.language-} a [autant de chances d'être plus grand que plus petit](../../../../2-complexités/complexité-moyenne/#ordre-tableau-aléatoire) que `T[0]`{.language-}. Par linéarité de l'espérance, la moitié de `T[1:]`{.language-} est en moyenne plus grande que `T[0]`{.language-}. De là, en moyenne, on va toujours couper le tableau en 2 parties (plus ou moins) égales.
 
 Si l'on coupe toujours au milieu on a alors la même équation que pour la complexité minimale : $C(n) = \mathcal{O}(n) + 2 \cdot C(\frac{n}{2})$, ce qui donne une complexité de $\mathcal{O}(n\ln(n))$.
 
@@ -293,7 +314,7 @@ C_{\mbox{moy}}(n) = \mathcal{O}(n) + \sum_{0 \leq i < n}p_i(C_{\mbox{moy}}(i) + 
 $$
 </div>
 
-où $p_i$ est la probabilité que le pivot soit le $(i+1)$-ème plus petit élément du tableau. On suppose pour cela que notre tableau suit [le modèle aléatoire](../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire) et donc que $p_i = \frac{1}{n}$ pour tout $i$.
+où $p_i$ est la probabilité que le pivot soit le $(i+1)$-ème plus petit élément du tableau. On suppose pour cela que notre tableau suit [le modèle aléatoire](../../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire) et donc [que $p_i = \frac{1}{n}$](../../../../2-complexités/complexité-moyenne/#proba-k-tableau-aléatoire) pour tout $i$.
 
 <div>
 $$
@@ -369,7 +390,7 @@ A(n) &=& A(n-1) + K\cdot\frac{2n - 1}{n(n+1)}\\
 $$
 </div>
 
-On peut facilement montrer ([on l'a démontré](../../../intermède-1/sommes-classiques/#problème-Bâle)) que $\sum_{i=1}^{n}\frac{1}{i(i+1)} = \frac{n}{n+1} = \mathcal{O}(1)$ et donc que :
+On peut facilement montrer ([on l'a démontré](../../../../intermède-1/sommes-classiques/#problème-Bâle)) que $\sum_{i=1}^{n}\frac{1}{i(i+1)} = \frac{n}{n+1} = \mathcal{O}(1)$ et donc que :
 
 <div>
 $$
@@ -385,7 +406,7 @@ $$
 La suite $A(n)$ se comporte comme un $\mathcal{O}(H(n))$ où $H(n) = \sum_{i=1}^{n}\frac{1}{i}$.
 
 Cette fonction est connue, elle s'appelle la [série harmonique](https://fr.wikipedia.org/wiki/S%C3%A9rie_harmonique),
-et est [équivalente](https://fr.wikipedia.org/wiki/%C3%89quivalent) à $\ln(n)$ lorsque $n$ tend vers $+\infty$ (ça aussi, [on l'a démontré](../../../intermède-1/sommes-classiques/#Hn-équivalent)).  On a alors que $\mathcal{O}(H(n)) = \mathcal{O}(\ln(n))$, et enfin :
+et est [équivalente](https://fr.wikipedia.org/wiki/%C3%89quivalent) à $\ln(n)$ lorsque $n$ tend vers $+\infty$ (ça aussi, [on l'a démontré](../../../../intermède-1/sommes-classiques/#Hn-équivalent)).  On a alors que $\mathcal{O}(H(n)) = \mathcal{O}(\ln(n))$, et enfin :
 
 $$
 A(n) = \mathcal{O}(\ln(n))
@@ -412,8 +433,8 @@ Le faire in place avec nos partitions des tris simples. Utilisation d'un fonctio
 > [Partition de Hoare](https://en.wikipedia.org/wiki/Quicksort#Hoare_partition_scheme)
 > partition de Lomuto
 > <https://www.geeksforgeeks.org/dsa/hoares-vs-lomuto-partition-scheme-quicksort/>
-> [lomuto](../tris-simples/projet/#partitionnement-lomuto)
-> [hoare](../tris-simples/projet/#partitionnement-hoare)
+> [lomuto](../../tris-simples/projet/#partitionnement-lomuto)
+> [hoare](../../tris-simples/projet/#partitionnement-hoare)
 > {% endlien %}
 
 
