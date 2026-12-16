@@ -693,7 +693,7 @@ fois. La complexité totale de l'algorithme vaut donc $\Theta(n^3)$ : les boucle
 
 {% enddetails %}
 
-## Exemple 2 : plus longue sous-séquence croissante
+## <span id="plus-longue-sous-séquence"></span>Exemple 2 : plus longue sous-séquence croissante
 
 Pour illustrer les boucles imbriquées on va étudier l'algorithme suivant qui rend la longueur $k$ de la plus grande suite d'indices $i_1 < i_2 < \dots < i_k$ telle que $T[i_1] < \dots < T[i_j] < \dots < T[i_k]$.
 
