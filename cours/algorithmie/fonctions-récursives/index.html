@@ -132,7 +132,7 @@ TBD en faire une partie à part.</p>
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>La fonction $A_m(n) = \text{Ack}(m, n)$ est primitive récursive pour tout $n$.</p>
+<p>La fonction $A_m(n) = \text{Ack}(m, n)$ est primitive récursive pour tout $m$.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -165,7 +165,7 @@ TBD en faire une partie à part.</p>
 </div>
 </details>     
 </div>
-<p>Retenez bien ce résultat qui peut paraître surprenant, ce n'est pas parce que $A_m(x)$ est primitive récursive pour tout $n$ que $\text{Ack}(m, n)$ l'est. Chaque $A_m(x)$ est construit différemment, on ne peut pas en déduire un schéma général pour construire $\text{Ack}(m, n)$. On retrouvera ce comportement étrange lorsque l'on cherchera à calculer des réels.</p>
+<p>Retenez bien ce résultat qui peut paraître surprenant, ce n'est pas parce que $A_m(x)$ est primitive récursive pour tout $m$ que $\text{Ack}(m, n)$ l'est. Chaque $A_m(x)$ est construit différemment, on ne peut pas en déduire un schéma général pour construire $\text{Ack}(m, n)$. On retrouvera ce comportement étrange lorsque l'on cherchera à calculer des réels.</p>
 <h3 id="la-fonction-d-ackermann-n-est-pas-primitive-recursive">La fonction d'Ackermann n'est pas primitive récursive</h3>
 <blockquote>
 <p>TBD à refaire.</p>
@@ -210,7 +210,13 @@ $$
 \text{Ack}(m_1, n) + \text{Ack}(m_2, n) \leq 2\cdot \text{Ack}(\max(m_1, m_2), n) < \text{Ack}(2, \text{Ack}(\max(m_1, m_2), n)) \leq \text{Ack}(m, n)
 $$
 </div>
-<p>Comme $\sum_i\text{Ack}(m_i, n) = \text{Ack}(m_1, n) + \text{Ack}(m_2, n) + \sum_{i&gt;2}\text{Ack}(m_i, n) \leq \text{Ack}(m, n) + \sum_{i&gt;2}\text{Ack}(m_i, n) \leq \text{Ack}(m, n)$ une récurrence triviale permet de conclure.</p>
+<p>On conclut par récurrence sur le nombre $k$ de termes. Le cas $k = 2$ vient d'être démontré. Si la propriété est vraie pour $k$ termes, on considère $k + 1$ termes : le cas $k = 2$ donne un entier $m'$ tel que $\text{Ack}(m_1, n) + \text{Ack}(m_2, n) \leq \text{Ack}(m', n)$ pour tout $n$, et donc :</p>
+<div>
+$$
+\sum_{i=1}^{k+1}\text{Ack}(m_i, n) \leq \text{Ack}(m', n) + \sum_{i=3}^{k+1}\text{Ack}(m_i, n)
+$$
+</div>
+<p>La somme de droite a $k$ termes : par hypothèse de récurrence, il existe $m$ tel qu'elle soit inférieure à $\text{Ack}(m, n)$ pour tout $n$.</p>
 </div>
 </details>     
 </div>

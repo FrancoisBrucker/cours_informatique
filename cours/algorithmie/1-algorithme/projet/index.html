@@ -1228,7 +1228,13 @@
 </summary>
 <div class="mx-8 pb-2">
 <p>Il est clairement sous la forme récursive terminale. Il finit car chaque récursion se rapproche strictement de la condition d'arrêt.</p>
-<p>Enfin, <code class="language-">acc</code> va contenir la factorielle comme le prouve une récurrence triviale sur $n$.</p>
+<p>Enfin, on montre par récurrence sur $n \geq 1$ que <code class="language-">factorielle_term(n, acc)</code> rend $acc \cdot n!$ <strong>pour tout</strong> entier <code class="language-">acc</code> :</p>
+<ul>
+<li><strong>initialisation</strong> : <code class="language-">factorielle_term(1, acc)</code> rend <code class="language-">acc</code> $= acc \cdot 1!$,</li>
+<li><strong>hérédité</strong> : <code class="language-">factorielle_term(n + 1, acc)</code> rend <code class="language-">factorielle_term(n, (n + 1) * acc)</code> qui vaut $(n+1) \cdot acc \cdot n! = acc \cdot (n+1)!$ par hypothèse de récurrence appliquée avec l'accumulateur $(n+1) \cdot acc$.</li>
+</ul>
+<p>On en déduit que <code class="language-">factorielle(n)</code> $=$ <code class="language-">factorielle_term(n, 1)</code> $= n!$.</p>
+<p>Notez qu'une récurrence directe sur « <code class="language-">factorielle_term(n, 1)</code> rend $n!$ » ne fonctionne pas : l'appel récursif ne se fait pas avec un accumulateur valant 1. Il faut généraliser la propriété à tout accumulateur.</p>
 </div>
 </details>     
 </div>

@@ -505,8 +505,8 @@ $$
 <p>On a vu que tout pseudo-code est une fonction de $\mathbb{N}$ dans $\mathbb{N}$. C'est donc bien une fonction.</p>
 <p>Comme l'opération <code class="language-">NAND</code> est récursive primitive, que la composition de fonctions est équivalent à la séquentialité de blocs de pseudo-code, et que les blocs conditionnels sont des fonction récursives primitives, on a déjà que tout pseudo-code écrit sans bloc de répétition est récursif primitif.</p>
 <p>On peut alors, par récurrence, supposer que tout pseudo-code écrit avec moins de $k$ blocs de répétition <code>pour chaque</code> est une fonction récursive primitive et considérer un pseudo-code écrit avec $k$ blocs de répétition <code>pour chaque</code>.</p>
-<p>De part la séquentialité des blocs, on peut se concentrer sur le pseudo-code commençant au premier bloc <code>pour chaque</code> des $k+1$ imbrications.</p>
-<p>Par hypothèse de récurrence ce pseudo-code s'écrit :</p>
+<p>De part la séquentialité des blocs, on peut se concentrer sur le premier bloc <code>pour chaque</code> le plus extérieur. Le corps de ce bloc contient strictement moins de $k$ blocs <code>pour chaque</code> puisque le bloc lui-même n'en fait pas partie.</p>
+<p>Par hypothèse de récurrence le corps du bloc est une fonction récursive primitive et ce pseudo-code s'écrit :</p>
 <pre><code>pour chaque x de K:
   y = f(x, y)
   

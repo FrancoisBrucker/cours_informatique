@@ -169,7 +169,9 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Par récurrence. On suppose $\sum_{i=0}^{n}i^{k-1} = \Theta(n^{k}) = \Omega(n^{k})$.</p>
+<p>Par récurrence sur $k$ (et non sur $n$ : les constantes cachées dans les $\Theta$ peuvent dépendre de $k$).</p>
+<p>Pour $k = 0$, on a $\sum_{i=0}^{n}i^0 = n + 1 = \Theta(n)$ (avec la convention $0^0 = 1$).</p>
+<p>On suppose $\sum_{i=0}^{n}i^{k-1} = \Theta(n^{k})$ pour $k \geq 1$.</p>
 <p>Puis :</p>
 <ul>
 <li>$\sum_{i=0}^{n}i^k\leq n \cdot \sum_{i=0}^{n}i^{k-1} = n \mathcal{O}(n^k) = \mathcal{O}(n^{k+1})$</li>
