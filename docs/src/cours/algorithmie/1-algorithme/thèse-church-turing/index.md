@@ -360,27 +360,27 @@ En lambda calcul on ne manipule que des abstractions. Elles vont nous servir à 
 - $\lceil i+1 \rceil \coloneqq \operatorname{succ} \lceil i \rceil$
 
 {% note "**Proposition**" %}
-On a alors :
+On a alors, pour tout entier $i \geq 0$ (pour $i = 0$, $f$ n'est appliquée aucune fois et on obtient $\lambda f \cdot \lambda x \cdot x$) :
 
 <div>
 $$
-\lceil i \rceil = \lambda f \cdot \lambda x \cdot \underbracket{f(f( \dots (f}_{\text{i>0 fois}}x)\dots))
+\lceil i \rceil = \lambda f \cdot \lambda x \cdot \underbracket{f(f( \dots (f}_{\text{i fois}}x)\dots))
 $$
 </div>
 {% endnote %}
 {% details "preuve", "open" %}
-Par récurrence :
+Par récurrence sur $i$. Pour $i = 0$, c'est la définition de $\lceil 0\rceil$. On suppose la propriété vraie pour $i$ et on montre qu'elle l'est pour $i + 1$ :
 
 <div>
 $$
 \begin{array}{lcl}
 \lceil i+1 \rceil &=& \operatorname{succ} \lceil i \rceil\\
-&=& \operatorname{succ} (\lambda f \cdot \lambda x \cdot \underbracket{f(f( \dots (f}_{\text{i>0 fois}}x)\dots)))\\
-&=& (\lambda n \cdot\lambda f\cdot\lambda x \cdot f (n f x)) (\lambda f \cdot \lambda x \cdot \underbracket{f(f( \dots (f}_{\text{i>0 fois}}x)\dots)))\\
-&=& \lambda f\cdot\lambda x \cdot f ((\lambda f \cdot \lambda x \cdot \underbracket{f(f( \dots (f}_{\text{i>0 fois}}x)\dots)))) f x) \\
-&=& \lambda f\cdot\lambda x \cdot f (((\lambda f \cdot \lambda x \cdot \underbracket{f(f( \dots (f}_{\text{i>0 fois}}x)\dots)))) f) x) \\
-&=& \lambda f\cdot\lambda x \cdot f ((\lambda x \cdot \underbracket{f(f( \dots (f}_{\text{i>0 fois}}x)\dots)))) x) \\
-&=& \lambda f\cdot\lambda x \cdot f(\underbracket{f(f( \dots (f}_{\text{i>0 fois}}x)\dots))) \\
+&=& \operatorname{succ} (\lambda f \cdot \lambda x \cdot \underbracket{f(f( \dots (f}_{\text{i fois}}x)\dots)))\\
+&=& (\lambda n \cdot\lambda f\cdot\lambda x \cdot f (n f x)) (\lambda f \cdot \lambda x \cdot \underbracket{f(f( \dots (f}_{\text{i fois}}x)\dots)))\\
+&=& \lambda f\cdot\lambda x \cdot f ((\lambda f \cdot \lambda x \cdot \underbracket{f(f( \dots (f}_{\text{i fois}}x)\dots)))) f x) \\
+&=& \lambda f\cdot\lambda x \cdot f (((\lambda f \cdot \lambda x \cdot \underbracket{f(f( \dots (f}_{\text{i fois}}x)\dots)))) f) x) \\
+&=& \lambda f\cdot\lambda x \cdot f ((\lambda x \cdot \underbracket{f(f( \dots (f}_{\text{i fois}}x)\dots)))) x) \\
+&=& \lambda f\cdot\lambda x \cdot f(\underbracket{f(f( \dots (f}_{\text{i fois}}x)\dots))) \\
 &=& \lambda f\cdot\lambda x \cdot \underbracket{f(f( \dots (f}_{\text{i+1 fois}}x)\dots))) \\
 \end{array}
 $$

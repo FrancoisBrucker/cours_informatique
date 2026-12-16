@@ -137,7 +137,7 @@ Un programme récursif est un algorithme si quelles que soient ses entrées il 
 {% endretenir %}
 
 
-Notre programme factorielle est bien un algorithme puisque la récursion va se rapprocher strictement de sa condition d'arrêt ($n = 1$). On peut le prouver rapidement par récurrence sur $n$.
+Notre programme factorielle est bien un algorithme puisque la récursion va se rapprocher strictement de sa condition d'arrêt ($n = 1$). On peut le prouver rapidement par [récurrence forte](/cours/misc/récurrence/#récurrence-forte) sur $n$.
 
 1. **initialisation** de la preuve : si $n=1$, l'algorithme va se finir sans exécuter la ligne 5, il y a un nombre fini de récursions.
 2. **hypothèse de récurrence** : pour tout entier $k$ tel que $1 \leq k \leq n-1$, l'algorithme va avoir un nombre fini de récursions.

@@ -53,7 +53,7 @@ On va montrer par récurrence sur $m$ que la fonction $A_m(n) = \text{Ack}(m, n)
 
 Le nombre total de récursions est fini, ce qui conclut la preuve par récurrence sur $n$ : **fin de la récurrence (2)**.
 
-On a donc que $A_{m+1}(n')$ se calcule en un nombre fini de récursion pour tout $n'\leq n$, ce qui conclut la preuve par récurrence sur $m$ : **fin de la récurrence (1)** et donc de la preuve.
+On a donc que $A_{m+1}(n)$ se calcule en un nombre fini de récursion pour tout $n$, ce qui conclut la preuve par récurrence sur $m$ : **fin de la récurrence (1)** et donc de la preuve.
 
 {% enddetails %}
 
@@ -175,7 +175,7 @@ $$
 $$
 </div>
 
-On notera aussi le cas limite $a \uparrow^{(k)} 0 = 1$ pour tout entier $k$.
+On notera aussi le cas limite $a \uparrow^{(k)} 0 = 1$ pour tout entier $k \geq 1$ (pour $k = 0$ on a $a \uparrow^{(0)} 0 = a \times 0 = 0$).
 {% enddefinition %}
 
 C'est une notation extrêmement compacte pour écrire des monstres. Par exemple :
@@ -183,14 +183,14 @@ C'est une notation extrêmement compacte pour écrire des monstres. Par exemple 
 - $2 \uparrow^{(0)} 4 = 2+ 2+ 2+ 2= 8$ (ce qui est petit)
 - $2 \uparrow^{(1)} 4 = 2\times 2\times 2\times 2 = 2^4 = 16$ (ce qui va),
 - $2 \uparrow^{(2)} 4 = 2^{2^{2^2}} = 2^{16} = 65536$ (ce qui fait soudain beaucoup),
-- $2 \uparrow^{(3)} 4 = 2 \uparrow^{(2)} 2 \uparrow^{(2)} 2 \uparrow^{(2)} 2 = 2 \uparrow^{(2)} (2 \uparrow^{(2)} 2 \uparrow^{(2)} 2) = 2 \uparrow^{(2)} (2 \uparrow^{(2)} 4) = 2 \uparrow^{(2)} 65536 = 2 \uparrow^{(1)} (2 \uparrow^{(1)} 65535) =2^{2^{65535}}$ (ce qui fait beaucoup trop)
+- $2 \uparrow^{(3)} 4 = 2 \uparrow^{(2)} 2 \uparrow^{(2)} 2 \uparrow^{(2)} 2 = 2 \uparrow^{(2)} (2 \uparrow^{(2)} 2 \uparrow^{(2)} 2) = 2 \uparrow^{(2)} (2 \uparrow^{(2)} 4) = 2 \uparrow^{(2)} 65536 = 2^{2 \uparrow^{(2)} 65535}$, c'est-à-dire une tour de 65536 « 2 » empilés en exposants (ce qui fait beaucoup trop)
 
 Ces nombres sont énormes ! Rien que les écrire va prendre du temps. Si l'on suppose que l'on peut écrire le chiffre `1` ou `0` en .1s, l'écriture en base 2 des nombres ci-dessus (ce sont tous des puissances de 2) prendra :
 
-- .3s pour $2 \uparrow^{(0)} 4$
-- .4s pour $2 \uparrow^{(1)} 4$
-- 1.6s pour $2 \uparrow^{(2)} 4$
-- $2^{65500}$ millénaires pour $2 \uparrow^{(3)} 4$
+- .4s pour $2 \uparrow^{(0)} 4 = 8$ (4 chiffres : `1000`)
+- .5s pour $2 \uparrow^{(1)} 4 = 16$ (5 chiffres : `10000`)
+- 1.7s pour $2 \uparrow^{(2)} 4 = 2^{16}$ (17 chiffres)
+- plus de $2 \uparrow^{(2)} 65534$ millénaires (une tour de 65534 « 2 » empilés en exposants) pour $2 \uparrow^{(3)} 4 = 2^{2 \uparrow^{(2)} 65535}$, qui a $2 \uparrow^{(2)} 65535 + 1$ chiffres
 
 {% retenir %}
 Ce n'est pas parce que l'on peut calculer quelque chose qu'on peut le faire en pratique, du moins si on est pas immortel.
@@ -252,7 +252,7 @@ Pour le dernier cas, commençons par montrer par récurrence sur $n$ que $\text{
 
 On peut terminer la preuve en prouvant par récurrence sur $m > 1$ que $\text{Ack}(m, n) = 2 \uparrow^{(m-2)} (n+3) - 3$. On vient de le montrer pour $m=2$, supposons la vraie pour $m$ et prouvons le $m+1$.
 
-Ce que l'on va faire par sur $n$ :
+Ce que l'on va faire par récurrence sur $n$ :
 
 - $\text{Ack}(m+1, 0) = \text{Ack}(m, 1) = 2 \uparrow^{(m-2)} (1+3) - 3$. Comme l'exercice nous a montré que $4 = 2 \uparrow^{(m-1)} (2)$ et comme $2 \uparrow^{(m-2)} (2 \uparrow^{(m-1)} (2)) = 2 \uparrow^{(m-1)} (0+3)$ on a bien $\text{Ack}(m+1, 0) =  2 \uparrow^{(m-1)} (0+3) - 3$
 - on suppose la propriété vraie pour $n$. Pour $n+1$ on a $\text{Ack}(m+1, n+1) = \text{Ack}(m, \text{Ack}(m+1, n)) = 2 \uparrow^{(m-2)} (2 \uparrow^{(m-1)} (n+3) - 3+3) - 3$. On conclut en appliquant la formule pour obtenir $\text{Ack}(m+1, n+1) = 2 \uparrow^{(m+1-2)} (n+1 + 3) - 3$

@@ -2,6 +2,10 @@
 layout: layout/post.njk
 title: Calculabilité
 
+eleventyNavigation:
+    prerequis:
+        - "/cours/misc/récurrence/"
+
 eleventyComputed:
   eleventyNavigation:
     key: "{{ page.url }}"
@@ -380,7 +384,7 @@ Pour prouver que cette fonction est calculable il faut montrer deux choses :
 1. la véracité de la définition
 2. que le nombre de récursions n'est pas infini
 
-La proposition suivante le montre. Sa démonstration n'est pas triviale mais est accessible si vous connaissez bien le principe de la preuve par récurrence. Outre la démonstration, elle montre que ses valeurs sont toutes évidentes, mais bien malin qui aurait pu le deviner !
+La proposition suivante le montre. Sa démonstration n'est pas triviale mais est accessible si vous connaissez bien le principe de la [preuve par récurrence](/cours/misc/récurrence/). Outre la démonstration, elle montre que ses valeurs sont toutes évidentes, mais bien malin qui aurait pu le deviner !
 
 {% note "**Proposition**" %}
 
@@ -414,9 +418,9 @@ $$
 $$
 </div>
 
-Que l'on peut ranger par [ordre lexicographique](https://fr.wikipedia.org/wiki/Ordre_lexicographique). En effet, il n'existe qu'un nombre fini de triplets $\mu(x, y, z)$ ayant comme premier nombre $k$ puisque $t\in \\{0, 1\\}$ et $-k\leq x-y \leq k$ (il y a en revanche un nombre infini de triplets $(x, y, z)$ tels que $\mu(x, y, z)[0] = k$ mais ça on s'en fiche).
+Que l'on peut ranger par [ordre lexicographique](/cours/misc/récurrence/#ordre-lexicographique). En effet, il n'existe qu'un nombre fini de triplets $\mu(x, y, z)$ ayant comme premier nombre $k$ puisque $t\in \\{0, 1\\}$ et $-k\leq x-y \leq k$ (il y a en revanche un nombre infini de triplets $(x, y, z)$ tels que $\mu(x, y, z)[0] = k$ mais ça on s'en fiche).
 
-On montre alors par récurrence sur $\mu(x, y, z)$ que la fonction $\tau(x, y, z)$ a un nombre fini de récursions et vaut les valeurs annoncées.
+On montre alors par [récurrence sur l'ordre lexicographique](/cours/misc/récurrence/#récurrence-bien-fondée) des $\mu(x, y, z)$ que la fonction $\tau(x, y, z)$ a un nombre fini de récursions et vaut les valeurs annoncées.
 
 Pour $\mu(x, y, z) = (0, 0, 0)$ on a $x = y$ et dans ce cas $\tau(x, y, z) = y$ sans récursion.
 

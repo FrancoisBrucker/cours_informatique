@@ -156,7 +156,7 @@ $$
 
 {% endexercice %}
 {% details "corrigé" %}
-La suite de Fibonacci est clairement croissante (vous pouvez le prouver par récurrence), ce qui permet d'écrire :
+La suite de Fibonacci est clairement croissante (vous pouvez le prouver par récurrence), ce qui permet d'écrire pour $n > 2$ :
 
 <div>
 $$
@@ -166,12 +166,22 @@ $$
 4\cdot F(n-4)&\leq&F(n)&\leq& 4\cdot F(n-2)\\
 &&\dots&&\\
 2^p\cdot F(n-2p)&\leq&F(n)&\leq& 2^p\cdot F(n-p)\\
-2^{n/2}\cdot F(1)&\leq&F(n)&\leq& 2^n\cdot F(1)\\
-2^{n/2}&\leq&F(n)&\leq& 2^n\\
-(\sqrt{2})^{n}&\leq&F(n)&\leq& 2^n
 \end{array}
 $$
 </div>
+
+Tant que les indices restent supérieurs ou égaux à 1. Pour la borne inférieure on prend $p = \lfloor \frac{n-1}{2} \rfloor$, ce qui donne $n - 2p \in \\{1, 2\\}$ et donc $F(n-2p) = 1$. Pour la borne supérieure on prend $p = n - 2$, ce qui donne $F(n-p) = F(2) = 1$. On a alors :
+
+<div>
+$$
+\begin{array}{ccccc}
+2^{\lfloor \frac{n-1}{2} \rfloor}&\leq&F(n)&\leq& 2^{n-2}\\
+\frac{1}{2}\cdot(\sqrt{2})^{n}&\leq&F(n)&\leq& 2^n
+\end{array}
+$$
+</div>
+
+Puisque $\lfloor \frac{n-1}{2} \rfloor \geq \frac{n-2}{2}$, ce qui donne bien $F(n) = \Omega((\sqrt{2})^n)$ et $F(n) = \mathcal{O}(2^n)$.
 
 {% enddetails %}
 
@@ -243,13 +253,20 @@ C(n) = \mathcal{O}(1) + C(n-1) + C(n-2)
 $$
 </div>
 
-On prouve ensuite par récurrence que si $C(m) = \Omega(F(m))$ pour tout $m < n$ alors :
+On ne peut pas faire directement une récurrence sur $n$ avec des $\Omega$ : la constante cachée dans le $\Omega$ pourrait changer à chaque étape. Il faut donc expliciter les constantes. Notons $c > 0$ le nombre minimum d'opérations effectuées par un appel hors récursion. On a alors $C(1) \geq c$, $C(2) \geq c$ et $C(n) \geq c + C(n-1) + C(n-2)$ pour $n > 2$.
+
+Montrons par récurrence (forte) que $C(n) \geq c \cdot F(n)$ pour tout $n \geq 1$ :
+
+- **initialisation** : $C(1) \geq c = c\cdot F(1)$ et $C(2) \geq c = c\cdot F(2)$,
+- **hérédité** : pour $n > 2$, si $C(m) \geq c \cdot F(m)$ pour tout $m < n$ alors :
 
 <div>
 $$
-C(n) = \mathcal{O}(1) + \Omega(F(n-1)) + \Omega(F(n-2)) = \mathcal{O}(1) + \Omega(F(n-1) + F(n-2)) = \mathcal{O}(1) + \Omega(F(n)) = \Omega(F(n))
+C(n) \geq c + C(n-1) + C(n-2) \geq c\cdot F(n-1) + c\cdot F(n-2) = c\cdot F(n)
 $$
 </div>
+
+On a donc bien $C(n) = \Omega(F(n))$.
 {% enddetails %}
 
 Sa complexité est rédhibitoire.
@@ -285,7 +302,7 @@ algorithme fibonacci_rec(n: int) → int:
 
 L'algorithme se termine puisque le paramètre d'arrêt de la récursion, `n`{.language-}, décroît strictement à chaque appel.
 
-Par une récurrence triviale sur `n`{.language-}, les paramètres `acc_n_1`{.language-} et `acc_n_2`{.language-} de l'appel de `fibonacci_rec_terminale(n - i, acc_n_1, acc_n_2)`{.language-} valent :
+Par une récurrence triviale sur `i`{.language-} (la profondeur de l'appel récursif), les paramètres `acc_n_1`{.language-} et `acc_n_2`{.language-} de l'appel de `fibonacci_rec_terminale(n - i, acc_n_1, acc_n_2)`{.language-} valent :
 
 - `acc_n_1`{.language-} vaut $F(i + 2)$
 - `acc_n_2`{.language-} vaut $F(i + 1)$

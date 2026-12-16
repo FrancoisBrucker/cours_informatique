@@ -296,9 +296,9 @@ Comme l'opération `NAND`{.language-} est récursive primitive, que la compositi
 
 On peut alors, par récurrence, supposer que tout pseudo-code écrit avec moins de $k$ blocs de répétition `pour chaque` est une fonction récursive primitive et considérer un pseudo-code écrit avec $k$ blocs de répétition `pour chaque`.
 
-De part la séquentialité des blocs, on peut se concentrer sur le pseudo-code commençant au premier bloc `pour chaque` des $k+1$ imbrications.
+De part la séquentialité des blocs, on peut se concentrer sur le premier bloc `pour chaque` le plus extérieur. Le corps de ce bloc contient strictement moins de $k$ blocs `pour chaque` puisque le bloc lui-même n'en fait pas partie.
 
-Par hypothèse de récurrence ce pseudo-code s'écrit :
+Par hypothèse de récurrence le corps du bloc est une fonction récursive primitive et ce pseudo-code s'écrit :
 
 ```
 pour chaque x de K:

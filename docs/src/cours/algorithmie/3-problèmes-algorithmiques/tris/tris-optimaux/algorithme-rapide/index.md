@@ -191,18 +191,21 @@ $$
 {% details "preuve formelle" %}
 Formellement, nous ne venons que de montrer que $C(n) = \Omega(n^2)$ puisque l'on n'a pas prouvé que les tableaux triés étaient le cas le pire. Pour conclure la preuve, il nous reste à montrer que $C(n) = \mathcal{O}(n^2)$.
 
-Notons $c \cdot n$ (avec $c$ une constante) le nombre d'opérations hors récursion. Faisons la preuve par récurrence (forte) en prouvant qu'il existe $K \geq c$ tel que $C(n) \leq K \cdot n^2$ pour tout $n\geq 1$.
-Cette hypothèse est trivialement vraie pour $n=1$ (quitte à augmenter $K$) et supposons-la vraie pour tout $m < n$. Examinons le cas $n$ :
+Comme pour [la croissance](#croissance-rapide), notons $c \cdot n$ (avec $c$ une constante) le nombre d'opérations hors récursion pour $n \geq 2$ et $d$ le nombre d'opérations pour $n \leq 1$. Posons $K \coloneqq c + d$ et montrons par récurrence (forte) que $C_{\max}(n) \leq K \cdot n^2 + d$ pour tout $n\geq 0$.
+
+Le terme $d$ est nécessaire car $C_{\max}(0) = d > 0$ : on ne pourrait pas avoir $C_{\max}(0) \leq K \cdot 0^2$.
+
+Cette hypothèse est vraie pour $n = 0$ et $n = 1$ puisque $C_{\max}(0) = C_{\max}(1) = d$. Supposons-la vraie pour tout $m < n$ avec $n \geq 2$ et examinons le cas $n$ :
 
 <div>
 $$
 \begin{array}{lcll}
 C_{\max}(n) & = & c\cdot n + \max_{0 \leq i < n}(C_{\max}(i) + C_{\max}(n-i-1))&\\
-& \leq & c\cdot n + \max_{0 \leq i < n}(K\cdot i^2 + K\cdot(n-i-1)^2)&\text{par hypothèse de récurrence}\\
-& \leq & c\cdot n + \max_{0 \leq i < n}(K\cdot(i + n-i-1)^2)&\text{car } a^2+b^2 \leq (a+b)^2 \text{ pour des entiers positifs}\\
-& \leq & c\cdot n + K\cdot(n-1)^2&\\
-& \leq & c\cdot n + K\cdot n^2 -K(2n-1)&\\
-& \leq & K\cdot n^2 & \text{car } K(2n-1) \geq K\cdot n \geq c\cdot n\\
+& \leq & c\cdot n + \max_{0 \leq i < n}(K\cdot i^2 + K\cdot(n-i-1)^2) + 2d&\text{par hypothèse de récurrence}\\
+& \leq & c\cdot n + \max_{0 \leq i < n}(K\cdot(i + n-i-1)^2) + 2d&\text{car } a^2+b^2 \leq (a+b)^2 \text{ pour des entiers positifs}\\
+& \leq & c\cdot n + K\cdot(n-1)^2 + 2d&\\
+& \leq & K\cdot n^2 + d + (c\cdot n + d - K(2n-1))&\\
+& \leq & K\cdot n^2 + d & \text{car } K(2n-1) \geq K\cdot n = (c + d)\cdot n \geq c\cdot n + d\\
 \end{array}
 $$
 </div>

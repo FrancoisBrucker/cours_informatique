@@ -52,15 +52,6 @@ Cette chaîne est finie puisqu'elle contient $n - n_0$ implications : $P(n)$ est
 
 La récurrence n'est donc qu'une façon de condenser en un seul raisonnement une infinité de preuves finies : une pour chaque entier $n$.
 
-{% info %}
-On peut aussi faire l'inverse et se baser sur la récurrence pour construire les entiers, et donc les mathématiques : c'est l'un des [axiomes de Peano](#axiomes-peano).
-{% endinfo %}
-
-Par exemple, montrons que $\sum_{i=1}^n i = \frac{n(n+1)}{2}$ pour tout $n \geq 1$ :
-
-- **initialisation** : pour $n = 1$, on a $\sum_{i=1}^1 i = 1 = \frac{1 \cdot 2}{2}$,
-- **hérédité** : si $\sum_{i=1}^n i = \frac{n(n+1)}{2}$ alors $\sum_{i=1}^{n+1} i = \frac{n(n+1)}{2} + (n + 1) = \frac{(n+1)(n+2)}{2}$.
-
 ## <span id="récurrence-forte"></span>Récurrence forte
 
 Il arrive souvent que $P(n)$ ne se déduise pas de $P(n-1)$ mais d'une (ou plusieurs) des propriétés $P(m)$ avec $m < n$. C'est par exemple le cas des algorithmes _diviser pour régner_ où un problème de taille $n$ se ramène à des problèmes de taille $\frac{n}{2}$. On utilise alors une hypothèse de récurrence plus forte :
@@ -91,13 +82,6 @@ On suppose que $P$ vérifie les hypothèses de la récurrence forte et on consid
 
 $Q(n)$ est donc vraie pour tout $n \geq n_0$, et $P(n)$ aussi puisque $Q(n)$ implique $P(n)$.
 {% enddetails %}
-
-Par exemple, montrons que tout entier $n \geq 2$ a un diviseur premier :
-
-- **initialisation** : $2$ est premier, c'est donc un diviseur premier de lui-même,
-- **hérédité** : soit $n > 2$ tel que tout entier $2 \leq m < n$ a un diviseur premier. Si $n$ est premier, c'est un diviseur premier de lui-même. Sinon $n = a \cdot b$ avec $2 \leq a < n$ et, par hypothèse de récurrence, $a$ a un diviseur premier qui divise aussi $n$.
-
-La récurrence simple ne permettrait pas de conclure : savoir que $n - 1$ a un diviseur premier ne dit rien sur $n$.
 
 ## <span id="récurrence-bien-fondée"></span>Récurrence sur un ordre bien fondé
 

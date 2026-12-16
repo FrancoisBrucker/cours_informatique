@@ -57,7 +57,11 @@ $$
 {% endexercice %}
 {% details "corrigé" %}
 
-Par récurrence. On suppose $\sum_{i=0}^{n}i^{k-1} = \Theta(n^{k}) = \Omega(n^{k})$.
+Par récurrence sur $k$ (et non sur $n$ : les constantes cachées dans les $\Theta$ peuvent dépendre de $k$).
+
+Pour $k = 0$, on a $\sum_{i=0}^{n}i^0 = n + 1 = \Theta(n)$ (avec la convention $0^0 = 1$).
+
+On suppose $\sum_{i=0}^{n}i^{k-1} = \Theta(n^{k})$ pour $k \geq 1$.
 
 Puis :
 

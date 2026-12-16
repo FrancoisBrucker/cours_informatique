@@ -32,7 +32,7 @@ Nous avons vu que les fonctions primitives récursives étaient des fonctions ca
 La fonction d'Ackermann n'est pas primitive récursive, on va le voir, mais si on fixe son premier paramètre fixé, elle l'est :
 
 {% note "**Proposition**" %}
-La fonction $A_m(n) = \text{Ack}(m, n)$ est primitive récursive pour tout $n$.
+La fonction $A_m(n) = \text{Ack}(m, n)$ est primitive récursive pour tout $m$.
 {% endnote %}
 {% details "preuve", "open" %}
 Par récurrence sur $m$.
@@ -44,7 +44,7 @@ Par récurrence sur $m$.
 
 {% enddetails %}
 
-Retenez bien ce résultat qui peut paraître surprenant, ce n'est pas parce que $A_m(x)$ est primitive récursive pour tout $n$ que $\text{Ack}(m, n)$ l'est. Chaque $A_m(x)$ est construit différemment, on ne peut pas en déduire un schéma général pour construire $\text{Ack}(m, n)$. On retrouvera ce comportement étrange lorsque l'on cherchera à calculer des réels.
+Retenez bien ce résultat qui peut paraître surprenant, ce n'est pas parce que $A_m(x)$ est primitive récursive pour tout $m$ que $\text{Ack}(m, n)$ l'est. Chaque $A_m(x)$ est construit différemment, on ne peut pas en déduire un schéma général pour construire $\text{Ack}(m, n)$. On retrouvera ce comportement étrange lorsque l'on cherchera à calculer des réels.
 
 ### La fonction d'Ackermann n'est pas primitive récursive
 
@@ -76,7 +76,15 @@ $$
 $$
 </div>
 
-Comme $\sum_i\text{Ack}(m_i, n) = \text{Ack}(m_1, n) + \text{Ack}(m_2, n) + \sum_{i>2}\text{Ack}(m_i, n) \leq \text{Ack}(m, n) + \sum_{i>2}\text{Ack}(m_i, n) \leq \text{Ack}(m, n)$ une récurrence triviale permet de conclure.
+On conclut par récurrence sur le nombre $k$ de termes. Le cas $k = 2$ vient d'être démontré. Si la propriété est vraie pour $k$ termes, on considère $k + 1$ termes : le cas $k = 2$ donne un entier $m'$ tel que $\text{Ack}(m_1, n) + \text{Ack}(m_2, n) \leq \text{Ack}(m', n)$ pour tout $n$, et donc :
+
+<div>
+$$
+\sum_{i=1}^{k+1}\text{Ack}(m_i, n) \leq \text{Ack}(m', n) + \sum_{i=3}^{k+1}\text{Ack}(m_i, n)
+$$
+</div>
+
+La somme de droite a $k$ termes : par hypothèse de récurrence, il existe $m$ tel qu'elle soit inférieure à $\text{Ack}(m, n)$ pour tout $n$.
 
 {% enddetails %}
 

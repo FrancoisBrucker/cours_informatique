@@ -812,7 +812,14 @@ Montrer que l'algorithme précédent :
 
 Il est clairement sous la forme récursive terminale. Il finit car chaque récursion se rapproche strictement de la condition d'arrêt.
 
-Enfin, `acc`{.language-} va contenir la factorielle comme le prouve une récurrence triviale sur $n$.
+Enfin, on montre par récurrence sur $n \geq 1$ que `factorielle_term(n, acc)`{.language-} rend $acc \cdot n!$ **pour tout** entier `acc`{.language-} :
+
+- **initialisation** : `factorielle_term(1, acc)`{.language-} rend `acc`{.language-} $= acc \cdot 1!$,
+- **hérédité** : `factorielle_term(n + 1, acc)`{.language-} rend `factorielle_term(n, (n + 1) * acc)`{.language-} qui vaut $(n+1) \cdot acc \cdot n! = acc \cdot (n+1)!$ par hypothèse de récurrence appliquée avec l'accumulateur $(n+1) \cdot acc$.
+
+On en déduit que `factorielle(n)`{.language-} $=$ `factorielle_term(n, 1)`{.language-} $= n!$.
+
+Notez qu'une récurrence directe sur « `factorielle_term(n, 1)`{.language-} rend $n!$ » ne fonctionne pas : l'appel récursif ne se fait pas avec un accumulateur valant 1. Il faut généraliser la propriété à tout accumulateur.
 
 {% enddetails %}
 

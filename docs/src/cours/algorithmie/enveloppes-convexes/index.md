@@ -237,31 +237,31 @@ Remarquez que $P$ n'est pas forcément fini, ni même dénombrable.
 {% endinfo %}
 {% details "Preuve", "open" %}
 
-Nommons $\mathcal{P}$ l'ensemble contenant l'ensemble des points $x$ pouvant s'écrire $x = \sum_{i=1}^m \lambda_i\cdot  x_i$ avec $\sum_{i=1}^m \lambda_i = 1$ et $x_i \in P$ pour tout $1\leq i \leq m$.
+Nommons $\mathcal{P}$ l'ensemble contenant l'ensemble des points $x$ pouvant s'écrire $x = \sum_{i=1}^m \lambda_i\cdot  x_i$ avec $\lambda_i \geq 0$, $\sum_{i=1}^m \lambda_i = 1$ et $x_i \in P$ pour tout $1\leq i \leq m$.
 
 Montrons que cet ensemble est un convexe contenant $P$.
 
 1. comme $x = 1 \cdot x$ pour tout $x \in P$ on a $P \subseteq \mathcal{P}$
-2. soient $u = \sum_{i=1}^p \alpha_i\cdot u_i$ et $v = \sum_{i=1}^{q} {\beta_i}\cdot {v_i}$ deux points de $\mathcal{P}$. Tout élément $s$ du segment $[xx']$ s'écrit $s = \lambda \cdot u + (1-\lambda) \cdot v$ avec $0\leq \lambda \leq 1$. De là $s = \sum_{i=1}^p \lambda \cdot \alpha_i u_i + \sum_{i=1}^{q} (1-\lambda) \cdot \beta_i v_i$ et comme $\sum_{i=1}^p \lambda \cdot \alpha_i + \sum_{i=1}^{q} (1-\lambda) \cdot \beta_i = 1$, on a $s \in \mathcal{P}$
+2. soient $u = \sum_{i=1}^p \alpha_i\cdot u_i$ et $v = \sum_{i=1}^{q} {\beta_i}\cdot {v_i}$ deux points de $\mathcal{P}$. Tout élément $s$ du segment $[uv]$ s'écrit $s = \lambda \cdot u + (1-\lambda) \cdot v$ avec $0\leq \lambda \leq 1$. De là $s = \sum_{i=1}^p \lambda \cdot \alpha_i u_i + \sum_{i=1}^{q} (1-\lambda) \cdot \beta_i v_i$ et comme ces coefficients sont positifs et que $\sum_{i=1}^p \lambda \cdot \alpha_i + \sum_{i=1}^{q} (1-\lambda) \cdot \beta_i = 1$, on a $s \in \mathcal{P}$
 
 Ceci prouve que $\text{Conv}(P) \subseteq \mathcal{P}$. Prouvons la réciproque.
 
-On montre par récurrence sur $m$ que tout point $x = \sum_{i=1}^m \lambda_i x_i$ avec $\sum_{i=1}^m \lambda_i = 1$ et $x_i \in P$ est dans $\text{Conv}(P)$.
+On montre par récurrence sur $m$ que tout point $x = \sum_{i=1}^m \lambda_i x_i$ avec $\lambda_i \geq 0$, $\sum_{i=1}^m \lambda_i = 1$ et $x_i \in P$ est dans $\text{Conv}(P)$.
 
-Comme $P \subseteq \text{Conv}(P)$, la propriété est vraie pour $m=1$. Supposons la vraie pour $m-1 \geq 1$ et considérons $m$. Soit $x = \sum_{i=1}^m \lambda_i\cdot  x_i$ avec $\sum_{i=1}^m \lambda_i = 1$ et $x_i \in P$. On a :
+Comme $P \subseteq \text{Conv}(P)$, la propriété est vraie pour $m=1$. Supposons la vraie pour $m-1 \geq 1$ et considérons $m$. Soit $x = \sum_{i=1}^m \lambda_i\cdot  x_i$ avec $\lambda_i \geq 0$, $\sum_{i=1}^m \lambda_i = 1$ et $x_i \in P$. Si $\lambda_m = 1$, tous les autres $\lambda_i$ sont nuls et $x = x_m \in P \subseteq \text{Conv}(P)$. Sinon $\mu \coloneqq \sum_{j=1}^{m-1}\lambda_j = 1 - \lambda_m > 0$ et on a :
 
 <div>
 $$
 \begin{array}{ccl}
 x &=& \sum_{i=1}^{m-1}\lambda_i\cdot x_i + \lambda_m \cdot x_m \\
-&=&(\sum_{j=1}^{m-1}\lambda_j) \cdot \sum_{i=1}^{m-1}\frac{\lambda_i}{\sum_{j=1}^{m-1}\lambda_j}\cdot x_i + \lambda_m \cdot x_m
+&=&\mu \cdot \sum_{i=1}^{m-1}\frac{\lambda_i}{\mu}\cdot x_i + \lambda_m \cdot x_m
 \end{array}
 $$
 </div>
 
-Comme $\sum_{i=1}^{m-1}\frac{\lambda_i}{\sum_{j=1}^{m-1}\lambda_j} = 1$, $\sum_{i=1}^{m-1}\frac{\lambda_i}{\sum_{j=1}^{m-1}\lambda_j}\cdot x_i$ est dans $\text{Conv}(P)$ par hypothèse de récurrence.
+Comme les coefficients $\frac{\lambda_i}{\mu}$ sont positifs et que $\sum_{i=1}^{m-1}\frac{\lambda_i}{\mu} = 1$, le point $y \coloneqq \sum_{i=1}^{m-1}\frac{\lambda_i}{\mu}\cdot x_i$ est dans $\text{Conv}(P)$ par hypothèse de récurrence.
 
-Le point $x$ est alors sur le segment entre deux points de $\text{Conv}(P)$ : il y est également.
+On a alors $x = \mu \cdot y + (1 - \mu) \cdot x_m$ avec $0 < \mu \leq 1$ : le point $x$ est sur le segment entre deux points $y$ et $x_m$ de $\text{Conv}(P)$, il y est donc également puisque $\text{Conv}(P)$ est convexe.
 
 {% enddetails %}
 
