@@ -15,7 +15,7 @@ Le tri rapide est un algorithme qui a été très utilisé par le passé. On le 
 
 Le principe est ici de séparer le tableau en entrée `T`{.language-} en 2 tableaux `T₁`{.language-} et `T₂`{.language-} et une valeur nommée `pivot`{.language-} de telle sorte que :
 
-- toutes les valeurs de `T₁`{.language-} soient plus petites que `pivot`{.language-}
+- toutes les valeurs de `T₁`{.language-} soient plus petites ou égales à `pivot`{.language-}
 - toutes les valeurs de `T₂`{.language-} soient strictement plus grandes que `pivot`{.language-}
 
 On a coutume de prendre pivot comme étant `T[0]`{.language-}.
@@ -68,7 +68,7 @@ Les _list comprehension_ sont un moyen clair et efficace de générer des listes
 
 ## <span id="preuve-rapide"></span> Preuve
 
-Comme `rapide`{.language-} est une implémentation de la méthode diviser pour régner : on trie deux tableaux, le premier contenant les éléments plus petits ou égaux à `T[0]`{.language-}, l'autre les éléments strictement plus grands, puis on les concatène. Son fonctionnement est donc assuré **si** les récursions s'arrêtent.
+L'algorithme `rapide`{.language-} est une implémentation de la méthode diviser pour régner : on trie deux tableaux, le premier contenant les éléments plus petits ou égaux à `T[0]`{.language-}, l'autre les éléments strictement plus grands, puis on les concatène. Son fonctionnement est donc assuré **si** les récursions s'arrêtent.
 
 C'est effectivement le cas ici puisque les tableaux `T₁`{.language-} et `T₂`{.language-} sont strictement plus petits que  `T`{.language-} et qu'il y a une condition d'arrêt sur la taille du tableau.
 
@@ -76,8 +76,8 @@ C'est effectivement le cas ici puisque les tableaux `T₁`{.language-} et `T₂`
 
 On va noter $n$ la taille du tableau $T$. Les lignes de l'algorithme `rapide`{.language-} hors récursions ne sont **pas** en $\mathcal{O}(1)$ :
 
-- les lignes 5 et 6 sont chacune en $\mathcal{O}(n)$
-- la ligne 10, une concaténation, est aussi en $\mathcal{O}(n)$
+- les lignes 5 et 6 sont chacune en $\Theta(n)$
+- la ligne 10, une concaténation, est aussi en $\Theta(n)$
 
 En ajoutant les lignes 8 et 9 qui effectuent la récursion, on a comme équation de récurrence pour la complexité $C(n)$ de l'algorithme `rapide`{.language-} :
 
@@ -93,7 +93,7 @@ Où $n_1$ est la taille du tableau de gauche et $n_2$ celle de droite ($n_1 + n_
 $$
 \begin{cases}
 C(n) = \Theta(n) + \max_{0 \leq i < n}(C(i) + C(n-i-1))\\
-C(1) = \Theta(1)
+C(0) = C(1) = \Theta(1)
 \end{cases}
 $$
 </div>
@@ -104,8 +104,8 @@ On va montrer que :
 Pour trier un tableau de longueur $n$, les complexités de `rapide`{.language-} sont :
 
 - la complexité (maximale) est $C_{\max}(n) = \Theta(n^2)$,
-- la complexité en moyenne est $C_{\mbox{\scriptsize moy}} =  \Theta(n\ln (n))$,
-- la complexité minimale est $C_{\min}(n) = \Theta(n\ln (n))$,
+- la complexité en moyenne est $C_{\mbox{\scriptsize moy}}(n) = \Theta(n\ln (n))$,
+- la complexité minimale est $C_{\min}(n) = \Theta(n\ln (n))$.
 
 {% endretenir %}
 
@@ -122,6 +122,9 @@ Les complexités minimale $C_{\min}(n)$ et maximale $C_{\max}(n)$ du tri rapide 
 Un découpage d'un tableau de taille $n+1$ contient un découpage d'un tableau de taille $n$ : il suffit d'enlever un élément d'un des deux côtés.
 
 {% enddetails %}
+{% retenir %}
+Les complexités sont (presque) toujours croissantes en leur paramètre, sinon c'est un mauvais paramètre.
+{% endretenir %}
 {% details "preuve formelle", "open" %}
 
 Notons $c \cdot n$ (avec $c$ une constante) le nombre d'opérations hors récursion pour $n \geq 2$ et $d$ le nombre d'opérations pour $n \leq 1$, et faisons la preuve pour $C_{\max}$. On a :
@@ -136,7 +139,7 @@ $$
 </div>
 
 
-Montrons par récurrence forte que $C_{\max}$ est croissante sur $[0 .. n]$ pour tout $n \geq 1$. C'est vrai pour $n = 1$ et $n = 2$ ($C_{\max}(2) = 2c + 2d \geq d$), et on suppose la propriété vraie pour $n \geq 2$. Pour tout $0 \leq i < n$, l'hypothèse de récurrence nous permet d'écrire :
+Montrons par récurrence que $C_{\max}$ est croissante sur $[0 .. n]$ pour tout $n \geq 1$. C'est vrai pour $n = 1$ et $n = 2$ ($C_{\max}(2) = 2c + 2d \geq d$), et on suppose la propriété vraie pour $n \geq 2$. Pour tout $0 \leq i < n$, l'hypothèse de récurrence nous permet d'écrire :
 
 <div>
 $$
@@ -168,7 +171,7 @@ La preuve pour $C_{\min}$ est identique, en associant cette fois à chaque déco
 Le tri rapide est un algorithme de tri bien spécial puisqu'il ne fonctionne pas bien lorsque le tableau en entrée est déjà trié :
 
 {% note "**Proposition**" %}
-La complexité du tri rapide est en $\Theta(n^2)$ avec $n$ la taille du tableau à trier.
+La complexité (maximale) du tri rapide est en $\Theta(n^2)$ avec $n$ la taille du tableau à trier.
 
 Ce cas est atteint si le tableau est déjà trié (par ordre croissant ou décroissant).
 {% endnote %}
@@ -194,36 +197,39 @@ $$
 
 Et donc :
 
+<div>
 $$
 C_{\max}(n) = \Theta(n^2)
 $$
-{% enddetails %}
+</div>
 
-{% details "preuve formelle" %}
-Formellement, nous ne venons que de montrer que $C(n) = \Omega(n^2)$ puisque l'on n'a pas prouvé que les tableaux triés étaient le cas le pire. Pour conclure la preuve, il nous reste à montrer que $C(n) = \mathcal{O}(n^2)$.
+{% enddetails %}
+{% retenir %}
+Comme on découpe des tableaux en deux, on a envie qu'ils soient de même taille pour diviser effectivement le travail à faire. Le pire qu'il puisse arriver est que notre découpage ne serve à rien.
+{% endretenir %}
+{% details "preuve formelle", "open" %}
+Formellement, nous ne venons que de montrer que $C_{\max}(n) = \Omega(n^2)$ puisque l'on n'a pas prouvé que les tableaux triés étaient le cas le pire. Pour conclure la preuve, il nous reste à montrer que $C_{\max}(n) = \mathcal{O}(n^2)$.
 
 Comme pour [la croissance](#croissance-rapide), notons $c \cdot n$ (avec $c$ une constante) le nombre d'opérations hors récursion pour $n \geq 2$ et $d$ le nombre d'opérations pour $n \leq 1$. Posons $K \coloneqq c + d$ et montrons par récurrence (forte) que $C_{\max}(n) \leq K \cdot n^2 + d$ pour tout $n\geq 0$.
 
-Le terme $d$ est nécessaire car $C_{\max}(0) = d > 0$ : on ne pourrait pas avoir $C_{\max}(0) \leq K \cdot 0^2$.
-
-Cette hypothèse est vraie pour $n = 0$ et $n = 1$ puisque $C_{\max}(0) = C_{\max}(1) = d$. Supposons-la vraie pour tout $m < n$ avec $n \geq 2$ et examinons le cas $n$ :
+Notre hypothèse de récurrence est trivialement vraie pour $n = 0$ et $n = 1$. Supposons-la vraie pour tout $m \leq n$ avec $n \geq 1$ et examinons le cas $n +1$ :
 
 <div>
 $$
 \begin{array}{lcll}
-C_{\max}(n) & = & c\cdot n + \max_{0 \leq i < n}(C_{\max}(i) + C_{\max}(n-i-1))&\\
-& \leq & c\cdot n + \max_{0 \leq i < n}(K\cdot i^2 + K\cdot(n-i-1)^2) + 2d&\text{par hypothèse de récurrence}\\
-& \leq & c\cdot n + \max_{0 \leq i < n}(K\cdot(i + n-i-1)^2) + 2d&\text{car } a^2+b^2 \leq (a+b)^2 \text{ pour des entiers positifs}\\
-& \leq & c\cdot n + K\cdot(n-1)^2 + 2d&\\
-& \leq & K\cdot n^2 + d + (c\cdot n + d - K(2n-1))&\\
-& \leq & K\cdot n^2 + d & \text{car } K(2n-1) \geq K\cdot n = (c + d)\cdot n \geq c\cdot n + d\\
+C_{\max}(n+1) & = & c\cdot (n+1) + \max_{0 \leq i \leq n}(C_{\max}(i) + C_{\max}(n-i))&\\
+& \leq & c\cdot (n+1) + \max_{0 \leq i \leq n}(K\cdot i^2 + K\cdot(n-i)^2) + 2d&\text{par hypothèse de récurrence}\\
+& \leq & c\cdot (n+1) + \max_{0 \leq i \leq n}(K\cdot(i + n-i)^2) + 2d&\text{car } a^2+b^2 \leq (a+b)^2 \text{ pour des entiers positifs}\\
+& \leq & c\cdot (n+1) + K\cdot n^2 + 2d&\\
+& \leq & K\cdot (n+1)^2 + d + (c\cdot (n+1) + d - K(2n+1))&\\
+& \leq & K\cdot (n+1)^2 + d & \text{car } K(2n+1) \geq K\cdot (n+1) = (c + d)\cdot (n+1) \geq c\cdot (n+1) + d\\
 \end{array}
 $$
 </div>
 
 Notre hypothèse est démontrée.
 
-On a finalement l'encadrement : $\Omega(n^2) = C_{\max}(n) = \mathcal{O}(n^2)$, ce qui nous permet de conclure que la complexité (maximale) du tri rapide pour un tableau de taille $n$ est $\Theta(n^2)$.
+On a finalement $C_{\max}(n) = \Omega(n^2)$ et $C_{\max}(n) = \mathcal{O}(n^2)$, ce qui nous permet de conclure que la complexité (maximale) du tri rapide pour un tableau de taille $n$ est $\Theta(n^2)$.
 {% enddetails %}
 
 ### Complexité minimale du tri rapide
@@ -237,25 +243,29 @@ Comme $C(n)$ est une [fonction croissante](#croissance-rapide) et que $C(n) = \O
 
 ![croissance convexe](tris-4.png)
 
-On a alors $C_{\min}(\frac{n}{k}) + C_{\min}(\frac{(k-1)n}{k}) \geq 2\cdot C_{\min}(\frac{n}{2})$. Il sera donc **toujours** plus intéressant de couper notre tableau en 2 exactement. Dans ce cas-là, on a l'équation de récurrence : $C_\min(n) = \mathcal{O}(n) + 2 \cdot C_\min(\frac{n}{2})$ et [la preuve de l'algorithme fusion](../algorithme-fusion/#complexités-fusion) nous permet de conclure que :
+On a alors $C_{\min}(\frac{n}{k}) + C_{\min}(\frac{(k-1)n}{k}) \geq 2\cdot C_{\min}(\frac{n}{2})$. Il sera donc **toujours** plus intéressant de couper notre tableau en 2 exactement. Dans ce cas-là, on a l'équation de récurrence : $C_\min(n) = \Theta(n) + 2 \cdot C_\min(\frac{n}{2})$ et [la preuve de l'algorithme fusion](../algorithme-fusion/#complexités-fusion) nous permet de conclure que :
 
+<div>
 $$
-C_{\min}(n) = \mathcal{O}(n\ln(n))
+C_{\min}(n) = \Theta(n\ln(n))
 $$
+</div>
 
 {% enddetails %}
 
-{% info %}
-De façon générale, les courbes de complexités sont sans points d'inflexions (d'où viendraient-ils de toute façon ?). Les complexités plus grandes que $\mathcal{O}(n)$ sont donc (quasiment) toutes convexes.
-{% endinfo %}
-{% details "preuve formelle" %}
+{% retenir %}
+De façon générale, les courbes de complexités sont **croissantes et sans point d'inflexion** (d'où viendraient-ils de toute façon ?). 
+
+Les complexités plus grandes que $\Theta(n)$ sont donc (quasiment) toutes convexes.
+{% endretenir %}
+{% details "preuve formelle", "open" %}
 Faisons la preuve de complexité rigoureusement.
 
 Pour chaque exécution de l'algorithme, on crée (au maximum) deux tableaux à partir du tableau $T$ passé en paramètre. On peut ranger ces créations par *étage*, comme le montre la figure suivante :
 
 ![étages récursions](./étages-récursions.png)
 
-On lance l’algorithme à l'étage 0 avec $T_0$ comme tableau originel. Ce tableau crée (au maximum) les tableaux $T_1$ et $T_2$ à l'étage 1 qui eux-mêmes vont créer d'autres tableaux qui formeront l'étage 2 et ainsi de suite.
+On lance l'algorithme à l'étage 1 avec $T_1$ comme tableau originel. Ce tableau crée (au maximum) les tableaux $T_2$ et $T_3$ à l'étage 2 qui eux-mêmes vont créer d'autres tableaux qui formeront l'étage 3 et ainsi de suite.
 
 Chaque tableau $T_i$ crée donc soit :
 
@@ -263,31 +273,31 @@ Chaque tableau $T_i$ crée donc soit :
 - 1 tableau nommé $T_{2\cdot i}$
 - 2 tableaux nommés $T_{2\cdot i}$ et $T_{2\cdot i + 1}$
 
-L'étage $k>1$ est ainsi formé d'au plus $2^{k-1}$ tableaux, allant des indices $(\sum_{0\leq i \leq k - 2}2^i) +1$ à $(\sum_{0\leq i \leq k-1}2^i)$.
+L'étage $k \geq 1$ est ainsi formé d'au plus $2^{k-1}$ tableaux, allant des indices $(\sum_{0\leq i \leq k - 2}2^i) +1$ à $(\sum_{0\leq i \leq k-1}2^i)$.
 
-Comme chaque exécution de l'algorithme hors récursion est proportionnelle à la taille du tableau en entrée, la complexité totale de l'exécution de toutes les récursions de l'algorithme sera proportionnelle à la somme des tailles des tableaux qui la composent (le tableau de $T_i$ ayant $n_i$ éléments) :
+Comme chaque exécution de l'algorithme hors récursion est proportionnelle à la taille du tableau en entrée, la complexité totale de l'exécution de toutes les récursions de l'algorithme sera proportionnelle à la somme des tailles des tableaux qui la composent (le tableau de $T_i$ ayant $n_i$ éléments). C'est le même argument que celui déjà utilisé pour calculer [la complexité de l'algorithme `k_select`{.language-}](/cours/algorithmie/2-complexités/projet-recherche-élément/#k-select-somme-longueurs) :
 
 <div>
 $$
-C = \mathcal{O}(\sum_{i} n_i)
+C = \Theta(\sum_{i} n_i)
 $$
 </div>
 
 **La complexité minimale sera atteinte pour la plus petite somme de $n_i$**.
 
-Chaque élément est compté 1 fois pour chaque tableau qui le contient. L'ensemble des tableaux ayant un élément $x$ donné forme un chemin allant de $T_1$ à un tableau $T_i$ pour lequel $x$ est choisi comme pivot. En notant $e(x)$ l'étage pour lequel l'élément $x$ de $T_0$ a été choisi comme pivot, la complexité $C$ de l'algorithme vaut alors également :
+Chaque élément est compté 1 fois pour chaque tableau qui le contient. L'ensemble des tableaux ayant un élément $x$ donné forme un chemin allant de $T_1$ à un tableau $T_i$ pour lequel $x$ est choisi comme pivot. En notant $e(x)$ l'étage pour lequel l'élément $x$ de $T_1$ a été choisi comme pivot, la complexité $C$ de l'algorithme vaut alors également :
 
 <div>
 $$
-C = \mathcal{O}(\sum_{x \in T_0}e(x))
+C = \Theta(\sum_{x \in T_1}e(x))
 $$
 </div>
 
-La complexité minimale va donc être atteinte pour des arbres les plus tassés possibles puisqu'un élément $x$ choisi tard comme pivot aura un $e(x)$ plus important qu'un élément choisi plus tôt comme pivot. Comme chaque arbre de chaque étage produit 1 pivot on en conclut que :
+La complexité minimale va donc être atteinte pour des étages les plus remplis possibles puisqu'un élément $x$ choisi tard comme pivot aura un $e(x)$ plus important qu'un élément choisi plus tôt comme pivot. Comme chaque tableau de chaque étage produit 1 pivot on en conclut que :
 
-**La complexité minimale est atteinte si chaque étage $k$ est constitué du nombre maximum d'arbres, c'est-à-dire $2^k$**.
+**La complexité minimale est atteinte si chaque étage $k$ est constitué du nombre maximum de tableaux, c'est-à-dire $2^{k-1}$**.
 
-Comme le nombre total d'arbres vaut $n$ on en déduit que pour les arbres réalisant la complexité minimale, on a :
+Comme le nombre total de tableaux vaut $n$ on en déduit que, pour la complexité minimale avec $K$ étages pleins, on a :
 
 <div>
 $$
@@ -295,11 +305,11 @@ n = 1 + \sum_{2 \leq k \leq K}2^{k-1} = 2^K - 1
 $$
 </div>
 
-La hauteur minimale de l'arbre est donc atteinte pour $K \simeq \log_2(n)$ avec des rangées pleines. Cet arbre minimisera effectivement $C = \mathcal{O}(\sum_{x \in T_0}e(x))$ puisque toutes les couches minimales seront prises. Pour cet arbre on aura $K=\log_2(n)$ et :
+Le nombre minimal d'étages est donc $K = \log_2(n + 1) \simeq \log_2(n)$, tous pleins. Cette configuration minimise effectivement $C = \Theta(\sum_{x \in T_1}e(x))$ puisque tous les étages les plus bas sont pris. On a alors :
 
 <div>
 $$
-C_{\min} = \mathcal{O}(\sum_{x \in T_0}e(x)) = \sum_{1 \leq k \leq K}k\cdot 2^{k-1} = (K-1)2^{K} + 1 = \mathcal{O}(n\log_2(n))
+C_{\min}(n) = \Theta(\sum_{x \in T_1}e(x)) = \Theta(\sum_{1 \leq k \leq K}k\cdot 2^{k-1}) = \Theta((K-1)2^{K} + 1) = \Theta(n\log_2(n))
 $$
 </div>
 
@@ -316,56 +326,59 @@ La complexité en moyenne du tri rapide est en $\Theta(n\ln(n))$ avec $n$ la tai
 
 Si le tableau suit [le modèle aléatoire](../../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire), chaque élément de `T[1:]`{.language-} a [autant de chances d'être plus grand que plus petit](../../../../2-complexités/complexité-moyenne/#ordre-tableau-aléatoire) que `T[0]`{.language-}. Par linéarité de l'espérance, la moitié de `T[1:]`{.language-} est en moyenne plus grande que `T[0]`{.language-}. De là, en moyenne, on va toujours couper le tableau en 2 parties (plus ou moins) égales.
 
-Si l'on coupe toujours au milieu on a alors la même équation que pour la complexité minimale : $C(n) = \mathcal{O}(n) + 2 \cdot C(\frac{n}{2})$, ce qui donne une complexité de $\mathcal{O}(n\ln(n))$.
+Si l'on coupe toujours au milieu on a alors la même équation que pour la complexité minimale : $C(n) = \Theta(n) + 2 \cdot C(\frac{n}{2})$, ce qui donne une complexité de $\Theta(n\ln(n))$.
 
 {% enddetails %}
-{% details "preuve formelle" %}
+{% retenir %}
+Si on utilise le modèle aléatoire, on fait (presque) toujours en moyenne la moitié du chemin maximum.
+{% endretenir %}
+{% details "preuve formelle", "open" %}
 Il faut résoudre l'équation :
 
 <div>
 $$
-C_{\mbox{moy}}(n) = \mathcal{O}(n) + \sum_{0 \leq i < n}p_i(C_{\mbox{moy}}(i) + C_{\mbox{moy}}(n-i-1))
+C_{\text{\scriptsize moy}}(n) = \Theta(n) + \sum_{0 \leq i < n}p_i(C_{\text{\scriptsize moy}}(i) + C_{\text{\scriptsize moy}}(n-i-1))
 $$
 </div>
 
-où $p_i$ est la probabilité que le pivot soit le $(i+1)$-ème plus petit élément du tableau. On suppose pour cela que notre tableau suit [le modèle aléatoire](../../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire) et donc [que $p_i = \frac{1}{n}$](../../../../2-complexités/complexité-moyenne/#proba-k-tableau-aléatoire) pour tout $i$.
+où $p_i$ est la probabilité que le pivot soit le $(i+1)$-ème plus petit élément du tableau. On suppose pour cela que notre tableau suit [le modèle aléatoire](../../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire) et donc que $p_i = \frac{1}{n}$ pour tout $i$ :
 
 <div>
 $$
-C_{\mbox{moy}}(n) = \mathcal{O}(n) + \frac{1}{n}\sum_{0 \leq i < n}(C_{\mbox{moy}}(i) + C_{\mbox{moy}}(n-i-1))
+C_{\text{\scriptsize moy}}(n) = \Theta(n) + \frac{1}{n}\sum_{0 \leq i < n}(C_{\text{\scriptsize moy}}(i) + C_{\text{\scriptsize moy}}(n-i-1))
 $$
 </div>
 
-Pour éviter de nous trimballer des $\mathcal{O}(n)$ partout, on va considérer que l'on y effectue $K\cdot n$ opérations où $K$ est une constante. On peut alors écrire :
+Pour éviter de nous trimballer des $\Theta(n)$ partout, on va faire comme pour les preuves précédentes et noter $c \cdot n$ (avec $c$ une constante) le nombre d'opérations hors récursion pour $n \geq 2$ et $d$ le nombre d'opérations pour $n \leq 1$. On peut alors écrire :
 
 <div>
 $$
-C_{\mbox{moy}}(n) = K\cdot n + \frac{1}{n}\sum_{0 \leq i < n}(C_{\mbox{moy}}(i) + C_{\mbox{moy}}(n-i-1))
+C_{\text{\scriptsize moy}}(n) = c\cdot n + \frac{1}{n}\sum_{0 \leq i < n}(C_{\text{\scriptsize moy}}(i) + C_{\text{\scriptsize moy}}(n-i-1))
 $$
 </div>
 
 On peut simplifier cette écriture en remarquant que :
 
-- $\sum_{0 \leq i < n}C_{\mbox{moy}}(i) = \sum_{1 \leq i \leq n}C_{\mbox{moy}}(i-1)$
-- $\sum_{0 \leq i < n}C_{\mbox{moy}}(n-i-1) = \sum_{1 \leq i \leq n}C_{\mbox{moy}}(i-1)$
+- $\sum_{0 \leq i < n}C_{\text{\scriptsize moy}}(i) = \sum_{1 \leq i \leq n}C_{\text{\scriptsize moy}}(i-1)$
+- $\sum_{0 \leq i < n}C_{\text{\scriptsize moy}}(n-i-1) = \sum_{1 \leq i \leq n}C_{\text{\scriptsize moy}}(i-1)$
 
 On doit donc résoudre l'équation :
 
 <div>
 $$
-C_{\mbox{moy}}(n) = K\cdot n + \frac{2}{n}\sum_{1 \leq i \leq n}C_{\mbox{moy}}(i-1)
+C_{\text{\scriptsize moy}}(n) = c\cdot n + \frac{2}{n}\sum_{1 \leq i \leq n}C_{\text{\scriptsize moy}}(i-1)
 $$
 </div>
 
-Il va maintenant y avoir 2 astuces coup sur coup. La première astuce est de considérer l'équation $n\cdot C_{\mbox{moy}}(n) - (n-1)\cdot C_{\mbox{moy}}(n-1)$ qui va nous permettre d'éliminer la somme :
+Il va maintenant y avoir 2 astuces coup sur coup. La première astuce est de considérer l'équation $n\cdot C_{\text{\scriptsize moy}}(n) - (n-1)\cdot C_{\text{\scriptsize moy}}(n-1)$ qui va nous permettre d'éliminer la somme :
 
 <div>
 $$
 \begin{array}{lcl}
-n\cdot C_{\mbox{moy}}(n) - (n-1)\cdot C_{\mbox{moy}}(n-1) & = & K\cdot n^2 +2\sum_{1 \leq i \leq n}C_{\mbox{moy}}(i-1)\\
-&&- K\cdot (n-1)^2 - 2\sum_{1 \leq i \leq n-1}C_{\mbox{moy}}(i-1)\\
-&=& K(n^2 - (n-1)^2) + 2\cdot C_{\mbox{moy}}(n-1)\\
-&=& K(2n - 1) + 2\cdot C_{\mbox{moy}}(n-1)\\
+n\cdot C_{\text{\scriptsize moy}}(n) - (n-1)\cdot C_{\text{\scriptsize moy}}(n-1) & = & c\cdot n^2 +2\sum_{1 \leq i \leq n}C_{\text{\scriptsize moy}}(i-1)\\
+&&- c\cdot (n-1)^2 - 2\sum_{1 \leq i \leq n-1}C_{\text{\scriptsize moy}}(i-1)\\
+&=& c(n^2 - (n-1)^2) + 2\cdot C_{\text{\scriptsize moy}}(n-1)\\
+&=& c(2n - 1) + 2\cdot C_{\text{\scriptsize moy}}(n-1)\\
 \end{array}
 $$
 </div>
@@ -374,83 +387,151 @@ On en déduit :
 
 <div>
 $$
-n\cdot C_{\mbox{moy}}(n) = K(2n - 1) + (n+1)\cdot C_{\mbox{moy}}(n-1)
+n\cdot C_{\text{\scriptsize moy}}(n) = c(2n - 1) + (n+1)\cdot C_{\text{\scriptsize moy}}(n-1)
 $$
 </div>
 
 Et maintenant la seconde astuce : on divise l'équation ci-dessus par $n(n+1)$ pour obtenir un terme générique identique des deux côtés de l'équation :
 
+<div>
 $$
-\frac{C_{\mbox{moy}}(n)}{n+1}=\frac{C_{\mbox{moy}}(n-1)}{n} + K\cdot\frac{2n - 1}{n(n+1)}
+\frac{C_{\text{\scriptsize moy}}(n)}{n+1}=\frac{C_{\text{\scriptsize moy}}(n-1)}{n} + c\cdot\frac{2n - 1}{n(n+1)}
 $$
+</div>
 
-On peut alors poser $A(n) = \frac{1}{n+1} \cdot C_{\mbox{moy}}(n)$ et on doit maintenant résoudre :
+On peut alors poser $A(n) \coloneqq \frac{1}{n+1} \cdot C_{\text{\scriptsize moy}}(n)$ et on doit maintenant résoudre, pour $n \geq 3$ (il faut que l'équation de récurrence soit valable pour $n$ et pour $n-1$) :
 
+<div>
 $$
-A(n) = A(n-1) + K\cdot\frac{2n - 1}{n(n+1)}
+A(n) = A(n-1) + c\cdot\frac{2n - 1}{n(n+1)}
 $$
+</div>
 
 Ce qui donne :
 
 <div>
 $$
 \begin{array}{lcl}
-A(n) &=& A(n-1) + K\cdot\frac{2n - 1}{n(n+1)}\\
-&=& A(n-2) + K\cdot\frac{2(n-1) - 1}{(n-1)(n)} +  K\cdot\frac{2n - 1}{n(n+1)}\\
+A(n) &=& A(n-1) + c\cdot\frac{2n - 1}{n(n+1)}\\
+&=& A(n-2) + c\cdot\frac{2(n-1) - 1}{(n-1)(n)} +  c\cdot\frac{2n - 1}{n(n+1)}\\
 &=& \dots \\
-&=&K \sum_{i=1}^{n}\frac{2i-1}{i(i+1)} + A(0)\\
-&=&K \sum_{i=1}^{n}\frac{2}{(i+1)} - K \sum_{i=1}^{n}\frac{1}{i(i+1)} + A(0)\\
+&=&c \sum_{i=3}^{n}\frac{2i-1}{i(i+1)} + A(2)\\
+&=&c \sum_{i=3}^{n}\frac{2}{(i+1)} - c \sum_{i=3}^{n}\frac{1}{i(i+1)} + A(2)\\
 \end{array}
 $$
 </div>
 
-On peut facilement montrer ([on l'a démontré](../../../../intermède-1/sommes-classiques/#problème-Bâle)) que $\sum_{i=1}^{n}\frac{1}{i(i+1)} = \frac{n}{n+1} = \mathcal{O}(1)$ et donc que :
+[On a démontré](../../../../intermède-1/sommes-classiques/#problème-Bâle) que $\sum_{i=1}^{n}\frac{1}{i(i+1)} = \frac{n}{n+1} = \mathcal{O}(1)$, donc $\sum_{i=3}^{n}\frac{1}{i(i+1)} = \mathcal{O}(1)$, et comme $A(2)$ est une constante :
 
 <div>
 $$
 \begin{array}{lcl}
-A(n) &=& 2K\sum_{i=1}^{n}\frac{1}{(i+1)} + \mathcal{O}(1)\\
-&=& 2K\sum_{i=1}^{n}\frac{1}{i} - 2K + \mathcal{O}(1)\\
-&=& 2K\sum_{i=1}^{n}\frac{1}{i} + \mathcal{O}(1)\\
-&=& \mathcal{O}(\sum_{i=1}^{n}\frac{1}{i})\\
+A(n) &=& 2\cdot c\sum_{i=3}^{n}\frac{1}{(i+1)} + \mathcal{O}(1)\\
+&=& 2\cdot c\sum_{i=1}^{n}\frac{1}{i} - 2\cdot c \cdot (1 + \frac{1}{2} + \frac{1}{3} - \frac{1}{n+1}) + \mathcal{O}(1)\\
+&=& 2\cdot c\sum_{i=1}^{n}\frac{1}{i} + \mathcal{O}(1)\\
+&=& \Theta(\sum_{i=1}^{n}\frac{1}{i})\\
 \end{array}
 $$
 </div>
 
-La suite $A(n)$ se comporte comme un $\mathcal{O}(H(n))$ où $H(n) = \sum_{i=1}^{n}\frac{1}{i}$.
+La suite $A(n)$ se comporte comme un $\Theta(H(n))$ où $H(n) = \sum\limits_{i=1}^{n}\frac{1}{i}$.
 
-Cette fonction est connue, elle s'appelle la [série harmonique](https://fr.wikipedia.org/wiki/S%C3%A9rie_harmonique),
-et est [équivalente](https://fr.wikipedia.org/wiki/%C3%89quivalent) à $\ln(n)$ lorsque $n$ tend vers $+\infty$ (ça aussi, [on l'a démontré](../../../../intermède-1/sommes-classiques/#Hn-équivalent)).  On a alors que $\mathcal{O}(H(n)) = \mathcal{O}(\ln(n))$, et enfin :
+On a déjà rencontré cette formule et [on a démontré](../../../../intermède-1/sommes-classiques/#Hn-équivalent) que $\Theta(H(n)) = \Theta(\ln(n))$, donc $A(n) = \Theta(\ln(n))$. En revenant à $C_{\text{\scriptsize moy}}(n) = (n+1)\cdot A(n)$, on obtient :
 
+<div>
 $$
-A(n) = \mathcal{O}(\ln(n))
+C_{\text{\scriptsize moy}}(n) = \Theta(n\ln(n))
 $$
-
-Qui en revenant aux $C_{\mbox{moy}}(n) = (n+1)\cdot A(n)$ donne :
-
-$$
-C_{\mbox{moy}}(n) = \mathcal{O}(n\ln(n))
-$$
+</div>
 
 ouf.
 
-La complexité en moyenne du tri rapide pour un tableau de taille $n$ est $\mathcal{O}(n\ln(n))$ (et même $\Theta(n\ln(n))$ puisqu'elle est supérieure à la complexité minimale).
+
 {% enddetails %}
 
 ## Optimisation
 
-Le faire in place avec nos partitions des tris simples. Utilisation d'un fonction key pour trier selon le pivot
+{% lien %}
 
-> TBD rappel 0/1. Cet algorithme est la **_partition de Hoare_**, proposée par Tony Hoare en 1961. on y sépare le tableau entre les valeurs plus petites et plus grandes qu'un pivot, ce qui revient à trier un tableau de 0 et de 1 en remplaçant chaque valeur par le résultat de sa comparaison au pivot.
->
-> {% lien %}
-> [Partition de Hoare](https://en.wikipedia.org/wiki/Quicksort#Hoare_partition_scheme)
-> partition de Lomuto
-> <https://www.geeksforgeeks.org/dsa/hoares-vs-lomuto-partition-scheme-quicksort/>
-> [lomuto](../../tris-simples/projet/#partitionnement-lomuto)
-> [hoare](../../tris-simples/projet/#partitionnement-hoare)
-> {% endlien %}
+- [Partition de Hoare](https://en.wikipedia.org/wiki/Quicksort#Hoare_partition_scheme)
+- [Partition de Lomuto](https://en.wikipedia.org/wiki/Quicksort#Lomuto_partition_scheme)
+- [Comparaison des deux partitions](https://www.geeksforgeeks.org/dsa/hoares-vs-lomuto-partition-scheme-quicksort/)
 
+{% endlien %}
+
+L'algorithme `rapide`{.language-} tel qu'on l'a écrit crée à chaque appel les nouveaux tableaux `T₁`{.language-}, `T₂`{.language-} et leur concaténation : il n'est pas in place. On peut cependant faire tout le travail directement dans le tableau `T`{.language-}, sans changer les complexités.
+
+Séparer `T[1:]`{.language-} en deux parties, d'abord les valeurs plus petites ou égales au pivot `T[0]`{.language-}, puis celles strictement plus grandes, revient en effet à le trier selon la clé :
+
+<div>
+$$
+\text{clé}(x) \coloneqq \begin{cases}
+0 & \text{si } x \leq T[0]\\
+1 & \text{sinon}
+\end{cases}
+$$
+</div>
+
+C'est exactement comme le paramètre `key`{.language-} de la méthode `sort`{.language-} de python [vu dans le projet des tris simples](../../tris-simples/projet/#tri-du-drapeau-hollandais) : on trie un tableau de 0 et de 1, où chaque valeur est remplacée par le résultat de sa comparaison au pivot. On a vu deux algorithmes in place qui font ce travail :
+
+- le [schéma de partitionnement de Lomuto](../../tris-simples/projet/#partitionnement-lomuto), optimal en nombre de lectures,
+- le [schéma de partitionnement de Hoare](../../tris-simples/projet/#partitionnement-hoare), optimal en nombre d'échanges, au prix d'une lecture de plus.
+
+Comme un échange coûte plus cher qu'une lecture, on utilise le partitionnement de Hoare, proposé par Tony Hoare en 1961 avec le tri rapide lui-même. L'algorithme `partition(T: []int, début: int, fin: int) → int`{.language-} reprend l'algorithme `tri_01_hoare`{.language-} en remplaçant les tests `T[i₀] == 0`{.language-} et `T[i₁ - 1] == 1`{.language-} par des comparaisons au pivot, et en ne travaillant que sur la partie `T[début:fin]`{.language-} du tableau. À la fin de ce tri, `T[début + 1:i₀]`{.language-} ne contient que des valeurs plus petites ou égales au pivot et `T[i₀:fin]`{.language-} que des valeurs strictement plus grandes. On échange alors le pivot avec le dernier élément de la première partie : le pivot est à sa place définitive, en `i₀ - 1`{.language-}, et l'algorithme rend sa position.
+
+
+Le tri rapide in place trie `T[début:fin]`{.language-} en partitionnant puis en triant récursivement les deux parties de chaque côté du pivot. Il n'y a plus rien à combiner puisque les deux parties sont déjà à leur place :
+
+```pseudocode
+algorithme rapide_en_place(T: []int, début: int, fin: int):  # trie T[début:fin]
+    si fin - début > 1:
+        ref p ← partition(T, début, fin)
+        rapide_en_place(T, début, p)
+        rapide_en_place(T, p + 1, fin)
+```
+
+{% code "python" %}
+
+```python
+def partition(T, début, fin):
+    pivot = T[début]
+    i0, i1 = début + 1, fin
+
+    while i0 < i1:
+        while i0 < i1 and T[i0] <= pivot:
+            i0 += 1
+        while i0 < i1 - 1 and T[i1 - 1] > pivot:
+            i1 -= 1
+        if i0 < i1 - 1:
+            T[i0], T[i1 - 1] = T[i1 - 1], T[i0]
+            i0 += 1
+            i1 -= 1
+        else:
+            i1 = i0
+
+    if début < i0 - 1:
+        T[début], T[i0 - 1] = T[i0 - 1], T[début]
+    return i0 - 1
+
+
+def rapide_en_place(T, début=0, fin=None):
+    if fin is None:
+        fin = len(T)
+    if fin - début > 1:
+        p = partition(T, début, fin)
+        rapide_en_place(T, début, p)
+        rapide_en_place(T, p + 1, fin)
+```
+
+{% endcode %}
+
+Pour trier tout le tableau, on appelle :
+
+```pseudocode
+rapide_en_place(T, 0, T.longueur)
+```
+
+Comme `partition(T, début, fin)`{.language-} lit chaque case de `T[début:fin]`{.language-} au plus une fois, elle est en $\Theta(n)$ avec $n \coloneqq$ `fin - début`{.language-}. On retrouve la même équation de récurrence que pour `rapide`{.language-}, donc les mêmes complexités. On a seulement gagné en mémoire, puisqu'on ne crée plus de tableaux. Attention cependant, la pile des appels récursifs peut toujours atteindre une profondeur de $n$ dans le pire des cas, par exemple pour un tableau déjà trié.
 
 ## Conclusion
 
@@ -462,5 +543,5 @@ Le tri rapide a :
 C'est donc _rigolo_ :
 
 {% note "**Fun fact**"  %}
-Commencer par mélanger un tableau pour le trier avec `rapide`{.language-} ensuite est plus rapide en moyenne que de le trier directement.
+Commencer par mélanger un tableau avant de le trier avec `rapide`{.language-} garantit, **quel que soit** le tableau en entrée, une complexité en $\Theta(n\ln(n))$ en moyenne sur les mélanges possibles, alors que le trier directement peut coûter $\Theta(n^2)$, par exemple s'il est déjà trié.
 {% endnote %}

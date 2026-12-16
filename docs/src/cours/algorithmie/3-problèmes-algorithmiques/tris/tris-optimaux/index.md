@@ -28,7 +28,6 @@ Le tri rapide est, malgré sa simplicité apparente, le plus difficile à implé
 
 ## On s'entraîne
 
-> TBD ici tim sort + cycle sort
 {% aller %}
 [Projet : tris optimaux](./projet)
 {% endaller %}

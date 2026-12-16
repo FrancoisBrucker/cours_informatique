@@ -1,7 +1,7 @@
 ---
 layout: layout/post.njk
 
-title: "Projet : tris simples"
+title: "Projet : tris optimaux"
 
 eleventyComputed:
   eleventyNavigation:
@@ -10,16 +10,10 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
+Tout comme pour les tris simples, il existe de nombreux algorithmes de tri optimaux. Nous allons en voir trois, chacun avec leurs propres spécificités.
+
 ## Tim sort
 
-<!-- TBD
-
- projet tri optimaux : tri par monotonie, voir comment on peut l'améliorer en in place  et finir sur tim sort 
-
- Tri par patience
-On distribue les cartes en piles décroissantes, chaque carte allant sur la pile la plus à gauche possible (glouton). Le théorème qui suit est joli : le nombre de piles est égal à la longueur de la plus longue sous-suite croissante. On obtient ainsi un algorithme en O(n log n) pour la LIS, et ce tri fait le lien avec la partie II.
-
--->
 
 [L'algorithme timsort](https://en.wikipedia.org/wiki/Timsort) est l'algorithme utilisé par python pour trier des listes :
 
@@ -44,6 +38,32 @@ Pour un tableau de taille $n$, [l'algorithme timsort](https://en.wikipedia.org/w
 {% info %}
 Ne perdez donc pas de temps à recoder un algorithme de tri : utilisez celui de python !
 {% endinfo %}
+
+Nous allons voir son fonctionnement en détail
+
+### Tri par monotonie
+
+### Tri par monotonie in place
+
+
+### Algorithme final
+
+<!-- TBD
+
+ projet tri optimaux : tri par monotonie, voir comment on peut l'améliorer en in place  et finir sur tim sort 
+
+-->
+
+## Tri par patience
+
+Si le tri par sélection est le tri du joueur de carte, le tri par patience est celui de ceux qui jouent trop au solitaire.
+
+<!-- TBD
+
+ Tri par patience
+On distribue les cartes en piles décroissantes, chaque carte allant sur la pile la plus à gauche possible (glouton). Le théorème qui suit est joli : le nombre de piles est égal à la longueur de la plus longue sous-suite croissante. On obtient ainsi un algorithme en O(n log n) pour la LIS, et ce tri fait le lien avec la partie II.
+
+-->
 
 ## Cycle sort
 

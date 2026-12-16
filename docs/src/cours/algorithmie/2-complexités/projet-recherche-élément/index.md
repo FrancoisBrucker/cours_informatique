@@ -505,7 +505,9 @@ Puis on effectue une récursion sur :
 
 {% enddetails %}
 
-Cette équation nous permet de déduire les complexités minimale et maximale de l'algorithme :
+<span id="k-select-somme-longueurs"></span>
+
+Cette équation montre que le nombre d'opérations effectués pour un tableau $T$ donné sera proportionnelle à la somme des longueurs des différents tableaux appelés récursivement. Ceci va nous permettre de calculer les complexités minimale et maximale de l'algorithme en estimant ces différentes longueurs :
 
 {% exercice %}
 Montrez que la complexité minimale de l'algorithme `k_select(T: []int, k: int) → int`{.language-} pour des tableaux de longueur $n$ est en $\Theta(n)$ et donnez un exemple pour lequel elle est réalisée pour un $k$ donné.
@@ -524,7 +526,7 @@ Montrez que la complexité maximale de l'algorithme `k_select(T: []int, k: int) 
 Vous pourrez remarquer qu'à chaque récursion la longueur du tableau diminue strictement et conclure en développant la formule de $X^n_k(T)$.
 {% endinfo %}
 {% details "corrigé" %}
-La formule récursive précédente montre que pour un tableau $T$ de longueur $n$ donné, $X^n_k(T)$ sera de l'ordre de la somme des longueurs des différents tableaux appelés récursivement. Comme cette longueur diminue strictement à chaque appel cette somme est inférieure à $\sum_{i = 1}^{n}\Theta(i) = \Theta(n^2)$.
+Comme noté, la formule récursive de $X^n_k(T)$ montre que pour un tableau $T$ de longueur $n$ donné, $X^n_k(T)$ sera de l'ordre de la somme des longueurs des différents tableaux appelés récursivement. Comme cette longueur diminue strictement à chaque appel cette somme est inférieure à $\sum_{i = 1}^{n}\Theta(i) = \Theta(n^2)$.
 
 Un exemple simple pour lequel cette complexité arrive est lorsque $T[:-1] = [2p, 2(p-1), ... , 2]$ et que $T[-1] = 2k -1$.
 
