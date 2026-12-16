@@ -221,6 +221,12 @@ $$
 </div>
 
 {% enddetails %}
+
+
+
+
+<span id="équation-2C(n/2)+O(n)"></span>
+
 {% exercice %}
 Que vaut $C(n)$ si :
 
@@ -255,6 +261,67 @@ $$
 </div>
 
 {% enddetails %}
+
+<span id="équation-C(αn)+O(n)"></span>
+
+{% exercice %}
+Que vaut $C(n)$ si ($0 <\alpha < 1$) :
+
+<div>
+$$
+\begin{cases}
+C(n) = \mathcal{O}(n) + C(\alpha \cdot n)\\
+C(1) = \mathcal{O}(1)
+\end{cases}
+$$
+</div>
+
+{% endexercice %}
+{% details "corrigé" %}
+C'est une généralisation de l'équation $C(n) = \mathcal{O}(n) + C(\frac{n}{2})$, qui correspond à $\alpha = \frac{1}{2}$, et on la résout de la même manière :
+
+<div>
+$$
+\begin{array}{lcl}
+C(n) &=& \mathcal{O}(n) + C(\alpha \cdot n)\\
+     &=& \mathcal{O}(n) + \mathcal{O}(\alpha \cdot n) + C(\alpha^2 \cdot n)\\
+     &=& \dots\\
+     &=& \sum\limits_{0\leq i < p} \mathcal{O}(\alpha^i \cdot n) + C(\alpha^p \cdot n)\\
+     &=& \mathcal{O}(n\sum\limits_{0\leq i < p}\alpha^i) + C(\alpha^p \cdot n)\\
+\end{array}
+$$
+</div>
+
+[On a vu précédemment](../sommes-classiques/#problème-r^i) que puisque $0 < \alpha < 1$ :
+
+<div>
+$$
+\sum\limits_{0\leq i < p}\alpha^i = \frac{1-\alpha^{p}}{1-\alpha} \leq \frac{1}{1-\alpha}
+$$
+</div>
+
+Cette borne est une constante qui ne dépend pas de $p$, donc $\mathcal{O}(n\sum\limits_{0\leq i < p}\alpha^i) = \mathcal{O}(n)$ et :
+
+<div>
+$$
+C(n) = \mathcal{O}(n) + C(\alpha^p \cdot n)
+$$
+</div>
+
+On prend $p = \log_{1/\alpha}(n)$ pour avoir $\alpha^p \cdot n = 1$ et obtenir :
+
+<div>
+$$
+\begin{array}{lcl}
+C(n) &=& \mathcal{O}(n) + C(1)\\
+     &=& \mathcal{O}(n) + \mathcal{O}(1)\\
+     &=& \mathcal{O}(n)
+\end{array}
+$$
+</div>
+
+{% enddetails %}
+
 
 Les équations précédentes diminuent la taille du problème d'une quantité constante ou le divisent par une constante. Lorsque l'on fait **plusieurs** appels récursifs en ne diminuant la taille que d'une constante, la complexité explose :
 

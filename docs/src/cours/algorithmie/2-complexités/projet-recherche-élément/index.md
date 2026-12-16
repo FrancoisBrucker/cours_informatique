@@ -15,10 +15,10 @@ Les trois exercices sont des variations d'algorithme cherchant un élément part
 Apprenez-les car ils sont souvent utilisés comme briques d'algorithmes plus complexes. Apprenez également les méthodes utilisées pour leurs calculs de complexité : elles vous permettront de vous en sortir pour une grande majorité des calculs que vous aurez besoin de faire.
 
 {% attention %}
-Ces exercices sont plus durs que ceux précédemment vus et sont de difficulté croissante. Donc :
+Ces exercices sont plus durs que ceux précédemment vus et sont de difficulté croissante (le dernier est **très** dur mais c'est aussi le plus joli). Donc :
 
 1. commencez par faire et intégrer les exercices précédents,
-2. faites ces exercices, quitte à regarder les solutions, et comprenez les raisonnements faits.
+2. faites ces exercices, quitte à regarder les solutions, et comprenez les raisonnements faits,
 3. ajoutez à votre besace de techniques et méthodes de calcul de complexité les différentes astuces et outils utilisés ici.
 {% endattention %}
 
@@ -64,7 +64,7 @@ Simple et efficace, non ?
 
 On montre par récurrence sur la taille $n$ du tableau qu'il existe toujours un col.
 
-1. Initialisation. Si $n=2$ soit $T[0] \leq T[1]$ soit $T[0] \geq T[1]$ (ce qui est équivalent pour $n=2$ à $T[n-1] \leq T[n-2]$). Ces deux cas correspondent aux deux premières possibilités pour un col
+1. Initialisation. Si $n=2$ soit $T[0] \leq T[1]$ soit $T[0] \geq T[1]$ (ce qui est équivalent pour $n=2$ à $T[n-1] \leq T[n-2]$). Ces deux cas correspondent aux deux premières possibilités pour un col.
 2. on suppose la propriété vraie pour $n \geq 2$. Et on se donne un tableau $T$ de taille $n+1$.
 3. l'hypothèse de récurrence stipule que le tableau $T'$ constitué des $n$ premières cases de $T$ ($T'= T[:-1]$) possède un col, disons à l'indice $i^\star$. 3 cas sont possibles :
    1. $i^\star = 0$ et $T'[0] \leq T'[1]$ ce qui implique $T[0] \leq T[1]$ : $i^\star$ est aussi un col pour $T$
@@ -72,8 +72,6 @@ On montre par récurrence sur la taille $n$ du tableau qu'il existe toujours un 
    3. $i^\star = n-1$ et $T'[n-1] \leq T'[n-2]$ ce qui implique $T[n-1] \leq T[n-2]$. On conclut en remarquant que :
       1. soit $T[n] \geq T[n-1]$ et $T[i^\star] \leq \min(T[i^\star-1], T[i^\star+1])$ : $i^\star$ est aussi un col pour $T$
       2. soit $T[n] < T[n-1]$ et $n$ est un col pour $T$.
-
-
 
 {% enddetails %}
 
@@ -90,7 +88,7 @@ Vous expliciterez :
 {% endexercice %}
 {% details "corrigé" %}
 
-La preuve de la 1ère question montrant qu'il existe forcément un col, l'algorithme suivant qui mime directement la définition (lignes 2-3 : 1ère condition, lignes 5-6 : 2ème condition et lignes 8-10 la troisième condition) trouvera forcément un col :
+La preuve de la 1re question montrant qu'il existe forcément un col, l'algorithme suivant qui mime directement la définition (lignes 2-3 : 1re condition, lignes 5-6 : 2e condition et lignes 8-10 : 3e condition) trouvera forcément un col :
 
 ```pseudocode/
 algorithme trouve(T: []int) → int:  # T.longueur > 1
@@ -110,14 +108,16 @@ Sa complexité dans le cas le pire a lieu pour les tableaux dont le premier et s
 - faire échouer le 1er test de la ligne 2 en $\mathcal{O}(1)$ opérations
 - faire échouer le 2e test de la ligne 5 en $\mathcal{O}(1)$ opérations
 - faire les $\mathcal{O}(n)$ itérations de la boucle `pour chaque`{.language-} en :
-  - faisant échouer tous les tests sauf le dernier $\mathcal{O}(1)$ opérations
+  - faisant échouer tous les tests sauf le dernier en $\mathcal{O}(1)$ opérations
   - réussissant le dernier test et en faisant un retour de fonction en $\mathcal{O}(1)$ opérations
 
 La complexité totale maximale est alors :
 
+<div>
 $$
 C(n) = \mathcal{O}(1) + \mathcal{O}(1) + \mathcal{O}(n) \cdot (\mathcal{O}(1) + \mathcal{O}(1)) = \mathcal{O}(n)
 $$
+</div>
 
 On peut aussi utiliser la preuve précédente et _simplifier_ la boucle `pour chaque`{.language-} en gardant la même complexité :
 
@@ -159,6 +159,7 @@ algorithme trouve_vite(T: []int) → int:    # T.longueur > 1
 
     ref début ← 0
     ref fin ← T.longueur - 1
+    ref milieu int
 
     tant que Vrai:
         milieu ← (fin + début) // 2
@@ -211,14 +212,13 @@ L'invariant de boucle de la boucle `tant que`{.language-} est alors :
 
 Avant la première itération on a `T[début] > T[début+1]`{.language-} et `T[fin] > T[fin-1]`{.language-} (puisque `T[0] > T[1]`{.language-} et `T[-1] > T[-2]`{.language-}), et donc aussi `début + 1 < fin`{.language-} (sinon on aurait à la fois `T[début] > T[fin]`{.language-} et `T[fin] > T[début]`{.language-}). À la fin de la première itération, on a soit :
 
-- `T[milieu] <= min(T[milieu - 1], T[milieu + 1])`{.language-} et `milieu`{.language-} est un col
-- `fin' = milieu`{.language-} et `début' = début`{.language-} si `T[milieu] > T[milieu -1]`{.language-}. On a bien `T[fin'] > T[fin'-1]`{.language-} et `T[début'] > T[début'+1]`{.language-}, ce qui implique comme précédemment `début' + 1 < fin'`{.language-} : l'invariant est vérifié.
-- `fin' = fin`{.language-} et `début' = milieu`{.language-} si `T[milieu] <= T[milieu -1]`{.language-} et (comme `milieu`{.language-} n'est pas un col) `T[milieu] > T[milieu + 1]`{.language-}. On a bien `T[début'] > T[début'+1]`{.language-} et `T[fin'] > T[fin'-1]`{.language-}, ce qui implique `début' + 1 < fin'`{.language-} : l'invariant est vérifié.
+- `T[milieu] ≤ min(T[milieu - 1], T[milieu + 1])`{.language-} et `milieu`{.language-} est un col
+- `fin' = milieu`{.language-} et `début' = début`{.language-} si `T[milieu] > T[milieu - 1]`{.language-}. On a bien `T[fin'] > T[fin'-1]`{.language-} et `T[début'] > T[début'+1]`{.language-}, ce qui implique comme précédemment `début' + 1 < fin'`{.language-} : l'invariant est vérifié.
+- `fin' = fin`{.language-} et `début' = milieu`{.language-} si `T[milieu] ≤ T[milieu - 1]`{.language-} et (comme `milieu`{.language-} n'est pas un col) `T[milieu] > T[milieu + 1]`{.language-}. On a bien `T[début'] > T[début'+1]`{.language-} et `T[fin'] > T[fin'-1]`{.language-}, ce qui implique `début' + 1 < fin'`{.language-} : l'invariant est vérifié.
 
 La même démonstration fonctionne à l'identique à la fin de l'itération $i+1$ si l'invariant est vrai à la fin de l'itération $i$.
 
-Comme `fin - début >= 0` et diminue strictement à chaque itération de la boucle `tant que`{.language-}, il arrivera **forcément** un moment où `milieu`{.language-} sera un col.
-
+Comme `fin - début`{.language-} est un entier toujours supérieur ou égal à 2 tant que `milieu`{.language-} n'est pas un col et qu'il diminue strictement à chaque itération de la boucle `tant que`{.language-}, il arrivera **forcément** un moment où `milieu`{.language-} sera un col.
 
 La procédure de la boucle `tant que`{.language-} est identique à la recherche dichotomique puisque l'on se place toujours au milieu de l'espace de recherche. Le cours nous indiquant que la complexité de la recherche dichotomique est $\mathcal{O}(\log_2(n)) = \mathcal{O}(\ln(n))$, on en conclut que l'algorithme `trouve_vite(T)`{.language-} est également en $\mathcal{O}(\ln(n))$ opérations.
 
@@ -235,10 +235,9 @@ On peut en revanche prendre un tableau strictement décroissant sauf pour son de
 
 {% enddetails %}
 
-
 ## <span id="sous-mot"></span> Recherche de sous-mots
 
-On va analyser un algorithme permettant de rechercher des sous-mots d'[un mot d'un alphabet $\mathcal{A}^\star$](../../1-algorithme/bases-théoriques/définition/#définition-mot). Si $m = m_0 \dots m_p$ est un mot de $\mathcal{A}^\star$, un mot $n = n_0\dots n_q$ est un sous-mot de $m$ s'il existe $0\leq i \leq p - q$ tel que $m_{i + k} = n_{k}$ pour tous $0\leq k \leq q$.
+On va analyser un algorithme permettant de rechercher des sous-mots d'[un mot de $\mathcal{A}^\star$](../../1-algorithme/bases-théoriques/définition/#définition-mot). Si $m = m_0 \dots m_p$ est un mot de $\mathcal{A}^\star$, un mot $n = n_0\dots n_q$ est un sous-mot de $m$ s'il existe $0\leq i \leq p - q$ tel que $m_{i + k} = n_{k}$ pour tous $0\leq k \leq q$.
 
 <div id="algorithme-sous-mot"></div>
 
@@ -257,11 +256,30 @@ algorithme sous_mot(m: str, n: str) → bool:
     rendre Faux
 ```
 
-Notez que l'algorithme `sous_mot(m: str, n: str) → bool`{.language-} ne plantera jamais grâce à l'utilisation de l'instruction `(j < n.longueur) ET ...`{.language-} ligne 6. En effet, si ce test est faux (donc $j \geq n.\text{\small longueur}$) le pseudo-code n'évaluera jamais la partie droite de l'instruction `ET`{.language-} et rendra directement `Faux`{.language-} (une instruction `ET`{.language-} n'est vraie que si sa partie gauche et sa partie droite le sont). De là on garantit que les lectures `m[i + j]`{.language-} et `n[j]`{.language-} seront correctes puisque $m.\text{\small longueur} \geq n.\text{\small longueur}$, $0 \leq j < n.\text{\small longueur}$ et $0 \leq i \leq m.\text{\small longueur} - n.\text{\small longueur}$.
+{% code "python" %}
 
-{% retenir %} 
+```python
+def sous_mot(m, n):
+    j = 0
+    if len(n) > len(m):
+        return False
+    for i in range(len(m) - len(n) + 1):
+        while (j < len(n)) and (m[i + j] == n[j]):
+            j = j + 1
+        if j == len(n):
+            return True
+        else:
+            j = 0
+    return False
+```
+
+{% endcode %}
+
+Notez que l'algorithme `sous_mot(m: str, n: str) → bool`{.language-} ne plantera jamais grâce à l'utilisation de l'instruction `(j < n.longueur) ET ...`{.language-} ligne 6. En effet, si ce test est faux (donc $j \geq n.\text{\small longueur}$) le pseudo-code n'évaluera jamais la partie droite de l'instruction `ET`{.language-} et l'expression vaudra directement `Faux`{.language-} (une instruction `ET`{.language-} n'est vraie que si sa partie gauche et sa partie droite le sont). De là on garantit que les lectures `m[i + j]`{.language-} et `n[j]`{.language-} seront correctes puisque $m.\text{\small longueur} \geq n.\text{\small longueur}$, $0 \leq j < n.\text{\small longueur}$ et $0 \leq i \leq m.\text{\small longueur} - n.\text{\small longueur}$.
+
+{% retenir %}
 Le garde-fou de la ligne 6 s'appelle une **_sentinelle_**. C'est une technique utile à connaître pour simplifier le pseudo-code.
-{% endretenir %} 
+{% endretenir %}
 
 La remarque précédente nous assurant que le pseudo-code du programme `sous_mot(m: str, n: str) → bool`{.language-} est correct, à vous de montrer qu'il fait bien ce qu'il est censé faire :
 
@@ -270,13 +288,14 @@ Montrez que l'algorithme `sous_mot(m: str, n: str) → bool`{.language-} rend `V
 {% endexercice %}
 {% details "corrigé" %}
 
-Pour démontrer la finitude, il suffit de démontrer que la boucle `tant que`{.language-} se termine puisque la boucle `pour chaque`{.language-} est forcément finie. Ceci est clair car `j`{.language-} est un entier qui vaut toujours 0 au début de la boucle et qui croît strictement à chaque itération.
+Pour démontrer la finitude, il suffit de démontrer que la boucle `tant que`{.language-} se termine puisque la boucle `pour chaque`{.language-} est forcément finie. Ceci est clair car `j`{.language-} est un entier qui vaut toujours 0 au début de la boucle, qui croît strictement à chaque itération et qui ne peut dépasser `n.longueur`{.language-}.
 
 Il est clair que la boucle `tant que`{.language-} vérifie l'invariant de boucle *à la fin de chaque boucle $m[i +k] = n[k]$ pour tout $0 \leq k < j$*. Comme on n'est sorti de la boucle que si :
+
 - soit $j < n.\text{\small longueur}$ et $m[i + j] \neq n[j]$. Donc $m[i:i+j+1] \neq n[:j+1]$
 - soit $j = n.\text{\small longueur}$. Donc $m[i:i+j] = n$
 
-Comme $i$ parcourt tous les débuts possibles de $n$ dans $m$ on en conclut que l'algorithme ne va répondre vrai que si et seulement si $n$ est un sous-mot de $m$.
+Comme $i$ parcourt tous les débuts possibles de $n$ dans $m$ on en conclut que l'algorithme répond `Vrai`{.language-} si et seulement si $n$ est un sous-mot de $m$.
 
 {% enddetails %}
 
@@ -285,7 +304,7 @@ On peut maintenant déterminer les complexités de notre algorithme.
 {% exercice %}
 
 - Donnez la complexité min et max de l'algorithme `sous_mot(m: str, n: str) → bool`{.language-} à partir de paramètres que vous définirez.
-- donnez des exemples pour lesquels la complexité min et max est atteinte.
+- Donnez des exemples pour lesquels les complexités min et max sont atteintes.
 
 {% endexercice %}
 {% details "corrigé" %}
@@ -320,31 +339,30 @@ $$
 Vous pourrez utiliser le fait que $\mathbb{E}[Y] = \sum\limits_{k \geq 1} P(Y \geq k)$ pour toute variable aléatoire $Y$ à valeurs entières positives.
 {% endinfo %}
 {% details "corrigé" %}
-Pour calculer la complexité en moyenne de l'algorithme il faut estimer le nombre de fois moyen où la boucle tant que est exécutée. Notre modèle étant uniforme cela ne dépendra pas de $i$ puisque $P(m[i+j] = n[j]) = p$ quels que soient $i$ et $j$. On en conclut que la probabilité que la boucle tant que soit exécutée au moins $j$ fois vaut : $p^j$.
+Pour calculer la complexité en moyenne de l'algorithme il faut estimer le nombre moyen d'itérations de la boucle `tant que`{.language-} pour un $i$ donné. Notre modèle étant uniforme cela ne dépendra pas de $i$ puisque $P(m[i+j] = n[j]) = p$ quels que soient $i$ et $j$. On en conclut que la probabilité que la boucle `tant que`{.language-} soit exécutée au moins $j$ fois vaut : $p^j$.
 
-De là, si $X(m, n)$ est une variable aléatoire qui rend le nombre de fois où l'on est passé dans la boucle `tant que`{.language-}, on a :
+De là, si $X$ est la variable aléatoire qui rend le nombre d'itérations de la boucle `tant que`{.language-} pour un $i$ donné (on a $X \leq n.\text{\small longueur}$), on a :
 
 <div>
 $$
-\begin{array}{lclr}
-\mathbb{E}[X] &=& \sum\limits_{j=0}^{n.\text{\small longueur}}P(X \geq j) & \text{on a } E[Y] = \sum\limits_{k\geq 1} P(Y \geq k) \text{ pour toute variable aléatoire à valeurs entières positives }Y\\
-&=& \sum\limits_{j=0}^{n.\text{\small longueur}} p^j
+\begin{array}{lcl}
+\mathbb{E}[X] &=& \sum\limits_{j=1}^{n.\text{\small longueur}}P(X \geq j)\\
+&=& \sum\limits_{j=1}^{n.\text{\small longueur}} p^j
 \end{array}
 $$
 </div>
 
-Comme ceci arrive pour tout $0 \leq i \leq m.\text{\small longueur} - n.\text{\small longueur}$ on arrive bien à la quantité demandée.
+Le coût d'une itération de la boucle `pour chaque`{.language-} est en $\mathcal{O}(1 + X)$, donc en moyenne en $\mathcal{O}(1 + \sum_{j=1}^{n.\text{\small longueur}} p^j) = \mathcal{O}(\sum_{j=0}^{n.\text{\small longueur}} p^j)$. Comme il y a au plus $m.\text{\small longueur} - n.\text{\small longueur} + 1 \leq m.\text{\small longueur}$ itérations de la boucle `pour chaque`{.language-}, on arrive bien à la quantité demandée.
 
 {% enddetails %}
 
 On peut maintenant utiliser le résultat suivant :
 
-
 <div id="série-géométrique"></div>
 
 {% note "**Proposition**" %}
 
-Pour tout réel $\alpha$ on a :
+Pour tout réel $\alpha \neq 1$ on a :
 
 <div>
 $$
@@ -362,11 +380,9 @@ $$
 $$
 </div>
 
-
 {% enddetails %}
 
 <div id="série-géométrique-limite"></div>
-
 
 {% note "**Corollaire**" %}
 
@@ -382,7 +398,6 @@ $$
 
 Pour démontrer le résultat principal de cette partie :
 
-
 {% exercice %}
 
 Montrez que la complexité en moyenne de l'algorithme `sous_mot(m: str, n: str) → bool`{.language-} vaut : $\mathcal{O}(m.\text{\small longueur})$
@@ -390,10 +405,10 @@ Montrez que la complexité en moyenne de l'algorithme `sous_mot(m: str, n: str) 
 {% endexercice %}
 {% details "corrigé" %}
 
-La somme $\sum_{j=0}^{n.\text{\small longueur}}p^j$ de l'équation est bornée par $\frac{1}{1-p}$ qui est une constante dépendant uniquement de l'alphabet et pas des entrées : on peut donc la sortir du $\mathcal{O}$.
+La somme $\sum_{j=0}^{n.\text{\small longueur}}p^j$ de l'équation est bornée par $\frac{1}{1-p}$ (on a $p < 1$ dès que l'alphabet contient au moins deux lettres) qui est une constante dépendant uniquement de l'alphabet et pas des entrées : on peut donc la sortir du $\mathcal{O}$.
 {% enddetails %}
 
-Ce résultat est remarquable puisque l'on a que :
+Ce résultat est remarquable puisque :
 
 - la complexité minimale vaut $\mathcal{O}(\min(n.\text{\small longueur}, m.\text{\small longueur} - n.\text{\small longueur} + 1))$
 - la complexité moyenne vaut $\mathcal{O}(m.\text{\small longueur})$
@@ -411,9 +426,8 @@ On connaît un algorithme pour trouver le plus petit élément d'un tableau. On 
 
 Un $k$-ème plus petit élément $T[i]$ d'un tableau d'entiers $T$ de longueur $n$ est tel que l'on peut séparer les $n-1$ autres éléments de $T$ en deux ensembles : l'un de $k-1$ éléments plus petits ou égaux à $T[i]$ et l'autre de $n-k$ éléments plus grands ou égaux à $T[i]$.
 
-
 ```pseudocode
-algorithme k_select(T: []int, k: int) → int:
+algorithme k_select(T: []int, k: int) → int:  # 1 ≤ k ≤ T.longueur
     ref inf ← 0
     pour chaque x de T[1:]:
         si x < T[0]:
@@ -428,9 +442,28 @@ algorithme k_select(T: []int, k: int) → int:
         rendre k_select(T', k-inf-1)
     sinon:
         rendre T[0]
-
 ```
 
+{% code "python" %}
+
+```python
+def k_select(T, k):
+    inf = 0
+    for x in T[1:]:
+        if x < T[0]:
+            inf = inf + 1
+
+    if inf >= k:
+        T2 = [x for x in T[1:] if x < T[0]]
+        return k_select(T2, k)
+    elif k - inf - 1 > 0:
+        T2 = [x for x in T[1:] if x >= T[0]]
+        return k_select(T2, k - inf - 1)
+    else:
+        return T[0]
+```
+
+{% endcode %}
 
 {% exercice %}
 
@@ -440,26 +473,26 @@ Démontrez que l'algorithme `k_select(T: []int, k: int) → int`{.language-} ren
 {% details "corrigé" %}
 Par récurrence sur la longueur $n$ du tableau. Si $n=1$, on ne peut avoir que $k=1$ et dans ce cas `inf = 0`{.language-}, `k-inf-1 = 0`{.language-} et on rend bien `T[0]`{.language-}.
 
-On suppose la propriété vraie pour une longueur de $n$ et on considère un tableau de longueur $n+1$. On a alors 3 cas :
+On suppose la propriété vraie pour toutes les longueurs inférieures ou égales à $n$ et on considère un tableau de longueur $n+1$. On a alors 3 cas :
 
-- soit `inf ≥ k`{.language-} et il y a au moins $k$ éléments strictement plus petits que `T[0]`{.language-}, le $k$-ème plus petit élément de `T`{.language-} est le $k$-ème plus petit élément de `[x pour chaque x de T[1:] si x < T[0]]`{.language-} qui est trouvé par la récursion par hypothèse de récurrence,
-- soit `inf < k`{.language-} et `k-inf-1 > 0`{.language-}. `T[0]`{.language-} est alors le `inf + 1`{.language-}-ème plus petit élément de $T$ et le $k$-ème plus petit élément de `T`{.language-} est le `k-inf-1`{.language-}-ème plus petit élément de `[x pour chaque x de T[1:] si x ≥ T[0]]`{.language-} qui est trouvé par la récursion par hypothèse de récurrence,
-- soit `k = inf + 1`{.language-} et `T[0]`{.language-} est le $k$-ème plus petit élément de `T`{.language-}.
+- soit `inf ≥ k`{.language-} et il y a au moins $k$ éléments strictement plus petits que `T[0]`{.language-}, un $k$-ème plus petit élément de `[x pour chaque x de T[1:] si x < T[0]]`{.language-} est un $k$-ème plus petit élément de `T`{.language-}. Il est trouvé par la récursion par hypothèse de récurrence,
+- soit `inf < k`{.language-} et `k-inf-1 > 0`{.language-}. `T[0]`{.language-} est alors un `inf + 1`{.language-}-ème plus petit élément de $T$ et un `k-inf-1`{.language-}-ème plus petit élément de `[x pour chaque x de T[1:] si x ≥ T[0]]`{.language-} est un $k$-ème plus petit élément de `T`{.language-}. Il est trouvé par la récursion par hypothèse de récurrence,
+- soit `k = inf + 1`{.language-} et `T[0]`{.language-} est un $k$-ème plus petit élément de `T`{.language-}.
 
 {% enddetails %}
 
-On peut maintenant s'atteler au calcul des complexités min, max et en moyenne de l'algorithme. Pour cela on note $X_k(T)$ le nombre d'opérations élémentaires effectuées par l'exécution de `k_select(T, k)`{.language-}. 
+On peut maintenant s'atteler au calcul des complexités min, max et en moyenne de l'algorithme. Pour cela on note $X^n_k(T)$ le nombre d'opérations élémentaires effectuées par l'exécution de `k_select(T, k)`{.language-} pour un tableau $T$ de longueur $n$. 
 
 {% exercice %}
 Montrez que pour un tableau $T$ et un entier $k$, s'il y a une récursion on a :
 
 <div>
 $$
-X_k(T) = \Theta(T.\text{\small longueur}) + X_{k'}(T')
+X^n_k(T) = \Theta(T.\text{\small longueur}) + X^{n'}_{k'}(T')
 $$
 </div>
 
-Avec $T'$ un tableau tel que $T'.\text{\small longueur} < T.\text{\small longueur}$ et $k' \leq k$.
+Avec $T'$ un tableau tel que $n' = T'.\text{\small longueur} < T.\text{\small longueur} = n$ et $k' \leq k$.
 
 {% endexercice %}
 {% details "corrigé" %}
@@ -472,33 +505,35 @@ Puis on effectue une récursion sur :
 
 {% enddetails %}
 
-Cette équation nous permet de déduire les complexités minimales et maximales de l'algorithme :
+Cette équation nous permet de déduire les complexités minimale et maximale de l'algorithme :
 
 {% exercice %}
-Montrez que la complexité minimale de l'algorithme `k_select(T: []int, k: int) → int`{.language-} est en $\Theta(n)$ et donnez un exemple pour lequel elle est réalisée pour un $k$ donné.
+Montrez que la complexité minimale de l'algorithme `k_select(T: []int, k: int) → int`{.language-} pour des tableaux de longueur $n$ est en $\Theta(n)$ et donnez un exemple pour lequel elle est réalisée pour un $k$ donné.
 {% endexercice %}
 {% details "corrigé" %}
-La boucle affectant la variable `inf`{.language-} ainsi que la création du tableau `T'`{.language-} est en $\Theta(n)$ quels que soient `T`{.language-} et `k`{.language-}. La complexité min est ainsi en $\Omega(n)$.
+Comme $X^n_k(T) \geq 0$ pour tous $k$ et $T$, l'exercice précédent montre que $X^n_k(T) \geq \Theta(n)$ pour tout $T$ et donc la complexité min est en $\Omega(n)$.
 
-De plus si le tableau `T`{.language-} contient exactement $k-1$ éléments strictement plus petits que `T[0]`{.language-} il n'y a pas de récursion, c'est bien la complexité minimale.
-
-Un exemple simple pour lequel cette complexité arrive est lorsque $T[1:] = [2, 4, ... , 2p]$ et que $T[0] = 2k -1$.
+Enfin, si le tableau `T`{.language-} contient exactement $k-1$ éléments strictement plus petits que `T[0]`{.language-} il n'y a pas de récursion, c'est bien la complexité minimale. Un exemple simple pour lequel cette complexité arrive est lorsque $T[1:] = [2, 4, ... , 2p]$ et que $T[0] = 2k -1$.
 
 {% enddetails %}
+
 {% exercice %}
 Montrez que la complexité maximale de l'algorithme `k_select(T: []int, k: int) → int`{.language-} est en $\Theta(n^2)$ et donnez un exemple pour lequel elle est réalisée pour un $k$ donné.
 {% endexercice %}
+{% info %}
+Vous pourrez remarquer qu'à chaque récursion la longueur du tableau diminue strictement et conclure en développant la formule de $X^n_k(T)$.
+{% endinfo %}
 {% details "corrigé" %}
-La formule récursive précédente montre que pour un tableau $T$ donné, $X_k(T)$ sera de l'ordre de la somme des longueurs des différents tableaux appelés récursivement. Comme cette longueur diminue strictement à chaque appel cette somme est inférieure à $\sum_{i = 1}^{n}\Theta(i) = \Theta(n^2)$.
+La formule récursive précédente montre que pour un tableau $T$ de longueur $n$ donné, $X^n_k(T)$ sera de l'ordre de la somme des longueurs des différents tableaux appelés récursivement. Comme cette longueur diminue strictement à chaque appel cette somme est inférieure à $\sum_{i = 1}^{n}\Theta(i) = \Theta(n^2)$.
 
 Un exemple simple pour lequel cette complexité arrive est lorsque $T[:-1] = [2p, 2(p-1), ... , 2]$ et que $T[-1] = 2k -1$.
 
 {% enddetails %}
 
-Les complexités maximale et minimale ne dépendent que de la longueur $n$ du tableau, pas de $k$. On va montrer que ceci est aussi vrai lorsque l'on cherche la complexité en moyenne de l'algorithme. Pour les calculs en moyenne, on supposera (comme précédemment) que $T$ est un tableau aléatoire. 
+Les complexités maximale et minimale ne dépendent que de la longueur $n$ du tableau, pas de $k$. On va montrer que ceci est aussi vrai lorsque l'on cherche la complexité en moyenne de l'algorithme. Pour les calculs en moyenne, on supposera que $T$ est une permutation aléatoire de $[1 .. n]$ : chacune des $n!$ permutations a la même probabilité d'être le tableau $T$.
 
 {% exercice %}
-Lorsque $T$ est un tableau aléatoire, montrez que la moyenne de la longueur $n'$ du tableau de la récursion vaut :
+Lorsque $T$ est une permutation aléatoire, montrez que la moyenne de la longueur $n'$ du tableau de la récursion vaut :
 
 <div>
 $$
@@ -529,89 +564,212 @@ $$
 
 {% enddetails %}
 
-On déduit de l'exercice précédent que $\mathbb{E}[n']$ est maximum pour $k = n/2$, c'est-à-dire lorsque l'on recherche la médiane, et vaut alors $\frac{3n}{4}$. Ceci nous donne une idée pour calculer la complexité en moyenne de notre algorithme. À $k$ fixé et pour notre modèle probabiliste, si on pose $C(n, k) \coloneqq \mathbb{E}[X_k]$ comme étant la complexité en moyenne à $k$ fixé pour une permutation de $[1 .. n]$. La remarque précédente nous incite à penser que :
+On déduit de l'exercice précédent que $\mathbb{E}[n']$ est maximal pour $k \simeq n/2$, c'est-à-dire lorsque l'on recherche la médiane, et vaut alors environ $\frac{3n}{4}$. Ceci nous donne une idée pour calculer la complexité en moyenne de notre algorithme. À $k$ fixé et pour notre modèle probabiliste, on pose :
 
-- $C(n, k)$ va être maximum pour $k = n/2$
+<div>
+$$
+C(n, k) \coloneqq \mathbb{E}[X^n_k]
+$$
+</div>
+
+comme étant la complexité en moyenne à $k$ fixé pour une permutation de $[1 .. n]$. La remarque précédente nous incite à penser :
+
+- que $C(n, k)$ va être maximal pour $k \simeq n/2$,
 - qu'en moyenne la récursion va conserver un tableau de longueur $3n/4$.
 
-Posons $C(n) \coloneqq \max_k(C(n, k))$ et montrons-le.
-
-On va commencer par démontrer deux résultats intermédiaires qui vont nous permettre de conclure rapidement :
+Commençons par établir une équation de récurrence vérifiée par $C(n, k)$ :
 
 {% exercice %}
-Montrez que $C(n)$ est une fonction croissante.
+Montrez que pour tout $1 \leq k \leq n$ on a :
+
+<div>
+$$
+C(n, k) = \Theta(n) + \frac{1}{n}(\sum_{i=1}^{k-1}C(n-i, k-i) + \sum_{i=k+1}^{n}C(i-1, k))
+$$
+</div>
 {% endexercice %}
 {% info %}
-Vous pourrez commencer par montrer que $C(n+1, k) \geq C(n, k)$.
+Vous pourrez distinguer les cas selon la valeur de $T[0]$ et utiliser la linéarité de l'espérance.
 {% endinfo %}
 {% details "corrigé" %}
-On a l'équation $X_k(T) = \Theta(T.\text{\small longueur}) + X_{k'}(T')$, mais on pourrait compter précisément le nombre d'opérations et avoir l'équation exacte : $X_k(T) = \alpha \cdot (T.\text{\small longueur}) + \beta + X_{k'}(T')$ avec $\alpha, \beta \geq 0$ (et $X_k(T) = \alpha \cdot (T.\text{\small longueur}) + \beta$ s'il n'y a pas de récursion).
+Comme $P(T[0] = i) = \frac{1}{n}$ pour tout $i$ si $T$ est une permutation aléatoire de $[1 .. n]$, on a que :
 
-Si $T$ est une permutation aléatoire de $[1 .. n]$ et que $T[0] = i$ (ce qui arrive avec probabilité $\frac{1}{n}$) :
-
-- si $i < k$ on recommence avec les $n - i$ éléments plus grands que $i$ et $k' = k - i$,
+- si $i < k$ on fait une récursion avec les $n - i$ éléments plus grands que $i$ et $k' = k - i$,
 - si $i = k$ il n'y a pas de récursion,
-- si $i > k$ on recommence avec les $i - 1$ éléments plus petits que $i$ et $k' = k$.
+- si $i > k$ on fait une récursion avec les $i - 1$ éléments plus petits que $i$ et $k' = k$.
 
-Dans les deux cas de récursion, le tableau $T'$ est une permutation aléatoire de ses éléments. En notant $S_n(k)$ la somme $\sum_{i = 1}^{k-1}C(n-i, k-i) + \sum_{j = k}^{n-1}C(j, k)$ (on a posé $j = i - 1$ dans la seconde somme), on obtient pour tout $1 \leq k \leq n$ :
-
-<div>
-$$
-C(n, k) = \alpha \cdot n + \beta + \frac{1}{n} \cdot S_n(k)
-$$
-</div>
-
-Montrons par récurrence forte sur $n$ que $C(n+1, k) \geq C(n, k)$ pour tout $1 \leq k \leq n$. On suppose que $C(m+1, k') \geq C(m, k')$ pour tout $m < n$ et tout $1 \leq k' \leq m$.
-
-Comparons $S_{n+1}(k) = \sum_{i = 1}^{k-1}C(n+1-i, k-i) + \sum_{j = k}^{n}C(j, k)$ et $S_n(k)$ :
-
-- par hypothèse de récurrence, $C(n+1-i, k-i) \geq C(n-i, k-i)$ pour tout $1 \leq i \leq k-1$,
-- la seconde somme de $S_{n+1}(k)$ contient tous les termes de celle de $S_n(k)$ plus le terme $C(n, k)$.
-
-On a donc $S_{n+1}(k) \geq S_n(k) + C(n, k)$. De plus, comme $\alpha, \beta \geq 0$, on a $C(n, k) \geq \frac{1}{n}\cdot S_n(k)$, c'est-à-dire $n \cdot C(n, k) \geq S_n(k)$, ce qui donne :
+Dans les deux cas de récursion, le tableau $T'$ est une permutation aléatoire de ses éléments. Comme l'algorithme ne fait que comparer les éléments entre eux, son nombre d'opérations ne dépend que de leur ordre relatif : tout se passe comme si $T'$ était une permutation aléatoire de $[1 .. n']$. Donc : 
 
 <div>
 $$
-\frac{S_n(k) + C(n, k)}{n+1} - \frac{S_n(k)}{n} = \frac{n \cdot C(n, k) - S_n(k)}{n(n+1)} \geq 0
-$$
-</div>
-
-On en conclut :
-
-<div>
-$$
-\begin{array}{lcl}
-C(n+1, k) - C(n, k) &=& \alpha + \frac{1}{n+1}\cdot S_{n+1}(k) - \frac{1}{n}\cdot S_n(k)\\
-&\geq& \alpha + \frac{S_n(k) + C(n, k)}{n+1} - \frac{S_n(k)}{n}\\
-&\geq& 0
+\begin{array}{lclr}
+ C(n, k) &=&\mathbb{E}[X^{n}_k]\\
+&=& \Theta(n) + \frac{1}{n}\sum_{i=1}^{k-1}\mathbb{E}[X^{n-i}_{k-i}] + \frac{1}{n}\sum_{i=k+1}^{n}\mathbb{E}[X^{i-1}_k]\\
+&=&\Theta(n) + \frac{1}{n}\sum_{i=1}^{k-1}C(n-i, k-i) + \frac{1}{n}\sum_{i=k+1}^{n}C(i-1, k)
 \end{array}
 $$
 </div>
-
-Puis comme $C(n) = \max_k C(n, k)$, il existe $k^\star$ tel que $C(n)= C(n, k^\star)$ ce qui permet de conclure puisque : $C(n)= C(n, k^\star) \leq C(n+1, k^\star) \leq C(n+1)$
 {% enddetails %}
 
+Supprimons le paramètre $k$ de l'équation en prenant le max. Posons :
+
+<div>
+$$
+C(n) \coloneqq \max_{1 \leq k \leq n}(C(n, k))
+$$
+</div>
+
+On peut maintenant montrer l'inégalité suivante :
 
 {% exercice %}
 Montrez que pour tout $1\leq k \leq n$ :
 
 <div>
 $$
-\vert \{ n - i \leq \frac{3n}{4} \mid 1 \leq i \leq k - 1\} \vert + \vert \{ i \leq \frac{3n}{4} \mid k \leq i \leq n\} \vert \geq \frac{n}{2}
+\begin{array}{lcl}
+C(n, k)  &\leq& \Theta(n) + \frac{1}{n}(\sum\limits_{i = 1}^{k-1}C(n-i) + \sum\limits_{i = k}^{n}C(i))\\
+\end{array}
 $$
 </div>
 
 {% endexercice %}
 {% details "corrigé" %}
 
-- Si $k < \frac{n}{4}$ ou $k > \frac{3n}{4}$, alors tous les $i$ tels que $\frac{n}{4} \leq i \leq \frac{3n}{4}$ seront soit dans le premier ensemble soit dans le deuxième. Comme il y a $\frac{n}{2}$ possibles, la condition est vérifiée.
-- Si $\frac{n}{4} \leq k \leq \frac{3n}{4}$ les $i$ tels que $\frac{n}{4} \leq i \leq k$ seront dans le premier ensemble et les $i$ tels que $k \leq i \leq \frac{3n}{4}$ seront dans le second. 
-Comme il y a $\frac{n}{2}$ possibles, la condition est vérifiée.
+En posant $j = i - 1$ dans la seconde somme de l'exercice précédent, on obtient :
+
+<div>
+$$
+\begin{array}{lcl}
+C(n, k) &=& \Theta(n) + \frac{1}{n}(\sum_{i = 1}^{k-1}C(n-i, k-i) + \sum_{j = k}^{n-1}C(j, k))\\
+&\leq& \Theta(n) + \frac{1}{n}(\sum_{i = 1}^{k-1}C(n-i) + \sum_{j = k}^{n-1}C(j))\\
+&\leq& \Theta(n) + \frac{1}{n}(\sum_{i = 1}^{k-1}C(n-i) + \sum_{j = k}^{n}C(j))\\
+\end{array}
+$$
+</div>
+
+La première inégalité vient de la définition de $C(m) = \max_{k'} C(m, k')$ et la seconde du fait que $C(n) \geq 0$.
+{% enddetails %}
+
+Pour résoudre cette inéquation on va avoir besoin du fait que $C(n)$ est une fonction croissante pour majorer les deux sommes. Cela semble intuitivement clair : plus le tableau est grand, plus l'algorithme doit travailler. Pour le démontrer proprement, on va comparer l'exécution de l'algorithme sur un tableau et sur ce même tableau privé de son maximum.
+
+Pour un tableau $T$ d'entiers deux à deux distincts, on note $T^-$ le tableau obtenu en supprimant de $T$ son maximum, les autres éléments restant dans le même ordre. Par exemple si $T = [3, 5, 1, 4, 2]$ alors $T^- = [3, 1, 4, 2]$.
+
+{% exercice %}
+Montrez que pour tout tableau $T$ d'entiers deux à deux distincts de longueur $n+1$ et tout $1 \leq k \leq n$ on a :
+
+<div>
+$$
+X^{n+1}_k(T) \geq X^{n}_k(T^-)
+$$
+</div>
+
+{% endexercice %}
+{% info %}
+Vous pourrez procéder par récurrence sur $n$ et distinguer le cas où $T[0]$ est le maximum de $T$ du cas où il ne l'est pas. On supposera que le coût d'un appel sans compter la récursion (la boucle et la création de `T'`{.language-}) croît avec la longueur du tableau.
+{% endinfo %}
+{% details "corrigé" %}
+
+Par récurrence sur $n$. Pour $n = 1$ on a $k = 1$ et $T^-$ est de longueur 1 : l'exécution sur $T^-$ ne fait pas de récursion et coûte donc moins cher que l'appel sur $T$, qui est plus long. On suppose la propriété vraie pour toutes les longueurs strictement plus petites que $n+1$ et on considère un tableau $T$ de longueur $n+1$ et $1 \leq k \leq n$. On a deux cas à distinguer :
+
+Si $T[0] = \max(T)$ : tous les autres éléments sont strictement plus petits que `T[0]`{.language-}, donc la récursion se fait sur $T^-$ puisque l'ordre des éléments est conservé. On a alors $X^{n+1}_k(T) = \Theta(n+1) + X^{n}_k(T^-) \geq X^{n}_k(T^-)$.
+
+Si $T[0] < \max(T)$ : le premier élément de $T$ et de $T^-$ est le même et, comme $\max(T) > T[0]$, les éléments strictement plus petits que $T[0]$ sont les mêmes dans $T$ et dans $T^-$. La récursion se fera donc de la même manière pour $T$ et $T^-$ et on a plusieurs cas :
+
+- si $T[0]$ est l'élément recherché pour $T$ il l'est aussi pour $T^-$ et aucune des deux exécutions ne fait de récursion,
+- sinon $X_k^{n+1}(T) = \Theta(n+1) + X^{n'}_{k'}(T')$ et on distingue deux cas selon que $\max(T)$ soit dans $T'$ ou pas :
+  - si $\max(T)$ n'est pas une valeur de $T'$ alors $T$ et $T^-$ feront la même récursion sur $T'$ : le terme $X^{n'}_{k'}(T')$ est le même pour $T$ et $T^-$,
+  - si $\max(T)$ est une valeur de $T'$, la récursion sur $T^-$ se fait avec le même $k'$ sur le tableau $T'^-$. La longueur de $T'$ est strictement plus petite que $n+1$ et on a $1 \leq k' \leq n'-1$ puisque $T'^-$, de longueur $n'-1$, est le tableau de la récursion sur $T^-$ avec le paramètre $k'$ (l'algorithme ne fait d'appel récursif que si le tableau contient au moins $k'$ éléments). La récurrence s'applique donc : $X_{k'}^{n'}(T') \geq X_{k'}^{n'-1}(T'^-)$.
+
+Dans les trois cas, le coût de la récursion pour $T$ est supérieur ou égal à celui pour $T^-$, et le coût de l'appel courant est plus grand pour $T$ puisqu'il est plus long : on a bien $X^{n+1}_k(T) \geq X^{n}_k(T^-)$.
 
 {% enddetails %}
-On peut maintenant montrer l'équation de récurrence principale :
+
+L'exercice précédent compare les exécutions tableau par tableau. Il reste à passer aux moyennes :
+
+{% exercice %}
+Montrez que $C(n+1, k) \geq C(n, k)$ pour tout $1 \leq k \leq n$, puis en déduire que $C(n)$ est une fonction croissante.
+{% endexercice %}
+{% info %}
+Vous pourrez remarquer que si $T$ est une permutation aléatoire de $[1 .. n+1]$ alors $T^-$ est une permutation aléatoire de $[1 .. n]$.
+{% endinfo %}
+{% details "corrigé" %}
+Si $T$ est une permutation de $[1 .. n+1]$, alors $T^-$ est une permutation de $[1 .. n]$. Réciproquement, chaque permutation de $[1 .. n]$ est obtenue exactement $n+1$ fois, une fois pour chaque position possible de $n+1$ dans $T$. Si $T$ est une permutation aléatoire de $[1 .. n+1]$, $T^-$ est donc une permutation aléatoire de $[1 .. n]$ et l'exercice précédent donne :
+
+<div>
+$$
+C(n+1, k) = \mathbb{E}[X^{n+1}_k(T)] \geq \mathbb{E}[X^{n}_k(T^-)] = C(n, k)
+$$
+</div>
+
+Comme $C(n) = \max_k C(n, k)$, il existe $k^\star$ tel que $C(n)= C(n, k^\star)$ ce qui permet de conclure puisque : 
+
+<div>
+$$
+C(n)= C(n, k^\star) \leq C(n+1, k^\star) \leq C(n+1)
+$$
+</div>
+
+{% enddetails %}
+
+L'argument est élégant : plutôt que de comparer des moyennes par le calcul, on a comparé les exécutions une à une. On peut maintenant chercher une équation vérifiée par $C(n)$ pour pouvoir l'estimer. La preuve va nécessiter une dernière (méga) astuce. On y utilise $\lfloor \frac{3n}{4} \rfloor$ plutôt que $\frac{3n}{4}$ pour compter précisément :
+
+{% exercice %}
+Montrez que pour tout $1\leq k \leq n$ :
+
+<div>
+$$
+\vert \{ 1 \leq i \leq k - 1 \mid n - i \leq \lfloor \frac{3n}{4} \rfloor \} \vert + \vert \{ k \leq i \leq n \mid i \leq \lfloor \frac{3n}{4} \rfloor \} \vert \geq \lfloor \frac{n}{2} \rfloor
+$$
+</div>
+
+{% endexercice %}
+{% info %}
+Vous pourrez remarquer que $n - \lfloor \frac{3n}{4} \rfloor = \lceil \frac{n}{4} \rceil$.
+{% endinfo %}
+{% details "corrigé" %}
+
+Tout entier $i$ tel que $\lceil \frac{n}{4} \rceil \leq i \leq \lfloor \frac{3n}{4} \rfloor$ est compté dans l'un des deux ensembles :
+
+- si $i \leq k-1$, on a $n - i \leq n - \lceil \frac{n}{4} \rceil = \lfloor \frac{3n}{4} \rfloor$ et $i$ est dans le premier ensemble,
+- si $i \geq k$, on a $i \leq \lfloor \frac{3n}{4} \rfloor$ et $i$ est dans le second ensemble.
+
+La somme des deux cardinaux est donc au moins égale au nombre de ces entiers :
+
+<div>
+$$
+\lfloor \frac{3n}{4} \rfloor - \lceil \frac{n}{4} \rceil + 1 = 2\lfloor \frac{3n}{4} \rfloor - n + 1 \geq 2(\frac{3n}{4} - \frac{3}{4}) - n + 1 = \frac{n-1}{2}
+$$
+</div>
+
+Comme la somme des deux cardinaux est un entier supérieur ou égal à $\frac{n-1}{2}$, elle est supérieure ou égale à $\lfloor \frac{n}{2} \rfloor$.
+
+{% enddetails %}
+
+{% exercice %}
+Déduire de l'exercice précédent et de la croissance de $C(n)$ que pour tout $1 \leq k \leq n$ :
+
+<div>
+$$
+\sum_{i = 1}^{k-1}C(n-i) + \sum_{i = k}^{n}C(i) \leq \frac{n-1}{2}\cdot C(\frac{3n}{4}) + \frac{n+1}{2}\cdot C(n)
+$$
+</div>
+
+{% endexercice %}
+{% details "corrigé" %}
+
+La croissance de $C$ et l'exercice précédent (avec $\lfloor \frac{3n}{4} \rfloor \leq \frac{3n}{4}$) montrent que parmi les $n$ valeurs $C(n-i)$ et $C(i)$ de la partie gauche de l'inégalité :
+
+- on choisit $\lfloor \frac{n}{2} \rfloor$ d'entre elles inférieures à $C(\frac{3n}{4})$,
+- les $\lceil \frac{n}{2} \rceil$ autres sont inférieures à $C(n)$.
+
+Comme $\lfloor \frac{n}{2} \rfloor \geq \frac{n-1}{2}$, $\lceil \frac{n}{2} \rceil \leq \frac{n+1}{2}$ et $C(\frac{3n}{4}) \leq C(n)$, on en déduit l'inégalité demandée.
+
+{% enddetails %}
+
+On a donc l'inéquation de récurrence suivante :
+
 {% note "**Proposition**" %}
-On a l'équation :
+Pour tout $n \geq 2$, on a l'inéquation :
 
 <div>
 $$
@@ -622,60 +780,35 @@ $$
 {% endnote %}
 {% details "preuve", "open" %}
 
-Reprenons la définition de $C(n, k)$ :
+Soit $k^\star$ tel que $C(n) = C(n, k^\star)$. Les deux exercices précédents donnent :
 
 <div>
 $$
 \begin{array}{lcl}
-C(n, k) &=& \mathbb{E}[X_k]\\
-&=& \Theta(n) + \frac{1}{n}(\sum_{i = 1}^{k-1}C(n-i, k-i) + \sum_{i = k}^{n-1}C(i, k))\\
-&\leq& \Theta(n) + \frac{1}{n}(\sum_{i = 1}^{k-1}C(n-i) + \sum_{i = k}^{n-1}C(i))\\
-&\leq& \Theta(n) + \frac{1}{n}(\sum_{i = 1}^{k-1}C(n-i) + \sum_{i = k}^{n}C(i))\\
+C(n) = C(n, k^\star) &\leq& \Theta(n) + \frac{1}{n}(\sum\limits_{i = 1}^{k^\star-1}C(n-i) + \sum\limits_{i = k^\star}^{n}C(i))\\
+&\leq& \Theta(n) + \frac{n-1}{2n}\cdot C(\frac{3n}{4}) + \frac{n+1}{2n}\cdot C(n)\\
 \end{array}
 $$
 </div>
 
-Les deux résultats précédents nous montrent alors que :
-
-- plus de la moitié des $n$ valeurs $C(n-i)$ ou $C(i)$ sont inférieures à $C(\frac{3n}{4})$,
-- la moitié restante est inférieure à $C(n)$.
-
-Cette méga astuce nous permet d'écrire :
+Donc :
 
 <div>
 $$
 \begin{array}{lcl}
-C(n, k) &\leq& \Theta(n) + \frac{1}{2}\cdot C(\frac{3n}{4}) + \frac{1}{2}\cdot C(n)\\
+ C(n) &\leq& \frac{2n}{n-1} \cdot \Theta(n) + C(\frac{3n}{4})\\
 \end{array}
 $$
 </div>
 
-Cette équation étant vraie quel que soit $k$ on a :
-
-<div>
-$$
-\begin{array}{lcl}
-C(n) &\leq& \Theta(n) + \frac{1}{2}\cdot C(\frac{3n}{4}) + \frac{1}{2}\cdot C(n)\\
-\end{array}
-$$
-</div>
-
-Et donc :
-<div>
-$$
-\begin{array}{lcl}
-C(n) &\leq& \Theta(n) + C(\frac{3n}{4})\\
-\end{array}
-$$
-</div>
+Ce qui donne l'inégalité demandée puisque $\frac{2n}{n-1} \cdot \Theta(n) =\Theta(n)$.
 
 {% enddetails %}
 
 Et je vous laisse conclure ce (magnifique) exercice :
 
-
 {% exercice %}
-Déduire de la question précédente que :
+Déduire de la proposition précédente que :
 
 <div>
 $$
@@ -699,9 +832,12 @@ C(n) &\leq& \Theta(n) + C(\frac{3n}{4})\\
 $$
 </div>
 
-On peut maintenant utiliser [le résultat précédent](./#série-géométrique-limite) qui permet de borner par 4 la somme $\sum_{i = 0}^{\log_{4/3}(n)} (3/4)^i$ pour avoir : $C(n) \leq \Theta(n)$. Comme de plus $C(n) \geq \Theta(n)$ on a bien l'égalité demandée.
+On peut maintenant utiliser [le résultat précédent](./#série-géométrique-limite) qui permet de borner par 4 la somme $\sum_{i = 0}^{\log_{4/3}(n)} (3/4)^i$ pour avoir : $C(n) = \mathcal{O}(n)$. Comme de plus la complexité minimale est en $\Theta(n)$, on a $C(n) = \Omega(n)$ et donc bien l'égalité demandée.
+
+C'est un cas particulier de [l'équation $C(n) = \mathcal{O}(n) + C(\alpha \cdot n)$](/cours/algorithmie/intermède-1/équations-classiques/#équation-C(αn)+O(n)) avec $\alpha = \frac{3}{4}$.
 
 {% enddetails %}
+
 La complexité en moyenne de l'algorithme `k_select(T: []int, k: int) → int`{.language-} est donc linéaire en la longueur du tableau ! C'est optimal.
 
 {% info %}
@@ -711,7 +847,7 @@ C'est une autre histoire que l'on verra ensemble bien plus tard mais il est tota
 L'astuce de la preuve de la proposition précédente est magnifique car elle permet de se ramener à une somme que l'on sait calculer.
 
 {% retenir %}
-La solution d'une équation de la forme suivante (avec $\alpha < 1$) :
+La solution d'une équation de la forme suivante (avec $0 < \alpha < 1$) :
 
 <div>
 $$

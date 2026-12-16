@@ -10,28 +10,17 @@ eleventyComputed:
 ---
 
 
-> TBD rappel 0/1. Cet algorithme est la **_partition de Hoare_**, proposée par Tony Hoare en 1961. on y sépare le tableau entre les valeurs plus petites et plus grandes qu'un pivot, ce qui revient à trier un tableau de 0 et de 1 en remplaçant chaque valeur par le résultat de sa comparaison au pivot.
->
-> {% lien %}
-> [Partition de Hoare](https://en.wikipedia.org/wiki/Quicksort#Hoare_partition_scheme)
-> partition de Lomuto
-> <https://www.geeksforgeeks.org/dsa/hoares-vs-lomuto-partition-scheme-quicksort/>
-> [lomuto](../tris-simples/projet/#partitionnement-lomuto)
-> [hoare](../tris-simples/projet/#partitionnement-hoare)
-> {% endlien %}
-
-
 
 Le tri rapide est un algorithme qui a été très utilisé par le passé. On le montre encore maintenant car c'est un exemple [d'algorithme diviser pour régner](../algorithme-fusion/) et, surtout, le calcul de ses complexités est très intéressant.
 
-Le principe est ici de séparer le tableau en entrée `T`{.language-} en 2 tableaux `T1`{.language-} et `T2`{.language-} et une valeur nommée `pivot`{.language-} de telle sorte que :
+Le principe est ici de séparer le tableau en entrée `T`{.language-} en 2 tableaux `T₁`{.language-} et `T₂`{.language-} et une valeur nommée `pivot`{.language-} de telle sorte que :
 
-- toutes les valeurs de `T1`{.language-} soient plus petites que `pivot`{.language-}
-- toutes les valeurs de `T2`{.language-} soient strictement plus grandes que `pivot`{.language-}
+- toutes les valeurs de `T₁`{.language-} soient plus petites que `pivot`{.language-}
+- toutes les valeurs de `T₂`{.language-} soient strictement plus grandes que `pivot`{.language-}
 
 On a coutume de prendre pivot comme étant `T[0]`{.language-}.
 
-Une fois ce découpage des données fait, la fonction `combiner`{.language-} est triviale puisqu'il suffit de concaténer `T1`{.language-} trié à `[T[0]]`{.language-} puis à `T2`{.language-} trié.
+Une fois ce découpage des données fait, la fonction `combiner`{.language-} est triviale puisqu'il suffit de concaténer `T₁`{.language-} trié à `[T[0]]`{.language-} puis à `T₂`{.language-} trié.
 
 {% note %}
 Les preuves formelles de complexités sont ardues. On ne vous demande pas de les connaître (mais jetez-y un coup d'œil, elles valent le détour).
@@ -45,51 +34,48 @@ En pseudo-code cela pourrait donner :
 
 ```pseudocode/
 algorithme rapide(T: []int) → []int:
-    si T.longueur <= 1:
-        rendre une copie de T
+    si T.longueur ≤ 1:
+        rendre T[:]  # une copie de T
 
-    ref T1 ← un nouveau tableau contenant tous les éléments T[1:] plus petits ou égaux à T[0]
-    ref T2 ← un nouveau tableau contenant tous les éléments T[1:] strictement plus grand que T[0]
+    ref T₁ ← [x pour chaque x de T[1:] si x ≤ T[0]]
+    ref T₂ ← [x pour chaque x de T[1:] si x > T[0]]
 
-    ref T1' ← rapide(T1)
-    ref T2' ← rapide(T2)
-    rendre T1' + [T[0]] + T2'
+    ref T₁' ← rapide(T₁)
+    ref T₂' ← rapide(T₂)
+    rendre T₁' + [T[0]] + T₂'
 ```
 
 {% code "python" %}
 
-En utilisant [des _list comprehensions_](/cours/coder-et-développer/apprendre-programmation/concepts/conteneurs/listes/#list-comprehension) de python, le code est plus compact et plus clair que sa version en pseudocode :
+Les listes en compréhension du pseudo-code se traduisent directement en [_list comprehensions_](/cours/coder-et-développer/apprendre-programmation/concepts/conteneurs/listes/#list-comprehension) python :
 
 ```python
 def rapide(T):
     if len(T) <= 1:
-        return list(T)
+        return T[:]  # une copie de T
 
-    pivot = T[0]
+    T1 = [x for x in T[1:] if x <= T[0]]
+    T2 = [x for x in T[1:] if x > T[0]]
 
-    T1 = [T[i] for i in range(1, len(T)) if T[i] <= pivot]
-    T2 = [T[i] for i in range(1, len(T)) if T[i] > pivot]
-
-    return rapide(T1) + [pivot] + rapide(T2)
+    T1_trié = rapide(T1)
+    T2_trié = rapide(T2)
+    return T1_trié + [T[0]] + T2_trié
 ```
 
 Les _list comprehension_ sont un moyen clair et efficace de générer des listes. Utilisez-les !
 
 {% endcode %}
 
-Remarquez que l'on a commis quelques abus de notation dans la création du tableau. On peut le faire car :
-
-- on commence à avoir l'habitude d'écrire des algorithmes et on voit très bien comment coder l'abus
-- la lisibilité du pseudo-code en est grandement améliorée
-
 ## <span id="preuve-rapide"></span> Preuve
 
 Comme `rapide`{.language-} est une implémentation de la méthode diviser pour régner : on trie deux tableaux, le premier contenant les éléments plus petits ou égaux à `T[0]`{.language-}, l'autre les éléments strictement plus grands, puis on les concatène. Son fonctionnement est donc assuré **si** les récursions s'arrêtent.
 
-C'est effectivement le cas ici puisque les tableaux `T1`{.language-} et `T2`{.language-} sont strictement plus petits que  `T`{.language-} et qu'il y a une condition d'arrêt sur la taille du tableau.
+C'est effectivement le cas ici puisque les tableaux `T₁`{.language-} et `T₂`{.language-} sont strictement plus petits que  `T`{.language-} et qu'il y a une condition d'arrêt sur la taille du tableau.
 
 ## <span id="complexités-rapide"></span> Complexités
 
+> TBD ici O(n2) puis un n2 si croissant.
+> 
 On va noter $n$ la taille du tableau $T$. Les lignes de l'algorithme `rapide`{.language-} hors récursions ne sont **pas** en $\mathcal{O}(1)$ :
 
 - les lignes 5 et 6 sont chacune en $\mathcal{O}(n)$
@@ -140,7 +126,7 @@ Ce cas est atteint si le tableau est déjà trié (par ordre croissant ou décro
 
 La complexité maximale va arriver si un des deux tableaux est toujours vide. Par exemple lorsque le tableau est déjà trié.
 
-Pour des tableaux triés, `T1`{.language-} ou `T2`{.language-} est vide et l'autre tableau est de taille $n-1$, ce qui donne une complexité de :
+Pour des tableaux triés, `T₁`{.language-} ou `T₂`{.language-} est vide et l'autre tableau est de taille $n-1$, ce qui donne une complexité de :
 
 <div>
 $$
@@ -415,6 +401,21 @@ ouf.
 
 La complexité en moyenne du tri rapide pour un tableau de taille $n$ est $\mathcal{O}(n\ln(n))$ (et même $\Theta(n\ln(n))$ puisqu'elle est supérieure à la complexité minimale).
 {% enddetails %}
+
+## Optimisation
+
+Le faire in place avec nos partitions des tris simples. Utilisation d'un fonction key pour trier selon le pivot
+
+> TBD rappel 0/1. Cet algorithme est la **_partition de Hoare_**, proposée par Tony Hoare en 1961. on y sépare le tableau entre les valeurs plus petites et plus grandes qu'un pivot, ce qui revient à trier un tableau de 0 et de 1 en remplaçant chaque valeur par le résultat de sa comparaison au pivot.
+>
+> {% lien %}
+> [Partition de Hoare](https://en.wikipedia.org/wiki/Quicksort#Hoare_partition_scheme)
+> partition de Lomuto
+> <https://www.geeksforgeeks.org/dsa/hoares-vs-lomuto-partition-scheme-quicksort/>
+> [lomuto](../tris-simples/projet/#partitionnement-lomuto)
+> [hoare](../tris-simples/projet/#partitionnement-hoare)
+> {% endlien %}
+
 
 ## Conclusion
 
