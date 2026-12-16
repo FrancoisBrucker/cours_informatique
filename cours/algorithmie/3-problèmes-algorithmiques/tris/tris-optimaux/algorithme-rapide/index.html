@@ -163,9 +163,6 @@
 <p>Comme <code class="language-">rapide</code> est une implémentation de la méthode diviser pour régner : on trie deux tableaux, le premier contenant les éléments plus petits ou égaux à <code class="language-">T[0]</code>, l'autre les éléments strictement plus grands, puis on les concatène. Son fonctionnement est donc assuré <strong>si</strong> les récursions s'arrêtent.</p>
 <p>C'est effectivement le cas ici puisque les tableaux <code class="language-">T₁</code> et <code class="language-">T₂</code> sont strictement plus petits que  <code class="language-">T</code> et qu'il y a une condition d'arrêt sur la taille du tableau.</p>
 <h2 id="complexites"><span id="complexités-rapide"></span> Complexités</h2>
-<blockquote>
-<p>TBD ici O(n2) puis un n2 si croissant.</p>
-</blockquote>
 <p>On va noter $n$ la taille du tableau $T$. Les lignes de l'algorithme <code class="language-">rapide</code> hors récursions ne sont <strong>pas</strong> en $\mathcal{O}(1)$ :</p>
 <ul>
 <li>les lignes 5 et 6 sont chacune en $\mathcal{O}(n)$</li>
@@ -174,15 +171,15 @@
 <p>En ajoutant les lignes 8 et 9 qui effectuent la récursion, on a comme équation de récurrence pour la complexité $C(n)$ de l'algorithme <code class="language-">rapide</code> :</p>
 <div>
 $$
-C(n) = \underbracket{\mathcal{O}(n)}_{\mbox{hors r\'ecursion}}{} + \underbracket{C(n_1) + C(n_2)}_{\mbox{r\'ecursions}}{}
+C(n) = \underbracket{\Theta(n)}_{\mbox{hors récursion}}{} + \underbracket{C(n_1) + C(n_2)}_{\mbox{récursions}}{}
 $$
 </div>
 <p>Où $n_1$ est la taille du tableau de gauche et $n_2$ celle de droite ($n_1 + n_2 = n-1$). Dans le cas le pire, il faut donc résoudre l'équation :</p>
 <div>
 $$
 \begin{cases}
-C(n) = \mathcal{O}(n) + \max_{0 \leq i < n}(C(i) + C(n-i-1))\\
-C(1) = \mathcal{O}(1)
+C(n) = \Theta(n) + \max_{0 \leq i < n}(C(i) + C(n-i-1))\\
+C(1) = \Theta(1)
 \end{cases}
 $$
 </div>
@@ -196,12 +193,64 @@ $$
 <p>Pour trier un tableau de longueur $n$, les complexités de <code class="language-">rapide</code> sont :</p>
 <ul>
 <li>la complexité (maximale) est $C_{\max}(n) = \Theta(n^2)$,</li>
-<li>la complexité en moyenne est $C_{\mbox{moy}} =  \Theta(n\ln (n))$,</li>
+<li>la complexité en moyenne est $C_{\mbox{\scriptsize moy}} =  \Theta(n\ln (n))$,</li>
 <li>la complexité minimale est $C_{\min}(n) = \Theta(n\ln (n))$,</li>
 </ul>
 </div>
 </div>
 <p>Retenez les complexités ci-dessus et les raisons intuitives de leurs calculs. Si vous voulez aller plus loin, vous pouvez étudier les preuves formelles, surtout qu'elles sont jolies et vous apprendront à calculer des complexités dans des cas non triviaux.</p>
+<p>Commençons par une propriété intuitive (trier un tableau plus grand demande plus de travail) mais qui demande tout de même une preuve :</p>
+<p><span id="croissance-rapide"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Si les opérations hors récursion coûtent exactement $c\cdot n$ opérations pour $n \geq 2$ (avec $c &gt; 0$ une constante) et $d$ opérations pour $n \leq 1$, les complexités minimale $C_{\min}(n)$ et maximale $C_{\max}(n)$ du tri rapide sont des fonctions croissantes de $n$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Notons $c \cdot n$ (avec $c$ une constante) le nombre d'opérations hors récursion.</p>
+<p>Faisons la preuve pour $C_{\max}$. Pour $n \geq 2$, on a :</p>
+<div>
+$$
+\begin{cases}
+C_{\max}(n) = c\cdot n + \max_{0 \leq i < n}(C_{\max}(i) + C_{\max}(n-1-i))\\
+C_{\max}(0) = C_{\max}(1) = d
+\end{cases}
+$$
+</div>
+<p>Montrons par récurrence forte que $C_{\max}$ est croissante sur $[0 .. n]$ pour tout $n \geq 1$. C'est vrai pour $n = 1$. On a aussi $C_{\max}(2) = 2c + 2d \geq d$, ce qui prouve la propriété pour $n = 2$.</p>
+<p>On suppose la propriété vraie pour $n \geq 2$. Un découpage d'un tableau de taille $n$ (pivot exclu) est un couple $(j, n-1-j)$ avec $0 \leq j &lt; n$, et un découpage d'un tableau de taille $n+1$ est un couple $(i, n-i)$ avec $0 \leq i \leq n$. À chaque découpage $(j, n-1-j)$ de $n$ on associe le découpage $(j, n-j)$ de $n+1$, qui coûte plus cher par hypothèse de récurrence :</p>
+<div>
+$$
+C_{\max}(j) + C_{\max}(n-1-j) \leq C_{\max}(j) + C_{\max}(n-j)
+$$
+</div>
+<p>Le maximum sur les découpages de $n$ est donc plus petit que le maximum sur les découpages de $n+1$. Comme de plus $c\cdot n &lt; c\cdot (n+1)$, on a $C_{\max}(n) \leq C_{\max}(n+1)$.</p>
+<p>La preuve pour $C_{\min}$ est identique, en associant cette fois à chaque découpage de $n+1$ un découpage de $n$ moins coûteux, obtenu en retirant un élément d'un des deux côtés.</p>
+</div>
+</details>     
+</div>
+<p>Intuitivement, un découpage d'un tableau de taille $n+1$ contient un découpage d'un tableau de taille $n$ : il suffit d'enlever un élément d'un des deux côtés.</p>
 <h3 id="complexite-maximale-du-tri-rapide">Complexité (maximale) du tri rapide</h3>
 <p>Le tri rapide est un algorithme de tri bien spécial puisqu'il ne fonctionne pas bien lorsque le tableau en entrée est déjà trié :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
@@ -237,11 +286,11 @@ $$
 <div>
 $$
 \begin{array}{lcl}
-C_{\mbox{tri\'e}}(n) &=& \Theta(n) + C_{\mbox{tri\'e}}(0) +  C_{\mbox{tri\'e}}(n-1)\\
-&=&\Theta(n) + C_{\mbox{tri\'e}}(n-1)\\
-&=& \Theta(n) + \Theta(n-1) + C_{\mbox{tri\'e}}(n-2)\\
+C_{\mbox{\scriptsize  trié}}(n) &=& \Theta(n) + C_{\mbox{\scriptsize  trié}}(0) +  C_{\mbox{\scriptsize  trié}}(n-1)\\
+&=&\Theta(n) + C_{\mbox{\scriptsize  trié}}(n-1)\\
+&=& \Theta(n) + \Theta(n-1) + C_{\mbox{\scriptsize  trié}}(n-2)\\
 &=& ...\\
-&=& \sum_{i=1}^{n}\Theta(i) + C_{\mbox{tri\'e}}(0)\\
+&=& \sum_{i=1}^{n}\Theta(i) + C_{\mbox{\scriptsize  trié}}(0)\\
 &=& \Theta(\sum_{i=1}^{n}i)\\
 &=& \Theta(n^2)\\
 \end{array}
@@ -319,7 +368,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Comme $C(n)$ est une fonction croissante et que $C(n) = \Omega(n)$, la complexité de l'algorithme croît de façon linéaire ou plus. Si la forme de $C(n)$ est sans point d'inflexion, au moins asymptotiquement, la courbe de complexité sera au-dessus de sa tangente : c'est une fonction convexe.</p>
+<p>Comme $C(n)$ est une <a href="#croissance-rapide">fonction croissante</a> et que $C(n) = \Omega(n)$, la complexité de l'algorithme croît de façon linéaire ou plus. Si la forme de $C(n)$ est sans point d'inflexion, au moins asymptotiquement, la courbe de complexité sera au-dessus de sa tangente : c'est une fonction convexe.</p>
 <p><img src="tris-4.png" alt="croissance convexe"></p>
 <p>On a alors $C_{\min}(\frac{n}{k}) + C_{\min}(\frac{(k-1)n}{k}) \geq 2\cdot C_{\min}(\frac{n}{2})$. Il sera donc <strong>toujours</strong> plus intéressant de couper notre tableau en 2 exactement. Dans ce cas-là, on a l'équation de récurrence : $C_\min(n) = \mathcal{O}(n) + 2 \cdot C_\min(\frac{n}{2})$ et <a href="../algorithme-fusion/#complexit%C3%A9s-fusion">la preuve de l'algorithme fusion</a> nous permet de conclure que :</p>
 <p>$$
@@ -391,47 +440,11 @@ $$
 C_{\min} = \mathcal{O}(\sum_{x \in T_0}e(x)) = \sum_{1 \leq k \leq K}k\cdot 2^{k-1} = (K-1)2^{K} + 1 = \mathcal{O}(n\log_2(n))
 $$
 </div>
-<p>On a utilisé le fait que $\sum_{1 \leq k \leq K}k\cdot 2^{k-1} = (K-1)2^{K} + 1$ (<a href="../../../interm%C3%A8de-1/sommes-classiques/#probl%C3%A8me-i/2%5Ei">on l'a démontré</a>).</p>
+<p>On a utilisé le fait que $\sum_{1 \leq k \leq K}k\cdot 2^{k-1} = (K-1)2^{K} + 1$ (<a href="../../../../interm%C3%A8de-1/sommes-classiques/#probl%C3%A8me-i/2%5Ei">on l'a démontré</a>).</p>
 </div>
 </details>     
 </div>
 <h3 id="complexite-en-moyenne-du-tri-rapide"><span id="tri-rapide-complexité-moyenne"></span>Complexité en moyenne du tri rapide</h3>
-<blockquote>
-<p>TBD ici prop
-<span id="modèle-aléatoire-50"></span></p>
-</blockquote>
-<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-</svg>
-<div class="pl-8 mb-2 mr-8">
-<p><strong>Proposition</strong></p>
-</div><div class="pl-8 mr-8">
-<p>Soit $T$ un tableau suivant <a href="../../../2-complexit%C3%A9s/complexit%C3%A9-moyenne/#d%C3%A9finition-mod%C3%A8le-tableau-al%C3%A9atoire">le modèle aléatoire</a>, il y a en moyenne 50% d'éléments de $T[1:]$ qui sont strictement plus grands que $T[0]$.</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details open="">
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>preuve</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>Soit $T$ un tableau suivant <a href="../../../2-complexit%C3%A9s/complexit%C3%A9-moyenne/#d%C3%A9finition-mod%C3%A8le-tableau-al%C3%A9atoire">le modèle aléatoire</a>.</p>
-<p>Comme ${\Pr}(T[0] &lt; T[i]) = \frac{1}{2}$ pour tout $0 &lt; i &lt; T.\mbox{\small longueur}$, par linéarité de l'espérance, l'espérance de $\vert \{i \mid i &gt; 0, T[i] &gt; T[0]\} \vert$ vaut $(T.\mbox{\small longueur} - 1)/2$.</p>
-</div>
-</details>     
-</div>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -459,7 +472,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>On utilise <a href="../algorithme-insertion/#mod%C3%A8le-al%C3%A9atoire-50">l'argument utilisé</a> pour calculer la complexité en moyenne du tri par insertion. Si le tableau suit le modèle aléatoire, la moitié de <code class="language-">T[1:]</code> est plus grande que <code class="language-">T[0]</code>. De là, en moyenne, on va toujours couper le tableau en 2 parties (plus ou moins) égales.</p>
+<p>Si le tableau suit <a href="../../../../2-complexit%C3%A9s/complexit%C3%A9-moyenne/#d%C3%A9finition-mod%C3%A8le-tableau-al%C3%A9atoire">le modèle aléatoire</a>, chaque élément de <code class="language-">T[1:]</code> a <a href="../../../../2-complexit%C3%A9s/complexit%C3%A9-moyenne/#ordre-tableau-al%C3%A9atoire">autant de chances d'être plus grand que plus petit</a> que <code class="language-">T[0]</code>. Par linéarité de l'espérance, la moitié de <code class="language-">T[1:]</code> est en moyenne plus grande que <code class="language-">T[0]</code>. De là, en moyenne, on va toujours couper le tableau en 2 parties (plus ou moins) égales.</p>
 <p>Si l'on coupe toujours au milieu on a alors la même équation que pour la complexité minimale : $C(n) = \mathcal{O}(n) + 2 \cdot C(\frac{n}{2})$, ce qui donne une complexité de $\mathcal{O}(n\ln(n))$.</p>
 </div>
 </details>     
@@ -487,7 +500,7 @@ $$
 C_{\mbox{moy}}(n) = \mathcal{O}(n) + \sum_{0 \leq i < n}p_i(C_{\mbox{moy}}(i) + C_{\mbox{moy}}(n-i-1))
 $$
 </div>
-<p>où $p_i$ est la probabilité que le pivot soit le $(i+1)$-ème plus petit élément du tableau. On suppose pour cela que notre tableau suit <a href="../../../2-complexit%C3%A9s/complexit%C3%A9-moyenne/#d%C3%A9finition-mod%C3%A8le-tableau-al%C3%A9atoire">le modèle aléatoire</a> et donc que $p_i = \frac{1}{n}$ pour tout $i$.</p>
+<p>où $p_i$ est la probabilité que le pivot soit le $(i+1)$-ème plus petit élément du tableau. On suppose pour cela que notre tableau suit <a href="../../../../2-complexit%C3%A9s/complexit%C3%A9-moyenne/#d%C3%A9finition-mod%C3%A8le-tableau-al%C3%A9atoire">le modèle aléatoire</a> et donc <a href="../../../../2-complexit%C3%A9s/complexit%C3%A9-moyenne/#proba-k-tableau-al%C3%A9atoire">que $p_i = \frac{1}{n}$</a> pour tout $i$.</p>
 <div>
 $$
 C_{\mbox{moy}}(n) = \mathcal{O}(n) + \frac{1}{n}\sum_{0 \leq i < n}(C_{\mbox{moy}}(i) + C_{\mbox{moy}}(n-i-1))
@@ -547,7 +560,7 @@ A(n) &=& A(n-1) + K\cdot\frac{2n - 1}{n(n+1)}\\
 \end{array}
 $$
 </div>
-<p>On peut facilement montrer (<a href="../../../interm%C3%A8de-1/sommes-classiques/#probl%C3%A8me-B%C3%A2le">on l'a démontré</a>) que $\sum_{i=1}^{n}\frac{1}{i(i+1)} = \frac{n}{n+1} = \mathcal{O}(1)$ et donc que :</p>
+<p>On peut facilement montrer (<a href="../../../../interm%C3%A8de-1/sommes-classiques/#probl%C3%A8me-B%C3%A2le">on l'a démontré</a>) que $\sum_{i=1}^{n}\frac{1}{i(i+1)} = \frac{n}{n+1} = \mathcal{O}(1)$ et donc que :</p>
 <div>
 $$
 \begin{array}{lcl}
@@ -560,7 +573,7 @@ $$
 </div>
 <p>La suite $A(n)$ se comporte comme un $\mathcal{O}(H(n))$ où $H(n) = \sum_{i=1}^{n}\frac{1}{i}$.</p>
 <p>Cette fonction est connue, elle s'appelle la <a href="https://fr.wikipedia.org/wiki/S%C3%A9rie_harmonique">série harmonique</a>,
-et est <a href="https://fr.wikipedia.org/wiki/%C3%89quivalent">équivalente</a> à $\ln(n)$ lorsque $n$ tend vers $+\infty$ (ça aussi, <a href="../../../interm%C3%A8de-1/sommes-classiques/#Hn-%C3%A9quivalent">on l'a démontré</a>).  On a alors que $\mathcal{O}(H(n)) = \mathcal{O}(\ln(n))$, et enfin :</p>
+et est <a href="https://fr.wikipedia.org/wiki/%C3%89quivalent">équivalente</a> à $\ln(n)$ lorsque $n$ tend vers $+\infty$ (ça aussi, <a href="../../../../interm%C3%A8de-1/sommes-classiques/#Hn-%C3%A9quivalent">on l'a démontré</a>).  On a alors que $\mathcal{O}(H(n)) = \mathcal{O}(\ln(n))$, et enfin :</p>
 <p>$$
 A(n) = \mathcal{O}(\ln(n))
 $$</p>
@@ -587,8 +600,8 @@ $$</p>
 <p><a href="https://en.wikipedia.org/wiki/Quicksort#Hoare_partition_scheme">Partition de Hoare</a>
 partition de Lomuto
 <a href="https://www.geeksforgeeks.org/dsa/hoares-vs-lomuto-partition-scheme-quicksort/">https://www.geeksforgeeks.org/dsa/hoares-vs-lomuto-partition-scheme-quicksort/</a>
-<a href="../tris-simples/projet/#partitionnement-lomuto">lomuto</a>
-<a href="../tris-simples/projet/#partitionnement-hoare">hoare</a></p>
+<a href="../../tris-simples/projet/#partitionnement-lomuto">lomuto</a>
+<a href="../../tris-simples/projet/#partitionnement-hoare">hoare</a></p>
 </blockquote>
 </div>
 </div>
