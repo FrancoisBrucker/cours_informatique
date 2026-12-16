@@ -116,41 +116,52 @@ Commençons par une propriété intuitive (trier un tableau plus grand demande p
 <span id="croissance-rapide"></span>
 
 {% note "**Proposition**" %}
-Si les opérations hors récursion coûtent exactement $c\cdot n$ opérations pour $n \geq 2$ (avec $c > 0$ une constante) et $d$ opérations pour $n \leq 1$, les complexités minimale $C_{\min}(n)$ et maximale $C_{\max}(n)$ du tri rapide sont des fonctions croissantes de $n$.
+Les complexités minimale $C_{\min}(n)$ et maximale $C_{\max}(n)$ du tri rapide sont des fonctions croissantes de $n$.
 {% endnote %}
-{% details "preuve", "open" %}
+{% details "preuve intuitive", "open" %}
+Un découpage d'un tableau de taille $n+1$ contient un découpage d'un tableau de taille $n$ : il suffit d'enlever un élément d'un des deux côtés.
 
-Notons $c \cdot n$ (avec $c$ une constante) le nombre d'opérations hors récursion. 
+{% enddetails %}
+{% details "preuve formelle", "open" %}
 
-Faisons la preuve pour $C_{\max}$. Pour $n \geq 2$, on a :
+Notons $c \cdot n$ (avec $c$ une constante) le nombre d'opérations hors récursion pour $n \geq 2$ et $d$ le nombre d'opérations pour $n \leq 1$, et faisons la preuve pour $C_{\max}$. On a :
 
 <div>
 $$
 \begin{cases}
-C_{\max}(n) = c\cdot n + \max_{0 \leq i < n}(C_{\max}(i) + C_{\max}(n-1-i))\\
+C_{\max}(n) = c\cdot n + \max_{0 \leq i < n}(C_{\max}(i) + C_{\max}(n-1-i)) & \text{pour } n \geq 2\\
 C_{\max}(0) = C_{\max}(1) = d
 \end{cases}
 $$
 </div>
 
 
-Montrons par récurrence forte que $C_{\max}$ est croissante sur $[0 .. n]$ pour tout $n \geq 1$. C'est vrai pour $n = 1$. On a aussi $C_{\max}(2) = 2c + 2d \geq d$, ce qui prouve la propriété pour $n = 2$.
-
-On suppose la propriété vraie pour $n \geq 2$. Un découpage d'un tableau de taille $n$ (pivot exclu) est un couple $(j, n-1-j)$ avec $0 \leq j < n$, et un découpage d'un tableau de taille $n+1$ est un couple $(i, n-i)$ avec $0 \leq i \leq n$. À chaque découpage $(j, n-1-j)$ de $n$ on associe le découpage $(j, n-j)$ de $n+1$, qui coûte plus cher par hypothèse de récurrence :
+Montrons par récurrence forte que $C_{\max}$ est croissante sur $[0 .. n]$ pour tout $n \geq 1$. C'est vrai pour $n = 1$ et $n = 2$ ($C_{\max}(2) = 2c + 2d \geq d$), et on suppose la propriété vraie pour $n \geq 2$. Pour tout $0 \leq i < n$, l'hypothèse de récurrence nous permet d'écrire :
 
 <div>
 $$
-C_{\max}(j) + C_{\max}(n-1-j) \leq C_{\max}(j) + C_{\max}(n-j)
+C_{\max}(i) + C_{\max}(n-1-i) \leq C_{\max}(i) + C_{\max}(n-i)
 $$
 </div>
 
-Le maximum sur les découpages de $n$ est donc plus petit que le maximum sur les découpages de $n+1$. Comme de plus $c\cdot n < c\cdot (n+1)$, on a $C_{\max}(n) \leq C_{\max}(n+1)$.
+Et donc : 
+
+<div>
+$$
+\begin{array}{lcl}
+C_{\max}(n+1) &=& c\cdot (n + 1) + \max_{0 \leq i < n+1}(C_{\max}(i) + C_{\max}(n-i))\\
+&\geq&c\cdot (n + 1) + \max_{0 \leq i < n}(C_{\max}(i) + C_{\max}(n-i))\\
+&\geq&c\cdot (n + 1) + \max_{0 \leq i < n}(C_{\max}(i) + C_{\max}(n-1-i))\\
+&\geq&c + C_{\max}(n)\\
+&\geq& C_{\max}(n)\\
+\end{array}
+$$
+</div>
+
 
 La preuve pour $C_{\min}$ est identique, en associant cette fois à chaque découpage de $n+1$ un découpage de $n$ moins coûteux, obtenu en retirant un élément d'un des deux côtés.
 
 {% enddetails %}
-
-Intuitivement, un découpage d'un tableau de taille $n+1$ contient un découpage d'un tableau de taille $n$ : il suffit d'enlever un élément d'un des deux côtés.
 
 ### Complexité (maximale) du tri rapide
 
