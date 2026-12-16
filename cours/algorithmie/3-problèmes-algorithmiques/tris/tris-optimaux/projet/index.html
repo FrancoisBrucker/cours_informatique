@@ -152,7 +152,7 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 <li><strong>la distribution</strong> : on pose les cartes une à une en plusieurs piles,</li>
 <li><strong>le ramassage</strong> : on reprend les cartes des piles dans l'ordre croissant.</li>
 </ol>
-<p>Ce tri est optimal mais son intérêt principal est ailleurs : le nombre de piles construites lors de la distribution est exactement la longueur de la plus longue sous-suite croissante du tableau, problème que l'on a déjà résolu en $\mathcal{O}(n^2)$ <a href="/cours_informatique/cours/algorithmie/2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#plus-longue-sous-s%C3%A9quence">lors de l'étude des complexités</a>.</p>
+<p>Ce tri peut être rendu optimal mais son intérêt principal est ailleurs : le nombre de piles construites lors de la distribution est exactement la longueur de la plus longue sous-suite strictement croissante du tableau, problème que l'on a déjà résolu en $\mathcal{O}(n^2)$ <a href="/cours_informatique/cours/algorithmie/2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#plus-longue-sous-s%C3%A9quence">lors de l'étude des complexités</a>.</p>
 <h3 id="principe">Principe</h3>
 <p>On lit le tableau $T$ de gauche à droite et chaque valeur, que l'on appellera <em>carte</em>, est posée sur une pile selon la règle suivante :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
@@ -176,7 +176,6 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 <p>Tant qu'il reste des cartes, on prend la plus petite carte parmi les sommets des piles non vides.</p>
 </div>
 </div>
-<p>Comme le sommet de chaque pile est sa plus petite carte, la carte prise est la plus petite carte restante : les cartes sont ramassées dans l'ordre croissant.</p>
 <p>Prenons par exemple $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$. La distribution se déroule ainsi (les piles sont écrites de bas en haut) :</p>
 <table>
 <thead>
@@ -345,11 +344,11 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 </tr>
 </tbody>
 </table>
-<p>On obtient bien $[2, 2, 3, 5, 6, 6, 7, 8, 9]$. Ce tri fonctionne à cause de la propriété suivante :</p>
+<p>On obtient bien le tableau trié $[2, 2, 3, 5, 6, 6, 7, 8, 9]$. Montrons que c'est toujours le cas :</p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Montrez qu'à tout moment de la distribution, les sommets des piles sont <strong>strictement</strong> croissants de la gauche vers la droite.</p>
+<p>Montrez que les cartes sont toujours ramassées dans l'ordre croissant : le tableau obtenu à l'issue du ramassage est trié.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -369,23 +368,12 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>On le montre par récurrence sur le nombre de cartes distribuées. C'est vrai lorsqu'il n'y a aucune ou une seule pile. Supposons la propriété vraie avant de poser la carte $x$ :</p>
-<ul>
-<li>
-<p>si on crée une nouvelle pile, c'est que tous les sommets sont strictement plus petits que $x$ : la propriété reste vraie avec $x$ comme sommet le plus à droite.</p>
-</li>
-<li>
-<p>si on pose $x$ sur la pile $p$, alors :</p>
-<ul>
-<li>les sommets des piles d'indices $p' &lt; p$ sont strictement plus petits que $x$ (sinon $x$ aurait été posée sur l'une d'elles),</li>
-<li>l'ancien sommet $s$ de la pile $p$ vérifie $s \geq x$ et le sommet $s'$ de la pile $p+1$ (si elle existe) vérifie $s' &gt; s$ par hypothèse de récurrence, donc $s' &gt; x$.</li>
-</ul>
-<p>Le nouveau sommet $x$ de la pile $p$ est donc strictement compris entre les sommets des piles $p-1$ et $p+1$ : la propriété reste vraie.</p>
-</li>
-</ul>
+<p>Une carte n'étant jamais posée sur une carte plus petite qu'elle, chaque pile est décroissante (au sens large) de bas en haut, et le reste pendant le ramassage puisqu'on ne fait qu'en retirer le sommet. Le sommet d'une pile est donc sa plus petite carte.</p>
+<p>La plus petite des cartes restantes est dans une pile, dont elle est alors la plus petite carte : c'est son sommet. Le plus petit des sommets est donc la plus petite des cartes restantes. Chaque carte ramassée est ainsi inférieure ou égale à toutes les cartes ramassées après elle : les cartes sont ramassées dans l'ordre croissant.</p>
 </div>
 </details>     
 </div>
+<p>Bien implémentées, la distribution et le ramassage permettent d'obtenir un tri optimal, en $\mathcal{O}(n\log(n))$.</p>
 <h3 id="pseudo-code">Pseudo-code</h3>
 <p>Plutôt que de manipuler des piles, on ne manipule que des indices du tableau $T$ (les cartes) à l'aide de deux tableaux de taille $n = T.\text{\small longueur}$ :</p>
 <ul>
@@ -461,12 +449,13 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 </div>
 </details>     
 </div>
+<h3 id="distribution">Distribution</h3>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Écrivez un algorithme de signature :</p>
+<p>Écrivez un algorithme <strong>simple</strong> de signature :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">choix_pile</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">sommets</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">nb_piles</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">,</span> <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span></code></pre>
-<p>qui rend l'indice de la pile où poser la carte $x$ selon la règle de distribution, sachant que les piles d'indices <code class="language-">0</code> à <code class="language-">nb_piles - 1</code> sont non vides. Il rendra <code class="language-">nb_piles</code> si aucune pile ne convient (il faut alors créer une nouvelle pile).</p>
+<p>qui rend l'indice de la pile où poser la carte $x$ selon la règle de distribution, sachant que les piles d'indices <code class="language-">0</code> à <code class="language-">nb_piles - 1</code> sont non vides. Il rendra <code class="language-">nb_piles</code> si aucune pile ne convient (il faut alors créer une nouvelle pile). Sa complexité doit être en $\mathcal{O}(k)$, où $k$ est le nombre de piles (<code class="language-">nb_piles</code>).</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -494,12 +483,94 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 </div>
 </details>     
 </div>
+<p>Cet algorithme de choix parcourt les piles une à une pour chaque carte. On peut faire mieux, car les sommets des piles sont rangés dans un ordre bien particulier :</p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>En utilisant l'algorithme <code class="language-">choix_pile</code>, écrivez un algorithme de signature :</p>
+<p>Montrez qu'à tout moment de la distribution, les sommets des piles sont <strong>strictement</strong> croissants de la gauche vers la droite.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On le montre par récurrence sur le nombre de cartes distribuées. C'est vrai lorsqu'il n'y a aucune ou une seule pile. Supposons la propriété vraie avant de poser la carte $x$ :</p>
+<ul>
+<li>
+<p>si on crée une nouvelle pile, c'est que tous les sommets sont strictement plus petits que $x$ : la propriété reste vraie avec $x$ comme sommet le plus à droite.</p>
+</li>
+<li>
+<p>si on pose $x$ sur la pile $p$, seul le sommet de cette pile change et :</p>
+<ul>
+<li>les sommets des piles d'indices $p' &lt; p$ sont strictement plus petits que $x$ (sinon $x$ aurait été posée sur l'une d'elles),</li>
+<li>l'ancien sommet $s$ de la pile $p$ vérifie $s \geq x$ et le sommet $s'$ de la pile $p+1$ (si elle existe) vérifie $s' &gt; s$ par hypothèse de récurrence, donc $s' &gt; x$.</li>
+</ul>
+<p>Le nouveau sommet $x$ de la pile $p$ est donc strictement compris entre les sommets des piles $p-1$ et $p+1$ : la propriété reste vraie.</p>
+</li>
+</ul>
+</div>
+</details>     
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>En utilisant le fait que les sommets des piles sont strictement croissants, proposez un algorithme <code class="language-">choix_pile</code> en $\mathcal{O}(\log(k))$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On cherche la première pile dont le sommet est supérieur ou égal à $x$ dans une suite de sommets strictement croissante : c'est une <a href="/cours_informatique/cours/algorithmie/2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#dichotomie">recherche dichotomique</a>.</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">choix_pile</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">sommets</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">nb_piles</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">,</span> <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
+    <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">nb_piles</span> <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token keyword">ou</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">sommets</span><span class="token punctuation">[</span><span class="token variable parameter">nb_piles</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token variable parameter">x</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token keyword">rendre</span> <span class="token variable parameter">nb_piles</span>  <span class="token comment"># aucune pile ne convient</span>
+
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">début</span><span class="token punctuation">,</span> <span class="token variable parameter">fin</span></span> <span class="token operator">←</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token variable parameter">nb_piles</span> <span class="token operator">-</span> <span class="token number">1</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">milieu</span> <span class="token type class-name">int</span></span>
+    <span class="token keyword">tant que</span> <span class="token variable parameter">début</span> <span class="token operator">&lt;</span> <span class="token variable parameter">fin</span><span class="token punctuation">:</span>  <span class="token comment"># invariant : x ≤ T[sommets[fin]] et T[sommets[début - 1]] &lt; x si début > 0</span>
+        <span class="token variable parameter">milieu</span> <span class="token operator">←</span> <span class="token punctuation">(</span><span class="token variable parameter">début</span> <span class="token operator">+</span> <span class="token variable parameter">fin</span><span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span>
+        <span class="token keyword">si</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">sommets</span><span class="token punctuation">[</span><span class="token variable parameter">milieu</span><span class="token punctuation">]</span><span class="token punctuation">]</span> <span class="token operator">≥</span> <span class="token variable parameter">x</span><span class="token punctuation">:</span>
+            <span class="token variable parameter">fin</span> <span class="token operator">←</span> <span class="token variable parameter">milieu</span>
+        <span class="token keyword">sinon</span><span class="token punctuation">:</span>
+            <span class="token variable parameter">début</span> <span class="token operator">←</span> <span class="token variable parameter">milieu</span> <span class="token operator">+</span> <span class="token number">1</span>
+    <span class="token keyword">rendre</span> <span class="token variable parameter">fin</span></code></pre>
+<p>L'intervalle <code class="language-">[début .. fin]</code> est divisé par deux à chaque itération : l'algorithme est en $\mathcal{O}(\log(k))$.</p>
+</div>
+</details>     
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>En utilisant l'algorithme <code class="language-">choix_pile</code> par dichotomie, écrivez un algorithme de signature :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">distribution</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">sommets</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">dessous</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span></code></pre>
-<p>qui distribue les cartes de $T$ en remplissant les tableaux <code class="language-">sommets</code> et <code class="language-">dessous</code> (tous deux de taille $T.\text{\small longueur}$) et qui rend le nombre de piles créées.</p>
+<p>qui distribue les cartes de $T$ en remplissant les tableaux <code class="language-">sommets</code> et <code class="language-">dessous</code> (tous deux de taille $T.\text{\small longueur}$) et qui rend le nombre de piles créées. Sa complexité doit être en $\mathcal{O}(n\log(k))$, où $n = T.\text{\small longueur}$ et $k$ est le nombre de piles créées.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -531,16 +602,17 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
             <span class="token variable parameter">dessous</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">sommets</span><span class="token punctuation">[</span><span class="token variable parameter">p</span><span class="token punctuation">]</span>
         <span class="token variable parameter">sommets</span><span class="token punctuation">[</span><span class="token variable parameter">p</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">i</span>
     <span class="token keyword">rendre</span> <span class="token variable parameter">nb_piles</span></code></pre>
+<p>Chaque carte demande un appel à <code class="language-">choix_pile</code> en $\mathcal{O}(\log(k))$ et un nombre constant d'autres opérations : la distribution est en $\mathcal{O}(n\log(k))$.</p>
 </div>
 </details>     
 </div>
+<h3 id="ramassage">Ramassage</h3>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Écrivez un algorithme de signature :</p>
+<p>Écrivez un algorithme <strong>itératif simple</strong> de signature :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">ramassage</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">sommets</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">dessous</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">nb_piles</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span></code></pre>
-<p>qui rend un nouveau tableau contenant les cartes de $T$ ramassées selon la règle de ramassage, à partir des tableaux <code class="language-">sommets</code> et <code class="language-">dessous</code> remplis par la distribution et du nombre de piles <code class="language-">nb_piles</code>.</p>
-<p>Lorsqu'une pile devient vide, on mettra son sommet à <code class="language-">∅</code>.</p>
+<p>qui rend un nouveau tableau contenant les cartes de $T$ ramassées selon la règle de ramassage, à partir des tableaux <code class="language-">sommets</code> et <code class="language-">dessous</code> remplis par la distribution et du nombre de piles <code class="language-">nb_piles</code> (lorsqu'une pile devient vide, on mettra son sommet à <code class="language-">∅</code>). Sa complexité doit être en $\mathcal{O}(n \cdot k)$, où $n = T.\text{\small longueur}$ et $k$ est le nombre de piles (<code class="language-">nb_piles</code>).</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -579,179 +651,7 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 </div>
 </details>     
 </div>
-<p>Le tri par patience est alors :</p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">patience</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span><span class="token punctuation">:</span>
-    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">sommets</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">]</span><span class="token builtin">int</span>
-    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">dessous</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">]</span><span class="token builtin">int</span>
-    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">nb_piles</span></span> <span class="token operator">←</span> distribution<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">sommets</span><span class="token punctuation">,</span> <span class="token variable parameter">dessous</span><span class="token punctuation">)</span>
-    <span class="token keyword">rendre</span> ramassage<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">sommets</span><span class="token punctuation">,</span> <span class="token variable parameter">dessous</span><span class="token punctuation">,</span> <span class="token variable parameter">nb_piles</span><span class="token punctuation">)</span></code></pre>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 bloc-code border-[#4c4f69] bg-[#e6e9ef]">
-<details>
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>code python</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">choix_pile</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> sommets<span class="token punctuation">,</span> nb_piles<span class="token punctuation">,</span> x<span class="token punctuation">)</span><span class="token punctuation">:</span>
-    <span class="token keyword">for</span> p <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>nb_piles<span class="token punctuation">)</span><span class="token punctuation">:</span>
-        <span class="token keyword">if</span> T<span class="token punctuation">[</span>sommets<span class="token punctuation">[</span>p<span class="token punctuation">]</span><span class="token punctuation">]</span> <span class="token operator">>=</span> x<span class="token punctuation">:</span>
-            <span class="token keyword">return</span> p
-    <span class="token keyword">return</span> nb_piles
-
-
-<span class="token keyword">def</span> <span class="token function">distribution</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> sommets<span class="token punctuation">,</span> dessous<span class="token punctuation">)</span><span class="token punctuation">:</span>
-    nb_piles <span class="token operator">=</span> <span class="token number">0</span>
-    <span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-        p <span class="token operator">=</span> choix_pile<span class="token punctuation">(</span>T<span class="token punctuation">,</span> sommets<span class="token punctuation">,</span> nb_piles<span class="token punctuation">,</span> T<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span>
-        <span class="token keyword">if</span> p <span class="token operator">==</span> nb_piles<span class="token punctuation">:</span>
-            dessous<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token boolean">None</span>
-            nb_piles <span class="token operator">+=</span> <span class="token number">1</span>
-        <span class="token keyword">else</span><span class="token punctuation">:</span>
-            dessous<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> sommets<span class="token punctuation">[</span>p<span class="token punctuation">]</span>
-        sommets<span class="token punctuation">[</span>p<span class="token punctuation">]</span> <span class="token operator">=</span> i
-    <span class="token keyword">return</span> nb_piles
-
-
-<span class="token keyword">def</span> <span class="token function">ramassage</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> sommets<span class="token punctuation">,</span> dessous<span class="token punctuation">,</span> nb_piles<span class="token punctuation">)</span><span class="token punctuation">:</span>
-    R <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token boolean">None</span><span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span>
-    <span class="token keyword">for</span> k <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-        m <span class="token operator">=</span> <span class="token boolean">None</span>
-        <span class="token keyword">for</span> p <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>nb_piles<span class="token punctuation">)</span><span class="token punctuation">:</span>
-            <span class="token keyword">if</span> sommets<span class="token punctuation">[</span>p<span class="token punctuation">]</span> <span class="token keyword">is</span> <span class="token keyword">not</span> <span class="token boolean">None</span><span class="token punctuation">:</span>
-                <span class="token keyword">if</span> m <span class="token keyword">is</span> <span class="token boolean">None</span><span class="token punctuation">:</span>
-                    m <span class="token operator">=</span> p
-                <span class="token keyword">elif</span> T<span class="token punctuation">[</span>sommets<span class="token punctuation">[</span>p<span class="token punctuation">]</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> T<span class="token punctuation">[</span>sommets<span class="token punctuation">[</span>m<span class="token punctuation">]</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
-                    m <span class="token operator">=</span> p
-        R<span class="token punctuation">[</span>k<span class="token punctuation">]</span> <span class="token operator">=</span> T<span class="token punctuation">[</span>sommets<span class="token punctuation">[</span>m<span class="token punctuation">]</span><span class="token punctuation">]</span>
-        sommets<span class="token punctuation">[</span>m<span class="token punctuation">]</span> <span class="token operator">=</span> dessous<span class="token punctuation">[</span>sommets<span class="token punctuation">[</span>m<span class="token punctuation">]</span><span class="token punctuation">]</span>
-    <span class="token keyword">return</span> R
-
-
-<span class="token keyword">def</span> <span class="token function">patience</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">:</span>
-    sommets <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token boolean">None</span><span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span>
-    dessous <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token boolean">None</span><span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span>
-    nb_piles <span class="token operator">=</span> distribution<span class="token punctuation">(</span>T<span class="token punctuation">,</span> sommets<span class="token punctuation">,</span> dessous<span class="token punctuation">)</span>
-    <span class="token keyword">return</span> ramassage<span class="token punctuation">(</span>T<span class="token punctuation">,</span> sommets<span class="token punctuation">,</span> dessous<span class="token punctuation">,</span> nb_piles<span class="token punctuation">)</span>
-
-
-<span class="token keyword">print</span><span class="token punctuation">(</span>patience<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">8</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">9</span><span class="token punctuation">,</span> <span class="token number">7</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
-</div>
-</details>     
-</div>
-<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-<div class="pl-8 mr-8">
-<p>Démontrez que l'algorithme <code class="language-">patience</code> est un algorithme de tri.</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details>
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>corrigé</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>La distribution place chaque carte dans exactement une pile et, comme une carte n'est posée que sur une carte supérieure ou égale, chaque pile lue du sommet vers le bas est croissante.</p>
-<p>Le ramassage montre l'invariant suivant : <em>à la fin de l'itération $k$, <code class="language-">R[:k+1]</code> contient les $k+1$ plus petites cartes de $T$ triées et les piles contiennent exactement les autres cartes</em>. En effet, le sommet d'une pile est sa plus petite carte, donc le plus petit des sommets est la plus petite des cartes restantes : on l'ajoute à la fin de <code class="language-">R</code> et on la retire de sa pile.</p>
-<p>À la fin du ramassage, <code class="language-">R</code> contient toutes les cartes de $T$ triées.</p>
-</div>
-</details>     
-</div>
-<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-<div class="pl-8 mr-8">
-<p>Si $k$ est le nombre de piles créées, montrez que la complexité de l'algorithme <code class="language-">patience</code> est en $\mathcal{O}(n \cdot k)$. En déduire ses complexités minimale et maximale et donnez des exemples de tableaux les réalisant.</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details>
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>corrigé</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>Chaque appel à <code class="language-">choix_pile</code> est en $\mathcal{O}(k)$ et il y en a $n$ : la distribution est en $\mathcal{O}(n \cdot k)$. Chaque itération du ramassage parcourt toutes les piles, elle est en $\mathcal{O}(k)$ et il y a $n$ itérations : le ramassage est aussi en $\mathcal{O}(n \cdot k)$.</p>
-<p>Comme $1 \leq k \leq n$ :</p>
-<ul>
-<li>si $T$ est décroissant, toutes les cartes vont sur la pile 0 : $k = 1$ et la complexité est en $\Theta(n)$, ce qui est la complexité minimale,</li>
-<li>si $T$ est strictement croissant, chaque carte crée une nouvelle pile : $k = n$ et la complexité est en $\Theta(n^2)$, ce qui est la complexité maximale.</li>
-</ul>
-</div>
-</details>     
-</div>
-<h3 id="tri-par-patience-optimal">Tri par patience optimal</h3>
-<p>Pour rendre le tri par patience optimal, il faut accélérer ses deux phases.</p>
-<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-<div class="pl-8 mr-8">
-<p>En utilisant le fait que les sommets des piles sont strictement croissants, proposez un algorithme <code class="language-">choix_pile</code> en $\mathcal{O}(\log(k))$ et en déduire une distribution en $\mathcal{O}(n\log(k))$.</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details>
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>corrigé</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>On cherche la première pile dont le sommet est supérieur ou égal à $x$ dans une suite de sommets strictement croissante : c'est une <a href="/cours_informatique/cours/algorithmie/2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#dichotomie">recherche dichotomique</a>.</p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">choix_pile</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">sommets</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">nb_piles</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">,</span> <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
-    <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">nb_piles</span> <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token keyword">ou</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">sommets</span><span class="token punctuation">[</span><span class="token variable parameter">nb_piles</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token variable parameter">x</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-        <span class="token keyword">rendre</span> <span class="token variable parameter">nb_piles</span>  <span class="token comment"># aucune pile ne convient</span>
-
-    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">début</span><span class="token punctuation">,</span> <span class="token variable parameter">fin</span></span> <span class="token operator">←</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token variable parameter">nb_piles</span> <span class="token operator">-</span> <span class="token number">1</span>
-    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">milieu</span> <span class="token type class-name">int</span></span>
-    <span class="token keyword">tant que</span> <span class="token variable parameter">début</span> <span class="token operator">&lt;</span> <span class="token variable parameter">fin</span><span class="token punctuation">:</span>  <span class="token comment"># invariant : T[sommets[début - 1]] &lt; x ≤ T[sommets[fin]]</span>
-        <span class="token variable parameter">milieu</span> <span class="token operator">←</span> <span class="token punctuation">(</span><span class="token variable parameter">début</span> <span class="token operator">+</span> <span class="token variable parameter">fin</span><span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span>
-        <span class="token keyword">si</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">sommets</span><span class="token punctuation">[</span><span class="token variable parameter">milieu</span><span class="token punctuation">]</span><span class="token punctuation">]</span> <span class="token operator">≥</span> <span class="token variable parameter">x</span><span class="token punctuation">:</span>
-            <span class="token variable parameter">fin</span> <span class="token operator">←</span> <span class="token variable parameter">milieu</span>
-        <span class="token keyword">sinon</span><span class="token punctuation">:</span>
-            <span class="token variable parameter">début</span> <span class="token operator">←</span> <span class="token variable parameter">milieu</span> <span class="token operator">+</span> <span class="token number">1</span>
-    <span class="token keyword">rendre</span> <span class="token variable parameter">fin</span></code></pre>
-<p>L'intervalle <code class="language-">[début .. fin]</code> est divisé par deux à chaque itération : l'algorithme est en $\mathcal{O}(\log(k))$ et la distribution en $\mathcal{O}(n\log(k))$.</p>
-</div>
-</details>     
-</div>
+<p>Comme pour la distribution, on peut faire mieux que parcourir toutes les piles à chaque carte ramassée :</p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
@@ -778,6 +678,179 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 <p>On commence par recopier chaque pile, du sommet vers le bas, dans un tableau : on obtient $k$ tableaux triés contenant $n$ cartes au total, en $\mathcal{O}(n)$ opérations.</p>
 <p>On combine ensuite ces tableaux deux à deux : le premier avec le deuxième, le troisième avec le quatrième, etc. On obtient $\lceil k/2 \rceil$ tableaux triés, en $\mathcal{O}(n)$ opérations puisque <code class="language-">combiner</code> est linéaire en la somme des tailles des deux tableaux et que chaque carte est dans un unique tableau. On recommence jusqu'à n'avoir plus qu'un tableau.</p>
 <p>Le nombre de tableaux est divisé par deux à chaque étape, il y a donc $\lceil \log_2(k) \rceil$ étapes en $\mathcal{O}(n)$ : le ramassage est en $\mathcal{O}(n\log(k))$.</p>
+<p>En pseudo-code, en rangeant les tableaux à combiner dans un tableau de tableaux :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">ramassage</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">sommets</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">dessous</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">nb_piles</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span><span class="token punctuation">:</span>
+    <span class="token keyword">si</span> <span class="token variable parameter">nb_piles</span> <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">:</span>
+        <span class="token keyword">rendre</span> <span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span><span class="token builtin">int</span>
+
+    <span class="token comment"># recopie de chaque pile, du sommet vers le bas</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">tableaux</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">nb_piles</span><span class="token punctuation">]</span><span class="token type class-name">[]int</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">taille</span><span class="token punctuation">,</span> <span class="token variable parameter">i</span> <span class="token type class-name">int</span></span>
+    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">p</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">nb_piles</span><span class="token punctuation">[</span><span class="token punctuation">:</span>
+        <span class="token variable parameter">taille</span> <span class="token operator">←</span> <span class="token number">0</span>
+        <span class="token variable parameter">i</span> <span class="token operator">←</span> <span class="token variable parameter">sommets</span><span class="token punctuation">[</span><span class="token variable parameter">p</span><span class="token punctuation">]</span>
+        <span class="token keyword">tant que</span> <span class="token variable parameter">i</span> <span class="token operator">≠</span> ∅<span class="token punctuation">:</span>
+            <span class="token variable parameter">taille</span> <span class="token operator">←</span> <span class="token variable parameter">taille</span> <span class="token operator">+</span> <span class="token number">1</span>
+            <span class="token variable parameter">i</span> <span class="token operator">←</span> <span class="token variable parameter">dessous</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span>
+        <span class="token variable parameter">tableaux</span><span class="token punctuation">[</span><span class="token variable parameter">p</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">taille</span><span class="token punctuation">]</span><span class="token builtin">int</span>
+        <span class="token variable parameter">i</span> <span class="token operator">←</span> <span class="token variable parameter">sommets</span><span class="token punctuation">[</span><span class="token variable parameter">p</span><span class="token punctuation">]</span>
+        <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">j</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">taille</span><span class="token punctuation">[</span><span class="token punctuation">:</span>
+            <span class="token variable parameter">tableaux</span><span class="token punctuation">[</span><span class="token variable parameter">p</span><span class="token punctuation">]</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span>
+            <span class="token variable parameter">i</span> <span class="token operator">←</span> <span class="token variable parameter">dessous</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span>
+
+    <span class="token comment"># combinaisons deux à deux</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">nb</span></span> <span class="token operator">←</span> <span class="token variable parameter">nb_piles</span>  <span class="token comment"># les tableaux à combiner sont tableaux[0], ..., tableaux[nb - 1]</span>
+    <span class="token keyword">tant que</span> <span class="token variable parameter">nb</span> <span class="token operator">></span> <span class="token number">1</span><span class="token punctuation">:</span>
+        <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">j</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">nb</span> <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">[</span><span class="token punctuation">:</span>
+            <span class="token variable parameter">tableaux</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span> <span class="token operator">←</span> combiner<span class="token punctuation">(</span><span class="token variable parameter">tableaux</span><span class="token punctuation">[</span><span class="token number">2</span> <span class="token operator">*</span> <span class="token variable parameter">j</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">tableaux</span><span class="token punctuation">[</span><span class="token number">2</span> <span class="token operator">*</span> <span class="token variable parameter">j</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+        <span class="token keyword">si</span> <span class="token variable parameter">nb</span> mod <span class="token number">2</span> <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">:</span>  <span class="token comment"># le dernier tableau n'a pas été combiné</span>
+            <span class="token variable parameter">tableaux</span><span class="token punctuation">[</span><span class="token variable parameter">nb</span> <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">tableaux</span><span class="token punctuation">[</span><span class="token variable parameter">nb</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span>
+        <span class="token variable parameter">nb</span> <span class="token operator">←</span> <span class="token punctuation">(</span><span class="token variable parameter">nb</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span>
+    <span class="token keyword">rendre</span> <span class="token variable parameter">tableaux</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span></code></pre>
+<p>Le calcul de <code class="language-">tableaux[j]</code> n'utilise que des tableaux d'indices supérieurs ou égaux à <code class="language-">j</code> qui n'ont pas encore été écrasés : on peut ranger les résultats des combinaisons dans le tableau <code class="language-">tableaux</code> lui-même.</p>
+</div>
+</details>     
+</div>
+<h3 id="algorithme-complet">Algorithme complet</h3>
+<p>Le tri par patience utilise les versions optimisées de la distribution (par dichotomie) et du ramassage (par combinaisons deux à deux) :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">patience</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span><span class="token punctuation">:</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">sommets</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">]</span><span class="token builtin">int</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">dessous</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">]</span><span class="token builtin">int</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">nb_piles</span></span> <span class="token operator">←</span> distribution<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">sommets</span><span class="token punctuation">,</span> <span class="token variable parameter">dessous</span><span class="token punctuation">)</span>
+    <span class="token keyword">rendre</span> ramassage<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">sommets</span><span class="token punctuation">,</span> <span class="token variable parameter">dessous</span><span class="token punctuation">,</span> <span class="token variable parameter">nb_piles</span><span class="token punctuation">)</span></code></pre>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 bloc-code border-[#4c4f69] bg-[#e6e9ef]">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>code python</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">choix_pile</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> sommets<span class="token punctuation">,</span> nb_piles<span class="token punctuation">,</span> x<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">if</span> nb_piles <span class="token operator">==</span> <span class="token number">0</span> <span class="token keyword">or</span> T<span class="token punctuation">[</span>sommets<span class="token punctuation">[</span>nb_piles <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> x<span class="token punctuation">:</span>
+        <span class="token keyword">return</span> nb_piles
+    début<span class="token punctuation">,</span> fin <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span> nb_piles <span class="token operator">-</span> <span class="token number">1</span>
+    <span class="token keyword">while</span> début <span class="token operator">&lt;</span> fin<span class="token punctuation">:</span>
+        milieu <span class="token operator">=</span> <span class="token punctuation">(</span>début <span class="token operator">+</span> fin<span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span>
+        <span class="token keyword">if</span> T<span class="token punctuation">[</span>sommets<span class="token punctuation">[</span>milieu<span class="token punctuation">]</span><span class="token punctuation">]</span> <span class="token operator">>=</span> x<span class="token punctuation">:</span>
+            fin <span class="token operator">=</span> milieu
+        <span class="token keyword">else</span><span class="token punctuation">:</span>
+            début <span class="token operator">=</span> milieu <span class="token operator">+</span> <span class="token number">1</span>
+    <span class="token keyword">return</span> fin
+
+
+<span class="token keyword">def</span> <span class="token function">distribution</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> sommets<span class="token punctuation">,</span> dessous<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    nb_piles <span class="token operator">=</span> <span class="token number">0</span>
+    <span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        p <span class="token operator">=</span> choix_pile<span class="token punctuation">(</span>T<span class="token punctuation">,</span> sommets<span class="token punctuation">,</span> nb_piles<span class="token punctuation">,</span> T<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">)</span>
+        <span class="token keyword">if</span> p <span class="token operator">==</span> nb_piles<span class="token punctuation">:</span>
+            dessous<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token boolean">None</span>
+            nb_piles <span class="token operator">+=</span> <span class="token number">1</span>
+        <span class="token keyword">else</span><span class="token punctuation">:</span>
+            dessous<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> sommets<span class="token punctuation">[</span>p<span class="token punctuation">]</span>
+        sommets<span class="token punctuation">[</span>p<span class="token punctuation">]</span> <span class="token operator">=</span> i
+    <span class="token keyword">return</span> nb_piles
+
+
+<span class="token keyword">def</span> <span class="token function">combiner</span><span class="token punctuation">(</span>T1<span class="token punctuation">,</span> T2<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    i1 <span class="token operator">=</span> i2 <span class="token operator">=</span> <span class="token number">0</span>
+    T <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token boolean">None</span><span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token punctuation">(</span><span class="token builtin">len</span><span class="token punctuation">(</span>T1<span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T2<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token keyword">if</span> i2 <span class="token operator">==</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T2<span class="token punctuation">)</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> T1<span class="token punctuation">[</span>i1<span class="token punctuation">]</span>
+            i1 <span class="token operator">+=</span> <span class="token number">1</span>
+        <span class="token keyword">elif</span> i1 <span class="token operator">==</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T1<span class="token punctuation">)</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> T2<span class="token punctuation">[</span>i2<span class="token punctuation">]</span>
+            i2 <span class="token operator">+=</span> <span class="token number">1</span>
+        <span class="token keyword">elif</span> T1<span class="token punctuation">[</span>i1<span class="token punctuation">]</span> <span class="token operator">&lt;</span> T2<span class="token punctuation">[</span>i2<span class="token punctuation">]</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> T1<span class="token punctuation">[</span>i1<span class="token punctuation">]</span>
+            i1 <span class="token operator">+=</span> <span class="token number">1</span>
+        <span class="token keyword">else</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> T2<span class="token punctuation">[</span>i2<span class="token punctuation">]</span>
+            i2 <span class="token operator">+=</span> <span class="token number">1</span>
+    <span class="token keyword">return</span> T
+
+
+<span class="token keyword">def</span> <span class="token function">ramassage</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> sommets<span class="token punctuation">,</span> dessous<span class="token punctuation">,</span> nb_piles<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">if</span> nb_piles <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">:</span>
+        <span class="token keyword">return</span> <span class="token punctuation">[</span><span class="token punctuation">]</span>
+
+    tableaux <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token boolean">None</span><span class="token punctuation">]</span> <span class="token operator">*</span> nb_piles
+    <span class="token keyword">for</span> p <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>nb_piles<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        taille <span class="token operator">=</span> <span class="token number">0</span>
+        i <span class="token operator">=</span> sommets<span class="token punctuation">[</span>p<span class="token punctuation">]</span>
+        <span class="token keyword">while</span> i <span class="token keyword">is</span> <span class="token keyword">not</span> <span class="token boolean">None</span><span class="token punctuation">:</span>
+            taille <span class="token operator">+=</span> <span class="token number">1</span>
+            i <span class="token operator">=</span> dessous<span class="token punctuation">[</span>i<span class="token punctuation">]</span>
+        tableaux<span class="token punctuation">[</span>p<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token boolean">None</span><span class="token punctuation">]</span> <span class="token operator">*</span> taille
+        i <span class="token operator">=</span> sommets<span class="token punctuation">[</span>p<span class="token punctuation">]</span>
+        <span class="token keyword">for</span> j <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>taille<span class="token punctuation">)</span><span class="token punctuation">:</span>
+            tableaux<span class="token punctuation">[</span>p<span class="token punctuation">]</span><span class="token punctuation">[</span>j<span class="token punctuation">]</span> <span class="token operator">=</span> T<span class="token punctuation">[</span>i<span class="token punctuation">]</span>
+            i <span class="token operator">=</span> dessous<span class="token punctuation">[</span>i<span class="token punctuation">]</span>
+
+    nb <span class="token operator">=</span> nb_piles
+    <span class="token keyword">while</span> nb <span class="token operator">></span> <span class="token number">1</span><span class="token punctuation">:</span>
+        <span class="token keyword">for</span> j <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>nb <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            tableaux<span class="token punctuation">[</span>j<span class="token punctuation">]</span> <span class="token operator">=</span> combiner<span class="token punctuation">(</span>tableaux<span class="token punctuation">[</span><span class="token number">2</span> <span class="token operator">*</span> j<span class="token punctuation">]</span><span class="token punctuation">,</span> tableaux<span class="token punctuation">[</span><span class="token number">2</span> <span class="token operator">*</span> j <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+        <span class="token keyword">if</span> nb <span class="token operator">%</span> <span class="token number">2</span> <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">:</span>
+            tableaux<span class="token punctuation">[</span>nb <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> tableaux<span class="token punctuation">[</span>nb <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span>
+        nb <span class="token operator">=</span> <span class="token punctuation">(</span>nb <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span>
+    <span class="token keyword">return</span> tableaux<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span>
+
+
+<span class="token keyword">def</span> <span class="token function">patience</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    sommets <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token boolean">None</span><span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span>
+    dessous <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token boolean">None</span><span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span>
+    nb_piles <span class="token operator">=</span> distribution<span class="token punctuation">(</span>T<span class="token punctuation">,</span> sommets<span class="token punctuation">,</span> dessous<span class="token punctuation">)</span>
+    <span class="token keyword">return</span> ramassage<span class="token punctuation">(</span>T<span class="token punctuation">,</span> sommets<span class="token punctuation">,</span> dessous<span class="token punctuation">,</span> nb_piles<span class="token punctuation">)</span>
+
+
+<span class="token keyword">print</span><span class="token punctuation">(</span>patience<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">8</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">9</span><span class="token punctuation">,</span> <span class="token number">7</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
+</div>
+</details>     
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Donnez les complexités minimale et maximale de l'algorithme <code class="language-">patience</code> et des exemples de tableaux les réalisant.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Notons $k$ le nombre de piles créées, avec $1 \leq k \leq n$ (pour $n \geq 1$).</p>
+<ul>
+<li>la distribution fait $n$ appels à <code class="language-">choix_pile</code>, chacun en $\mathcal{O}(\log(k))$ : elle est en $\mathcal{O}(n + n\log(k))$,</li>
+<li>le ramassage recopie les piles en $\mathcal{O}(n)$ puis fait $\lceil \log_2(k) \rceil$ étapes de combinaisons en $\mathcal{O}(n)$ chacune : il est en $\mathcal{O}(n + n\log(k))$.</li>
+</ul>
+<p>L'algorithme <code class="language-">patience</code> est donc en $\mathcal{O}(n + n\log(k))$ :</p>
+<ul>
+<li><strong>complexité minimale</strong> : il faut au moins lire les $n$ cartes, la complexité minimale est donc en $\Omega(n)$. Elle est atteinte si $T$ est décroissant : toutes les cartes vont sur la pile 0, $k = 1$ et la complexité est en $\Theta(n)$,</li>
+<li><strong>complexité maximale</strong> : comme $k \leq n$, la complexité est en $\mathcal{O}(n\log(n))$. Elle est atteinte si $T$ est strictement croissant : chaque carte crée une nouvelle pile et $k = n$. La distribution est alors en $\Theta(n)$ (chaque appel à <code class="language-">choix_pile</code> s'arrête au premier test), mais le ramassage doit combiner $n$ tableaux de taille 1, ce qui prend $\lceil \log_2(n) \rceil$ étapes en $\Theta(n)$ : la complexité est en $\Theta(n\log(n))$.</li>
+</ul>
 </div>
 </details>     
 </div>
@@ -788,19 +861,18 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Complexités du tri par patience</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Le tri par patience avec distribution par dichotomie et ramassage par combinaisons deux à deux est de complexité $\mathcal{O}(n\log(k))$ où $k$ est le nombre de piles. Il est donc de complexité maximale $\mathcal{O}(n\log(n))$, c'est un tri optimal, et de complexité minimale $\mathcal{O}(n)$ pour les tableaux décroissants.</p>
+<p>Le tri par patience avec distribution par dichotomie et ramassage par combinaisons deux à deux est de complexité $\mathcal{O}(n + n\log(k))$ où $k$ est le nombre de piles. Il est donc de complexité maximale $\Theta(n\log(n))$ pour les tableaux strictement croissants, c'est un tri optimal, et de complexité minimale $\Theta(n)$ pour les tableaux décroissants.</p>
 </div>
 </div>
-<h3 id="plus-longue-sous-suite-croissante"><span id="patience-sous-suite"></span>Plus longue sous-suite croissante</h3>
-<p>Revenons au problème de <a href="/cours_informatique/cours/algorithmie/2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#plus-longue-sous-s%C3%A9quence">la plus longue sous-suite strictement croissante</a> : trouver la longueur maximale d'une suite d'indices $i_1 &lt; i_2 &lt; \dots &lt; i_\ell$ telle que $T[i_1] &lt; T[i_2] &lt; \dots &lt; T[i_\ell]$. Pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$, cette longueur vaut 4 (par exemple avec la sous-suite $[2, 3, 6, 7]$)… et la distribution a créé 4 piles. Ce n'est pas un hasard :</p>
+<h3 id="nombre-de-piles-creees"><span id="patience-sous-suite"></span>Nombre de piles créées</h3>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
 </svg>
 <div class="pl-8 mb-2 mr-8">
-<p><strong>Théorème</strong></p>
+<p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Le nombre de piles créées par la distribution du tri par patience est égal à la longueur de la plus longue sous-suite strictement croissante de $T$.</p>
+<p>Le nombre de piles créées par la distribution du tri par patience est égal à la longueur de <a href="/cours_informatique/cours/algorithmie/2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#plus-longue-sous-s%C3%A9quence">la plus longue sous-suite strictement croissante</a> de $T$.</p>
 </div>
 </div>
 <p>Nous allons le démontrer en deux temps.</p>
@@ -861,7 +933,7 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 </div>
 </details>     
 </div>
-<p>Le théorème donne un algorithme en $\mathcal{O}(n\log(k))$ pour calculer la longueur de la plus longue sous-suite strictement croissante : il suffit de faire la distribution, en ne conservant que les sommets des piles, avec la recherche dichotomique. C'est bien mieux que l'algorithme en $\mathcal{O}(n^2)$ vu lors de l'étude des complexités !</p>
+<p>La proposition donne un algorithme en $\mathcal{O}(n\log(k))$ pour calculer la longueur de la plus longue sous-suite strictement croissante : il suffit de faire la distribution, en ne conservant que les sommets des piles, avec la recherche dichotomique. C'est bien mieux que l'algorithme en $\mathcal{O}(n^2)$ vu lors de l'étude des complexités !</p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
@@ -905,41 +977,14 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
         <span class="token variable parameter">sommets</span><span class="token punctuation">[</span><span class="token variable parameter">p</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">i</span>
 
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">S</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">nb_piles</span><span class="token punctuation">]</span><span class="token builtin">int</span>
-    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">k</span></span> <span class="token operator">←</span> <span class="token variable parameter">nb_piles</span> <span class="token operator">-</span> <span class="token number">1</span>
-    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">i</span></span> <span class="token operator">←</span> <span class="token variable parameter">sommets</span><span class="token punctuation">[</span><span class="token variable parameter">nb_piles</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span>
-    <span class="token keyword">tant que</span> <span class="token variable parameter">k</span> <span class="token operator">≥</span> <span class="token number">0</span><span class="token punctuation">:</span>
-        <span class="token variable parameter">S</span><span class="token punctuation">[</span><span class="token variable parameter">k</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span>
-        <span class="token variable parameter">i</span> <span class="token operator">←</span> <span class="token variable parameter">précédent</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span>
-        <span class="token variable parameter">k</span> <span class="token operator">←</span> <span class="token variable parameter">k</span> <span class="token operator">-</span> <span class="token number">1</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">pos</span></span> <span class="token operator">←</span> <span class="token variable parameter">nb_piles</span> <span class="token operator">-</span> <span class="token number">1</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">j</span></span> <span class="token operator">←</span> <span class="token variable parameter">sommets</span><span class="token punctuation">[</span><span class="token variable parameter">nb_piles</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span>
+    <span class="token keyword">tant que</span> <span class="token variable parameter">pos</span> <span class="token operator">≥</span> <span class="token number">0</span><span class="token punctuation">:</span>
+        <span class="token variable parameter">S</span><span class="token punctuation">[</span><span class="token variable parameter">pos</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span>
+        <span class="token variable parameter">j</span> <span class="token operator">←</span> <span class="token variable parameter">précédent</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span>
+        <span class="token variable parameter">pos</span> <span class="token operator">←</span> <span class="token variable parameter">pos</span> <span class="token operator">-</span> <span class="token number">1</span>
     <span class="token keyword">rendre</span> <span class="token variable parameter">S</span></code></pre>
 <p>Pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$ on part du 7 (sommet de la pile 3), dont le précédent est le 6 d'indice 5, dont le précédent est le 3, dont le précédent est le 2 d'indice 1 : l'algorithme rend $[2, 3, 6, 7]$.</p>
-</div>
-</details>     
-</div>
-<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-<div class="pl-8 mr-8">
-<p>Comment modifier la règle de distribution pour que le nombre de piles soit égal à la longueur de la plus longue sous-suite croissante <strong>au sens large</strong> ?</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details>
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>corrigé</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>Il suffit de poser la carte $x$ sur la pile la plus à gauche dont le sommet est <strong>strictement</strong> supérieur à $x$. Deux cartes égales ne sont alors jamais dans la même pile et toutes les preuves précédentes restent valables en échangeant les inégalités larges et strictes.</p>
 </div>
 </details>     
 </div>
