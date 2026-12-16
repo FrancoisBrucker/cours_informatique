@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Projet : tris simples</title>
+    <title>Projet : tris optimaux</title>
 
     
 
@@ -71,7 +71,7 @@
       
 <article data-pagefind-body="">
 
-  <h1>Projet : tris simples</h1>
+  <h1>Projet : tris optimaux</h1>
   <div data-pagefind-ignore="">
     
 
@@ -88,7 +88,7 @@
 </svg>
 <div class="pl-8 mr-8">
 
-<a class="interne" href="/cours_informatique/cours/">Cours</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/">Algorithmie</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/">Complexité de problèmes algorithmiques</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/">Problème du tri</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/tris-optimaux/">Tris optimaux</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/tris-optimaux/projet/">Projet : tris simples</a>
+<a class="interne" href="/cours_informatique/cours/">Cours</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/">Algorithmie</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/">Complexité de problèmes algorithmiques</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/">Problème du tri</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/tris-optimaux/">Tris optimaux</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/tris/tris-optimaux/projet/">Projet : tris optimaux</a>
 
 </div>
 </div>
@@ -98,15 +98,8 @@
   </div>
   
 
-  <h2 id="tim-sort">Tim sort</h2>
-<!-- TBD
-
- projet tri optimaux : tri par monotonie, voir comment on peut l'améliorer en in place  et finir sur tim sort 
-
- Tri par patience
-On distribue les cartes en piles décroissantes, chaque carte allant sur la pile la plus à gauche possible (glouton). Le théorème qui suit est joli : le nombre de piles est égal à la longueur de la plus longue sous-suite croissante. On obtient ainsi un algorithme en O(n log n) pour la LIS, et ce tri fait le lien avec la partie II.
-
--->
+  <p>Tout comme pour les tris simples, il existe de nombreux algorithmes de tri optimaux. Nous allons en voir trois, chacun avec leurs propres spécificités.</p>
+<h2 id="tim-sort">Tim sort</h2>
 <p><a href="https://en.wikipedia.org/wiki/Timsort">L'algorithme timsort</a> est l'algorithme utilisé par python pour trier des listes :</p>
 <pre class="language-python" tabindex="0" data-language="python"><code class="language-python">T <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">]</span>
 T<span class="token punctuation">.</span>sort<span class="token punctuation">(</span><span class="token punctuation">)</span>
@@ -136,6 +129,23 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 <p>Ne perdez donc pas de temps à recoder un algorithme de tri : utilisez celui de python !</p>
 </div>
 </div>
+<p>Nous allons voir son fonctionnement en détail</p>
+<h3 id="tri-par-monotonie">Tri par monotonie</h3>
+<h3 id="tri-par-monotonie-in-place">Tri par monotonie in place</h3>
+<h3 id="algorithme-final">Algorithme final</h3>
+<!-- TBD
+
+ projet tri optimaux : tri par monotonie, voir comment on peut l'améliorer en in place  et finir sur tim sort 
+
+-->
+<h2 id="tri-par-patience">Tri par patience</h2>
+<p>Si le tri par sélection est le tri du joueur de carte, le tri par patience est celui de ceux qui jouent trop au solitaire.</p>
+<!-- TBD
+
+ Tri par patience
+On distribue les cartes en piles décroissantes, chaque carte allant sur la pile la plus à gauche possible (glouton). Le théorème qui suit est joli : le nombre de piles est égal à la longueur de la plus longue sous-suite croissante. On obtient ainsi un algorithme en O(n log n) pour la LIS, et ce tri fait le lien avec la partie II.
+
+-->
 <h2 id="cycle-sort">Cycle sort</h2>
 <p><a href="https://en.wikipedia.org/wiki/Cycle_sort">https://en.wikipedia.org/wiki/Cycle_sort</a></p>
 <blockquote>
