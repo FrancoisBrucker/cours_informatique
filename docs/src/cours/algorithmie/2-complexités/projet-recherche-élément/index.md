@@ -275,7 +275,7 @@ def sous_mot(m, n):
 
 {% endcode %}
 
-Notez que l'algorithme `sous_mot(m: str, n: str) → bool`{.language-} ne plantera jamais grâce à l'utilisation de l'instruction `(j < n.longueur) ET ...`{.language-} ligne 6. En effet, si ce test est faux (donc $j \geq n.\text{\small longueur}$) le pseudo-code n'évaluera jamais la partie droite de l'instruction `ET`{.language-} et l'expression vaudra directement `Faux`{.language-} (une instruction `ET`{.language-} n'est vraie que si sa partie gauche et sa partie droite le sont). De là on garantit que les lectures `m[i + j]`{.language-} et `n[j]`{.language-} seront correctes puisque $m.\text{\small longueur} \geq n.\text{\small longueur}$, $0 \leq j < n.\text{\small longueur}$ et $0 \leq i \leq m.\text{\small longueur} - n.\text{\small longueur}$.
+Notez que l'algorithme `sous_mot(m: str, n: str) → bool`{.language-} ne plantera jamais grâce à l'utilisation de l'instruction `(j < n.longueur) ET ...`{.language-} ligne 6. En effet, si ce test est faux (donc $j \geq n.\texttt{\small longueur}$) le pseudo-code n'évaluera jamais la partie droite de l'instruction `ET`{.language-} et l'expression vaudra directement `Faux`{.language-} (une instruction `ET`{.language-} n'est vraie que si sa partie gauche et sa partie droite le sont). De là on garantit que les lectures `m[i + j]`{.language-} et `n[j]`{.language-} seront correctes puisque $m.\texttt{\small longueur} \geq n.\texttt{\small longueur}$, $0 \leq j < n.\texttt{\small longueur}$ et $0 \leq i \leq m.\texttt{\small longueur} - n.\texttt{\small longueur}$.
 
 {% retenir %}
 Le garde-fou de la ligne 6 s'appelle une **_sentinelle_**. C'est une technique utile à connaître pour simplifier le pseudo-code.
@@ -292,8 +292,8 @@ Pour démontrer la finitude, il suffit de démontrer que la boucle `tant que`{.l
 
 Il est clair que la boucle `tant que`{.language-} vérifie l'invariant de boucle *à la fin de chaque boucle $m[i +k] = n[k]$ pour tout $0 \leq k < j$*. Comme on n'est sorti de la boucle que si :
 
-- soit $j < n.\text{\small longueur}$ et $m[i + j] \neq n[j]$. Donc $m[i:i+j+1] \neq n[:j+1]$
-- soit $j = n.\text{\small longueur}$. Donc $m[i:i+j] = n$
+- soit $j < n.\texttt{\small longueur}$ et $m[i + j] \neq n[j]$. Donc $m[i:i+j+1] \neq n[:j+1]$
+- soit $j = n.\texttt{\small longueur}$. Donc $m[i:i+j] = n$
 
 Comme $i$ parcourt tous les débuts possibles de $n$ dans $m$ on en conclut que l'algorithme répond `Vrai`{.language-} si et seulement si $n$ est un sous-mot de $m$.
 
@@ -309,14 +309,14 @@ On peut maintenant déterminer les complexités de notre algorithme.
 {% endexercice %}
 {% details "corrigé" %}
 
-Si $n.\text{\small longueur} > m.\text{\small longueur}$, l'algorithme s'arrête en $\mathcal{O}(1)$ opérations. On suppose donc dans la suite que $n.\text{\small longueur} \leq m.\text{\small longueur}$. Il y a alors deux façons de sortir de l'algorithme :
+Si $n.\texttt{\small longueur} > m.\texttt{\small longueur}$, l'algorithme s'arrête en $\mathcal{O}(1)$ opérations. On suppose donc dans la suite que $n.\texttt{\small longueur} \leq m.\texttt{\small longueur}$. Il y a alors deux façons de sortir de l'algorithme :
 
-- en répondant `Vrai`{.language-} : il faut que `j == n.longueur`{.language-}. Comme `j`{.language-} part de 0 et est incrémenté de 1, il faut au moins $n.\text{\small longueur}$ itérations de la boucle `tant que`{.language-}. Ce minimum est atteint pour les entrées telles que $m$ débute par $n$ : la complexité minimale dans ce cas est en $\mathcal{O}(n.\text{\small longueur})$.
-- en répondant `Faux`{.language-} : il faut avoir effectué toutes les $m.\text{\small longueur} - n.\text{\small longueur} + 1$ itérations de la boucle `pour chaque`{.language-}. Ce minimum est atteint si la boucle `tant que`{.language-} n'est jamais exécutée, c'est-à-dire si $m[i] \neq n[0]$ pour tout $0 \leq i \leq m.\text{\small longueur} - n.\text{\small longueur}$ : la complexité minimale dans ce cas est en $\mathcal{O}(m.\text{\small longueur} - n.\text{\small longueur} + 1)$.
+- en répondant `Vrai`{.language-} : il faut que `j == n.longueur`{.language-}. Comme `j`{.language-} part de 0 et est incrémenté de 1, il faut au moins $n.\texttt{\small longueur}$ itérations de la boucle `tant que`{.language-}. Ce minimum est atteint pour les entrées telles que $m$ débute par $n$ : la complexité minimale dans ce cas est en $\mathcal{O}(n.\texttt{\small longueur})$.
+- en répondant `Faux`{.language-} : il faut avoir effectué toutes les $m.\texttt{\small longueur} - n.\texttt{\small longueur} + 1$ itérations de la boucle `pour chaque`{.language-}. Ce minimum est atteint si la boucle `tant que`{.language-} n'est jamais exécutée, c'est-à-dire si $m[i] \neq n[0]$ pour tout $0 \leq i \leq m.\texttt{\small longueur} - n.\texttt{\small longueur}$ : la complexité minimale dans ce cas est en $\mathcal{O}(m.\texttt{\small longueur} - n.\texttt{\small longueur} + 1)$.
 
-La complexité minimale de l'algorithme est donc en $\mathcal{O}(\min(n.\text{\small longueur}, m.\text{\small longueur} - n.\text{\small longueur} + 1))$. Elle peut valoir $\mathcal{O}(1)$, par exemple si $m$ et $n$ ont la même longueur et des premières lettres différentes.
+La complexité minimale de l'algorithme est donc en $\mathcal{O}(\min(n.\texttt{\small longueur}, m.\texttt{\small longueur} - n.\texttt{\small longueur} + 1))$. Elle peut valoir $\mathcal{O}(1)$, par exemple si $m$ et $n$ ont la même longueur et des premières lettres différentes.
 
-La complexité maximale est atteinte si on fait de l'ordre de $n.\text{\small longueur}$ itérations pour chaque $i$ et vaut $\mathcal{O}(m.\text{\small longueur} \cdot n.\text{\small longueur})$. La complexité maximale est atteinte par exemple pour des mots $m$ valant tout le temps le même caractère, disons `0` et des mots $n$ constitués eux aussi de `0` sauf le dernier de leurs caractères qui vaut `1`.
+La complexité maximale est atteinte si on fait de l'ordre de $n.\texttt{\small longueur}$ itérations pour chaque $i$ et vaut $\mathcal{O}(m.\texttt{\small longueur} \cdot n.\texttt{\small longueur})$. La complexité maximale est atteinte par exemple pour des mots $m$ valant tout le temps le même caractère, disons `0` et des mots $n$ constitués eux aussi de `0` sauf le dernier de leurs caractères qui vaut `1`.
 
 {% enddetails %}
 
@@ -329,7 +329,7 @@ Montrez que la complexité en moyenne de l'algorithme `sous_mot(m: str, n: str) 
 <div>
 $$
 \begin{array}{c}
-\mathcal{O}(m.\text{\small longueur} \cdot (\sum\limits_{j=0}^{n.\text{\small longueur}}p^j))
+\mathcal{O}(m.\texttt{\small longueur} \cdot (\sum\limits_{j=0}^{n.\texttt{\small longueur}}p^j))
 \end{array}
 $$
 </div>
@@ -341,18 +341,18 @@ Vous pourrez utiliser le fait que $\mathbb{E}[Y] = \sum\limits_{k \geq 1} P(Y \g
 {% details "corrigé" %}
 Pour calculer la complexité en moyenne de l'algorithme il faut estimer le nombre moyen d'itérations de la boucle `tant que`{.language-} pour un $i$ donné. Notre modèle étant uniforme cela ne dépendra pas de $i$ puisque $P(m[i+j] = n[j]) = p$ quels que soient $i$ et $j$. On en conclut que la probabilité que la boucle `tant que`{.language-} soit exécutée au moins $j$ fois vaut : $p^j$.
 
-De là, si $X$ est la variable aléatoire qui rend le nombre d'itérations de la boucle `tant que`{.language-} pour un $i$ donné (on a $X \leq n.\text{\small longueur}$), on a :
+De là, si $X$ est la variable aléatoire qui rend le nombre d'itérations de la boucle `tant que`{.language-} pour un $i$ donné (on a $X \leq n.\texttt{\small longueur}$), on a :
 
 <div>
 $$
 \begin{array}{lcl}
-\mathbb{E}[X] &=& \sum\limits_{j=1}^{n.\text{\small longueur}}P(X \geq j)\\
-&=& \sum\limits_{j=1}^{n.\text{\small longueur}} p^j
+\mathbb{E}[X] &=& \sum\limits_{j=1}^{n.\texttt{\small longueur}}P(X \geq j)\\
+&=& \sum\limits_{j=1}^{n.\texttt{\small longueur}} p^j
 \end{array}
 $$
 </div>
 
-Le coût d'une itération de la boucle `pour chaque`{.language-} est en $\mathcal{O}(1 + X)$, donc en moyenne en $\mathcal{O}(1 + \sum_{j=1}^{n.\text{\small longueur}} p^j) = \mathcal{O}(\sum_{j=0}^{n.\text{\small longueur}} p^j)$. Comme il y a au plus $m.\text{\small longueur} - n.\text{\small longueur} + 1 \leq m.\text{\small longueur}$ itérations de la boucle `pour chaque`{.language-}, on arrive bien à la quantité demandée.
+Le coût d'une itération de la boucle `pour chaque`{.language-} est en $\mathcal{O}(1 + X)$, donc en moyenne en $\mathcal{O}(1 + \sum_{j=1}^{n.\texttt{\small longueur}} p^j) = \mathcal{O}(\sum_{j=0}^{n.\texttt{\small longueur}} p^j)$. Comme il y a au plus $m.\texttt{\small longueur} - n.\texttt{\small longueur} + 1 \leq m.\texttt{\small longueur}$ itérations de la boucle `pour chaque`{.language-}, on arrive bien à la quantité demandée.
 
 {% enddetails %}
 
@@ -400,19 +400,19 @@ Pour démontrer le résultat principal de cette partie :
 
 {% exercice %}
 
-Montrez que la complexité en moyenne de l'algorithme `sous_mot(m: str, n: str) → bool`{.language-} vaut : $\mathcal{O}(m.\text{\small longueur})$
+Montrez que la complexité en moyenne de l'algorithme `sous_mot(m: str, n: str) → bool`{.language-} vaut : $\mathcal{O}(m.\texttt{\small longueur})$
 
 {% endexercice %}
 {% details "corrigé" %}
 
-La somme $\sum_{j=0}^{n.\text{\small longueur}}p^j$ de l'équation est bornée par $\frac{1}{1-p}$ (on a $p < 1$ dès que l'alphabet contient au moins deux lettres) qui est une constante dépendant uniquement de l'alphabet et pas des entrées : on peut donc la sortir du $\mathcal{O}$.
+La somme $\sum_{j=0}^{n.\texttt{\small longueur}}p^j$ de l'équation est bornée par $\frac{1}{1-p}$ (on a $p < 1$ dès que l'alphabet contient au moins deux lettres) qui est une constante dépendant uniquement de l'alphabet et pas des entrées : on peut donc la sortir du $\mathcal{O}$.
 {% enddetails %}
 
 Ce résultat est remarquable puisque :
 
-- la complexité minimale vaut $\mathcal{O}(\min(n.\text{\small longueur}, m.\text{\small longueur} - n.\text{\small longueur} + 1))$
-- la complexité moyenne vaut $\mathcal{O}(m.\text{\small longueur})$
-- la complexité maximale vaut $\mathcal{O}(m.\text{\small longueur} \cdot n.\text{\small longueur})$
+- la complexité minimale vaut $\mathcal{O}(\min(n.\texttt{\small longueur}, m.\texttt{\small longueur} - n.\texttt{\small longueur} + 1))$
+- la complexité moyenne vaut $\mathcal{O}(m.\texttt{\small longueur})$
+- la complexité maximale vaut $\mathcal{O}(m.\texttt{\small longueur} \cdot n.\texttt{\small longueur})$
 
 La complexité maximale est donc très éloignée de la complexité en moyenne !
 
@@ -488,15 +488,15 @@ Montrez que pour un tableau $T$ et un entier $k$, s'il y a une récursion on a :
 
 <div>
 $$
-X^n_k(T) = \Theta(T.\text{\small longueur}) + X^{n'}_{k'}(T')
+X^n_k(T) = \Theta(T.\texttt{\small longueur}) + X^{n'}_{k'}(T')
 $$
 </div>
 
-Avec $T'$ un tableau tel que $n' = T'.\text{\small longueur} < T.\text{\small longueur} = n$ et $k' \leq k$.
+Avec $T'$ un tableau tel que $n' = T'.\texttt{\small longueur} < T.\texttt{\small longueur} = n$ et $k' \leq k$.
 
 {% endexercice %}
 {% details "corrigé" %}
-La boucle affectant la variable `inf`{.language-} ainsi que la création du tableau `T'`{.language-} est en $\Theta(T.\text{\small longueur})$ quels que soient `T`{.language-} et `k`{.language-}. 
+La boucle affectant la variable `inf`{.language-} ainsi que la création du tableau `T'`{.language-} est en $\Theta(T.\texttt{\small longueur})$ quels que soient `T`{.language-} et `k`{.language-}. 
 
 Puis on effectue une récursion sur :
 

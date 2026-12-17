@@ -660,25 +660,25 @@ On voit tout de suite l'importance crucial de problème... NP-difficile. Pour de
 
 Un plan de table $P$ est une structure de données contenant :
 
-- une liste $\verb|NOMS|$ contenant le nom de tous les invités;
-- une liste $\verb|IC|$ d'incompatibilités où $\verb|IC[i]|$ contient un ensemble d'indices tel que si $\verb|j|$ est dans $\verb|IC[i]|$ alors $\verb|NOMS[i]|$ ne peut être à la même table que $\verb|NOMS[j]|$.
+- une liste $\texttt{NOMS}$ contenant le nom de tous les invités;
+- une liste $\texttt{IC}$ d'incompatibilités où $\texttt{IC[i]}$ contient un ensemble d'indices tel que si $\texttt{j}$ est dans $\texttt{IC[i]}$ alors $\texttt{NOMS[i]}$ ne peut être à la même table que $\texttt{NOMS[j]}$.
 
-On suppose de plus que la relation d'incompatibilité est symétrique (si $\verb|j|$ est dans $\verb|IC[i]|$ alors $\verb|i|$ est dans $\verb|IC[j]|$). Par exemple si les invités sont : _"tata Guillemette"_, _"cousin Valentin"_, _"tonton Julien"_, _"papy François"_ et _"soeur Manon"_ et que les relations sont :
+On suppose de plus que la relation d'incompatibilité est symétrique (si $\texttt{j}$ est dans $\texttt{IC[i]}$ alors $\texttt{i}$ est dans $\texttt{IC[j]}$). Par exemple si les invités sont : _"tata Guillemette"_, _"cousin Valentin"_, _"tonton Julien"_, _"papy François"_ et _"soeur Manon"_ et que les relations sont :
 
 - _"tata Guillemette"_ aime bien tout le monde
 - _"papy François"_ n'aime personne à part _"tata Guillemette"_
 - _"cousin Valentin"_ ne supporte pas _"soeur Manon"_
 
-On a la structure de données suivante (où $\verb|{...}|$ représente des ensembles) :
+On a la structure de données suivante (où $\texttt{\\{...\\}}$ représente des ensembles) :
 
-- $\verb|NOMS = ["tonton Julien", "papy François", "tata Guillemette", "cousin Valentin", "soeur Manon"]|$
-- $\verb|IC = [{1}, {0, 3, 4}, {}, {1, 4}, {3, 1} ]|$
+- $\texttt{NOMS = ["tonton Julien", "papy François", "tata Guillemette", "cousin Valentin", "soeur Manon"]}$
+- $\texttt{IC = [\\{1\\}, \\{0, 3, 4\\}, \\{\\}, \\{1, 4\\}, \\{3, 1\\} ]}$
 
-Résoudre le problème revient à trouver un plan de table (chaque invité est associé à une table unique) valide (deux invités à une même table ne doivent pas avoir d'incompatibilité), c'est-à-dire créer une liste $\verb|tables|$ telle que :
+Résoudre le problème revient à trouver un plan de table (chaque invité est associé à une table unique) valide (deux invités à une même table ne doivent pas avoir d'incompatibilité), c'est-à-dire créer une liste $\texttt{tables}$ telle que :
 
-- chaque élément de $\verb|tables|$ est un ensemble d'indices tel que si $i \in \mbox{tables}[k]$ alors l'invité $\verb|NOMS[i]|$ est placé à la table numéro $k$
-- pour tout indice $i\geq 0$ strictement plus petit que le nombre d'invités, il existe un unique $k$ tel que $i \in \mbox{tables}[k]$
-- si $i, j \in \mbox{tables}[k]$ alors $j \notin \mbox{IC}[i]$
+- chaque élément de $\texttt{tables}$ est un ensemble d'indices tel que si $i \in \texttt{tables}[k]$ alors l'invité $\texttt{NOMS[i]}$ est placé à la table numéro $k$
+- pour tout indice $i\geq 0$ strictement plus petit que le nombre d'invités, il existe un unique $k$ tel que $i \in \texttt{tables}[k]$
+- si $i, j \in \texttt{tables}[k]$ alors $j \notin \texttt{IC}[i]$
 
 {% exercice %}
 
@@ -697,15 +697,15 @@ Résoudre le problème revient à trouver un plan de table (chaque invité est a
 
 On se propose d'écrire un algorithme glouton permettant de résoudre le problème :
 
-1. créer une liste $\verb|ordre|$ contenant les indices de tous les convives;
-2. créer une liste vide $\verb|tables|$
-3. pour chaque élément $\verb|i|$ de $\verb|ordre|$, ajouter $\verb|i|$ à la première table de $\verb|tables|$ possible (la première table ne contenant aucune de ses incompatibilités) si elle existe ou en créer une nouvelle sinon.
+1. créer une liste $\texttt{ordre}$ contenant les indices de tous les convives;
+2. créer une liste vide $\texttt{tables}$
+3. pour chaque élément $\texttt{i}$ de $\texttt{ordre}$, ajouter $\texttt{i}$ à la première table de $\texttt{tables}$ possible (la première table ne contenant aucune de ses incompatibilités) si elle existe ou en créer une nouvelle sinon.
 
 {% exercice %}
 
 1. Pourquoi l'algorithme précédent est-il glouton ?
-2. Démontrez qu'il donne bien une réponse au problème quel que soit $\verb|ordre|$. Quel ordre utiliseriez-vous par défaut pour résoudre le problème ? Et pourquoi ?
-3. Cet algorithme est efficace mais on va voir qu'il dépend fortement de la liste $\verb|ordre|$. Montrez que l'algorithme peut rendre un nombre de tables strictement plus grand que 2 alors qu'il existe une solution à deux tables.
+2. Démontrez qu'il donne bien une réponse au problème quel que soit $\texttt{ordre}$. Quel ordre utiliseriez-vous par défaut pour résoudre le problème ? Et pourquoi ?
+3. Cet algorithme est efficace mais on va voir qu'il dépend fortement de la liste $\texttt{ordre}$. Montrez que l'algorithme peut rendre un nombre de tables strictement plus grand que 2 alors qu'il existe une solution à deux tables.
    {% endexercice %}
    {% details "corrigé" %}
 4. C'est un algorithme glouton puisqu'il affecte itérativement chaque convive à une table qui ne changera plus.

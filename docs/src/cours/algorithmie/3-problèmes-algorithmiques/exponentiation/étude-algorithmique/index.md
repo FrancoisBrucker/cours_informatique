@@ -57,12 +57,12 @@ algorithme puissance(x: int, n: int) → int:
 Montrez que l'algorithme précédent est correct.
 {% endexercice %}
 {% details "corrigé" %}
-On commence par démontrer par récurrence que $\text{puissance\\_terminale}(x, n, r) = r \cdot x^{n-1}$.
+On commence par démontrer par récurrence que $\texttt{puissance\\_terminale}(x, n, r) = r \cdot x^{n-1}$.
 
-- initialisation : Pour $n = 1$, on a $\text{puissance\\_terminale}(x, 1, r) = r = r \cdot x^{1-1}$. Ok
-- on suppose la propriété vraie pour $n-1 \geq 1$ et on considère $n$. On a $\text{puissance\\_terminale}(x, n, r) = \text{puissance\\_terminale}(x, n-1, r\cdot x) = (r\cdot x) \cdot x^{n-2}$ par hypothèse de récurrence ce qui donne bien $\text{puissance\\_terminale}(x, n, r) = r \cdot x^{n-1}$ et conclut la preuve.
+- initialisation : Pour $n = 1$, on a $\texttt{puissance\\_terminale}(x, 1, r) = r = r \cdot x^{1-1}$. Ok
+- on suppose la propriété vraie pour $n-1 \geq 1$ et on considère $n$. On a $\texttt{puissance\\_terminale}(x, n, r) = \texttt{puissance\\_terminale}(x, n-1, r\cdot x) = (r\cdot x) \cdot x^{n-2}$ par hypothèse de récurrence ce qui donne bien $\texttt{puissance\\_terminale}(x, n, r) = r \cdot x^{n-1}$ et conclut la preuve.
 
-Et on conclut aisément puisque $\text{puissance}(x, n) = \text{puissance\\_terminale}(x, n, x) = x \cdot x^{n-1} = x^{n}$
+Et on conclut aisément puisque $\texttt{puissance}(x, n) = \texttt{puissance\\_terminale}(x, n, x) = x \cdot x^{n-1} = x^{n}$
 
 {% enddetails %}
 

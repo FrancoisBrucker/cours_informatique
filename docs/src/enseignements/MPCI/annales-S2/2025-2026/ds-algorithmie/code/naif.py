@@ -20,7 +20,7 @@ def affiche(a, b):
         print(a)
         print(" " * i + b)
     else:
-        print(b, "n'est pas une sous-chaîne de", a)
+        print(b, "n'est pas un sous-mot de", a)
 
 
 affiche("ABABAAABABACABCBAB",

@@ -314,13 +314,13 @@ La finitude est claire puisqu'il n'y a que deux boucles de type `pour chaque`{.l
 
 On a deux boucles, il faut donc a priori 2 invariants, un pour chaque boucle. Ici il est clair que l'on va remplir tous les éléments des tableaux `début`{.language-} et `fin`{.language-} dans `T`{.language-}. L'invariant peut être :
 
-> **Invariant de boucle :** si $i_0$ est la valeur de $i$ à la ligne 5 (resp. 9) alors à chaque fin d'itération on a $T[i_0 + 1 + k] == \mbox{début}[k]$ (resp. `fin`{.language-}) pour tout $0\leq k \leq j$.
+> **Invariant de boucle :** si $i_0$ est la valeur de $i$ à la ligne 5 (resp. 9) alors à chaque fin d'itération on a $T[i_0 + 1 + k] == \texttt{début}[k]$ (resp. `fin`{.language-}) pour tout $0\leq k \leq j$.
 
 Démontrons l'invariant rigoureusement pour la première boucle.
 
 À la fin de la première itération, on a bien :
 
-- $T[i_0 + 1] == \mbox{début}[0]$
+- $T[i_0 + 1] == \texttt{début}[0]$
 - $j = 0$
 - $i = i_0 + 1 + j$
 
@@ -329,7 +329,7 @@ Supposons la propriété vraie après une itération donnée. Après une itérat
 - $j' = j + 1$
 - $i' = i + 1 = i_0 + 1 + j'$
 
-L'hypothèse de l'invariant de boucle stipule que $T[i_0 + 1 + k] == \mbox{début}[k]$ pour tout $0\leq k \leq j = j'-1$ et comme la boucle a effectué l'affectation : `T[i'] ← début[j']`{.language-}, l'invariant continue d'être vérifié. Ce qui conclut la preuve.
+L'hypothèse de l'invariant de boucle stipule que $T[i_0 + 1 + k] == \texttt{début}[k]$ pour tout $0\leq k \leq j = j'-1$ et comme la boucle a effectué l'affectation : `T[i'] ← début[j']`{.language-}, l'invariant continue d'être vérifié. Ce qui conclut la preuve.
 
 Il faut juste faire très attention à l'endroit où l'on commence dans `T`{.language-}. Ici c'est Ok car avant la première boucle `i = -1`{.language-} et `i = début.longueur - 1`{.language-} au début de la seconde boucle. Les éléments de `début`{.language-} et `fin`{.language-} ne vont pas se chevaucher dans `T`{.language-} et se suivre sans interruption.
 
@@ -391,7 +391,7 @@ algorithme égalité_valeurs(T1: []int, T2: []int) → bool
 Permettant de vérifier que toutes les valeurs du tableau d'entiers `T1`{.language-} sont aussi des valeurs du tableau d'entiers `T2`{.language-} (exécuter l'algorithme une seconde fois en échangeant `T1`{.language-} et `T2`{.language-} permet alors de vérifier que les deux tableaux contiennent les mêmes valeurs).
 {% endexercice %}
 {% info %}
-Il faut vérifier que pour tout $0\leq i < T1.\text{\small longueur}$ il existe $0\leq i' < T2.\text{\small longueur}$ tel que $T1[i] = T2[i']$.
+Il faut vérifier que pour tout $0\leq i < T1.\texttt{\small longueur}$ il existe $0\leq i' < T2.\texttt{\small longueur}$ tel que $T1[i] = T2[i']$.
 {% endinfo %}
 {% details "corrigé" %}
 
@@ -546,7 +546,7 @@ Donnez et prouvez **un algorithme récursif** de signature :
 retournement_indice(t: []int, i: int) → ∅
 ```
 
-Qui **modifie le tableau** passé en entrée (il ne rend rien !) de telle sorte que les éléments $t[j]$ et $t[t.\mbox{longueur} - 1 - j]$ soient échangés pour tous $j$ tels que $i \leq j < t.\mbox{longueur} - 1 - j$
+Qui **modifie le tableau** passé en entrée (il ne rend rien !) de telle sorte que les éléments $t[j]$ et $t[t.\texttt{longueur} - 1 - j]$ soient échangés pour tous $j$ tels que $i \leq j < t.\texttt{longueur} - 1 - j$
 {% endexercice %}
 {% details "corrigé" %}
 
@@ -567,7 +567,7 @@ La finitude est claire puisque :
 1. il n'y a qu'un appel récursif
 2. chaque appel se rapproche strictement de la condition d'arrêt
 
-La correction vient du fait que l'on échange bien des valeurs symétriques du tableau par rapport à l'indice du milieu du tableau qui est ici la partie entière de $(T.\mbox{longueur} - 1)/ 2$.
+La correction vient du fait que l'on échange bien des valeurs symétriques du tableau par rapport à l'indice du milieu du tableau qui est ici la partie entière de $(T.\texttt{longueur} - 1)/ 2$.
 
 {% attention %}
 Lorsque l'on manipule des indices de tableau il faut **toujours** :
@@ -665,11 +665,11 @@ palindrome_rec(s: str, i: int) → bool
 Qui vérifie si : 
 
 - `s`{.language-} est un palindrome si $i=0$,
-- `s[i:-i]`{.language-} est un palindrome pour tout $1 \leq i \leq s.\text{longueur}-1$
+- `s[i:-i]`{.language-} est un palindrome pour tout $1 \leq i \leq s.\texttt{longueur}-1$
 
 {% endexercice %}
 {% info %}
-On considérera qu'une chaîne de longueur 0 ou 1 (ce qui est le cas si $s.\text{longueur} - 1 - i ≤ i$) est un palindrome.
+On considérera qu'une chaîne de longueur 0 ou 1 (ce qui est le cas si $s.\texttt{longueur} - 1 - i ≤ i$) est un palindrome.
 {% endinfo %}
 {% details "corrigé" %}
 
@@ -683,7 +683,7 @@ algorithme palindrome_rec(s: str, i: int) → bool:
     rendre palindrome_rec(s, i + 1)
 ```
 
-Il faut montrer que l'algorithme rend Vrai si $s[j] = s[s.\mbox{longueur} - 1 - j]$ pour tous $i \leq j < s.\mbox{longueur} - 1 - i$
+Il faut montrer que l'algorithme rend Vrai si $s[j] = s[s.\texttt{longueur} - 1 - j]$ pour tous $i \leq j < s.\texttt{longueur} - 1 - i$
 
 La première condition est la condition d'arrêt de la récursion puisque dans ce cas-là $i$ a dépassé la moitié du tableau.
 

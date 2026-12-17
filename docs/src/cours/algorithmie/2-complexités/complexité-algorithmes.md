@@ -123,16 +123,16 @@ Ligne à ligne :
 
 1. affectation des paramètres : $\mathcal{O}(1)$
 2. une affectation : $\mathcal{O}(1)$ opérations
-3. une boucle de $T.\mbox{\small longueur}$ itérations : $\mathcal{O}(T.\mbox{\small longueur})$ opérations
+3. une boucle de $T.\texttt{\small longueur}$ itérations : $\mathcal{O}(T.\texttt{\small longueur})$ opérations
 4. un test : $\mathcal{O}(1)$ opérations
 5. une affectation : $\mathcal{O}(1)$ opérations
 6. retour en $\mathcal{O}(1)$ opération
 
-Le bloc constitué des lignes 4 et 5 est effectué $T.\mbox{\small longueur}$ fois, la complexité totale est donc en :
+Le bloc constitué des lignes 4 et 5 est effectué $T.\texttt{\small longueur}$ fois, la complexité totale est donc en :
 
 <div>
 $$
-\underbracket{\mathcal{O}(1)}_{\mbox{ligne 1}} + \underbracket{\mathcal{O}(1)}_{\mbox{ligne 2}} + \underbracket{\mathcal{O}(T.\mbox{\small longueur})}_{\mbox{nombre d'itérations}} \cdot (\underbracket{\mathcal{O}(1)}_{\mbox{test}} + \underbracket{\mathcal{O}(1)}_{\mbox{ligne 5}}) + \underbracket{\mathcal{O}(1)}_{\mbox{ligne 6}} = \mathcal{O}(T.\mbox{\small longueur})
+\underbracket{\mathcal{O}(1)}_{\mbox{ligne 1}} + \underbracket{\mathcal{O}(1)}_{\mbox{ligne 2}} + \underbracket{\mathcal{O}(T.\texttt{\small longueur})}_{\mbox{nombre d'itérations}} \cdot (\underbracket{\mathcal{O}(1)}_{\mbox{test}} + \underbracket{\mathcal{O}(1)}_{\mbox{ligne 5}}) + \underbracket{\mathcal{O}(1)}_{\mbox{ligne 6}} = \mathcal{O}(T.\texttt{\small longueur})
 $$
 </div>
 
@@ -217,17 +217,17 @@ Ligne à ligne :
 
 1. affectation des paramètres : $\mathcal{O}(1)$
 2. une affectation : $\mathcal{O}(1)$ opérations
-3. une boucle de $T1.\mbox{\small longueur}$ itérations : $\mathcal{O}(T1.\mbox{\small longueur})$ opérations
-4. une boucle de $T2.\mbox{\small longueur}$ itérations : $\mathcal{O}(T2.\mbox{\small longueur})$ opérations
+3. une boucle de $T1.\texttt{\small longueur}$ itérations : $\mathcal{O}(T1.\texttt{\small longueur})$ opérations
+4. une boucle de $T2.\texttt{\small longueur}$ itérations : $\mathcal{O}(T2.\texttt{\small longueur})$ opérations
 5. un test : $\mathcal{O}(1)$ opérations
 6. une affectation : $\mathcal{O}(1)$ opérations
 7. retour en $\mathcal{O}(1)$ opération
 
-Le bloc constitué des lignes 4 à 6 est effectué $T1.\mbox{\small longueur}$ fois, et celui constitué des lignes 5 et 6 est effectué $T2.\mbox{\small longueur}$ fois à chaque fois. La complexité totale est donc :
+Le bloc constitué des lignes 4 à 6 est effectué $T1.\texttt{\small longueur}$ fois, et celui constitué des lignes 5 et 6 est effectué $T2.\texttt{\small longueur}$ fois à chaque fois. La complexité totale est donc :
 
 <div>
 $$
-\underbracket{\mathcal{O}(1)}_{\mbox{lignes hors itération}} + \underbracket{\mathcal{O}(T1.\mbox{\small longueur})}_{\mbox{nombre d'itérations bloc externe}} \cdot \underbracket{\mathcal{O}(T2.\mbox{\small longueur})}_{\mbox{nombre d'itérations bloc interne}} \cdot \underbracket{\mathcal{O}(1)}_{\mbox{bloc intérieur}} = \mathcal{O}(T1.\mbox{\small longueur} \cdot T2.\mbox{\small longueur})
+\underbracket{\mathcal{O}(1)}_{\mbox{lignes hors itération}} + \underbracket{\mathcal{O}(T1.\texttt{\small longueur})}_{\mbox{nombre d'itérations bloc externe}} \cdot \underbracket{\mathcal{O}(T2.\texttt{\small longueur})}_{\mbox{nombre d'itérations bloc interne}} \cdot \underbracket{\mathcal{O}(1)}_{\mbox{bloc intérieur}} = \mathcal{O}(T1.\texttt{\small longueur} \cdot T2.\texttt{\small longueur})
 $$
 </div>
 
@@ -405,11 +405,11 @@ $$
 La proposition précédente nous permet de conclure sur la complexité :
 
 {% exercice %}
-Démontrez que la complexité de l'algorithme `recherche_dichotomique(T: []int, x: int) → bool`{.language-} vaut $\mathcal{O}(\ln(T.\mbox{\small longueur}))$.
+Démontrez que la complexité de l'algorithme `recherche_dichotomique(T: []int, x: int) → bool`{.language-} vaut $\mathcal{O}(\ln(T.\texttt{\small longueur}))$.
 
 {% endexercice %}
 {% details "corrigé" %}
-Comme à chaque itération, `b - a`{.language-} est divisé par 2, il y a autant d'itérations que l'on peut diviser $T.\mbox{\small longueur}$ par 2, donc au plus $\log_2(T.\mbox{\small longueur}) + 1$ itérations. Comme $\log_2(n) = \frac{\ln(n)}{\ln(2)}$ on a bien la complexité recherchée.
+Comme à chaque itération, `b - a`{.language-} est divisé par 2, il y a autant d'itérations que l'on peut diviser $T.\texttt{\small longueur}$ par 2, donc au plus $\log_2(T.\texttt{\small longueur}) + 1$ itérations. Comme $\log_2(n) = \frac{\ln(n)}{\ln(2)}$ on a bien la complexité recherchée.
 
 {% enddetails  %}
 
@@ -573,7 +573,7 @@ algorithme nombre3(T: []int, x: int) → int:
 ```
 {% endexercice %}
 {% details "corrigé" %}
-Ligne à ligne, en notant $n = T.\mbox{\small longueur}$ :
+Ligne à ligne, en notant $n = T.\texttt{\small longueur}$ :
 
 1. affectation des paramètres : $\mathcal{O}(1)$
 2. une affectation : $\mathcal{O}(1)$ opérations
@@ -679,7 +679,7 @@ algorithme nombre4(T: []int, x: int) → int:
 {% endexercice %}
 {% details "corrigé" %}
 
-On note $n = T.\text{\small longueur}$. Les boucles en $i$ et en $j$ font parcourir à $(i, j)$ tous les intervalles de $[0 .. n]$, il y en a $\Theta(n^2)$. Pour chacun d'eux, la boucle en $e$ va s'exécuter $j - i$ fois.
+On note $n = T.\texttt{\small longueur}$. Les boucles en $i$ et en $j$ font parcourir à $(i, j)$ tous les intervalles de $[0 .. n]$, il y en a $\Theta(n^2)$. Pour chacun d'eux, la boucle en $e$ va s'exécuter $j - i$ fois.
 
 Les lignes 6, 9 et 10 sont donc exécutées $\Theta(n^2)$ fois et la ligne 8 :
 
@@ -693,13 +693,13 @@ fois. La complexité totale de l'algorithme vaut donc $\Theta(n^3)$ : les boucle
 
 {% enddetails %}
 
-## <span id="plus-longue-sous-séquence"></span>Exemple 2 : plus longue sous-séquence croissante
+## <span id="plus-longue-sous-séquence"></span>Exemple 2 : plus longue sous-séquence strictement croissante
 
 Pour illustrer les boucles imbriquées on va étudier l'algorithme suivant qui rend la longueur $k$ de la plus grande suite d'indices $i_1 < i_2 < \dots < i_k$ telle que $T[i_1] < \dots < T[i_j] < \dots < T[i_k]$.
 
-Par exemple si $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$, une plus longue sous-suite strictement croissante vaut : $[2, 3, 6, 9]$, mais il y en a d'autres comme par exemple $[2, 3, 6, 7]$.
+Par exemple si $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$, une plus longue sous-séquence strictement croissante vaut : $[2, 3, 6, 9]$, mais il y en a d'autres comme par exemple $[2, 3, 6, 7]$.
 
-On pourrait essayer de chercher toutes les sous-suites strictement croissantes puis de prendre la plus grande, mais il peut y en avoir beaucoup puisque si $T$ est déjà trié (avec des valeurs deux à deux différentes) toute suite strictement croissante d'indices de $[0 .. n[$ va fonctionner et il y en a $\sum_{k=0}^n\binom{n}{k} = 2^n$ (puisque $(1 + 1)^n = \sum_{k=0}^n\binom{n}{k}1^{k}\cdot 1^{n-k}$).
+On pourrait essayer de chercher toutes les sous-séquences strictement croissantes puis de prendre la plus grande, mais il peut y en avoir beaucoup puisque si $T$ est déjà trié (avec des valeurs deux à deux différentes) toute suite strictement croissante d'indices de $[0 .. n[$ va fonctionner et il y en a $\sum_{k=0}^n\binom{n}{k} = 2^n$ (puisque $(1 + 1)^n = \sum_{k=0}^n\binom{n}{k}1^{k}\cdot 1^{n-k}$).
 
 On peut en revanche se poser la question suivante : "quelle est la longueur de la plus longue sous-séquence strictement croissante finissant en $T[-1]$ ?". Et ceci est bien plus facile à faire puisque ce problème satisfait la récursion suivante :
 
@@ -754,10 +754,10 @@ algorithme max_sous_séquence(T: []int) → int:
 
 Toute notre analyse montre clairement que `memoisation[i] = max_sous_séquence_fin(T[:i+1])`{.language-} ce qui prouve notre algorithme. Reste à en calculer la complexité. 
 
-- la ligne 2 de l'algorithme est en $\mathcal{O}(T.\text{\small longueur})$ puisque l'on crée un tableau.
-- on a deux boucles imbriquées mais monotones, [la règle de croissance monotone](./#règle-croissance) nous indique que l'on va répéter $\mathcal{O}(T.\text{\small longueur}) \cdot \mathcal{O}(T.\text{\small longueur}) = \mathcal{O}(T.\text{\small longueur}^2)$ fois le bloc intérieur
+- la ligne 2 de l'algorithme est en $\mathcal{O}(T.\texttt{\small longueur})$ puisque l'on crée un tableau.
+- on a deux boucles imbriquées mais monotones, [la règle de croissance monotone](./#règle-croissance) nous indique que l'on va répéter $\mathcal{O}(T.\texttt{\small longueur}) \cdot \mathcal{O}(T.\texttt{\small longueur}) = \mathcal{O}(T.\texttt{\small longueur}^2)$ fois le bloc intérieur
 - le bloc intérieur est en $\mathcal{O}(1)$
-- le retour est en $\mathcal{O}(T.\text{\small longueur})$ puisqu'il faut prendre le max d'un tableau
+- le retour est en $\mathcal{O}(T.\texttt{\small longueur})$ puisqu'il faut prendre le max d'un tableau
 
 On en conclut que si $n$ est la longueur du tableau en entrée, la complexité de l'algorithme vaut :
 

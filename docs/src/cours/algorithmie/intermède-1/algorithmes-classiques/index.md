@@ -463,7 +463,7 @@ Donc on regarde les bits `N[i]`{.language-} en commençant par `N[0]`{.language-
 Que valent ses complexités min et max ?
 {% endexercice %}
 {% details "corrigé" %}
-La complexité de l'algorithme va dépendre du nombre d'éléments dans la liste en entrée. Notons $n = N.\mbox{\small longueur}$.
+La complexité de l'algorithme va dépendre du nombre d'éléments dans la liste en entrée. Notons $n = N.\texttt{\small longueur}$.
 
 On remarque (facilement) que cette complexité vaut $C(n) = K \cdot \mathcal{O}(1)$ où $K$ est le nombre de fois où l'on rentre dans la boucle `tant que`{.language-}. D'où :
 
@@ -476,7 +476,7 @@ On remarque (facilement) que cette complexité vaut $C(n) = K \cdot \mathcal{O}(
 Analysez selon le nombre en entrée le nombre d'itérations dans la boucle `tant que`{.language-}.
 
 {% exercice %}
-Montrez que le nombre moyen d'itérations de la boucle `tant que`{.language-} sous un modèle que vous expliciterez, vaut (avec $n = N.\mbox{\small longueur}$) :
+Montrez que le nombre moyen d'itérations de la boucle `tant que`{.language-} sous un modèle que vous expliciterez, vaut (avec $n = N.\texttt{\small longueur}$) :
 
 <div>
 $$
@@ -486,7 +486,7 @@ $$
 
 {% endexercice %}
 {% details "corrigé" %}
-On suppose que chaque nombre décrit par $N$ peut apparaître de façon équiprobable. En posant $n = N.\mbox{\small longueur}$, séparons les $2^n$ nombres possibles en classes selon le nombre d'itérations dans la boucle :
+On suppose que chaque nombre décrit par $N$ peut apparaître de façon équiprobable. En posant $n = N.\texttt{\small longueur}$, séparons les $2^n$ nombres possibles en classes selon le nombre d'itérations dans la boucle :
 
 - premier élément `N[0]`{.language-} vaut 0 : 0 itération. Vrai pour $2^n/2$ nombres. Probabilité de $1/2$.
 - premiers éléments valent `[1, 0]`{.language-} : 1 itération. Vrai pour $(2^n/2)/2 = 2^n/4$ nombres. Probabilité de $1/4$.

@@ -287,7 +287,7 @@ Dans le calcul de la complexité précédent on a considéré, comme toujours, q
 
 <div>
 $$
-x = \sum_{0\leq i < T.\mbox{\tiny longueur}}2^i\cdot T[i]
+x = \sum_{0\leq i < T.\texttt{\tiny longueur}}2^i\cdot T[i]
 $$
 </div>
 

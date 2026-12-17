@@ -43,7 +43,7 @@ L'algorithme rend bien :
 
 La finitude de l'algorithme est claire puisqu'il n'y a qu'une boucle `pour chaque`{.language-} avec moins d'itérations que la taille du tableau passé en paramètre.
 
-La preuve de correction est tout aussi évidente. Si on arrive en ligne 5 c'est que $T[i-1] \leq T[i]$ pour tout $i \in [1, T.\mbox{\small longueur}[$, donc que le tableau est trié.
+La preuve de correction est tout aussi évidente. Si on arrive en ligne 5 c'est que $T[i-1] \leq T[i]$ pour tout $i \in [1, T.\texttt{\small longueur}[$, donc que le tableau est trié.
 
 {% note "**Proposition**" %}
 L'algorithme `est_trie`{.language-} est une solution au problème _"est trié ?"_

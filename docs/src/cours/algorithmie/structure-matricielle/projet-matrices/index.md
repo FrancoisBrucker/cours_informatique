@@ -165,7 +165,7 @@ algorithme ligne_suivante(l: []int) → []int:
     rendre l2
 ```
 
-L'algorithme `ligne_suivante(l: []int) → []int`{.language-} est correct si $l= [\binom{n}{0}, \dots, \binom{n}{n}]$ puisque on applique directement l'équation de récursion. Sa complexité spatiale et temporelle est en $\mathcal{O}(l.\text{\small longueur})$.
+L'algorithme `ligne_suivante(l: []int) → []int`{.language-} est correct si $l= [\binom{n}{0}, \dots, \binom{n}{n}]$ puisque on applique directement l'équation de récursion. Sa complexité spatiale et temporelle est en $\mathcal{O}(l.\texttt{\small longueur})$.
 
 {% enddetails %}
 
@@ -187,7 +187,7 @@ algorithme binom(n: int, k:int) → int:
     rendre l[k]
 ```
 
-Si la complexité temporelle ne change pas, la complexité spatiale est maintenant de $\mathcal{O}(l.\text{\small longueur})$.
+Si la complexité temporelle ne change pas, la complexité spatiale est maintenant de $\mathcal{O}(l.\texttt{\small longueur})$.
 
 {% enddetails %}
 

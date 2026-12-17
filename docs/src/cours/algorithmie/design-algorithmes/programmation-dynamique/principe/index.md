@@ -364,10 +364,10 @@ Trouver le nombre de duplications nécessaires pour chaque composant afin de cr�
 
 {% enddetails %}
 
-### Sous-suite croissante maximum
+### Plus longue sous-séquence strictement croissante
 
 {% lien %}
-[Problème de la sous-suite croissante maximum](https://fr.wikipedia.org/wiki/Plus_longue_sous-suite_strictement_croissante)
+[Plus longue sous-suite strictement croissante (Wikipédia)](https://fr.wikipedia.org/wiki/Plus_longue_sous-suite_strictement_croissante)
 {% endlien %}
 
 Le problème est le suivant :
@@ -376,7 +376,7 @@ Le problème est le suivant :
 Soit $T$ un tableau à $n$ éléments. On cherche la longueur de la suite ${(s\_i)}\_{i\geq 0}$ la plus grande possible telle que $T[s_i] < T[s_{i+1}]$ pour tout $i$.
 {% endnote %}
 
-En reprenant l'exemple de Wikipedia la suite $(6, 1, 4, 9, 5, 11)$ possède plusieurs sous-suites croissantes, comme $(6, 9, 11)$, $(1, 4, 9, 11)$ ou encore $(1,4, 5, 11)$. Les plus longues sous-suites étant de longueur 4.
+En reprenant l'exemple de Wikipedia la suite $(6, 1, 4, 9, 5, 11)$ possède plusieurs sous-séquences strictement croissantes, comme $(6, 9, 11)$, $(1, 4, 9, 11)$ ou encore $(1,4, 5, 11)$. Les plus longues étant de longueur 4.
 
 Nous allons résoudre ce problème par programmation dynamique en définissant $N[i]$ comme étant la longueur maximale de la suite pour le tableau $T[i:]$ (on a supprimé les $i$ premiers éléments de $T$. Le tableau $T[0:]$ est le tableau initial et $T[2:]$ est le tableau auquel on a supprimé les deux premiers éléments).
 
@@ -420,7 +420,7 @@ Pour une taille de tableau plus petite que $N$, on a :
 ```python
 cache = [None] * N
 
-def sous_suite(T, i):
+def sous_sequence(T, i):
     if cache[i] != None:
         return cache[i]
 
@@ -428,16 +428,16 @@ def sous_suite(T, i):
         v = 1
     else:
         v = 1 + max(0,
-                     max([sous_suite(T, j) for j in range(i + 1, len(T)) if T[j] > T[i]]))
+                     max([sous_sequence(T, j) for j in range(i + 1, len(T)) if T[j] > T[i]]))
 
     cache[i] = v
     return v
 
-print(sous_suite(T, 0))
+print(sous_sequence(T, 0))
 ```
 
-Tout comme pour la mémoïsation de la suite de Fibonacci, on ne calcule `sous_suite(T, i)`{.language-} qu'une seule fois.
-Chaque calcul peut demander le calcul de tous les `sous_suite(T, j)`{.language-}, pour tous les $j>i$, donc une complexité de $\mathcal{O}(n)$ lorsque tous les résultats seront dans le cache. La complexité totale de `sous_suite(T, 0)`{.language-} est donc de $\mathcal{O}(n^2)$.
+Tout comme pour la mémoïsation de la suite de Fibonacci, on ne calcule `sous_sequence(T, i)`{.language-} qu'une seule fois.
+Chaque calcul peut demander le calcul de tous les `sous_sequence(T, j)`{.language-}, pour tous les $j>i$, donc une complexité de $\mathcal{O}(n)$ lorsque tous les résultats seront dans le cache. La complexité totale de `sous_sequence(T, 0)`{.language-} est donc de $\mathcal{O}(n^2)$.
 
 {% enddetails %}
 
@@ -448,7 +448,7 @@ Proposez un algorithme itératif et bottom-up pour résoudre le problème.
 Il faut partir de ce que l'on connaît, $N[n-1]$, puis redescendre itérativement vers $N[0]$.
 
 ```python
-def sous_suite(T):
+def sous_sequence(T):
     N = [1] * len(T)
 
     for i in range(len(T) - 2, -1, -1):
@@ -457,7 +457,7 @@ def sous_suite(T):
 
     return N[0]
 
-print(sous_suite(T))
+print(sous_sequence(T))
 ```
 
 La complexité est clairement en $\mathcal{O}(n^2)$.

@@ -44,7 +44,7 @@ Je suis un peu déçu. Il y a beaucoup d'imprécisions dans vos réponses et en 
 ##### 1.1.1
 
 ```pseudocode
-algorithme est_sous_chaîne(a: str, b: str) → bool:
+algorithme est_sous_mot(a: str, b: str) → bool:
     ref trouvé bool
     ref j int
     pour chaque i de [0 .. a.longueur - b.longueur + 1[:
@@ -68,7 +68,7 @@ algorithme est_sous_chaîne(a: str, b: str) → bool:
 ##### 1.1.3
 
 ```pseudocode
-sous_chaîne(a: str, b: str) → int
+sous_mot(a: str, b: str) → int
 ```
 
 ##### 1.1.4
@@ -76,7 +76,7 @@ sous_chaîne(a: str, b: str) → int
 Il faut rendre un indice, pas juste un booléen :
 
 ```pseudocode
-algorithme sous_chaîne(a: str, b: str) → int:
+algorithme sous_mot(a: str, b: str) → int:
     ref trouvé bool
     ref j int
     pour chaque i de [0 .. a.longueur - b.longueur + 1[:
@@ -91,7 +91,7 @@ algorithme sous_chaîne(a: str, b: str) → int:
     rendre -1
 ```
 
-La boucle `pour chaque`{.language-} va faire varier $i$ pour toutes ses positions de sous-chaînes possibles et la variable `trouvé`{.language-} ne peut valoir `Vrai` à la sortie de la boucle `tant que`{.language-} que si $b[j] == a[i + j]$ pour tout $0 \leq j < b.\text{\small longueur}$, donc que si $b$ est une sous-chaîne de $a$
+La boucle `pour chaque`{.language-} va faire varier $i$ pour toutes ses positions de sous-mots possibles et la variable `trouvé`{.language-} ne peut valoir `Vrai` à la sortie de la boucle `tant que`{.language-} que si $b[j] == a[i + j]$ pour tout $0 \leq j < b.\text{\small longueur}$, donc que si $b$ est un sous-mot de $a$
 
 #### 1.2 Bornes
 
@@ -142,12 +142,12 @@ $$
 
 ##### 2.1.1
 
-Pour une position de $i$ donnée si $a[i + j] = b[j]$ pour tout $0 \leq j < m$ $b$ est bien une sous-chaîne de $a$ en position $i$. Sinon soit :
+Pour une position de $i$ donnée si $a[i + j] = b[j]$ pour tout $0 \leq j < m$ $b$ est bien un sous-mot de $a$ en position $i$. Sinon soit :
 
-1. $a[i + m -1] \neq b[m-1]$ et n'est pas dans $b[:-1]$ : $b$ ne peut-être une sous-chaîne de $a$ pour tout $i'$ tel que $i \leq i' < i + m$
-2. $a[i + m -1] \neq b[m-1]$ et est dans $b[:-1]$ : la première position plus strictement plus grande que $i$ où $b$ pourra être une sous-chaîne de $a$ sera celle où on fera correspondre $a[i + m -1]$ avec sa plus grande position dans $b$.
-3. $a[i + m -1] = b[m-1]$ et n'est pas dans $b[:-1]$ : $b$ ne peut-être une sous-chaîne de $a$ pour tout $i'$ tel que $i < i' < i + m$
-4. $a[i + m -1] = b[m-1]$ et est dans $b[:-1]$ : la première position plus strictement plus grande que $i$ où $b$ pourra être une sous-chaîne de $a$ sera celle où on fera correspondre $a[i + m -1]$ avec sa plus grande position dans $b$.
+1. $a[i + m -1] \neq b[m-1]$ et n'est pas dans $b[:-1]$ : $b$ ne peut-être un sous-mot de $a$ pour tout $i'$ tel que $i \leq i' < i + m$
+2. $a[i + m -1] \neq b[m-1]$ et est dans $b[:-1]$ : la première position plus strictement plus grande que $i$ où $b$ pourra être un sous-mot de $a$ sera celle où on fera correspondre $a[i + m -1]$ avec sa plus grande position dans $b$.
+3. $a[i + m -1] = b[m-1]$ et n'est pas dans $b[:-1]$ : $b$ ne peut-être un sous-mot de $a$ pour tout $i'$ tel que $i < i' < i + m$
+4. $a[i + m -1] = b[m-1]$ et est dans $b[:-1]$ : la première position plus strictement plus grande que $i$ où $b$ pourra être un sous-mot de $a$ sera celle où on fera correspondre $a[i + m -1]$ avec sa plus grande position dans $b$.
 
 ```
 
@@ -306,7 +306,7 @@ b :          BBBbbbYbbbbbb
 ```
 
 
-alors on a aussi $b[k] = b[j + i' - i + k]$ pour $0\leq k < j + i'-i$. Le plus petit indice $i'$ est donné par la fonction de décalage ! Comme au pire $i' = i + j$ si aucun autre décalage n'est possible on progresse dans la recherche de la sous-chaîne comme le fait l'algorithme.
+alors on a aussi $b[k] = b[j + i' - i + k]$ pour $0\leq k < j + i'-i$. Le plus petit indice $i'$ est donné par la fonction de décalage ! Comme au pire $i' = i + j$ si aucun autre décalage n'est possible on progresse dans la recherche de le sous-mot comme le fait l'algorithme.
 
 #### 3.3
 
@@ -327,9 +327,9 @@ La variable $i$ est croissante. Lorsque $i$ n'augmente pas c'est $k$ qui diminue
 
 L'idée est de procéder itérativement. Si on suppose que l'on a toutes les valeurs de $T[l]$ pour $l < i$, on peut trouver $T[l]$ en procédant ainsi :
 
-- si $b[T[i-1]] = b[i-1]$ alors $T[i] = T[i-1] + 1$ puisque l'on peut prolonger la sous-chaîne
+- si $b[T[i-1]] = b[i-1]$ alors $T[i] = T[i-1] + 1$ puisque l'on peut prolonger le sous-mot
 - si $b[T[i-1]] \neq b[i-1]$ on peut poser $j = T[i-1] + 1$. De là :
-  - si $b[T[j-1]] = b[i-1]$ alors $T[i] = T[j-1] + 1$ puisque l'on peut prolonger la sous-chaîne
+  - si $b[T[j-1]] = b[i-1]$ alors $T[i] = T[j-1] + 1$ puisque l'on peut prolonger le sous-mot
   - sinon, si $T[j-1] > 1$, on peut recommencer avec une plus petite chaîne en posant $j = T[j-1] + 1$ et en revenant à l'étape précédente
   - si $T[j-1] \leq 1$ c'est fini et on a $T[i] = 0$
 
@@ -453,7 +453,7 @@ def affiche(a, b, algo):
         print(a)
         print(" " * i + b)
     else:
-        print(b, "n'est pas une sous-chaîne de", a)
+        print(b, "n'est pas un sous-mot de", a)
 
 
 for algo in (naif, BMH, KMP):

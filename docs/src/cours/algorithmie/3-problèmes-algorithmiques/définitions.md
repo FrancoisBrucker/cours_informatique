@@ -29,7 +29,7 @@ Par exemple :
 - **Nom** : max
 - **Entrée** :
   - un tableau d'entiers $T$
-- **Sortie** : la valeur valant $\max(\\{T[i] \mid 0\leq i < T.\text{\small longueur}\\})$
+- **Sortie** : la valeur valant $\max(\\{T[i] \mid 0\leq i < T.\texttt{\small longueur}\\})$
 
 {% endnote %}
 
@@ -54,7 +54,7 @@ Par exemple :
 - **Entrées** :
   - un entier $x$
   - un tableau d'entiers $T$
-- **Question** : existe-t-il un indice $0\leq i < T.\mbox{\small longueur}$ tel que $T[i] = x$  ?
+- **Question** : existe-t-il un indice $0\leq i < T.\texttt{\small longueur}$ tel que $T[i] = x$  ?
 
 {% endnote %}
 
@@ -202,7 +202,7 @@ On va s'intéresser maintenant à un cas particulier de problème recherche, cel
 - **Entrées** :
   - un entier $x$
   - un tableau d'entiers $T$ trié par ordre croissant
-- **Question** : existe-t-il un indice $0\leq i < T.\mbox{\small longueur}$ tel que $T[i] = x$  ?
+- **Question** : existe-t-il un indice $0\leq i < T.\texttt{\small longueur}$ tel que $T[i] = x$  ?
 
 {% endnote %}
 

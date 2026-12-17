@@ -49,7 +49,7 @@ Montrez l'invariant de boucle suivant :
 
 La preuve de l'exercice précédent permet d'initialiser la preuve par récurrence. Supposons qu'au bout de $k-1$ itérations les $k-1$ plus grandes valeurs de $T$ sont triées et aux $k-1$ dernières places de $T$.
 
-Lors de la $k$ème itération, il arrivera une itération de la boucle intérieure telle que $T[i]$ vaut la $k$-ème plus grande valeur de $T$. On ne pourra ensuite avoir $T[i] < T[i+1]$ que si l'on a $i\geq T.\mbox{\small longueur} - k$. La valeur $T[i]$ est ensuite _emmenée_ à la $k$ème dernière place de $T$ par la boucle intérieure.
+Lors de la $k$ème itération, il arrivera une itération de la boucle intérieure telle que $T[i]$ vaut la $k$-ème plus grande valeur de $T$. On ne pourra ensuite avoir $T[i] < T[i+1]$ que si l'on a $i\geq T.\texttt{\small longueur} - k$. La valeur $T[i]$ est ensuite _emmenée_ à la $k$ème dernière place de $T$ par la boucle intérieure.
 
 {% enddetails %}
 
@@ -57,19 +57,19 @@ Lors de la $k$ème itération, il arrivera une itération de la boucle intérieu
 En déduire que l'algorithme du tri à bulles est un tri.
 {% endexercice %}
 {% details "corrigé" %}
-En utilisant l'invariant (1), au bout des $T.\mbox{\small longueur} -1$ itérations de la boucle principale les $T.\mbox{\small longueur} -1$ plus grandes valeurs de $T$ sont triées aux $T.\mbox{\small longueur} -1$ dernières places de $T$. La plus petite valeur de $T$ est donc aussi en première place et le tableau $T$ est trié.
+En utilisant l'invariant (1), au bout des $T.\texttt{\small longueur} -1$ itérations de la boucle principale les $T.\texttt{\small longueur} -1$ plus grandes valeurs de $T$ sont triées aux $T.\texttt{\small longueur} -1$ dernières places de $T$. La plus petite valeur de $T$ est donc aussi en première place et le tableau $T$ est trié.
 {% enddetails %}
 
-Les complexités maximale et minimale de l'algorithme précédent sont en $\Theta(T.\mbox{\small longueur}^2)$.
+Les complexités maximale et minimale de l'algorithme précédent sont en $\Theta(T.\texttt{\small longueur}^2)$.
 
 {% exercice %}
-Proposez une amélioration de l'algorithme du tri à bulles pour que sa complexité minimale soit en $\mathcal{O}(T.\mbox{\small longueur})$.
+Proposez une amélioration de l'algorithme du tri à bulles pour que sa complexité minimale soit en $\mathcal{O}(T.\texttt{\small longueur})$.
 {% endexercice %}
 {% details "corrigé" %}
 
-Pour que la complexité minimale soit en $\mathcal{O}(T.\mbox{\small longueur})$ il faut que l'on ne fasse au mieux qu'un nombre constant de fois la boucle intérieure dans le meilleur des cas, qui semble ici le cas où le tableau est déjà trié puisqu'on n'a pas besoin de faire remonter des valeurs.
+Pour que la complexité minimale soit en $\mathcal{O}(T.\texttt{\small longueur})$ il faut que l'on ne fasse au mieux qu'un nombre constant de fois la boucle intérieure dans le meilleur des cas, qui semble ici le cas où le tableau est déjà trié puisqu'on n'a pas besoin de faire remonter des valeurs.
 
-Ceci est possible car un tableau est trié si et seulement si $T[i] \leq T[i+1]$ pour tout $0\leq i < T.\mbox{\small longueur} - 1$ (on a utilisé ceci pour [le problème de la reconnaissance](../../reconnaissance)), c'est-à-dire que le tableau est trié si le test de la boucle intérieure a toujours été faux !
+Ceci est possible car un tableau est trié si et seulement si $T[i] \leq T[i+1]$ pour tout $0\leq i < T.\texttt{\small longueur} - 1$ (on a utilisé ceci pour [le problème de la reconnaissance](../../reconnaissance)), c'est-à-dire que le tableau est trié si le test de la boucle intérieure a toujours été faux !
 
 On obtient alors l'algorithme suivant :
 
@@ -336,6 +336,8 @@ Originellement posé pour des couleurs ordonnées selon le drapeau hollandais, o
 - lire la valeur $T[i]$,
 - échanger les valeurs $T[i]$ et $T[j]$ pour $i \neq j$.
 
+<span id="tri-clé"></span>
+
 Cela peut sembler réducteur de considérer des tableaux avec un nombre fixé de différences mais c'est souvent le cas lorsqu'on associe des clés à chaque valeur et que l'on trie par rapport à celles-ci. Par exemple une liste d'adresses triées par le numéro de la rue ou plus généralement les éléments d'une base de données selon le résultat d'une requête.
 
 En python, on peut utiliser l'attribut `key`{.language-} de la [méthode `sort`{.language-}](https://docs.python.org/fr/3/library/stdtypes.html#list.sort) :
@@ -350,13 +352,7 @@ En python, on peut utiliser l'attribut `key`{.language-} de la [méthode `sort`{
 [45, 3, 99, 6, 60, 48, 79, 94, 88, 94, 67, 31, 31, 32, 83, 59, 83, 20, 14, 47]
 ```
 
-Le tableau est trié selon la clé `x % 3`{.language-}, calculée par la [fonction lambda](/cours/coder-et-développer/apprendre-programmation/concepts/fondements-programmation/écrire-fonctions/#lambda) `lambda x: x % 3`{.language-}. Cette clé ne prend que 3 valeurs différentes : on obtient d'abord les multiples de 3, puis les nombres dont le reste vaut 1, puis ceux dont le reste vaut 2. Cerise sur le gâteau, les nombres de même clé restent dans leur ordre initial car le tri de python est stable : 
-
-<span id="tri-stable"></span>
-
-{% definition %}
-Un algorithme de tri est **_stable_** si deux éléments égaux (ou de même clé) du tableau en entrée sont dans le même ordre relatif dans le tableau en sortie : si $T[i] = T[j]$ avec $i < j$, l'élément $T[i]$ sera placé avant l'élément $T[j]$ dans le tableau trié.
-{% enddefinition %}
+Le tableau est trié selon la clé `x % 3`{.language-}, calculée par la [fonction lambda](/cours/coder-et-développer/apprendre-programmation/concepts/fondements-programmation/écrire-fonctions/#lambda) `lambda x: x % 3`{.language-}. Cette clé ne prend que 3 valeurs différentes : on obtient d'abord les multiples de 3, puis les nombres dont le reste vaut 1, puis ceux dont le reste vaut 2.
 
 ### Deux couleurs
 

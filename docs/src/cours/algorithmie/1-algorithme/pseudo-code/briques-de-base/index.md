@@ -357,7 +357,7 @@ La longueur d'un tableau est déterminée à sa création et ne peut être modif
 
 Si le tableau est nommé $T$ :
 
-- $T.\mbox{longueur}$ sera égal à sa taille.
+- $T.\texttt{longueur}$ sera égal à sa taille.
 - $T[i]$ est sa variable d'indice $i$ si $0 \leq i < n$
 - $T[-i]$ vaut $T[n-i]$ si $0 < i \leq n$
 

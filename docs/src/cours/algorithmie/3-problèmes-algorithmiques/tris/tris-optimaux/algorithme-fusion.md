@@ -55,7 +55,7 @@ algorithme combiner(T₁: []int, T₂: []int) → []int:
         sinon si i₁ == T₁.longueur:
             T[i] ← T₂[i₂]
             i₂ ← i₂ + 1
-        sinon si T₁[i₁] < T₂[i₂]:
+        sinon si T₁[i₁] ≤ T₂[i₂]:
             T[i] ← T₁[i₁]
             i₁ ← i₁ + 1
         sinon:
@@ -105,7 +105,7 @@ algorithme combiner_faux(T₁: []int, T₂: []int) → []int:
     ref T ← [T₁.longueur + T₂.longueur]int
 
     pour chaque i de [0 .. T.longueur[:
-        si (i₂ == T₂.longueur) OU (T₁[i₁] < T₂[i₂]):
+        si (i₂ == T₂.longueur) OU (T₁[i₁] ≤ T₂[i₂]):
             T[i] ← T₁[i₁]
             i₁ ← i₁ + 1
         sinon:
@@ -158,7 +158,7 @@ def combiner(T1, T2):
         elif i1 == len(T1):
             T[i] = T2[i2]
             i2 += 1
-        elif T1[i1] < T2[i2]:
+        elif T1[i1] <= T2[i2]:
             T[i] = T1[i1]
             i1 += 1
         else:
@@ -228,3 +228,49 @@ La résolution complète est [dans l'intermède I](../../../../intermède-1/équ
 {% enddetails %}
 
 Tout comme le tri par sélection, le tri fusion a la particularité d'avoir toujours le même ordre de grandeur d'opérations quelle que soit la liste en entrée. Attention cependant, le tri fusion n'est pas in place, il rend un nouveau tableau.
+
+## <span id="stabilité-fusion"></span> Stabilité
+
+On ne trie pas toujours des nombres mais souvent des objets plus complexes [selon une clé](../../tris-simples/projet/#tri-clé) : des élèves selon leur note, des adresses selon le numéro de la rue, les lignes d'une base de données selon une de leurs colonnes, etc. Deux éléments différents peuvent alors avoir la même clé et leur ordre dans le tableau trié n'est pas fixé par le tri. On souhaite souvent qu'il soit celui du tableau initial :
+
+{% definition %}
+Un algorithme de tri est **_stable_** si deux éléments égaux (ou de même clé) du tableau en entrée sont dans le même ordre relatif dans le tableau en sortie : si $T[i] = T[j]$ avec $i < j$, l'élément $T[i]$ sera placé avant l'élément $T[j]$ dans le tableau trié.
+{% enddefinition %}
+
+La stabilité permet de trier selon plusieurs critères en triant successivement selon chacun d'eux, du moins important au plus important. Par exemple, trier un tableau de nombres puis le trier selon la clé `x % 3`{.language-} avec un tri stable range les nombres par reste dans la division par 3 et, à reste égal, par ordre croissant. Le tri de python étant stable :
+
+```python
+>>> T = [12, 7, 3, 10, 5, 1, 6, 8, 4, 9]
+>>> T.sort(key=lambda x: x % 3)
+>>> T
+[12, 3, 6, 9, 7, 10, 1, 4, 5, 8]
+>>> T.sort()
+>>> T
+[1, 3, 4, 5, 6, 7, 8, 9, 10, 12]
+>>> T.sort(key=lambda x: x % 3)
+>>> T
+[3, 6, 9, 12, 1, 4, 7, 10, 5, 8]
+```
+
+Trié directement selon la clé, $T$ garde l'ordre initial des nombres de même reste. S'il a d'abord été trié, les nombres de même reste sont rangés par ordre croissant. Pour le voir, on distingue des éléments égaux en les indiçant par un nombre donnant leur ordre initial : dans le tableau $[2_1, 2_2, 1]$, on a $2_1 = 2_2$ et $2_1$ est placé avant $2_2$. Un tri stable doit rendre $[1, 2_1, 2_2]$.
+
+C'est une propriété souvent voulue mais que l'on n'a pas toujours. Le  [tri par insertion](../../tris-simples/algorithme-insertion/) qui garde l'ordre relatif entre les élément est stable alors que le [tri par sélection](../../tris-simples/algorithme-sélection/) ne l'est pas (pour le tableau $[2_1, 2_2, 1]$ il va échanger $2_1$ et $1$ lors de sa première itération puis rendre $[1, 2_2, 2_1]$). 
+
+Le tri fusion est en revanche stable :
+
+{% note "**Proposition**" %}
+L'algorithme `fusion`{.language-} est stable.
+{% endnote %}
+{% details "preuve", "open" %}
+
+Commençons par montrer que si `T₁`{.language-} et `T₂`{.language-} sont triés, `combiner`{.language-} place, pour deux éléments égaux $x$ et $y$ :
+
+- $x$ avant $y$ s'ils sont tous les deux dans `T₁`{.language-} avec $x$ avant $y$ (ou tous les deux dans `T₂`{.language-} avec $x$ avant $y$) : les éléments de `T₁`{.language-} (et ceux de `T₂`{.language-}) sont placés dans `T`{.language-} dans l'ordre de leurs indices puisque `i₁`{.language-} (et `i₂`{.language-}) ne fait qu'augmenter de 1,
+- $x$ avant $y$ si $x$ est dans `T₁`{.language-} et $y$ dans `T₂`{.language-} : considérons l'itération où $y$ est placé, avec `T₂[i₂] = y`{.language-}. Si $x$ n'était pas encore placé, on aurait `i₁ < T₁.longueur`{.language-} et, `T₁`{.language-} étant trié, `T₁[i₁] ≤ x = y = T₂[i₂]`{.language-} : l'algorithme aurait placé `T₁[i₁]`{.language-} et pas $y$. Donc $x$ est placé avant $y$.
+
+On montre alors par récurrence sur la longueur de $T$ que `fusion(T)`{.language-} est stable. C'est clair si `T.longueur < 2`{.language-}. Sinon, par hypothèse de récurrence, `T₁_trié`{.language-} et `T₂_trié`{.language-} contiennent les éléments égaux de `T[:milieu]`{.language-} et de `T[milieu:]`{.language-} dans leur ordre initial. Soient alors deux éléments égaux $T[i]$ et $T[j]$ avec $i < j$ :
+
+- s'ils sont dans la même moitié, $T[i]$ est avant $T[j]$ dans `T₁_trié`{.language-} ou dans `T₂_trié`{.language-}, donc dans `T_trié`{.language-} d'après le premier point,
+- sinon $T[i]$ est dans `T₁_trié`{.language-} et $T[j]$ dans `T₂_trié`{.language-} puisque $i < j$, donc $T[i]$ est avant $T[j]$ dans `T_trié`{.language-} d'après le second point.
+
+{% enddetails %}

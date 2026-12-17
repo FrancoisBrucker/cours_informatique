@@ -39,20 +39,20 @@
 
 \section{Chaines de caractères}
 
-On rappelle qu'une chaine de caractères est une suite finie $a = a_0\dots a_{n-1}$ d'un alphabet fini $\mathcal{A}$. Une suite $b=b_0\dots b_{m-1}$ est une {\em sous-suite} de $a$ s'il existe $0 \leq i < n$ tel que $a_{i + j} = b_j$ pour tout $j$ allant de $0$ à $m-1$.
+On rappelle qu'une chaine de caractères est une suite finie $a = a_0\dots a_{n-1}$ d'un alphabet fini $\mathcal{A}$. Une suite $b=b_0\dots b_{m-1}$ est un {\em sous-mot} de $a$ s'il existe $0 \leq i < n$ tel que $a_{i + j} = b_j$ pour tout $j$ allant de $0$ à $m-1$.
 
 \subsection{Algorithme naïf\label{naif}}
 
 \begin{enumerate}
-    \item donnez l'algorithme {\em naïf} (c'est à dire qu'il reproduit exactement la définition) permettant de savoir si $b$ est une sous-chaine de $a$ ou non.
+    \item donnez l'algorithme {\em naïf} (c'est à dire qu'il reproduit exactement la définition) permettant de savoir si $b$ est un sous-mot de $a$ ou non.
     \item donnez et justifiez la complexité maximale et minimale de cet algorithme.
-    \item rappelez et donnez un argument de justification concernant sa complexité en moyenne lorsque $b$ n'est pas une sous-chaine de $a$.
+    \item rappelez et donnez un argument de justification concernant sa complexité en moyenne lorsque $b$ n'est pas un sous-mot de $a$.
 \end{enumerate}
 
 \subsection{Nombre d'occurrences\label{naif2}}
 
 \begin{enumerate}
-    \item modifiez l'algorithme de la question~\ref{naif} pour qu'il rende le nombre de fois où $b$ est une sous-chaine de $a$. Vous justifierez votre algorithme.
+    \item modifiez l'algorithme de la question~\ref{naif} pour qu'il rende le nombre de fois où $b$ est un sous-mot de $a$. Vous justifierez votre algorithme.
     \item donnez et justifiez la complexité maximale et minimale de cet algorithme.
 \end{enumerate}
 
@@ -70,7 +70,7 @@ L'algorithme de Boyer-Moore-Horspool est une modification de l'algorithme de rec
 \end{itemize}
 
 \begin{enumerate}
-    \item démontrez que ce fonctionnement est bien une façon valide de chercher si $b$ est une sous-chaine de $a$.
+    \item démontrez que ce fonctionnement est bien une façon valide de chercher si $b$ est un sous-mot de $a$.
     \item proposez une structure permettant de connaître le décalage à effectuer en $\mathcal{O}(1)$ opérations en moyenne ({\em indication} : vous pourrez utiliser un dictionnaire), puis utilisez la pour écrire un algorithme permettant de calculer le décalage. Vous en donnerez la complexité.
     \item proposez une modification de l'algorithme de la question~\ref{naif2} qui utilise la méthode de Boyer-Moore-Horspool pour la recherche.
     \item donnez et justifiez la complexité maximale et minimale de cet algorithme.

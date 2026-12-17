@@ -200,12 +200,12 @@ rgb = [[("vert", 12)],                    # indice 0
 
 La complexité de la méthode `Dictionnaire.get`{.language-} vaut la somme de ces différentes opérations :
 
-1. Calcul de $f(\mbox{clé})$
-2. Parcourir la liste des couples $(c, v)$ de la liste $T[f(\mbox{clé})]$ et comparer chaque $c$ à notre clé avec l'opérateur `==`{.language-} pour voir s'il sont égaux.
+1. Calcul de $f(\texttt{clé})$
+2. Parcourir la liste des couples $(c, v)$ de la liste $T[f(\texttt{clé})]$ et comparer chaque $c$ à notre clé avec l'opérateur `==`{.language-} pour voir s'il sont égaux.
 
 Le calcul du hash de la clé et de l'opérateur `==`{.language-} sont linéaires en la taille des objets.
 
-Si la taille maximale des objets est connue, on a coutume de considérer que la complexité de l'opérateur `==`{.language-} et du calcul de $f(\mbox{clé})$ se fait en $\mathcal{O}(1)$. Une autre astuce est de calculer le hash de chaque objet à sa création et de le stocker (le hash devient un attribut universel de tout objet) : le calcul de $f(\mbox{clé})$ devient alors effectivement $\mathcal{O}(1)$ puisque cela revient à lire un attribut (c'est comme ça que procède python par exemple).
+Si la taille maximale des objets est connue, on a coutume de considérer que la complexité de l'opérateur `==`{.language-} et du calcul de $f(\texttt{clé})$ se fait en $\mathcal{O}(1)$. Une autre astuce est de calculer le hash de chaque objet à sa création et de le stocker (le hash devient un attribut universel de tout objet) : le calcul de $f(\texttt{clé})$ devient alors effectivement $\mathcal{O}(1)$ puisque cela revient à lire un attribut (c'est comme ça que procède python par exemple).
 
 On en conclut que :
 
@@ -382,7 +382,7 @@ La création d'un dictionnaire prend $\mathcal{O}(1)$ opérations.
 La suppression du dictionnaire implique la suppression de toutes les listes stockées :
 
 {% note %}
-La suppression d'un dictionnaire $d$ prend $\mathcal{O}(d.\mbox{\small capacité})$ opérations.
+La suppression d'un dictionnaire $d$ prend $\mathcal{O}(d.\texttt{\small capacité})$ opérations.
 {% endnote %}
 
 ### Ajout/recherche et suppression d'un élément
@@ -392,10 +392,10 @@ Les complexités sont identiques car cela revient à chercher si la clé $c$ est
 Cette complexité peut aller de :
 
 - cas le meilleur : $\mathcal{O}(1)$. Ceci arrive lorsque la liste $T[f_m(f(c))]$ est vide
-- cas le pire : $\mathcal{O}(\mbox{longueur})$ (en considérant que la complexité de l'opérateur `==`{.language-} vaut $\mathcal{O}(1)$). Ceci arrive lorsque tous les éléments de la liste ont même hash, le nombre d'élément de $T[f_m(f(c))]$ vaudra $\mbox{longueur}$, le nombre d'éléments stockés.
-- cas moyen : $\mathcal{O}(\frac{\mbox{longueur}}{T.\mbox{\small capacité}})$. Si les clés sont uniformément distribuées, il y aura de l'ordre de $\frac{\mbox{longueur}}{T.\mbox{\small capacité}}$ éléments dans la liste $L[fa(f(c), m)]$.
+- cas le pire : $\mathcal{O}(\texttt{longueur})$ (en considérant que la complexité de l'opérateur `==`{.language-} vaut $\mathcal{O}(1)$). Ceci arrive lorsque tous les éléments de la liste ont même hash, le nombre d'élément de $T[f_m(f(c))]$ vaudra $\texttt{longueur}$, le nombre d'éléments stockés.
+- cas moyen : $\mathcal{O}(\frac{\texttt{longueur}}{T.\texttt{\small capacité}})$. Si les clés sont uniformément distribuées, il y aura de l'ordre de $\frac{\texttt{longueur}}{T.\texttt{\small capacité}}$ éléments dans la liste $L[fa(f(c), m)]$.
 
-Comme $\frac{\mbox{longueur}}{T.\mbox{\small capacité}} \leq 1$ la complexité moyenne de recherche sera de $\mathcal{O}(1)$ et un raisonnement identique à la preuve des [$N$ ajouts successifs pour une liste](../../structure-liste/#preuve-liste-ajout) montre que la complexité amortie moyenne de l'ajout dun élément dans une liste vaut également $\mathcal{O}(1)$ (la complexité amortie valant $\mathcal{O}(\mbox{longueur})$ puisqu'on pourrait toujours se retrouver dans le cas le pire). On a donc :
+Comme $\frac{\texttt{longueur}}{T.\texttt{\small capacité}} \leq 1$ la complexité moyenne de recherche sera de $\mathcal{O}(1)$ et un raisonnement identique à la preuve des [$N$ ajouts successifs pour une liste](../../structure-liste/#preuve-liste-ajout) montre que la complexité amortie moyenne de l'ajout dun élément dans une liste vaut également $\mathcal{O}(1)$ (la complexité amortie valant $\mathcal{O}(\texttt{longueur})$ puisqu'on pourrait toujours se retrouver dans le cas le pire). On a donc :
 
 {% note "**Proposition**" %}
 La complexité **en moyenne** d'ajout, de recherche et suppression d'un élément dans un dictionnaire est $\mathcal{O}(1)$

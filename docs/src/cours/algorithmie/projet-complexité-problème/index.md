@@ -361,7 +361,7 @@ Nous allons voir dans la suite les complexités des opération de somme et de mu
 Commençons par écrire la bijection permettant de passer d'un entier à un tableau de bits et réciproquement,
 
 {% exercice %}
-Écrivez un algorithme de signature `u(x: []bit) → int`{.language-} de complexité $\Omega(x.\text{longueur})$ qui rend l'entier positif associé au tableau de bits.
+Écrivez un algorithme de signature `u(x: []bit) → int`{.language-} de complexité $\Omega(x.\texttt{longueur})$ qui rend l'entier positif associé au tableau de bits.
 {% endexercice %}
 {% details "corrigé" %}
 
@@ -596,7 +596,7 @@ algorithme opération(x: []bit,
     #  ... reste de l'algorithme
 ```
 
-Les opérations ajoutées sont en $\mathcal{O}(max(x.\text{longueur}, y.\text{longueur}))$ ce qui ne change pas la complexité.
+Les opérations ajoutées sont en $\mathcal{O}(max(x.\texttt{longueur}, y.\texttt{longueur}))$ ce qui ne change pas la complexité.
 
 Pour le second point, on peut supprimer tous les derniers élément du tableaux égaux à 0 :
 

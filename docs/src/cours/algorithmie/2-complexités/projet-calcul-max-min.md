@@ -41,13 +41,13 @@ Les lignes 1, 5 et 9 définissent des blocs, les autres sont des instructions co
 2. boucle 9-11
 3. le reste
 
-Les lignes du paquet 1 vont être exécutées autant de fois que la boucle va itérer, c'est-à-dire `début.longueur`{.language-} fois. La complexité du paquet 1 est donc : $\mathcal{O}(1) \cdot \mbox{début.longueur} = \mathcal{O}(\mbox{début.longueur})$
+Les lignes du paquet 1 vont être exécutées autant de fois que la boucle va itérer, c'est-à-dire `début.longueur`{.language-} fois. La complexité du paquet 1 est donc : $\mathcal{O}(1) \cdot \texttt{début.longueur} = \mathcal{O}(\texttt{début.longueur})$
 
-De la même manière, les lignes du paquet 2 vont être exécutées autant de fois que la boucle va itérer, c'est-à-dire `fin.longueur`{.language-} fois. La complexité du paquet 2 est donc : $\mathcal{O}(\mbox{fin.longueur})$.
+De la même manière, les lignes du paquet 2 vont être exécutées autant de fois que la boucle va itérer, c'est-à-dire `fin.longueur`{.language-} fois. La complexité du paquet 2 est donc : $\mathcal{O}(\texttt{fin.longueur})$.
 
-Enfin, les lignes du paquet 3 vont toutes être exécutées 1 fois et sont en $\mathcal{O}(1)$, sauf la ligne 2 qui crée un tableau de longueur `début.longueur + fin.longueur`{.language-} : la complexité totale de l'exécution de toutes les lignes du paquet 3 va être $\mathcal{O}(\mbox{début.longueur} + \mbox{fin.longueur})$.
+Enfin, les lignes du paquet 3 vont toutes être exécutées 1 fois et sont en $\mathcal{O}(1)$, sauf la ligne 2 qui crée un tableau de longueur `début.longueur + fin.longueur`{.language-} : la complexité totale de l'exécution de toutes les lignes du paquet 3 va être $\mathcal{O}(\texttt{début.longueur} + \texttt{fin.longueur})$.
 
-La complexité totale est donc en $\mathcal{O}(\mbox{début.longueur} + \mbox{fin.longueur})$.
+La complexité totale est donc en $\mathcal{O}(\texttt{début.longueur} + \texttt{fin.longueur})$.
 
 {% enddetails %}
 
@@ -64,7 +64,7 @@ Quelle est la complexité min et max de l'algorithme `intersection_non_vide`{.la
 {% details "corrigé" %}
 
 - Dans le meilleur des cas, si $T1 = T2$ par exemple, le premier test d'égalité est vérifié et on rend directement `Vrai` : la complexité min est $\mathcal{O}(1)$
-- Dans le cas le pire, si les deux tableaux ne contiennent aucune valeur commune, on rend `Faux` et on a effectué toutes les itérations des deux boucles `pour chaque` imbriquées : on a effectué $\mathcal{O}(T1.\mbox{\small longueur} \cdot T2.\mbox{\small longueur})$ opérations.
+- Dans le cas le pire, si les deux tableaux ne contiennent aucune valeur commune, on rend `Faux` et on a effectué toutes les itérations des deux boucles `pour chaque` imbriquées : on a effectué $\mathcal{O}(T1.\texttt{\small longueur} \cdot T2.\texttt{\small longueur})$ opérations.
 
 {% enddetails %}
 
@@ -78,9 +78,9 @@ Quelle est la complexité min et max de l'algorithme `égalité_valeurs`{.langua
 {% endexercice %}
 {% details "corrigé" %}
 
-- Dans le meilleur des cas, si les deux tableaux ne contiennent aucune valeur commune, on rend `Faux` le plus vite possible. L'algorithme fait une seule itération de la première boucle `pour chaque`{.language-} et toutes les itérations de la seconde : la complexité min est $\mathcal{O}(T2.\mbox{\small longueur})$
+- Dans le meilleur des cas, si les deux tableaux ne contiennent aucune valeur commune, on rend `Faux` le plus vite possible. L'algorithme fait une seule itération de la première boucle `pour chaque`{.language-} et toutes les itérations de la seconde : la complexité min est $\mathcal{O}(T2.\texttt{\small longueur})$
 
-- Dans le cas le pire, si $T1 = T2$ par exemple, on rend `Vrai` et on a effectué toutes les itérations des deux boucles `pour chaque` imbriquées : on a effectué $\mathcal{O}(T1.\mbox{\small longueur} \cdot T2.\mbox{\small longueur})$ opérations.
+- Dans le cas le pire, si $T1 = T2$ par exemple, on rend `Vrai` et on a effectué toutes les itérations des deux boucles `pour chaque` imbriquées : on a effectué $\mathcal{O}(T1.\texttt{\small longueur} \cdot T2.\texttt{\small longueur})$ opérations.
 
 {% enddetails %}
 
@@ -94,9 +94,9 @@ Quelle est la complexité min et max de l'algorithme `permutation`{.language-} ?
 {% endexercice %}
 {% details "corrigé" %}
 
-- Dans le meilleur des cas, si les deux tableaux n'ont pas la même longueur, on rend `Faux` en $\mathcal{O}(1)$ opérations. Si les deux tableaux ont même longueur mais ne contiennent aucune valeur commune, on rend `Faux` le plus vite possible : l'algorithme fait une seule itération de la boucle et deux exécutions de `nombre`{.language-}. La complexité min pour des tableaux de même longueur est donc $\mathcal{O}(T1.\mbox{\small longueur} + T2.\mbox{\small longueur})$
+- Dans le meilleur des cas, si les deux tableaux n'ont pas la même longueur, on rend `Faux` en $\mathcal{O}(1)$ opérations. Si les deux tableaux ont même longueur mais ne contiennent aucune valeur commune, on rend `Faux` le plus vite possible : l'algorithme fait une seule itération de la boucle et deux exécutions de `nombre`{.language-}. La complexité min pour des tableaux de même longueur est donc $\mathcal{O}(T1.\texttt{\small longueur} + T2.\texttt{\small longueur})$
 
-- Dans le cas le pire, si $T1 = T2$, il faut exécuter l'algorithme `nombre`{.language-}, de complexité min et max égale à la taille du tableau en entrée, autant de fois qu'il y a d'éléments dans `T1`{.language-} et pour les tableaux `T1`{.language-} et `T2`{.language-}. La complexité totale est donc de : $\mathcal{O}(T1.\mbox{\small longueur} \cdot (T1.\mbox{\small longueur} + T2.\mbox{\small longueur}))$
+- Dans le cas le pire, si $T1 = T2$, il faut exécuter l'algorithme `nombre`{.language-}, de complexité min et max égale à la taille du tableau en entrée, autant de fois qu'il y a d'éléments dans `T1`{.language-} et pour les tableaux `T1`{.language-} et `T2`{.language-}. La complexité totale est donc de : $\mathcal{O}(T1.\texttt{\small longueur} \cdot (T1.\texttt{\small longueur} + T2.\texttt{\small longueur}))$
 
 {% enddetails %}
 
@@ -113,10 +113,10 @@ Quelle est la complexité de l'algorithme `supprime`{.language-} ?
 {% endexercice %}
 {% details "corrigé" %}
 
-L'algorithme `nombre`{.language-} est en $\mathcal{O}(\mbox{T.longueur})$,
-toutes les autres lignes sont en $\mathcal{O}(1)$ et une boucle de $\mathcal{O}(\mbox{T.longueur})$ itérations.
+L'algorithme `nombre`{.language-} est en $\mathcal{O}(\texttt{T.longueur})$,
+toutes les autres lignes sont en $\mathcal{O}(1)$ et une boucle de $\mathcal{O}(\texttt{T.longueur})$ itérations.
 
-La complexité est donc en $\mathcal{O}(\mbox{T.longueur})$
+La complexité est donc en $\mathcal{O}(\texttt{T.longueur})$
 
 {% enddetails %}
 

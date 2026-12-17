@@ -131,18 +131,18 @@ La complexité de la création d'une liste est $\mathcal{O}(1)$.
 
 ### Ajout d'un élément
 
-L'ajout d'un élément en fin de liste $l$ va être de complexité $\mathcal{O}(l.\mbox{\small capacité})$ dans le pire des cas puisqu'il faut créer un nouveau tableau puis tout recopier. Notez bien que l'on ne peut pas faire mieux puisqu'il est impossible de contrôler l'endroit où l'on crée un nouveau tableau (on ne peut pas le coller à l'ancien tableau).
+L'ajout d'un élément en fin de liste $l$ va être de complexité $\mathcal{O}(l.\texttt{\small capacité})$ dans le pire des cas puisqu'il faut créer un nouveau tableau puis tout recopier. Notez bien que l'on ne peut pas faire mieux puisqu'il est impossible de contrôler l'endroit où l'on crée un nouveau tableau (on ne peut pas le coller à l'ancien tableau).
 
-**Cependant**, on va y revenir plus tard, si l'on vient de créer un nouveau tableau, il ne sera qu'à moitié plein : les $l.\mbox{\small capacité} / 2$ prochains ajout d'éléments se feront en $\mathcal{O}(1)$ opérations !
+**Cependant**, on va y revenir plus tard, si l'on vient de créer un nouveau tableau, il ne sera qu'à moitié plein : les $l.\texttt{\small capacité} / 2$ prochains ajout d'éléments se feront en $\mathcal{O}(1)$ opérations !
 
 {% note %}
-La complexité de l'ajout d'un élément en fin de liste $l$ avec `Liste.append`{.language-} est en $\mathcal{O}(l.\mbox{\small longueur})$ (cas le pire), **mais s'il reste de la place**, elle est en $\mathcal{O}(1)$.
+La complexité de l'ajout d'un élément en fin de liste $l$ avec `Liste.append`{.language-} est en $\mathcal{O}(l.\texttt{\small longueur})$ (cas le pire), **mais s'il reste de la place**, elle est en $\mathcal{O}(1)$.
 {% endnote %}
 
 Si l'on insère un élément au milieu de la liste, on commence par faire l'algorithme précédent pour ajouter une case au tableau, puis on décale d'une case vers la droite les éléments à partir du $i$ème et enfin on affecte le nouvel élément à sa place. Comme il faut toujours déplacer des éléments :
 
 {% note %}
-La complexité de l'**insertion d'un élément à une position quelconque** dans une liste $l$ avec `Liste.insert`{.language-}  est en $\mathcal{O}(l.\mbox{\small longueur})$.
+La complexité de l'**insertion d'un élément à une position quelconque** dans une liste $l$ avec `Liste.insert`{.language-}  est en $\mathcal{O}(l.\texttt{\small longueur})$.
 {% endnote %}
 
 ### Suppression d'un élément
@@ -156,7 +156,7 @@ La complexité de la **suppression du dernier élément d'une liste** avec `List
 Si l'on supprime un élément au milieu de la liste, il faut décaler d'une case vers la droite les éléments à partir du i+1 ème :
 
 {% note %}
-La complexité de la suppression d'un élément à une position quelconque dans une liste $l$ avec `Liste.delete`{.language-}  est en $\mathcal{O}(l.\mbox{\small longueur})$.
+La complexité de la suppression d'un élément à une position quelconque dans une liste $l$ avec `Liste.delete`{.language-}  est en $\mathcal{O}(l.\texttt{\small longueur})$.
 {% endnote %}
 
 ## Complexité d'ajout de $N$ éléments à la fin de la structure
@@ -356,7 +356,7 @@ algorithme suppression_indice(L: Liste<T>, v: T):
         L.pop()
 ```
 
-La complexité est en $\mathcal{O}(L.\text{\small longueur})$ et donc optimale puisqu'il faut parcourir tous les éléments de la liste (chacun d'entre eux pouvant valoir $v$).
+La complexité est en $\mathcal{O}(L.\texttt{\small longueur})$ et donc optimale puisqu'il faut parcourir tous les éléments de la liste (chacun d'entre eux pouvant valoir $v$).
 
 On prouve cet algorithme par invariant que l'on démontre aisément :
 

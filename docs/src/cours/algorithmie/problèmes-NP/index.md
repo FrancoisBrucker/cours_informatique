@@ -96,7 +96,7 @@ algorithme vérification_max(T: []int, sol: int) → bool:
 Dans le cas d'algorithme de résolution linéaire (comme pour le problème de la recherche du maximum), cette approche est optimale. Mais pour des problèmes dont l'algorithme de résolution est non linéaire on peut souvent trouver un algorithme de vérification de complexité plus faible.
 
 {% exercice %}
-Montrez que le problème [3-SUM](../problème-réduction/#problème-3-SUM) admet un vérifieur linéaire (alors que le meilleur algorithme connu est en $\mathcal{O}(T.\text{longueur}^2)$, ce qui est déjà bien).
+Montrez que le problème [3-SUM](../problème-réduction/#problème-3-SUM) admet un vérifieur linéaire (alors que le meilleur algorithme connu est en $\mathcal{O}(T.\texttt{longueur}^2)$, ce qui est déjà bien).
 {% endexercice %}
 {% details "solution" %}
 

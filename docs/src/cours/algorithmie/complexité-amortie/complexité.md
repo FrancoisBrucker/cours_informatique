@@ -113,9 +113,9 @@ méthode (p: Pile<T>) k-dépile(k: int) → T:
     rendre x
 ```
 
-Si $k = 0$ ou la pile $P$ est vide, la complexité de `k-dépile`{.language-} est $\mathcal{O}(1)$ et sinon elle est — clairement — de $\mathcal{O}(\min(k, P.\text{nombre()}))$. La complexité de `k-dépile`{.language-} est ainsi de $\mathcal{O}(1 + P.\text{nombre()})$.
+Si $k = 0$ ou la pile $P$ est vide, la complexité de `k-dépile`{.language-} est $\mathcal{O}(1)$ et sinon elle est — clairement — de $\mathcal{O}(\min(k, P.\texttt{nombre()}))$. La complexité de `k-dépile`{.language-} est ainsi de $\mathcal{O}(1 + P.\texttt{nombre()})$.
 
-Soit $A$ un algorithme utilisant notre nouvelle pile $P$ via ses méthodes `empile`{.language-} (de complexité $\mathcal{O}(1)$) et via la fonction `k-dépile`{.language-} (de complexité $\mathcal{O}(1 + P.\text{longueur})$). On suppose que l'algorithme effectue $m$ de ces 2 méthodes pendant son exécution et que la somme de ses autres opérations est en $\mathcal{O}(1)$.
+Soit $A$ un algorithme utilisant notre nouvelle pile $P$ via ses méthodes `empile`{.language-} (de complexité $\mathcal{O}(1)$) et via la fonction `k-dépile`{.language-} (de complexité $\mathcal{O}(1 + P.\texttt{longueur})$). On suppose que l'algorithme effectue $m$ de ces 2 méthodes pendant son exécution et que la somme de ses autres opérations est en $\mathcal{O}(1)$.
 
 {% note "**Question ?**" %}
 Quelle est la complexité totale de ces $m$ exécutions des 2 méthodes pour $A$ ?

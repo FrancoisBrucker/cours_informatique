@@ -210,7 +210,7 @@ Commençons par les résoudre :
 {% exercice %}
 Donnez une solution au problème 2-SUM avec comme complexité :
 
-- temporelle de $\mathcal{O}(T.\mbox{\small longueur}^2)$
+- temporelle de $\mathcal{O}(T.\texttt{\small longueur}^2)$
 - spatiale en $\mathcal{O}(1)$
 
 {% endexercice %}
@@ -221,8 +221,8 @@ Donnez une solution au problème 2-SUM avec comme complexité :
 {% exercice %}
 Donnez une solution au problème 2-SUM avec comme complexité :
 
-- temporelle de $\mathcal{O}(T.\mbox{\small longueur}\ln(T.\mbox{\small longueur}))$
-- spatiale en $\mathcal{O}(T.\mbox{\small longueur})$
+- temporelle de $\mathcal{O}(T.\texttt{\small longueur}\ln(T.\texttt{\small longueur}))$
+- spatiale en $\mathcal{O}(T.\texttt{\small longueur})$
 
 {% endexercice %}
 {% details "corrigé" %}
@@ -232,7 +232,7 @@ Donnez une solution au problème 2-SUM avec comme complexité :
 Un nouvel algorithme :
 
 {% exercice %}
-Donnez une solution au problème 2-SUM avec comme complexité $\mathcal{O}(\max(T) + T.\mbox{\small longueur})$.
+Donnez une solution au problème 2-SUM avec comme complexité $\mathcal{O}(\max(T) + T.\texttt{\small longueur})$.
 
 Est-ce réaliste ?
 
@@ -309,15 +309,15 @@ Vous pourrez procéder en 2 temps :
 
 Il faut commencer par mettre 2 tableaux dans un seul en définissant un tableau $T''$ dont les premiers éléments sont liés a $T$ et les derniers à $T'$. On ne peut prendre directement :
 
-- $T''[i] = T[i]$ pour $0 \leq i < T.\mbox{\small longueur}$
-- $T''[T.\mbox{\small longueur} + j] = T'[j]$ pour $0 \leq j < T'.\mbox{\small longueur}$
+- $T''[i] = T[i]$ pour $0 \leq i < T.\texttt{\small longueur}$
+- $T''[T.\texttt{\small longueur} + j] = T'[j]$ pour $0 \leq j < T'.\texttt{\small longueur}$
 
 Car l'égalité pourrait arriver pour deux indices du même tableau initial. On prend donc :
 
-- $T''[i] = T[i] + A$ pour $0 \leq i < T.\mbox{\small longueur}$
-- $T''[T.\mbox{\small longueur} + j] = T'[j] - A$ pour $0 \leq j < T'.\mbox{\small longueur}$
+- $T''[i] = T[i] + A$ pour $0 \leq i < T.\texttt{\small longueur}$
+- $T''[T.\texttt{\small longueur} + j] = T'[j] - A$ pour $0 \leq j < T'.\texttt{\small longueur}$
 
-Avec $A$ assez grand pour que $2A > T[i] + [j]$ et $2A > T'[i] + T'[j]$ pour tous $i$ et $j$ ce qui impliquera que si $T''[i] + T''[j] = 0$ alors $0 \leq i < T.\mbox{\small longueur} \leq j$ (ou réciproquement).
+Avec $A$ assez grand pour que $2A > T[i] + [j]$ et $2A > T'[i] + T'[j]$ pour tous $i$ et $j$ ce qui impliquera que si $T''[i] + T''[j] = 0$ alors $0 \leq i < T.\texttt{\small longueur} \leq j$ (ou réciproquement).
 
 Si on prend $A = 2(\sum \vert T[i]\vert + \sum \vert T'[i]\vert) + 1$ cela va fonctionner.
 
@@ -341,7 +341,7 @@ Une généralisation de 2-SUM qui, de façon surprenante se résout avec la mêm
 {% exercice %}
 Donnez une solution au problème 3-SUM avec comme complexité :
 
-- temporelle de $\mathcal{O}(T.\mbox{\small longueur}^3)$
+- temporelle de $\mathcal{O}(T.\texttt{\small longueur}^3)$
 - spatiale en $\mathcal{O}(1)$
 
 {% endexercice %}
@@ -357,13 +357,13 @@ Enfin, l'exercice dur qui montre que l'on peu résoudre 3-SUM plus efficacement 
 {% exercice %}
 Donnez une solution au problème 3-SUM avec comme complexité :
 
-- temporelle de $\mathcal{O}(T.\mbox{\small longueur}^2)$
-- spatiale en $\mathcal{O}(T.\mbox{\small longueur})$
+- temporelle de $\mathcal{O}(T.\texttt{\small longueur}^2)$
+- spatiale en $\mathcal{O}(T.\texttt{\small longueur})$
 
 {% endexercice %}
 {% details "corrigé" %}
 
-> TBD : un tri puis on cherche en $\mathcal{O}(T.\mbox{\small longueur})$ s'il existe i et j pour lesquels $T[i] + T[j] = -T[k]$ pour k allant de 0 à la taille du tableau ($\mathcal{O}(T.\mbox{\small longueur})$ boucles)
+> TBD : un tri puis on cherche en $\mathcal{O}(T.\texttt{\small longueur})$ s'il existe i et j pour lesquels $T[i] + T[j] = -T[k]$ pour k allant de 0 à la taille du tableau ($\mathcal{O}(T.\texttt{\small longueur})$ boucles)
 
 {% enddetails %}
 
@@ -401,15 +401,15 @@ Montrer que 3-SUM' ≤ 3-SUM
 
 On procède (bien sur) comme précédemment en adaptant à trois tableaux. On choisit $A = 3(\sum \vert T[i]\vert + \sum \vert T'[i]\vert + \sum \vert T''[i]\vert) + 1$ et on crée un tableau $T'''$ tel que :
 
-- $T'''[i] = T[i] + A$ pour $0 \leq i < T.\mbox{\small longueur}$
-- $T'''[T.\mbox{\small longueur} + j] = T'[j] + 3\cdot A$ pour $0 \leq j < T'.\mbox{\small longueur}$
-- $T'''[T.\mbox{\small longueur} + T'.\mbox{\small longueur} + k] = T''[k] - 4\cdot A$ pour $0 \leq k < T''.\mbox{\small longueur}$
+- $T'''[i] = T[i] + A$ pour $0 \leq i < T.\texttt{\small longueur}$
+- $T'''[T.\texttt{\small longueur} + j] = T'[j] + 3\cdot A$ pour $0 \leq j < T'.\texttt{\small longueur}$
+- $T'''[T.\texttt{\small longueur} + T'.\texttt{\small longueur} + k] = T''[k] - 4\cdot A$ pour $0 \leq k < T''.\texttt{\small longueur}$
 
 Ceci va garantir le fait que si on a 3 indices $i, j, k$ tels que $T'''[i] + T'''[j] + T'''[k] = 0$. on a bien (à ue permutation prêt) :
 
-- $0 \leq i < T.\mbox{\small longueur}$
-- $T.\mbox{\small longueur} \leq j < T.\mbox{\small longueur} + T'.\mbox{\small longueur}$
-- $T.\mbox{\small longueur} + T'.\mbox{\small longueur} \leq k < T.\mbox{\small longueur} + T'.\mbox{\small longueur} + T''.\mbox{\small longueur}$
+- $0 \leq i < T.\texttt{\small longueur}$
+- $T.\texttt{\small longueur} \leq j < T.\texttt{\small longueur} + T'.\texttt{\small longueur}$
+- $T.\texttt{\small longueur} + T'.\texttt{\small longueur} \leq k < T.\texttt{\small longueur} + T'.\texttt{\small longueur} + T''.\texttt{\small longueur}$
 
 {% enddetails %}
 

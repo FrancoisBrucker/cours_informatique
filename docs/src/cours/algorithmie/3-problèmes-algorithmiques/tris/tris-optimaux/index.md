@@ -31,8 +31,3 @@ Le tri rapide est, malgré sa simplicité apparente, le plus difficile à implé
 {% aller %}
 [Projet : tris optimaux](./projet)
 {% endaller %}
-
-
-{% aller %}
-[Projet (code) : tris optimaux](./projet-code)
-{% endaller %}

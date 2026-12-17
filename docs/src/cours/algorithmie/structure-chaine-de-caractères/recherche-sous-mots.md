@@ -14,22 +14,22 @@ eleventyComputed:
 > Mettre le knuth morris pratt en "pour aller plus loin" complexité linéaire dans le cas le pire.
 
 
-Nous allons dans cette partie analyser le problème de la _recherche d'une sous-chaîne_ :
+Nous allons dans cette partie analyser le problème de la _recherche d'un sous-mot_ :
 
-{% note "**Problème de la recherche d'une sous-chaîne**" %}
+{% note "**Problème de la recherche d'un sous-mot**" %}
 - **Données** :
   - une chaîne de caractère de $a$ de longueur $n$
   - une chaîne de caractère de $b$ de longueur $m$, avec $m \leq n$
-- **question** : $b$ est-il une _sous-chaîne_ de $a$ ?
+- **question** : $b$ est-il un _sous-mot_ de $a$ ?
 - **réponse** : l'indice d'un début de $b$ dans $a$ si $b$ est une sous chaine de $a$ et $-1$ sinon
 {% endnote %}
 
-Une définition formelle de _sous-chaîne_ étant :
+Une définition formelle de _sous-mot_ étant :
 
 {% definition %}
 Soient $a$ et $b$ deux chaines de caractères de longueurs $n$ et $m <n$ respectivement.
 
-La chaîne $b$ est une **sous-chaîne** de $a$ s'il existe $0 \leq i < n$ tel que l'on ait pour tout $0 \leq j < m$ :
+La chaîne $b$ est un **sous-mot** de $a$ s'il existe $0 \leq i < n$ tel que l'on ait pour tout $0 \leq j < m$ :
 
 $$
 b[j] = a[i + j]
@@ -39,10 +39,10 @@ $$
 
 ## Algorithme naïf
 
-La première idée pour résoudre le problème de _la recherche d'une sous-chaîne_ est de vérifier pour pour tout $0 \leq i < n$ si la définition est correcte :
+La première idée pour résoudre le problème de _la recherche d'un sous-mot_ est de vérifier pour pour tout $0 \leq i < n$ si la définition est correcte :
 
 ```python/
-def sous_chaine_naif(a, b):
+def sous_mot_naif(a, b):
     for i in range(len(a) - len(b) + 1):
         trouvé = True
         for j in range(len(b)):
@@ -71,7 +71,7 @@ Attention aux limites des boucles `for`{.language-} ! Il faut **toujours** véri
 Le programme suivant contient une erreur, laquelle ?
 
 ```python
-def sous_chaine_naif_FAUX_1(a, b):
+def sous_mot_naif_FAUX_1(a, b):
     for i in range(len(a)):
         trouvé = True
         for j in range(len(b)):
@@ -84,7 +84,7 @@ def sous_chaine_naif_FAUX_1(a, b):
 
 {% endexercice %}
 {% details "corrigé" %}
-Pas de sentinelle sur le positionnement. On peut avoir $i + j \geq m$ et donc `a[i + j]`{.language-} provoquer une erreur. Par exemple `sous_chaine_naif("aaa", "ca")`{.language-}
+Pas de sentinelle sur le positionnement. On peut avoir $i + j \geq m$ et donc `a[i + j]`{.language-} provoquer une erreur. Par exemple `sous_mot_naif("aaa", "ca")`{.language-}
 {% enddetails %}
 
 Allez, une autre :
@@ -94,7 +94,7 @@ Allez, une autre :
 Le programme suivant contient une erreur, laquelle ?
 
 ```python
-def sous_chaine_naif_FAUX_2(a, b):
+def sous_mot_naif_FAUX_2(a, b):
     for i in range(len(a) - len(b)):
         trouvé = True
         for j in range(len(b)):
@@ -106,7 +106,7 @@ def sous_chaine_naif_FAUX_2(a, b):
 ```
 {% endexercice %}
 {% details "corrigé" %}
-On ne va pas assez loin. Par exemple `sous_chaine_naif("ab", "b")`{.language-}
+On ne va pas assez loin. Par exemple `sous_mot_naif("ab", "b")`{.language-}
 
 {% enddetails %}
 
@@ -119,7 +119,7 @@ Une erreur classique :
 Le programme suivant contient une erreur, laquelle ?
 
 ```python
-def sous_chaine_naif_FAUX_3(a, b):
+def sous_mot_naif_FAUX_3(a, b):
     for i in range(len(a) - len(b) + 1):
         for j in range(len(b)):
             if b[j] != a[i + j]:
@@ -128,9 +128,9 @@ def sous_chaine_naif_FAUX_3(a, b):
 ```
 {% endexercice %}
 {% details "corrigé" %}
-Ce n'est pas parce que l'on ne trouve pas la sous-chaine en $i=$ que ce n'est pas vrai pour $i=1$...
+Ce n'est pas parce que l'on ne trouve pas le sous-mot en $i=$ que ce n'est pas vrai pour $i=1$...
 
-Exemple : `sous_chaine_naif("ab", "b")`{.language-}
+Exemple : `sous_mot_naif("ab", "b")`{.language-}
 
 {% enddetails %}
 
@@ -140,7 +140,7 @@ Une variation sur l'erreur précédente :
 
 Le programme suivant contient une erreur, laquelle ?
 ```python
-def sous_chaine_naif_FAUX_4(a, b):
+def sous_mot_naif_FAUX_4(a, b):
     trouvé = True
     for i in range(len(a) - len(b) + 1):
         for j in range(len(b)):
@@ -151,7 +151,7 @@ def sous_chaine_naif_FAUX_4(a, b):
 {% endexercice %}
 {% details "corrigé" %}
 
-Erreur inverse du cas précédent. Il suffit que l'on ne trouve pas le sous-mot à une position pour que l'algorithme réponde faux : `sous_chaine_naif("ba", "b")`{.language-}.
+Erreur inverse du cas précédent. Il suffit que l'on ne trouve pas le sous-mot à une position pour que l'algorithme réponde faux : `sous_mot_naif("ba", "b")`{.language-}.
 
 {% enddetails %}
 
@@ -175,16 +175,16 @@ On en conclut que la complexité totale se niche dans l'exécution des deux bouc
 
 #### Complexité minimale
 
-La complexité minimale est atteinte lorsque la sous-chaine est trouvée dès $i=0$. Dans ce cas là, il aura fallu $\mathcal{O}(m)$ opérations.
+La complexité minimale est atteinte lorsque le sous-mot est trouvé dès $i=0$. Dans ce cas là, il aura fallu $\mathcal{O}(m)$ opérations.
 
 #### Complexité en moyenne
 
 On pourrait envisager deux calculs possibles :
 
-- complexité en moyenne lorsque $b$ est une sous-chaine de $a$
-- complexité en moyenne lorsque $b$ n'est pas une sous-chaine de $a$
+- complexité en moyenne lorsque $b$ est un sous-mot de $a$
+- complexité en moyenne lorsque $b$ n'est pas un sous-mot de $a$
 
-Le premier cas dépend uniquement de la position de la sous-chaine $b$ dans $a$, pas de la _structure_ de $a$ ou de $b$. Il est donc très dépendant de l'application et il n'y a aucune raison de choisir un modèle purement aléatoire (il y a très peu d'applications où il faut chercher si un mot aléatoire est présent dans une chaine également aléatoire)
+Le premier cas dépend uniquement de la position de le sous-mot $b$ dans $a$, pas de la _structure_ de $a$ ou de $b$. Il est donc très dépendant de l'application et il n'y a aucune raison de choisir un modèle purement aléatoire (il y a très peu d'applications où il faut chercher si un mot aléatoire est présent dans une chaine également aléatoire)
 
 Le second cas est le cas le pire et à un nombre constant d'opérations : $\mathcal{O}(nm)$.
 
@@ -193,7 +193,7 @@ Le second cas est le cas le pire et à un nombre constant d'opérations : $\math
 Attention ! L'algorithme suivant, qui utilise la comparaison de listes en python, n'est **pas** de complexité inférieure.
 
 ```python
-def sous_chaine_naif_2(a, b):
+def sous_mot_naif_2(a, b):
     for i in range(len(a) - len(b) + 1):
         if b == a[i : i + len(b) + 1]:
             return True
@@ -204,14 +204,14 @@ En effet, la complexité de l'égalité entre deux liste est égale à la taille
 
 ### Une amélioration subtile
 
-La boucle en $j$ (lignes 4-6) de l'algorithme `sous_chaine_naif`{.language-} pourrait être améliorée en l'arrêtant dès que `trouvé`{.language-} est mis à `False`.
+La boucle en $j$ (lignes 4-6) de l'algorithme `sous_mot_naif`{.language-} pourrait être améliorée en l'arrêtant dès que `trouvé`{.language-} est mis à `False`.
 
 On peut pour cela utiliser l'instruction `break`{.language-} qui permet de sortir de la boucle la plus imbriquée (ici la boucle for en $j$ de la ligne 4). Lisez la [documentation](https://docs.python.org/fr/3/tutorial/controlflow.html#break-and-continue-statements-and-else-clauses-on-loops) à ce sujet, elle est éclairante.
 
 On a alors l'algorithme suivant :
 
 ```python
-def sous_chaine_naif_amélioré(a, b):
+def sous_mot_naif_amélioré(a, b):
     for i in range(len(a) - len(b) + 1):
         trouvé = True
         for j in range(len(b)):
@@ -223,14 +223,14 @@ def sous_chaine_naif_amélioré(a, b):
     return False
 ```
 
-Dès le premier élément qui ne correspond pas, on sort de la boucle for. Cela peut sembler une amélioration de bout de chandelles car cela ne change pas la complexité maximale de l'algorithme. Mais on le verra, cela va changer la complexité en moyenne lorsque $b$ n'est pas une sous-chaine de $a$.
+Dès le premier élément qui ne correspond pas, on sort de la boucle for. Cela peut sembler une amélioration de bout de chandelles car cela ne change pas la complexité maximale de l'algorithme. Mais on le verra, cela va changer la complexité en moyenne lorsque $b$ n'est pas un sous-mot de $a$.
 
 #### `break`{.language-}, `continue`{.language-} et `while`{.language-}
 
-L'instruction `break`{.language-} de l'algorithme `sous_chaine_naif_amélioré`{.language-} aurait très bien pu s'écrire avec une boucle `while`{.language-} :
+L'instruction `break`{.language-} de l'algorithme `sous_mot_naif_amélioré`{.language-} aurait très bien pu s'écrire avec une boucle `while`{.language-} :
 
 ```python
-def sous_chaine_naif_amélioré_sans_break(a, b):
+def sous_mot_naif_amélioré_sans_break(a, b):
     for i in range(len(a) - len(b) + 1):
         trouvé = True
         j = 0
@@ -280,7 +280,7 @@ L'utilisation de `break` et de `continue` permet de distinguer clairement dan l'
 
 #### Calcul de la complexité en moyenne
 
-On suppose que l'on est dans le cas où $b$ n'est pas une sous-chaine de $a$. Pour ce calcul on va se placer dans le cas fictif où chaque lettre est équiprobable. La probabilité que deux lettres soient égales est alors $p = \frac{1}{A}$ où $A$ est la taille de l'alphabet utilisé. C'est le cas le plus défavorable pour notre calcul.
+On suppose que l'on est dans le cas où $b$ n'est pas un sous-mot de $a$. Pour ce calcul on va se placer dans le cas fictif où chaque lettre est équiprobable. La probabilité que deux lettres soient égales est alors $p = \frac{1}{A}$ où $A$ est la taille de l'alphabet utilisé. C'est le cas le plus défavorable pour notre calcul.
 
 A $i$ fixé, on a alors :
 
@@ -361,12 +361,12 @@ La complexité en moyenne de l'algorithme naif est $\mathcal{O}(n)$.
 
 Un simple `break`{.language-} a rendu linéaire la complexité en moyenne de l'algorithme.
 
-### Trouver toutes les sous-chaines
+### Trouver toutes les sous-mots
 
 Si l'on cherche à trouver tous les indices où se trouvent $b$ dans $a$, il faut modifier l'algorithme pour stocker les indices où $b$ commence. Ceci se fait aisément :
 
 ```python
-def sous_chaine_naif_tous(a, b):
+def sous_mot_naif_tous(a, b):
     indices = []
     for i in range(len(a) - len(b) + 1):
         trouvé = True
@@ -411,11 +411,11 @@ Accélérer l'algorithme revient à faire en sorte que le nombre $i+j$ soit croi
 
 Une première idée que l'on peut avoir pour accélérer le processus et de remarquer que ça ne sert à rien de faire commencer la recherche de $b$ dans $a$ à l'index $i$ si $a[i] \neq b[0]$.
 
-Ceci peut se faire en $\mathcal{O}(n)$ opérations en utilisant `sous_chaine_naif_tous(a, b[0])`{.language-}. On utilise ensuite ces indices dans notre algorithme accéléré :
+Ceci peut se faire en $\mathcal{O}(n)$ opérations en utilisant `sous_mot_naif_tous(a, b[0])`{.language-}. On utilise ensuite ces indices dans notre algorithme accéléré :
 
 ```python
-def sous_chaine_naif_acceleration_1(a, b):
-    for i in sous_chaine_naif_tous(a, b[0]):
+def sous_mot_naif_acceleration_1(a, b):
+    for i in sous_mot_naif_tous(a, b[0]):
         trouvé = True
         for j in range(len(b)):
             if b[j] != a[i + j]:
@@ -517,7 +517,7 @@ En réutilisant la partie précédente, on a clairement que l'augmentation minim
 
 Comme on sait que $a[i:i+j]$ vaut $b[:j]$ on peut précalculer ces déplacements !
 
-On commence par chercher le premier endroit où $b[0]$ est répété dans $b$. On peut utiliser `sous_chaine_naif_tous(b, b[0])` et prendre, s'il existe, le deuxième élément de la sortie, disons $p$. Si cet élément n'existe pas, on note $p=m$
+On commence par chercher le premier endroit où $b[0]$ est répété dans $b$. On peut utiliser `sous_mot_naif_tous(b, b[0])` et prendre, s'il existe, le deuxième élément de la sortie, disons $p$. Si cet élément n'existe pas, on note $p=m$
 
 Ensuite, si :
 
@@ -540,7 +540,7 @@ Par exemple, pour $b=ACATGA$, on aurait : $T_b = [0, 0, 1, 2, 3]$
 Avec ce tableau, notre algorithme devient alors :
 
 ```python
-def sous_chaine_naif_acceleration_2(a, b):
+def sous_mot_naif_acceleration_2(a, b):
     T_b = creation_tableau_opti_1(b)
 
     i = 0
@@ -634,7 +634,7 @@ Alors en notant :
 
 On a que :
 
-- $i'$ est le prochain indice de $a$ où $b$ peut être une sous-chaine de $a$
+- $i'$ est le prochain indice de $a$ où $b$ peut être un sous-mot de $a$
 - $a[i' + l] = b[l]$ pour tout $0 \leq l < j'$
 
 On a de plus l'égalité : $i + j = i' + j'$
@@ -751,10 +751,10 @@ i/j:           i j
 
 Le nombre $i+j$ n'augmentera pas, mais $i$ aura augmenté strictement.
 
-En supposant que la fonction `cree_tableau(b)` crée $T_b$, l'algorithme de recherche d'une sous-chaine de Knuth, Morris et Pratt est alors :
+En supposant que la fonction `cree_tableau(b)` crée $T_b$, l'algorithme de recherche d'un sous-mot de Knuth, Morris et Pratt est alors :
 
 ```python
-def sous_chaine_KMP(a, b):
+def sous_mot_KMP(a, b):
     Tb = cree_tableau(b)
 
     i = 0
@@ -859,7 +859,7 @@ La complexité de l'algorithme de Knuth-Morris-Pratt est en $\mathcal{O}(n +n)$ 
 Nous ne détaillerons pas les autres algorithmes, nous nous contenteront de donner les liens wikipedia et d'indiquer leur intérêt
 
 - [Rabin-Karp](https://fr.wikipedia.org/wiki/Algorithme_de_Rabin-Karp). Cet algorithme est intéressant car :
-  - plutôt que de chercher la sous-chaine directement, on passe par une fonction de hashage. On compare donc des valeur de hash plutôt que des sous-chaine ce qui est plus rapide en général
+  - plutôt que de chercher le sous-mot directement, on passe par une fonction de hashage. On compare donc des valeur de hash plutôt que des sous-mots ce qui est plus rapide en général
   - la fonction de hashage utilisée (nommée [empreinte de Rabin](https://fr.wikipedia.org/wiki/Algorithme_de_Rabin-Karp#Empreinte_de_Rabin)) est très facilement itérativement calculable.
 - [Boyer-Moore-Horspool](https://fr.wikipedia.org/wiki/Algorithme_de_Boyer-Moore-Horspool). Intéressant car on compare de la fin au début et la fonction de saut est plus simple à comprendre que celle de Knuth-Morris-Pratt. En revanche, sa complexité est en $\mathcal{O}(mn)$ et n'a donc que peu d'intérêt à part historique
 - [Boyer-Moore](https://fr.wikipedia.org/wiki/Algorithme_de_Boyer-Moore). Algorithme également linéaire. Sa fonction de saut est compliquée à comprendre (presque autant que celle de Knuth-Morris-Pratt). Son intérêt — à part historique — est le calcul de la complexité qui est tout sauf trivial. On la doit à [Knuth, Morris et Pratt (p343-346)](http://static.cs.brown.edu/courses/csci1810/resources/ch2_readings/kmp_strings.pdf) (oui oui, c'est dans le même article où ils présentent leur propre algorithme).

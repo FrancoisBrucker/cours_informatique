@@ -249,7 +249,7 @@ algorithme recouvrement(T: []float) → [(float, float)]:
     rendre I
 ```
 
-En prenant le tableau $T = [-.4, 0,4, 1, 2, 2.99]$ l'algorithme glouton de recouvrement rend la liste $I = [[-.4, .6], [1, 2], [2.99, 3.99]]$. Notez, on va en avoir besoin dans les preuves, que pour tout $0 \leq i < I.\mbox{\small longueur}$ :
+En prenant le tableau $T = [-.4, 0,4, 1, 2, 2.99]$ l'algorithme glouton de recouvrement rend la liste $I = [[-.4, .6], [1, 2], [2.99, 3.99]]$. Notez, on va en avoir besoin dans les preuves, que pour tout $0 \leq i < I.\texttt{\small longueur}$ :
 
 - $I[i]$ est un intervalle
 - $I[i][0]$ est un élément du tableau d'origine
@@ -267,7 +267,7 @@ On va considérer deux solutions :
 
 On va montrer que l'on peut transformer itérativement $I^\star$ en $I$ tout en conservant l'optimalité à chaque étape. Ceci démontrera que $I$ est optimal.
 
-Déjà, comme $I^\star$ est optimal on a $I^\star.\mbox{\small longueur} \leq I.\mbox{\small longueur}$. De plus si pour tout $0\leq i < I^\star.\mbox{\small longueur}$ on a $I[i] = I^\star[i]$, alors $I.\mbox{\small longueur} = I^\star.\mbox{\small longueur}$ sinon l'élément $I[I^\star.\mbox{\small longueur}][0]$ (qui est un élément de $T$) n'est pas couvert par $I^\star$ ce qui est impossible.
+Déjà, comme $I^\star$ est optimal on a $I^\star.\texttt{\small longueur} \leq I.\texttt{\small longueur}$. De plus si pour tout $0\leq i < I^\star.\texttt{\small longueur}$ on a $I[i] = I^\star[i]$, alors $I.\texttt{\small longueur} = I^\star.\texttt{\small longueur}$ sinon l'élément $I[I^\star.\texttt{\small longueur}][0]$ (qui est un élément de $T$) n'est pas couvert par $I^\star$ ce qui est impossible.
 
 On est donc ramené au cas où soit $I = I^\star$ et $I$ est optimal, soit il existe $i$ le plus petit indice tel que $I[i] \neq I^\star[i]$.
 
@@ -345,7 +345,7 @@ Trouver une solution au problème du _bin packing_ n'est cependant vraiment pas 
   - un tableau $T$ de $n$ entiers
   - un entier $K$
   - un entier $M$
-- **Sortie** : rendre, si elle existe, une partition de $[0, T.\mbox{\small longueur}[$ en $m$ ensembles $E_j$ ($0\leq j < m$) telle que :
+- **Sortie** : rendre, si elle existe, une partition de $[0, T.\texttt{\small longueur}[$ en $m$ ensembles $E_j$ ($0\leq j < m$) telle que :
   - la somme des éléments $\sum_{i \in E_j}T[i] \leq K$ pour tout $0\leq j < m$
   - $m \leq M$
 {% endnote %}

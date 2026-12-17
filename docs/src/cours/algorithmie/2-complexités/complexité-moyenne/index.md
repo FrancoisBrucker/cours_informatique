@@ -513,7 +513,7 @@ C_{\text{moy}}(n)
 $$
 </div>
 
-La complexité en moyenne du nombre d'affectations est en $\Theta(\ln(T.\mbox{\small longueur}))$ (chouette résultat, non ?), ce qui est, [rappelez-vous](../complexité-algorithmes/#importance-log) une excellente complexité !
+La complexité en moyenne du nombre d'affectations est en $\Theta(\ln(T.\texttt{\small longueur}))$ (chouette résultat, non ?), ce qui est, [rappelez-vous](../complexité-algorithmes/#importance-log) une excellente complexité !
 
 La figure suivante montre un exemple de mesure du nombre moyen d'affectations :
 
