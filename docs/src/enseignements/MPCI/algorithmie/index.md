@@ -32,7 +32,7 @@ $$
 
 Avec :
 
-- $CC$ le contrôle continu. Il sera composé comme la moyennes des notes de contrôle continu (tutorat, tests, ...) multiplié par un coefficient d'attitude entre 0 et 1 (qui rend compte des absences non justifiées et de tout autre comportement qui exaspère les enseignants. Normalement il vaut 1 mais chaque année quelques uns se croient chez mémé).
+- $CC$ le contrôle continu. Il sera constitué de la moyenne des notes de contrôle continu (tutorat, tests, ...) multipliée par un coefficient d'attitude entre 0 et 1 (il rend compte en particulier des absences non justifiées et de tout autre comportement qui exaspère les enseignants. Normalement il vaut 1 mais chaque année quelques uns se croient chez mémé).
 - $DS$ est la note du devoir surveillé.
 - $ET$ est l'examen terminal.
 
