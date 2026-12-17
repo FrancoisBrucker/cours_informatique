@@ -167,10 +167,10 @@
 <li>boucle 9-11</li>
 <li>le reste</li>
 </ol>
-<p>Les lignes du paquet 1 vont être exécutées autant de fois que la boucle va itérer, c'est-à-dire <code class="language-">début.longueur</code> fois. La complexité du paquet 1 est donc : $\mathcal{O}(1) \cdot \mbox{début.longueur} = \mathcal{O}(\mbox{début.longueur})$</p>
-<p>De la même manière, les lignes du paquet 2 vont être exécutées autant de fois que la boucle va itérer, c'est-à-dire <code class="language-">fin.longueur</code> fois. La complexité du paquet 2 est donc : $\mathcal{O}(\mbox{fin.longueur})$.</p>
-<p>Enfin, les lignes du paquet 3 vont toutes être exécutées 1 fois et sont en $\mathcal{O}(1)$, sauf la ligne 2 qui crée un tableau de longueur <code class="language-">début.longueur + fin.longueur</code> : la complexité totale de l'exécution de toutes les lignes du paquet 3 va être $\mathcal{O}(\mbox{début.longueur} + \mbox{fin.longueur})$.</p>
-<p>La complexité totale est donc en $\mathcal{O}(\mbox{début.longueur} + \mbox{fin.longueur})$.</p>
+<p>Les lignes du paquet 1 vont être exécutées autant de fois que la boucle va itérer, c'est-à-dire <code class="language-">début.longueur</code> fois. La complexité du paquet 1 est donc : $\mathcal{O}(1) \cdot \texttt{début.longueur} = \mathcal{O}(\texttt{début.longueur})$</p>
+<p>De la même manière, les lignes du paquet 2 vont être exécutées autant de fois que la boucle va itérer, c'est-à-dire <code class="language-">fin.longueur</code> fois. La complexité du paquet 2 est donc : $\mathcal{O}(\texttt{fin.longueur})$.</p>
+<p>Enfin, les lignes du paquet 3 vont toutes être exécutées 1 fois et sont en $\mathcal{O}(1)$, sauf la ligne 2 qui crée un tableau de longueur <code class="language-">début.longueur + fin.longueur</code> : la complexité totale de l'exécution de toutes les lignes du paquet 3 va être $\mathcal{O}(\texttt{début.longueur} + \texttt{fin.longueur})$.</p>
+<p>La complexité totale est donc en $\mathcal{O}(\texttt{début.longueur} + \texttt{fin.longueur})$.</p>
 </div>
 </details>     
 </div>
@@ -209,7 +209,7 @@
 <div class="mx-8 pb-2">
 <ul>
 <li>Dans le meilleur des cas, si $T1 = T2$ par exemple, le premier test d'égalité est vérifié et on rend directement <code>Vrai</code> : la complexité min est $\mathcal{O}(1)$</li>
-<li>Dans le cas le pire, si les deux tableaux ne contiennent aucune valeur commune, on rend <code>Faux</code> et on a effectué toutes les itérations des deux boucles <code>pour chaque</code> imbriquées : on a effectué $\mathcal{O}(T1.\mbox{\small longueur} \cdot T2.\mbox{\small longueur})$ opérations.</li>
+<li>Dans le cas le pire, si les deux tableaux ne contiennent aucune valeur commune, on rend <code>Faux</code> et on a effectué toutes les itérations des deux boucles <code>pour chaque</code> imbriquées : on a effectué $\mathcal{O}(T1.\texttt{\small longueur} \cdot T2.\texttt{\small longueur})$ opérations.</li>
 </ul>
 </div>
 </details>     
@@ -248,10 +248,10 @@
 <div class="mx-8 pb-2">
 <ul>
 <li>
-<p>Dans le meilleur des cas, si les deux tableaux ne contiennent aucune valeur commune, on rend <code>Faux</code> le plus vite possible. L'algorithme fait une seule itération de la première boucle <code class="language-">pour chaque</code> et toutes les itérations de la seconde : la complexité min est $\mathcal{O}(T2.\mbox{\small longueur})$</p>
+<p>Dans le meilleur des cas, si les deux tableaux ne contiennent aucune valeur commune, on rend <code>Faux</code> le plus vite possible. L'algorithme fait une seule itération de la première boucle <code class="language-">pour chaque</code> et toutes les itérations de la seconde : la complexité min est $\mathcal{O}(T2.\texttt{\small longueur})$</p>
 </li>
 <li>
-<p>Dans le cas le pire, si $T1 = T2$ par exemple, on rend <code>Vrai</code> et on a effectué toutes les itérations des deux boucles <code>pour chaque</code> imbriquées : on a effectué $\mathcal{O}(T1.\mbox{\small longueur} \cdot T2.\mbox{\small longueur})$ opérations.</p>
+<p>Dans le cas le pire, si $T1 = T2$ par exemple, on rend <code>Vrai</code> et on a effectué toutes les itérations des deux boucles <code>pour chaque</code> imbriquées : on a effectué $\mathcal{O}(T1.\texttt{\small longueur} \cdot T2.\texttt{\small longueur})$ opérations.</p>
 </li>
 </ul>
 </div>
@@ -291,10 +291,10 @@
 <div class="mx-8 pb-2">
 <ul>
 <li>
-<p>Dans le meilleur des cas, si les deux tableaux n'ont pas la même longueur, on rend <code>Faux</code> en $\mathcal{O}(1)$ opérations. Si les deux tableaux ont même longueur mais ne contiennent aucune valeur commune, on rend <code>Faux</code> le plus vite possible : l'algorithme fait une seule itération de la boucle et deux exécutions de <code class="language-">nombre</code>. La complexité min pour des tableaux de même longueur est donc $\mathcal{O}(T1.\mbox{\small longueur} + T2.\mbox{\small longueur})$</p>
+<p>Dans le meilleur des cas, si les deux tableaux n'ont pas la même longueur, on rend <code>Faux</code> en $\mathcal{O}(1)$ opérations. Si les deux tableaux ont même longueur mais ne contiennent aucune valeur commune, on rend <code>Faux</code> le plus vite possible : l'algorithme fait une seule itération de la boucle et deux exécutions de <code class="language-">nombre</code>. La complexité min pour des tableaux de même longueur est donc $\mathcal{O}(T1.\texttt{\small longueur} + T2.\texttt{\small longueur})$</p>
 </li>
 <li>
-<p>Dans le cas le pire, si $T1 = T2$, il faut exécuter l'algorithme <code class="language-">nombre</code>, de complexité min et max égale à la taille du tableau en entrée, autant de fois qu'il y a d'éléments dans <code class="language-">T1</code> et pour les tableaux <code class="language-">T1</code> et <code class="language-">T2</code>. La complexité totale est donc de : $\mathcal{O}(T1.\mbox{\small longueur} \cdot (T1.\mbox{\small longueur} + T2.\mbox{\small longueur}))$</p>
+<p>Dans le cas le pire, si $T1 = T2$, il faut exécuter l'algorithme <code class="language-">nombre</code>, de complexité min et max égale à la taille du tableau en entrée, autant de fois qu'il y a d'éléments dans <code class="language-">T1</code> et pour les tableaux <code class="language-">T1</code> et <code class="language-">T2</code>. La complexité totale est donc de : $\mathcal{O}(T1.\texttt{\small longueur} \cdot (T1.\texttt{\small longueur} + T2.\texttt{\small longueur}))$</p>
 </li>
 </ul>
 </div>
@@ -333,9 +333,9 @@
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>L'algorithme <code class="language-">nombre</code> est en $\mathcal{O}(\mbox{T.longueur})$,
-toutes les autres lignes sont en $\mathcal{O}(1)$ et une boucle de $\mathcal{O}(\mbox{T.longueur})$ itérations.</p>
-<p>La complexité est donc en $\mathcal{O}(\mbox{T.longueur})$</p>
+<p>L'algorithme <code class="language-">nombre</code> est en $\mathcal{O}(\texttt{T.longueur})$,
+toutes les autres lignes sont en $\mathcal{O}(1)$ et une boucle de $\mathcal{O}(\texttt{T.longueur})$ itérations.</p>
+<p>La complexité est donc en $\mathcal{O}(\texttt{T.longueur})$</p>
 </div>
 </details>     
 </div>

@@ -235,7 +235,7 @@
 </div>
 </div>
 <h2 id="nombre-de-problemes-resolus-par-heure">Nombre de problèmes résolus par heure</h2>
-<p>En colonne la rapidité de la machine, en ligne la taille maximale d'un problème que l'on peut résoudre en 1 heure.</p>
+<p>En colonnes la rapidité de la machine, en lignes les complexités des algorithmes. Chaque case donne la taille maximale d'un problème que l'on peut résoudre en 1 heure.</p>
 <table>
 <thead>
 <tr>
@@ -290,7 +290,7 @@
 </tr>
 </tbody>
 </table>
-<p>Là encore, l'évolution est dramatique plus la complexité augmente. Pour des complexités logarithmiques et polynomiales le nombre de problèmes augmente d'un facteur multiplicatif lorsque la vitesse augmente, mais ce n'est pas le cas pour des complexités exponentielles. Pour ces problèmes, augmenter la vitesse de la machine ne change pas fondamentalement le nombre de problèmes que l'on peut résoudre.</p>
+<p>Là encore, l'évolution est dramatique plus la complexité augmente. Pour des complexités logarithmiques et polynomiales la taille des problèmes que l'on peut résoudre augmente d'un facteur multiplicatif lorsque la vitesse augmente, mais ce n'est pas le cas pour des complexités exponentielles. Pour ces problèmes, augmenter la vitesse de la machine ne change pas fondamentalement la taille des problèmes que l'on peut résoudre.</p>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
@@ -301,9 +301,11 @@
 </div>
 <h2 id="le-cas-particulier-de-n">Le cas particulier de $n!$</h2>
 <p>Souvent les étudiants veulent que leurs algorithmes soient de complexité $C(n) = n!$. Ce n'est <strong>presque jamais exact</strong> ! En effet, la <a href="https://fr.wikipedia.org/wiki/Formule_de_Stirling">formule de Stirling</a> donne l'équivalent suivant pour $n!$ :</p>
-<p>$$
+<div>
+$$
 n! \sim \sqrt{2\pi n}\left(\frac{n}{e}\right)^n
-$$</p>
+$$
+</div>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
@@ -318,7 +320,7 @@ $$</p>
 <li>$10! = 3628800$</li>
 <li>$2^{10} = 1024$</li>
 </ul>
-<p>Et la différence s’accroît exponentiellement avec le nombre :</p>
+<p>Et la différence s'accroît exponentiellement avec le nombre :</p>
 <ul>
 <li>$74! = 330788544151938641225953028221253782145683251820934971170611926835411235700971565459250872320000000000000000$</li>
 <li>$2^{74} = 18889465931478580854784$</li>

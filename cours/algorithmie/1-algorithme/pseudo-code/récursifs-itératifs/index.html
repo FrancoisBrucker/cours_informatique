@@ -229,7 +229,7 @@
 </div>
 </details>     
 </div>
-<p>À chaque récursion soit $a$ soit $b$ (<a href="https://www.youtube.com/watch?v=mIUwEoG7ssM&amp;t=59s">ou les deux</a>) diminue strictement : à chaque itération on se rapproche donc des deux cas sans récursion qui mettent fin à l'algorithme.</p>
+<p>À chaque récursion soit $a$ soit $b$ (<a href="https://www.youtube.com/watch?v=mIUwEoG7ssM&amp;t=59s">ou les deux</a>) diminue strictement : à chaque récursion on se rapproche donc des deux cas sans récursion qui mettent fin à l'algorithme.</p>
 <p>Notre algorithme effectue 5 récursions avant de terminer pour calculer le pgcd entre 8 et 6 :</p>
 <pre class="language-text" tabindex="0" data-language="text"><code class="language-text">pgcd(8, 6) = 2 * pgcd(4, 3)
                  pgcd(4, 3) = pgcd(2, 3)
@@ -318,7 +318,7 @@
 </div>
 <p>La récursion terminale est sympathique car équivalente à la forme itérative suivante :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">f</span><span class="token punctuation">(</span><span class="token parameter variable">n</span><span class="token punctuation">:</span> <span class="token type class-name">A</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">B</span></span><span class="token punctuation">:</span>
-    <span class="token keyword">tant que</span> c<span class="token punctuation">(</span><span class="token variable parameter">n</span><span class="token punctuation">)</span> est <span class="token boolean">Faux</span><span class="token punctuation">:</span>
+    <span class="token keyword">tant que</span> c<span class="token punctuation">(</span><span class="token variable parameter">n</span><span class="token punctuation">)</span> <span class="token operator">==</span> <span class="token boolean">Faux</span><span class="token punctuation">:</span>
         <span class="token variable parameter">n</span> <span class="token operator">←</span> h<span class="token punctuation">(</span><span class="token variable parameter">n</span><span class="token punctuation">)</span>
     <span class="token keyword">rendre</span> g<span class="token punctuation">(</span><span class="token variable parameter">n</span><span class="token punctuation">)</span></code></pre>
 <p>Ce qui permet une implémentation en machine efficace (c'est ce que font les compilateurs lorsqu'ils repèrent une telle forme).</p>

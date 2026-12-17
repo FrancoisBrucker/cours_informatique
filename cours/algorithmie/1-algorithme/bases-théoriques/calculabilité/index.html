@@ -401,7 +401,11 @@ Programme :
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
 <p>Un algorithme est une fonction :</p>
-<p>$$f: \{0, 1\}^\star \rightarrow \{0, 1\}^\star$$</p>
+<div>
+$$
+f: \{0, 1\}^\star \rightarrow \{0, 1\}^\star
+$$
+</div>
 <p>Où $\{0, 1\}^\star$ est l'ensemble des suites finies de $0$ et de $1$.</p>
 </div>
 </div>
@@ -415,7 +419,11 @@ Programme :
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
 <p>Un algorithme est une fonction :</p>
-<p>$$f: \mathbb{N} \rightarrow \mathbb{N}$$</p>
+<div>
+$$
+f: \mathbb{N} \rightarrow \mathbb{N}
+$$
+</div>
 </div>
 </div>
 <p>Par exemple la fonction identité est un algorithme :</p>
@@ -480,7 +488,7 @@ On suppose alors qu'il y en a autant, donc qu'il existe une bijection entre les 
 </div>
 </div>
 <h3 id="exemple-de-fonction-calculable">Exemple de fonction calculable</h3>
-<p>La plupart des fonctions connues sont calculables. Prenons la plus connue d'entre elles, la fonction $\mbox{pgcd}(a, b)$ d'Euclide qui rend le plus grand commun diviseur de deux entiers positifs $a$ et $b$.</p>
+<p>La plupart des fonctions connues sont calculables. Prenons la plus connue d'entre elles, la fonction $\operatorname{pgcd}(a, b)$ d'Euclide qui rend le plus grand commun diviseur de deux entiers positifs $a$ et $b$.</p>
 <p><span id="algorithme-euclide"></span></p>
 <p>Euclide (environ -300) décrit son algorithme permettant de calculer le plus grand commun diviseur ($\operatorname{pgcd}$) de deux nombres ainsi :</p>
 <pre class="language-text" tabindex="0" data-language="text"><code class="language-text">- le pgcd de deux entiers identiques est cet entier,
@@ -510,14 +518,14 @@ On suppose alors qu'il y en a autant, donc qu'il existe une bijection entre les 
 <div class="mx-8 pb-2">
 <p>Soit $k$ le $\operatorname{pgcd}$ de $a$ et $b$ : $k$ est le plus grand entier tel que $a = k \cdot a'$ et $b = k \cdot b'$ avec $a'$ et $b'$ entiers.</p>
 <p>Si $a = b$ on a bien $k = a = b$ et si $a &gt; b$ on a :</p>
- <div>
+<div>
 $$
 \begin{cases}
 a - b = \operatorname{pgcd}(a, b) \cdot(a' - b') > 0\\
 b = \operatorname{pgcd}(a, b) \cdot b' > 0\\
 \end{cases}
 $$
- </div>
+</div>
 <p>Ce qui prouve que $\operatorname{pgcd}(a, b) \leq \operatorname{pgcd}(a-b, b)$. Réciproquement :</p>
 <div>
 $$
@@ -588,9 +596,9 @@ Entrées :
     n : un entier
 Programme :
     s'il existe n "5" consécutifs dans les décimales de π:
-        rend 1
+        rendre 1
     sinon:
-        rend 0</code></pre>
+        rendre 0</code></pre>
 <p>Le texte ci-dessus n'est <strong>pas</strong> un programme car le &quot;il existe&quot; n'est pas une opération élémentaire que je peux effectuer de tête. De plus, sans connaissance a priori, je suis obligé de tester toutes les décimales de $\pi$ pour répondre à la question du &quot;il existe&quot;, ce qui fait que s'il n'existe pas n &quot;5&quot; successifs, le programme ne s'arrêtera pas.</p>
 <p>Mais en vrai, le texte ci-dessus peut se réécrire de deux façons.</p>
 <p>Soit il existe n &quot;5&quot; consécutifs dans les décimales de $\pi$ quel que soit $n$ (ce qui est par exemple le cas si $\pi$ est <a href="https://fr.wikipedia.org/wiki/Nombre_univers">un nombre univers</a>, c'est-à-dire si toute suite finie de chiffres apparaît dans ses décimales) et alors le programme devient l'algorithme ci-dessous :</p>
@@ -598,7 +606,7 @@ Programme :
 Entrées :
     n : un entier
 Programme :
-    rend 1</code></pre>
+    rendre 1</code></pre>
 <p>Soit il existe au plus N &quot;5&quot; consécutifs dans les décimales de $\pi$ (avec N maximum) et le programme devient :</p>
 <pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : 5-consécutifs
 Entrées :
@@ -608,7 +616,7 @@ Programme :
         rendre 1
     sinon:
         rendre 0</code></pre>
-<p>Dans les deux cas, c'est un algorithme. Le problème est que l'on ne sait pas dans quel cas on est (on ne sait par exemple pas si π est <a href="https://fr.wikipedia.org/wiki/Nombre_univers">un nombre univers</a>) et, dans le second cas, on ne connaît pas N : on ne sait pas quel algorithme est le bon.</p>
+<p>Dans les deux cas, c'est un algorithme. Le problème est que l'on ne sait pas dans quel cas on est (on ne sait par exemple pas si $\pi$ est <a href="https://fr.wikipedia.org/wiki/Nombre_univers">un nombre univers</a>) et, dans le second cas, on ne connaît pas N : on ne sait pas quel algorithme est le bon.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>

@@ -145,7 +145,7 @@
 </ul>
 </div>
 </div>
-<p>Il est clair qu'un problème algorithmique est <a href="../bases-th%C3%A9oriques/arr%C3%AAt-rice/#d%C3%A9finition-propri%C3%A9t%C3%A9">une propriété</a>, il n'existe donc aucun moyen automatique de savoir si un algorithme donné résout un problème : il faut le prouver à chaque fois.</p>
+<p>Il est clair que l'ensemble des algorithmes résolvant un problème algorithmique est <a href="../bases-th%C3%A9oriques/arr%C3%AAt-rice/#d%C3%A9finition-propri%C3%A9t%C3%A9">une propriété</a>, il n'existe donc aucun moyen automatique de savoir si un algorithme donné résout un problème : il faut le prouver à chaque fois.</p>
 <h2 id="preuve-d-algorithme">Preuve d'algorithme</h2>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -188,9 +188,11 @@
 </div>
 <p>En revanche l'étape 3, la preuve que l'algorithme fait bien ce qu'on attend de lui, est parfois plus délicate. On peut cependant donner des règles générales de preuve qui fonctionnent (souvent) pour des algorithmes récursifs ou itératifs.</p>
 <p>Pour expliciter la différence entre les deux approches nous allons utiliser le calcul de la factorielle définie pour tout entier $n\geq 1$ telle que :</p>
-<p>$$
+<div>
+$$
 n! \coloneqq \prod\limits_{1\leq i \leq n} i = 1 \times 2 \times \dots \times (n-1)\times n
-$$</p>
+$$
+</div>
 <h2 id="preuve-d-algorithmes-recursifs">Preuve d'algorithmes récursifs</h2>
 <p>Pour le calcul de la factorielle, si $(n-1)!$ est connu, $n! = n \times ((n-1)!)$, et en remarquant que l'on connaît $1!$ qui vaut $1$, on peut écrire l'équation de récurrence :</p>
 <div>
@@ -358,7 +360,7 @@ $$
 <h4 id="correction-par-une-equation-de-recurrence">Correction par une équation de récurrence</h4>
 <p>Nous allons montrer que l'on peut prouver notre algorithme par récurrence. Il peut en effet se réécrire de cette façon :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">factorielle</span><span class="token punctuation">(</span><span class="token parameter variable">n</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
-    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">r</span></span> <span class="token operator">←</span> <span class="token number">1</span>                 
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">r</span></span> <span class="token operator">←</span> <span class="token number">1</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">i</span></span> <span class="token operator">←</span> <span class="token number">1</span>
 
     <span class="token keyword">tant que</span> <span class="token variable parameter">i</span> <span class="token operator">≤</span> <span class="token variable parameter">n</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">:</span>        <span class="token comment"># boucle de factorielle(n - 1)</span>
@@ -397,7 +399,7 @@ $$
 <li>on suppose l'invariant à la fin de l'itération $k$ de la boucle et on vérifie qu'il est toujours vérifié à la fin de l'itération $k + 1$.</li>
 </ol>
 <p>Une fois l'invariant démontré, il va être toujours vrai, de la première itération à la sortie de la boucle. À ce moment-là, sa valeur doit servir à démontrer le résultat voulu.</p>
-<p>Pour simplifier l'écriture, on note avec un <code>'</code> (prime) les variables à la fin de la boucle d'itération $k+1$ pour les différencier des variables de la fin de l'itération $k$.</p>
+<p>Pour simplifier l'écriture, on note avec un <code>'</code> (prime) les variables à la fin de l'itération $k+1$ pour les différencier des variables de la fin de l'itération $k$.</p>
 </div>
 </div>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
@@ -443,10 +445,10 @@ $$
 <div class="mx-8 pb-2">
 <p>Démontrons-le :</p>
 <ol>
-<li>c'est vrai à la fin de la 1ère itération</li>
+<li>c'est vrai à la fin de la 1re itération ($r = 1$ et $i = 2$)</li>
 <li>si c'est vrai à la fin de la $k$ème itération, à la fin de la $k+1$ème itération on a :
 <ul>
-<li>$r'=r \cdot i$ (le $r$ de la fin de la $k+1$ème boucle est égal à celui de la fin de la $k$ème boucle fois le $i$ de la fin de $k$ème boucle)</li>
+<li>$r'=r \cdot i$ (le $r$ de la fin de la $k+1$ème boucle est égal à celui de la fin de la $k$ème boucle fois le $i$ de la fin de la $k$ème boucle)</li>
 <li>$i' = i + 1$ (le $i$ de la fin de la $k+1$ème boucle est le $i$ de la fin de la $k$ème boucle plus 1)</li>
 <li>$r = (i-1)!$ (c'est notre invariant, vrai à la fin de l'itération $k$ par hypothèse)</li>
 </ul>
@@ -548,7 +550,7 @@ $$
 <h3 id="3-voir-comment-on-pourrait-prouver-l-algorithme">3. Voir comment on pourrait prouver l'algorithme</h3>
 <p>Il faut montrer que la variable <code class="language-">m</code> contient la valeur maximale pour tous les éléments de <code class="language-">T</code> vus jusqu'à présent. Comme à la fin de l'algorithme on aura vu toutes les valeurs de <code class="language-">T</code> on aura prouvé que <code class="language-">m</code> est bien le maximum.</p>
 <h3 id="4-utiliser-cette-idee-de-preuve-pour-creer-un-invariant">4. Utiliser cette idée de preuve pour créer un invariant</h3>
-<p>Notre invariant doit lier, à la $i$ème itération, $m$ aux $i$ premiers éléments du tableau (il vaut le maximum). Pour que cela fonctionne facilement il faut pouvoir expliciter le numéro de l'itération actuelle de la boucle <code class="language-">pour chaque</code>. On modifie alors notre algorithme pour rendre $i$ explicite :</p>
+<p>Notre invariant doit lier, à l'itération d'indice $i$, $m$ aux $i+1$ premiers éléments du tableau (il vaut leur maximum). Pour que cela fonctionne facilement il faut pouvoir expliciter le numéro de l'itération actuelle de la boucle <code class="language-">pour chaque</code>. On modifie alors notre algorithme pour rendre $i$ explicite :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">maximum</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">m</span></span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">x</span> <span class="token type class-name">int</span></span>

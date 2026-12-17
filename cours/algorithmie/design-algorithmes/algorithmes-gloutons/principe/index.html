@@ -356,7 +356,7 @@ TBD certain minima local = global (comme fct convexe), mais souvent pas le cas.<
             ajoute courant à I
     
     <span class="token keyword">rendre</span> I</code></pre>
-<p>En prenant le tableau $T = [-.4, 0,4, 1, 2, 2.99]$ l'algorithme glouton de recouvrement rend la liste $I = [[-.4, .6], [1, 2], [2.99, 3.99]]$. Notez, on va en avoir besoin dans les preuves, que pour tout $0 \leq i &lt; I.\mbox{\small longueur}$ :</p>
+<p>En prenant le tableau $T = [-.4, 0,4, 1, 2, 2.99]$ l'algorithme glouton de recouvrement rend la liste $I = [[-.4, .6], [1, 2], [2.99, 3.99]]$. Notez, on va en avoir besoin dans les preuves, que pour tout $0 \leq i &lt; I.\texttt{\small longueur}$ :</p>
 <ul>
 <li>$I[i]$ est un intervalle</li>
 <li>$I[i][0]$ est un élément du tableau d'origine</li>
@@ -370,7 +370,7 @@ TBD certain minima local = global (comme fct convexe), mais souvent pas le cas.<
 <li>$I^\star$, une solution optimale ordonné par origine des intervalles croissante</li>
 </ul>
 <p>On va montrer que l'on peut transformer itérativement $I^\star$ en $I$ tout en conservant l'optimalité à chaque étape. Ceci démontrera que $I$ est optimal.</p>
-<p>Déjà, comme $I^\star$ est optimal on a $I^\star.\mbox{\small longueur} \leq I.\mbox{\small longueur}$. De plus si pour tout $0\leq i &lt; I^\star.\mbox{\small longueur}$ on a $I[i] = I^\star[i]$, alors $I.\mbox{\small longueur} = I^\star.\mbox{\small longueur}$ sinon l'élément $I[I^\star.\mbox{\small longueur}][0]$ (qui est un élément de $T$) n'est pas couvert par $I^\star$ ce qui est impossible.</p>
+<p>Déjà, comme $I^\star$ est optimal on a $I^\star.\texttt{\small longueur} \leq I.\texttt{\small longueur}$. De plus si pour tout $0\leq i &lt; I^\star.\texttt{\small longueur}$ on a $I[i] = I^\star[i]$, alors $I.\texttt{\small longueur} = I^\star.\texttt{\small longueur}$ sinon l'élément $I[I^\star.\texttt{\small longueur}][0]$ (qui est un élément de $T$) n'est pas couvert par $I^\star$ ce qui est impossible.</p>
 <p>On est donc ramené au cas où soit $I = I^\star$ et $I$ est optimal, soit il existe $i$ le plus petit indice tel que $I[i] \neq I^\star[i]$.</p>
 <p>Comme $I^\star$ est optimal, l'élément $x = I[i][0]$ de $T$ doit être couvert par un intervalle – disons $[u, u+1]$ – de $I^\star$. Par construction de l'algorithme glouton tous les éléments de $T$ strictement plus petits que $x$ sont couvert par des intervalles de $I[:i]$ et comme $u &lt; x$ par hypothèse, on en conclut que l'on peut construire la solution $I^{\star\star}$ telle que :</p>
 <div>
@@ -452,7 +452,7 @@ $$
 <li>un entier $M$</li>
 </ul>
 </li>
-<li><strong>Sortie</strong> : rendre, si elle existe, une partition de $[0, T.\mbox{\small longueur}[$ en $m$ ensembles $E_j$ ($0\leq j &lt; m$) telle que :
+<li><strong>Sortie</strong> : rendre, si elle existe, une partition de $[0, T.\texttt{\small longueur}[$ en $m$ ensembles $E_j$ ($0\leq j &lt; m$) telle que :
 <ul>
 <li>la somme des éléments $\sum_{i \in E_j}T[i] \leq K$ pour tout $0\leq j &lt; m$</li>
 <li>$m \leq M$</li>

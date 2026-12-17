@@ -144,7 +144,7 @@
 <p>En écrivant le pseudo-code en code, par exemple en python, il n'est pas garanti du tout que les instructions basiques de mon pseudo-code seront aussi les instructions basiques de l'interpréteur.</p>
 <p>L'instruction python <code class="language-">x = 1</code> prendra certainement plus que les 2 instructions élémentaires du pseudo-code <code class="language-">x ← 1</code> pour l'interpréteur python (il lui faut d'abord créer un objet de type entier, la variable puis les lier) et cela prendra encore plus d'instructions basiques au processeur pour réaliser tout ça. Ah oui, et ça dépend du processeur : un processeur ARM (comme sur les Mac récents) n'a pas le même jeu d'instructions qu'un processeur Intel (sur la plupart des PC). Sans parler du fait que chaque instruction basique pour un processeur peut prendre plusieurs cycles processeur et que ce n'est pas constant, même pour une instruction donnée (à cause des prédictions).</p>
 <h2 id="beaucoup-de-calculs-pour-pas-grand-chose">Beaucoup de calculs pour pas grand-chose</h2>
-<p>Pour notre exemple remplaçons la borne max par n :</p>
+<p>Pour notre exemple remplaçons la borne max par $n$ :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">2</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> n<span class="token punctuation">]</span><span class="token punctuation">:</span>
     <span class="token keyword">affiche</span> <span class="token variable parameter">i</span></code></pre>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">i</span></span> <span class="token operator">←</span> <span class="token number">2</span>
@@ -157,7 +157,7 @@
 <li>1er code, méthode de calcul 2. La complexité devient : $2 + 6 \cdot (n-1) = 6n - 4$</li>
 <li>2e code. La complexité devient : $3 + 4n + 6 \cdot (n-1) = 10n - 3$</li>
 </ul>
-<p>Ces trois codes sont de complexité linéaire en la taille du tableau ce qui suffit largement en algorithmie où c'est l'évolution de la complexité par rapport à la taille des données qui nous intéresse.</p>
+<p>Ces trois codes sont de complexité linéaire en $n$ ce qui suffit largement en algorithmie où c'est l'évolution de la complexité par rapport à la taille des données qui nous intéresse.</p>
 <p>On ne peut de toute façon pas faire beaucoup mieux sans connaître exactement sur quelle machine sera exécuté le code. Pour nos exemples, quels que soient les choix effectués, ils sont tous de complexité linéaire ce qui nous suffit.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">

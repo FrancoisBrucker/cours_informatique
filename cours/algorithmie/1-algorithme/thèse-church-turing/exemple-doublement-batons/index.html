@@ -143,7 +143,7 @@
 <p>On va exécuter notre machine et ajouter petit à petit des états qui vont permettre de réaliser notre schéma ci-dessus.</p>
 <p>On va ici ne pas faire dans la dentelle et ajouter des états lorsque l'on en a besoin. Il existe sûrement une version plus optimisée de cette machine mais qui sera plus compliquée à trouver.</p>
 <h3 id="depart">Départ</h3>
-<p>On part de (START, 1) à droite tant que l'on rencontre des 1 :</p>
+<p>On part de l'état START sur le premier <code>1</code> de l'entrée et on va à droite tant que l'on rencontre des <code>1</code> :</p>
 <pre><code>000①10000000000 START
 0000①0000000000 UN
 00001⓪000000000 UN
@@ -381,7 +381,7 @@
 0000⓪0111100000 SIX
 ...
 </code></pre>
-<h3 id="on-stop-si-on-a-fini">On STOP si on a fini</h3>
+<h3 id="on-s-arrete-si-on-a-fini">On s'arrête si on a fini</h3>
 <p>Il ne nous reste plus qu'à gérer le stop :</p>
 <pre><code>...
 0000⓪0111100000 SIX

@@ -110,8 +110,8 @@
 </div>
 <p>Le tri à bulles est très aimé des étudiants (et <a href="https://www.youtube.com/watch?v=1nnj7r1wCD4&amp;t=431s">d'un ancien président états-unien</a>) mais inefficace. Son procédé est similaire au tri par sélection dans le sens où au bout de la $i$ème itération les $i$ plus grandes valeurs du tableau sont à leur place. C'est <a href="../algorithme-s%C3%A9lection/#d%C3%A9finition-in-place">un tri in place</a>. Pour obtenir cela il va procéder par une série d'inversions :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">bulles_naif</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span>
-    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">_</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">:</span>  <span class="token comment"># boucle principale</span>
-        <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">[</span><span class="token punctuation">:</span>  <span class="token comment"># boucle intérieure</span>
+    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">_</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">:</span>  <span class="token comment"># boucle principale</span>
+        <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">[</span><span class="token punctuation">:</span>  <span class="token comment"># boucle intérieure</span>
             <span class="token keyword">si</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">></span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
                 <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span></code></pre>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
@@ -139,8 +139,8 @@
 <div class="mx-8 pb-2">
 <p>L'indice de la boucle intérieure va forcément arriver à un moment où la valeur de $T[i]$ vaudra le maximum des valeurs de $T$. À partir de ce moment, à chaque itération ultérieure on aura que $T[i]$ vaudra toujours le maximum. En effet si $T[i]$ vaut le max le test sera :</p>
 <ul>
-<li>soit Vrai et on déplace ce max vers l'indice i+1 qui sera le nouvel indice à l'itération suivante,</li>
-<li>soit Faux et $T[i + 1] = T[i]$.</li>
+<li>soit <code class="language-">Vrai</code> et on déplace ce max vers l'indice $i+1$ qui sera le nouvel indice à l'itération suivante,</li>
+<li>soit <code class="language-">Faux</code> et $T[i + 1] = T[i]$.</li>
 </ul>
 </div>
 </details>     
@@ -172,7 +172,7 @@
 </summary>
 <div class="mx-8 pb-2">
 <p>La preuve de l'exercice précédent permet d'initialiser la preuve par récurrence. Supposons qu'au bout de $k-1$ itérations les $k-1$ plus grandes valeurs de $T$ sont triées et aux $k-1$ dernières places de $T$.</p>
-<p>Lors de la $k$ème itération, il arrivera une itération de la boucle intérieure telle que $T[i]$ vaut la $k$-ème plus grande valeur de $T$. On ne pourra ensuite avoir $T[i] &lt; T[i+1]$ que si l'on a $i\geq T.\mbox{\small longueur} - k$. La valeur $T[i]$ est ensuite <em>emmenée</em> à la $k$ème dernière place de $T$ par la boucle intérieure.</p>
+<p>Lors de la $k$ème itération, il arrivera une itération de la boucle intérieure telle que $T[i]$ vaut la $k$-ème plus grande valeur de $T$. On ne pourra ensuite avoir $T[i] &lt; T[i+1]$ que si l'on a $i\geq T.\texttt{\small longueur} - k$. La valeur $T[i]$ est ensuite <em>emmenée</em> à la $k$ème dernière place de $T$ par la boucle intérieure.</p>
 </div>
 </details>     
 </div>
@@ -199,15 +199,15 @@
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>En utilisant l'invariant (1), au bout des $T.\mbox{\small longueur} -1$ itérations de la boucle principale les $T.\mbox{\small longueur} -1$ plus grandes valeurs de $T$ sont triées aux $T.\mbox{\small longueur} -1$ dernières places de $T$. La plus petite valeur de $T$ est donc aussi en première place et le tableau $T$ est trié.</p>
+<p>En utilisant l'invariant (1), au bout des $T.\texttt{\small longueur} -1$ itérations de la boucle principale les $T.\texttt{\small longueur} -1$ plus grandes valeurs de $T$ sont triées aux $T.\texttt{\small longueur} -1$ dernières places de $T$. La plus petite valeur de $T$ est donc aussi en première place et le tableau $T$ est trié.</p>
 </div>
 </details>     
 </div>
-<p>Les complexités maximale et minimale de l'algorithme précédent sont en $\Theta(T.\mbox{\small longueur}^2)$.</p>
+<p>Les complexités maximale et minimale de l'algorithme précédent sont en $\Theta(T.\texttt{\small longueur}^2)$.</p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Proposez une amélioration de l'algorithme du tri à bulles pour que sa complexité minimale soit en $\mathcal{O}(T.\mbox{\small longueur})$.</p>
+<p>Proposez une amélioration de l'algorithme du tri à bulles pour que sa complexité minimale soit en $\mathcal{O}(T.\texttt{\small longueur})$.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -227,16 +227,16 @@
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Pour que la complexité minimale soit en $\mathcal{O}(T.\mbox{\small longueur})$ il faut que l'on ne fasse au mieux qu'un nombre constant de fois la boucle intérieure dans le meilleur des cas, qui semble ici le cas où le tableau est déjà trié puisqu'on n'a pas besoin de faire remonter des valeurs.</p>
-<p>Ceci est possible car un tableau est trié si et seulement si $T[i] \leq T[i+1]$ pour tout $0\leq i &lt; T.\mbox{\small longueur} - 1$ (on a utilisé ceci pour <a href="../../reconnaissance">le problème de la reconnaissance</a>), c'est-à-dire que le tableau est trié si le test de la boucle intérieure a toujours été faux !</p>
+<p>Pour que la complexité minimale soit en $\mathcal{O}(T.\texttt{\small longueur})$ il faut que l'on ne fasse au mieux qu'un nombre constant de fois la boucle intérieure dans le meilleur des cas, qui semble ici le cas où le tableau est déjà trié puisqu'on n'a pas besoin de faire remonter des valeurs.</p>
+<p>Ceci est possible car un tableau est trié si et seulement si $T[i] \leq T[i+1]$ pour tout $0\leq i &lt; T.\texttt{\small longueur} - 1$ (on a utilisé ceci pour <a href="../../reconnaissance">le problème de la reconnaissance</a>), c'est-à-dire que le tableau est trié si le test de la boucle intérieure a toujours été faux !</p>
 <p>On obtient alors l'algorithme suivant :</p>
 <p><span id="algorithme-tr-bulles"></span></p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">bulles</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">trié</span> <span class="token type class-name">bool</span></span>
 
-    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">_</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">:</span>  <span class="token comment"># boucle principale</span>
+    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">_</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">:</span>  <span class="token comment"># boucle principale</span>
         <span class="token variable parameter">trié</span> <span class="token operator">←</span> <span class="token boolean">Vrai</span>
-        <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">[</span><span class="token punctuation">:</span>  <span class="token comment"># boucle intérieure</span>
+        <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">[</span><span class="token punctuation">:</span>  <span class="token comment"># boucle intérieure</span>
             <span class="token keyword">si</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">></span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
                 <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span>
                 <span class="token variable parameter">trié</span> <span class="token operator">←</span> <span class="token boolean">Faux</span>
@@ -289,7 +289,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p><a href="https://www.youtube.com/@PolylogCS">La chaîne Youtube Polylog</a> est très bien ! Son niveau moyen est pour l'instant au-dessus de ce que l'on connaît ou que l'on sait faire, mais on abordera petit à petit toutes les notions qu'ils abordent et à l'issue du cours vous serez à l'aise avec son contenu.</p>
+<p><a href="https://www.youtube.com/@PolylogCS">La chaîne YouTube Polylog</a> est très bien ! Son niveau moyen est pour l'instant au-dessus de ce que l'on connaît ou que l'on sait faire, mais on abordera petit à petit toutes les notions qu'elle aborde et à l'issue du cours vous serez à l'aise avec son contenu.</p>
 </div>
 </div>
 <p>Vous allez voir quelques variantes surprenantes de tris simples.</p>
@@ -420,7 +420,7 @@
 <div class="mx-8 pb-2">
 <p>La première boucle 2-5 (pour i=0) fait comme le tri par sélection : elle place la plus petite valeur en tête de tableau.</p>
 <p>À partir de la seconde boucle, on peut montrer que chaque boucle va trier les i+1 premiers éléments du tableau par ordre décroissant. Il se comporte comme le tri par insertion, adaptons son invariant de boucle à cet algorithme.</p>
-<p>Par récurrence, on suppose vrai à la fin de l'itération $i$. Au début de l'itération $i+1$, les éléments de 0 à i sont triés par ordre décroissant avec la plus petite valeur du tableau à la position $i$, lorsque j va progresser, il va commencer par placer $T[i+1]$ dans sa position dans le tableau (le plus petit indice i' tel que $T[i'] &lt; T[i+1]$), puis placer l'indice échangé à sa nouvelle place et ainsi de suite jusqu'à placer la plus petite valeur du tableau en position $i+1$.</p>
+<p>Par récurrence, on suppose la propriété vraie à la fin de l'itération $i$. Au début de l'itération $i+1$, les éléments de 0 à i sont triés par ordre décroissant avec la plus petite valeur du tableau à la position $i$, lorsque j va progresser, il va commencer par placer $T[i+1]$ dans sa position dans le tableau (le plus petit indice i' tel que $T[i'] &lt; T[i+1]$), puis placer l'indice échangé à sa nouvelle place et ainsi de suite jusqu'à placer la plus petite valeur du tableau en position $i+1$.</p>
 </div>
 </details>     
 </div>
@@ -697,7 +697,8 @@ $$
 <li>lire la valeur $T[i]$,</li>
 <li>échanger les valeurs $T[i]$ et $T[j]$ pour $i \neq j$.</li>
 </ul>
-<p>Cela peut sembler réducteur de considérer des tableaux avec un nombre fixé de différences mais c'est souvent le cas lorsqu'on associe des clés à chaque valeur et que l'on trie par rapport à celles-ci. Par exemple une liste d'adresses triées par le numéro de la rue ou plus généralement les éléments d'une base de données selon le résultat d'une requête.</p>
+<p><span id="tri-clé"></span></p>
+<p>Cela peut sembler réducteur de considérer des tableaux avec un nombre fixé de valeurs différentes mais c'est souvent le cas lorsqu'on associe des clés à chaque valeur et que l'on trie par rapport à celles-ci. Par exemple une liste d'adresses triées par le numéro de la rue ou plus généralement les éléments d'une base de données selon le résultat d'une requête.</p>
 <p>En python, on peut utiliser l'attribut <code class="language-">key</code> de la <a href="https://docs.python.org/fr/3/library/stdtypes.html#list.sort">méthode <code class="language-">sort</code></a> :</p>
 <pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token operator">>></span><span class="token operator">></span> <span class="token keyword">import</span> random
 <span class="token operator">>></span><span class="token operator">></span> T <span class="token operator">=</span> <span class="token punctuation">[</span>random<span class="token punctuation">.</span>randrange<span class="token punctuation">(</span><span class="token number">100</span><span class="token punctuation">)</span> <span class="token keyword">for</span> _ <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token number">20</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
@@ -706,24 +707,14 @@ $$
 <span class="token operator">>></span><span class="token operator">></span> T<span class="token punctuation">.</span>sort<span class="token punctuation">(</span>key<span class="token operator">=</span><span class="token keyword">lambda</span> x<span class="token punctuation">:</span> x <span class="token operator">%</span> <span class="token number">3</span><span class="token punctuation">)</span>
 <span class="token operator">>></span><span class="token operator">></span> T
 <span class="token punctuation">[</span><span class="token number">45</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">99</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">60</span><span class="token punctuation">,</span> <span class="token number">48</span><span class="token punctuation">,</span> <span class="token number">79</span><span class="token punctuation">,</span> <span class="token number">94</span><span class="token punctuation">,</span> <span class="token number">88</span><span class="token punctuation">,</span> <span class="token number">94</span><span class="token punctuation">,</span> <span class="token number">67</span><span class="token punctuation">,</span> <span class="token number">31</span><span class="token punctuation">,</span> <span class="token number">31</span><span class="token punctuation">,</span> <span class="token number">32</span><span class="token punctuation">,</span> <span class="token number">83</span><span class="token punctuation">,</span> <span class="token number">59</span><span class="token punctuation">,</span> <span class="token number">83</span><span class="token punctuation">,</span> <span class="token number">20</span><span class="token punctuation">,</span> <span class="token number">14</span><span class="token punctuation">,</span> <span class="token number">47</span><span class="token punctuation">]</span></code></pre>
-<p>Le tableau est trié selon la clé <code class="language-">x % 3</code>, calculée par la <a href="/cours_informatique/cours/coder-et-d%C3%A9velopper/apprendre-programmation/concepts/fondements-programmation/%C3%A9crire-fonctions/#lambda">fonction lambda</a> <code class="language-">lambda x: x % 3</code>. Cette clé ne prend que 3 valeurs différentes : on obtient d'abord les multiples de 3, puis les nombres dont le reste vaut 1, puis ceux dont le reste vaut 2. Cerise sur le gâteau, les nombres de même clé restent dans leur ordre initial car le tri de python est stable :</p>
-<p><span id="tri-stable"></span></p>
-<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-</svg>
-<div class="pl-8 mb-2 mr-8"><strong>Définition</strong></div>
-<div class="pl-8 mr-8">
-<p>Un algorithme de tri est <strong><em>stable</em></strong> si deux éléments égaux (ou de même clé) du tableau en entrée sont dans le même ordre relatif dans le tableau en sortie : si $T[i] = T[j]$ avec $i &lt; j$, l'élément $T[i]$ sera placé avant l'élément $T[j]$ dans le tableau trié.</p>
-</div>
-</div>
+<p>Le tableau est trié selon la clé <code class="language-">x % 3</code>, calculée par la <a href="/cours_informatique/cours/coder-et-d%C3%A9velopper/apprendre-programmation/concepts/fondements-programmation/%C3%A9crire-fonctions/#lambda">fonction lambda</a> <code class="language-">lambda x: x % 3</code>. Cette clé ne prend que 3 valeurs différentes : on obtient d'abord les multiples de 3, puis les nombres dont le reste vaut 1, puis ceux dont le reste vaut 2.</p>
 <h3 id="deux-couleurs">Deux couleurs</h3>
 <p>Nous allons chercher plusieurs algorithmes permettant de trier optimalement (en nombre de lectures ou en nombre d'échanges) des tableaux $T$ prenant uniquement deux valeurs 0 et 1.</p>
 <h4 id="nombre-minimum-de-lectures">Nombre minimum de lectures</h4>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Montrez que tout algorithme devant trier un tableau $T$ de valeurs 0 et 1 devra faire au moins $T.\texttt{longueur}-1$ lectures.</p>
+<p>Montrez que tout algorithme devant trier un tableau $T$ de valeurs 0 et 1 devra faire au moins $T.\texttt{\small longueur}-1$ lectures.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -744,7 +735,7 @@ $$
 </summary>
 <div class="mx-8 pb-2">
 <p>Comme l'algorithme peut procéder à des échanges, on va noter $T$ le tableau tel qu'il est au début de l'algorithme et $T'$ son état à la fin, après échanges.</p>
-<p>Si l'algorithme fait au plus $T.\texttt{longueur}-2$ lectures pour le tableau $T$, il lit au plus $T.\texttt{longueur}-2$ éléments distincts : il existe donc $i \neq j$ tels que les éléments initialement en $T[i]$ et en $T[j]$ ne sont jamais lus, quelles que soient les cases où ils se trouvent au cours des différents échanges que fait l'algorithme. On peut alors considérer sans perte de généralité qu'à la fin de l'algorithme le contenu de $T[i]$ se trouve en $T[i^\star]$ et le contenu de $T[j]$ se trouve en $T[j^\star]$ avec $i^\star &lt; j^\star$.</p>
+<p>Si l'algorithme fait au plus $T.\texttt{\small longueur}-2$ lectures pour le tableau $T$, il lit au plus $T.\texttt{\small longueur}-2$ éléments distincts : il existe donc $i \neq j$ tels que les éléments initialement en $T[i]$ et en $T[j]$ ne sont jamais lus, quelles que soient les cases où ils se trouvent au cours des différents échanges que fait l'algorithme. On peut alors considérer sans perte de généralité qu'à la fin de l'algorithme le contenu de $T[i]$ se trouve en $T[i^\star]$ et le contenu de $T[j]$ se trouve en $T[j^\star]$ avec $i^\star &lt; j^\star$.</p>
 <p>Tout tableau $U$ tel que $U[k] = T[k]$ pour tout $k \neq i, j$ se comportera de la même manière que $T$ puisque chaque lecture donne la même valeur pour $U$ et pour $T$ (l'algorithme ne lit jamais les éléments initialement en $i$ et $j$). Il effectue donc les mêmes échanges, en particulier pour les valeurs initialement en $i$ et en $j$ : $U'[i^\star] = U[i]$ et $U'[j^\star] = U[j]$ quelles que soient les valeurs de $U[i]$ et de $U[j]$. C'est impossible car si $U[i] = 1$ et $U[j] = 0$ le tableau $U'$ ne sera pas trié à la fin.</p>
 </div>
 </details>     
@@ -776,7 +767,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Il suffit qu'à la fin de la boucle on ait <code class="language-">i₀ + 1 ≥ i₁</code>. Comme l'invariant impose <code class="language-">i₀ &lt; i₁</code>, cela revient à avoir <code class="language-">i₀ + 1 = i₁</code>. En effet à ce moment là :</p>
+<p>Il suffit qu'à la fin de la boucle on ait <code class="language-">i₀ + 1 ≥ i₁</code>. Comme l'invariant impose <code class="language-">i₀ &lt; i₁</code>, cela revient à avoir <code class="language-">i₀ + 1 = i₁</code>. En effet à ce moment-là :</p>
 <ul>
 <li><code class="language-">T[:i₀]</code> ne contient que des 0</li>
 <li><code class="language-">T[i₁:]</code> ne contient que des 1</li>
@@ -962,7 +953,7 @@ $$
             <span class="token variable parameter">j</span> <span class="token operator">←</span> <span class="token variable parameter">j</span> <span class="token operator">-</span> <span class="token number">1</span></code></pre>
 <p>On compte d'abord le nombre $m_0$ de 0 du tableau : il faut lire chaque case du tableau.</p>
 <p>On parcourt ensuite $T[:m_0]$ de gauche à droite. Chaque 1 rencontré est échangé avec le 0 de $T[m_0:]$ le plus à droite : l'indice $j$ part de la fin du tableau et saute les 1, qui sont déjà bien placés. Comme $T[:m_0]$ contient autant de 1 que $T[m_0:]$ contient de 0, on trouve toujours un 0 avec $j \geq m_0$. On fait donc exactement autant d'échanges qu'il y a de 1 dans $T[:m_0]$, c'est minimal.</p>
-<p>Cette deuxième phase relit $m_0$ cases dans $T[:m_0]$, plus au plus $T.\texttt{longueur} - m_0$ cases dans $T[m_0:]$. Au total, l'algorithme fait au pire $2 \cdot T.\texttt{longueur}$ lectures.</p>
+<p>Cette deuxième phase relit $m_0$ cases dans $T[:m_0]$, plus au plus $T.\texttt{\small longueur} - m_0$ cases dans $T[m_0:]$. Au total, l'algorithme fait au pire $2 \cdot T.\texttt{\small longueur}$ lectures.</p>
 </div>
 </details>     
 </div>
@@ -1209,8 +1200,8 @@ $$
 </div>
 <p>Cependant cet algorithme hérite des échanges inutiles des deux algorithmes qu'il généralise :</p>
 <ul>
-<li>comme <a href="#algorithme-invariant-2">l'algorithme respectant l'invariant (2)</a>, il envoie les 2 à la fin du tableau sans savoir ce qui s'y trouve : pour un tableau ne contenant que des 2, il fait $T.\texttt{longueur} - 1$ échanges (inutiles),</li>
-<li>comme <a href="#partitionnement-lomuto">l'algorithme respectant l'invariant (3)</a>, il déplace l'intervalle des 1 à chaque 0 lu : pour le tableau <code class="language-">[1, 0, 0, …, 0]</code>, qui ne nécessite qu'un seul échange (le 1 avec le dernier 0), chaque 0 lu est échangé avec le 1, qui avance d'une case à chaque fois, et il fait aussi $T.\texttt{longueur} - 1$ échanges.</li>
+<li>comme <a href="#algorithme-invariant-2">l'algorithme respectant l'invariant (2)</a>, il envoie les 2 à la fin du tableau sans savoir ce qui s'y trouve : pour un tableau ne contenant que des 2, il fait $T.\texttt{\small longueur} - 1$ échanges (inutiles),</li>
+<li>comme <a href="#partitionnement-lomuto">l'algorithme respectant l'invariant (3)</a>, il déplace l'intervalle des 1 à chaque 0 lu : pour le tableau <code class="language-">[1, 0, 0, …, 0]</code>, qui ne nécessite qu'un seul échange (le 1 avec le dernier 0), chaque 0 lu est échangé avec le 1, qui avance d'une case à chaque fois, et il fait aussi $T.\texttt{\small longueur} - 1$ échanges.</li>
 </ul>
 <h4 id="nombre-minimum-d-echanges-1">Nombre minimum d'échanges</h4>
 <p>Comme pour deux couleurs, on découpe le tableau trié en zones : $Z_0 \coloneqq T[:m_0]$ est la zone des 0, $Z_1 \coloneqq T[m_0:m_0 + m_1]$ celle des 1 et $Z_2 \coloneqq T[m_0 + m_1:]$ celle des 2. On note $c_{ab}$ le nombre d'éléments de valeur $b$ dans la zone $Z_a$ et on note :</p>
@@ -1338,11 +1329,11 @@ $$
 </div>
 </details>     
 </div>
-<p>On peut maintenant généraliser l'algorithme naif pour obtenir un algorithme optimal en nombre d'échanges :</p>
+<p>On peut maintenant généraliser l'algorithme naïf pour obtenir un algorithme optimal en nombre d'échanges :</p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Généralisez <a href="#algorithme-01-opti-naif">l'algorithme naif à 2 couleurs</a> pour obtenir un algorithme optimal en nombre d'échanges pour 3 couleurs.</p>
+<p>Généralisez <a href="#algorithme-01-opti-naif">l'algorithme naïf à 2 couleurs</a> pour obtenir un algorithme optimal en nombre d'échanges pour 3 couleurs.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -1413,7 +1404,7 @@ $$
 </div>
 </details>     
 </div>
-<p>Cet algorithme est optimal en nombre d'échanges, mais il le paye cher en lectures : il faut vérifier que chaque échange est pertinent avant de le faire, ce qui l'amène à relire plusieurs fois les zones. On voit facilement qu'il fait au plus $5 \cdot T.\texttt{longueur}$ lectures : $T.\texttt{longueur}$ pour le comptage, puis chaque phase parcourt chaque zone au plus deux fois. L'algorithme de Dijkstra fait lui exactement $T.\texttt{longueur}$ lectures et au plus $T.\texttt{longueur} - 1$ échanges : en économisant au mieux $T.\texttt{longueur} - 1$ échanges, on a payé jusqu'à $4 \cdot T.\texttt{longueur}$ lectures supplémentaires. Comme un échange coûte en pratique de l'ordre de deux lectures et deux écritures, le gain est au mieux nul et on préférera l'algorithme de Dijkstra, plus simple.</p>
+<p>Cet algorithme est optimal en nombre d'échanges, mais il le paye cher en lectures : il faut vérifier que chaque échange est pertinent avant de le faire, ce qui l'amène à relire plusieurs fois les zones. On voit facilement qu'il fait au plus $5 \cdot T.\texttt{\small longueur}$ lectures : $T.\texttt{\small longueur}$ pour le comptage, puis chaque phase parcourt chaque zone au plus deux fois. L'algorithme de Dijkstra fait lui exactement $T.\texttt{\small longueur}$ lectures et au plus $T.\texttt{\small longueur} - 1$ échanges : en économisant au mieux $T.\texttt{\small longueur} - 1$ échanges, on a payé jusqu'à $4 \cdot T.\texttt{\small longueur}$ lectures supplémentaires. Comme un échange coûte en pratique de l'ordre de deux lectures et deux écritures, le gain est au mieux nul et on préférera l'algorithme de Dijkstra, plus simple.</p>
 <p>La situation est différente de celle à deux couleurs, où le partitionnement de Hoare n'ajoutait qu'une seule lecture pour devenir optimal en échanges. Retenez cette leçon, elle est fondamentale :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">

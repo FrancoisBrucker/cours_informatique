@@ -226,7 +226,7 @@
 <span class="highlight-line">    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">[</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">        <span class="token keyword">si</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">≤</span> min<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">            <span class="token keyword">rendre</span> <span class="token variable parameter">i</span></span></code></pre>
-<p>Sa complexité dans le cas le pire a lieu pour les tableaux dont le premier et seul col se trouve à l'avant-dernier indice (comme pour la liste $[5, 4, 3, 2, 1, 2]$ par exemple), forçant l'algorithme à :</p>
+<p>Sa complexité dans le cas le pire a lieu pour les tableaux dont le premier et seul col se trouve à l'avant-dernier indice (comme pour le tableau $[5, 4, 3, 2, 1, 2]$ par exemple), forçant l'algorithme à :</p>
 <ul>
 <li>faire échouer le 1er test de la ligne 2 en $\mathcal{O}(1)$ opérations</li>
 <li>faire échouer le 2e test de la ligne 5 en $\mathcal{O}(1)$ opérations</li>
@@ -452,7 +452,7 @@ $$
 </div>
 </details>     
 </div>
-<p>Notez que l'algorithme <code class="language-">sous_mot(m: str, n: str) → bool</code> ne plantera jamais grâce à l'utilisation de l'instruction <code class="language-">(j &lt; n.longueur) ET ...</code> ligne 6. En effet, si ce test est faux (donc $j \geq n.\text{\small longueur}$) le pseudo-code n'évaluera jamais la partie droite de l'instruction <code class="language-">ET</code> et l'expression vaudra directement <code class="language-">Faux</code> (une instruction <code class="language-">ET</code> n'est vraie que si sa partie gauche et sa partie droite le sont). De là on garantit que les lectures <code class="language-">m[i + j]</code> et <code class="language-">n[j]</code> seront correctes puisque $m.\text{\small longueur} \geq n.\text{\small longueur}$, $0 \leq j &lt; n.\text{\small longueur}$ et $0 \leq i \leq m.\text{\small longueur} - n.\text{\small longueur}$.</p>
+<p>Notez que l'algorithme <code class="language-">sous_mot(m: str, n: str) → bool</code> ne plantera jamais grâce à l'utilisation de l'instruction <code class="language-">(j &lt; n.longueur) ET ...</code> ligne 6. En effet, si ce test est faux (donc $j \geq n.\texttt{\small longueur}$) le pseudo-code n'évaluera jamais la partie droite de l'instruction <code class="language-">ET</code> et l'expression vaudra directement <code class="language-">Faux</code> (une instruction <code class="language-">ET</code> n'est vraie que si sa partie gauche et sa partie droite le sont). De là on garantit que les lectures <code class="language-">m[i + j]</code> et <code class="language-">n[j]</code> seront correctes puisque $m.\texttt{\small longueur} \geq n.\texttt{\small longueur}$, $0 \leq j &lt; n.\texttt{\small longueur}$ et $0 \leq i \leq m.\texttt{\small longueur} - n.\texttt{\small longueur}$.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
@@ -489,8 +489,8 @@ $$
 <p>Pour démontrer la finitude, il suffit de démontrer que la boucle <code class="language-">tant que</code> se termine puisque la boucle <code class="language-">pour chaque</code> est forcément finie. Ceci est clair car <code class="language-">j</code> est un entier qui vaut toujours 0 au début de la boucle, qui croît strictement à chaque itération et qui ne peut dépasser <code class="language-">n.longueur</code>.</p>
 <p>Il est clair que la boucle <code class="language-">tant que</code> vérifie l'invariant de boucle <em>à la fin de chaque boucle $m[i +k] = n[k]$ pour tout $0 \leq k &lt; j$</em>. Comme on n'est sorti de la boucle que si :</p>
 <ul>
-<li>soit $j &lt; n.\text{\small longueur}$ et $m[i + j] \neq n[j]$. Donc $m[i:i+j+1] \neq n[:j+1]$</li>
-<li>soit $j = n.\text{\small longueur}$. Donc $m[i:i+j] = n$</li>
+<li>soit $j &lt; n.\texttt{\small longueur}$ et $m[i + j] \neq n[j]$. Donc $m[i:i+j+1] \neq n[:j+1]$</li>
+<li>soit $j = n.\texttt{\small longueur}$. Donc $m[i:i+j] = n$</li>
 </ul>
 <p>Comme $i$ parcourt tous les débuts possibles de $n$ dans $m$ on en conclut que l'algorithme répond <code class="language-">Vrai</code> si et seulement si $n$ est un sous-mot de $m$.</p>
 </div>
@@ -523,13 +523,13 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Si $n.\text{\small longueur} &gt; m.\text{\small longueur}$, l'algorithme s'arrête en $\mathcal{O}(1)$ opérations. On suppose donc dans la suite que $n.\text{\small longueur} \leq m.\text{\small longueur}$. Il y a alors deux façons de sortir de l'algorithme :</p>
+<p>Si $n.\texttt{\small longueur} &gt; m.\texttt{\small longueur}$, l'algorithme s'arrête en $\mathcal{O}(1)$ opérations. On suppose donc dans la suite que $n.\texttt{\small longueur} \leq m.\texttt{\small longueur}$. Il y a alors deux façons de sortir de l'algorithme :</p>
 <ul>
-<li>en répondant <code class="language-">Vrai</code> : il faut que <code class="language-">j == n.longueur</code>. Comme <code class="language-">j</code> part de 0 et est incrémenté de 1, il faut au moins $n.\text{\small longueur}$ itérations de la boucle <code class="language-">tant que</code>. Ce minimum est atteint pour les entrées telles que $m$ débute par $n$ : la complexité minimale dans ce cas est en $\mathcal{O}(n.\text{\small longueur})$.</li>
-<li>en répondant <code class="language-">Faux</code> : il faut avoir effectué toutes les $m.\text{\small longueur} - n.\text{\small longueur} + 1$ itérations de la boucle <code class="language-">pour chaque</code>. Ce minimum est atteint si la boucle <code class="language-">tant que</code> n'est jamais exécutée, c'est-à-dire si $m[i] \neq n[0]$ pour tout $0 \leq i \leq m.\text{\small longueur} - n.\text{\small longueur}$ : la complexité minimale dans ce cas est en $\mathcal{O}(m.\text{\small longueur} - n.\text{\small longueur} + 1)$.</li>
+<li>en répondant <code class="language-">Vrai</code> : il faut que <code class="language-">j == n.longueur</code>. Comme <code class="language-">j</code> part de 0 et est incrémenté de 1, il faut au moins $n.\texttt{\small longueur}$ itérations de la boucle <code class="language-">tant que</code>. Ce minimum est atteint pour les entrées telles que $m$ débute par $n$ : la complexité minimale dans ce cas est en $\mathcal{O}(n.\texttt{\small longueur})$.</li>
+<li>en répondant <code class="language-">Faux</code> : il faut avoir effectué toutes les $m.\texttt{\small longueur} - n.\texttt{\small longueur} + 1$ itérations de la boucle <code class="language-">pour chaque</code>. Ce minimum est atteint si la boucle <code class="language-">tant que</code> n'est jamais exécutée, c'est-à-dire si $m[i] \neq n[0]$ pour tout $0 \leq i \leq m.\texttt{\small longueur} - n.\texttt{\small longueur}$ : la complexité minimale dans ce cas est en $\mathcal{O}(m.\texttt{\small longueur} - n.\texttt{\small longueur} + 1)$.</li>
 </ul>
-<p>La complexité minimale de l'algorithme est donc en $\mathcal{O}(\min(n.\text{\small longueur}, m.\text{\small longueur} - n.\text{\small longueur} + 1))$. Elle peut valoir $\mathcal{O}(1)$, par exemple si $m$ et $n$ ont la même longueur et des premières lettres différentes.</p>
-<p>La complexité maximale est atteinte si on fait de l'ordre de $n.\text{\small longueur}$ itérations pour chaque $i$ et vaut $\mathcal{O}(m.\text{\small longueur} \cdot n.\text{\small longueur})$. La complexité maximale est atteinte par exemple pour des mots $m$ valant tout le temps le même caractère, disons <code>0</code> et des mots $n$ constitués eux aussi de <code>0</code> sauf le dernier de leurs caractères qui vaut <code>1</code>.</p>
+<p>La complexité minimale de l'algorithme est donc en $\mathcal{O}(\min(n.\texttt{\small longueur}, m.\texttt{\small longueur} - n.\texttt{\small longueur} + 1))$. Elle peut valoir $\mathcal{O}(1)$, par exemple si $m$ et $n$ ont la même longueur et des premières lettres différentes.</p>
+<p>La complexité maximale est atteinte si on fait de l'ordre de $n.\texttt{\small longueur}$ itérations pour chaque $i$ et vaut $\mathcal{O}(m.\texttt{\small longueur} \cdot n.\texttt{\small longueur})$. La complexité maximale est atteinte par exemple pour des mots $m$ valant tout le temps le même caractère, disons <code>0</code> et des mots $n$ constitués eux aussi de <code>0</code> sauf le dernier de leurs caractères qui vaut <code>1</code>.</p>
 </div>
 </details>     
 </div>
@@ -541,7 +541,7 @@ $$
 <div>
 $$
 \begin{array}{c}
-\mathcal{O}(m.\text{\small longueur} \cdot (\sum\limits_{j=0}^{n.\text{\small longueur}}p^j))
+\mathcal{O}(m.\texttt{\small longueur} \cdot (\sum\limits_{j=0}^{n.\texttt{\small longueur}}p^j))
 \end{array}
 $$
 </div>
@@ -573,16 +573,16 @@ $$
 </summary>
 <div class="mx-8 pb-2">
 <p>Pour calculer la complexité en moyenne de l'algorithme il faut estimer le nombre moyen d'itérations de la boucle <code class="language-">tant que</code> pour un $i$ donné. Notre modèle étant uniforme cela ne dépendra pas de $i$ puisque $P(m[i+j] = n[j]) = p$ quels que soient $i$ et $j$. On en conclut que la probabilité que la boucle <code class="language-">tant que</code> soit exécutée au moins $j$ fois vaut : $p^j$.</p>
-<p>De là, si $X$ est la variable aléatoire qui rend le nombre d'itérations de la boucle <code class="language-">tant que</code> pour un $i$ donné (on a $X \leq n.\text{\small longueur}$), on a :</p>
+<p>De là, si $X$ est la variable aléatoire qui rend le nombre d'itérations de la boucle <code class="language-">tant que</code> pour un $i$ donné (on a $X \leq n.\texttt{\small longueur}$), on a :</p>
 <div>
 $$
 \begin{array}{lcl}
-\mathbb{E}[X] &=& \sum\limits_{j=1}^{n.\text{\small longueur}}P(X \geq j)\\
-&=& \sum\limits_{j=1}^{n.\text{\small longueur}} p^j
+\mathbb{E}[X] &=& \sum\limits_{j=1}^{n.\texttt{\small longueur}}P(X \geq j)\\
+&=& \sum\limits_{j=1}^{n.\texttt{\small longueur}} p^j
 \end{array}
 $$
 </div>
-<p>Le coût d'une itération de la boucle <code class="language-">pour chaque</code> est en $\mathcal{O}(1 + X)$, donc en moyenne en $\mathcal{O}(1 + \sum_{j=1}^{n.\text{\small longueur}} p^j) = \mathcal{O}(\sum_{j=0}^{n.\text{\small longueur}} p^j)$. Comme il y a au plus $m.\text{\small longueur} - n.\text{\small longueur} + 1 \leq m.\text{\small longueur}$ itérations de la boucle <code class="language-">pour chaque</code>, on arrive bien à la quantité demandée.</p>
+<p>Le coût d'une itération de la boucle <code class="language-">pour chaque</code> est en $\mathcal{O}(1 + X)$, donc en moyenne en $\mathcal{O}(1 + \sum_{j=1}^{n.\texttt{\small longueur}} p^j) = \mathcal{O}(\sum_{j=0}^{n.\texttt{\small longueur}} p^j)$. Comme il y a au plus $m.\texttt{\small longueur} - n.\texttt{\small longueur} + 1 \leq m.\texttt{\small longueur}$ itérations de la boucle <code class="language-">pour chaque</code>, on arrive bien à la quantité demandée.</p>
 </div>
 </details>     
 </div>
@@ -649,7 +649,7 @@ $$
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Montrez que la complexité en moyenne de l'algorithme <code class="language-">sous_mot(m: str, n: str) → bool</code> vaut : $\mathcal{O}(m.\text{\small longueur})$</p>
+<p>Montrez que la complexité en moyenne de l'algorithme <code class="language-">sous_mot(m: str, n: str) → bool</code> vaut : $\mathcal{O}(m.\texttt{\small longueur})$</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -669,15 +669,15 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>La somme $\sum_{j=0}^{n.\text{\small longueur}}p^j$ de l'équation est bornée par $\frac{1}{1-p}$ (on a $p &lt; 1$ dès que l'alphabet contient au moins deux lettres) qui est une constante dépendant uniquement de l'alphabet et pas des entrées : on peut donc la sortir du $\mathcal{O}$.</p>
+<p>La somme $\sum_{j=0}^{n.\texttt{\small longueur}}p^j$ de l'équation est bornée par $\frac{1}{1-p}$ (on a $p &lt; 1$ dès que l'alphabet contient au moins deux lettres) qui est une constante dépendant uniquement de l'alphabet et pas des entrées : on peut donc la sortir du $\mathcal{O}$.</p>
 </div>
 </details>     
 </div>
 <p>Ce résultat est remarquable puisque :</p>
 <ul>
-<li>la complexité minimale vaut $\mathcal{O}(\min(n.\text{\small longueur}, m.\text{\small longueur} - n.\text{\small longueur} + 1))$</li>
-<li>la complexité moyenne vaut $\mathcal{O}(m.\text{\small longueur})$</li>
-<li>la complexité maximale vaut $\mathcal{O}(m.\text{\small longueur} \cdot n.\text{\small longueur})$</li>
+<li>la complexité minimale vaut $\mathcal{O}(\min(n.\texttt{\small longueur}, m.\texttt{\small longueur} - n.\texttt{\small longueur} + 1))$</li>
+<li>la complexité moyenne vaut $\mathcal{O}(m.\texttt{\small longueur})$</li>
+<li>la complexité maximale vaut $\mathcal{O}(m.\texttt{\small longueur} \cdot n.\texttt{\small longueur})$</li>
 </ul>
 <p>La complexité maximale est donc très éloignée de la complexité en moyenne !</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
@@ -781,10 +781,10 @@ $$
 <p>Montrez que pour un tableau $T$ et un entier $k$, s'il y a une récursion on a :</p>
 <div>
 $$
-X^n_k(T) = \Theta(T.\text{\small longueur}) + X^{n'}_{k'}(T')
+X^n_k(T) = \Theta(T.\texttt{\small longueur}) + X^{n'}_{k'}(T')
 $$
 </div>
-<p>Avec $T'$ un tableau tel que $n' = T'.\text{\small longueur} &lt; T.\text{\small longueur} = n$ et $k' \leq k$.</p>
+<p>Avec $T'$ un tableau tel que $n' = T'.\texttt{\small longueur} &lt; T.\texttt{\small longueur} = n$ et $k' \leq k$.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -804,7 +804,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>La boucle affectant la variable <code class="language-">inf</code> ainsi que la création du tableau <code class="language-">T'</code> est en $\Theta(T.\text{\small longueur})$ quels que soient <code class="language-">T</code> et <code class="language-">k</code>.</p>
+<p>La boucle affectant la variable <code class="language-">inf</code> ainsi que la création du tableau <code class="language-">T'</code> est en $\Theta(T.\texttt{\small longueur})$ quels que soient <code class="language-">T</code> et <code class="language-">k</code>.</p>
 <p>Puis on effectue une récursion sur :</p>
 <ul>
 <li>un tableau de longueur strictement plus petite que celle de $T$ puisque $T[0]$ n'y est pas</li>
@@ -814,7 +814,7 @@ $$
 </details>     
 </div>
 <p><span id="k-select-somme-longueurs"></span></p>
-<p>Cette équation montre que le nombre d'opérations effectués pour un tableau $T$ donné sera proportionnelle à la somme des longueurs des différents tableaux appelés récursivement. Ceci va nous permettre de calculer les complexités minimale et maximale de l'algorithme en estimant ces différentes longueurs :</p>
+<p>Cette équation montre que le nombre d'opérations effectuées pour un tableau $T$ donné sera proportionnel à la somme des longueurs des différents tableaux appelés récursivement. Ceci va nous permettre de calculer les complexités minimale et maximale de l'algorithme en estimant ces différentes longueurs :</p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">

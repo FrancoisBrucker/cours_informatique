@@ -212,7 +212,7 @@
 <li>à la fin de la première itération $i = n - 1$ et $r = n = (i+1)$ : notre invariant est vérifié.</li>
 <li>on suppose la propriété vraie à la fin de la $k$ème itération. À la fin de l'itération suivante on a :
 <ul>
-<li>$r' = r \cdot i$ (le $r$ de la fin de la $k+1$ème boucle est égal à celui de la fin de la $k$ème boucle fois le $i$ de la fin de $k$ème boucle)</li>
+<li>$r' = r \cdot i$ (le $r$ de la fin de la $k+1$ème boucle est égal à celui de la fin de la $k$ème boucle fois le $i$ de la fin de la $k$ème boucle)</li>
 <li>$i' = i - 1$ (le $i$ de la fin de la $k+1$ème boucle est le $i$ de la fin de la $k$ème boucle moins 1)</li>
 <li>$r = (i+1) \cdot \dots \cdot n$ (c'est notre invariant, vrai à la fin de l'itération $k$ par hypothèse)</li>
 </ul>
@@ -383,7 +383,7 @@
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>L'invariant étant juste tout le temps, il l'est en particulier à l'issue de la dernière boucle. À ce moment-là on a <code class="language-">a = r + qb</code> avec <code class="language-">r &lt; b</code> ce qui est bien ce qu'il fallait démontrer.</p>
+<p>L'invariant étant juste tout le temps, il l'est en particulier à l'issue de la dernière boucle. À ce moment-là on a <code class="language-">a = r + qb</code> avec <code class="language-">r &lt; b</code> (et <code class="language-">r ≥ 0</code> puisqu'on ne soustrait <code class="language-">b</code> à <code class="language-">r</code> que si <code class="language-">r ≥ b</code>) ce qui est bien ce qu'il fallait démontrer.</p>
 </div>
 </details>     
 </div>
@@ -431,7 +431,7 @@
 </details>     
 </div>
 <h3 id="recursif">Récursif</h3>
-<p>On a déjà vu <a href="../probl%C3%A8me-preuve/#algorithme-max-tableau-iter">une version itérative de cet algorithme</a>, voyons (ou plutôt voyez) comment en faire une version récursive :</p>
+<p>On a déjà vu <a href="../probl%C3%A8me-preuve/#algorithme-max-tableau-iter">une version itérative de l'algorithme de recherche du maximum d'un tableau</a>, voyons (ou plutôt voyez) comment en faire une version récursive :</p>
 <p><span id="algorithme-max-tableau-rec"></span></p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -474,7 +474,7 @@
 <ol>
 <li>initialisation : pour <code class="language-">n = 0</code>, le résultat est clair.</li>
 <li>hypothèse de récurrence : on suppose que l'algorithme fonctionne pour <code class="language-">n - 1</code></li>
-<li>preuve pour <code class="language-">n</code>. Si l'algorithme fonctionne pour <code class="language-">n - 1</code>, <code class="language-">x</code> contient l'indice max des indices allant de 0 à <code class="language-">n - 1</code> et on rend <code class="language-">x</code> si <code class="language-">T[x] &gt; T[n]</code> et <code class="language-">n</code> sinon : on rend bien l'indice de la valeur maximale du tableau.</li>
+<li>preuve pour <code class="language-">n</code>. Si l'algorithme fonctionne pour <code class="language-">n - 1</code>, <code class="language-">x</code> contient l'indice du maximum des éléments d'indices allant de 0 à <code class="language-">n - 1</code> et on rend <code class="language-">x</code> si <code class="language-">T[x] &gt; T[n]</code> et <code class="language-">n</code> sinon : on rend bien l'indice de la valeur maximale du tableau.</li>
 </ol>
 </div>
 </details>     
@@ -575,12 +575,12 @@
 <p>La finitude est claire puisqu'il n'y a que deux boucles de type <code class="language-">pour chaque</code>.</p>
 <p>On a deux boucles, il faut donc a priori 2 invariants, un pour chaque boucle. Ici il est clair que l'on va remplir tous les éléments des tableaux <code class="language-">début</code> et <code class="language-">fin</code> dans <code class="language-">T</code>. L'invariant peut être :</p>
 <blockquote>
-<p><strong>Invariant de boucle :</strong> si $i_0$ est la valeur de $i$ à la ligne 5 (resp. 9) alors à chaque fin d'itération on a $T[i_0 + 1 + k] == \mbox{début}[k]$ (resp. <code class="language-">fin</code>) pour tout $0\leq k \leq j$.</p>
+<p><strong>Invariant de boucle :</strong> si $i_0$ est la valeur de $i$ à la ligne 5 (resp. 9) alors à chaque fin d'itération on a $T[i_0 + 1 + k] = \texttt{début}[k]$ (resp. <code class="language-">fin</code>) pour tout $0\leq k \leq j$.</p>
 </blockquote>
 <p>Démontrons l'invariant rigoureusement pour la première boucle.</p>
 <p>À la fin de la première itération, on a bien :</p>
 <ul>
-<li>$T[i_0 + 1] == \mbox{début}[0]$</li>
+<li>$T[i_0 + 1] = \texttt{début}[0]$</li>
 <li>$j = 0$</li>
 <li>$i = i_0 + 1 + j$</li>
 </ul>
@@ -589,8 +589,8 @@
 <li>$j' = j + 1$</li>
 <li>$i' = i + 1 = i_0 + 1 + j'$</li>
 </ul>
-<p>L'hypothèse de l'invariant de boucle stipule que $T[i_0 + 1 + k] == \mbox{début}[k]$ pour tout $0\leq k \leq j = j'-1$ et comme la boucle a effectué l'affectation : <code class="language-">T[i'] ← début[j']</code>, l'invariant continue d'être vérifié. Ce qui conclut la preuve.</p>
-<p>Il faut juste faire très attention à l'endroit où l'on commence dans <code class="language-">T</code>. Ici c'est Ok car avant la première boucle <code class="language-">i = -1</code> et <code class="language-">i = début.longueur - 1</code> au début de la seconde boucle. Les éléments de <code class="language-">début</code> et <code class="language-">fin</code> ne vont pas se chevaucher dans <code class="language-">T</code> et se suivre sans interruption.</p>
+<p>L'hypothèse de l'invariant de boucle stipule que $T[i_0 + 1 + k] = \texttt{début}[k]$ pour tout $0\leq k \leq j = j'-1$ et comme la boucle a effectué l'affectation : <code class="language-">T[i'] ← début[j']</code>, l'invariant continue d'être vérifié. Ce qui conclut la preuve.</p>
+<p>Il faut juste faire très attention à l'endroit où l'on commence dans <code class="language-">T</code>. Ici c'est OK car avant la première boucle <code class="language-">i = -1</code> et <code class="language-">i = début.longueur - 1</code> au début de la seconde boucle. Les éléments de <code class="language-">début</code> et <code class="language-">fin</code> ne vont pas se chevaucher dans <code class="language-">T</code> et se suivre sans interruption.</p>
 </div>
 </details>     
 </div>
@@ -660,7 +660,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Il faut vérifier que pour tout $0\leq i &lt; T1.\text{\small longueur}$ il existe $0\leq i' &lt; T2.\text{\small longueur}$ tel que $T1[i] = T2[i']$.</p>
+<p>Il faut vérifier que pour tout $0\leq i &lt; T1.\texttt{\small longueur}$ il existe $0\leq i' &lt; T2.\texttt{\small longueur}$ tel que $T1[i] = T2[i']$.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -794,7 +794,7 @@
 <p>La finitude du programme est claire puisque l'on n'a que des boucles de type <code class="language-">pour chaque</code>.</p>
 <p>On commence par créer un tableau permettant exactement de stocker tous les éléments de <code class="language-">T</code> différents de <code class="language-">v</code>. Ce que fera la boucle. On peut prouver celle-ci par l'invariant :</p>
 <blockquote>
-<p><strong>Invariant de boucle :</strong> à la fin de chaque itération, <code class="language-">T2</code> contient la restriction des <code class="language-">i + 1</code> premiers éléments de <code>T</code> différents de <code class="language-">v</code>.</p>
+<p><strong>Invariant de boucle :</strong> à la fin de chaque itération, <code class="language-">T2[:j]</code> contient, dans l'ordre, les éléments de <code class="language-">T[:i + 1]</code> différents de <code class="language-">v</code>.</p>
 </blockquote>
 <p>La preuve de l'invariant est évidente et permet de prouver l'algorithme en se plaçant à la fin de la dernière itération.</p>
 </div>
@@ -859,7 +859,7 @@
 <div class="pl-8 mr-8">
 <p>Donnez et prouvez <strong>un algorithme récursif</strong> de signature :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode">retournement_indice<span class="token punctuation">(</span><span class="token variable parameter">t</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token variable parameter">i</span><span class="token punctuation">:</span> <span class="token builtin">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> ∅</code></pre>
-<p>Qui <strong>modifie le tableau</strong> passé en entrée (il ne rend rien !) de telle sorte que les éléments $t[j]$ et $t[t.\mbox{longueur} - 1 - j]$ soient échangés pour tous $j$ tels que $i \leq j &lt; t.\mbox{longueur} - 1 - j$</p>
+<p>Qui <strong>modifie le tableau</strong> passé en entrée (il ne rend rien !) de telle sorte que les éléments $t[j]$ et $t[t.\texttt{\small longueur} - 1 - j]$ soient échangés pour tous $j$ tels que $i \leq j &lt; t.\texttt{\small longueur} - 1 - j$</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -892,7 +892,7 @@
 <li>il n'y a qu'un appel récursif</li>
 <li>chaque appel se rapproche strictement de la condition d'arrêt</li>
 </ol>
-<p>La correction vient du fait que l'on échange bien des valeurs symétriques du tableau par rapport à l'indice du milieu du tableau qui est ici la partie entière de $(T.\mbox{longueur} - 1)/ 2$.</p>
+<p>La correction vient du fait que l'on échange bien des valeurs symétriques du tableau par rapport à l'indice du milieu du tableau qui est ici la partie entière de $(T.\texttt{\small longueur} - 1)/ 2$.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
@@ -1026,7 +1026,7 @@
 <p>Qui vérifie si :</p>
 <ul>
 <li><code class="language-">s</code> est un palindrome si $i=0$,</li>
-<li><code class="language-">s[i:-i]</code> est un palindrome pour tout $1 \leq i \leq s.\text{longueur}-1$</li>
+<li><code class="language-">s[i:-i]</code> est un palindrome pour tout $1 \leq i \leq s.\texttt{\small longueur}-1$</li>
 </ul>
 </div>
 </div>
@@ -1035,7 +1035,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>On considérera qu'une chaîne de longueur 0 ou 1 (ce qui est le cas si $s.\text{longueur} - 1 - i ≤ i$) est un palindrome.</p>
+<p>On considérera qu'une chaîne de longueur 0 ou 1 (ce qui est le cas si $s.\texttt{\small longueur} - 1 - i \leq i$) est un palindrome.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -1062,8 +1062,8 @@
 <span class="highlight-line">        <span class="token keyword">rendre</span> <span class="token boolean">Faux</span></span>
 <span class="highlight-line">    </span>
 <span class="highlight-line">    <span class="token keyword">rendre</span> palindrome_rec<span class="token punctuation">(</span><span class="token variable parameter">s</span><span class="token punctuation">,</span> <span class="token variable parameter">i</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span></span></code></pre>
-<p>Il faut montrer que l'algorithme rend Vrai si $s[j] = s[s.\mbox{longueur} - 1 - j]$ pour tous $i \leq j &lt; s.\mbox{longueur} - 1 - i$</p>
-<p>La première condition est la condition d'arrêt de la récursion puisque dans ce cas-là $i$ a dépassé la moitié du tableau.</p>
+<p>Il faut montrer que l'algorithme rend Vrai si $s[j] = s[s.\texttt{\small longueur} - 1 - j]$ pour tous $i \leq j &lt; s.\texttt{\small longueur} - 1 - i$</p>
+<p>La première condition est la condition d'arrêt de la récursion puisque dans ce cas-là $i$ a dépassé la moitié de la chaîne.</p>
 <p>Puis on utilise l'équation de récurrence :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode">palindrome<span class="token punctuation">(</span>s<span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token punctuation">(</span>s<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">==</span> s<span class="token punctuation">[</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span> <span class="token keyword">ET</span> palindrome<span class="token punctuation">(</span>s<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">:</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span></code></pre>
 </div>
@@ -1286,6 +1286,7 @@ $$
                <span class="token parameter variable">r</span> <span class="token punctuation">:</span> <span class="token type class-name">int</span>
               <span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
     <span class="token keyword">rendre</span> u_n_term<span class="token punctuation">(</span><span class="token variable parameter">n</span><span class="token punctuation">,</span> <span class="token variable parameter">u0</span><span class="token punctuation">,</span> <span class="token variable parameter">r</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">)</span></code></pre>
+<p>La récursion est terminale et finit puisque $n$ décroît strictement jusqu'à 0. Une récurrence sur $n$ montre que <code class="language-">u_n_term(n, u0, r, acc)</code> rend $u_0 + acc + n \cdot r$ <strong>pour tout</strong> <code class="language-">acc</code>, donc que <code class="language-">u_n(n, u0, r)</code> rend $u_0 + n \cdot r = u_n$.</p>
 </div>
 </details>     
 </div>
@@ -1513,8 +1514,8 @@ $$
 <div>
 $$
 \begin{array}{lclr}
-M(n) & = & M^{2}(n + 11)&\\
-     & = & M(M(n + 11))&\\
+M(n) & = & M(M(n + 11))&\\
+     & = & M^{2}(n + 11)&\\
      & = & M(M^{2}(n + 22))&\\
      & = & M^{3}(n + 22)&\\
      & = & \dots&\\

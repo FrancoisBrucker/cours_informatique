@@ -271,7 +271,7 @@ $$
 </ul>
 <p>L'ensemble $\mathcal{E}_n$ de tous les tableaux de longueur $n$ peut alors se segmenter en $n+1$ classes :</p>
 <ul>
-<li>les ensembles $\mathcal{E}^i_n$, pour $0 \leq i &lt; n$, qui regroupent les tableaux contenant <code class="language-">x</code> en position $i$</li>
+<li>les ensembles $\mathcal{E}^i_n$, pour $0 \leq i &lt; n$, qui regroupent les tableaux dont la première occurrence de <code class="language-">x</code> est en position $i$</li>
 <li>l'ensemble $\mathcal{E}^n_n$, qui regroupe tous les tableaux ne contenant pas <code class="language-">x</code></li>
 </ul>
 <p>La complexité en moyenne s'écrit alors :</p>
@@ -299,7 +299,7 @@ C
 \end{array}
 $$
 </div>
-<p>Pour pouvoir calculer $C$ effectivement, il faut connaître les $p_i$. Comme on n'a pas de modèle a priori, on va considérer que chaque tableau de taille $n$ a la même probabilité d'être choisi et donc que la position de <code class="language-">x</code> dans le tableau est équiprobable : $p_i = \frac{1}{n + 1}$ pour tout $0 \leq i \leq n$. On a alors :</p>
+<p>Pour pouvoir calculer $C$ effectivement, il faut connaître les $p_i$. Comme on n'a pas de modèle a priori, on va considérer que chacune de ces $n+1$ classes est équiprobable (<code class="language-">x</code> a autant de chances d'apparaître pour la première fois à chaque position que de ne pas être dans le tableau) : $p_i = \frac{1}{n + 1}$ pour tout $0 \leq i \leq n$. On a alors :</p>
 <div>
 $$
 C = \sum_{i=0}^{i = n}\frac{i+1}{n + 1} \Theta(1) = \frac{\sum\limits_{i=0}^{i = n}(i +1)}{n +1}\Theta(1)
@@ -640,14 +640,14 @@ $$
 C_{\text{moy}}(n) 
 &=& \mathbb{E}[\sum\limits_{0\leq i < n}X_i] \\
 &=& \sum\limits_{0\leq i < n}\mathbb{E}[X_i] &\text{par linéarité de l'espérance}\\
-&=& \sum\limits_{0\leq i < n} (\Pr[X_i = 1] \cdot 1)& \text{par définition } E[Y] = \sum\limits_k P(Y = k)\cdot k \text{ pour toute variable aléatoire discrète }Y\\
+&=& \sum\limits_{0\leq i < n} (\Pr[X_i = 1] \cdot 1)& \text{par définition } \mathbb{E}[Y] = \sum\limits_k \Pr[Y = k]\cdot k \text{ pour toute variable aléatoire discrète }Y\\
 \end{array}
 $$
 </div>
 <p>Il nous faut maintenant calculer $\Pr[X_i = 1]$.</p>
-<p>Pour qu'une permutation $T$ de $[1 .. n]$ soit telle que $T[i] = \max(T[:i+1])$ il faut :</p>
+<p>Pour qu'une permutation $T$ de $[0 \, ..\, n-1]$ soit telle que $T[i] = \max(T[:i+1])$ il faut :</p>
 <ol>
-<li>choisir $i+1$ éléments de $\{1, ..., n\}$ : il y a $\binom{n}{i+1}$ choix possibles.</li>
+<li>choisir $i+1$ éléments de $\{0, \dots, n-1\}$ : il y a $\binom{n}{i+1}$ choix possibles.</li>
 <li>placer le plus grand des éléments choisis précédemment à la position $T[i]$ : 1 choix possible</li>
 <li>placer les $i$ éléments restants aux $i$ premières places de $T$ : $(i)!$ choix possibles</li>
 <li>placer les $n-i-1$ éléments restants aux $n-i-1$ dernières places de $T$: $(n-i-1)!$ choix possibles</li>
@@ -697,7 +697,7 @@ C_{\text{moy}}(n)
 \end{array}
 $$
 </div>
-<p>La complexité en moyenne du nombre d'affectations est en $\Theta(\ln(T.\mbox{\small longueur}))$ (chouette résultat, non ?), ce qui est, <a href="../complexit%C3%A9-algorithmes/#importance-log">rappelez-vous</a> une excellente complexité !</p>
+<p>La complexité en moyenne du nombre d'affectations est en $\Theta(\ln(T.\texttt{\small longueur}))$ (chouette résultat, non ?), ce qui est, <a href="../complexit%C3%A9-algorithmes/#importance-log">rappelez-vous</a> une excellente complexité !</p>
 <p>La figure suivante montre un exemple de mesure du nombre moyen d'affectations :</p>
 <p><img src="Figure_2.png" alt="figure"></p>
 <p>On voit bien que la complexité moyenne est très faible malgré la taille de tableau pouvant aller à plus d'un million d'éléments.</p>
@@ -751,9 +751,9 @@ $$
 
 <span class="token keyword">def</span> <span class="token function">calcule_moyenne</span><span class="token punctuation">(</span>n<span class="token punctuation">,</span> rep<span class="token operator">=</span><span class="token number">10</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
     T <span class="token operator">=</span> <span class="token builtin">list</span><span class="token punctuation">(</span><span class="token builtin">range</span><span class="token punctuation">(</span>n<span class="token punctuation">)</span><span class="token punctuation">)</span>
-    random<span class="token punctuation">.</span>shuffle<span class="token punctuation">(</span>T<span class="token punctuation">)</span>
-    t <span class="token operator">=</span> maximum_compte<span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span>
-    <span class="token keyword">for</span> _ <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>rep<span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    t <span class="token operator">=</span> <span class="token number">0</span>
+    <span class="token keyword">for</span> _ <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>rep<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        random<span class="token punctuation">.</span>shuffle<span class="token punctuation">(</span>T<span class="token punctuation">)</span>
         t <span class="token operator">+=</span> maximum_compte<span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">]</span>
     <span class="token keyword">return</span> t <span class="token operator">/</span> rep
 

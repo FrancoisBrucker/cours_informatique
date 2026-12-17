@@ -130,7 +130,7 @@
 <li>un tableau d'entiers $T$</li>
 </ul>
 </li>
-<li><strong>Sortie</strong> : la valeur valant $\max(\{T[i] \mid 0\leq i &lt; T.\text{\small longueur}\})$</li>
+<li><strong>Sortie</strong> : la valeur valant $\max(\{T[i] \mid 0\leq i &lt; T.\texttt{\small longueur}\})$</li>
 </ul>
 </div>
 </div>
@@ -170,7 +170,7 @@
 <li>un tableau d'entiers $T$</li>
 </ul>
 </li>
-<li><strong>Question</strong> : existe-t-il un indice $0\leq i &lt; T.\mbox{\small longueur}$ tel que $T[i] = x$  ?</li>
+<li><strong>Question</strong> : existe-t-il un indice $0\leq i &lt; T.\texttt{\small longueur}$ tel que $T[i] = x$  ?</li>
 </ul>
 </div>
 </div>
@@ -213,9 +213,11 @@ $$
 <div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
 <div class="pl-8 mr-8">
 <p>Si l'on arrive à encadrer le problème à gauche par un $\Omega$ et à droite par un $\mathcal{O}$ avec le même algorithme :</p>
-<p>$$
+<div>
+$$
 \Omega(\text{complexité de l'algorithme A le résolvant}) = \text{complexité du problème} = \mathcal{O}(\text{complexité de l'algorithme A le résolvant})
-$$</p>
+$$
+</div>
 <p>on aura trouvé la complexité du problème : $\Theta(\text{complexité de l'algorithme A le résolvant})$.</p>
 </div>
 </div>
@@ -312,7 +314,7 @@ si l'algorithme ne regarde pas la case $T[i^\star]$ lors de son exécution pour 
 <p>Pour le premier point, l'algorithme juste au-dessus fonctionne et pour le second point on raisonne exactement comme pour le problème max :</p>
 <ol>
 <li>Supposons qu'il existe un algorithme résolvant le problème recherche en strictement moins de $n$ opérations.</li>
-<li>On prend un tableau $T$ de longueur $n$ et ne contenant pas $x$. L'algorithme hypothétique répond NON à la présence de $x$ dans $T$ en strictement moins de $n$ opérations : il n'a pas regardé la case $T[i^\star]$ lors de son exécution.</li>
+<li>On prend un tableau $T$ de longueur $n$ et ne contenant pas $x$. L'algorithme hypothétique répond <code class="language-">Faux</code> à la présence de $x$ dans $T$ en strictement moins de $n$ opérations : il n'a pas regardé la case $T[i^\star]$ lors de son exécution.</li>
 <li>On crée le tableau $T'$ de longueur $n$ tel que :
 <ul>
 <li>$T'[i] = T[i]$ si $i \neq i^\star$</li>
@@ -349,27 +351,27 @@ si l'algorithme ne regarde pas la case $T[i^\star]$ lors de son exécution pour 
 <li>un tableau d'entiers $T$ trié par ordre croissant</li>
 </ul>
 </li>
-<li><strong>Question</strong> : existe-t-il un indice $0\leq i &lt; T.\mbox{\small longueur}$ tel que $T[i] = x$  ?</li>
+<li><strong>Question</strong> : existe-t-il un indice $0\leq i &lt; T.\texttt{\small longueur}$ tel que $T[i] = x$  ?</li>
 </ul>
 </div>
 </div>
 <p>Le problème <em>&quot;recherche ordonnée&quot;</em> est un sous-problème de <em>&quot;recherche&quot;</em>, on a donc une borne maximale de $\mathcal{O}(n)$ (où $n$ est la longueur du tableau) pour le résoudre puisqu'il suffit d'utiliser l'algorithme <code class="language-">recherche(T)</code>.</p>
 <p>On a cependant vu un algorithme permettant d'aller plus vite dans ce cas : <a href="../../2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#dichotomie">la recherche dichotomique</a>. Rappelons cet algorithme :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">recherche_dichotomique</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span>
-  <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">a</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span></span> <span class="token operator">←</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span>
-  <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">m</span> <span class="token type class-name">int</span></span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">a</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span></span> <span class="token operator">←</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">m</span> <span class="token type class-name">int</span></span>
 
-  <span class="token keyword">tant que</span> <span class="token variable parameter">a</span> <span class="token operator">≤</span> <span class="token variable parameter">b</span><span class="token punctuation">:</span>
-      <span class="token variable parameter">m</span> <span class="token operator">←</span> <span class="token punctuation">(</span><span class="token variable parameter">a</span> <span class="token operator">+</span> <span class="token variable parameter">b</span><span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span>  <span class="token comment"># division entière</span>
+    <span class="token keyword">tant que</span> <span class="token variable parameter">a</span> <span class="token operator">≤</span> <span class="token variable parameter">b</span><span class="token punctuation">:</span>
+        <span class="token variable parameter">m</span> <span class="token operator">←</span> <span class="token punctuation">(</span><span class="token variable parameter">a</span> <span class="token operator">+</span> <span class="token variable parameter">b</span><span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span>  <span class="token comment"># division entière</span>
 
-      <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">m</span><span class="token punctuation">]</span> <span class="token operator">==</span> <span class="token variable parameter">x</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-          <span class="token keyword">rendre</span> <span class="token boolean">Vrai</span>
-      <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">m</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token variable parameter">x</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-          <span class="token variable parameter">a</span> <span class="token operator">←</span> <span class="token variable parameter">m</span> <span class="token operator">+</span> <span class="token number">1</span>
-      <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">m</span><span class="token punctuation">]</span> <span class="token operator">></span> <span class="token variable parameter">x</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-          <span class="token variable parameter">b</span> <span class="token operator">←</span> <span class="token variable parameter">m</span> <span class="token operator">-</span> <span class="token number">1</span>
+        <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">m</span><span class="token punctuation">]</span> <span class="token operator">==</span> <span class="token variable parameter">x</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            <span class="token keyword">rendre</span> <span class="token boolean">Vrai</span>
+        <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">m</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token variable parameter">x</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            <span class="token variable parameter">a</span> <span class="token operator">←</span> <span class="token variable parameter">m</span> <span class="token operator">+</span> <span class="token number">1</span>
+        <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">m</span><span class="token punctuation">]</span> <span class="token operator">></span> <span class="token variable parameter">x</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            <span class="token variable parameter">b</span> <span class="token operator">←</span> <span class="token variable parameter">m</span> <span class="token operator">-</span> <span class="token number">1</span>
 
-  <span class="token keyword">rendre</span> <span class="token boolean">Faux</span>
+    <span class="token keyword">rendre</span> <span class="token boolean">Faux</span>
 </code></pre>
 <p>Sa complexité est en $\mathcal{O}(\ln(n))$ : il n'a pas besoin de connaître toutes les cases du tableau pour répondre à la question car le tableau est trié. Une borne maximum de la complexité du problème &quot;recherche ordonnée&quot; est alors $\mathcal{O}(\ln(n))$ (avec $n$ la longueur du tableau). Nous allons montrer que l'on ne peut pas faire mieux !</p>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
@@ -397,7 +399,7 @@ si l'algorithme ne regarde pas la case $T[i^\star]$ lors de son exécution pour 
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Si un algorithme doit distinguer parmi $n$ cas, il devra posséder au moins $\log_2(n)$ tests. Sa complexité sera ainsi en $\Omega(\ln(n))$.</p>
+<p>Si un algorithme doit distinguer parmi $n$ cas, il devra effectuer au moins $\log_2(n)$ tests dans le pire des cas. Sa complexité sera ainsi en $\Omega(\ln(n))$.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -418,7 +420,7 @@ si l'algorithme ne regarde pas la case $T[i^\star]$ lors de son exécution pour 
 </summary>
 <div class="mx-8 pb-2">
 <ul>
-<li>s'il y a 0 test, un algorithme ne peut pas distinguer de cas.</li>
+<li>s'il y a 0 test, un algorithme ne peut distinguer qu'un seul cas : il fait toujours la même chose.</li>
 <li>s'il y a 1 test, un algorithme peut distinguer au plus 2 cas :
 <ul>
 <li>1 cas si le test est vrai</li>
@@ -459,7 +461,7 @@ si l'algorithme ne regarde pas la case $T[i^\star]$ lors de son exécution pour 
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
 <div class="pl-8 mr-8">
-<p>La borne minimale d'un problème est supérieure au log du nombre de cas à distinguer parmi ses entrées.</p>
+<p>La borne minimale d'un problème est supérieure ou égale au logarithme du nombre de cas à distinguer parmi ses entrées.</p>
 </div>
 </div>
 

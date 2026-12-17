@@ -176,7 +176,7 @@
             <span class="token keyword">return</span> <span class="token boolean">True</span>
     <span class="token keyword">return</span> <span class="token boolean">False</span>
 
-<span class="token keyword">print</span><span class="token punctuation">(</span>dis<span class="token punctuation">.</span>dis<span class="token punctuation">(</span>recherche<span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
+dis<span class="token punctuation">.</span>dis<span class="token punctuation">(</span>recherche<span class="token punctuation">)</span></code></pre>
 <p>Qui va afficher le bytecode associé à la fonction <code class="language-">recherche</code> :</p>
 <pre class="language-text" tabindex="0" data-language="text"><code class="language-text">  3           RESUME                   0
 
@@ -201,7 +201,7 @@
 
   7           LOAD_COMMON_CONSTANT    10 (False)
               RETURN_VALUE</code></pre>
-<p>Les instructions élémentaires de python ne sont donc pas celles du pseudo-code. De plus, le byte-code correspond à des algorithmes, par exemple l'addition :</p>
+<p>Les instructions élémentaires de python ne sont donc pas celles du pseudo-code. De plus, le bytecode correspond à des algorithmes, par exemple l'addition :</p>
 <pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token operator">>></span><span class="token operator">></span> <span class="token keyword">import</span> dis
 <span class="token operator">>></span><span class="token operator">></span> dis<span class="token punctuation">.</span>dis<span class="token punctuation">(</span><span class="token string">"a+b"</span><span class="token punctuation">)</span>
   <span class="token number">0</span>           RESUME                   <span class="token number">0</span>
@@ -218,9 +218,9 @@
 <span class="token number">0.0007226660382002592</span>
 <span class="token operator">>></span><span class="token operator">></span> timeit<span class="token punctuation">.</span>timeit<span class="token punctuation">(</span><span class="token string">"a + b"</span><span class="token punctuation">,</span> setup<span class="token operator">=</span><span class="token string">"a, b = 10**100000, 10**100000"</span><span class="token punctuation">,</span> number<span class="token operator">=</span><span class="token number">10</span><span class="token operator">**</span><span class="token number">5</span><span class="token punctuation">)</span>
 <span class="token number">1.1451560839777812</span></code></pre>
-<p>On ne peut donc pas mesurer le temps mis pour chaque instruction du byte-code et sommer le tout car leurs durées dépendent de leurs paramètres. Ce qui n'est pas le cas des instructions du processeur.</p>
+<p>On ne peut donc pas mesurer le temps mis pour chaque instruction du bytecode et sommer le tout car leurs durées dépendent de leurs paramètres. Ce qui n'est pas le cas des instructions du processeur.</p>
 <h4 id="instructions-processeur">Instructions processeur</h4>
-<p>Une instruction du processeur va durer un certain nombre de cycles processeur (1 cycle correspond à la vitesse du processeur) fixe pour chaque instruction. Le problème est que chaque type de processeur va avoir son propre jeu d'instructions. Les processeurs x86 (en gros les PC) sont ainsi des <a href="https://fr.wikipedia.org/wiki/Processeur_%C3%A0_jeu_d%27instructions_%C3%A9tendu">processeurs CISC</a> qui possèdent des instructions complexes et les processeurs ARM (portables, tablettes et Mac) sont a contrario des <a href="https://fr.wikipedia.org/wiki/Processeur_%C3%A0_jeu_d%27instructions_r%C3%A9duit">processeurs RISC</a> avec peu d'instructions.</p>
+<p>Une instruction du processeur va durer un certain nombre de cycles processeur (la durée d'un cycle est l'inverse de la fréquence du processeur) fixe pour chaque instruction. Le problème est que chaque type de processeur va avoir son propre jeu d'instructions. Les processeurs x86 (en gros les PC) sont ainsi des <a href="https://fr.wikipedia.org/wiki/Processeur_%C3%A0_jeu_d%27instructions_%C3%A9tendu">processeurs CISC</a> qui possèdent des instructions complexes et les processeurs ARM (portables, tablettes et Mac) sont a contrario des <a href="https://fr.wikipedia.org/wiki/Processeur_%C3%A0_jeu_d%27instructions_r%C3%A9duit">processeurs RISC</a> avec peu d'instructions.</p>
 <p>Enfin, si les instructions ARM sont conçues pour durer le plus souvent 1 cycle, les instructions x86 vont varier grandement, de 1 cycle pour un test booléen, quelques dizaines de cycles pour une division de deux nombres codés sur 64 bits à plusieurs millions de cycles pour <a href="https://www.felixcloutier.com/x86/wbinvd">l'instruction <code>WBINVD</code></a>.</p>
 <h4 id="en-pratique">En pratique</h4>
 <p>En pratique ceci importe peu puisque :</p>
@@ -291,7 +291,7 @@ l'exécution de la fonction a duré : 3333 ns
 l'exécution de la fonction a duré : 1875 ns
 l'exécution de la fonction a duré : 2166 ns
 l'exécution de la fonction a duré : 2125 ns</code></pre>
-<p>La première instruction a duré plus de 10 fois plus de temps que les 4 suivantes. Ceci est dû au fait que notre programme python ne tourne pas tout seul sur l'ordinateur, de nombreux autres programmes fonctionnent en concurrence, c'est-à-dire que chacun va tourner une fraction du temps puis passer la main à un autre programme. Cela va si vite qu'on ne se rend pas compte qu'il n'y a qu'un seul programme qui tourne sur 1 processeur.</p>
+<p>La première exécution a duré plus de 10 fois plus de temps que les 4 suivantes. Ceci est dû au fait que notre programme python ne tourne pas tout seul sur l'ordinateur, de nombreux autres programmes fonctionnent en concurrence, c'est-à-dire que chacun va tourner une fraction du temps puis passer la main à un autre programme. Cela va si vite qu'on ne se rend pas compte qu'à un instant donné un seul programme tourne sur un processeur.</p>
 <p>Notre chronomètre ne mesure donc pas le temps qu'a mis uniquement notre programme pour tourner mais également l'ensemble des programmes du système qui tournaient en même temps. Comme tous ces temps sont ajoutés, on peut relancer le programme plusieurs fois et prendre le minimum.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -299,7 +299,7 @@ l'exécution de la fonction a duré : 2125 ns</code></pre>
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
 <div class="pl-8 mr-8">
-<p>Pour minimiser les variations dues aux exécutions d'autres programmes concurrents, on mesure l'exécution plusieurs fois (typiquement 10 fois, mais on peut diminuer ce temps si l'exécution de notre mesure est longue) et on prend le minimum.</p>
+<p>Pour minimiser les variations dues aux exécutions d'autres programmes concurrents, on mesure l'exécution plusieurs fois (typiquement 10 fois, mais on peut diminuer ce nombre si l'exécution de notre mesure est longue) et on prend le minimum.</p>
 </div>
 </div>
 <p>Le code devient :</p>
@@ -654,7 +654,7 @@ c_max <span class="token operator">=</span> <span class="token punctuation">[</s
 
     plt<span class="token punctuation">.</span>show<span class="token punctuation">(</span><span class="token punctuation">)</span></code></pre>
 <h2 id="fichiers-finaux">Fichiers finaux</h2>
-<p>On a séparé notre code en 3 fichiers :</p>
+<p>On a séparé notre code en 4 fichiers :</p>
 <ul>
 <li><code class="language-">algorithmes.py</code> qui contient le code à mesurer et <code class="language-">test_algorithmes.py</code> qui contient les tests,</li>
 <li><code class="language-">mesure_temps.py</code> qui contient les fonctions utiles pour les mesures,</li>

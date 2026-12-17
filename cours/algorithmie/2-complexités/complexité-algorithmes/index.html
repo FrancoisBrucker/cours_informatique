@@ -223,15 +223,15 @@ $$
 <ol>
 <li>affectation des paramètres : $\mathcal{O}(1)$</li>
 <li>une affectation : $\mathcal{O}(1)$ opérations</li>
-<li>une boucle de $T.\mbox{\small longueur}$ itérations : $\mathcal{O}(T.\mbox{\small longueur})$ opérations</li>
+<li>une boucle de $T.\texttt{\small longueur}$ itérations : $\mathcal{O}(T.\texttt{\small longueur})$ opérations</li>
 <li>un test : $\mathcal{O}(1)$ opérations</li>
 <li>une affectation : $\mathcal{O}(1)$ opérations</li>
 <li>retour en $\mathcal{O}(1)$ opération</li>
 </ol>
-<p>Le bloc constitué des lignes 4 et 5 est effectué $T.\mbox{\small longueur}$ fois, la complexité totale est donc en :</p>
+<p>Le bloc constitué des lignes 4 et 5 est effectué $T.\texttt{\small longueur}$ fois, la complexité totale est donc en :</p>
 <div>
 $$
-\underbracket{\mathcal{O}(1)}_{\mbox{ligne 1}} + \underbracket{\mathcal{O}(1)}_{\mbox{ligne 2}} + \underbracket{\mathcal{O}(T.\mbox{\small longueur})}_{\mbox{nombre d'itérations}} \cdot (\underbracket{\mathcal{O}(1)}_{\mbox{test}} + \underbracket{\mathcal{O}(1)}_{\mbox{ligne 5}}) + \underbracket{\mathcal{O}(1)}_{\mbox{ligne 6}} = \mathcal{O}(T.\mbox{\small longueur})
+\underbracket{\mathcal{O}(1)}_{\mbox{ligne 1}} + \underbracket{\mathcal{O}(1)}_{\mbox{ligne 2}} + \underbracket{\mathcal{O}(T.\texttt{\small longueur})}_{\mbox{nombre d'itérations}} \cdot (\underbracket{\mathcal{O}(1)}_{\mbox{test}} + \underbracket{\mathcal{O}(1)}_{\mbox{ligne 5}}) + \underbracket{\mathcal{O}(1)}_{\mbox{ligne 6}} = \mathcal{O}(T.\texttt{\small longueur})
 $$
 </div>
 </div>
@@ -328,16 +328,16 @@ $$
 <ol>
 <li>affectation des paramètres : $\mathcal{O}(1)$</li>
 <li>une affectation : $\mathcal{O}(1)$ opérations</li>
-<li>une boucle de $T1.\mbox{\small longueur}$ itérations : $\mathcal{O}(T1.\mbox{\small longueur})$ opérations</li>
-<li>une boucle de $T2.\mbox{\small longueur}$ itérations : $\mathcal{O}(T2.\mbox{\small longueur})$ opérations</li>
+<li>une boucle de $T1.\texttt{\small longueur}$ itérations : $\mathcal{O}(T1.\texttt{\small longueur})$ opérations</li>
+<li>une boucle de $T2.\texttt{\small longueur}$ itérations : $\mathcal{O}(T2.\texttt{\small longueur})$ opérations</li>
 <li>un test : $\mathcal{O}(1)$ opérations</li>
 <li>une affectation : $\mathcal{O}(1)$ opérations</li>
 <li>retour en $\mathcal{O}(1)$ opération</li>
 </ol>
-<p>Le bloc constitué des lignes 4 à 6 est effectué $T1.\mbox{\small longueur}$ fois, et celui constitué des lignes 5 et 6 est effectué $T2.\mbox{\small longueur}$ fois à chaque fois. La complexité totale est donc :</p>
+<p>Le bloc constitué des lignes 4 à 6 est effectué $T1.\texttt{\small longueur}$ fois, et celui constitué des lignes 5 et 6 est effectué $T2.\texttt{\small longueur}$ fois à chaque fois. La complexité totale est donc :</p>
 <div>
 $$
-\underbracket{\mathcal{O}(1)}_{\mbox{lignes hors itération}} + \underbracket{\mathcal{O}(T1.\mbox{\small longueur})}_{\mbox{nombre d'itérations bloc externe}} \cdot \underbracket{\mathcal{O}(T2.\mbox{\small longueur})}_{\mbox{nombre d'itérations bloc interne}} \cdot \underbracket{\mathcal{O}(1)}_{\mbox{bloc intérieur}} = \mathcal{O}(T1.\mbox{\small longueur} \cdot T2.\mbox{\small longueur})
+\underbracket{\mathcal{O}(1)}_{\mbox{lignes hors itération}} + \underbracket{\mathcal{O}(T1.\texttt{\small longueur})}_{\mbox{nombre d'itérations bloc externe}} \cdot \underbracket{\mathcal{O}(T2.\texttt{\small longueur})}_{\mbox{nombre d'itérations bloc interne}} \cdot \underbracket{\mathcal{O}(1)}_{\mbox{bloc intérieur}} = \mathcal{O}(T1.\texttt{\small longueur} \cdot T2.\texttt{\small longueur})
 $$
 </div>
 </div>
@@ -444,22 +444,22 @@ $$
 </ul>
 <p>Ce principe donne l'algorithme suivant :</p>
 <p><span id="algorithme-dichotomie"></span></p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">recherche_dichotomique</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span>
-  <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">a</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span></span> <span class="token operator">←</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span>
-  <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">m</span> <span class="token type class-name">int</span></span>
-
-  <span class="token keyword">tant que</span> <span class="token variable parameter">a</span> <span class="token operator">≤</span> <span class="token variable parameter">b</span><span class="token punctuation">:</span>
-      <span class="token variable parameter">m</span> <span class="token operator">←</span> <span class="token punctuation">(</span><span class="token variable parameter">a</span> <span class="token operator">+</span> <span class="token variable parameter">b</span><span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span>  <span class="token comment"># division entière</span>
-
-      <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">m</span><span class="token punctuation">]</span> <span class="token operator">==</span> <span class="token variable parameter">x</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-          <span class="token keyword">rendre</span> <span class="token boolean">Vrai</span>
-      <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">m</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token variable parameter">x</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-          <span class="token variable parameter">a</span> <span class="token operator">←</span> <span class="token variable parameter">m</span> <span class="token operator">+</span> <span class="token number">1</span>
-      <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">m</span><span class="token punctuation">]</span> <span class="token operator">></span> <span class="token variable parameter">x</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-          <span class="token variable parameter">b</span> <span class="token operator">←</span> <span class="token variable parameter">m</span> <span class="token operator">-</span> <span class="token number">1</span>
-
-  <span class="token keyword">rendre</span> <span class="token boolean">Faux</span>
-</code></pre>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">recherche_dichotomique</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span></span>
+<span class="highlight-line">  <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">a</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span></span> <span class="token operator">←</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span></span>
+<span class="highlight-line">  <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">m</span> <span class="token type class-name">int</span></span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line">  <span class="token keyword">tant que</span> <span class="token variable parameter">a</span> <span class="token operator">≤</span> <span class="token variable parameter">b</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">      <span class="token variable parameter">m</span> <span class="token operator">←</span> <span class="token punctuation">(</span><span class="token variable parameter">a</span> <span class="token operator">+</span> <span class="token variable parameter">b</span><span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span>  <span class="token comment"># division entière</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line">      <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">m</span><span class="token punctuation">]</span> <span class="token operator">==</span> <span class="token variable parameter">x</span><span class="token punctuation">)</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">          <span class="token keyword">rendre</span> <span class="token boolean">Vrai</span></span>
+<span class="highlight-line">      <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">m</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token variable parameter">x</span><span class="token punctuation">)</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">          <span class="token variable parameter">a</span> <span class="token operator">←</span> <span class="token variable parameter">m</span> <span class="token operator">+</span> <span class="token number">1</span></span>
+<span class="highlight-line">      <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">m</span><span class="token punctuation">]</span> <span class="token operator">></span> <span class="token variable parameter">x</span><span class="token punctuation">)</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">          <span class="token variable parameter">b</span> <span class="token operator">←</span> <span class="token variable parameter">m</span> <span class="token operator">-</span> <span class="token number">1</span></span>
+<span class="highlight-line"></span>
+<span class="highlight-line">  <span class="token keyword">rendre</span> <span class="token boolean">Faux</span></span>
+<span class="highlight-line"></span></code></pre>
 <p>Commençons par se persuader qu'il fonctionne (et commencer à se forger une intuition de son fonctionnement) avec de petits exemples :</p>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-yellow-500 bg-yellow-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-yellow-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -617,7 +617,7 @@ $$
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Démontrez que la complexité de l'algorithme <code class="language-">recherche_dichotomique(T: []int, x: int) → bool</code> vaut $\mathcal{O}(\ln(T.\mbox{\small longueur}))$.</p>
+<p>Démontrez que la complexité de l'algorithme <code class="language-">recherche_dichotomique(T: []int, x: int) → bool</code> vaut $\mathcal{O}(\ln(T.\texttt{\small longueur}))$.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -637,7 +637,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Comme à chaque itération, <code class="language-">b - a</code> est divisé par 2, il y a autant d'itérations que l'on peut diviser $T.\mbox{\small longueur}$ par 2, donc au plus $\log_2(T.\mbox{\small longueur}) + 1$ itérations. Comme $\log_2(n) = \frac{\ln(n)}{\ln(2)}$ on a bien la complexité recherchée.</p>
+<p>Comme à chaque itération, <code class="language-">b - a</code> est divisé par 2, il y a autant d'itérations que l'on peut diviser $T.\texttt{\small longueur}$ par 2, donc au plus $\log_2(T.\texttt{\small longueur}) + 1$ itérations. Comme $\log_2(n) = \frac{\ln(n)}{\ln(2)}$ on a bien la complexité recherchée.</p>
 </div>
 </details>     
 </div>
@@ -666,12 +666,12 @@ $$
 \sum\limits_{1\leq i \leq n}(\sum\limits_{i < j \leq n} (i+j))
 $$
 </div>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">somme3</span><span class="token punctuation">(</span><span class="token parameter variable">n</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
-    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">total</span></span> <span class="token operator">←</span> <span class="token number">0</span>
-    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">n</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
-        <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">j</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">n</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
-            <span class="token variable parameter">total</span> <span class="token operator">←</span> <span class="token variable parameter">total</span> <span class="token operator">+</span> <span class="token variable parameter">i</span> <span class="token operator">+</span> <span class="token variable parameter">j</span>
-    <span class="token keyword">rendre</span> <span class="token variable parameter">total</span></code></pre>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">somme3</span><span class="token punctuation">(</span><span class="token parameter variable">n</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span></span>
+<span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">total</span></span> <span class="token operator">←</span> <span class="token number">0</span></span>
+<span class="highlight-line">    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">n</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">        <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">j</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token operator">+</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">n</span><span class="token punctuation">]</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">            <span class="token variable parameter">total</span> <span class="token operator">←</span> <span class="token variable parameter">total</span> <span class="token operator">+</span> <span class="token variable parameter">i</span> <span class="token operator">+</span> <span class="token variable parameter">j</span></span>
+<span class="highlight-line">    <span class="token keyword">rendre</span> <span class="token variable parameter">total</span></span></code></pre>
 <p>Le nombre de fois où la boucle en $j$ est exécutée est un nombre variable de fois qui dépend de la valeur de $i$. Comme $i$ va croître, le nombre de fois où cette boucle va s'exécuter va décroître. Si l'on applique la règle on peut dire qu'elle va s'exécuter de l'ordre de $\mathcal{O}(n)$ fois comme dans l'exemple de la partie précédente. La complexité de l'algorithme est donc de $\mathcal{O}(n^2)$.</p>
 <p>Refaisons le calcul en décomposant toutes les instructions, comme on le ferait dans le cas général, pour voir que notre règle est valide (et donnera aussi une idée de la preuve de cette règle) :</p>
 <ul>
@@ -821,7 +821,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Ligne à ligne, en notant $n = T.\mbox{\small longueur}$ :</p>
+<p>Ligne à ligne, en notant $n = T.\texttt{\small longueur}$ :</p>
 <ol>
 <li>affectation des paramètres : $\mathcal{O}(1)$</li>
 <li>une affectation : $\mathcal{O}(1)$ opérations</li>
@@ -912,12 +912,12 @@ $$
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Calculez la complexité de l'algorithme suivant qui calcule le nombre de paires $i \leq j$ telles que $\sum(T[i:j]) = x$ :</p>
+<p>Calculez la complexité de l'algorithme suivant qui calcule le nombre de sous-tableaux non vides $T[i:j]$ (avec $i &lt; j$) tels que $\sum(T[i:j]) = x$ :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">nombre4</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span></span>
 <span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">nb</span></span> <span class="token operator">←</span> <span class="token number">0</span></span>
 <span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">s</span> <span class="token type class-name">int</span></span></span>
-<span class="highlight-line">    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">[</span><span class="token punctuation">:</span></span>
-<span class="highlight-line">        <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">j</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token variable parameter">i</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">]</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">[</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">        <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">j</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token variable parameter">i</span> <span class="token operator">+</span> <span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">]</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">            <span class="token variable parameter">s</span> <span class="token operator">←</span> <span class="token number">0</span></span>
 <span class="highlight-line">            <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">e</span> <span class="token mot-boucle keyword">de</span></span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">:</span><span class="token variable parameter">j</span><span class="token punctuation">]</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">                <span class="token variable parameter">s</span> <span class="token operator">←</span> <span class="token variable parameter">s</span> <span class="token operator">+</span> <span class="token variable parameter">e</span></span>
@@ -943,21 +943,21 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>On note $n = T.\text{\small longueur}$. Les boucles en $i$ et en $j$ font parcourir à $(i, j)$ tous les intervalles de $[0 .. n]$, il y en a $\Theta(n^2)$. Pour chacun d'eux, la boucle en $e$ va s'exécuter $j - i$ fois.</p>
+<p>On note $n = T.\texttt{\small longueur}$. Les boucles en $i$ et en $j$ font parcourir à $(i, j)$ tous les couples $0 \leq i &lt; j \leq n$, il y en a $\frac{n(n+1)}{2} = \Theta(n^2)$. Pour chacun d'eux, la boucle en $e$ va s'exécuter $j - i$ fois.</p>
 <p>Les lignes 6, 9 et 10 sont donc exécutées $\Theta(n^2)$ fois et la ligne 8 :</p>
 <div>
 $$
-\sum_{i=0}^{n-2}\sum_{j=i}^{n}(j-i) = \sum_{i=0}^{n-2}\frac{(n-i)(n-i+1)}{2} = \Theta(n^3)
+\sum_{i=0}^{n-1}\sum_{j=i+1}^{n}(j-i) = \sum_{i=0}^{n-1}\frac{(n-i)(n-i+1)}{2} = \Theta(n^3)
 $$
 </div>
 <p>fois. La complexité totale de l'algorithme vaut donc $\Theta(n^3)$ : les boucles sont dépendantes mais monotones, utiliser la règle de croissance (chaque boucle s'exécute au plus $\mathcal{O}(n)$ fois) donne directement la borne $\mathcal{O}(n^3)$, qui est ici atteinte.</p>
 </div>
 </details>     
 </div>
-<h2 id="exemple-2-plus-longue-sous-sequence-croissante"><span id="plus-longue-sous-séquence"></span>Exemple 2 : plus longue sous-séquence croissante</h2>
+<h2 id="exemple-2-plus-longue-sous-sequence-strictement-croissante"><span id="plus-longue-sous-séquence"></span>Exemple 2 : plus longue sous-séquence strictement croissante</h2>
 <p>Pour illustrer les boucles imbriquées on va étudier l'algorithme suivant qui rend la longueur $k$ de la plus grande suite d'indices $i_1 &lt; i_2 &lt; \dots &lt; i_k$ telle que $T[i_1] &lt; \dots &lt; T[i_j] &lt; \dots &lt; T[i_k]$.</p>
-<p>Par exemple si $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$, une plus longue sous-suite strictement croissante vaut : $[2, 3, 6, 9]$, mais il y en a d'autres comme par exemple $[2, 3, 6, 7]$.</p>
-<p>On pourrait essayer de chercher toutes les sous-suites strictement croissantes puis de prendre la plus grande, mais il peut y en avoir beaucoup puisque si $T$ est déjà trié (avec des valeurs deux à deux différentes) toute suite strictement croissante d'indices de $[0 .. n[$ va fonctionner et il y en a $\sum_{k=0}^n\binom{n}{k} = 2^n$ (puisque $(1 + 1)^n = \sum_{k=0}^n\binom{n}{k}1^{k}\cdot 1^{n-k}$).</p>
+<p>Par exemple si $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$, une plus longue sous-séquence strictement croissante vaut : $[2, 3, 6, 9]$, mais il y en a d'autres comme par exemple $[2, 3, 6, 7]$.</p>
+<p>On pourrait essayer de chercher toutes les sous-séquences strictement croissantes puis de prendre la plus grande, mais il peut y en avoir beaucoup puisque si $T$ est déjà trié (avec des valeurs deux à deux différentes) toute suite strictement croissante d'indices de $[0 .. n[$ va fonctionner et il y en a $\sum_{k=0}^n\binom{n}{k} = 2^n$ (puisque $(1 + 1)^n = \sum_{k=0}^n\binom{n}{k}1^{k}\cdot 1^{n-k}$).</p>
 <p>On peut en revanche se poser la question suivante : &quot;quelle est la longueur de la plus longue sous-séquence strictement croissante finissant en $T[-1]$ ?&quot;. Et ceci est bien plus facile à faire puisque ce problème satisfait la récursion suivante :</p>
 <ul>
 <li>soit $T$ est de longueur 1 et la réponse est 1</li>
@@ -998,10 +998,10 @@ $$
 <span class="highlight-line">    <span class="token keyword">rendre</span> max<span class="token punctuation">(</span><span class="token variable parameter">memoisation</span><span class="token punctuation">)</span></span></code></pre>
 <p>Toute notre analyse montre clairement que <code class="language-">memoisation[i] = max_sous_séquence_fin(T[:i+1])</code> ce qui prouve notre algorithme. Reste à en calculer la complexité.</p>
 <ul>
-<li>la ligne 2 de l'algorithme est en $\mathcal{O}(T.\text{\small longueur})$ puisque l'on crée un tableau.</li>
-<li>on a deux boucles imbriquées mais monotones, <a href="#r%C3%A8gle-croissance">la règle de croissance monotone</a> nous indique que l'on va répéter $\mathcal{O}(T.\text{\small longueur}) \cdot \mathcal{O}(T.\text{\small longueur}) = \mathcal{O}(T.\text{\small longueur}^2)$ fois le bloc intérieur</li>
+<li>la ligne 2 de l'algorithme est en $\mathcal{O}(T.\texttt{\small longueur})$ puisque l'on crée un tableau.</li>
+<li>on a deux boucles imbriquées mais monotones, <a href="#r%C3%A8gle-croissance">la règle de croissance monotone</a> nous indique que l'on va répéter $\mathcal{O}(T.\texttt{\small longueur}) \cdot \mathcal{O}(T.\texttt{\small longueur}) = \mathcal{O}(T.\texttt{\small longueur}^2)$ fois le bloc intérieur</li>
 <li>le bloc intérieur est en $\mathcal{O}(1)$</li>
-<li>le retour est en $\mathcal{O}(T.\text{\small longueur})$ puisqu'il faut prendre le max d'un tableau</li>
+<li>le retour est en $\mathcal{O}(T.\texttt{\small longueur})$ puisqu'il faut prendre le max d'un tableau</li>
 </ul>
 <p>On en conclut que si $n$ est la longueur du tableau en entrée, la complexité de l'algorithme vaut :</p>
 <div>

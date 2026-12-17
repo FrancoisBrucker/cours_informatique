@@ -146,7 +146,7 @@
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Il y a $n!$  permutations différentes pour un tableau de taille $n$ dont les éléments sont deux à deux différents et une seule de ces permutations est triée.</p>
+<p>Il y a $n!$ permutations différentes pour un tableau de taille $n$ dont les éléments sont deux à deux différents et une seule de ces permutations est triée.</p>
 </div>
 </details>     
 </div>
@@ -189,9 +189,9 @@
         successeur<span class="token punctuation">(</span><span class="token variable parameter">S</span><span class="token punctuation">)</span></code></pre>
 <p>La complexité totale de l'algorithme <code class="language-">tri(T: []int) → []int</code> vaut :</p>
 <ul>
-<li>la complexité de <strong>tous</strong> les appels à <code class="language-">successeur</code> que l'on avait estimé à $\Theta(n!)$,</li>
+<li>la complexité de <strong>tous</strong> les appels à <code class="language-">successeur</code> que l'on avait estimée à $\Theta(n!)$,</li>
 <li>les créations du tableau <code class="language-">T'</code> en $\Theta(n\cdot n!)$,</li>
-<li>les tests avec <code class="language-">est_trie</code> en $\Theta(n\cdot n!)$,</li>
+<li>les tests avec <code class="language-">est_trie</code> en $\Theta(n\cdot n!)$.</li>
 </ul>
 <p>On a donc une complexité totale en $\Theta(n\cdot n!)$. Ce n'est pas terrible mais au moins on a un algorithme qui résout notre problème et donne une borne max :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
@@ -224,10 +224,10 @@
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Tout algorithme de tri d'une liste à $n$ éléments est en $\Omega(n\ln(n))$ opérations.</p>
+<p>Tout algorithme de tri d'un tableau à $n$ éléments est en $\Omega(n\ln(n))$ opérations.</p>
 </div>
 </div>
-<p>Une borne min du problème du <em>&quot;tri&quot;</em> est donc $\Omega(n\ln(n))$ où $n$ est la taille du tableau en entrée. La partie suivante montrera qu'il existe des algorithmes de tri de complexité $\mathcal{O}(n\ln(n))$ (<a href="../algorithme-fusion/">le tri fusion par exemple</a>), on en conclut donc un peu en avance que :</p>
+<p>Une borne min du problème du <em>&quot;tri&quot;</em> est donc $\Omega(n\ln(n))$ où $n$ est la taille du tableau en entrée. La partie suivante montrera qu'il existe des algorithmes de tri de complexité $\mathcal{O}(n\ln(n))$ (<a href="../tris-optimaux/algorithme-fusion/">le tri fusion par exemple</a>), on en conclut donc un peu en avance que :</p>
 <div id="complexité-problème"></div>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">

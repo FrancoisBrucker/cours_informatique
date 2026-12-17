@@ -98,7 +98,7 @@
   </div>
   
 
-  <p>Le mot algorithme vient du nom latinisé (<em>Algoritmi</em>) d'un savant persan du 9ème siècle (né vers 780 et mort en 850 à Bagdad) nommé <a href="https://fr.wikipedia.org/wiki/Al-Khw%C3%A2rizm%C3%AE">Al-Khwârizmî</a> qui a publié le premier manuel d'algèbre connu à ce jour. On doit le premier programme informatique publié à <a href="https://fr.wikipedia.org/wiki/Ada_Lovelace">Ada Lovelace</a> (1815-1852), qui est ainsi le premier informaticien·ne de l'histoire.</p>
+  <p>Le mot algorithme vient du nom latinisé (<em>Algoritmi</em>) d'un savant persan du IXe siècle (né vers 780 et mort en 850 à Bagdad) nommé <a href="https://fr.wikipedia.org/wiki/Al-Khw%C3%A2rizm%C3%AE">Al-Khwârizmî</a> qui a publié le premier manuel d'algèbre connu à ce jour. On doit le premier programme informatique publié à <a href="https://fr.wikipedia.org/wiki/Ada_Lovelace">Ada Lovelace</a> (1815-1852), qui est ainsi la première informaticienne de l'histoire.</p>
 <p>On va montrer quelques propriétés générales d'un programme et d'un algorithme.</p>
 <h2 id="algorithme"><span id="algorithme"></span> Algorithme ?</h2>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
@@ -314,7 +314,7 @@ Programme :
         x = x + 1</code></pre>
 <p>Même si le programme ne s'arrête pas, chaque étape est bien finie :</p>
 <ul>
-<li><code>x</code> est toujours un entier que l'on peut décrire comme des mots de l'alphabet $\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}$</li>
+<li><code>x</code> est toujours un entier que l'on peut décrire comme un mot de l'alphabet $\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}$</li>
 <li>écrire un nombre sur une feuille de papier est toujours possible et prendra un temps proportionnel au nombre de ses chiffres à écrire.</li>
 <li>ajouter 1 à <code>x</code> est possible en posant l'addition et cela prendra un temps proportionnel à son nombre de chiffres et l'<a href="https://fr.wikipedia.org/wiki/Addition#Proc%C3%A9d%C3%A9_de_calcul">on peut décrire le principe de l'addition en français</a>, donc avec un nombre fini de symboles (les lettres, les chiffres et quelques symboles de ponctuation)</li>
 </ul>
@@ -565,7 +565,7 @@ $$
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Arrêtez-vous un instant sur les conséquences de ce que l'on vient de démontrer : il n'y a pas plus d'éléments dans $\{0, 1\}^\star \times \{0, 1\}^\star$ que dans $\{0, 1\}^\star$. Ce qui peut également se dire, en utilisant l'écriture en base 2 des entiers, qu'il n'y a pas plus d'éléments dans $\mathbb{Q}$ (l'ensemble des fractions, que l'on peut injecter dans $\mathbb{Z} \times \mathbb{N}$ en associant à chaque fraction sa forme irréductible) que dans $\mathbb{N}$ (qui est en bijection avec $\{0, 1\}^\star$). Étonnant, non ?</p>
+<p>Arrêtez-vous un instant sur les conséquences de ce que l'on vient de démontrer : il n'y a pas plus d'éléments dans $\{0, 1\}^\star \times \{0, 1\}^\star$ que dans $\{0, 1\}^\star$. Cela revient à dire, en utilisant l'écriture en base 2 des entiers, qu'il n'y a pas plus d'éléments dans $\mathbb{Q}$ (l'ensemble des fractions, que l'on peut injecter dans $\mathbb{Z} \times \mathbb{N}$ en associant à chaque fraction sa forme irréductible) que dans $\mathbb{N}$ (qui est en bijection avec $\{0, 1\}^\star$). Étonnant, non ?</p>
 </div>
 </div>
 <p>Cette proposition montre que l'on peut toujours représenter un algorithme à $p &gt; 1$ paramètres dans $\{0, 1\}^\star$ en un algorithme avec $p-1$ paramètres dans $\{0, 1\}^\star$ en fusionnant les deux premiers paramètres (en utilisant l'injection définie dans la proposition précédente). On pourra ensuite retrouver ces deux paramètres en utilisant la procédure inverse au début de l'algorithme.</p>
@@ -899,7 +899,7 @@ $$
 $$
 G \coloneqq \bigcup_{i \in \mathbb{N}} G_i
 $$
-</div> 
+</div>
 <p>Et $g$ la fonction de $E$ dans $F$ telle que :</p>
 <div>
 $$
@@ -970,7 +970,7 @@ $$
 <p><a href="https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Cantor-Bernstein#Premi%C3%A8re_d%C3%A9monstration">Référence</a></p>
 </div>
 </div>
-<p>Jouer avec l'infini est à la fois rigolo et donne le vertige. De nombreux résultats sont contre-intuitifs comme le résultat précédent qui montre qu'il peut y avoir autant d'éléments dans un ensemble et une partie de celui-ci. Par exemple nos injections précédentes montrent qu'il y a autant d'entiers pairs que d'entiers impairs que d'entiers !</p>
+<p>Jouer avec l'infini est à la fois rigolo et donne le vertige. De nombreux résultats sont contre-intuitifs comme le résultat précédent qui montre qu'il peut y avoir autant d'éléments dans un ensemble que dans une partie de celui-ci. Par exemple nos injections précédentes montrent qu'il y a autant d'entiers pairs que d'entiers impairs que d'entiers !</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
@@ -1004,7 +1004,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>On peut utiliser <a href="#proposition-encodage-algorithme">notre injection</a> pour passer des mots aux entiers et, par exemple, passer des entiers aux mots par l'injection qui associe à tout entier $k$ le mot formé de $k$ fois le même caractère choisi à l'avance.</p>
+<p>On peut utiliser <a href="#param%C3%A8tres-binaires">notre injection</a> pour passer des mots aux entiers (une suite de <code>0</code> et de <code>1</code> commençant par <code>1</code> étant l'écriture en base 2 d'un entier) et, par exemple, passer des entiers aux mots par l'injection qui associe à tout entier $k$ le mot formé de $k$ fois le même caractère choisi à l'avance.</p>
 </div>
 </details>     
 </div>
@@ -1063,7 +1063,7 @@ $$
 <li>(1) est équivalent à démontrer à l'aide d'une suite finie de déductions qu'une proposition logique est vraie (<a href="https://fr.wikipedia.org/wiki/Syst%C3%A8me_%C3%A0_la_Hilbert">Hilbert</a>, début XXe siècle)</li>
 <li>(en passant, <a href="https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8mes_d%27incompl%C3%A9tude_de_G%C3%B6del">Gödel</a>, en 1931, démontre qu'il existe des propositions logiques qui sont vraies mais qu'il est impossible de démontrer)</li>
 <li><a href="https://fr.wikipedia.org/wiki/Correspondance_de_Curry-Howard">Curry puis Howard qui généralise</a>, en 1950 et 1980, montrent que (2) est équivalent à écrire en termes de <a href="https://fr.wikipedia.org/wiki/Lambda-calcul">$\lambda$-calcul</a></li>
-<li><a href="https://fr.wikipedia.org/wiki/Alan_Turing">Turing</a> démontre en 1937, que (4) est équivalent à écrire une machine de Turing.</li>
+<li><a href="https://fr.wikipedia.org/wiki/Alan_Turing">Turing</a> démontre en 1937 que (4) est équivalent à écrire une machine de Turing.</li>
 <li>(en passant, Turing démontre qu'il existe des machines de Turing qui ne s'arrêtent jamais et que savoir si une machine de Turing va s'arrêter est <a href="https://fr.wikipedia.org/wiki/Probl%C3%A8me_de_l%27arr%C3%AAt">indécidable</a>, ce qui est équivalent à (3))</li>
 </ol>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">

@@ -98,46 +98,7 @@
   </div>
   
 
-  <p>Tout comme pour les tris simples, il existe de nombreux algorithmes de tri optimaux. Nous allons en voir trois, chacun avec leurs propres spécificités.</p>
-<h2 id="tim-sort">Tim sort</h2>
-<p><a href="https://en.wikipedia.org/wiki/Timsort">L'algorithme timsort</a> est l'algorithme utilisé par python pour trier des listes :</p>
-<pre class="language-python" tabindex="0" data-language="python"><code class="language-python">T <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">]</span>
-T<span class="token punctuation">.</span>sort<span class="token punctuation">(</span><span class="token punctuation">)</span>
-
-<span class="token keyword">print</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span></code></pre>
-<p>Ce tri modifie directement la liste (la méthode <code class="language-">sort</code> ne rend rien) mais n'est pas <strong>in place</strong> au sens strict puisqu'il peut utiliser jusqu'à $n/2$ cases mémoire supplémentaires. C'est un mix entre le tri fusion et le tri par insertion. C'est un tri très efficace puisque :</p>
-<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-</svg>
-<div class="pl-8 mb-2 mr-8">
-<p><strong>Complexités du timsort</strong></p>
-</div><div class="pl-8 mr-8">
-<p>Pour un tableau de taille $n$, <a href="https://en.wikipedia.org/wiki/Timsort">l'algorithme timsort</a> a :</p>
-<ul>
-<li>une complexité de $\mathcal{O}(n\ln(n))$</li>
-<li>une complexité min de $\mathcal{O}(n)$ pour les tableaux (<em>presque</em>) triés</li>
-<li>une complexité en moyenne de $\mathcal{O}(n\ln(n))$</li>
-</ul>
-</div>
-</div>
-<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-</svg>
-<div class="pl-8 mr-8">
-<p>Ne perdez donc pas de temps à recoder un algorithme de tri : utilisez celui de python !</p>
-</div>
-</div>
-<p>Nous allons voir son fonctionnement en détail</p>
-<h3 id="tri-par-monotonie">Tri par monotonie</h3>
-<h3 id="tri-par-monotonie-in-place">Tri par monotonie in place</h3>
-<h3 id="algorithme-final">Algorithme final</h3>
-<!-- TBD
-
- projet tri optimaux : tri par monotonie, voir comment on peut l'améliorer en in place  et finir sur tim sort 
-
--->
+  <p>Tout comme pour les tris simples, il existe de nombreux algorithmes de tri optimaux. Nous allons en voir trois qui partagent la même philosophie.</p>
 <h2 id="tri-par-patience">Tri par patience</h2>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -152,7 +113,7 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 <li><strong>la distribution</strong> : on pose les cartes une à une en plusieurs piles,</li>
 <li><strong>le ramassage</strong> : on reprend les cartes des piles dans l'ordre croissant.</li>
 </ol>
-<p>Ce tri peut être rendu optimal mais son intérêt principal est ailleurs : le nombre de piles construites lors de la distribution est exactement la longueur de la plus longue sous-suite strictement croissante du tableau, problème que l'on a déjà résolu en $\mathcal{O}(n^2)$ <a href="/cours_informatique/cours/algorithmie/2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#plus-longue-sous-s%C3%A9quence">lors de l'étude des complexités</a>.</p>
+<p>Ce tri peut être rendu optimal mais son intérêt principal est ailleurs : le nombre de piles construites lors de la distribution est exactement la longueur de la plus longue sous-séquence strictement croissante du tableau, problème que l'on a déjà résolu en $\mathcal{O}(n^2)$ <a href="/cours_informatique/cours/algorithmie/2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#plus-longue-sous-s%C3%A9quence">lors de l'étude des complexités</a>.</p>
 <h3 id="principe">Principe</h3>
 <p>On lit le tableau $T$ de gauche à droite et chaque valeur, que l'on appellera <em>carte</em>, est posée sur une pile selon la règle suivante :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
@@ -375,7 +336,7 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 </div>
 <p>Bien implémentées, la distribution et le ramassage permettent d'obtenir un tri optimal, en $\mathcal{O}(n\ln(n))$.</p>
 <h3 id="pseudo-code">Pseudo-code</h3>
-<p>Plutôt que de manipuler des piles, on ne manipule que des indices du tableau $T$ (les cartes) à l'aide de deux tableaux de taille $n = T.\text{\small longueur}$ :</p>
+<p>Plutôt que de manipuler des piles, on ne manipule que des indices du tableau $T$ (les cartes) à l'aide de deux tableaux de taille $n = T.\texttt{\small longueur}$ :</p>
 <ul>
 <li><code class="language-">sommets[p]</code> est l'indice dans $T$ de la carte au sommet de la pile <code class="language-">p</code> (ou <code class="language-">∅</code> si la pile est vide),</li>
 <li><code class="language-">dessous[i]</code> est l'indice dans $T$ de la carte située juste sous la carte <code class="language-">T[i]</code> dans sa pile (ou <code class="language-">∅</code> si <code class="language-">T[i]</code> est en bas de sa pile).</li>
@@ -625,14 +586,14 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 </div>
 </details>     
 </div>
-<h3 id="ramassage">Ramassage</h3>
+<h3 id="ramassage"><span id="patience-ramassage"></span>Ramassage</h3>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
 <p>Écrivez un algorithme <strong>itératif simple</strong> de signature :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">ramassage</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">sommets</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">dessous</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">nb_piles</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span></code></pre>
 <p>qui rend un nouveau tableau contenant les $n$ cartes de $T$ ramassées selon la règle de ramassage, à partir des tableaux <code class="language-">sommets</code> et <code class="language-">dessous</code> remplis par la distribution et du nombre $k$ de piles <code class="language-">nb_piles</code>.</p>
-<p>Sa complexité doit être en $\mathcal{O}(n \cdot k)$, où $n = T.\text{\small longueur}$.</p>
+<p>Sa complexité doit être en $\mathcal{O}(n \cdot k)$, où $n = T.\texttt{\small longueur}$.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -941,7 +902,7 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 <li>il est de complexité minimale $\Theta(n)$ pour les tableaux décroissants.</li>
 </ul>
 <p>Contrairement au tri par insertion, qui est linéaire pour les tableaux déjà triés, ce sont ici les tableaux triés qui sont les plus coûteux à trier.</p>
-<h3 id="nombre-de-piles-creees"><span id="patience-sous-suite"></span>Nombre de piles créées</h3>
+<h3 id="nombre-de-piles-creees"><span id="patience-sous-séquence"></span>Nombre de piles créées</h3>
 <p>Terminons cette partie en examinant le nombre de piles créées pour un tableau donné. On va montrer la proposition suivante :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -950,15 +911,15 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Le nombre de piles créées par la distribution du tri par patience est égal à la longueur de <a href="/cours_informatique/cours/algorithmie/2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#plus-longue-sous-s%C3%A9quence">la plus longue sous-suite strictement croissante</a> de $T$.</p>
+<p>Le nombre de piles créées par la distribution du tri par patience est égal à la longueur de <a href="/cours_informatique/cours/algorithmie/2-complexit%C3%A9s/complexit%C3%A9-algorithmes/#plus-longue-sous-s%C3%A9quence">la plus longue sous-séquence strictement croissante</a> de $T$.</p>
 </div>
 </div>
 <p>Elle va nous permettre de calculer cette longueur bien plus rapidement !</p>
-<p>Pour prouver l'égalité, on va prouver les deux inégalités. Commençons par montrer que la longueur d'une plus longue sous-suite strictement croissante est inférieure ou égale au nombre de piles :</p>
+<p>Pour prouver l'égalité, on va prouver les deux inégalités. Commençons par montrer que la longueur d'une plus longue sous-séquence strictement croissante est inférieure ou égale au nombre de piles :</p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Montrez que deux cartes d'une même pile ne peuvent pas appartenir à une même sous-suite strictement croissante. En déduire que la longueur d'une plus longue sous-suite strictement croissante est inférieure ou égale au nombre de piles.</p>
+<p>Montrez que deux cartes d'une même pile ne peuvent pas appartenir à une même sous-séquence strictement croissante. En déduire que la longueur d'une plus longue sous-séquence strictement croissante est inférieure ou égale au nombre de piles.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -978,20 +939,20 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Soient $i &lt; j$ deux indices de cartes d'une même pile. La carte $T[j]$ a été distribuée après la carte $T[i]$, elle est donc au-dessus d'elle dans la pile. Comme une carte n'est posée que sur une carte supérieure ou égale, on a $T[j] \leq T[i]$ : les cartes $T[i]$ et $T[j]$ ne peuvent pas se suivre dans une sous-suite strictement croissante.</p>
-<p>Une sous-suite strictement croissante contient donc au plus une carte de chaque pile : sa longueur est inférieure ou égale au nombre de piles.</p>
+<p>Soient $i &lt; j$ deux indices de cartes d'une même pile. La carte $T[j]$ a été distribuée après la carte $T[i]$, elle est donc au-dessus d'elle dans la pile. Comme une carte n'est posée que sur une carte supérieure ou égale, on a $T[j] \leq T[i]$ : les cartes $T[i]$ et $T[j]$ ne peuvent pas se suivre dans une sous-séquence strictement croissante.</p>
+<p>Une sous-séquence strictement croissante contient donc au plus une carte de chaque pile : sa longueur est inférieure ou égale au nombre de piles.</p>
 </div>
 </details>     
 </div>
-<p>Pour l'inégalité inverse, il suffit d'exhiber une sous-suite strictement croissante dont la longueur est égale au nombre de piles :</p>
+<p>Pour l'inégalité inverse, il suffit d'exhiber une sous-séquence strictement croissante dont la longueur est égale au nombre de piles :</p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
 <p>Montrez par récurrence sur le nombre de cartes distribuées l'invariant suivant :</p>
 <blockquote>
-<p><strong>INVARIANT :</strong> toute carte posée sur la pile $p$ termine une sous-suite strictement croissante de $T$ de longueur $p + 1$.</p>
+<p><strong>INVARIANT :</strong> toute carte posée sur la pile $p$ termine une sous-séquence strictement croissante de $T$ de longueur $p + 1$.</p>
 </blockquote>
-<p>En déduire qu'il existe une sous-suite strictement croissante dont la longueur est égale au nombre de piles.</p>
+<p>En déduire qu'il existe une sous-séquence strictement croissante dont la longueur est égale au nombre de piles.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -1013,15 +974,15 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 <div class="mx-8 pb-2">
 <p>L'invariant est vrai lorsqu'aucune carte n'est distribuée. Supposons-le vrai avant de poser la carte $x$ sur la pile $p$ :</p>
 <ul>
-<li>si $p = 0$, la sous-suite réduite à $x$ est de longueur $1 = p + 1$,</li>
-<li>si $p &gt; 0$, notons $y$ le sommet de la pile $p - 1$ au moment où l'on pose $x$. La carte $y$ est déjà distribuée : elle est placée avant $x$ dans $T$. Comme $x$ n'a pas été posée sur la pile $p - 1$, on a $y &lt; x$. Par hypothèse de récurrence, $y$ termine une sous-suite strictement croissante de longueur $p$ : en lui ajoutant $x$, on obtient une sous-suite strictement croissante de longueur $p + 1$ terminée par $x$.</li>
+<li>si $p = 0$, la sous-séquence réduite à $x$ est de longueur $1 = p + 1$,</li>
+<li>si $p &gt; 0$, notons $y$ le sommet de la pile $p - 1$ au moment où l'on pose $x$. La carte $y$ est déjà distribuée : elle est placée avant $x$ dans $T$. Comme $x$ n'a pas été posée sur la pile $p - 1$, on a $y &lt; x$. Par hypothèse de récurrence, $y$ termine une sous-séquence strictement croissante de longueur $p$ : en lui ajoutant $x$, on obtient une sous-séquence strictement croissante de longueur $p + 1$ terminée par $x$.</li>
 </ul>
-<p>À la fin de la distribution, une carte de la dernière pile, d'indice $k - 1$, termine donc une sous-suite strictement croissante de longueur $k$.</p>
+<p>À la fin de la distribution, une carte de la dernière pile, d'indice $k - 1$, termine donc une sous-séquence strictement croissante de longueur $k$.</p>
 </div>
 </details>     
 </div>
-<p>La proposition donne un algorithme en $\mathcal{O}(n + n\ln(k))$ pour calculer la longueur de la plus longue sous-suite strictement croissante : c'est la sortie de l'algorithme <code class="language-">distribution</code>. C'est bien mieux que l'algorithme en $\mathcal{O}(n^2)$ vu lors de l'étude des complexités !</p>
-<p>On peut maintenant utiliser l'invariant de la question précédente pour trouver une plus longue sous-suite strictement croissante. Pour une carte $T[i]$ de la pile $p + 1$, la carte qui la précède dans la sous-suite est le sommet de la pile $p$ au moment où l'on a posé $T[i]$. Il faut donc savoir trouver, dans chaque pile, la carte qui était à son sommet à un moment donné de la distribution.</p>
+<p>La proposition donne un algorithme en $\mathcal{O}(n + n\ln(k))$ pour calculer la longueur de la plus longue sous-séquence strictement croissante : c'est la sortie de l'algorithme <code class="language-">distribution</code>. C'est bien mieux que l'algorithme en $\mathcal{O}(n^2)$ vu lors de l'étude des complexités !</p>
+<p>On peut maintenant utiliser l'invariant de la question précédente pour trouver une plus longue sous-séquence strictement croissante. Pour une carte $T[i]$ de la pile $p + 1$, la carte qui la précède dans la sous-séquence est le sommet de la pile $p$ au moment où l'on a posé $T[i]$. Il faut donc savoir trouver, dans chaque pile, la carte qui était à son sommet à un moment donné de la distribution.</p>
 <p>Il n'est pas nécessaire de stocker ces cartes pendant la distribution : on peut les retrouver à la fin de celle-ci grâce aux tableaux <code class="language-">sommets</code> et <code class="language-">dessous</code>.</p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -1059,11 +1020,11 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 </div>
 </details>     
 </div>
-<p>On peut maintenant reconstruire une plus longue sous-suite strictement croissante :</p>
+<p>On peut maintenant reconstruire une plus longue sous-séquence strictement croissante :</p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Écrivez un algorithme en $\mathcal{O}(n + n\ln(k))$, où $k$ est la longueur d'une plus longue sous-suite strictement croissante de $T$, qui rend une telle sous-suite.</p>
+<p>Écrivez un algorithme en $\mathcal{O}(n + n\ln(k))$, où $k$ est la longueur d'une plus longue sous-séquence strictement croissante de $T$, qui rend une telle sous-séquence.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -1084,7 +1045,7 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
 </summary>
 <div class="mx-8 pb-2">
 <p>On fait la distribution, puis on remonte les piles depuis le sommet de la dernière pile en utilisant <code class="language-">sommet_avant</code> :</p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">plus_longue_sous_suite</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span><span class="token punctuation">:</span>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">plus_longue_sous_séquence</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span><span class="token punctuation">:</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">sommets</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">]</span><span class="token builtin">int</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">dessous</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">]</span><span class="token builtin">int</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">k</span></span> <span class="token operator">←</span> distribution<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">sommets</span><span class="token punctuation">,</span> <span class="token variable parameter">dessous</span><span class="token punctuation">)</span>
@@ -1101,18 +1062,831 @@ T<span class="token punctuation">.</span>sort<span class="token punctuation">(</
         <span class="token variable parameter">S</span><span class="token punctuation">[</span><span class="token variable parameter">p</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span>
         <span class="token variable parameter">p</span> <span class="token operator">←</span> <span class="token variable parameter">p</span> <span class="token operator">-</span> <span class="token number">1</span>
     <span class="token keyword">rendre</span> <span class="token variable parameter">S</span></code></pre>
-<p>La pile $p$ existait déjà lorsque l'on a posé $T[i]$ sur la pile $p + 1$ : l'appel à <code class="language-">sommet_avant</code> est correct. Comme dans la preuve de l'invariant, la carte rendue est placée avant $T[i]$ dans $T$ et lui est strictement inférieure. Le tableau $S$ est donc une sous-suite strictement croissante de $T$ de longueur $k$, c'est-à-dire de longueur maximale.</p>
+<p>La pile $p$ existait déjà lorsque l'on a posé $T[i]$ sur la pile $p + 1$ : l'appel à <code class="language-">sommet_avant</code> est correct. Comme dans la preuve de l'invariant, la carte rendue est placée avant $T[i]$ dans $T$ et lui est strictement inférieure. Le tableau $S$ est donc une sous-séquence strictement croissante de $T$ de longueur $k$, c'est-à-dire de longueur maximale.</p>
 <p>La distribution est en $\mathcal{O}(n + n\ln(k))$. On appelle ensuite <code class="language-">sommet_avant</code> une fois par pile, en $\mathcal{O}(n_p)$ pour la pile $p$ : la remontée est en $\mathcal{O}(\sum_p n_p) = \mathcal{O}(n)$ et l'algorithme en $\mathcal{O}(n + n\ln(k))$.</p>
 <p>Pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$, on part du 7 d'indice 8, sommet de la pile 3. Le sommet de la pile 2 est le 6 d'indice 5 &lt; 8. Dans la pile 1, on part du 3 d'indice 4 &lt; 5. Dans la pile 0, on part du 2 d'indice 6 &gt; 4 puis on descend au 2 d'indice 1 &lt; 4. L'algorithme rend $[2, 3, 6, 7]$.</p>
 </div>
 </details>     
 </div>
 <p>Comme $k \leq n$, c'est mieux que $\mathcal{O}(n\ln(n))$.</p>
-<h2 id="cycle-sort">Cycle sort</h2>
-<p><a href="https://en.wikipedia.org/wiki/Cycle_sort">https://en.wikipedia.org/wiki/Cycle_sort</a></p>
-<blockquote>
-<p>TBD opti en nb d'écriture <a href="https://www.youtube.com/watch?v=jTN7vLqzigc">https://www.youtube.com/watch?v=jTN7vLqzigc</a></p>
-</blockquote>
+<h2 id="tri-par-monotonie"><span id="tri-monotonie"></span>Tri par monotonie</h2>
+<p>Le tri fusion découpe le tableau en deux moitiés sans regarder ce qu'il contient : il fait autant d'opérations pour un tableau déjà trié que pour n'importe quel autre tableau. Le tri par monotonie profite au contraire des parties du tableau qui sont déjà triées.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>Définition</strong></div>
+<div class="pl-8 mr-8">
+<p>Une <strong><em>monotonie</em></strong> (<em>run</em>) d'un tableau $T$ est un sous-tableau $T[a:b]$ non vide, croissant (au sens large) et maximal : on ne peut l'agrandir ni à gauche ni à droite en restant croissant.</p>
+</div>
+</div>
+<p>Un tableau non vide se découpe de façon unique en monotonies consécutives : une nouvelle monotonie commence à l'indice $0$ et à chaque indice $i &gt; 0$ tel que $T[i-1] &gt; T[i]$. Le tri par monotonie fonctionne alors en deux temps :</p>
+<ol>
+<li><strong>le découpage</strong> : on découpe le tableau en monotonies,</li>
+<li><strong>les fusions</strong> : on fusionne les monotonies deux à deux, comme on a combiné les piles deux à deux lors du ramassage du tri par patience, jusqu'à n'en avoir plus qu'une.</li>
+</ol>
+<p>Prenons par exemple $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$. Il est formé de 6 monotonies et les fusions se déroulent ainsi :</p>
+<table>
+<thead>
+<tr>
+<th>étape</th>
+<th>monotonies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>découpage</td>
+<td>[5], [2, 8], [6], [3, 6], [2, 9], [7]</td>
+</tr>
+<tr>
+<td>fusion 1</td>
+<td>[2, 5, 8], [3, 6, 6], [2, 7, 9]</td>
+</tr>
+<tr>
+<td>fusion 2</td>
+<td>[2, 3, 5, 6, 6, 8], [2, 7, 9]</td>
+</tr>
+<tr>
+<td>fusion 3</td>
+<td>[2, 2, 3, 5, 6, 6, 7, 8, 9]</td>
+</tr>
+</tbody>
+</table>
+<p>À la différence du tri par patience, on peut faire les différentes fusions directement dans le tableau d'origine si l'on connaît son découpage en monotonies. On représente ce découpage par le tableau <code class="language-">débuts</code> des indices de début des $r$ monotonies, suivi de $n$ : la $i$-ème monotonie est <code class="language-">T[débuts[i]:débuts[i + 1]]</code>. Pour l'exemple précédent, <code class="language-">débuts = [0, 1, 3, 4, 6, 8, 9]</code>.</p>
+<h3 id="decoupage">Découpage</h3>
+<p>Le nombre $r$ de monotonies n'est pas connu à l'avance, mais il vaut au plus $n$. On remplit donc un tableau de longueur $n + 1$ dont on ne rend que les $r + 1$ premières cases. La première monotonie commence à l'indice $0$ et chaque monotonie commence là où la précédente se termine, c'est-à-dire au plus grand indice $b$ tel que <code class="language-">T[a:b]</code> soit croissant si elle commence à l'indice $a$ :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">monotonies</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span><span class="token punctuation">:</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">débuts</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token builtin">int</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">r</span><span class="token punctuation">,</span> <span class="token variable parameter">a</span></span> <span class="token operator">←</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span>
+    <span class="token keyword">tant que</span> <span class="token variable parameter">a</span> <span class="token operator">&lt;</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">:</span>  <span class="token comment"># T[a] commence une nouvelle monotonie</span>
+        <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token variable parameter">r</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">a</span>
+        <span class="token variable parameter">r</span> <span class="token operator">←</span> <span class="token variable parameter">r</span> <span class="token operator">+</span> <span class="token number">1</span>
+        <span class="token variable parameter">a</span> <span class="token operator">←</span> sous_tableau_croissant<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">a</span><span class="token punctuation">)</span>
+    <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token variable parameter">r</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur
+    <span class="token keyword">rendre</span> <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token variable parameter">r</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span></code></pre>
+<p>Si $T$ est vide, l'algorithme rend <code class="language-">[0]</code> : aucune monotonie.</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Écrivez l'algorithme de signature :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">sous_tableau_croissant</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">a</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span></code></pre>
+<p>utilisé par <code class="language-">monotonies</code>, qui rend, pour $0 \leq a &lt; T.\texttt{\small longueur}$, le plus grand indice $b$ tel que <code class="language-">T[a:b]</code> soit croissant. Sa complexité doit être en $\mathcal{O}(b - a)$.</p>
+<p>En déduire que l'algorithme <code class="language-">monotonies</code> est en $\mathcal{O}(T.\texttt{\small longueur})$ opérations.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On prolonge le sous-tableau tant qu'il reste croissant :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">sous_tableau_croissant</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">a</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">b</span></span> <span class="token operator">←</span> <span class="token variable parameter">a</span> <span class="token operator">+</span> <span class="token number">1</span>
+    <span class="token keyword">tant que</span> <span class="token punctuation">(</span><span class="token variable parameter">b</span> <span class="token operator">&lt;</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">)</span> <span class="token keyword">et</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">b</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">≤</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">b</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token variable parameter">b</span> <span class="token operator">←</span> <span class="token variable parameter">b</span> <span class="token operator">+</span> <span class="token number">1</span>
+    <span class="token keyword">rendre</span> <span class="token variable parameter">b</span></code></pre>
+<p>Chaque itération est en $\mathcal{O}(1)$ et augmente $b$ de 1 : il y a $b - a - 1$ itérations.</p>
+<p>L'appel à <code class="language-">sous_tableau_croissant(T, a)</code> dans <code class="language-">monotonies</code> coûte donc $\mathcal{O}(1)$ plus la taille de la monotonie trouvée. Les monotonies étant disjointes, la boucle coûte $\mathcal{O}(r + n) = \mathcal{O}(n)$ opérations, et la copie de la tranche finale est en $\mathcal{O}(r) = \mathcal{O}(n)$ : l'algorithme est en $\mathcal{O}(n)$ opérations.</p>
+</div>
+</details>     
+</div>
+<h3 id="fusions">Fusions</h3>
+<p>Deux monotonies consécutives <code class="language-">T[a:b]</code> et <code class="language-">T[b:c]</code> sont triées : on peut les fusionner en une seule tranche triée <code class="language-">T[a:c]</code> avec l'algorithme <a href="../algorithme-fusion/#fonctionnement-colle"><code class="language-">combiner</code></a> du tri fusion :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode">T<span class="token punctuation">[</span>a<span class="token punctuation">:</span>c<span class="token punctuation">]</span> <span class="token operator">←</span> combiner<span class="token punctuation">(</span>T<span class="token punctuation">[</span>a<span class="token punctuation">:</span>b<span class="token punctuation">]</span><span class="token punctuation">,</span> T<span class="token punctuation">[</span>b<span class="token punctuation">:</span>c<span class="token punctuation">]</span><span class="token punctuation">)</span></code></pre>
+<p>Cette instruction est en $\mathcal{O}(c - a)$ opérations : copie des deux tranches, combinaison, puis recopie du résultat dans $T$.</p>
+<p>Les fusions se font ensuite comme <a href="#patience-ramassage">les combinaisons de piles du ramassage du tri par patience</a> : fusionner les monotonies une à une en faisant grossir une unique tranche triée serait en $\mathcal{O}(r \cdot n)$ opérations, on les fusionne donc deux à deux pour diviser leur nombre par deux à chaque étape.</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Écrivez un algorithme de signature :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">fusion_monotonies</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">débuts</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span></code></pre>
+<p>qui fusionne les monotonies deux à deux (la <code class="language-">0</code> avec la <code class="language-">1</code>, la <code class="language-">2</code> avec la <code class="language-">3</code>, etc.) et rend le tableau <code class="language-">débuts</code> associé au nouveau découpage de $T$. Le nombre de tranches triées doit donc être divisé par deux (arrondi supérieur).</p>
+<p>Sa complexité doit être en $\mathcal{O}(n)$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">fusion_monotonies</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">débuts</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span><span class="token punctuation">:</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">r</span></span> <span class="token operator">←</span> <span class="token variable parameter">débuts</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span>  <span class="token comment"># nombre de tranches triées</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">nouveaux</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token punctuation">(</span><span class="token variable parameter">r</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token builtin">int</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">a</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span><span class="token punctuation">,</span> <span class="token variable parameter">c</span></span> <span class="token operator">←</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span>
+
+    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">j</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">r</span> <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">[</span><span class="token punctuation">:</span>
+        <span class="token variable parameter">a</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span><span class="token punctuation">,</span> <span class="token variable parameter">c</span> <span class="token operator">←</span> <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token number">2</span> <span class="token operator">*</span> <span class="token variable parameter">j</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token number">2</span> <span class="token operator">*</span> <span class="token variable parameter">j</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token number">2</span> <span class="token operator">*</span> <span class="token variable parameter">j</span> <span class="token operator">+</span> <span class="token number">2</span><span class="token punctuation">]</span>
+        <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">a</span><span class="token punctuation">:</span><span class="token variable parameter">c</span><span class="token punctuation">]</span> <span class="token operator">←</span> combiner<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">a</span><span class="token punctuation">:</span><span class="token variable parameter">b</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">b</span><span class="token punctuation">:</span><span class="token variable parameter">c</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+        <span class="token variable parameter">nouveaux</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">a</span>
+    <span class="token keyword">si</span> <span class="token variable parameter">r</span> mod <span class="token number">2</span> <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">:</span>  <span class="token comment"># la dernière tranche n'a pas été fusionnée</span>
+        <span class="token variable parameter">nouveaux</span><span class="token punctuation">[</span><span class="token variable parameter">r</span> <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token variable parameter">r</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span>
+    <span class="token variable parameter">nouveaux</span><span class="token punctuation">[</span><span class="token punctuation">(</span><span class="token variable parameter">r</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token variable parameter">r</span><span class="token punctuation">]</span>
+    <span class="token keyword">rendre</span> <span class="token variable parameter">nouveaux</span></code></pre>
+<p>Chaque élément de $T$ appartient à une unique tranche et donc à au plus une fusion. Chaque fusion étant linéaire en le nombre d'éléments des deux tranches fusionnées, l'algorithme est en $\mathcal{O}(n + r) = \mathcal{O}(n)$ opérations.</p>
+</div>
+</details>     
+</div>
+<p>Après une fusion, les tranches décrites par <code class="language-">débuts</code> ne sont plus forcément des monotonies : deux tranches triées consécutives peuvent former ensemble un sous-tableau croissant. Ce n'est pas un problème, l'algorithme <code class="language-">fusion_monotonies</code> n'utilisant que le fait que chaque tranche est triée. Enfin, comme l'algorithme utilise l'algorithme <a href="../algorithme-fusion/#fonctionnement-colle"><code class="language-">combiner</code></a> du tri fusion, qui est stable, et ne fusionne que des tranches consécutives, le tri par monotonie est stable.</p>
+<h3 id="algorithme-complet-1">Algorithme complet</h3>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Utilisez les algorithmes précédents pour écrire l'algorithme de signature :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">tri_monotonie</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span></span></code></pre>
+<p>qui trie le tableau $T$. Montrez que sa complexité est en $\mathcal{O}(n + n\ln(r))$, où $r$ est le nombre de monotonies de $T$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On divise le nombre de tranches triées par deux jusqu'à n'en avoir plus qu'une (ou aucune si $T$ est vide), c'est-à-dire jusqu'à ce que <code class="language-">débuts</code> soit de longueur au plus 2 :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">tri_monotonie</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">débuts</span></span> <span class="token operator">←</span> monotonies<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">)</span>
+    <span class="token keyword">tant que</span> <span class="token variable parameter">débuts</span><span class="token punctuation">.</span>longueur <span class="token operator">></span> <span class="token number">2</span><span class="token punctuation">:</span>
+        <span class="token variable parameter">débuts</span> <span class="token operator">←</span> fusion_monotonies<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">débuts</span><span class="token punctuation">)</span></code></pre>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 bloc-code border-[#4c4f69] bg-[#e6e9ef]">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>code python</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">combiner</span><span class="token punctuation">(</span>T1<span class="token punctuation">,</span> T2<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    i1<span class="token punctuation">,</span> i2 <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span>
+    T <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token boolean">None</span><span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token punctuation">(</span><span class="token builtin">len</span><span class="token punctuation">(</span>T1<span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T2<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token keyword">if</span> i2 <span class="token operator">==</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T2<span class="token punctuation">)</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> T1<span class="token punctuation">[</span>i1<span class="token punctuation">]</span>
+            i1 <span class="token operator">+=</span> <span class="token number">1</span>
+        <span class="token keyword">elif</span> i1 <span class="token operator">==</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T1<span class="token punctuation">)</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> T2<span class="token punctuation">[</span>i2<span class="token punctuation">]</span>
+            i2 <span class="token operator">+=</span> <span class="token number">1</span>
+        <span class="token keyword">elif</span> T1<span class="token punctuation">[</span>i1<span class="token punctuation">]</span> <span class="token operator">&lt;=</span> T2<span class="token punctuation">[</span>i2<span class="token punctuation">]</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> T1<span class="token punctuation">[</span>i1<span class="token punctuation">]</span>
+            i1 <span class="token operator">+=</span> <span class="token number">1</span>
+        <span class="token keyword">else</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> T2<span class="token punctuation">[</span>i2<span class="token punctuation">]</span>
+            i2 <span class="token operator">+=</span> <span class="token number">1</span>
+    <span class="token keyword">return</span> T
+
+
+<span class="token keyword">def</span> <span class="token function">sous_tableau_croissant</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> a<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    b <span class="token operator">=</span> a <span class="token operator">+</span> <span class="token number">1</span>
+    <span class="token keyword">while</span> b <span class="token operator">&lt;</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span> <span class="token keyword">and</span> T<span class="token punctuation">[</span>b <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">&lt;=</span> T<span class="token punctuation">[</span>b<span class="token punctuation">]</span><span class="token punctuation">:</span>
+        b <span class="token operator">+=</span> <span class="token number">1</span>
+    <span class="token keyword">return</span> b
+
+
+<span class="token keyword">def</span> <span class="token function">monotonies</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    débuts <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token boolean">None</span><span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token punctuation">(</span><span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span>
+    r<span class="token punctuation">,</span> a <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span>
+    <span class="token keyword">while</span> a <span class="token operator">&lt;</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        débuts<span class="token punctuation">[</span>r<span class="token punctuation">]</span> <span class="token operator">=</span> a
+        r <span class="token operator">+=</span> <span class="token number">1</span>
+        a <span class="token operator">=</span> sous_tableau_croissant<span class="token punctuation">(</span>T<span class="token punctuation">,</span> a<span class="token punctuation">)</span>
+    débuts<span class="token punctuation">[</span>r<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span>
+    <span class="token keyword">return</span> débuts<span class="token punctuation">[</span><span class="token punctuation">:</span>r <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span>
+
+
+<span class="token keyword">def</span> <span class="token function">fusion_monotonies</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> débuts<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    r <span class="token operator">=</span> <span class="token builtin">len</span><span class="token punctuation">(</span>débuts<span class="token punctuation">)</span> <span class="token operator">-</span> <span class="token number">1</span>
+    nouveaux <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token boolean">None</span><span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>r <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span>
+    <span class="token keyword">for</span> j <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>r <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> c <span class="token operator">=</span> débuts<span class="token punctuation">[</span><span class="token number">2</span> <span class="token operator">*</span> j<span class="token punctuation">]</span><span class="token punctuation">,</span> débuts<span class="token punctuation">[</span><span class="token number">2</span> <span class="token operator">*</span> j <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> débuts<span class="token punctuation">[</span><span class="token number">2</span> <span class="token operator">*</span> j <span class="token operator">+</span> <span class="token number">2</span><span class="token punctuation">]</span>
+        T<span class="token punctuation">[</span>a<span class="token punctuation">:</span>c<span class="token punctuation">]</span> <span class="token operator">=</span> combiner<span class="token punctuation">(</span>T<span class="token punctuation">[</span>a<span class="token punctuation">:</span>b<span class="token punctuation">]</span><span class="token punctuation">,</span> T<span class="token punctuation">[</span>b<span class="token punctuation">:</span>c<span class="token punctuation">]</span><span class="token punctuation">)</span>
+        nouveaux<span class="token punctuation">[</span>j<span class="token punctuation">]</span> <span class="token operator">=</span> a
+    <span class="token keyword">if</span> r <span class="token operator">%</span> <span class="token number">2</span> <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">:</span>
+        nouveaux<span class="token punctuation">[</span>r <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> débuts<span class="token punctuation">[</span>r <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span>
+    nouveaux<span class="token punctuation">[</span><span class="token punctuation">(</span>r <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> débuts<span class="token punctuation">[</span>r<span class="token punctuation">]</span>
+    <span class="token keyword">return</span> nouveaux
+
+
+<span class="token keyword">def</span> <span class="token function">tri_monotonie</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    débuts <span class="token operator">=</span> monotonies<span class="token punctuation">(</span>T<span class="token punctuation">)</span>
+    <span class="token keyword">while</span> <span class="token builtin">len</span><span class="token punctuation">(</span>débuts<span class="token punctuation">)</span> <span class="token operator">></span> <span class="token number">2</span><span class="token punctuation">:</span>
+        débuts <span class="token operator">=</span> fusion_monotonies<span class="token punctuation">(</span>T<span class="token punctuation">,</span> débuts<span class="token punctuation">)</span>
+
+
+T <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">8</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">9</span><span class="token punctuation">,</span> <span class="token number">7</span><span class="token punctuation">]</span>
+tri_monotonie<span class="token punctuation">(</span>T<span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span></code></pre>
+</div>
+</details>     
+</div>
+<p>Le découpage est en $\mathcal{O}(n)$. Le nombre de tranches triées est divisé par deux (arrondi supérieur) à chaque itération de la boucle <code class="language-">tant que</code> : il y a $\lceil \log_2(r) \rceil$ itérations, chacune en $\mathcal{O}(n)$ opérations. Le tri est donc en $\mathcal{O}(n + n\ln(r))$ opérations.</p>
+</div>
+</details>     
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Donnez les complexités minimale et maximale de l'algorithme <code class="language-">tri_monotonie</code> et des exemples de tableaux les réalisant.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On a $1 \leq r \leq n$ pour $n \geq 1$ :</p>
+<ul>
+<li><strong>complexité minimale</strong> : il faut au moins lire les $n$ éléments, la complexité minimale est donc en $\Omega(n)$. Elle est atteinte si $T$ est trié : il est formé d'une unique monotonie, $r = 1$, et seul le découpage est effectué. La complexité est en $\Theta(n)$,</li>
+<li><strong>complexité maximale</strong> : comme $r \leq n$, la complexité est en $\mathcal{O}(n\ln(n))$. Elle est atteinte si $T$ est strictement décroissant : chaque élément forme une monotonie, $r = n$, et il faut $\lceil \log_2(n) \rceil$ itérations en $\Theta(n)$ pour fusionner les $n$ monotonies d'un seul élément. La complexité est en $\Theta(n\ln(n))$.</li>
+</ul>
+</div>
+</details>     
+</div>
+<p>C'est exactement le comportement inverse du tri par patience : les tableaux croissants sont triés en temps linéaire et ce sont les tableaux strictement décroissants qui sont les plus coûteux. Plus généralement, le tri par monotonie est d'autant plus rapide que le tableau est formé de peu de longues parties déjà triées, ce qui arrive fréquemment pour des données réelles.</p>
+<h2 id="timsort">Timsort</h2>
+<p><a href="https://en.wikipedia.org/wiki/Timsort">L'algorithme timsort</a> est l'algorithme utilisé par python pour trier des listes. Avec l'exemple utilisé pour le tri par patience et le tri par monotonie :</p>
+<pre class="language-python" tabindex="0" data-language="python"><code class="language-python">T <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">8</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">9</span><span class="token punctuation">,</span> <span class="token number">7</span><span class="token punctuation">]</span>
+T<span class="token punctuation">.</span>sort<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+<span class="token keyword">print</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span>  <span class="token comment"># affiche [2, 2, 3, 5, 6, 6, 7, 8, 9]</span></code></pre>
+<p>Ce tri modifie directement la liste (la méthode <code class="language-">sort</code> ne rend rien) mais n'est pas <strong>in place</strong> au sens strict puisqu'il peut utiliser jusqu'à $n/2$ cases mémoire supplémentaires. C'est un mélange de tri fusion et de tri par insertion. C'est un tri très efficace puisque :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Complexités du timsort</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Pour un tableau de taille $n$, <a href="https://en.wikipedia.org/wiki/Timsort">l'algorithme timsort</a> a :</p>
+<ul>
+<li>une complexité maximale de $\mathcal{O}(n\ln(n))$</li>
+<li>une complexité minimale de $\mathcal{O}(n)$ pour les tableaux (<em>presque</em>) triés de façon croissante ou décroissante</li>
+<li>une complexité en moyenne de $\mathcal{O}(n\ln(n))$</li>
+</ul>
+</div>
+</div>
+<p>Il améliore de nombreuses façons le <a href="#tri-monotonie">tri par monotonie</a>. Nous allons en voir trois, chacune corrigeant un défaut de l'algorithme de tri par monotonie :</p>
+<ol>
+<li>les tableaux strictement décroissants sont les plus coûteux à trier,</li>
+<li>pour des données aléatoires, les monotonies sont très courtes et on passe son temps à fusionner de petites tranches,</li>
+<li>chaque fusion utilise deux fois plus de mémoire que la taille des tranches fusionnées.</li>
+</ol>
+<h3 id="monotonies-decroissantes">Monotonies décroissantes</h3>
+<p>Un tableau strictement décroissant est formé de $n$ monotonies d'un élément, alors qu'il suffit de le retourner pour le trier. Lors du découpage, on va donc aussi chercher les sous-tableaux <strong>strictement</strong> décroissants et les retourner pour obtenir des tranches triées.</p>
+<p>L'algorithme de découpage est identique à l'algorithme <code class="language-">monotonies</code>, en remplaçant <code class="language-">sous_tableau_croissant</code> par un algorithme <code class="language-">sous_tableau_monotone</code> qui trouve la fin de la tranche commençant à l'indice $a$ et la trie :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">monotonies_tim</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span><span class="token punctuation">:</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">débuts</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token builtin">int</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">r</span><span class="token punctuation">,</span> <span class="token variable parameter">a</span></span> <span class="token operator">←</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span>
+    <span class="token keyword">tant que</span> <span class="token variable parameter">a</span> <span class="token operator">&lt;</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">:</span>  <span class="token comment"># T[a] commence une nouvelle tranche</span>
+        <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token variable parameter">r</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">a</span>
+        <span class="token variable parameter">r</span> <span class="token operator">←</span> <span class="token variable parameter">r</span> <span class="token operator">+</span> <span class="token number">1</span>
+        <span class="token variable parameter">a</span> <span class="token operator">←</span> sous_tableau_monotone<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">a</span><span class="token punctuation">)</span>
+    <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token variable parameter">r</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur
+    <span class="token keyword">rendre</span> <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token variable parameter">r</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span></code></pre>
+<p>Une tranche strictement décroissante doit être retournée :</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Écrivez un algorithme de signature :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">retourner</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">a</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">,</span> <span class="token parameter variable">b</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span></span></code></pre>
+<p>qui retourne la tranche <code class="language-">T[a:b]</code> sans utiliser de tableau intermédiaire : à la fin de l'algorithme, <code class="language-">T[a]</code> vaut l'ancien <code class="language-">T[b - 1]</code>, <code class="language-">T[a + 1]</code> l'ancien <code class="language-">T[b - 2]</code>, etc. Sa complexité doit être en $\mathcal{O}(b - a)$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On échange les éléments deux à deux en partant des extrémités :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">retourner</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">a</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">,</span> <span class="token parameter variable">b</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">i</span><span class="token punctuation">,</span> <span class="token variable parameter">j</span></span> <span class="token operator">←</span> <span class="token variable parameter">a</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span> <span class="token operator">-</span> <span class="token number">1</span>
+    <span class="token keyword">tant que</span> <span class="token variable parameter">i</span> <span class="token operator">&lt;</span> <span class="token variable parameter">j</span><span class="token punctuation">:</span>
+        <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span>
+        <span class="token variable parameter">i</span><span class="token punctuation">,</span> <span class="token variable parameter">j</span> <span class="token operator">←</span> <span class="token variable parameter">i</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token variable parameter">j</span> <span class="token operator">-</span> <span class="token number">1</span></code></pre>
+</div>
+</details>     
+</div>
+<p>L'algorithme <code class="language-">sous_tableau_monotone</code> étend alors <code class="language-">sous_tableau_croissant</code> au cas décroissant : si $T[a + 1] &lt; T[a]$, on prolonge le sous-tableau commençant en $a$ tant qu'il reste strictement décroissant puis on le retourne, sinon on cherche le plus grand sous-tableau croissant commençant en $a$.</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Écrivez l'algorithme de signature :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">sous_tableau_monotone</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">a</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span></code></pre>
+<p>qui, pour $0 \leq a &lt; T.\texttt{\small longueur}$, rend le plus grand indice $b$ tel que <code class="language-">T[a:b]</code> soit strictement décroissant si $T[a + 1] &lt; T[a]$ et croissant sinon, et qui retourne <code class="language-">T[a:b]</code> s'il est strictement décroissant : à la fin de l'algorithme, <code class="language-">T[a:b]</code> est trié. Sa complexité doit être en $\mathcal{O}(b - a)$.</p>
+<p>En déduire que <code class="language-">monotonies_tim</code> est en $\mathcal{O}(T.\texttt{\small longueur})$ opérations et vérifiez que pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$, on obtient les 4 tranches triées $[2, 5]$, $[3, 6, 8]$, $[2, 6]$ et $[7, 9]$, au lieu des 6 monotonies du tri par monotonie.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">sous_tableau_monotone</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">a</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">b</span></span> <span class="token operator">←</span> <span class="token variable parameter">a</span> <span class="token operator">+</span> <span class="token number">1</span>
+    <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">b</span> <span class="token operator">&lt;</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">)</span> <span class="token keyword">et</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">b</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">a</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>  <span class="token comment"># sous-tableau strictement décroissant</span>
+        <span class="token keyword">tant que</span> <span class="token punctuation">(</span><span class="token variable parameter">b</span> <span class="token operator">&lt;</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">)</span> <span class="token keyword">et</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">b</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">></span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">b</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            <span class="token variable parameter">b</span> <span class="token operator">←</span> <span class="token variable parameter">b</span> <span class="token operator">+</span> <span class="token number">1</span>
+        retourner<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">a</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span><span class="token punctuation">)</span>
+    <span class="token keyword">sinon</span><span class="token punctuation">:</span>  <span class="token comment"># sous-tableau croissant</span>
+        <span class="token variable parameter">b</span> <span class="token operator">←</span> sous_tableau_croissant<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">a</span><span class="token punctuation">)</span>
+    <span class="token keyword">rendre</span> <span class="token variable parameter">b</span></code></pre>
+<p>La recherche de $b$ est en $\mathcal{O}(b - a)$, tout comme le retournement : l'algorithme est en $\mathcal{O}(b - a)$. L'algorithme <code class="language-">monotonies_tim</code> est alors en $\mathcal{O}(n)$ pour les mêmes raisons que <code class="language-">monotonies</code> : les tranches trouvées sont disjointes et chacune coûte un temps proportionnel à sa taille.</p>
+<p>Pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$ :</p>
+<ul>
+<li>$[5, 2]$ est strictement décroissante ($8$ ne la prolonge pas) et devient $[2, 5]$,</li>
+<li>$[8, 6, 3]$ est strictement décroissante ($6$ ne la prolonge pas) et devient $[3, 6, 8]$,</li>
+<li>$[6, 2]$ devient $[2, 6]$,</li>
+<li>$[9, 7]$ devient $[7, 9]$.</li>
+</ul>
+<p>L'algorithme rend <code class="language-">[0, 2, 5, 7, 9]</code>.</p>
+</div>
+</details>     
+</div>
+<p>En remplaçant <code class="language-">monotonies</code> par <code class="language-">monotonies_tim</code> dans <code class="language-">tri_monotonie</code>, les tableaux strictement décroissants sont formés d'une unique tranche : ils sont triés en $\mathcal{O}(n)$ opérations, comme les tableaux croissants.</p>
+<p>Les tranches rendues par <code class="language-">monotonies_tim</code> ne sont plus forcément des monotonies : pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$, les tranches $[2, 6]$ et $[7, 9]$ forment ensemble le sous-tableau croissant $[2, 6, 7, 9]$. Comme pour les tranches obtenues après une fusion, ce n'est pas un problème : <code class="language-">fusion_monotonies</code> n'utilise que le fait que chaque tranche est triée.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>On ne retourne que les tranches <strong>strictement</strong> décroissantes pour que le tri reste <a href="../algorithme-fusion/#stabilit%C3%A9-fusion">stable</a>. Une tranche strictement décroissante ne contient pas deux éléments égaux : la retourner ne change pas l'ordre relatif d'éléments égaux. Comme <code class="language-">combiner</code> est stable et que l'on ne fusionne que des tranches consécutives, le tri est stable.</p>
+<p>Ce ne serait plus le cas en retournant les tranches décroissantes au sens large : avec $T = [2_1, 2_2, 1]$, la tranche $[2_1, 2_2, 1]$ serait retournée en $[1, 2_2, 2_1]$, qui est trié mais où $2_2$ est placé avant $2_1$.</p>
+</div>
+</div>
+<h3 id="taille-minimale-des-tranches">Taille minimale des tranches</h3>
+<p>Pour des données aléatoires, les monotonies sont très courtes :</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Soit $T$ un <a href="/cours_informatique/cours/algorithmie/2-complexit%C3%A9s/complexit%C3%A9-moyenne/#d%C3%A9finition-mod%C3%A8le-tableau-al%C3%A9atoire">tableau aléatoire</a> de longueur $n \geq 1$.</p>
+<p>Montrez que le nombre moyen de monotonies de $T$ vaut $\frac{n+1}{2}$. En déduire que les monotonies ont une taille moyenne d'environ 2 éléments.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Une nouvelle monotonie commence à l'indice $0$ et à chaque indice $1 \leq i &lt; n$ tel que $T[i - 1] &gt; T[i]$. En notant $X_i$ la variable aléatoire valant 1 si $T[i - 1] &gt; T[i]$ et 0 sinon, le nombre $X$ de monotonies vaut $X = 1 + \sum_{i=1}^{n-1} X_i$. Comme <a href="/cours_informatique/cours/algorithmie/2-complexit%C3%A9s/complexit%C3%A9-moyenne/#ordre-tableau-al%C3%A9atoire">l'ordre entre deux valeurs d'un tableau aléatoire est équiprobable</a>, on a $\mathbb{E}[X_i] = \Pr[T[i - 1] &gt; T[i]] = \frac{1}{2}$ et, par linéarité de l'espérance :</p>
+<div>
+$$
+\mathbb{E}[X] = 1 + \sum_{i=1}^{n-1} \mathbb{E}[X_i] = 1 + \frac{n-1}{2} = \frac{n+1}{2}
+$$
+</div>
+<p>Les $n$ éléments de $T$ sont donc répartis en moyenne dans $\frac{n+1}{2}$ monotonies, de taille moyenne environ $\frac{2n}{n+1} &lt; 2$.</p>
+</div>
+</details>     
+</div>
+<p>Le timsort retourne aussi les sous-tableaux strictement décroissants, mais cela ne change presque rien. Les valeurs d'un tableau aléatoire étant deux à deux différentes, les tranches trouvées par <code class="language-">monotonies_tim</code> sont strictement croissantes ou strictement décroissantes. Pour estimer leur taille, on étudie un découpage voisin, plus simple à analyser :</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Soit $T$ un tableau aléatoire de longueur $n \geq 2$. On découpe $T$ en sous-tableaux strictement croissants ou strictement décroissants maximaux, deux sous-tableaux consécutifs partageant leur élément commun : $[1, 3, 2, 0]$ est par exemple découpé en $[1, 3]$ et $[3, 2, 0]$.</p>
+<p>Montrez que le nombre moyen de sous-tableaux de ce découpage vaut $\frac{2n-1}{3}$. En déduire qu'ils contiennent en moyenne environ $2.5$ éléments.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Un nouveau sous-tableau commence à l'indice $0$ et à chaque indice $1 \leq i \leq n - 2$ où $T$ change de sens, c'est-à-dire tel que $T[i]$ soit plus grand ou plus petit que ses deux voisins $T[i - 1]$ et $T[i + 1]$. En notant $X_i$ la variable aléatoire valant 1 si c'est le cas et 0 sinon, le nombre $X$ de sous-tableaux vaut $X = 1 + \sum_{i=1}^{n-2} X_i$.</p>
+<p>Comme pour <a href="/cours_informatique/cours/algorithmie/2-complexit%C3%A9s/complexit%C3%A9-moyenne/#ordre-tableau-al%C3%A9atoire">l'ordre entre deux valeurs</a>, les $3! = 6$ ordres possibles entre $T[i - 1]$, $T[i]$ et $T[i + 1]$ sont équiprobables : permuter ces trois valeurs est une bijection entre les tableaux réalisant deux ordres différents. $T[i]$ est le plus grand des trois pour 2 de ces ordres et le plus petit pour 2 autres, donc $\mathbb{E}[X_i] = \frac{4}{6} = \frac{2}{3}$ et, par linéarité de l'espérance :</p>
+<div>
+$$
+\mathbb{E}[X] = 1 + \sum_{i=1}^{n-2} \mathbb{E}[X_i] = 1 + \frac{2(n-2)}{3} = \frac{2n-1}{3}
+$$
+</div>
+<p>Chacun des $X - 1$ changements de sens appartient à deux sous-tableaux : ils contiennent au total $n + X - 1$ éléments, soit en moyenne $\frac{n + X - 1}{X} = 1 + \frac{n - 1}{X}$ éléments chacun. Avec $X \approx \frac{2n}{3}$, cela fait environ $1 + \frac{3}{2} = 2.5$ éléments.</p>
+<p>Les tranches de <code class="language-">monotonies_tim</code> ne partagent pas d'élément : une tranche commence juste après la fin de la précédente, et non sur son dernier élément. Elles sont donc encore un peu plus courtes en moyenne.</p>
+</div>
+</details>     
+</div>
+<p>On passe alors beaucoup de temps à fusionner de toutes petites tranches. Or, pour de petites tranches, ce n'est pas le nombre de comparaisons qui coûte cher dans une fusion mais tout ce qu'il y a autour : créer un tableau intermédiaire, y copier les tranches puis recopier le résultat dans $T$. Il vaut alors mieux utiliser un tri <a href="../../tris-simples/algorithme-s%C3%A9lection/#d%C3%A9finition-in-place">in place</a> comme le <a href="../../tris-simples/algorithme-insertion/">tri par insertion</a> dans ces cas-là. Sa complexité est moins bonne, en $\mathcal{O}(n^2)$ pour un tableau de taille $n$, mais il ne fait aucune copie et chacune de ses itérations se réduit à une comparaison et un échange : pour $n$ petit, il est plus rapide que les fusions. On fixe donc une taille minimale $m$ des tranches : si une tranche trouvée lors du découpage contient moins de $m$ éléments, on la complète avec les éléments suivants pour qu'elle en contienne $m$ (ou jusqu'à la fin du tableau) et on la trie par insertion.</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<p>Un algorithme efficace pour les grandes entrées, comme le tri fusion, peut être plus lent qu'un algorithme simple pour les petites entrées : ce sont alors les opérations annexes (création de tableaux, copies, appels de fonctions) qui coûtent cher. Un <strong><em>tri hybride</em></strong> utilise donc l'algorithme efficace tant que les données sont grandes et passe à un algorithme simple, souvent le tri par insertion, en dessous d'une taille seuil.</p>
+<p>Dans le timsort, ce seuil est la taille minimale $m$ des tranches, appelée <em>minrun</em>.</p>
+</div>
+</div>
+<p>On met à jour l'algorithme <code class="language-">monotonies_tim</code> : si la tranche <code class="language-">T[a:b]</code> trouvée par <code class="language-">sous_tableau_monotone</code> contient moins de $m$ éléments, on trie par insertion les $m$ cases à partir de $a$ :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">monotonies_tim</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">m</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span><span class="token punctuation">:</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">débuts</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token builtin">int</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">r</span><span class="token punctuation">,</span> <span class="token variable parameter">a</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span></span> <span class="token operator">←</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span>
+    <span class="token keyword">tant que</span> <span class="token variable parameter">a</span> <span class="token operator">&lt;</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">:</span>  <span class="token comment"># T[a] commence une nouvelle tranche</span>
+        <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token variable parameter">r</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">a</span>
+        <span class="token variable parameter">r</span> <span class="token operator">←</span> <span class="token variable parameter">r</span> <span class="token operator">+</span> <span class="token number">1</span>
+        <span class="token variable parameter">b</span> <span class="token operator">←</span> sous_tableau_monotone<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">a</span><span class="token punctuation">)</span>
+        <span class="token keyword">si</span> <span class="token variable parameter">b</span> <span class="token operator">-</span> <span class="token variable parameter">a</span> <span class="token operator">&lt;</span> <span class="token variable parameter">m</span><span class="token punctuation">:</span>  <span class="token comment"># tranche trop petite</span>
+            insertion<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">a</span><span class="token punctuation">,</span> <span class="token variable parameter">m</span><span class="token punctuation">)</span>
+            <span class="token variable parameter">b</span> <span class="token operator">←</span> <span class="token variable parameter">a</span> <span class="token operator">+</span> <span class="token variable parameter">m</span>
+        <span class="token variable parameter">a</span> <span class="token operator">←</span> <span class="token variable parameter">b</span>
+    <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token variable parameter">r</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur
+    <span class="token keyword">rendre</span> <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token variable parameter">r</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span></code></pre>
+<p>Si <code class="language-">T[a:]</code> contient moins de $m$ éléments, on a $b &gt; T.\texttt{\small longueur}$ après l'insertion : la boucle s'arrête et la dernière case de <code class="language-">débuts</code> vaut bien $T.\texttt{\small longueur}$. Toutes les tranches, sauf éventuellement la dernière, contiennent alors au moins $m$ éléments.</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Écrivez l'algorithme de signature :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">insertion</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">a</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">,</span> <span class="token parameter variable">m</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span></span></code></pre>
+<p>utilisé par <code class="language-">monotonies_tim</code>, qui trie les $m$ cases de $T$ à partir de l'indice $a$ (ou jusqu'à la fin du tableau s'il en reste moins de $m$) en adaptant <a href="../../tris-simples/algorithme-insertion/#algorithme-tri-insertion">l'algorithme du tri par insertion</a>. Donnez sa complexité.</p>
+<p>Vérifiez que pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$ et $m = 3$, l'algorithme <code class="language-">monotonies_tim(T, m)</code> rend les tranches triées $[2, 5, 8]$, $[3, 6, 6]$ et $[2, 7, 9]$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On calcule l'indice $b = \min(a + m, T.\texttt{\small longueur})$ de fin de la tranche, puis on utilise le tri par insertion dont la boucle principale commence à l'indice $a + 1$ et dont la boucle intérieure s'arrête à l'indice $a$ :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">insertion</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">a</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">,</span> <span class="token parameter variable">m</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">b</span></span> <span class="token operator">←</span> <span class="token variable parameter">a</span> <span class="token operator">+</span> <span class="token variable parameter">m</span>
+    <span class="token keyword">si</span> <span class="token variable parameter">b</span> <span class="token operator">></span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">:</span>
+        <span class="token variable parameter">b</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">j</span> <span class="token type class-name">int</span></span>
+    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token variable parameter">a</span> <span class="token operator">+</span> <span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">b</span><span class="token punctuation">[</span><span class="token punctuation">:</span>
+        <span class="token variable parameter">j</span> <span class="token operator">←</span> <span class="token variable parameter">i</span>
+        <span class="token keyword">tant que</span> <span class="token punctuation">(</span><span class="token variable parameter">j</span> <span class="token operator">></span> <span class="token variable parameter">a</span><span class="token punctuation">)</span> <span class="token keyword">et</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span>
+            <span class="token variable parameter">j</span> <span class="token operator">←</span> <span class="token variable parameter">j</span> <span class="token operator">-</span> <span class="token number">1</span></code></pre>
+<p>Il se comporte comme le tri par insertion appliqué au tableau <code class="language-">T[a:b]</code> de taille au plus $m$ : il est en $\mathcal{O}(m^2)$ opérations et stable.</p>
+<p>Pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$ et $m = 3$ :</p>
+<ul>
+<li>$[5, 2]$ est retournée en $[2, 5]$ puis complétée par $8$ : $[2, 5, 8]$,</li>
+<li>$[6, 3]$ est retournée en $[3, 6]$ puis complétée par $6$ : $[3, 6, 6]$,</li>
+<li>$[2, 9]$ est complétée par $7$ et triée par insertion : $[2, 7, 9]$.</li>
+</ul>
+</div>
+</details>     
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez que l'algorithme <code class="language-">monotonies_tim(T, m)</code> est en $\mathcal{O}(n \cdot m)$ et qu'il rend au plus $\lceil n / m \rceil$ tranches. En déduire que le tri par monotonie utilisant ce découpage est en $\mathcal{O}(n \cdot m + n\ln(n / m))$ pour $1 \leq m \leq n$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Sans les insertions, l'algorithme est en $\mathcal{O}(n)$. Une insertion n'est faite que pour une tranche <code class="language-">T[a:b]</code> d'au plus $m$ éléments et coûte $\mathcal{O}(m^2)$ opérations. Les tranches étant disjointes, il y a au plus $\lceil n / m \rceil$ insertions (une par tranche) : les insertions coûtent $\mathcal{O}(\lceil n / m \rceil \cdot m^2) = \mathcal{O}(n \cdot m)$ opérations.</p>
+<p>Toutes les tranches sauf éventuellement la dernière contiennent au moins $m$ éléments : il y en a au plus $\lceil n / m \rceil$. Les fusions coûtent alors $\mathcal{O}(n + n\ln(n / m))$ opérations, comme pour le tri par monotonie, et le $\mathcal{O}(n)$ est absorbé par le $\mathcal{O}(n \cdot m)$ du découpage.</p>
+</div>
+</details>     
+</div>
+<p>Avec $m$ constant, la complexité reste en $\mathcal{O}(n\ln(n))$ et en $\mathcal{O}(n)$ pour les tableaux triés, mais on a remplacé les premiers niveaux de fusions par des tris par insertion, beaucoup plus rapides sur de petits tableaux. En python, $m$ est choisi entre 32 et 64.</p>
+<p>Enfin, notez que l'on utilise le tri par insertion, qui est stable, pour que le timsort reste stable.</p>
+<h3 id="fusion-avec-moins-de-memoire">Fusion avec moins de mémoire</h3>
+<p>Pour fusionner les tranches consécutives <code class="language-">T[a:b]</code> et <code class="language-">T[b:c]</code>, l'instruction <code class="language-">T[a:c] ← combiner(T[a:b], T[b:c])</code> copie les deux tranches puis crée le tableau résultat : elle utilise $2(c - a)$ cases mémoire supplémentaires, soit jusqu'à $2n$ cases pour la dernière fusion.</p>
+<p>On peut faire beaucoup mieux en ne copiant que la tranche de gauche dans un tableau $G$, puis en fusionnant $G$ et <code class="language-">T[b:c]</code> directement dans <code class="language-">T[a:c]</code>, de gauche à droite :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">combiner_gauche</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">a</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">,</span> <span class="token parameter variable">b</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">,</span> <span class="token parameter variable">c</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">G</span></span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">a</span><span class="token punctuation">:</span><span class="token variable parameter">b</span><span class="token punctuation">]</span>  <span class="token comment"># copie de la tranche de gauche</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">i</span><span class="token punctuation">,</span> <span class="token variable parameter">j</span><span class="token punctuation">,</span> <span class="token variable parameter">k</span></span> <span class="token operator">←</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span><span class="token punctuation">,</span> <span class="token variable parameter">a</span>
+    <span class="token keyword">tant que</span> <span class="token variable parameter">i</span> <span class="token operator">&lt;</span> <span class="token variable parameter">G</span><span class="token punctuation">.</span>longueur<span class="token punctuation">:</span>
+        <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">j</span> <span class="token operator">==</span> <span class="token variable parameter">c</span><span class="token punctuation">)</span> <span class="token keyword">ou</span> <span class="token punctuation">(</span><span class="token variable parameter">G</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">≤</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">k</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">G</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span>
+            <span class="token variable parameter">i</span> <span class="token operator">←</span> <span class="token variable parameter">i</span> <span class="token operator">+</span> <span class="token number">1</span>
+        <span class="token keyword">sinon</span><span class="token punctuation">:</span>
+            <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">k</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span>
+            <span class="token variable parameter">j</span> <span class="token operator">←</span> <span class="token variable parameter">j</span> <span class="token operator">+</span> <span class="token number">1</span>
+        <span class="token variable parameter">k</span> <span class="token operator">←</span> <span class="token variable parameter">k</span> <span class="token operator">+</span> <span class="token number">1</span></code></pre>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez qu'à chaque itération on a <code class="language-">k = a + i + (j - b)</code>. En déduire que :</p>
+<ol>
+<li>l'algorithme n'écrase jamais un élément de <code class="language-">T[b:c]</code> qui n'a pas encore été placé,</li>
+<li>à la fin de la boucle, les éléments de <code class="language-">T[j:c]</code> qui n'ont pas été lus sont déjà à leur place,</li>
+<li>l'algorithme fusionne bien les deux tranches et la fusion est stable.</li>
+</ol>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Au départ <code class="language-">k = a</code>, <code class="language-">i = 0</code> et <code class="language-">j = b</code>. À chaque itération <code class="language-">k</code> augmente de 1, ainsi que <code class="language-">i</code> ou <code class="language-">j</code> : l'égalité est conservée.</p>
+<ol>
+<li>Comme <code class="language-">i ≤ G.longueur = b - a</code>, on a <code class="language-">k ≤ j</code> : l'algorithme écrit dans <code class="language-">T[k]</code> avec <code class="language-">k ≤ j</code>, alors que les éléments de <code class="language-">T[b:c]</code> non encore placés sont dans <code class="language-">T[j:c]</code>. Si <code class="language-">k = j</code>, c'est que <code class="language-">i = G.longueur</code> et la boucle est terminée.</li>
+<li>À la fin de la boucle <code class="language-">i = b - a</code>, donc <code class="language-">k = j</code> : les éléments <code class="language-">T[j:c]</code> restants sont les plus grands et sont déjà à la fin de <code class="language-">T[a:c]</code>.</li>
+<li>L'algorithme fait exactement les mêmes choix que <code class="language-">combiner(G, T[b:c])</code> : la tranche <code class="language-">T[a:c]</code> est triée et, grâce au test <code class="language-">G[i] ≤ T[j]</code>, la fusion est stable.</li>
+</ol>
+</div>
+</details>     
+</div>
+<p>L'algorithme <code class="language-">combiner_gauche</code> n'utilise que $b - a$ cases mémoire supplémentaires. Si la tranche de droite est plus petite, on fait la même chose en la copiant et en fusionnant de droite à gauche, du plus grand élément au plus petit : c'est l'algorithme <code class="language-">combiner_droite(T, a, b, c)</code>, symétrique de <code class="language-">combiner_gauche</code>. On choisit alors de copier la plus petite des deux tranches :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">combiner_tim</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">a</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">,</span> <span class="token parameter variable">b</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">,</span> <span class="token parameter variable">c</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span>
+    <span class="token keyword">si</span> <span class="token variable parameter">b</span> <span class="token operator">-</span> <span class="token variable parameter">a</span> <span class="token operator">≤</span> <span class="token variable parameter">c</span> <span class="token operator">-</span> <span class="token variable parameter">b</span><span class="token punctuation">:</span>
+        combiner_gauche<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">a</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span><span class="token punctuation">,</span> <span class="token variable parameter">c</span><span class="token punctuation">)</span>
+    <span class="token keyword">sinon</span><span class="token punctuation">:</span>
+        combiner_droite<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">a</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span><span class="token punctuation">,</span> <span class="token variable parameter">c</span><span class="token punctuation">)</span></code></pre>
+<p>Cette fusion est stable, en $\mathcal{O}(c - a)$ opérations et n'utilise que $\min(b - a, c - b) \leq (c - a) / 2 \leq n / 2$ cases mémoire supplémentaires. En remplaçant l'instruction <code class="language-">T[a:c] ← combiner(T[a:b], T[b:c])</code> par <code class="language-">combiner_tim(T, a, b, c)</code> dans l'algorithme <code class="language-">fusion_monotonies</code>, on obtient l'algorithme <code class="language-">fusion_monotonies_tim</code>.</p>
+<h3 id="algorithme-final">Algorithme final</h3>
+<p>En rassemblant les trois améliorations, on obtient l'algorithme :</p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">fusion_monotonies_tim</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">débuts</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span><span class="token punctuation">:</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">r</span></span> <span class="token operator">←</span> <span class="token variable parameter">débuts</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token number">1</span>  <span class="token comment"># nombre de tranches triées</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">nouveaux</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token punctuation">(</span><span class="token variable parameter">r</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token builtin">int</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">a</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span><span class="token punctuation">,</span> <span class="token variable parameter">c</span></span> <span class="token operator">←</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span>
+
+    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">j</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">r</span> <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">[</span><span class="token punctuation">:</span>
+        <span class="token variable parameter">a</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span><span class="token punctuation">,</span> <span class="token variable parameter">c</span> <span class="token operator">←</span> <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token number">2</span> <span class="token operator">*</span> <span class="token variable parameter">j</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token number">2</span> <span class="token operator">*</span> <span class="token variable parameter">j</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token number">2</span> <span class="token operator">*</span> <span class="token variable parameter">j</span> <span class="token operator">+</span> <span class="token number">2</span><span class="token punctuation">]</span>
+        combiner_tim<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">a</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span><span class="token punctuation">,</span> <span class="token variable parameter">c</span><span class="token punctuation">)</span>
+        <span class="token variable parameter">nouveaux</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">a</span>
+    <span class="token keyword">si</span> <span class="token variable parameter">r</span> mod <span class="token number">2</span> <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">:</span>  <span class="token comment"># la dernière tranche n'a pas été fusionnée</span>
+        <span class="token variable parameter">nouveaux</span><span class="token punctuation">[</span><span class="token variable parameter">r</span> <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token variable parameter">r</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span>
+    <span class="token variable parameter">nouveaux</span><span class="token punctuation">[</span><span class="token punctuation">(</span><span class="token variable parameter">r</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">débuts</span><span class="token punctuation">[</span><span class="token variable parameter">r</span><span class="token punctuation">]</span>
+    <span class="token keyword">rendre</span> <span class="token variable parameter">nouveaux</span>
+
+<span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">tri_tim</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">m</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">débuts</span></span> <span class="token operator">←</span> monotonies_tim<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">m</span><span class="token punctuation">)</span>
+    <span class="token keyword">tant que</span> <span class="token variable parameter">débuts</span><span class="token punctuation">.</span>longueur <span class="token operator">></span> <span class="token number">2</span><span class="token punctuation">:</span>
+        <span class="token variable parameter">débuts</span> <span class="token operator">←</span> fusion_monotonies_tim<span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">,</span> <span class="token variable parameter">débuts</span><span class="token punctuation">)</span></code></pre>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 bloc-code border-[#4c4f69] bg-[#e6e9ef]">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>code python</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-[#4c4f69]" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token keyword">def</span> <span class="token function">retourner</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> a<span class="token punctuation">,</span> b<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    i<span class="token punctuation">,</span> j <span class="token operator">=</span> a<span class="token punctuation">,</span> b <span class="token operator">-</span> <span class="token number">1</span>
+    <span class="token keyword">while</span> i <span class="token operator">&lt;</span> j<span class="token punctuation">:</span>
+        T<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">,</span> T<span class="token punctuation">[</span>j<span class="token punctuation">]</span> <span class="token operator">=</span> T<span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">,</span> T<span class="token punctuation">[</span>i<span class="token punctuation">]</span>
+        i<span class="token punctuation">,</span> j <span class="token operator">=</span> i <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">,</span> j <span class="token operator">-</span> <span class="token number">1</span>
+
+
+<span class="token keyword">def</span> <span class="token function">insertion</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> a<span class="token punctuation">,</span> m<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    b <span class="token operator">=</span> <span class="token builtin">min</span><span class="token punctuation">(</span>a <span class="token operator">+</span> m<span class="token punctuation">,</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>a <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">,</span> b<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        j <span class="token operator">=</span> i
+        <span class="token keyword">while</span> j <span class="token operator">></span> a <span class="token keyword">and</span> T<span class="token punctuation">[</span>j<span class="token punctuation">]</span> <span class="token operator">&lt;</span> T<span class="token punctuation">[</span>j <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">,</span> T<span class="token punctuation">[</span>j <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">=</span> T<span class="token punctuation">[</span>j <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> T<span class="token punctuation">[</span>j<span class="token punctuation">]</span>
+            j <span class="token operator">-=</span> <span class="token number">1</span>
+
+
+<span class="token keyword">def</span> <span class="token function">sous_tableau_croissant</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> a<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    b <span class="token operator">=</span> a <span class="token operator">+</span> <span class="token number">1</span>
+    <span class="token keyword">while</span> b <span class="token operator">&lt;</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span> <span class="token keyword">and</span> T<span class="token punctuation">[</span>b <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">&lt;=</span> T<span class="token punctuation">[</span>b<span class="token punctuation">]</span><span class="token punctuation">:</span>
+        b <span class="token operator">+=</span> <span class="token number">1</span>
+    <span class="token keyword">return</span> b
+
+
+<span class="token keyword">def</span> <span class="token function">sous_tableau_monotone</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> a<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    b <span class="token operator">=</span> a <span class="token operator">+</span> <span class="token number">1</span>
+    <span class="token keyword">if</span> b <span class="token operator">&lt;</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span> <span class="token keyword">and</span> T<span class="token punctuation">[</span>b<span class="token punctuation">]</span> <span class="token operator">&lt;</span> T<span class="token punctuation">[</span>a<span class="token punctuation">]</span><span class="token punctuation">:</span>
+        <span class="token keyword">while</span> b <span class="token operator">&lt;</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span> <span class="token keyword">and</span> T<span class="token punctuation">[</span>b <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">></span> T<span class="token punctuation">[</span>b<span class="token punctuation">]</span><span class="token punctuation">:</span>
+            b <span class="token operator">+=</span> <span class="token number">1</span>
+        retourner<span class="token punctuation">(</span>T<span class="token punctuation">,</span> a<span class="token punctuation">,</span> b<span class="token punctuation">)</span>
+    <span class="token keyword">else</span><span class="token punctuation">:</span>
+        b <span class="token operator">=</span> sous_tableau_croissant<span class="token punctuation">(</span>T<span class="token punctuation">,</span> a<span class="token punctuation">)</span>
+    <span class="token keyword">return</span> b
+
+
+<span class="token keyword">def</span> <span class="token function">monotonies_tim</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> m<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    débuts <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token boolean">None</span><span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token punctuation">(</span><span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span>
+    r<span class="token punctuation">,</span> a <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span>
+    <span class="token keyword">while</span> a <span class="token operator">&lt;</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        débuts<span class="token punctuation">[</span>r<span class="token punctuation">]</span> <span class="token operator">=</span> a
+        r <span class="token operator">+=</span> <span class="token number">1</span>
+        b <span class="token operator">=</span> sous_tableau_monotone<span class="token punctuation">(</span>T<span class="token punctuation">,</span> a<span class="token punctuation">)</span>
+        <span class="token keyword">if</span> b <span class="token operator">-</span> a <span class="token operator">&lt;</span> m<span class="token punctuation">:</span>
+            insertion<span class="token punctuation">(</span>T<span class="token punctuation">,</span> a<span class="token punctuation">,</span> m<span class="token punctuation">)</span>
+            b <span class="token operator">=</span> a <span class="token operator">+</span> m
+        a <span class="token operator">=</span> b
+    débuts<span class="token punctuation">[</span>r<span class="token punctuation">]</span> <span class="token operator">=</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span>
+    <span class="token keyword">return</span> débuts<span class="token punctuation">[</span><span class="token punctuation">:</span>r <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span>
+
+
+<span class="token keyword">def</span> <span class="token function">combiner_gauche</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> c<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    G <span class="token operator">=</span> T<span class="token punctuation">[</span>a<span class="token punctuation">:</span>b<span class="token punctuation">]</span>
+    i<span class="token punctuation">,</span> j<span class="token punctuation">,</span> k <span class="token operator">=</span> <span class="token number">0</span><span class="token punctuation">,</span> b<span class="token punctuation">,</span> a
+    <span class="token keyword">while</span> i <span class="token operator">&lt;</span> <span class="token builtin">len</span><span class="token punctuation">(</span>G<span class="token punctuation">)</span><span class="token punctuation">:</span>
+        <span class="token keyword">if</span> j <span class="token operator">==</span> c <span class="token keyword">or</span> G<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">&lt;=</span> T<span class="token punctuation">[</span>j<span class="token punctuation">]</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>k<span class="token punctuation">]</span> <span class="token operator">=</span> G<span class="token punctuation">[</span>i<span class="token punctuation">]</span>
+            i <span class="token operator">+=</span> <span class="token number">1</span>
+        <span class="token keyword">else</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>k<span class="token punctuation">]</span> <span class="token operator">=</span> T<span class="token punctuation">[</span>j<span class="token punctuation">]</span>
+            j <span class="token operator">+=</span> <span class="token number">1</span>
+        k <span class="token operator">+=</span> <span class="token number">1</span>
+
+
+<span class="token keyword">def</span> <span class="token function">combiner_droite</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> c<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    D <span class="token operator">=</span> T<span class="token punctuation">[</span>b<span class="token punctuation">:</span>c<span class="token punctuation">]</span>
+    i<span class="token punctuation">,</span> j<span class="token punctuation">,</span> k <span class="token operator">=</span> <span class="token builtin">len</span><span class="token punctuation">(</span>D<span class="token punctuation">)</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">,</span> b <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">,</span> c <span class="token operator">-</span> <span class="token number">1</span>
+    <span class="token keyword">while</span> i <span class="token operator">>=</span> <span class="token number">0</span><span class="token punctuation">:</span>
+        <span class="token keyword">if</span> j <span class="token operator">&lt;</span> a <span class="token keyword">or</span> T<span class="token punctuation">[</span>j<span class="token punctuation">]</span> <span class="token operator">&lt;=</span> D<span class="token punctuation">[</span>i<span class="token punctuation">]</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>k<span class="token punctuation">]</span> <span class="token operator">=</span> D<span class="token punctuation">[</span>i<span class="token punctuation">]</span>
+            i <span class="token operator">-=</span> <span class="token number">1</span>
+        <span class="token keyword">else</span><span class="token punctuation">:</span>
+            T<span class="token punctuation">[</span>k<span class="token punctuation">]</span> <span class="token operator">=</span> T<span class="token punctuation">[</span>j<span class="token punctuation">]</span>
+            j <span class="token operator">-=</span> <span class="token number">1</span>
+        k <span class="token operator">-=</span> <span class="token number">1</span>
+
+
+<span class="token keyword">def</span> <span class="token function">combiner_tim</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> c<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">if</span> b <span class="token operator">-</span> a <span class="token operator">&lt;=</span> c <span class="token operator">-</span> b<span class="token punctuation">:</span>
+        combiner_gauche<span class="token punctuation">(</span>T<span class="token punctuation">,</span> a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> c<span class="token punctuation">)</span>
+    <span class="token keyword">else</span><span class="token punctuation">:</span>
+        combiner_droite<span class="token punctuation">(</span>T<span class="token punctuation">,</span> a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> c<span class="token punctuation">)</span>
+
+
+<span class="token keyword">def</span> <span class="token function">fusion_monotonies_tim</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> débuts<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    r <span class="token operator">=</span> <span class="token builtin">len</span><span class="token punctuation">(</span>débuts<span class="token punctuation">)</span> <span class="token operator">-</span> <span class="token number">1</span>
+    nouveaux <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token boolean">None</span><span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token punctuation">(</span><span class="token punctuation">(</span>r <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span> <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span>
+    <span class="token keyword">for</span> j <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>r <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+        a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> c <span class="token operator">=</span> débuts<span class="token punctuation">[</span><span class="token number">2</span> <span class="token operator">*</span> j<span class="token punctuation">]</span><span class="token punctuation">,</span> débuts<span class="token punctuation">[</span><span class="token number">2</span> <span class="token operator">*</span> j <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> débuts<span class="token punctuation">[</span><span class="token number">2</span> <span class="token operator">*</span> j <span class="token operator">+</span> <span class="token number">2</span><span class="token punctuation">]</span>
+        combiner_tim<span class="token punctuation">(</span>T<span class="token punctuation">,</span> a<span class="token punctuation">,</span> b<span class="token punctuation">,</span> c<span class="token punctuation">)</span>
+        nouveaux<span class="token punctuation">[</span>j<span class="token punctuation">]</span> <span class="token operator">=</span> a
+    <span class="token keyword">if</span> r <span class="token operator">%</span> <span class="token number">2</span> <span class="token operator">==</span> <span class="token number">1</span><span class="token punctuation">:</span>
+        nouveaux<span class="token punctuation">[</span>r <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> débuts<span class="token punctuation">[</span>r <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span>
+    nouveaux<span class="token punctuation">[</span><span class="token punctuation">(</span>r <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span><span class="token punctuation">]</span> <span class="token operator">=</span> débuts<span class="token punctuation">[</span>r<span class="token punctuation">]</span>
+    <span class="token keyword">return</span> nouveaux
+
+
+<span class="token keyword">def</span> <span class="token function">tri_tim</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> m<span class="token operator">=</span><span class="token number">32</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    débuts <span class="token operator">=</span> monotonies_tim<span class="token punctuation">(</span>T<span class="token punctuation">,</span> m<span class="token punctuation">)</span>
+    <span class="token keyword">while</span> <span class="token builtin">len</span><span class="token punctuation">(</span>débuts<span class="token punctuation">)</span> <span class="token operator">></span> <span class="token number">2</span><span class="token punctuation">:</span>
+        débuts <span class="token operator">=</span> fusion_monotonies_tim<span class="token punctuation">(</span>T<span class="token punctuation">,</span> débuts<span class="token punctuation">)</span>
+
+
+T <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">8</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">9</span><span class="token punctuation">,</span> <span class="token number">7</span><span class="token punctuation">]</span>
+tri_tim<span class="token punctuation">(</span>T<span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">)</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span></code></pre>
+</div>
+</details>     
+</div>
+<p>C'est un tri stable. Avec $m$ constant, il est en $\mathcal{O}(n\ln(n))$ opérations, en $\mathcal{O}(n)$ opérations pour les tableaux croissants ou strictement décroissants, et ses fusions n'utilisent que $n / 2$ cases mémoire supplémentaires.</p>
+<p>Le timsort utilisé par python ajoute de nombreuses autres améliorations, que nous ne détaillerons pas :</p>
+<ul>
+<li>le choix de la taille minimale $m$ des tranches (<em>minrun</em>), entre 32 et 64 selon $n$, pour que les fusions soient équilibrées,</li>
+<li>une insertion dichotomique pour compléter les tranches trop petites,</li>
+<li>l'ordre des fusions : les tranches sont fusionnées au fur et à mesure du découpage en garantissant que l'on ne fusionne que des tranches de tailles proches,</li>
+<li>la recherche par dichotomie, avant chaque fusion, des éléments des deux tranches qui sont déjà à leur place,</li>
+<li>le mode <em>galop</em> (<em>galloping</em>) qui, lors d'une fusion, recopie d'un coup les blocs d'éléments consécutifs d'une même tranche.</li>
+</ul>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<p>J'espère que ces différentes améliorations vous ont convaincus qu'on ne recode jamais son algorithme de tri : il sera <strong>toujours</strong> moins bon qu'un algorithme optimisé (avec amour et beaucoup d'huile de coude) par des professionnels.</p>
+</div>
+</div>
 
 
 </article>

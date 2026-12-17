@@ -141,7 +141,7 @@
 <h3 id="exercice-1">Exercice 1</h3>
 <h4 id="1-1-algorithme-python">1.1 Algorithme python</h4>
 <h5 id="1-1-1">1.1.1</h5>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">est_sous_chaîne</span><span class="token punctuation">(</span><span class="token parameter variable">a</span><span class="token punctuation">:</span> <span class="token type class-name">str</span><span class="token punctuation">,</span> <span class="token parameter variable">b</span><span class="token punctuation">:</span> <span class="token type class-name">str</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">est_sous_mot</span><span class="token punctuation">(</span><span class="token parameter variable">a</span><span class="token punctuation">:</span> <span class="token type class-name">str</span><span class="token punctuation">,</span> <span class="token parameter variable">b</span><span class="token punctuation">:</span> <span class="token type class-name">str</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">trouvé</span> <span class="token type class-name">bool</span></span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">j</span> <span class="token type class-name">int</span></span>
     <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">a</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token variable parameter">b</span><span class="token punctuation">.</span>longueur <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">[</span><span class="token punctuation">:</span>
@@ -161,10 +161,10 @@
 <li>Dans le pire des cas, on fait $\mathcal{O}(a.\text{\small longueur} - b.\text{\small longueur})$ itérations de la boucle <code class="language-">pour chaque</code> et $\mathcal{O}(b.\text{\small longueur})$ itération de la boucle <code class="language-">tant que</code>. Comme les autres instructions sont toutes en $\mathcal{O}(1)$, la complexité minimale est alors de $\mathcal{O}(a.\text{\small longueur} \cdot b.\text{\small longueur})$. Ceci arrive si <code class="language-">a = x .. x</code> et <code class="language-">b = x ... xy</code>.</li>
 </ul>
 <h5 id="1-1-3">1.1.3</h5>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode">sous_chaîne<span class="token punctuation">(</span><span class="token variable parameter">a</span><span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span><span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token builtin">int</span></code></pre>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode">sous_mot<span class="token punctuation">(</span><span class="token variable parameter">a</span><span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">,</span> <span class="token variable parameter">b</span><span class="token punctuation">:</span> <span class="token builtin">str</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token builtin">int</span></code></pre>
 <h5 id="1-1-4">1.1.4</h5>
 <p>Il faut rendre un indice, pas juste un booléen :</p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">sous_chaîne</span><span class="token punctuation">(</span><span class="token parameter variable">a</span><span class="token punctuation">:</span> <span class="token type class-name">str</span><span class="token punctuation">,</span> <span class="token parameter variable">b</span><span class="token punctuation">:</span> <span class="token type class-name">str</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">sous_mot</span><span class="token punctuation">(</span><span class="token parameter variable">a</span><span class="token punctuation">:</span> <span class="token type class-name">str</span><span class="token punctuation">,</span> <span class="token parameter variable">b</span><span class="token punctuation">:</span> <span class="token type class-name">str</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">int</span></span><span class="token punctuation">:</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">trouvé</span> <span class="token type class-name">bool</span></span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">j</span> <span class="token type class-name">int</span></span>
     <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">a</span><span class="token punctuation">.</span>longueur <span class="token operator">-</span> <span class="token variable parameter">b</span><span class="token punctuation">.</span>longueur <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">[</span><span class="token punctuation">:</span>
@@ -177,7 +177,7 @@
         <span class="token keyword">si</span> <span class="token variable parameter">trouvé</span><span class="token punctuation">:</span>
             <span class="token keyword">rendre</span> <span class="token variable parameter">i</span>
     <span class="token keyword">rendre</span> <span class="token operator">-</span><span class="token number">1</span></code></pre>
-<p>La boucle <code class="language-">pour chaque</code> va faire varier $i$ pour toutes ses positions de sous-chaînes possibles et la variable <code class="language-">trouvé</code> ne peut valoir <code>Vrai</code> à la sortie de la boucle <code class="language-">tant que</code> que si $b[j] == a[i + j]$ pour tout $0 \leq j &lt; b.\text{\small longueur}$, donc que si $b$ est une sous-chaîne de $a$</p>
+<p>La boucle <code class="language-">pour chaque</code> va faire varier $i$ pour toutes ses positions de sous-mots possibles et la variable <code class="language-">trouvé</code> ne peut valoir <code>Vrai</code> à la sortie de la boucle <code class="language-">tant que</code> que si $b[j] == a[i + j]$ pour tout $0 \leq j &lt; b.\text{\small longueur}$, donc que si $b$ est un sous-mot de $a$</p>
 <h4 id="1-2-bornes">1.2 Bornes</h4>
 <h5 id="1-2-1">1.2.1</h5>
 <p>Il faut au minimum lire les données, c'est à dire vérifier tous les caractères de $a$ et de $b$, la complexité du problème est en $\Omega(a.\text{\small longueur} + b.\text{\small longueur})$.</p>
@@ -212,12 +212,12 @@ $$
 <h3 id="exercice-2">Exercice 2</h3>
 <h4 id="2-1-principe">2.1 Principe</h4>
 <h5 id="2-1-1">2.1.1</h5>
-<p>Pour une position de $i$ donnée si $a[i + j] = b[j]$ pour tout $0 \leq j &lt; m$ $b$ est bien une sous-chaîne de $a$ en position $i$. Sinon soit :</p>
+<p>Pour une position de $i$ donnée si $a[i + j] = b[j]$ pour tout $0 \leq j &lt; m$ $b$ est bien un sous-mot de $a$ en position $i$. Sinon soit :</p>
 <ol>
-<li>$a[i + m -1] \neq b[m-1]$ et n'est pas dans $b[:-1]$ : $b$ ne peut-être une sous-chaîne de $a$ pour tout $i'$ tel que $i \leq i' &lt; i + m$</li>
-<li>$a[i + m -1] \neq b[m-1]$ et est dans $b[:-1]$ : la première position plus strictement plus grande que $i$ où $b$ pourra être une sous-chaîne de $a$ sera celle où on fera correspondre $a[i + m -1]$ avec sa plus grande position dans $b$.</li>
-<li>$a[i + m -1] = b[m-1]$ et n'est pas dans $b[:-1]$ : $b$ ne peut-être une sous-chaîne de $a$ pour tout $i'$ tel que $i &lt; i' &lt; i + m$</li>
-<li>$a[i + m -1] = b[m-1]$ et est dans $b[:-1]$ : la première position plus strictement plus grande que $i$ où $b$ pourra être une sous-chaîne de $a$ sera celle où on fera correspondre $a[i + m -1]$ avec sa plus grande position dans $b$.</li>
+<li>$a[i + m -1] \neq b[m-1]$ et n'est pas dans $b[:-1]$ : $b$ ne peut-être un sous-mot de $a$ pour tout $i'$ tel que $i \leq i' &lt; i + m$</li>
+<li>$a[i + m -1] \neq b[m-1]$ et est dans $b[:-1]$ : la première position plus strictement plus grande que $i$ où $b$ pourra être un sous-mot de $a$ sera celle où on fera correspondre $a[i + m -1]$ avec sa plus grande position dans $b$.</li>
+<li>$a[i + m -1] = b[m-1]$ et n'est pas dans $b[:-1]$ : $b$ ne peut-être un sous-mot de $a$ pour tout $i'$ tel que $i &lt; i' &lt; i + m$</li>
+<li>$a[i + m -1] = b[m-1]$ et est dans $b[:-1]$ : la première position plus strictement plus grande que $i$ où $b$ pourra être un sous-mot de $a$ sera celle où on fera correspondre $a[i + m -1]$ avec sa plus grande position dans $b$.</li>
 </ol>
 <pre><code>
 1.
@@ -348,7 +348,7 @@ a : aaaaaaaaabbbXaaaaaaaaaaaaaa
 b :          BBBbbbYbbbbbb
                 j
 </code></pre>
-<p>alors on a aussi $b[k] = b[j + i' - i + k]$ pour $0\leq k &lt; j + i'-i$. Le plus petit indice $i'$ est donné par la fonction de décalage ! Comme au pire $i' = i + j$ si aucun autre décalage n'est possible on progresse dans la recherche de la sous-chaîne comme le fait l'algorithme.</p>
+<p>alors on a aussi $b[k] = b[j + i' - i + k]$ pour $0\leq k &lt; j + i'-i$. Le plus petit indice $i'$ est donné par la fonction de décalage ! Comme au pire $i' = i + j$ si aucun autre décalage n'est possible on progresse dans la recherche de le sous-mot comme le fait l'algorithme.</p>
 <h4 id="3-3">3.3</h4>
 <h5 id="3-3-1">3.3.1</h5>
 <p>On montre par une récurrence triviale qu'au début de chaque itération :</p>
@@ -362,10 +362,10 @@ b :          BBBbbbYbbbbbb
 <h5 id="3-3-3">3.3.3</h5>
 <p>L'idée est de procéder itérativement. Si on suppose que l'on a toutes les valeurs de $T[l]$ pour $l &lt; i$, on peut trouver $T[l]$ en procédant ainsi :</p>
 <ul>
-<li>si $b[T[i-1]] = b[i-1]$ alors $T[i] = T[i-1] + 1$ puisque l'on peut prolonger la sous-chaîne</li>
+<li>si $b[T[i-1]] = b[i-1]$ alors $T[i] = T[i-1] + 1$ puisque l'on peut prolonger le sous-mot</li>
 <li>si $b[T[i-1]] \neq b[i-1]$ on peut poser $j = T[i-1] + 1$. De là :
 <ul>
-<li>si $b[T[j-1]] = b[i-1]$ alors $T[i] = T[j-1] + 1$ puisque l'on peut prolonger la sous-chaîne</li>
+<li>si $b[T[j-1]] = b[i-1]$ alors $T[i] = T[j-1] + 1$ puisque l'on peut prolonger le sous-mot</li>
 <li>sinon, si $T[j-1] &gt; 1$, on peut recommencer avec une plus petite chaîne en posant $j = T[j-1] + 1$ et en revenant à l'étape précédente</li>
 <li>si $T[j-1] \leq 1$ c'est fini et on a $T[i] = 0$</li>
 </ul>
@@ -474,7 +474,7 @@ b :          BBBbbbYbbbbbb
         <span class="token keyword">print</span><span class="token punctuation">(</span>a<span class="token punctuation">)</span>
         <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">" "</span> <span class="token operator">*</span> i <span class="token operator">+</span> b<span class="token punctuation">)</span>
     <span class="token keyword">else</span><span class="token punctuation">:</span>
-        <span class="token keyword">print</span><span class="token punctuation">(</span>b<span class="token punctuation">,</span> <span class="token string">"n'est pas une sous-chaîne de"</span><span class="token punctuation">,</span> a<span class="token punctuation">)</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span>b<span class="token punctuation">,</span> <span class="token string">"n'est pas un sous-mot de"</span><span class="token punctuation">,</span> a<span class="token punctuation">)</span>
 
 
 <span class="token keyword">for</span> algo <span class="token keyword">in</span> <span class="token punctuation">(</span>naif<span class="token punctuation">,</span> BMH<span class="token punctuation">,</span> KMP<span class="token punctuation">)</span><span class="token punctuation">:</span>

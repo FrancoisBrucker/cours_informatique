@@ -765,7 +765,7 @@ successeur<span class="token punctuation">(</span><span class="token variable pa
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>La complexité de l'algorithme va dépendre du nombre d'éléments dans la liste en entrée. Notons $n = N.\mbox{\small longueur}$.</p>
+<p>La complexité de l'algorithme va dépendre du nombre d'éléments dans la liste en entrée. Notons $n = N.\texttt{\small longueur}$.</p>
 <p>On remarque (facilement) que cette complexité vaut $C(n) = K \cdot \mathcal{O}(1)$ où $K$ est le nombre de fois où l'on rentre dans la boucle <code class="language-">tant que</code>. D'où :</p>
 <ul>
 <li>complexité (max) : parcourt toute la liste (pour une liste uniquement constituée de 1) : $\mathcal{O}(n)$</li>
@@ -779,7 +779,7 @@ successeur<span class="token punctuation">(</span><span class="token variable pa
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Montrez que le nombre moyen d'itérations de la boucle <code class="language-">tant que</code> sous un modèle que vous expliciterez, vaut (avec $n = N.\mbox{\small longueur}$) :</p>
+<p>Montrez que le nombre moyen d'itérations de la boucle <code class="language-">tant que</code> sous un modèle que vous expliciterez, vaut (avec $n = N.\texttt{\small longueur}$) :</p>
 <div>
 $$
 W_\text{moy}(n) = \mathcal{O}(1) \cdot \sum_{i=0}^{n-1} i \cdot \frac{1}{2^{i+1}}
@@ -804,7 +804,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>On suppose que chaque nombre décrit par $N$ peut apparaître de façon équiprobable. En posant $n = N.\mbox{\small longueur}$, séparons les $2^n$ nombres possibles en classes selon le nombre d'itérations dans la boucle :</p>
+<p>On suppose que chaque nombre décrit par $N$ peut apparaître de façon équiprobable. En posant $n = N.\texttt{\small longueur}$, séparons les $2^n$ nombres possibles en classes selon le nombre d'itérations dans la boucle :</p>
 <ul>
 <li>premier élément <code class="language-">N[0]</code> vaut 0 : 0 itération. Vrai pour $2^n/2$ nombres. Probabilité de $1/2$.</li>
 <li>premiers éléments valent <code class="language-">[1, 0]</code> : 1 itération. Vrai pour $(2^n/2)/2 = 2^n/4$ nombres. Probabilité de $1/4$.</li>

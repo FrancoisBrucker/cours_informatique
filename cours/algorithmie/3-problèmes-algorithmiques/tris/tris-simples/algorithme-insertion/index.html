@@ -106,23 +106,23 @@
 </ul>
 <p>Pour que l'on puisse continuer, il faut s'arranger pour que <code class="language-">T[:i+1]</code> soit trié. Pour cela, on peut utiliser le fait que <code class="language-">T[:i+1]</code> est trié si et seulement si :</p>
 <ul>
-<li><code class="language-">T[1] &gt;= T[0]</code></li>
-<li><code class="language-">T[2] &gt;= T[1]</code></li>
+<li><code class="language-">T[1] ≥ T[0]</code></li>
+<li><code class="language-">T[2] ≥ T[1]</code></li>
 <li>...</li>
-<li><code class="language-">T[i] &gt;= T[i-1]</code></li>
+<li><code class="language-">T[i] ≥ T[i-1]</code></li>
 </ul>
 <p>Dans notre cas, toutes les conditions sont vérifiées sauf la dernière. Si l'on échange <code class="language-">T[i]</code> et <code class="language-">T[i-1]</code> toutes les conditions seront vérifiées sauf peut-être l'avant-dernière. Si elle n'est pas vérifiée on peut échanger <code class="language-">T[i-1]</code> et <code class="language-">T[i-2]</code> et alors toutes les conditions seront vérifiées sauf peut-être l'avant-avant-dernière, que l'on peut à nouveau échanger, et ainsi de suite jusqu'à ce que toutes les conditions soient vérifiées.</p>
 <p>Cette analyse (ce n'est pas encore une preuve formelle) nous permet de dégager le principe suivant :</p>
-<p>On vérifie itérativement que <code class="language-">T[i] &gt;= T[i-1]</code> et si ce n'est pas le cas on fait <em>remonter</em> <code class="language-">T[i]</code> par échanges successifs à la première place où il sera plus grand que le précédent.</p>
+<p>On vérifie itérativement que <code class="language-">T[i] ≥ T[i-1]</code> et si ce n'est pas le cas on fait <em>remonter</em> <code class="language-">T[i]</code> par échanges successifs à la première place où il sera plus grand que le précédent.</p>
 <p>Ce qui se traduit en pseudo-code :</p>
 <p><span id="algorithme-tri-insertion"></span></p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">insertion</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span></span> <span class="token punctuation">:</span>
-    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">i</span><span class="token punctuation">,</span> <span class="token variable parameter">j</span> <span class="token type class-name">int</span></span>
-    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">[</span><span class="token punctuation">:</span>  <span class="token comment"># boucle principale</span>
-        <span class="token variable parameter">j</span> <span class="token operator">←</span> <span class="token variable parameter">i</span>
-        <span class="token keyword">tant que</span> <span class="token punctuation">(</span><span class="token variable parameter">j</span> <span class="token operator">></span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token keyword">ET</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>  <span class="token comment"># boucle intérieure</span>
-            <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span>
-            <span class="token variable parameter">j</span> <span class="token operator">←</span> <span class="token variable parameter">j</span> <span class="token operator">-</span> <span class="token number">1</span></code></pre>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">insertion</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span></span>
+<span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">i</span><span class="token punctuation">,</span> <span class="token variable parameter">j</span> <span class="token type class-name">int</span></span></span>
+<span class="highlight-line">    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">[</span><span class="token punctuation">:</span>  <span class="token comment"># boucle principale</span></span>
+<span class="highlight-line">        <span class="token variable parameter">j</span> <span class="token operator">←</span> <span class="token variable parameter">i</span></span>
+<span class="highlight-line">        <span class="token keyword">tant que</span> <span class="token punctuation">(</span><span class="token variable parameter">j</span> <span class="token operator">></span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token keyword">ET</span> <span class="token punctuation">(</span><span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span>  <span class="token comment"># boucle intérieure</span></span>
+<span class="highlight-line">            <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span> <span class="token operator">-</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">j</span><span class="token punctuation">]</span></span>
+<span class="highlight-line">            <span class="token variable parameter">j</span> <span class="token operator">←</span> <span class="token variable parameter">j</span> <span class="token operator">-</span> <span class="token number">1</span></span></code></pre>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 bloc-code border-[#4c4f69] bg-[#e6e9ef]">
 <details>
 <summary class="list-none py-0.5">
@@ -150,7 +150,7 @@
 </details>     
 </div>
 <p>L'algorithme <code class="language-">insertion</code>, comme l'algorithme <code class="language-">sélection</code>, <strong>modifie</strong> le tableau passé en paramètre : c'est <a href="../algorithme-s%C3%A9lection/#d%C3%A9finition-in-place">un tri in place</a>.</p>
-<p>Pour garantir que <code class="language-">T[j - 1]</code> soit toujours valide (il faut que $j-1 \geq 0$), on place en tête de la condition <code class="language-">(T[j] &lt; T[j - 1])</code> de la ligne 5 <a href="https://en.wikipedia.org/wiki/Sentinel_value">la sentinelle</a> <code class="language-">(j &gt; 0)</code>. Les deux conditions étant liées par un <code class="language-">ET</code>, le pseudo-code (comme python et la plupart des langages de programmation) n'évaluera la seconde condition <strong>que si la première est vérifiée</strong> (un <code class="language-">ET</code> ne peut être vrai que si les deux conditions sont vraies. Si la première condition est fausse, il est impossible que le <code class="language-">ET</code> soit vrai il est donc inutile de vérifier la seconde condition).</p>
+<p>Pour garantir que <code class="language-">T[j - 1]</code> soit toujours valide (il faut que $j-1 \geq 0$), on place en tête de la condition <code class="language-">(T[j] &lt; T[j - 1])</code> de la ligne 5 <a href="https://en.wikipedia.org/wiki/Sentinel_value">la sentinelle</a> <code class="language-">(j &gt; 0)</code>. Les deux conditions étant liées par un <code class="language-">ET</code>, le pseudo-code (comme python et la plupart des langages de programmation) n'évaluera la seconde condition <strong>que si la première est vérifiée</strong> (un <code class="language-">ET</code> ne peut être vrai que si les deux conditions sont vraies. Si la première condition est fausse, il est impossible que le <code class="language-">ET</code> soit vrai : il est donc inutile de vérifier la seconde condition).</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
@@ -177,7 +177,7 @@
 </div>
 <h2 id="preuve"><span id="preuve-insertion"></span> Preuve</h2>
 <p>Le principe de programmation du tri par insertion est correct puisque <code class="language-">est_trie</code> est prouvé. Mais il faut vérifier qu'il est bien mis en œuvre dans l'algorithme.</p>
-<p>On a ici deux boucles imbriquées (boucle principale et intérieure), il nous faut donc a priori deux invariants de boucles, le second (du <code class="language-">tant que</code>) nous servant à prouver le premier (du <code class="language-">pour chaque</code>)</p>
+<p>On a ici deux boucles imbriquées (boucle principale et intérieure), il nous faut donc a priori deux invariants de boucles, le second (du <code class="language-">tant que</code>) nous servant à prouver le premier (du <code class="language-">pour chaque</code>).</p>
 <p>Comme l'algorithme du tri par insertion mime l'algorithme de reconnaissance, le premier invariant, celui de la boucle principale <code class="language-">pour chaque</code> va être le même :</p>
 <blockquote>
 <p><strong>Invariant de boucle :</strong> À la fin d'une itération de la boucle principale <code class="language-">pour chaque</code>, les $i + 1$ premiers éléments du tableau sont triés.</p>
@@ -192,16 +192,16 @@
 <li>soit $j=i=1$ et $T[0] \leq T[1]$ (car la boucle s'est arrêtée)</li>
 <li>soit $j=0$ et $T[0] \leq T[1]$ (invariant de boucle)</li>
 </ul>
-<p>Dans les 2 cas, les 2 premiers éléments de $T$ sont triés. L'initialisation de l'invariant est Ok.</p>
-<p>On suppose l'invariant vrai à la fin de la $i-1$ ème boucle et on regarde à la fin de la $i$ ème boucle.</p>
-<p>La $i$ ème itération de la boucle <code class="language-">pour chaque</code> (ligne 3), a fonctionné ainsi :</p>
+<p>Dans les 2 cas, les 2 premiers éléments de $T$ sont triés. L'initialisation de l'invariant est OK.</p>
+<p>On suppose l'invariant vrai à la fin de la $(i-1)$ème itération et on regarde à la fin de la $i$ème itération.</p>
+<p>La $i$ème itération de la boucle <code class="language-">pour chaque</code> (ligne 3) a fonctionné ainsi :</p>
 <ul>
 <li>ligne 4 : on a : <code class="language-">T[:i+1] = T[:i] + [T[j]]</code> ($j = i$)</li>
 <li>à la sortie de la boucle <code class="language-">tant que</code>, en notant <code class="language-">T</code> le tableau avant la boucle <code class="language-">tant que</code> et <code class="language-">T'</code> le tableau en fin de <code class="language-">tant que</code>, on a :
 <ol>
-<li><code class="language-">T'[:i+1] = T[:j] + [T[j]] + T[j:i]</code></li>
-<li><code class="language-">T[:j]</code> trié (invariant de la boucle <code class="language-">pour chaque</code>) et <code class="language-">T[j] &gt;= T[j-1]</code> (car on est sorti de la boucle <code class="language-">tant que</code>)</li>
-<li><code class="language-">T[j:i]</code> trié (invariant de la boucle <code class="language-">pour chaque</code>) et <code class="language-">T[j] &lt; T[j+1]</code> (invariant de la boucle <code class="language-">tant que</code>)</li>
+<li><code class="language-">T'[:i+1] = T[:j] + [T[i]] + T[j:i]</code></li>
+<li><code class="language-">T[:j]</code> trié (invariant de la boucle <code class="language-">pour chaque</code>) et, si $j &gt; 0$, <code class="language-">T[i] ≥ T[j-1]</code> (car on est sorti de la boucle <code class="language-">tant que</code>)</li>
+<li><code class="language-">T[j:i]</code> trié (invariant de la boucle <code class="language-">pour chaque</code>) et, si $j &lt; i$, <code class="language-">T[i] &lt; T[j]</code> (invariant de la boucle <code class="language-">tant que</code>)</li>
 </ol>
 </li>
 </ul>
@@ -227,7 +227,7 @@ $$
 <p>Comme $K_i$ n'est pas constant pour chaque itération de la boucle principale <code class="language-">pour chaque</code> il faut regarder les valeurs extrêmes que peut prendre $K$ :</p>
 <ul>
 <li>si le tableau est déjà trié : on ne rentre jamais dans la boucle secondaire <code class="language-">tant que</code> : $K = 0$ pour chaque itération.</li>
-<li>si le tableau est trié à l'envers : pour la $i$-ème itération de la boucle principale <code class="language-">pour chaque</code>, on aura $K=i$. C'est de plus le maximum théorique possible ($j=i$ initialement et j décroît de 1 à chaque itération de la boucle secondaire <code class="language-">tant que</code>).</li>
+<li>si le tableau est trié à l'envers : pour la $i$-ème itération de la boucle principale <code class="language-">pour chaque</code>, on aura $K=i$. C'est de plus le maximum théorique possible ($j=i$ initialement et $j$ décroît de 1 à chaque itération de la boucle secondaire <code class="language-">tant que</code>).</li>
 </ul>
 <p>On a donc 2 cas extrêmes pour le calcul :</p>
 <ol>
@@ -250,7 +250,7 @@ $$
 <p>La complexité min est différente de la complexité maximale. On va donc calculer la complexité en moyenne pour connaître la complexité pour des données <em>standard</em>.</p>
 <p>On va prendre <a href="../../../../2-complexit%C3%A9s/complexit%C3%A9-moyenne/#d%C3%A9finition-mod%C3%A8le-tableau-al%C3%A9atoire">le modèle aléatoire</a> qu'on a déjà beaucoup utilisé pour nos calculs.</p>
 <p>Sous ce modèle, l'intuition (forgée par tous les exemples que l'on a déjà vus) nous murmure que si les valeurs du tableau sont au départ uniformément réparties on va remonter de la moitié des $i$ cases possibles à chaque itération puisque $T[i]$ a autant de chances d'être plus petit que plus grand que chacun des éléments de $T[:i]$.</p>
-<p>Montrons le précisément :</p>
+<p>Montrons-le précisément :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -258,7 +258,7 @@ $$
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Le nombre moyen d'itérations de $K_i$ est égal à</p>
+<p>Le nombre moyen d'itérations $K_i$ de la boucle <code class="language-">tant que</code> lors de la $i$ème itération de la boucle principale est égal à :</p>
 <div>
 $$
 \mathbb{E}[K_i] = \frac{i}{2}
@@ -295,7 +295,7 @@ $$
 <li>...</li>
 <li>$0$ remontée si $T[i]$ est le plus grand élément de $T[:i+1]$</li>
 </ul>
-<p>La probabilité de faire $k$ remontées est donc égale à la probabilité que $T[i]$ soit le $i-k + 1$ ème plus petit élément de $T[:i+1]$. <a href="../../../../2-complexit%C3%A9s/complexit%C3%A9-moyenne/#proba-k-tableau-al%C3%A9atoire">Cette probabilité est toujours la même</a> et vaut $\frac{1}{i+1}$ puisque tout se passe comme si on avait une permutation d'un tableau de taille $i+1$ ($T[:i+1]$). Donc :</p>
+<p>La probabilité de faire $k$ remontées est donc égale à la probabilité que $T[i]$ soit le $(i-k+1)$ème plus petit élément de $T[:i+1]$. <a href="../../../../2-complexit%C3%A9s/complexit%C3%A9-moyenne/#proba-k-tableau-al%C3%A9atoire">Cette probabilité est toujours la même</a> et vaut $\frac{1}{i+1}$ puisque tout se passe comme si on avait une permutation d'un tableau de taille $i+1$ ($T[:i+1]$). Donc :</p>
 <div>
 $$
 \begin{array}{lcl}
@@ -354,7 +354,7 @@ $$
 </div>
 <h2 id="optimisation">Optimisation</h2>
 <p>Une implémentation courante du tri par insertion est la suivante :</p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">insertion</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span></span> <span class="token punctuation">:</span>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">insertion</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span></span><span class="token punctuation">:</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">i</span><span class="token punctuation">,</span> <span class="token variable parameter">j</span><span class="token punctuation">,</span> <span class="token variable parameter">courant</span> <span class="token type class-name">int</span></span>
     
     <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">[</span><span class="token punctuation">:</span>

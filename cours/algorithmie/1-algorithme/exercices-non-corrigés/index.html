@@ -118,7 +118,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Écrivez (et prouvez) un algorithme de signature <code class="language-">étendre([]int, int) → []int</code> qui ajoute n 0 à la fin du tableau. Par exemple :</p>
+<p>Écrivez (et prouvez) un algorithme de signature <code class="language-">étendre([]int, int) → []int</code> qui ajoute $n$ zéros à la fin du tableau ($n$ étant le second paramètre). Par exemple :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode">étendre<span class="token punctuation">(</span><span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">)</span> <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">0</span><span class="token punctuation">]</span></code></pre>
 </div>
 </div>
@@ -175,7 +175,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Si <code class="language-">s</code> est une chaîne de caractères uniquement formée de parenthèses ouvrantes et fermantes, écrivez un algorithme de signature <code class="language-">couple(s: str, i: int) → int</code> qui rend l'index de la parenthèse associée à celle d'indice <code class="language-">i</code> ou -1 si elle n'existe pas (et <code class="language-">s</code> n'est pas un bon parenthésage). Par exemple :</p>
+<p>Si <code class="language-">s</code> est une chaîne de caractères uniquement formée de parenthèses ouvrantes et fermantes, écrivez un algorithme de signature <code class="language-">couple(s: str, i: int) → int</code> qui rend l'indice de la parenthèse associée à celle d'indice <code class="language-">i</code> ou -1 si elle n'existe pas (et <code class="language-">s</code> n'est pas un bon parenthésage). Par exemple :</p>
 <ul>
 <li><code class="language-">couple(&quot;(())()&quot;, 0) = 3</code></li>
 <li><code class="language-">couple(&quot;(())()(&quot;, 5) = 4</code></li>
@@ -229,7 +229,7 @@
 <li>
 <p><strong>paramètres d'entrée</strong> :</p>
 <ol>
-<li>une liste de $n+1$ réels $[a_0, \dots, a_n]$ $n \geq 0$</li>
+<li>un tableau de $n+1$ réels $[a_0, \dots, a_n]$ $n \geq 0$</li>
 <li>un réel $x$</li>
 </ol>
 </li>
@@ -262,8 +262,8 @@
 <li>
 <p><strong>paramètres d'entrée</strong> :</p>
 <ol>
-<li>une liste de réels $[a_0, \dots, a_n]$</li>
-<li>une liste de réels $[b_0, \dots, b_m]$</li>
+<li>un tableau de réels $[a_0, \dots, a_n]$</li>
+<li>un tableau de réels $[b_0, \dots, b_m]$</li>
 </ol>
 </li>
 <li>
@@ -288,13 +288,13 @@
 <ul>
 <li><strong>paramètres d'entrée</strong> :
 <ol>
-<li>une liste de réels $[a_0, \dots, a_n]$</li>
-<li>une liste de réels $[b_0, \dots, b_m]$</li>
+<li>un tableau de réels $[a_0, \dots, a_n]$</li>
+<li>un tableau de réels $[b_0, \dots, b_m]$</li>
 </ol>
 </li>
 <li><strong>sortie</strong> :
 <ul>
-<li>une liste $[c_0, \dots, c_{m+n}]$ telle que $c_k = \sum_{i+j=k}a_ib_j$ pour tout $0\leq k \leq m+n$</li>
+<li>un tableau $[c_0, \dots, c_{m+n}]$ telle que $c_k = \sum_{i+j=k}a_ib_j$ pour tout $0\leq k \leq m+n$</li>
 </ul>
 </li>
 </ul>

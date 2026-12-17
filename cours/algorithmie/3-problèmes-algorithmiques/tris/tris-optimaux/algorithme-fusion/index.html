@@ -98,16 +98,15 @@
   </div>
   
 
-  <p>Le <a href="https://fr.wikipedia.org/wiki/Tri_fusion">tri fusion</a> est un tri de complexité optimale : $\Theta(n\ln(n))$ opérations où $n$ est la taille de la liste en entrée. Il fonctionne selon le principe algorithmique <a href="https://fr.wikipedia.org/wiki/Diviser_pour_r%C3%A9gner_(informatique)">diviser pour régner</a> :</p>
+  <p>Le <a href="https://fr.wikipedia.org/wiki/Tri_fusion">tri fusion</a> est un tri de complexité optimale : $\Theta(n\ln(n))$ opérations où $n$ est la taille du tableau en entrée. Il fonctionne selon le principe algorithmique <a href="https://fr.wikipedia.org/wiki/Diviser_pour_r%C3%A9gner_(informatique)">diviser pour régner</a> :</p>
 <p>Un algorithme de la forme <strong><em>diviser pour régner</em></strong> fonctionne en deux parties :</p>
 <ol>
 <li><strong>résoudre</strong> $k$ sous-problèmes du problème initial</li>
 <li><strong>combiner</strong> les $k$ solutions des sous-problèmes en une solution du problème initial</li>
 </ol>
 <p>Comme il s'utilise lui-même pour résoudre les sous-problèmes, sa forme générale est :</p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode">
-<span class="token signature"><span class="token builtin">fonction</span> <span class="token function">création_données_sous_problèmes</span><span class="token punctuation">(</span><span class="token parameter variable">données</span><span class="token punctuation">:</span> <span class="token type class-name">T</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]T</span></span>                    <span class="token comment"># dépend de l'algorithme</span>
-<span class="token signature"><span class="token builtin">fonction</span> <span class="token function">combiner_solutions_sous_problèmes</span><span class="token punctuation">(</span><span class="token parameter variable">données_sous_problèmes</span><span class="token punctuation">:</span> <span class="token type class-name">[]T'</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">T'</span></span>  <span class="token comment"># dépend de l'algorithme</span>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">fonction</span> <span class="token function">création_données_sous_problèmes</span><span class="token punctuation">(</span><span class="token parameter variable">données</span><span class="token punctuation">:</span> <span class="token type class-name">T</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]T</span></span>                    <span class="token comment"># dépend de l'algorithme</span>
+<span class="token signature"><span class="token builtin">fonction</span> <span class="token function">combiner</span><span class="token punctuation">(</span><span class="token parameter variable">solutions_sous_problèmes</span><span class="token punctuation">:</span> <span class="token type class-name">[]T'</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">T'</span></span>  <span class="token comment"># dépend de l'algorithme</span>
 
 <span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">diviser_pour_régner</span><span class="token punctuation">(</span><span class="token parameter variable">données</span><span class="token punctuation">:</span> <span class="token type class-name">T</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">T'</span></span><span class="token punctuation">:</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">données_sous_problèmes</span></span> <span class="token operator">←</span> création_données_sous_problèmes<span class="token punctuation">(</span><span class="token variable parameter">données</span><span class="token punctuation">)</span>
@@ -121,14 +120,13 @@
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
 <div class="pl-8 mr-8">
-<p>L'intérêt de cette méthode est que si la complexité de la fonction <code class="language-">combiner</code> est faible, c'est à dire s'<strong>il est facile de créer une solution globale à partir de solutions partielles</strong>, la complexité de l'algorithme l'est également.</p>
+<p>L'intérêt de cette méthode est que si la complexité de la fonction <code class="language-">combiner</code> est faible, c'est-à-dire s'<strong>il est facile de créer une solution globale à partir de solutions partielles</strong>, la complexité de l'algorithme l'est également.</p>
 </div>
 </div>
 <h2 id="combiner">Combiner</h2>
 <p>Pour un tri, si on scinde le tableau en tableaux plus petits que l'on trie, le but de la fonction <code class="language-">combiner</code> est de créer un tableau trié à partir de tableaux <strong>triés</strong>.</p>
 <p>L'algorithme ci-après le fait de façon optimale, en $\mathcal{O}(\vert T_1 \vert + \vert T_2 \vert)$ :</p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"></span>
-<span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">combiner</span><span class="token punctuation">(</span><span class="token parameter variable">T₁</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">T₂</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span><span class="token punctuation">:</span></span>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="highlight-line"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">combiner</span><span class="token punctuation">(</span><span class="token parameter variable">T₁</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">T₂</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span><span class="token punctuation">:</span></span>
 <span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">i₁</span></span> <span class="token operator">←</span> <span class="token number">0</span></span>
 <span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">i₂</span></span> <span class="token operator">←</span> <span class="token number">0</span></span>
 <span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">T</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">T₁</span><span class="token punctuation">.</span>longueur <span class="token operator">+</span> <span class="token variable parameter">T₂</span><span class="token punctuation">.</span>longueur<span class="token punctuation">]</span><span class="token builtin">int</span></span>
@@ -140,7 +138,7 @@
 <span class="highlight-line">        <span class="token keyword">sinon si</span> <span class="token variable parameter">i₁</span> <span class="token operator">==</span> <span class="token variable parameter">T₁</span><span class="token punctuation">.</span>longueur<span class="token punctuation">:</span></span>
 <span class="highlight-line">            <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T₂</span><span class="token punctuation">[</span><span class="token variable parameter">i₂</span><span class="token punctuation">]</span></span>
 <span class="highlight-line">            <span class="token variable parameter">i₂</span> <span class="token operator">←</span> <span class="token variable parameter">i₂</span> <span class="token operator">+</span> <span class="token number">1</span></span>
-<span class="highlight-line">        <span class="token keyword">sinon si</span> <span class="token variable parameter">T₁</span><span class="token punctuation">[</span><span class="token variable parameter">i₁</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token variable parameter">T₂</span><span class="token punctuation">[</span><span class="token variable parameter">i₂</span><span class="token punctuation">]</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">        <span class="token keyword">sinon si</span> <span class="token variable parameter">T₁</span><span class="token punctuation">[</span><span class="token variable parameter">i₁</span><span class="token punctuation">]</span> <span class="token operator">≤</span> <span class="token variable parameter">T₂</span><span class="token punctuation">[</span><span class="token variable parameter">i₂</span><span class="token punctuation">]</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">            <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T₁</span><span class="token punctuation">[</span><span class="token variable parameter">i₁</span><span class="token punctuation">]</span></span>
 <span class="highlight-line">            <span class="token variable parameter">i₁</span> <span class="token operator">←</span> <span class="token variable parameter">i₁</span> <span class="token operator">+</span> <span class="token number">1</span></span>
 <span class="highlight-line">        <span class="token keyword">sinon</span><span class="token punctuation">:</span></span>
@@ -150,13 +148,13 @@
 <h3 id="fonctionnement"><span id="fonctionnement-colle"></span> Fonctionnement</h3>
 <p>On vérifie pour deux petits tableaux <strong>triés</strong>. Les indices <code class="language-">i₁</code> et <code class="language-">i₂</code> marquent les positions possibles du prochain élément à ajouter dans <code class="language-">T</code>. Par exemple pour <code class="language-">T₁=[1, 4, 7]</code> et <code class="language-">T₂=[0, 2, 3, 98]</code>. <code class="language-">T</code> vaudra :</p>
 <ol>
-<li><code class="language-">[0]</code> après la 1ère itération (<code class="language-">i₁=0</code> et <code class="language-">i₂=1</code>)</li>
-<li><code class="language-">[0, 1]</code> après la 2nde itération (<code class="language-">i₁=1</code> et <code class="language-">i₂=1</code>)</li>
-<li><code class="language-">[0, 1, 2]</code> après la 3ème itération (<code class="language-">i₁=1</code> et <code class="language-">i₂=2</code>)</li>
-<li><code class="language-">[0, 1, 2, 3]</code> après la 4ème itération (<code class="language-">i₁=1</code> et <code class="language-">i₂=3</code>)</li>
-<li><code class="language-">[0, 1, 2, 3, 4]</code> après la 5ème itération (<code class="language-">i₁=2</code> et <code class="language-">i₂=3</code>)</li>
-<li><code class="language-">[0, 1, 2, 3, 4, 7]</code> après la 6ème itération (<code class="language-">i₁=3</code> et <code class="language-">i₂=3</code>)</li>
-<li><code class="language-">[0, 1, 2, 3, 4, 7, 98]</code> après la 7ème itération (<code class="language-">i₁=3</code> et <code class="language-">i₂=4</code>)</li>
+<li><code class="language-">[0]</code> après la 1re itération (<code class="language-">i₁=0</code> et <code class="language-">i₂=1</code>)</li>
+<li><code class="language-">[0, 1]</code> après la 2e itération (<code class="language-">i₁=1</code> et <code class="language-">i₂=1</code>)</li>
+<li><code class="language-">[0, 1, 2]</code> après la 3e itération (<code class="language-">i₁=1</code> et <code class="language-">i₂=2</code>)</li>
+<li><code class="language-">[0, 1, 2, 3]</code> après la 4e itération (<code class="language-">i₁=1</code> et <code class="language-">i₂=3</code>)</li>
+<li><code class="language-">[0, 1, 2, 3, 4]</code> après la 5e itération (<code class="language-">i₁=2</code> et <code class="language-">i₂=3</code>)</li>
+<li><code class="language-">[0, 1, 2, 3, 4, 7]</code> après la 6e itération (<code class="language-">i₁=3</code> et <code class="language-">i₂=3</code>)</li>
+<li><code class="language-">[0, 1, 2, 3, 4, 7, 98]</code> après la 7e itération (<code class="language-">i₁=3</code> et <code class="language-">i₂=4</code>)</li>
 </ol>
 <h3 id="preuve"><span id="preuve-colle"></span> Preuve</h3>
 <p>À chaque itération de la boucle, soit <code class="language-">i₁</code> soit <code class="language-">i₂</code> augmente. Au bout des <code class="language-">T.longueur</code> itérations on aura <code class="language-">i₁</code> = <code class="language-">T₁.longueur</code> et <code class="language-">i₂</code> = <code class="language-">T₂.longueur</code>. Les indices <code class="language-">i₁</code> et <code class="language-">i₂</code> marquant les positions possibles du prochain élément à ajouter dans <code class="language-">T</code>, l'invariant de boucle que l'on peut facilement prouver est :</p>
@@ -192,7 +190,7 @@
 <span class="highlight-line">    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">T</span></span> <span class="token operator">←</span> <span class="token punctuation">[</span><span class="token variable parameter">T₁</span><span class="token punctuation">.</span>longueur <span class="token operator">+</span> <span class="token variable parameter">T₂</span><span class="token punctuation">.</span>longueur<span class="token punctuation">]</span><span class="token builtin">int</span></span>
 <span class="highlight-line"></span>
 <span class="highlight-line">    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur<span class="token punctuation">[</span><span class="token punctuation">:</span></span>
-<span class="highlight-line">        <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">i₂</span> <span class="token operator">==</span> <span class="token variable parameter">T₂</span><span class="token punctuation">.</span>longueur<span class="token punctuation">)</span> <span class="token keyword">OU</span> <span class="token punctuation">(</span><span class="token variable parameter">T₁</span><span class="token punctuation">[</span><span class="token variable parameter">i₁</span><span class="token punctuation">]</span> <span class="token operator">&lt;</span> <span class="token variable parameter">T₂</span><span class="token punctuation">[</span><span class="token variable parameter">i₂</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">        <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">i₂</span> <span class="token operator">==</span> <span class="token variable parameter">T₂</span><span class="token punctuation">.</span>longueur<span class="token punctuation">)</span> <span class="token keyword">OU</span> <span class="token punctuation">(</span><span class="token variable parameter">T₁</span><span class="token punctuation">[</span><span class="token variable parameter">i₁</span><span class="token punctuation">]</span> <span class="token operator">≤</span> <span class="token variable parameter">T₂</span><span class="token punctuation">[</span><span class="token variable parameter">i₂</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">:</span></span>
 <span class="highlight-line">            <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">T₁</span><span class="token punctuation">[</span><span class="token variable parameter">i₁</span><span class="token punctuation">]</span></span>
 <span class="highlight-line">            <span class="token variable parameter">i₁</span> <span class="token operator">←</span> <span class="token variable parameter">i₁</span> <span class="token operator">+</span> <span class="token number">1</span></span>
 <span class="highlight-line">        <span class="token keyword">sinon</span><span class="token punctuation">:</span></span>
@@ -224,14 +222,14 @@
 </details>     
 </div>
 <h2 id="pseudo-code">Pseudo-code</h2>
-<p>Avec notre fonction <code class="language-">combiner(T₁, T₂)</code> le pseudo code de l'algorithme fusion est :</p>
+<p>Avec notre fonction <code class="language-">combiner(T₁, T₂)</code> le pseudo-code de l'algorithme fusion est :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">fusion</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">[]int</span></span><span class="token punctuation">:</span>
     <span class="token keyword">si</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">&lt;</span> <span class="token number">2</span><span class="token punctuation">:</span>
         <span class="token keyword">rendre</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token punctuation">]</span>  <span class="token comment"># une copie de T</span>
     
-    <span class="token comment"># création des sous problèmes</span>
+    <span class="token comment"># création des sous-problèmes</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">milieu</span></span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">.</span>longueur <span class="token operator">//</span> <span class="token number">2</span>         <span class="token comment"># division entière. Attention aux longueurs impaires</span>
-    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">T₁</span><span class="token punctuation">,</span> <span class="token variable parameter">T₂</span></span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token variable parameter">milieu</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">milieu</span><span class="token punctuation">:</span><span class="token punctuation">]</span>  <span class="token comment"># les tableau ne seront pas de même longueur</span>
+    <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">T₁</span><span class="token punctuation">,</span> <span class="token variable parameter">T₂</span></span> <span class="token operator">←</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token variable parameter">milieu</span><span class="token punctuation">]</span><span class="token punctuation">,</span> <span class="token variable parameter">T</span><span class="token punctuation">[</span><span class="token variable parameter">milieu</span><span class="token punctuation">:</span><span class="token punctuation">]</span>  <span class="token comment"># les tableaux ne seront pas de même longueur</span>
 
     <span class="token comment"># combiner</span>
     <span class="token definition"><span class="token ref keyword">ref</span> <span class="token variable parameter">T₁_trié</span><span class="token punctuation">,</span> <span class="token variable parameter">T₂_trié</span></span> <span class="token operator">←</span> fusion<span class="token punctuation">(</span><span class="token variable parameter">T₁</span><span class="token punctuation">)</span><span class="token punctuation">,</span> fusion<span class="token punctuation">(</span><span class="token variable parameter">T₂</span><span class="token punctuation">)</span>
@@ -268,7 +266,7 @@
         <span class="token keyword">elif</span> i1 <span class="token operator">==</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T1<span class="token punctuation">)</span><span class="token punctuation">:</span>
             T<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> T2<span class="token punctuation">[</span>i2<span class="token punctuation">]</span>
             i2 <span class="token operator">+=</span> <span class="token number">1</span>
-        <span class="token keyword">elif</span> T1<span class="token punctuation">[</span>i1<span class="token punctuation">]</span> <span class="token operator">&lt;</span> T2<span class="token punctuation">[</span>i2<span class="token punctuation">]</span><span class="token punctuation">:</span>
+        <span class="token keyword">elif</span> T1<span class="token punctuation">[</span>i1<span class="token punctuation">]</span> <span class="token operator">&lt;=</span> T2<span class="token punctuation">[</span>i2<span class="token punctuation">]</span><span class="token punctuation">:</span>
             T<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">=</span> T1<span class="token punctuation">[</span>i1<span class="token punctuation">]</span>
             i1 <span class="token operator">+=</span> <span class="token number">1</span>
         <span class="token keyword">else</span><span class="token punctuation">:</span>
@@ -281,7 +279,7 @@
     <span class="token keyword">if</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span> <span class="token operator">&lt;</span> <span class="token number">2</span><span class="token punctuation">:</span>
         <span class="token keyword">return</span> T<span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token punctuation">]</span>  <span class="token comment"># une copie de T</span>
 
-    <span class="token comment"># création des sous problèmes</span>
+    <span class="token comment"># création des sous-problèmes</span>
     milieu <span class="token operator">=</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span> <span class="token operator">//</span> <span class="token number">2</span>
     T1<span class="token punctuation">,</span> T2 <span class="token operator">=</span> T<span class="token punctuation">[</span><span class="token punctuation">:</span>milieu<span class="token punctuation">]</span><span class="token punctuation">,</span> T<span class="token punctuation">[</span>milieu<span class="token punctuation">:</span><span class="token punctuation">]</span>
 
@@ -294,14 +292,18 @@
 </details>     
 </div>
 <h2 id="preuve-1"><span id="preuve-fusion"></span> Preuve</h2>
-<p>Comme <code class="language-">milieu &lt; T.longueur</code> si <code class="language-">T.longueur &gt; 1</code>, l'algorithme va bien converger et s'arrêter. De plus, comme l'algorithme <code class="language-">combiner</code> est démontré, <code class="language-">fusion</code> est bien un algorithme de tri.</p>
+<p>Comme <code class="language-">0 &lt; milieu &lt; T.longueur</code> si <code class="language-">T.longueur &gt; 1</code>, les appels récursifs se font sur des tableaux strictement plus petits : l'algorithme va bien converger et s'arrêter. De plus, comme l'algorithme <code class="language-">combiner</code> est démontré, <code class="language-">fusion</code> est bien un algorithme de tri.</p>
 <h2 id="complexites-1"><span id="complexités-fusion"></span> Complexités</h2>
 <p>La complexité de l'algorithme <code class="language-">fusion</code> est (avec $n$ la taille du tableau passé en entrée) :</p>
-<p>$$C(n) = 2 \cdot C(\frac{n}{2}) + D(n)$$</p>
+<div>
+$$
+C(n) = 2 \cdot C(\frac{n}{2}) + D(n)
+$$
+</div>
 <p>Où :</p>
 <ul>
-<li>$C(n)$ est la complexité de l'algorithme fusion pour une liste à $n$ éléments (algorithme <code class="language-">fusion</code>)</li>
-<li>$D(n)$ est la complexité de fusionner deux listes triées en une unique liste triée (algorithme <code class="language-">combiner</code>).</li>
+<li>$C(n)$ est la complexité de l'algorithme fusion pour un tableau à $n$ éléments (algorithme <code class="language-">fusion</code>)</li>
+<li>$D(n)$ est la complexité de fusionner deux tableaux triés en un unique tableau trié (algorithme <code class="language-">combiner</code>).</li>
 </ul>
 <p>Comme l'algorithme <code class="language-">combiner</code> est en $\mathcal{O}(n)$, l'équation de récurrence de la complexité est :</p>
 <div>
@@ -317,7 +319,7 @@ $$
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>La complexité de l'algorithme <code class="language-">fusion</code> est $\mathcal{O}(n\ln(n))$ où $n$ est la taille de la liste en entrée (et même $\Theta(n\ln(n))$ puisque <code class="language-">combiner</code> est en $\Theta(n)$)</p>
+<p>La complexité de l'algorithme <code class="language-">fusion</code> est $\mathcal{O}(n\ln(n))$ où $n$ est la taille du tableau en entrée (et même $\Theta(n\ln(n))$ puisque <code class="language-">combiner</code> est en $\Theta(n)$)</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -350,7 +352,72 @@ $$
 </div>
 </details>     
 </div>
-<p>Tout comme le tri par sélection, le tri fusion a la particularité d'avoir toujours le même ordre de grandeur d'opérations quelle que soit la liste en entrée. Attention cependant, le tri fusion n'est pas in place, il rend un nouveau tableau.</p>
+<p>Tout comme le tri par sélection, le tri fusion a la particularité d'avoir toujours le même ordre de grandeur d'opérations quel que soit le tableau en entrée. Attention cependant, le tri fusion n'est pas in place, il rend un nouveau tableau.</p>
+<h2 id="stabilite"><span id="stabilité-fusion"></span> Stabilité</h2>
+<p>On ne trie pas toujours des nombres mais souvent des objets plus complexes <a href="../../tris-simples/projet/#tri-cl%C3%A9">selon une clé</a> : des élèves selon leur note, des adresses selon le numéro de la rue, les lignes d'une base de données selon une de leurs colonnes, etc. Deux éléments différents peuvent alors avoir la même clé et leur ordre dans le tableau trié n'est pas fixé par le tri. On souhaite souvent qu'il soit celui du tableau initial :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>Définition</strong></div>
+<div class="pl-8 mr-8">
+<p>Un algorithme de tri est <strong><em>stable</em></strong> si deux éléments égaux (ou de même clé) du tableau en entrée sont dans le même ordre relatif dans le tableau en sortie : si $T[i] = T[j]$ avec $i &lt; j$, l'élément $T[i]$ sera placé avant l'élément $T[j]$ dans le tableau trié.</p>
+</div>
+</div>
+<p>La stabilité permet de trier selon plusieurs critères en triant successivement selon chacun d'eux, du moins important au plus important. Par exemple, trier un tableau de nombres puis le trier selon la clé <code class="language-">x % 3</code> avec un tri stable range les nombres par reste dans la division par 3 et, à reste égal, par ordre croissant. Le tri de python étant stable :</p>
+<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token operator">>></span><span class="token operator">></span> T <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">12</span><span class="token punctuation">,</span> <span class="token number">7</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">8</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">9</span><span class="token punctuation">]</span>
+<span class="token operator">>></span><span class="token operator">></span> T<span class="token punctuation">.</span>sort<span class="token punctuation">(</span>key<span class="token operator">=</span><span class="token keyword">lambda</span> x<span class="token punctuation">:</span> x <span class="token operator">%</span> <span class="token number">3</span><span class="token punctuation">)</span>
+<span class="token operator">>></span><span class="token operator">></span> T
+<span class="token punctuation">[</span><span class="token number">12</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">9</span><span class="token punctuation">,</span> <span class="token number">7</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">8</span><span class="token punctuation">]</span>
+<span class="token operator">>></span><span class="token operator">></span> T<span class="token punctuation">.</span>sort<span class="token punctuation">(</span><span class="token punctuation">)</span>
+<span class="token operator">>></span><span class="token operator">></span> T
+<span class="token punctuation">[</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">7</span><span class="token punctuation">,</span> <span class="token number">8</span><span class="token punctuation">,</span> <span class="token number">9</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">12</span><span class="token punctuation">]</span>
+<span class="token operator">>></span><span class="token operator">></span> T<span class="token punctuation">.</span>sort<span class="token punctuation">(</span>key<span class="token operator">=</span><span class="token keyword">lambda</span> x<span class="token punctuation">:</span> x <span class="token operator">%</span> <span class="token number">3</span><span class="token punctuation">)</span>
+<span class="token operator">>></span><span class="token operator">></span> T
+<span class="token punctuation">[</span><span class="token number">3</span><span class="token punctuation">,</span> <span class="token number">6</span><span class="token punctuation">,</span> <span class="token number">9</span><span class="token punctuation">,</span> <span class="token number">12</span><span class="token punctuation">,</span> <span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">,</span> <span class="token number">7</span><span class="token punctuation">,</span> <span class="token number">10</span><span class="token punctuation">,</span> <span class="token number">5</span><span class="token punctuation">,</span> <span class="token number">8</span><span class="token punctuation">]</span></code></pre>
+<p>Trié directement selon la clé, $T$ garde l'ordre initial des nombres de même reste. S'il a d'abord été trié, les nombres de même reste sont rangés par ordre croissant. Pour le voir, on distingue des éléments égaux en les indiçant par un nombre donnant leur ordre initial : dans le tableau $[2_1, 2_2, 1]$, on a $2_1 = 2_2$ et $2_1$ est placé avant $2_2$. Un tri stable doit rendre $[1, 2_1, 2_2]$.</p>
+<p>C'est une propriété souvent voulue mais que l'on n'a pas toujours. Le <a href="../../tris-simples/algorithme-insertion/">tri par insertion</a> qui garde l'ordre relatif entre les éléments est stable alors que le <a href="../../tris-simples/algorithme-s%C3%A9lection/">tri par sélection</a> ne l'est pas (pour le tableau $[2_1, 2_2, 1]$ il va échanger $2_1$ et $1$ lors de sa première itération puis rendre $[1, 2_2, 2_1]$).</p>
+<p>Le tri fusion est en revanche stable :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>L'algorithme <code class="language-">fusion</code> est stable.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Commençons par montrer que si <code class="language-">T₁</code> et <code class="language-">T₂</code> sont triés, <code class="language-">combiner</code> place, pour deux éléments égaux $x$ et $y$ :</p>
+<ul>
+<li>$x$ avant $y$ s'ils sont tous les deux dans <code class="language-">T₁</code> avec $x$ avant $y$ (ou tous les deux dans <code class="language-">T₂</code> avec $x$ avant $y$) : les éléments de <code class="language-">T₁</code> (et ceux de <code class="language-">T₂</code>) sont placés dans <code class="language-">T</code> dans l'ordre de leurs indices puisque <code class="language-">i₁</code> (et <code class="language-">i₂</code>) ne fait qu'augmenter de 1,</li>
+<li>$x$ avant $y$ si $x$ est dans <code class="language-">T₁</code> et $y$ dans <code class="language-">T₂</code> : considérons l'itération où $y$ est placé, avec <code class="language-">T₂[i₂] = y</code>. Si $x$ n'était pas encore placé, on aurait <code class="language-">i₁ &lt; T₁.longueur</code> et, <code class="language-">T₁</code> étant trié, <code class="language-">T₁[i₁] ≤ x = y = T₂[i₂]</code> : l'algorithme aurait placé <code class="language-">T₁[i₁]</code> et pas $y$. Donc $x$ est placé avant $y$.</li>
+</ul>
+<p>On montre alors par récurrence sur la longueur de $T$ que <code class="language-">fusion(T)</code> est stable. C'est clair si <code class="language-">T.longueur &lt; 2</code>. Sinon, par hypothèse de récurrence, <code class="language-">T₁_trié</code> et <code class="language-">T₂_trié</code> contiennent les éléments égaux de <code class="language-">T[:milieu]</code> et de <code class="language-">T[milieu:]</code> dans leur ordre initial. Soient alors deux éléments égaux $T[i]$ et $T[j]$ avec $i &lt; j$ :</p>
+<ul>
+<li>s'ils sont dans la même moitié, $T[i]$ est avant $T[j]$ dans <code class="language-">T₁_trié</code> ou dans <code class="language-">T₂_trié</code>, donc dans <code class="language-">T_trié</code> d'après le premier point,</li>
+<li>sinon $T[i]$ est dans <code class="language-">T₁_trié</code> et $T[j]$ dans <code class="language-">T₂_trié</code> puisque $i &lt; j$, donc $T[i]$ est avant $T[j]$ dans <code class="language-">T_trié</code> d'après le second point.</li>
+</ul>
+</div>
+</details>     
+</div>
 
 
 </article>

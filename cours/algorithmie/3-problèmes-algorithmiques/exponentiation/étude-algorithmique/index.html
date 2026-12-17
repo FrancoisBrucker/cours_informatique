@@ -153,12 +153,12 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>On commence par démontrer par récurrence que $\text{puissance\_terminale}(x, n, r) = r \cdot x^{n-1}$.</p>
+<p>On commence par démontrer par récurrence que $\texttt{puissance\_terminale}(x, n, r) = r \cdot x^{n-1}$.</p>
 <ul>
-<li>initialisation : Pour $n = 1$, on a $\text{puissance\_terminale}(x, 1, r) = r = r \cdot x^{1-1}$. Ok</li>
-<li>on suppose la propriété vraie pour $n-1 \geq 1$ et on considère $n$. On a $\text{puissance\_terminale}(x, n, r) = \text{puissance\_terminale}(x, n-1, r\cdot x) = (r\cdot x) \cdot x^{n-2}$ par hypothèse de récurrence ce qui donne bien $\text{puissance\_terminale}(x, n, r) = r \cdot x^{n-1}$ et conclut la preuve.</li>
+<li>initialisation : Pour $n = 1$, on a $\texttt{puissance\_terminale}(x, 1, r) = r = r \cdot x^{1-1}$. OK</li>
+<li>on suppose la propriété vraie pour $n-1 \geq 1$ et on considère $n$. On a $\texttt{puissance\_terminale}(x, n, r) = \texttt{puissance\_terminale}(x, n-1, r\cdot x) = (r\cdot x) \cdot x^{n-2}$ par hypothèse de récurrence ce qui donne bien $\texttt{puissance\_terminale}(x, n, r) = r \cdot x^{n-1}$ et conclut la preuve.</li>
 </ul>
-<p>Et on conclut aisément puisque $\text{puissance}(x, n) = \text{puissance\_terminale}(x, n, x) = x \cdot x^{n-1} = x^{n}$</p>
+<p>Et on conclut aisément puisque $\texttt{puissance}(x, n) = \texttt{puissance\_terminale}(x, n, x) = x \cdot x^{n-1} = x^{n}$</p>
 </div>
 </details>     
 </div>
@@ -535,7 +535,7 @@ $$
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Montrez que l'algorithme de l'exponentiation indienne peut s'écrire sous forme d'une suite multiplicative pour $x^n$ $(a_i)_{0\leq i \leq r}$ dont les premiers termes sont $a_i = x^{(2^i)}$ pour $i \leq \log_2(n)$.</p>
+<p>Montrez que, pour $n \geq 2$, l'algorithme de l'exponentiation indienne peut s'écrire sous forme d'une suite multiplicative pour $x^n$ $(a_i)_{0\leq i \leq r}$ dont les premiers termes sont $a_i = x^{(2^i)}$ pour $0 \leq i \leq \lfloor\log_2(n-1)\rfloor$.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -555,26 +555,28 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Les éléments de la suite correspondent aux valeurs successives de $r$. Cependant contrairement à l'exponentiation naïve qui change à chaque fois le résultat, l'exponentiation indienne change <strong>et</strong> le résultat <strong>et</strong> la valeur $x$. Pour être conforme à la définition (chaque élément de la suite dépend d'un élément précédent), il faut donc avoir à sa disposition les différentes valeurs de $x$ calculées par l'algorithme. Ces valeurs correspondent aux puissances $x^{2^i}$ pour $i=0$ à $i = \lfloor\log_2(n)\rfloor$ (partie entière (inférieure)).</p>
-<p>Cette suite est bien multiplicative :</p>
+<p>L'algorithme fait deux types de multiplications :</p>
+<ul>
+<li>lorsque le compteur $c$ est pair : $x \leftarrow x \cdot x$,</li>
+<li>lorsque le compteur $c$ est impair : $r \leftarrow r \cdot x$.</li>
+</ul>
+<p>Pour être conforme à la définition (chaque élément de la suite est le produit de deux éléments précédents), il faut avoir à sa disposition les différentes valeurs de $x$ calculées par l'algorithme. Comme $c$ vaut initialement $n-1$ et est divisé par 2 lorsqu'il est pair, $x$ est élevé au carré $p \coloneqq \lfloor\log_2(n-1)\rfloor$ fois (partie entière inférieure) et prend les valeurs $x^{2^i}$ pour $0 \leq i \leq p$. On commence donc la suite par :</p>
 <ul>
 <li>$a_0 = x$</li>
-<li>$a_i = a_{i-1} \cdot a_{i-1}$ pour $1 \leq i \leq \log_2(n)$</li>
+<li>$a_i = a_{i-1} \cdot a_{i-1} = x^{2^i}$ pour $1 \leq i \leq p$</li>
 </ul>
-<p>Il nous reste ensuite à ajouter les éléments restants, c'est-à-dire tous les cas où le compteur est impair dans l'exécution de l'algorithme et qui correspondront à des $a_j = a_{j-1} \cdot a_i$ avec $1 \leq i \leq \log_2(n) \leq j$ qui correspondent au premier cas impairs de l'exécution de l'algorithme tel que $a_{j_0} = a_{i} \cdot a_{i'}$.</p>
-<p>Cela donne la suite :</p>
+<p>On ajoute ensuite les valeurs successives de $r$. Lorsque le compteur est impair alors que $x$ vaut $x^{2^i}$, l'algorithme multiplie $r$ par $x^{2^i} = a_i$. Si $i_1 &lt; i_2 &lt; \dots &lt; i_q$ sont les indices des multiplications de $r$ (on verra plus bas que ce sont les positions des bits à 1 de $n-1$), comme $r$ vaut $x = a_0$ au départ, cela donne la suite :</p>
 <ul>
-<li>$a_0$</li>
+<li>$a_0 = x$</li>
 <li>$a_1 = a_0 \cdot a_0$</li>
-<li>$a_2 = a_1 \cdot a_1$</li>
 <li>...</li>
-<li>$a_i = a_{i-1} \cdot a_{i-1}$</li>
-<li>$a_j = a_{0} \cdot a_{1}$ (premier impair)</li>
-<li>$a_{j+1} = a_{j} \cdot a_{2}$</li>
-<li>$a_{j+2} = a_{j+1} \cdot a_{3}$</li>
+<li>$a_p = a_{p-1} \cdot a_{p-1}$</li>
+<li>$a_{p+1} = a_0 \cdot a_{i_1}$ (premier impair)</li>
+<li>$a_{p+2} = a_{p+1} \cdot a_{i_2}$</li>
 <li>...</li>
-<li>$a_{m} = a_{m-1} \cdot a_{\log_2(n)}$</li>
+<li>$a_{p+q} = a_{p+q-1} \cdot a_{i_q} = x^n$</li>
 </ul>
+<p>Les valeurs de $r$ ne sont pas calculées dans le même ordre que dans l'algorithme (où les deux types de multiplications s'entremêlent) mais chaque élément est bien le produit de deux éléments précédents : c'est une suite multiplicative pour $x^n$, avec autant de multiplications que l'algorithme.</p>
 </div>
 </details>     
 </div>
@@ -601,7 +603,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Pour n=15 :</p>
+<p>Pour $n=15$, le compteur vaut successivement $14, 7, 6, 3, 2, 1, 0$ : $x$ est élevé au carré 3 fois et $r$ est multiplié par $x^2$, $x^4$ puis $x^8$ :</p>
 <ul>
 <li>$a_0 = x$</li>
 <li>$a_1 = a_0 \cdot a_0 = x^2$</li>
@@ -611,14 +613,16 @@ $$
 <li>$a_5 = a_4 \cdot a_2 = x^7$</li>
 <li>$a_6 = a_5 \cdot a_3 = x^{15}$</li>
 </ul>
-<p>Pour n=10 :</p>
+<p>Pour $n=10$, le compteur vaut successivement $9, 8, 4, 2, 1, 0$ : $r$ est multiplié par $x$ (compteur valant 9) puis par $x^8$ (compteur valant 1) :</p>
 <ul>
 <li>$a_0 = x$</li>
 <li>$a_1 = a_0 \cdot a_0 = x^2$</li>
 <li>$a_2 = a_1 \cdot a_1 = x^4$</li>
 <li>$a_3 = a_2 \cdot a_2 = x^8$</li>
-<li>$a_4 = a_1 \cdot a_3 = x^{10}$ (premier impair)</li>
+<li>$a_4 = a_0 \cdot a_0 = x^2$ (premier impair)</li>
+<li>$a_5 = a_4 \cdot a_3 = x^{10}$</li>
 </ul>
+<p>On remarque que $a_4 = a_1$ : on peut le supprimer et remplacer $a_5$ par $a_1 \cdot a_3$ pour obtenir une suite plus courte que celle de l'algorithme.</p>
 </div>
 </details>     
 </div>
@@ -789,10 +793,12 @@ $$
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>En déduire que la longueur de la suite pour l'exponentiation indienne est :</p>
-<p>$$
-\lfloor\log_2(n)\rfloor + b(n-1) + 1
-$$</p>
+<p>En déduire que, pour $n \geq 2$, la longueur de la suite pour l'exponentiation indienne est :</p>
+<div>
+$$
+\lfloor\log_2(n-1)\rfloor + b(n-1) + 1
+$$
+</div>
 <p>Avec $\lfloor x\rfloor$ la partie entière inférieure de $x$ et $b(x)$ le nombre de bits à 1 de la représentation binaire de $x$.</p>
 </div>
 </div>
@@ -813,18 +819,22 @@ $$</p>
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Les premiers éléments de la suite sont au nombre de $\lfloor\log_2(n)\rfloor + 1$ (les $a_i = x^{2^i}$ tant que $a_i &lt; x^n$), les derniers éléments étant ajoutés à chaque fois que le compteur est impair.</p>
+<p>Les premiers éléments de la suite sont au nombre de $\lfloor\log_2(n-1)\rfloor + 1$ (les $a_i = x^{2^i}$ pour $0 \leq i \leq \lfloor\log_2(n-1)\rfloor$), les derniers éléments, au nombre de $b(n-1)$, étant ajoutés à chaque fois que le compteur est impair.</p>
 </div>
 </details>     
 </div>
 <p>En notant $l(n)$ la taille minimale d'une suite calculant $x^n$, on a alors :</p>
-<p>$$
-\log_2(n) \leq l(n) \leq \lfloor\log_2(n)\rfloor + b(n-1) + 1
-$$</p>
-<p>Et donc, puisque $b(n-1) \leq \lfloor\log_2(n)\rfloor + 1$ :</p>
-<p>$$
+<div>
+$$
+\log_2(n) \leq l(n) \leq \lfloor\log_2(n-1)\rfloor + b(n-1) + 1
+$$
+</div>
+<p>Et donc, puisque $b(n-1) \leq \lfloor\log_2(n-1)\rfloor + 1$ et $\log_2(n-1) \leq \log_2(n)$ :</p>
+<div>
+$$
 \log_2(n) \leq l(n) \leq 2 \log_2(n) + 2
-$$</p>
+$$
+</div>
 <p>L'encadrement ci-dessus est déjà très bon, il n'y a qu'un facteur 2 entre le minorant et le majorant. On peut même aller plus loin et montrer que $l(n) \sim \log_2 (n)$, nous ne ferons cependant pas la preuve ici (elle est longue et pas évidente du tout).</p>
 <h2 id="conclusions">Conclusions</h2>
 <ul>

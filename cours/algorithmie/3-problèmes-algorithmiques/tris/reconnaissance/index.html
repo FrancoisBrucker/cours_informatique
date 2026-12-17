@@ -129,7 +129,7 @@
 </ul>
 <h3 id="preuve">Preuve</h3>
 <p>La finitude de l'algorithme est claire puisqu'il n'y a qu'une boucle <code class="language-">pour chaque</code> avec moins d'itérations que la taille du tableau passé en paramètre.</p>
-<p>La preuve de correction est tout aussi évidente. Si on arrive en ligne 5 c'est que $T[i-1] \leq T[i]$ pour tout $i \in [1, T.\mbox{\small longueur}[$, donc que le tableau est trié.</p>
+<p>La preuve de correction est tout aussi évidente. Si on arrive en ligne 5 c'est que $T[i-1] \leq T[i]$ pour tout $i \in [1, T.\texttt{\small longueur}[$, donc que le tableau est trié.</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -181,7 +181,7 @@
 <li>1 itération est $p_1 = {\Pr}[T[0] &gt; T[1]]$ et vaut $1/2$</li>
 <li>2 itérations est $p_2 = {\Pr}[(T[0] &lt; T[1]) \text{ et } (T[1] &gt; T[2])]$</li>
 <li>...</li>
-<li>i itérations est  $p_i = {\Pr}[(T[0] &lt; T[1]) \text{ et } (T[1] &lt; T[2]) \text{ et } \;\dots\; \text{ et } (T[i-2] &lt; T[i-1]) \text{ et } (T[i-1] &gt; T[i])]$</li>
+<li>$i$ itérations est $p_i = {\Pr}[(T[0] &lt; T[1]) \text{ et } (T[1] &lt; T[2]) \text{ et } \;\dots\; \text{ et } (T[i-2] &lt; T[i-1]) \text{ et } (T[i-1] &gt; T[i])]$</li>
 </ul>
 <p>Les évènements ne sont pas indépendants, on ne peut donc pas simplement multiplier les probabilités. Par exemple pour $p_2$ :</p>
 <div>
@@ -231,7 +231,7 @@ $$
 <div class="pl-8 mr-8">
 <ul>
 <li>Pour le problème de la reconnaissance : la complexité en moyenne est égale à la complexité minimale et est en temps constant !</li>
-<li>Ce n'est pas parce que la complexité augmente qu'elle en devient forcément infinie.</li>
+<li>Ce n'est pas parce que la complexité maximale augmente avec la taille des données que la complexité en moyenne augmente aussi : elle peut rester bornée.</li>
 </ul>
 </div>
 </div>
@@ -251,7 +251,7 @@ $$
 <span class="token keyword">def</span> <span class="token function">compte</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token punctuation">:</span>
     <span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
         <span class="token keyword">if</span> T<span class="token punctuation">[</span>i<span class="token punctuation">]</span> <span class="token operator">></span> T<span class="token punctuation">[</span>i<span class="token operator">+</span><span class="token number">1</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
-            <span class="token keyword">return</span> i <span class="token operator">+</span><span class="token number">1</span>
+            <span class="token keyword">return</span> i <span class="token operator">+</span> <span class="token number">1</span>
     <span class="token keyword">return</span> <span class="token builtin">len</span><span class="token punctuation">(</span>T<span class="token punctuation">)</span> <span class="token operator">-</span> <span class="token number">1</span>
 
 
@@ -268,7 +268,7 @@ nb <span class="token operator">=</span> <span class="token punctuation">[</span
 </code></pre>
 <p>On peut aussi comprendre ce résultat en remarquant que les tableaux pour lesquels l'algorithme fait exactement $i$ itérations sont ceux pour lesquels :</p>
 <ul>
-<li>le $i+1$ ème élément n'est pas le plus grand</li>
+<li>le $(i+1)$ème élément n'est pas le plus grand des $i+1$ premiers</li>
 <li>les $i$ premiers éléments sont triés</li>
 </ul>
 <p>Et il y en a très (très) peu : il n'y a que $i$ ordres des $i+1$ premiers éléments sur les $(i+1)!$ possibles qui vérifient cette condition. La probabilité $p_i = \frac{i}{(i+1)!}$ d'en attraper un tend très (très) vite vers 0 :</p>
@@ -283,7 +283,7 @@ nb <span class="token operator">=</span> <span class="token punctuation">[</span
 <li>$p_{19} = \frac{19}{20!} \simeq 7.8 \cdot 10^{-18}$</li>
 </ul>
 <h2 id="complexite-du-probleme-de-la-reconnaissance">Complexité du problème de la reconnaissance</h2>
-<p>Comme toute case du tableau peut rendre le tableau non trié, on utilise l'argument de <a href="../../d%C3%A9finitions/#recherche">la complexité du problème de la <em>&quot;recherche&quot;</em></a>, un algorithme résolvant ce problème doit considérer toutes les cases du tableau et donc une borne min du problème <em>&quot;est trié ?&quot;</em> est $\Omega(n)$ où $n$ est la taille du tableau en entrée. Comme la complexité de <code class="language-">est_trie</code> est de $\mathcal{O}(n)$. On en conclut :</p>
+<p>Comme toute case du tableau peut rendre le tableau non trié, on utilise l'argument de <a href="../../d%C3%A9finitions/#recherche">la complexité du problème de la <em>&quot;recherche&quot;</em></a>, un algorithme résolvant ce problème doit considérer toutes les cases du tableau et donc une borne min du problème <em>&quot;est trié ?&quot;</em> est $\Omega(n)$ où $n$ est la taille du tableau en entrée. Comme la complexité de <code class="language-">est_trie</code> est en $\mathcal{O}(n)$, on en conclut :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>

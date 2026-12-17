@@ -108,7 +108,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Vous trouverez autant de types de pseudo-code différents que d'informaticiens. Je vous donne ici <em>&quot;mon&quot;</em> pseudo-code. Son but est d'être assez explicite pour décrire sans ambiguïté les algorithmes de ce cours. Ne soyez donc pas étonnés si en lisant d'autres pseudo-codes ils ne suivent pas mes notations : ayez l'esprit ouvert.</p>
+<p>Vous trouverez autant de types de pseudo-code différents que d'informaticiens. Je vous donne ici <em>&quot;mon&quot;</em> pseudo-code. Son but est d'être assez explicite pour décrire sans ambiguïté les algorithmes de ce cours. Ne soyez donc pas étonnés si d'autres pseudo-codes ne suivent pas mes notations : ayez l'esprit ouvert.</p>
 </div>
 </div>
 <p>Nous allons montrer ici une version de pseudo-code sans accès direct à la mémoire (<em>ie.</em> sans pointeur). Ce modèle est tout à fait fonctionnel et est utilisé dans les langages de programmation comme python ou javascript par exemple. Nous ajouterons l'accès direct à la mémoire (bien) plus tard dans ce cours. Ce modèle est plus simple à comprendre et à implémenter que le modèle avec pointeur et ne change rien algorithmiquement. Il va cependant nécessiter des opérations élémentaires supplémentaires (on appelle ceci des <em>overheads</em>) pour trouver la valeur de la variable en mémoire par rapport à l'utilisation directe de pointeurs.</p>
@@ -129,7 +129,7 @@
 <div class="pl-8 mr-8">
 <p>Un <strong><em>objet basique</em></strong> peut être d'un des cinq <strong><em>types</em></strong> suivants :</p>
 <ul>
-<li>le type <code class="language-">bool</code> (booléen) qui contient deux objets : <code class="language-">vrai</code> et <code class="language-">faux</code></li>
+<li>le type <code class="language-">bool</code> (booléen) qui contient deux objets : <code class="language-">Vrai</code> et <code class="language-">Faux</code></li>
 <li>le type <code class="language-">bit</code> qui contient les 2 entiers : <code class="language-">0</code> et <code class="language-">1</code></li>
 <li>le type <code class="language-">int</code> (entier) qui contient tous les entiers relatifs</li>
 <li>le type <code class="language-">float</code> (réel) qui contient un ensemble dénombrable d'approximations de réels (un nombre fini de décimales)</li>
@@ -166,7 +166,7 @@
 <li>les entiers</li>
 <li>les chaînes de caractères</li>
 </ul>
-<p>Les objets que l'on manipule doivent pouvoir être conservés pour que l'on puisse les réutiliser tout au long du programme. Cet espace de stockage, que l'on nomme <strong><em>une mémoire</em></strong>, est identifié, d'un point de vue algorithmique, à une gigantesque suite de cases adjacentes à laquelle l'algorithme peut accéder en 1 instruction et pouvant contenir <strong><em>un objet basique</em></strong>. En algorithmie, on ne se préoccupe pas vraiment de ce qu'est la mémoire : cela peut être celle de l'informaticien lecteur ou sur un ordinateur : peu importe.</p>
+<p>Les objets que l'on manipule doivent pouvoir être conservés pour que l'on puisse les réutiliser tout au long du programme. Cet espace de stockage, que l'on nomme <strong><em>une mémoire</em></strong>, est identifié, d'un point de vue algorithmique, à une gigantesque suite de cases adjacentes à laquelle l'algorithme peut accéder en 1 instruction et pouvant contenir <strong><em>un objet basique</em></strong>. En algorithmie, on ne se préoccupe pas vraiment de ce qu'est la mémoire : cela peut être celle de l'informaticien lecteur ou celle d'un ordinateur : peu importe.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
@@ -358,7 +358,7 @@
 <span class="token comment"># ... des instructions</span>
 
 <span class="token variable parameter">a</span> <span class="token operator">←</span> <span class="token number">2</span></code></pre>
-<p>Après la troisième ligne, le code précédent associe la variable <code class="language-">a</code> à un entier valant 4 et à un entier valant 2 après la cinquième ligne. Il est important de noter que :</p>
+<p>Après l'instruction <code class="language-pseudocode">a ← 4</code>, le code précédent associe la variable <code class="language-">a</code> à un entier valant 4, puis à un entier valant 2 après l'instruction <code class="language-pseudocode">a ← 2</code>. Il est important de noter que :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
@@ -434,7 +434,7 @@
 <p>La longueur d'un tableau est déterminée à sa création et ne peut être modifiée. Chaque variable du tableau peut être accédée via son <strong><em>indice</em></strong>, qui est un entier entre $0$ et $n-1$.</p>
 <p>Si le tableau est nommé $T$ :</p>
 <ul>
-<li>$T.\mbox{longueur}$ sera égal à sa taille.</li>
+<li>$T.\texttt{\small longueur}$ sera égal à sa taille.</li>
 <li>$T[i]$ est sa variable d'indice $i$ si $0 \leq i &lt; n$</li>
 <li>$T[-i]$ vaut $T[n-i]$ si $0 &lt; i \leq n$</li>
 </ul>
@@ -466,7 +466,7 @@
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Lors de la définition d'un tableau on crée à la fois la variable contenant le tableau et le tableau lui-même qui est une suite de $n$ variables valant initialement <code class="language-">∅</code>.</p>
+<p>Lors de la création d'un tableau on crée à la fois un objet (le tableau lui-même) et les $n$ variables qu'il contient, qui valent initialement <code class="language-">∅</code>.</p>
 </div>
 </div>
 <p>La remarque ci-dessus est cruciale à comprendre car cela peut entraîner tout un tas d'effets de bord incompréhensibles sinon. Pour comprendre ce qui se passe, voyez comment python gère les tableaux :</p>
@@ -561,7 +561,7 @@
 </div>
 <p>Les blocs vont être utiles dans les très nombreuses situations où l'on veut, par exemple, répéter une suite d'instructions ou encore exécuter des instructions conditionnellement.</p>
 <h3 id="execution-conditionnelle-d-instructions"><span id="tests"></span> Exécution conditionnelle d’instructions</h3>
-<p>On veut pouvoir exécuter des instructions si une condition logique est VRAIE :</p>
+<p>On veut pouvoir exécuter des instructions si une condition logique est vraie :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -570,7 +570,6 @@
 <div class="pl-8 mr-8">
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token keyword">si</span> <span class="token operator">&lt;</span>condition logique<span class="token operator">></span><span class="token punctuation">:</span>
     instruction <span class="token number">1</span>
-
     <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
     instruction n</code></pre>
 </div>
@@ -673,7 +672,7 @@
     instruction <span class="token number">1</span>
     <span class="token punctuation">.</span><span class="token punctuation">.</span><span class="token punctuation">.</span>
     instruction n</code></pre>
-<p>On exécutera alors le bloc autant de fois qu'il y a d'éléments dans l'<code class="language-">&lt;objet pouvant être énuméré&gt;</code> et à chaque itération du bloc, la variable (de type de celui des objets stockés dans le tableau) vaudra un autre élément de l'objet.</p>
+<p>On exécutera alors le bloc autant de fois qu'il y a d'éléments dans l'<code class="language-">&lt;objet pouvant être énuméré&gt;</code> et à chaque itération du bloc, la variable (du type des objets stockés dans l'objet énuméré) vaudra un autre élément de l'objet.</p>
 <p>Par exemple :</p>
 <pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">x</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token number">10</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
     <span class="token keyword">affiche</span> <span class="token variable parameter">x</span></code></pre>
@@ -793,7 +792,7 @@ d <span class="token operator">=</span> <span class="token builtin">min</span><s
 <span class="token variable parameter">x</span> <span class="token operator">←</span> <span class="token keyword">donne</span> <span class="token builtin">int</span>
 
 <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">d</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">x</span><span class="token punctuation">]</span><span class="token punctuation">:</span>
-    <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">x</span> mod <span class="token variable parameter">d</span> <span class="token operator">!=</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">si</span> <span class="token punctuation">(</span><span class="token variable parameter">x</span> mod <span class="token variable parameter">d</span> <span class="token operator">≠</span> <span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
         <span class="token keyword">continue</span>
 
     <span class="token keyword">affiche</span> <span class="token variable parameter">d</span> <span class="token string">" divise "</span> <span class="token variable parameter">x</span></code></pre>
@@ -850,7 +849,7 @@ d <span class="token operator">=</span> <span class="token builtin">min</span><s
         <span class="token keyword">if</span> x <span class="token operator">*</span> y <span class="token operator">></span> <span class="token number">2</span><span class="token punctuation">:</span>
             <span class="token keyword">break</span>
 
-        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"x ="</span><span class="token punctuation">,</span> x<span class="token punctuation">,</span> <span class="token string">"; y ="</span><span class="token punctuation">,</span> y<span class="token punctuation">)</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"x = "</span> <span class="token operator">+</span> <span class="token builtin">str</span><span class="token punctuation">(</span>x<span class="token punctuation">)</span> <span class="token operator">+</span> <span class="token string">"; y = "</span> <span class="token operator">+</span> <span class="token builtin">str</span><span class="token punctuation">(</span>y<span class="token punctuation">)</span><span class="token punctuation">)</span>
 </code></pre>
 </div>
 </details>     
