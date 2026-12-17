@@ -741,7 +741,7 @@ Même si le statut de l'isomorphie de graphe est inconnue, [il est très forteme
 
 Nous nous restreindrons dans ce cours uniquement aux problèmes de $NP$ (et souvent uniquement à ceux de $P$) mais il en existe une foultitudes d'autres. On peut par exemple citer :
 
-- la classe des problèmes de complexité poly-logarithmique $\mathcal{O}(\log^k(n))$
+- la classe des problèmes de complexité poly-logarithmique $\mathcal{O}(\ln^k(n))$
 - la classe des problèmes de complexité polynomial en espace $\mathcal{O}(n^k)$
 - ...
 

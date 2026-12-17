@@ -60,7 +60,7 @@ Nous allons voir son fonctionnement en détail
 [Tri par patience](https://en.wikipedia.org/wiki/Patience_sorting)
 {% endlien %}
 
-Si le tri par insertion est le tri du joueur de carte, le tri par patience est celui de ceux qui jouent trop au solitaire (dont moi, [et depuis très longtemps](https://www.semicolon.com/stdhistory.html)). Il fonctionne en deux temps :
+Si le tri par insertion est le tri du joueur de cartes, le tri par patience est celui de ceux qui jouent trop au solitaire (dont moi, [et depuis très longtemps](https://www.semicolon.com/stdhistory.html)). Il fonctionne en deux temps :
 
 1. **la distribution** : on pose les cartes une à une en plusieurs piles,
 2. **le ramassage** : on reprend les cartes des piles dans l'ordre croissant.
@@ -124,7 +124,7 @@ La plus petite des cartes restantes est dans une pile, dont elle est alors la pl
 
 {% enddetails %}
 
-Bien implémentées, la distribution et le ramassage permettent d'obtenir un tri optimal, en $\mathcal{O}(n\log(n))$.
+Bien implémentées, la distribution et le ramassage permettent d'obtenir un tri optimal, en $\mathcal{O}(n\ln(n))$.
 
 ### Pseudo-code
 
@@ -200,51 +200,68 @@ On le montre par récurrence sur le nombre de cartes distribuées. C'est vrai lo
 {% enddetails %}
 
 {% exercice %}
-En utilisant le fait que les sommets des piles sont strictement croissants, proposez un algorithme `choix_pile`{.language-} en $\mathcal{O}(\log(k))$.
+Utilisez la propriété précédente pour modifier l'algorithme `choix_pile`{.language-} afin que sa complexité soit $\mathcal{O}(1 + \ln(k))$.
 {% endexercice %}
 {% details "corrigé" %}
 
-On cherche la première pile dont le sommet est supérieur ou égal à $x$ dans une suite de sommets strictement croissante : c'est une [recherche dichotomique](/cours/algorithmie/2-complexités/complexité-algorithmes/#dichotomie).
+Les sommets des piles étant triés, on peut chercher la pile sur laquelle poser la carte par [dichotomie](/cours/algorithmie/2-complexités/complexité-algorithmes/#dichotomie) : c'est la pile d'indice le plus petit dont le sommet est supérieur ou égal à $x$.
 
 ```pseudocode
 algorithme choix_pile(T: []int, sommets: []int, nb_piles: int, x: int) → int:
     si (nb_piles == 0) ou (T[sommets[nb_piles - 1]] < x):
         rendre nb_piles  # aucune pile ne convient
+    sinon si T[sommets[0]] ≥ x:
+        rendre 0
 
     ref début, fin ← 0, nb_piles - 1
     ref milieu int
-    tant que début < fin:  # invariant : x ≤ T[sommets[fin]] et T[sommets[début - 1]] < x si début > 0
+
+    tant que fin - début > 1:
         milieu ← (début + fin) // 2
         si T[sommets[milieu]] ≥ x:
             fin ← milieu
         sinon:
-            début ← milieu + 1
+            début ← milieu
     rendre fin
 ```
 
-L'intervalle `[début .. fin]`{.language-} est divisé par deux à chaque itération : l'algorithme est en $\mathcal{O}(\log(k))$.
+> INVARIANT : au **début** de chaque itération `T[sommets[début]] < x ≤ T[sommets[fin]]`{.language-}
+
+Les tests précédant la boucle garantissent que l'invariant est vrai au début de la première itération, et les modifications de `début`{.language-} ou de `fin`{.language-} effectuées pendant une itération le conservent pour la suivante.
+
+L'intervalle `[début .. fin]`{.language-} est divisé par deux à chaque itération : l'algorithme se termine en $\mathcal{O}(1 + \ln(k))$ opérations.
+
+Enfin, en sortie de boucle on a `fin = début + 1`{.language-} et l'invariant donne `T[sommets[fin - 1]] < x ≤ T[sommets[fin]]`{.language-} : les sommets des piles étant strictement croissants, `fin`{.language-} est bien l'indice le plus petit d'une pile dont le sommet est supérieur ou égal à $x$.
 
 {% enddetails %}
 
+On peut maintenant utiliser cet algorithme de complexité logarithmique pour faire l'étape de distribution de l'algorithme :
+
 {% exercice %}
-En utilisant l'algorithme `choix_pile`{.language-} par dichotomie, écrivez un algorithme de signature :
+Utilisez l'algorithme `choix_pile`{.language-} pour créer la phase de distribution du tri. Cette phase devra être de signature :
 
 ```pseudocode
 algorithme distribution(T: []int, sommets: []int, dessous: []int) → int
 ```
 
-qui distribue les cartes de $T$ en remplissant les tableaux `sommets`{.language-} et `dessous`{.language-} (tous deux de taille $T.\text{\small longueur}$) et qui rend le nombre de piles créées. Sa complexité doit être en $\mathcal{O}(n\log(k))$, où $n = T.\text{\small longueur}$ et $k$ est le nombre de piles créées.
+et devra, à partir d'un tableau $T$ de longueur $n$, remplir les tableaux `sommets`{.language-} et `dessous`{.language-} tous deux initialement vides et de taille $n$. Sa sortie sera égale au nombre $k$ de piles créées.
+
+Enfin, sa complexité doit être en $\mathcal{O}(n + n\ln(k))$.
 {% endexercice %}
+{% info %}
+On se trouve devant un algorithme qui modifie ses entrées **et** rend une sortie. Ils sont peu courants mais parfois utiles.
+{% endinfo %}
 {% details "corrigé" %}
 
 ```pseudocode
-algorithme distribution(T: []int, sommets: []int, dessous: []int) → int:
+algorithme distribution(T: []int,
+                        sommets: []int, dessous: []int  # de longueurs T.longueur et valant ∅ sur chaque case
+                        ) → int:
     ref nb_piles ← 0
     ref p int
     pour chaque i de [0 .. T.longueur[:
         p ← choix_pile(T, sommets, nb_piles, T[i])
         si p == nb_piles:  # nouvelle pile
-            dessous[i] ← ∅
             nb_piles ← nb_piles + 1
         sinon:
             dessous[i] ← sommets[p]
@@ -252,7 +269,7 @@ algorithme distribution(T: []int, sommets: []int, dessous: []int) → int:
     rendre nb_piles
 ```
 
-Chaque carte demande un appel à `choix_pile`{.language-} en $\mathcal{O}(\log(k))$ et un nombre constant d'autres opérations : la distribution est en $\mathcal{O}(n\log(k))$.
+Chaque carte demande un appel à `choix_pile`{.language-} en $\mathcal{O}(1 + \ln(k))$ et un nombre constant d'autres opérations : la distribution est en $\mathcal{O}(n + n\ln(k))$.
 
 {% enddetails %}
 
@@ -265,7 +282,9 @@ Chaque carte demande un appel à `choix_pile`{.language-} en $\mathcal{O}(\log(k
 algorithme ramassage(T: []int, sommets: []int, dessous: []int, nb_piles: int) → []int
 ```
 
-qui rend un nouveau tableau contenant les cartes de $T$ ramassées selon la règle de ramassage, à partir des tableaux `sommets`{.language-} et `dessous`{.language-} remplis par la distribution et du nombre de piles `nb_piles`{.language-} (lorsqu'une pile devient vide, on mettra son sommet à `∅`{.language-}). Sa complexité doit être en $\mathcal{O}(n \cdot k)$, où $n = T.\text{\small longueur}$ et $k$ est le nombre de piles (`nb_piles`{.language-}).
+qui rend un nouveau tableau contenant les $n$ cartes de $T$ ramassées selon la règle de ramassage, à partir des tableaux `sommets`{.language-} et `dessous`{.language-} remplis par la distribution et du nombre $k$ de piles `nb_piles`{.language-}.
+
+Sa complexité doit être en $\mathcal{O}(n \cdot k)$, où $n = T.\text{\small longueur}$.
 {% endexercice %}
 {% details "corrigé" %}
 
@@ -273,72 +292,117 @@ qui rend un nouveau tableau contenant les cartes de $T$ ramassées selon la règ
 
 ```pseudocode
 algorithme ramassage(T: []int, sommets: []int, dessous: []int, nb_piles: int) → []int:
-    ref R ← [T.longueur]int
-    ref m int
-    pour chaque k de [0 .. T.longueur[:
-        m ← ∅  # indice de la pile non vide de plus petit sommet
-        pour chaque p de [0 .. nb_piles[:
-            si sommets[p] ≠ ∅:
-                si m == ∅:
-                    m ← p
-                sinon si T[sommets[p]] < T[sommets[m]]:
-                    m ← p
-        R[k] ← T[sommets[m]]
-        sommets[m] ← dessous[sommets[m]]  # vaut ∅ si la pile m devient vide
-    rendre R
+    ref T' ← [T.longueur]int
+    ref p int
+    pour chaque i de [0 .. T.longueur[:
+        p ← ∅
+        pour chaque j de [0 .. nb_piles[:
+            si sommets[j] ≠ ∅:
+                si p == ∅:
+                    p ← j
+                sinon si T[sommets[j]] < T[sommets[p]]:
+                    p ← j
+        T'[i] ← T[sommets[p]]
+        sommets[p] ← dessous[sommets[p]]  # vaut ∅ si la pile p devient vide
+    rendre T'
 ```
 
 Comme `dessous[i]`{.language-} vaut `∅`{.language-} pour une carte en bas de sa pile, retirer la dernière carte d'une pile met automatiquement son sommet à `∅`{.language-}.
 
 {% enddetails %}
 
-Comme pour la distribution, on peut faire mieux que parcourir toutes les piles à chaque carte ramassée :
+À la fin de la distribution, les sommets des piles sont strictement croissants. Pour accélérer l'algorithme, on pourrait donc penser à chercher le plus petit sommet par dichotomie, comme pour la distribution. Ce n'est malheureusement pas possible car le ramassage ne conserve pas cette propriété : retirer le sommet d'une pile fait apparaître la carte située en dessous, qui peut être plus grande que les sommets des piles suivantes. C'est le cas dans l'exemple : après le ramassage des deux 2, le sommet de la pile 0 vaut 5, qui est plus grand que le sommet 3 de la pile 1.
+
+On peut cependant faire mieux que parcourir toutes les piles à chaque carte ramassée, en remarquant que chaque pile, lue du sommet vers le bas, est triée. Or on connaît un moyen efficace de combiner deux suites triées en une seule suite triée : l'algorithme [`combiner`{.language-}](../algorithme-fusion/#fonctionnement-colle) du tri fusion.
 
 {% exercice %}
-Chaque pile, lue du sommet vers le bas, est triée. En utilisant l'algorithme [`combiner`{.language-}](../algorithme-fusion/#fonctionnement-colle) du tri fusion, proposez un ramassage en $\mathcal{O}(n\log(k))$.
+Proposez un algorithme permettant de combiner deux piles de cartes en une seule en temps linéaire.
 {% endexercice %}
 {% details "corrigé" %}
 
-On commence par recopier chaque pile, du sommet vers le bas, dans un tableau : on obtient $k$ tableaux triés contenant $n$ cartes au total, en $\mathcal{O}(n)$ opérations.
+Une pile est décrite par l'indice de sa carte du sommet, et on la parcourt du sommet vers le bas grâce au tableau `dessous`{.language-} : lue du sommet vers le bas, elle est triée par ordre croissant. On peut donc reprendre le principe de `combiner`{.language-} : on compare les sommets des deux piles et on prend le plus petit.
 
-On combine ensuite ces tableaux deux à deux : le premier avec le deuxième, le troisième avec le quatrième, etc. On obtient $\lceil k/2 \rceil$ tableaux triés, en $\mathcal{O}(n)$ opérations puisque `combiner`{.language-} est linéaire en la somme des tailles des deux tableaux et que chaque carte est dans un unique tableau. On recommence jusqu'à n'avoir plus qu'un tableau.
+Ce principe s'écrit naturellement de façon récursive : la plus petite des deux cartes au sommet est le sommet de la nouvelle pile, et on place sous elle la combinaison de ce qui reste des deux piles.
 
-Le nombre de tableaux est divisé par deux à chaque étape, il y a donc $\lceil \log_2(k) \rceil$ étapes en $\mathcal{O}(n)$ : le ramassage est en $\mathcal{O}(n\log(k))$.
+L'algorithme suivant combine les piles de sommets d'indices `s1`{.language-} et `s2`{.language-} et rend l'indice du sommet de la pile obtenue :
 
-En pseudo-code, en rangeant les tableaux à combiner dans un tableau de tableaux :
+```pseudocode
+algorithme combiner_piles(T: []int, dessous: []int, s1: int, s2: int) → int:
+    si s1 == ∅:
+        rendre s2
+    si s2 == ∅:
+        rendre s1
+
+    si T[s1] ≤ T[s2]:
+        dessous[s1] ← combiner_piles(T, dessous, dessous[s1], s2)
+        rendre s1
+    sinon:
+        dessous[s2] ← combiner_piles(T, dessous, s1, dessous[s2])
+        rendre s2
+```
+
+L'algorithme est correct par récurrence sur le nombre total de cartes des deux piles : si l'une des piles est vide, l'autre est le résultat. Sinon, en supposant que `T[s1] ≤ T[s2]`{.language-}, la carte `T[s1]`{.language-} est la plus petite des deux piles et, par hypothèse de récurrence, l'appel récursif rend le sommet d'une pile triée contenant toutes les autres cartes : poser `T[s1]`{.language-} dessus donne bien une pile triée. Le cas `T[s1] > T[s2]`{.language-} est identique.
+
+Chaque appel récursif retire une carte de l'une des deux piles et effectue un nombre constant d'autres opérations : il y a au plus $n_1 + n_2$ appels et l'algorithme est en $\mathcal{O}(n_1 + n_2)$ opérations, où $n_1$ et $n_2$ sont les nombres de cartes des deux piles.
+
+On remarque qu'on n'utilise aucun tableau supplémentaire : seul le tableau `dessous`{.language-} est modifié.
+
+{% enddetails %}
+
+On ne peut cependant pas itérer naïvement ce processus. Faire grossir une unique pile en combinant la pile 0 avec la pile 1, puis le résultat avec la pile 2, et ainsi de suite jusqu'à n'avoir plus qu'une seule pile, ne fait rien gagner. En effet, si les piles contiennent $n_0, n_1, \dots, n_{k-1}$ cartes, la $i$-ème combinaison est linéaire en le nombre de cartes des deux piles combinées, c'est-à-dire en $n_0 + \dots + n_i$, et le ramassage est alors de complexité $\mathcal{O}\left(\sum_{i=1}^{k-1} (n_0 + \dots + n_i)\right) = \mathcal{O}(k\cdot n)$, comme le ramassage simple. Cette borne est atteinte pour un tableau strictement croissant : il y a $k = n$ piles d'une seule carte et le ramassage est en $\Theta(n^2)$.
+
+Il faut ruser pour ne pas déplacer trop de fois les mêmes cartes.
+
+{% exercice %}
+Proposez un algorithme linéaire en nombre de cartes permettant de diviser par deux (arrondi supérieur) le nombre de piles.
+{% endexercice %}
+{% details "corrigé" %}
+
+On combine les piles deux à deux : la pile 0 avec la pile 1, la pile 2 avec la pile 3, etc. Le résultat de la combinaison des piles `2 * j`{.language-} et `2 * j + 1`{.language-} devient la pile `j`{.language-}. Si le nombre de piles est impair, la dernière pile n'est combinée avec aucune autre et est simplement déplacée.
+
+L'algorithme suivant modifie les tableaux `sommets`{.language-} et `dessous`{.language-} et rend le nouveau nombre de piles :
+
+```pseudocode
+algorithme diviser_piles(T: []int, sommets: []int, dessous: []int, nb_piles: int) → int:
+    pour chaque j de [0 .. nb_piles // 2[:
+        sommets[j] ← combiner_piles(T, dessous, sommets[2 * j], sommets[2 * j + 1])
+    si nb_piles mod 2 == 1:  # la dernière pile n'a pas été combinée
+        sommets[nb_piles // 2] ← sommets[nb_piles - 1]
+    rendre (nb_piles + 1) // 2
+```
+
+Le calcul de `sommets[j]`{.language-} n'utilise que les sommets des piles `2 * j`{.language-} et `2 * j + 1`{.language-}, d'indices supérieurs ou égaux à `j`{.language-}, qui n'ont pas encore été écrasés : on peut ranger les nouvelles piles dans le tableau `sommets`{.language-} lui-même.
+
+Chaque carte appartient à une unique pile et donc à au plus une combinaison. Comme `combiner_piles`{.language-} est linéaire en le nombre de cartes des deux piles combinées, l'algorithme est en $\mathcal{O}(n + k) = \mathcal{O}(n)$ opérations puisque $k \leq n$.
+
+{% enddetails %}
+
+{% exercice %}
+Utilisez l'algorithme précédent pour améliorer l'algorithme de ramassage afin qu'il soit de complexité $\mathcal{O}(n + n\ln(k))$.
+{% endexercice %}
+{% details "corrigé" %}
+
+On divise le nombre de piles par deux jusqu'à n'avoir plus qu'une seule pile, triée du sommet vers le bas, que l'on recopie dans un tableau :
 
 ```pseudocode
 algorithme ramassage(T: []int, sommets: []int, dessous: []int, nb_piles: int) → []int:
-    si nb_piles == 0:
-        rendre [0]int
+    ref T' ← [T.longueur]int
+    si nb_piles == 0:  # T est vide
+        rendre T'
 
-    # recopie de chaque pile, du sommet vers le bas
-    ref tableaux ← [nb_piles][]int
-    ref taille, i int
-    pour chaque p de [0 .. nb_piles[:
-        taille ← 0
-        i ← sommets[p]
-        tant que i ≠ ∅:
-            taille ← taille + 1
-            i ← dessous[i]
-        tableaux[p] ← [taille]int
-        i ← sommets[p]
-        pour chaque j de [0 .. taille[:
-            tableaux[p][j] ← T[i]
-            i ← dessous[i]
+    tant que nb_piles > 1:
+        nb_piles ← diviser_piles(T, sommets, dessous, nb_piles)
 
-    # combinaisons deux à deux
-    ref nb ← nb_piles  # les tableaux à combiner sont tableaux[0], ..., tableaux[nb - 1]
-    tant que nb > 1:
-        pour chaque j de [0 .. nb // 2[:
-            tableaux[j] ← combiner(tableaux[2 * j], tableaux[2 * j + 1])
-        si nb mod 2 == 1:  # le dernier tableau n'a pas été combiné
-            tableaux[nb // 2] ← tableaux[nb - 1]
-        nb ← (nb + 1) // 2
-    rendre tableaux[0]
+    ref i ← sommets[0]
+    pour chaque j de [0 .. T.longueur[:
+        T'[j] ← T[i]
+        i ← dessous[i]
+    rendre T'
 ```
 
-Le calcul de `tableaux[j]`{.language-} n'utilise que des tableaux d'indices supérieurs ou égaux à `j`{.language-} qui n'ont pas encore été écrasés : on peut ranger les résultats des combinaisons dans le tableau `tableaux`{.language-} lui-même.
+Le nombre de piles est divisé par deux (arrondi supérieur) à chaque itération de la boucle `tant que`{.language-} : il y a $\lceil \log_2(k) \rceil$ itérations, chacune en $\mathcal{O}(n)$ opérations. La recopie finale est en $\mathcal{O}(n)$ : le ramassage est en $\mathcal{O}(n + n\ln(k))$ opérations.
+
+Chaque carte change de pile au plus une fois par itération : elle est déplacée $\mathcal{O}(\ln(k))$ fois en tout, et non $\mathcal{O}(k)$ fois comme dans la combinaison itérative d'une pile de plus en plus grande.
 
 {% enddetails %}
 
@@ -360,13 +424,16 @@ algorithme patience(T: []int) → []int:
 def choix_pile(T, sommets, nb_piles, x):
     if nb_piles == 0 or T[sommets[nb_piles - 1]] < x:
         return nb_piles
+    elif T[sommets[0]] >= x:
+        return 0
+
     début, fin = 0, nb_piles - 1
-    while début < fin:
+    while fin - début > 1:
         milieu = (début + fin) // 2
         if T[sommets[milieu]] >= x:
             fin = milieu
         else:
-            début = milieu + 1
+            début = milieu
     return fin
 
 
@@ -375,7 +442,6 @@ def distribution(T, sommets, dessous):
     for i in range(len(T)):
         p = choix_pile(T, sommets, nb_piles, T[i])
         if p == nb_piles:
-            dessous[i] = None
             nb_piles += 1
         else:
             dessous[i] = sommets[p]
@@ -383,50 +449,41 @@ def distribution(T, sommets, dessous):
     return nb_piles
 
 
-def combiner(T1, T2):
-    i1 = i2 = 0
-    T = [None] * (len(T1) + len(T2))
-    for i in range(len(T)):
-        if i2 == len(T2):
-            T[i] = T1[i1]
-            i1 += 1
-        elif i1 == len(T1):
-            T[i] = T2[i2]
-            i2 += 1
-        elif T1[i1] < T2[i2]:
-            T[i] = T1[i1]
-            i1 += 1
-        else:
-            T[i] = T2[i2]
-            i2 += 1
-    return T
+def combiner_piles(T, dessous, s1, s2):
+    if s1 is None:
+        return s2
+    if s2 is None:
+        return s1
+
+    if T[s1] <= T[s2]:
+        dessous[s1] = combiner_piles(T, dessous, dessous[s1], s2)
+        return s1
+    else:
+        dessous[s2] = combiner_piles(T, dessous, s1, dessous[s2])
+        return s2
+
+
+def diviser_piles(T, sommets, dessous, nb_piles):
+    for j in range(nb_piles // 2):
+        sommets[j] = combiner_piles(T, dessous, sommets[2 * j], sommets[2 * j + 1])
+    if nb_piles % 2 == 1:
+        sommets[nb_piles // 2] = sommets[nb_piles - 1]
+    return (nb_piles + 1) // 2
 
 
 def ramassage(T, sommets, dessous, nb_piles):
+    T2 = [None] * len(T)
     if nb_piles == 0:
-        return []
+        return T2
 
-    tableaux = [None] * nb_piles
-    for p in range(nb_piles):
-        taille = 0
-        i = sommets[p]
-        while i is not None:
-            taille += 1
-            i = dessous[i]
-        tableaux[p] = [None] * taille
-        i = sommets[p]
-        for j in range(taille):
-            tableaux[p][j] = T[i]
-            i = dessous[i]
+    while nb_piles > 1:
+        nb_piles = diviser_piles(T, sommets, dessous, nb_piles)
 
-    nb = nb_piles
-    while nb > 1:
-        for j in range(nb // 2):
-            tableaux[j] = combiner(tableaux[2 * j], tableaux[2 * j + 1])
-        if nb % 2 == 1:
-            tableaux[nb // 2] = tableaux[nb - 1]
-        nb = (nb + 1) // 2
-    return tableaux[0]
+    i = sommets[0]
+    for j in range(len(T)):
+        T2[j] = T[i]
+        i = dessous[i]
+    return T2
 
 
 def patience(T):
@@ -439,6 +496,10 @@ def patience(T):
 print(patience([5, 2, 8, 6, 3, 6, 2, 9, 7]))
 ```
 
+La profondeur de récursion de `combiner_piles`{.language-} peut atteindre le nombre total de cartes des deux piles combinées, alors que python limite par défaut le nombre d'appels récursifs imbriqués à 1000 (valeur donnée par `sys.getrecursionlimit()`{.language-}). Le code précédent produit donc une erreur `RecursionError`{.language-} dès que l'on combine deux piles contenant ensemble plus de 1000 cartes, ce qui arrive pour des tableaux de quelques milliers d'éléments.
+
+Pour trier de grands tableaux, il faut [augmenter cette limite](/cours/algorithmie/2-complexités/projet-complexité-code/#complexite-d-un-algorithme-recursif) au début du programme.
+
 {% endcode %}
 
 {% exercice %}
@@ -448,27 +509,34 @@ Donnez les complexités minimale et maximale de l'algorithme `patience`{.languag
 
 Notons $k$ le nombre de piles créées, avec $1 \leq k \leq n$ (pour $n \geq 1$).
 
-- la distribution fait $n$ appels à `choix_pile`{.language-}, chacun en $\mathcal{O}(\log(k))$ : elle est en $\mathcal{O}(n + n\log(k))$,
-- le ramassage recopie les piles en $\mathcal{O}(n)$ puis fait $\lceil \log_2(k) \rceil$ étapes de combinaisons en $\mathcal{O}(n)$ chacune : il est en $\mathcal{O}(n + n\log(k))$.
+- la distribution fait $n$ appels à `choix_pile`{.language-}, chacun en $\mathcal{O}(1 + \ln(k))$ : elle est en $\mathcal{O}(n + n\ln(k))$,
+- le ramassage fait $\lceil \log_2(k) \rceil$ divisions par deux du nombre de piles en $\mathcal{O}(n)$ chacune puis recopie l'unique pile restante en $\mathcal{O}(n)$ : il est en $\mathcal{O}(n + n\ln(k))$.
 
-L'algorithme `patience`{.language-} est donc en $\mathcal{O}(n + n\log(k))$ :
+L'algorithme `patience`{.language-} est donc en $\mathcal{O}(n + n\ln(k))$ :
 
 - **complexité minimale** : il faut au moins lire les $n$ cartes, la complexité minimale est donc en $\Omega(n)$. Elle est atteinte si $T$ est décroissant : toutes les cartes vont sur la pile 0, $k = 1$ et la complexité est en $\Theta(n)$,
-- **complexité maximale** : comme $k \leq n$, la complexité est en $\mathcal{O}(n\log(n))$. Elle est atteinte si $T$ est strictement croissant : chaque carte crée une nouvelle pile et $k = n$. La distribution est alors en $\Theta(n)$ (chaque appel à `choix_pile`{.language-} s'arrête au premier test), mais le ramassage doit combiner $n$ tableaux de taille 1, ce qui prend $\lceil \log_2(n) \rceil$ étapes en $\Theta(n)$ : la complexité est en $\Theta(n\log(n))$.
+- **complexité maximale** : comme $k \leq n$, la complexité est en $\mathcal{O}(n\ln(n))$. Elle est atteinte si $T$ est strictement croissant : chaque carte crée une nouvelle pile et $k = n$. La distribution est alors en $\Theta(n)$ (chaque appel à `choix_pile`{.language-} s'arrête au premier test), mais le ramassage doit combiner $n$ piles d'une seule carte, ce qui prend $\lceil \log_2(n) \rceil$ étapes en $\Theta(n)$ : la complexité est en $\Theta(n\ln(n))$.
 
 {% enddetails %}
 
-{% note "**Complexités du tri par patience**" %}
-Le tri par patience avec distribution par dichotomie et ramassage par combinaisons deux à deux est de complexité $\mathcal{O}(n + n\log(k))$ où $k$ est le nombre de piles. Il est donc de complexité maximale $\Theta(n\log(n))$ pour les tableaux strictement croissants, c'est un tri optimal, et de complexité minimale $\Theta(n)$ pour les tableaux décroissants.
-{% endnote %}
+Finalement, ce tri qui semblait n'être qu'un jeu est un tri optimal, avec une propriété remarquable :
+
+- il est de complexité maximale $\Theta(n\ln(n))$ pour les tableaux strictement croissants,
+- il est de complexité minimale $\Theta(n)$ pour les tableaux décroissants.
+
+Contrairement au tri par insertion, qui est linéaire pour les tableaux déjà triés, ce sont ici les tableaux triés qui sont les plus coûteux à trier.
 
 ### <span id="patience-sous-suite"></span>Nombre de piles créées
+
+Terminons cette partie en examinant le nombre de piles créées pour un tableau donné. On va montrer la proposition suivante :
 
 {% note "**Proposition**" %}
 Le nombre de piles créées par la distribution du tri par patience est égal à la longueur de [la plus longue sous-suite strictement croissante](/cours/algorithmie/2-complexités/complexité-algorithmes/#plus-longue-sous-séquence) de $T$.
 {% endnote %}
 
-Nous allons le démontrer en deux temps.
+Elle va nous permettre de calculer cette longueur bien plus rapidement !
+
+Pour prouver l'égalité, on va prouver les deux inégalités. Commençons par montrer que la longueur d'une plus longue sous-suite strictement croissante est inférieure ou égale au nombre de piles :
 
 {% exercice %}
 Montrez que deux cartes d'une même pile ne peuvent pas appartenir à une même sous-suite strictement croissante. En déduire que la longueur d'une plus longue sous-suite strictement croissante est inférieure ou égale au nombre de piles.
@@ -481,60 +549,97 @@ Une sous-suite strictement croissante contient donc au plus une carte de chaque 
 
 {% enddetails %}
 
-Pour la réciproque, on associe à chaque carte $T[i]$ posée sur une pile $p > 0$ la carte $\text{précédent}(T[i])$ qui est **au sommet de la pile $p-1$ au moment où l'on pose $T[i]$**.
+Pour l'inégalité inverse, il suffit d'exhiber une sous-suite strictement croissante dont la longueur est égale au nombre de piles :
 
 {% exercice %}
-Montrez que $\text{précédent}(T[i])$ est placée avant $T[i]$ dans $T$ et lui est strictement inférieure. En déduire qu'il existe une sous-suite strictement croissante dont la longueur est égale au nombre de piles.
+Montrez par récurrence sur le nombre de cartes distribuées l'invariant suivant :
+
+> **INVARIANT :** toute carte posée sur la pile $p$ termine une sous-suite strictement croissante de $T$ de longueur $p + 1$.
+
+En déduire qu'il existe une sous-suite strictement croissante dont la longueur est égale au nombre de piles.
 {% endexercice %}
 {% details "corrigé" %}
 
-La carte $\text{précédent}(T[i])$ est déjà distribuée lorsque l'on pose $T[i]$ : elle est placée avant $T[i]$ dans $T$. Comme $T[i]$ n'a pas été posée sur la pile $p-1$, le sommet de cette pile est strictement plus petit que $T[i]$.
+L'invariant est vrai lorsqu'aucune carte n'est distribuée. Supposons-le vrai avant de poser la carte $x$ sur la pile $p$ :
 
-Partons d'une carte de la dernière pile (d'indice $k-1$) et remontons les précédents : on obtient une carte de la pile $k-2$, puis une carte de la pile $k-3$, ... jusqu'à une carte de la pile 0. On a ainsi $k$ cartes qui, lues dans l'ordre inverse, forment une sous-suite strictement croissante de $T$.
+- si $p = 0$, la sous-suite réduite à $x$ est de longueur $1 = p + 1$,
+- si $p > 0$, notons $y$ le sommet de la pile $p - 1$ au moment où l'on pose $x$. La carte $y$ est déjà distribuée : elle est placée avant $x$ dans $T$. Comme $x$ n'a pas été posée sur la pile $p - 1$, on a $y < x$. Par hypothèse de récurrence, $y$ termine une sous-suite strictement croissante de longueur $p$ : en lui ajoutant $x$, on obtient une sous-suite strictement croissante de longueur $p + 1$ terminée par $x$.
+
+À la fin de la distribution, une carte de la dernière pile, d'indice $k - 1$, termine donc une sous-suite strictement croissante de longueur $k$.
 
 {% enddetails %}
 
-La proposition donne un algorithme en $\mathcal{O}(n\log(k))$ pour calculer la longueur de la plus longue sous-suite strictement croissante : il suffit de faire la distribution, en ne conservant que les sommets des piles, avec la recherche dichotomique. C'est bien mieux que l'algorithme en $\mathcal{O}(n^2)$ vu lors de l'étude des complexités !
+La proposition donne un algorithme en $\mathcal{O}(n + n\ln(k))$ pour calculer la longueur de la plus longue sous-suite strictement croissante : c'est la sortie de l'algorithme `distribution`{.language-}. C'est bien mieux que l'algorithme en $\mathcal{O}(n^2)$ vu lors de l'étude des complexités !
+
+On peut maintenant utiliser l'invariant de la question précédente pour trouver une plus longue sous-suite strictement croissante. Pour une carte $T[i]$ de la pile $p + 1$, la carte qui la précède dans la sous-suite est le sommet de la pile $p$ au moment où l'on a posé $T[i]$. Il faut donc savoir trouver, dans chaque pile, la carte qui était à son sommet à un moment donné de la distribution.
+
+Il n'est pas nécessaire de stocker ces cartes pendant la distribution : on peut les retrouver à la fin de celle-ci grâce aux tableaux `sommets`{.language-} et `dessous`{.language-}.
 
 {% exercice %}
-Écrivez un algorithme en $\mathcal{O}(n\log(n))$ qui rend une plus longue sous-suite strictement croissante de $T$ (et pas seulement sa longueur).
+Montrez que dans chaque pile, les indices dans $T$ des cartes sont décroissants du sommet vers le bas. En déduire un algorithme de signature :
+
+```pseudocode
+algorithme sommet_avant(sommets: []int, dessous: []int, p: int, i: int) → int
+```
+
+qui rend l'indice de la carte qui était au sommet de la pile $p$ au moment où l'on a posé la carte $T[i]$, si la pile $p$ était non vide à ce moment. Sa complexité doit être en $\mathcal{O}(n_p)$, où $n_p$ est le nombre de cartes de la pile $p$.
 {% endexercice %}
 {% details "corrigé" %}
 
-On remplace le tableau `dessous`{.language-} par un tableau `précédent`{.language-} qui stocke l'indice du précédent de chaque carte (ou `∅`{.language-} pour les cartes de la pile 0), et on utilise `choix_pile`{.language-} par dichotomie. On remonte ensuite les précédents depuis le sommet de la dernière pile :
+Les cartes sont distribuées dans l'ordre de leurs indices et chaque carte est posée au sommet d'une pile : plus une carte est haute dans sa pile, plus elle a été posée tard et plus son indice est grand.
+
+Le sommet de la pile $p$ au moment où l'on a posé $T[i]$ est donc la carte de la pile $p$ de plus grand indice inférieur à $i$ : les cartes posées sur la pile $p$ après $T[i]$ sont exactement celles d'indices supérieurs à $i$. On la trouve en descendant la pile $p$ depuis son sommet tant que les indices sont supérieurs à $i$ :
+
+```pseudocode
+algorithme sommet_avant(sommets: []int, dessous: []int, p: int, i: int) → int:
+    ref j ← sommets[p]
+    tant que j > i:  # carte posée sur la pile p après T[i]
+        j ← dessous[j]
+    rendre j
+```
+
+La pile $p$ étant non vide lorsque l'on a posé $T[i]$, elle contient une carte d'indice inférieur à $i$ : la boucle s'arrête avant d'atteindre le bas de la pile. Chaque itération descend d'une carte dans la pile $p$ : l'algorithme est en $\mathcal{O}(n_p)$.
+
+{% enddetails %}
+
+On peut maintenant reconstruire une plus longue sous-suite strictement croissante :
+
+{% exercice %}
+Écrivez un algorithme en $\mathcal{O}(n + n\ln(k))$, où $k$ est la longueur d'une plus longue sous-suite strictement croissante de $T$, qui rend une telle sous-suite.
+{% endexercice %}
+{% details "corrigé" %}
+
+On fait la distribution, puis on remonte les piles depuis le sommet de la dernière pile en utilisant `sommet_avant`{.language-} :
 
 ```pseudocode
 algorithme plus_longue_sous_suite(T: []int) → []int:
-    si T.longueur == 0:
-        rendre [0]int
-
     ref sommets ← [T.longueur]int
-    ref précédent ← [T.longueur]int
-    ref nb_piles ← 0
-    ref p int
-    pour chaque i de [0 .. T.longueur[:
-        p ← choix_pile(T, sommets, nb_piles, T[i])
-        si p == 0:
-            précédent[i] ← ∅
-        sinon:
-            précédent[i] ← sommets[p - 1]
-        si p == nb_piles:
-            nb_piles ← nb_piles + 1
-        sommets[p] ← i
+    ref dessous ← [T.longueur]int
+    ref k ← distribution(T, sommets, dessous)
 
-    ref S ← [nb_piles]int
-    ref pos ← nb_piles - 1
-    ref j ← sommets[nb_piles - 1]
-    tant que pos ≥ 0:
-        S[pos] ← T[j]
-        j ← précédent[j]
-        pos ← pos - 1
+    ref S ← [k]int
+    si k == 0:
+        rendre S
+
+    ref i ← sommets[k - 1]
+    S[k - 1] ← T[i]
+    ref p ← k - 2
+    tant que p ≥ 0:
+        i ← sommet_avant(sommets, dessous, p, i)
+        S[p] ← T[i]
+        p ← p - 1
     rendre S
 ```
 
-Pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$ on part du 7 (sommet de la pile 3), dont le précédent est le 6 d'indice 5, dont le précédent est le 3, dont le précédent est le 2 d'indice 1 : l'algorithme rend $[2, 3, 6, 7]$.
+La pile $p$ existait déjà lorsque l'on a posé $T[i]$ sur la pile $p + 1$ : l'appel à `sommet_avant`{.language-} est correct. Comme dans la preuve de l'invariant, la carte rendue est placée avant $T[i]$ dans $T$ et lui est strictement inférieure. Le tableau $S$ est donc une sous-suite strictement croissante de $T$ de longueur $k$, c'est-à-dire de longueur maximale.
+
+La distribution est en $\mathcal{O}(n + n\ln(k))$. On appelle ensuite `sommet_avant`{.language-} une fois par pile, en $\mathcal{O}(n_p)$ pour la pile $p$ : la remontée est en $\mathcal{O}(\sum_p n_p) = \mathcal{O}(n)$ et l'algorithme en $\mathcal{O}(n + n\ln(k))$.
+
+Pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$, on part du 7 d'indice 8, sommet de la pile 3. Le sommet de la pile 2 est le 6 d'indice 5 < 8. Dans la pile 1, on part du 3 d'indice 4 < 5. Dans la pile 0, on part du 2 d'indice 6 > 4 puis on descend au 2 d'indice 1 < 4. L'algorithme rend $[2, 3, 6, 7]$.
 
 {% enddetails %}
+
+Comme $k \leq n$, c'est mieux que $\mathcal{O}(n\ln(n))$.
 
 ## Cycle sort
 

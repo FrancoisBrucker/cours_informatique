@@ -140,10 +140,10 @@ algorithme trouve(T: []int) → int:  # T.longueur > 1
 ### Rapidité
 
 {% exercice %}
-Donnez (et prouvez) un algorithme en $\mathcal{O}(\log(n))$ pour résoudre le problème.
+Donnez (et prouvez) un algorithme en $\mathcal{O}(\ln(n))$ pour résoudre le problème.
 {% endexercice %}
 {% info %}
-Qui dit $\log$ dans un tableau dit souvent dichotomie.
+Qui dit $\ln$ dans un tableau dit souvent dichotomie.
 {% endinfo %}
 {% details "corrigé" %}
 

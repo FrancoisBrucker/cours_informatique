@@ -1152,7 +1152,7 @@ $$
 C(n) = \mathcal{O}(n\ln(n)) + 2\cdot C(\frac{n}{2})
 $$
 
-[L'énoncé général du master theorem](https://fr.wikipedia.org/wiki/Master_theorem#%C3%89nonc%C3%A9_g%C3%A9n%C3%A9ral) nous donne alors une complexité totale de $C(n) = \mathcal{O}(n\log^2(n))$. Ce qui est - c'était attendu - pire (mais pas de beaucoup) de la méthode 1.
+[L'énoncé général du master theorem](https://fr.wikipedia.org/wiki/Master_theorem#%C3%89nonc%C3%A9_g%C3%A9n%C3%A9ral) nous donne alors une complexité totale de $C(n) = \mathcal{O}(n\ln^2(n))$. Ce qui est - c'était attendu - pire (mais pas de beaucoup) de la méthode 1.
 
 ## Algorithme _optimal_
 

@@ -145,6 +145,8 @@ $$
 
 When introducing a notation (defining a quantity), use `:=` written `\coloneqq`, not `=`: `$r \coloneqq |c_{01} - c_{10}|$`. Keep `=` for equalities that are stated or proved.
 
+Logarithms are written `\ln` (e.g. `$\mathcal{O}(n\ln(n))$`, `\ln^2(n)`), never a bare `\log`. Use `\log` only with an explicit base: `\log_2(n)`, `\log_b(n)`, `\log_{10}(n)`.
+
 The `eleventy-plugin-mathjax` import in `config/markdown/index.js` is commented out and unused.
 
 ### Bulk edits
