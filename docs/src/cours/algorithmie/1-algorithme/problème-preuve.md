@@ -48,7 +48,7 @@ Comme tout problème n'admet pas forcément un algorithme pour le résoudre (par
 
 {% enddefinition %}
 
-Il est clair qu'un problème algorithmique est [une propriété](../bases-théoriques/arrêt-rice/#définition-propriété), il n'existe donc aucun moyen automatique de savoir si un algorithme donné résout un problème : il faut le prouver à chaque fois.
+Il est clair que l'ensemble des algorithmes résolvant un problème algorithmique est [une propriété](../bases-théoriques/arrêt-rice/#définition-propriété), il n'existe donc aucun moyen automatique de savoir si un algorithme donné résout un problème : il faut le prouver à chaque fois.
 
 
 ## Preuve d'algorithme
@@ -85,9 +85,11 @@ En revanche l'étape 3, la preuve que l'algorithme fait bien ce qu'on attend de 
 
 Pour expliciter la différence entre les deux approches nous allons utiliser le calcul de la factorielle définie pour tout entier $n\geq 1$ telle que :
 
+<div>
 $$
 n! \coloneqq \prod\limits_{1\leq i \leq n} i = 1 \times 2 \times \dots \times (n-1)\times n
 $$
+</div>
 
 ## Preuve d'algorithmes récursifs
 
@@ -251,7 +253,7 @@ Nous allons montrer que l'on peut prouver notre algorithme par récurrence. Il p
 
 ```pseudocode
 algorithme factorielle(n: int) → int:
-    ref r ← 1                 
+    ref r ← 1
     ref i ← 1
 
     tant que i ≤ n - 1:        # boucle de factorielle(n - 1)
@@ -297,7 +299,7 @@ Un invariant doit résumer ce que fait la boucle avec une équation qui est touj
 
 Une fois l'invariant démontré, il va être toujours vrai, de la première itération à la sortie de la boucle. À ce moment-là, sa valeur doit servir à démontrer le résultat voulu.
 
-Pour simplifier l'écriture, on note avec un `'` (prime) les variables à la fin de la boucle d'itération $k+1$ pour les différencier des variables de la fin de l'itération $k$.
+Pour simplifier l'écriture, on note avec un `'` (prime) les variables à la fin de l'itération $k+1$ pour les différencier des variables de la fin de l'itération $k$.
 {% endnote %}
 {% info %}
 Il existe des variantes dans les preuves par invariants selon que l'on vérifie juste à la fin de la boucle ou au début et à la fin de l'itération. Les deux formes sont équivalentes, mais il est parfois plus aisé d'utiliser l'une que l'autre.
@@ -319,9 +321,9 @@ $$
 {% details "preuve", "open" %}
 Démontrons-le :
 
-1. c'est vrai à la fin de la 1ère itération
+1. c'est vrai à la fin de la 1re itération ($r = 1$ et $i = 2$)
 2. si c'est vrai à la fin de la $k$ème itération, à la fin de la $k+1$ème itération on a :
-   - $r'=r \cdot i$ (le $r$ de la fin de la $k+1$ème boucle est égal à celui de la fin de la $k$ème boucle fois le $i$ de la fin de $k$ème boucle)
+   - $r'=r \cdot i$ (le $r$ de la fin de la $k+1$ème boucle est égal à celui de la fin de la $k$ème boucle fois le $i$ de la fin de la $k$ème boucle)
    - $i' = i + 1$ (le $i$ de la fin de la $k+1$ème boucle est le $i$ de la fin de la $k$ème boucle plus 1)
    - $r = (i-1)!$ (c'est notre invariant, vrai à la fin de l'itération $k$ par hypothèse)
 3. on a donc : $r' = (i-1)! \cdot i = i! = (i'-1)!$ : **notre invariant est vérifié**.
@@ -400,7 +402,7 @@ Il faut montrer que la variable `m`{.language-} contient la valeur maximale pour
 
 ### 4. Utiliser cette idée de preuve pour créer un invariant
 
-Notre invariant doit lier, à la $i$ème itération, $m$ aux $i$ premiers éléments du tableau (il vaut le maximum). Pour que cela fonctionne facilement il faut pouvoir expliciter le numéro de l'itération actuelle de la boucle `pour chaque`{.language-}. On modifie alors notre algorithme pour rendre $i$ explicite :
+Notre invariant doit lier, à l'itération d'indice $i$, $m$ aux $i+1$ premiers éléments du tableau (il vaut leur maximum). Pour que cela fonctionne facilement il faut pouvoir expliciter le numéro de l'itération actuelle de la boucle `pour chaque`{.language-}. On modifie alors notre algorithme pour rendre $i$ explicite :
 
 ```pseudocode
 algorithme maximum(T: []int) → int:

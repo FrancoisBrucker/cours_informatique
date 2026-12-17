@@ -78,7 +78,7 @@ L'instruction python `x = 1`{.language-} prendra certainement plus que les 2 ins
 
 ## Beaucoup de calculs pour pas grand-chose
 
-Pour notre exemple remplaçons la borne max par n :
+Pour notre exemple remplaçons la borne max par $n$ :
 
 ```pseudocode
 pour chaque i de [2 .. n]:
@@ -98,7 +98,7 @@ Et reprenons les calculs :
 - 1er code, méthode de calcul 2. La complexité devient : $2 + 6 \cdot (n-1) = 6n - 4$
 - 2e code. La complexité devient : $3 + 4n + 6 \cdot (n-1) = 10n - 3$
 
-Ces trois codes sont de complexité linéaire en la taille du tableau ce qui suffit largement en algorithmie où c'est l'évolution de la complexité par rapport à la taille des données qui nous intéresse.
+Ces trois codes sont de complexité linéaire en $n$ ce qui suffit largement en algorithmie où c'est l'évolution de la complexité par rapport à la taille des données qui nous intéresse.
 
 On ne peut de toute façon pas faire beaucoup mieux sans connaître exactement sur quelle machine sera exécuté le code. Pour nos exemples, quels que soient les choix effectués, ils sont tous de complexité linéaire ce qui nous suffit.
 

@@ -241,7 +241,7 @@ Toutes les instructions de l'algorithme sont en $\mathcal{O}(1)$ :
 - ligne 4 : un retour
 - ligne 5 : un retour
 
-Sa complexité $C(T, x)$ d'une exécution vaut alors :
+La complexité $C(T, x)$ d'une exécution vaut alors :
 
 <div>
 $$
@@ -268,7 +268,7 @@ La complexité totale de l'algorithme est donc égale au nombre $k$ de fois où 
 
 ## Les $\Omega()$ pour minorer
 
-De façon symétrique, les _grand Omega_, $\Omega()$, permettent de caractériser les fonctions qui en minorent une autre. Elle est le symétrique de la fonction $\mathcal{O}$ :
+De façon symétrique, les _grand Omega_, $\Omega()$, permettent de caractériser les fonctions qui en minorent une autre. La fonction $\Omega$ est le symétrique de la fonction $\mathcal{O}$ :
 
 <span id="omega-GO"></span>
 {% note "**Proposition**" %}

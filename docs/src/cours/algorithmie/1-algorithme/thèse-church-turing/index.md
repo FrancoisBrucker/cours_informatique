@@ -19,7 +19,7 @@ Pour la plupart d'entre eux, il est facile de transcrire le pseudo-code en code 
 Tout ce qui peut s'écrire en pseudo-code peut s'exécuter sur un ordinateur.
 {% endnote %}
 
-La réciproque n'est pas prouvée mais de nombreux indices (nous en verrons plusieurs dans la seconde partie de ce cours) tendent à penser que c'est vrai. On supposera donc vraie la proposition suivante, communément admise :
+La réciproque n'est pas prouvée mais de nombreux indices (nous en verrons plusieurs dans la seconde partie de ce cours) laissent penser que c'est vrai. On supposera donc vraie la proposition suivante, communément admise :
 
 {% note "**Thèse de Church-Turing**" %}
 Les notions d'algorithme et de pseudo-code sont équivalentes : tout algorithme peut être écrit en pseudo-code.
@@ -36,7 +36,7 @@ Voir [cette excellente vidéo d'Arte](https://www.youtube.com/watch?v=Zci9m08HQw
 
 {% endlien %}
 
-Le modèle du pseudo-code n'est pas la seule façon d'écrire des algorithmes. La célèbre machine de Turing que l'on verra bien plus tard en est un exemple. Mais il y en a beaucoup, beaucoup d'autres, tous équivalents entre eux. Nous ne rentrerons pas dans les détails ici, nous voulons juste montrer que l'on peut très bien écrire des algorithmes en utilisant autre chose que du pseudo-code. En revanche tous les modèles que nous verrons ne peuvent pas coder plus de choses, ils permettent juste d'écrire différemment les mêmes programmes.
+Le modèle du pseudo-code n'est pas la seule façon d'écrire des algorithmes. La célèbre machine de Turing que l'on verra bien plus tard en est un exemple. Mais il y en a beaucoup, beaucoup d'autres, tous équivalents entre eux. Nous ne rentrerons pas dans les détails ici, nous voulons juste montrer que l'on peut très bien écrire des algorithmes en utilisant autre chose que du pseudo-code. En revanche aucun des modèles que nous verrons ne peut coder plus de choses, ils permettent juste d'écrire différemment les mêmes programmes.
 
 Les programmes écrits sous la forme de pseudo-code sont équivalents (on le verra) aux algorithmes écrits grâce à une machine de Turing. Les modèles équivalents sont alors dits **_Turing complet_** :
 
@@ -135,7 +135,7 @@ table:
 
 Remarquez la minimalité du fonctionnement :
 
-- on ne peut déplacer la tête de lecture que d'une case vers la gauche ou vers la droite (il est impossible d'écrire où l'on veut dans la mémoire comme on peut le faire avec un ordinateur classique)
+- on ne peut déplacer le curseur que d'une case vers la gauche ou vers la droite (il est impossible d'écrire où l'on veut dans la mémoire comme on peut le faire avec un ordinateur classique)
 - on ne peut écrire qu'un caractère à la fois (pas d'entier, de réel, rien que `0` ou `1`)
 - pas de variables
 - pas de boucle `while`{.language-} ni de saut
@@ -394,7 +394,7 @@ Maintenant qu'on a des entiers, on peut définir une abstraction qui va nous fai
 
 <div>
 $$
-\operatorname{dbl} \coloneqq \lambda n \lambda f \lambda x \cdot n f (n f x)
+\operatorname{dbl} \coloneqq \lambda n \cdot \lambda f \cdot \lambda x \cdot n f (n f x)
 $$
 </div>
 
@@ -404,7 +404,7 @@ Vérifions-le :
 $$
 \begin{array}{lcl}
 \operatorname{dbl} \lceil n \rceil
-&=& (\lambda n \cdot\lambda f \lambda x \cdot n f (n f x)) \lceil n \rceil\\
+&=& (\lambda n \cdot\lambda f \cdot \lambda x \cdot n f (n f x)) \lceil n \rceil\\
 &=& \lambda f \cdot\lambda x \cdot \lceil n \rceil f (\lceil n \rceil f x)\\
 &=& \lambda f \cdot\lambda x \cdot \lceil n \rceil f (f(f(f(\dots (fx) \dots))))\\
 &=& \lambda f \cdot\lambda x \cdot (\lceil n \rceil f) [f(f(f(\dots (fx) \dots)))]\\
@@ -479,7 +479,7 @@ Le mode de fonctionnement est très proche d'un ordinateur. On a deux générate
 
 ## Langages exotiques
 
-Si la plupart des langages informatiques sont clairement Turing complets, il existe des langages bizarres, nommés [langages de programmation exotiques](https://fr.wikipedia.org/wiki/Langage_de_programmation_exotique), qui sont aussi Turing complets. Ces langages tendent à être minimalistes et cherchent à posséder soit le nombre minimal d'instructions comme le célèbre [Brainfuck](https://fr.wikipedia.org/wiki/Brainfuck), à être marrants comme le [Piet](https://www.dangermouse.net/esoteric/piet.html) dont le but est de créer des programmes sous la forme d'un tableau de [Piet Mondrian](https://fr.wikipedia.org/wiki/Piet_Mondrian) ou encore à faire des ponts entre disciplines comme le [Fractran](https://www.youtube.com/watch?v=GIPtnEIQCBM).
+Si la plupart des langages informatiques sont clairement Turing complets, il existe des langages bizarres, nommés [langages de programmation exotiques](https://fr.wikipedia.org/wiki/Langage_de_programmation_exotique), qui sont aussi Turing complets. Ces langages cherchent soit à être minimalistes (en possédant le nombre minimal d'instructions) comme le célèbre [Brainfuck](https://fr.wikipedia.org/wiki/Brainfuck), soit à être marrants comme le [Piet](https://www.dangermouse.net/esoteric/piet.html) dont le but est de créer des programmes sous la forme d'un tableau de [Piet Mondrian](https://fr.wikipedia.org/wiki/Piet_Mondrian) soit encore à faire des ponts entre disciplines comme le [Fractran](https://www.youtube.com/watch?v=GIPtnEIQCBM).
 
 
 En Fractran par exemple, le doublement de bâtons peut s'écrire avec l'algorithme $[\frac{9}{2}]$. Avec une entrée de type $2^n$, l'algorithme rendra une sortie de type $3^{2n}$.

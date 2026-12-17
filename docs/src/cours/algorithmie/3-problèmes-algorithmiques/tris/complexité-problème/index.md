@@ -35,7 +35,7 @@ Tout algorithme de tri doit pouvoir distinguer parmi $n!$ choix.
 {% endnote %}
 {% details "preuve", "open" %}
 
-Il y a $n!$  permutations différentes pour un tableau de taille $n$ dont les éléments sont deux à deux différents et une seule de ces permutations est triée.
+Il y a $n!$ permutations différentes pour un tableau de taille $n$ dont les éléments sont deux à deux différents et une seule de ces permutations est triée.
 
 {% enddetails %}
 
@@ -84,12 +84,11 @@ algorithme tri(T: []int) → []int:
 
 La complexité totale de l'algorithme `tri(T: []int) → []int`{.language-} vaut :
 
-- la complexité de **tous** les appels à `successeur`{.language-} que l'on avait estimé à $\Theta(n!)$,
+- la complexité de **tous** les appels à `successeur`{.language-} que l'on avait estimée à $\Theta(n!)$,
 - les créations du tableau `T'`{.language-} en $\Theta(n\cdot n!)$,
-- les tests avec `est_trie`{.language-} en $\Theta(n\cdot n!)$,
+- les tests avec `est_trie`{.language-} en $\Theta(n\cdot n!)$.
 
 On a donc une complexité totale en $\Theta(n\cdot n!)$. Ce n'est pas terrible mais au moins on a un algorithme qui résout notre problème et donne une borne max :
-
 
 {% note "**Proposition**" %}
 Une borne maximum de la complexité du problème du tri d'un tableau à $n$ éléments est $\mathcal{O}(n\cdot n!)$.
@@ -106,10 +105,10 @@ Une borne minimum de la complexité du problème du tri d'un tableau à $n$ él�
 On utilise [le résultat de l'intermède I](../../../intermède-1/sommes-classiques/#fact-n-ln-n) pour en donner une écriture bien plus jolie :
 
 {% note "**Proposition**" %}
-Tout algorithme de tri d'une liste à $n$ éléments est en $\Omega(n\ln(n))$ opérations.
+Tout algorithme de tri d'un tableau à $n$ éléments est en $\Omega(n\ln(n))$ opérations.
 {% endnote %}
 
-Une borne min du problème du *"tri"* est donc $\Omega(n\ln(n))$ où $n$ est la taille du tableau en entrée. La partie suivante montrera qu'il existe des algorithmes de tri de complexité $\mathcal{O}(n\ln(n))$ ([le tri fusion par exemple](../algorithme-fusion/)), on en conclut donc un peu en avance que :
+Une borne min du problème du *"tri"* est donc $\Omega(n\ln(n))$ où $n$ est la taille du tableau en entrée. La partie suivante montrera qu'il existe des algorithmes de tri de complexité $\mathcal{O}(n\ln(n))$ ([le tri fusion par exemple](../tris-optimaux/algorithme-fusion/)), on en conclut donc un peu en avance que :
 
 <div id="complexité-problème"></div>
 {% note "**Proposition**" %}

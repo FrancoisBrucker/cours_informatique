@@ -72,7 +72,7 @@ On va ici ne pas faire dans la dentelle et ajouter des états lorsque l'on en a 
 
 ### Départ
 
-On part de (START, 1) à droite tant que l'on rencontre des 1 :
+On part de l'état START sur le premier `1` de l'entrée et on va à droite tant que l'on rencontre des `1` :
 
 ```
 000①10000000000 START
@@ -206,7 +206,7 @@ Ce qui permet de continuer comme si de rien n'était :
 ...
 ```
 
-### On STOP si on a fini
+### On s'arrête si on a fini
 
 Il ne nous reste plus qu'à gérer le stop :
 

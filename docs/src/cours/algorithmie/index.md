@@ -74,15 +74,14 @@ Briques de base que toute personne créant ou codant des algorithmes devrait con
 [Aléatoire en algorithmie](./4-algorithme-aléatoire/)
 {% endaller %}
 
-> TBD ajouter permutations ET MPCI 2025
-
-
-
 ### <span id="intermède-2"></span>Intermède II
 
 > Chaines de caractères ? On a en a déjà vu quelques uns <https://www.youtube.com/watch?v=sTVdTrb5Sno>
 > projet mélange
-
+> TBD somme croissantes
+> TBD permutations ET MPCI 2025
+> TBD ajouter permutations ET MPCI 2025
+> 
 ### <span id="partie-5"></span>Partie V : Composition de types
 
 > Partie V : structure de données linéaires. Matrices, tableaux de tableaux

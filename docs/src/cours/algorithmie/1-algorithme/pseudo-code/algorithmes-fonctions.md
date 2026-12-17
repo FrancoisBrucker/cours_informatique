@@ -32,7 +32,7 @@ Il est défini avec :
 {% enddefinition %}
 
 
-Considérons par exemple la description de l'algorithme de recherche d'un élément dans une liste :
+Considérons par exemple la description de l'algorithme de recherche d'un élément dans un tableau :
 
 ```text
 Nom : recherche
@@ -99,18 +99,18 @@ L'affichage à l'écran est une **information donnée à l'utilisateur**, l'algo
 Pour distinguer le retour de fonction d'un affichage supprimez tous les affichages de votre pseudo-code et il doit continuer de fonctionner.
 {% endretenir %}
 
-Enfin, certains algorithmes ne vont rien rendre, soit parce qu'ils modifient leurs paramètres ou qu'ils ne font que des affichages. Dans ce cas leur type de sortie sera `∅`{.language-}. Par exemple :
+Enfin, certains algorithmes ne vont rien rendre, soit parce qu'ils modifient leurs paramètres, soit parce qu'ils ne font que des affichages. Dans ce cas leur type de sortie sera `∅`{.language-}. Par exemple :
 
 ```pseudocode
-algorithme bonjour(prénom: str): 
-    affiche "bonjour ", prénom
+algorithme bonjour(prénom: str) → ∅:
+    affiche "bonjour " prénom
 ```
 
 Par abus de notation, on écrira juste :
 
 ```pseudocode
-algorithme bonjour(prénom: str): 
-    affiche "bonjour ", prénom
+algorithme bonjour(prénom: str):
+    affiche "bonjour " prénom
 ```
 
 ## Fonctions
@@ -153,7 +153,7 @@ On peut utiliser le pseudo-code de nom _recherche_ dans d'autres pseudo-codes co
 ref T []int ← [1, 2, 6]
 ref trouve ← recherche(T, 6)
 
-affiche à l'écran trouve
+affiche trouve
 ```
 
 Est un pseudo-code valide puisque `recherche`{.language-} est bien défini et utilisé correctement (le type de ses paramètres est correct).
@@ -191,7 +191,7 @@ algorithme exorcisme(T: []int) → str:
 ```
 
 {% exercice %}
-Que va afficher l'exécution de l'algorithme suivant :
+Que va afficher l'exécution de l'algorithme suivant ?
 
 ```pseudocode/
 fonction affiche_double(e: int):

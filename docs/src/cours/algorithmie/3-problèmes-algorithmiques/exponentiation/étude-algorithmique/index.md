@@ -59,7 +59,7 @@ Montrez que l'algorithme précédent est correct.
 {% details "corrigé" %}
 On commence par démontrer par récurrence que $\texttt{puissance\\_terminale}(x, n, r) = r \cdot x^{n-1}$.
 
-- initialisation : Pour $n = 1$, on a $\texttt{puissance\\_terminale}(x, 1, r) = r = r \cdot x^{1-1}$. Ok
+- initialisation : Pour $n = 1$, on a $\texttt{puissance\\_terminale}(x, 1, r) = r = r \cdot x^{1-1}$. OK
 - on suppose la propriété vraie pour $n-1 \geq 1$ et on considère $n$. On a $\texttt{puissance\\_terminale}(x, n, r) = \texttt{puissance\\_terminale}(x, n-1, r\cdot x) = (r\cdot x) \cdot x^{n-2}$ par hypothèse de récurrence ce qui donne bien $\texttt{puissance\\_terminale}(x, n, r) = r \cdot x^{n-1}$ et conclut la preuve.
 
 Et on conclut aisément puisque $\texttt{puissance}(x, n) = \texttt{puissance\\_terminale}(x, n, x) = x \cdot x^{n-1} = x^{n}$
@@ -376,38 +376,40 @@ Cette définition donne : $a_i = x^{i+1}$ et donc : $a_{n-1} = x^n$
 
 <span id="multiplicatif-indienne"></span>
 {% exercice %}
-Montrez que l'algorithme de l'exponentiation indienne peut s'écrire sous forme d'une suite multiplicative pour $x^n$ $(a_i)_{0\leq i \leq r}$ dont les premiers termes sont $a_i = x^{(2^i)}$ pour $i \leq \log_2(n)$.
+Montrez que, pour $n \geq 2$, l'algorithme de l'exponentiation indienne peut s'écrire sous forme d'une suite multiplicative pour $x^n$ $(a_i)_{0\leq i \leq r}$ dont les premiers termes sont $a_i = x^{(2^i)}$ pour $0 \leq i \leq \lfloor\log_2(n-1)\rfloor$.
 {% endexercice %}
 {% details "solution" %}
 
-Les éléments de la suite correspondent aux valeurs successives de $r$. Cependant contrairement à l'exponentiation naïve qui change à chaque fois le résultat, l'exponentiation indienne change **et** le résultat **et** la valeur $x$. Pour être conforme à la définition (chaque élément de la suite dépend d'un élément précédent), il faut donc avoir à sa disposition les différentes valeurs de $x$ calculées par l'algorithme. Ces valeurs correspondent aux puissances $x^{2^i}$ pour $i=0$ à $i = \lfloor\log_2(n)\rfloor$ (partie entière (inférieure)).
+L'algorithme fait deux types de multiplications :
 
-Cette suite est bien multiplicative :
+- lorsque le compteur $c$ est pair : $x \leftarrow x \cdot x$,
+- lorsque le compteur $c$ est impair : $r \leftarrow r \cdot x$.
+
+Pour être conforme à la définition (chaque élément de la suite est le produit de deux éléments précédents), il faut avoir à sa disposition les différentes valeurs de $x$ calculées par l'algorithme. Comme $c$ vaut initialement $n-1$ et est divisé par 2 lorsqu'il est pair, $x$ est élevé au carré $p \coloneqq \lfloor\log_2(n-1)\rfloor$ fois (partie entière inférieure) et prend les valeurs $x^{2^i}$ pour $0 \leq i \leq p$. On commence donc la suite par :
 
 - $a_0 = x$
-- $a_i = a_{i-1} \cdot a_{i-1}$ pour $1 \leq i \leq \log_2(n)$
+- $a_i = a_{i-1} \cdot a_{i-1} = x^{2^i}$ pour $1 \leq i \leq p$
 
-Il nous reste ensuite à ajouter les éléments restants, c'est-à-dire tous les cas où le compteur est impair dans l'exécution de l'algorithme et qui correspondront à des $a_j = a_{j-1} \cdot a_i$ avec $1 \leq i \leq \log_2(n) \leq j$ qui correspondent au premier cas impairs de l'exécution de l'algorithme tel que $a_{j_0} = a_{i} \cdot a_{i'}$.
+On ajoute ensuite les valeurs successives de $r$. Lorsque le compteur est impair alors que $x$ vaut $x^{2^i}$, l'algorithme multiplie $r$ par $x^{2^i} = a_i$. Si $i_1 < i_2 < \dots < i_q$ sont les indices des multiplications de $r$ (on verra plus bas que ce sont les positions des bits à 1 de $n-1$), comme $r$ vaut $x = a_0$ au départ, cela donne la suite :
 
-Cela donne la suite :
-
-- $a_0$
+- $a_0 = x$
 - $a_1 = a_0 \cdot a_0$
-- $a_2 = a_1 \cdot a_1$
 - ...
-- $a_i = a_{i-1} \cdot a_{i-1}$
-- $a_j = a_{0} \cdot a_{1}$ (premier impair)
-- $a_{j+1} = a_{j} \cdot a_{2}$
-- $a_{j+2} = a_{j+1} \cdot a_{3}$
+- $a_p = a_{p-1} \cdot a_{p-1}$
+- $a_{p+1} = a_0 \cdot a_{i_1}$ (premier impair)
+- $a_{p+2} = a_{p+1} \cdot a_{i_2}$
 - ...
-- $a_{m} = a_{m-1} \cdot a_{\log_2(n)}$
+- $a_{p+q} = a_{p+q-1} \cdot a_{i_q} = x^n$
+
+Les valeurs de $r$ ne sont pas calculées dans le même ordre que dans l'algorithme (où les deux types de multiplications s'entremêlent) mais chaque élément est bien le produit de deux éléments précédents : c'est une suite multiplicative pour $x^n$, avec autant de multiplications que l'algorithme.
 
 {% enddetails %}
+
 {% exercice %}
 Que donne cette suite pour $n=15$ ? et pour $n=10$ ?
 {% endexercice %}
 {% details "solution" %}
-Pour n=15 :
+Pour $n=15$, le compteur vaut successivement $14, 7, 6, 3, 2, 1, 0$ : $x$ est élevé au carré 3 fois et $r$ est multiplié par $x^2$, $x^4$ puis $x^8$ :
 
 - $a_0 = x$
 - $a_1 = a_0 \cdot a_0 = x^2$
@@ -417,13 +419,16 @@ Pour n=15 :
 - $a_5 = a_4 \cdot a_2 = x^7$
 - $a_6 = a_5 \cdot a_3 = x^{15}$
 
-Pour n=10 :
+Pour $n=10$, le compteur vaut successivement $9, 8, 4, 2, 1, 0$ : $r$ est multiplié par $x$ (compteur valant 9) puis par $x^8$ (compteur valant 1) :
 
 - $a_0 = x$
 - $a_1 = a_0 \cdot a_0 = x^2$
 - $a_2 = a_1 \cdot a_1 = x^4$
 - $a_3 = a_2 \cdot a_2 = x^8$
-- $a_4 = a_1 \cdot a_3 = x^{10}$ (premier impair)
+- $a_4 = a_0 \cdot a_0 = x^2$ (premier impair)
+- $a_5 = a_4 \cdot a_3 = x^{10}$
+
+On remarque que $a_4 = a_1$ : on peut le supprimer et remplacer $a_5$ par $a_1 \cdot a_3$ pour obtenir une suite plus courte que celle de l'algorithme.
 
 {% enddetails %}
 
@@ -492,29 +497,35 @@ On conclut la preuve en remarquant que tout au long de l'algorithme, le compteur
 {% enddetails %}
 
 {% exercice %}
-En déduire que la longueur de la suite pour l'exponentiation indienne est :
+En déduire que, pour $n \geq 2$, la longueur de la suite pour l'exponentiation indienne est :
 
+<div>
 $$
-\lfloor\log_2(n)\rfloor + b(n-1) + 1
+\lfloor\log_2(n-1)\rfloor + b(n-1) + 1
 $$
+</div>
 
 Avec $\lfloor x\rfloor$ la partie entière inférieure de $x$ et $b(x)$ le nombre de bits à 1 de la représentation binaire de $x$.
 {% endexercice %}
 {% details "solution" %}
-Les premiers éléments de la suite sont au nombre de $\lfloor\log_2(n)\rfloor + 1$ (les $a_i = x^{2^i}$ tant que $a_i < x^n$), les derniers éléments étant ajoutés à chaque fois que le compteur est impair.
+Les premiers éléments de la suite sont au nombre de $\lfloor\log_2(n-1)\rfloor + 1$ (les $a_i = x^{2^i}$ pour $0 \leq i \leq \lfloor\log_2(n-1)\rfloor$), les derniers éléments, au nombre de $b(n-1)$, étant ajoutés à chaque fois que le compteur est impair.
 {% enddetails %}
 
 En notant $l(n)$ la taille minimale d'une suite calculant $x^n$, on a alors :
 
+<div>
 $$
-\log_2(n) \leq l(n) \leq \lfloor\log_2(n)\rfloor + b(n-1) + 1
+\log_2(n) \leq l(n) \leq \lfloor\log_2(n-1)\rfloor + b(n-1) + 1
 $$
+</div>
 
-Et donc, puisque $b(n-1) \leq \lfloor\log_2(n)\rfloor + 1$ :
+Et donc, puisque $b(n-1) \leq \lfloor\log_2(n-1)\rfloor + 1$ et $\log_2(n-1) \leq \log_2(n)$ :
 
+<div>
 $$
 \log_2(n) \leq l(n) \leq 2 \log_2(n) + 2
 $$
+</div>
 
 L'encadrement ci-dessus est déjà très bon, il n'y a qu'un facteur 2 entre le minorant et le majorant. On peut même aller plus loin et montrer que $l(n) \sim \log_2 (n)$, nous ne ferons cependant pas la preuve ici (elle est longue et pas évidente du tout).
 

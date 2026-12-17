@@ -75,7 +75,7 @@ Montrez que la boucle `tant que`{.language-} de l'algorithme `factorielle_varian
 
 1. à la fin de la première itération $i = n - 1$ et $r = n = (i+1)$ : notre invariant est vérifié.
 2. on suppose la propriété vraie à la fin de la $k$ème itération. À la fin de l'itération suivante on a :
-   - $r' = r \cdot i$ (le $r$ de la fin de la $k+1$ème boucle est égal à celui de la fin de la $k$ème boucle fois le $i$ de la fin de $k$ème boucle)
+   - $r' = r \cdot i$ (le $r$ de la fin de la $k+1$ème boucle est égal à celui de la fin de la $k$ème boucle fois le $i$ de la fin de la $k$ème boucle)
    - $i' = i - 1$ (le $i$ de la fin de la $k+1$ème boucle est le $i$ de la fin de la $k$ème boucle moins 1)
    - $r = (i+1) \cdot \dots \cdot n$ (c'est notre invariant, vrai à la fin de l'itération $k$ par hypothèse)
 3. on a donc : $r' = ((i+1) \cdot \dots \cdot n) \cdot (i) = i \cdot \dots \cdot n = (i'+1) \cdot \dots \cdot n = \frac{n!}{i'!}$ : **notre invariant est vérifié**.
@@ -157,11 +157,12 @@ Prouvons l'invariant :
 4. donc `r' + q' * b' = r-b + (q+1) * b = r + q * b = a = a'`{.language-} puisque l'invariant est vrai à la fin de la $i$ème itération. On a bien `a' = r' + q' * b'`{.language-}, l'invariant est démontré.
 
 {% enddetails %}
+
 {% exercice %}
 Utilisez votre invariant de boucle pour démontrer la correction de l'algorithme `division_euclidienne`{.language-}.
 {% endexercice %}
 {% details "corrigé" %}
-L'invariant étant juste tout le temps, il l'est en particulier à l'issue de la dernière boucle. À ce moment-là on a `a = r + qb`{.language-} avec `r < b`{.language-} ce qui est bien ce qu'il fallait démontrer.
+L'invariant étant juste tout le temps, il l'est en particulier à l'issue de la dernière boucle. À ce moment-là on a `a = r + qb`{.language-} avec `r < b`{.language-} (et `r ≥ 0`{.language-} puisqu'on ne soustrait `b`{.language-} à `r`{.language-} que si `r ≥ b`{.language-}) ce qui est bien ce qu'il fallait démontrer.
 
 {% enddetails %}
 
@@ -200,7 +201,7 @@ Et conclure avec une récurrence triviale sur la longueur du tableau.
 
 ### Récursif
 
-On a déjà vu [une version itérative de cet algorithme](../problème-preuve/#algorithme-max-tableau-iter), voyons (ou plutôt voyez) comment en faire une version récursive :
+On a déjà vu [une version itérative de l'algorithme de recherche du maximum d'un tableau](../problème-preuve/#algorithme-max-tableau-iter), voyons (ou plutôt voyez) comment en faire une version récursive :
 
 <span id="algorithme-max-tableau-rec"></span>
 
@@ -235,7 +236,7 @@ La correction se fait par récurrence sur `n`{.language-} allant de `n = 0`{.lan
 
 1. initialisation : pour `n = 0`{.language-}, le résultat est clair.
 2. hypothèse de récurrence : on suppose que l'algorithme fonctionne pour `n - 1`{.language-}
-3. preuve pour `n`{.language-}. Si l'algorithme fonctionne pour `n - 1`{.language-}, `x`{.language-} contient l'indice max des indices allant de 0 à `n - 1`{.language-} et on rend `x`{.language-} si `T[x] > T[n]`{.language-} et `n`{.language-} sinon : on rend bien l'indice de la valeur maximale du tableau.
+3. preuve pour `n`{.language-}. Si l'algorithme fonctionne pour `n - 1`{.language-}, `x`{.language-} contient l'indice du maximum des éléments d'indices allant de 0 à `n - 1`{.language-} et on rend `x`{.language-} si `T[x] > T[n]`{.language-} et `n`{.language-} sinon : on rend bien l'indice de la valeur maximale du tableau.
 
 {% enddetails %}
 
@@ -314,13 +315,13 @@ La finitude est claire puisqu'il n'y a que deux boucles de type `pour chaque`{.l
 
 On a deux boucles, il faut donc a priori 2 invariants, un pour chaque boucle. Ici il est clair que l'on va remplir tous les éléments des tableaux `début`{.language-} et `fin`{.language-} dans `T`{.language-}. L'invariant peut être :
 
-> **Invariant de boucle :** si $i_0$ est la valeur de $i$ à la ligne 5 (resp. 9) alors à chaque fin d'itération on a $T[i_0 + 1 + k] == \texttt{début}[k]$ (resp. `fin`{.language-}) pour tout $0\leq k \leq j$.
+> **Invariant de boucle :** si $i_0$ est la valeur de $i$ à la ligne 5 (resp. 9) alors à chaque fin d'itération on a $T[i_0 + 1 + k] = \texttt{début}[k]$ (resp. `fin`{.language-}) pour tout $0\leq k \leq j$.
 
 Démontrons l'invariant rigoureusement pour la première boucle.
 
 À la fin de la première itération, on a bien :
 
-- $T[i_0 + 1] == \texttt{début}[0]$
+- $T[i_0 + 1] = \texttt{début}[0]$
 - $j = 0$
 - $i = i_0 + 1 + j$
 
@@ -329,9 +330,9 @@ Supposons la propriété vraie après une itération donnée. Après une itérat
 - $j' = j + 1$
 - $i' = i + 1 = i_0 + 1 + j'$
 
-L'hypothèse de l'invariant de boucle stipule que $T[i_0 + 1 + k] == \texttt{début}[k]$ pour tout $0\leq k \leq j = j'-1$ et comme la boucle a effectué l'affectation : `T[i'] ← début[j']`{.language-}, l'invariant continue d'être vérifié. Ce qui conclut la preuve.
+L'hypothèse de l'invariant de boucle stipule que $T[i_0 + 1 + k] = \texttt{début}[k]$ pour tout $0\leq k \leq j = j'-1$ et comme la boucle a effectué l'affectation : `T[i'] ← début[j']`{.language-}, l'invariant continue d'être vérifié. Ce qui conclut la preuve.
 
-Il faut juste faire très attention à l'endroit où l'on commence dans `T`{.language-}. Ici c'est Ok car avant la première boucle `i = -1`{.language-} et `i = début.longueur - 1`{.language-} au début de la seconde boucle. Les éléments de `début`{.language-} et `fin`{.language-} ne vont pas se chevaucher dans `T`{.language-} et se suivre sans interruption.
+Il faut juste faire très attention à l'endroit où l'on commence dans `T`{.language-}. Ici c'est OK car avant la première boucle `i = -1`{.language-} et `i = début.longueur - 1`{.language-} au début de la seconde boucle. Les éléments de `début`{.language-} et `fin`{.language-} ne vont pas se chevaucher dans `T`{.language-} et se suivre sans interruption.
 
 {% enddetails %}
 
@@ -490,7 +491,7 @@ La finitude du programme est claire puisque l'on n'a que des boucles de type `po
 
 On commence par créer un tableau permettant exactement de stocker tous les éléments de `T`{.language-} différents de `v`{.language-}. Ce que fera la boucle. On peut prouver celle-ci par l'invariant :
 
-> **Invariant de boucle :** à la fin de chaque itération, `T2`{.language-} contient la restriction des `i + 1`{.language-} premiers éléments de `T` différents de `v`{.language-}.
+> **Invariant de boucle :** à la fin de chaque itération, `T2[:j]`{.language-} contient, dans l'ordre, les éléments de `T[:i + 1]`{.language-} différents de `v`{.language-}.
 
 La preuve de l'invariant est évidente et permet de prouver l'algorithme en se plaçant à la fin de la dernière itération.
 
@@ -546,7 +547,7 @@ Donnez et prouvez **un algorithme récursif** de signature :
 retournement_indice(t: []int, i: int) → ∅
 ```
 
-Qui **modifie le tableau** passé en entrée (il ne rend rien !) de telle sorte que les éléments $t[j]$ et $t[t.\texttt{longueur} - 1 - j]$ soient échangés pour tous $j$ tels que $i \leq j < t.\texttt{longueur} - 1 - j$
+Qui **modifie le tableau** passé en entrée (il ne rend rien !) de telle sorte que les éléments $t[j]$ et $t[t.\texttt{\small longueur} - 1 - j]$ soient échangés pour tous $j$ tels que $i \leq j < t.\texttt{\small longueur} - 1 - j$
 {% endexercice %}
 {% details "corrigé" %}
 
@@ -567,7 +568,7 @@ La finitude est claire puisque :
 1. il n'y a qu'un appel récursif
 2. chaque appel se rapproche strictement de la condition d'arrêt
 
-La correction vient du fait que l'on échange bien des valeurs symétriques du tableau par rapport à l'indice du milieu du tableau qui est ici la partie entière de $(T.\texttt{longueur} - 1)/ 2$.
+La correction vient du fait que l'on échange bien des valeurs symétriques du tableau par rapport à l'indice du milieu du tableau qui est ici la partie entière de $(T.\texttt{\small longueur} - 1)/ 2$.
 
 {% attention %}
 Lorsque l'on manipule des indices de tableau il faut **toujours** :
@@ -593,6 +594,7 @@ algorithme retournement(T: []int):
 ```
 
 {% enddetails %}
+
 {% exercice %}
 L'algorithme `retournement_indice(T: []int, i: int) → ∅`{.language-pseudocode} est sous forme de [récursion terminale](../pseudo-code/récursifs-itératifs/#récursion-terminale), transformez-le en programme itératif.
 
@@ -665,11 +667,11 @@ palindrome_rec(s: str, i: int) → bool
 Qui vérifie si : 
 
 - `s`{.language-} est un palindrome si $i=0$,
-- `s[i:-i]`{.language-} est un palindrome pour tout $1 \leq i \leq s.\texttt{longueur}-1$
+- `s[i:-i]`{.language-} est un palindrome pour tout $1 \leq i \leq s.\texttt{\small longueur}-1$
 
 {% endexercice %}
 {% info %}
-On considérera qu'une chaîne de longueur 0 ou 1 (ce qui est le cas si $s.\texttt{longueur} - 1 - i ≤ i$) est un palindrome.
+On considérera qu'une chaîne de longueur 0 ou 1 (ce qui est le cas si $s.\texttt{\small longueur} - 1 - i \leq i$) est un palindrome.
 {% endinfo %}
 {% details "corrigé" %}
 
@@ -683,9 +685,9 @@ algorithme palindrome_rec(s: str, i: int) → bool:
     rendre palindrome_rec(s, i + 1)
 ```
 
-Il faut montrer que l'algorithme rend Vrai si $s[j] = s[s.\texttt{longueur} - 1 - j]$ pour tous $i \leq j < s.\texttt{longueur} - 1 - i$
+Il faut montrer que l'algorithme rend Vrai si $s[j] = s[s.\texttt{\small longueur} - 1 - j]$ pour tous $i \leq j < s.\texttt{\small longueur} - 1 - i$
 
-La première condition est la condition d'arrêt de la récursion puisque dans ce cas-là $i$ a dépassé la moitié du tableau.
+La première condition est la condition d'arrêt de la récursion puisque dans ce cas-là $i$ a dépassé la moitié de la chaîne.
 
 Puis on utilise l'équation de récurrence :
 
@@ -694,6 +696,7 @@ palindrome(s) = (s[0] == s[-1]) ET palindrome(s[1:-1])
 ```
 
 {% enddetails %}
+
 {% exercice %}
 Encapsulez la fonction récursive `palindrome_rec(s: str, i: int) → bool`{.language-pseudocode} dans une fonction permettant de savoir si une chaîne de caractères est un palindrome.
 
@@ -860,7 +863,10 @@ algorithme u_n(n : int,
     rendre u_n_term(n, u0, r, 0)
 ```
 
+La récursion est terminale et finit puisque $n$ décroît strictement jusqu'à 0. Une récurrence sur $n$ montre que `u_n_term(n, u0, r, acc)`{.language-} rend $u_0 + acc + n \cdot r$ **pour tout** `acc`{.language-}, donc que `u_n(n, u0, r)`{.language-} rend $u_0 + n \cdot r = u_n$.
+
 {% enddetails %}
+
 {% exercice %}
 
 Transformez l'algorithme récursif précédent en un algorithme itératif (l'accumulateur devient une variable).
@@ -1006,8 +1012,8 @@ Déduire de l'exercice précédent que pour tout $n < 101$, il existe $k\geq 1$ 
 <div>
 $$
 \begin{array}{lclr}
-M(n) & = & M^{2}(n + 11)&\\
-     & = & M(M(n + 11))&\\
+M(n) & = & M(M(n + 11))&\\
+     & = & M^{2}(n + 11)&\\
      & = & M(M^{2}(n + 22))&\\
      & = & M^{3}(n + 22)&\\
      & = & \dots&\\
@@ -1015,7 +1021,6 @@ M(n) & = & M^{2}(n + 11)&\\
      & = & M^{k}(n') &\mbox{ avec $k$ le premier entier tel que } n+(k-1)\cdot 11 \geq 90\\
 \end{array}
 $$
-
 </div>
 
 {% enddetails %}

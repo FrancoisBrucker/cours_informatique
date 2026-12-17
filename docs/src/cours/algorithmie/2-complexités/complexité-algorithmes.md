@@ -295,7 +295,7 @@ Ce principe donne l'algorithme suivant :
 
 <span id="algorithme-dichotomie"></span>
 
-```pseudocode
+```pseudocode/
 algorithme recherche_dichotomique(T: []int, x: int) → bool:
   ref a, b ← 0, T.longueur - 1
   ref m int
@@ -440,7 +440,7 @@ $$
 $$
 </div>
 
-```pseudocode
+```pseudocode/
 algorithme somme3(n: int) → int:
     ref total ← 0
     pour chaque i de [1 .. n-1]:
@@ -660,14 +660,14 @@ On peut ensuite additionner ces complexités pour obtenir la complexité exacte 
 À vous :
 
 {% exercice %}
-Calculez la complexité de l'algorithme suivant qui calcule le nombre de paires $i \leq j$ telles que $\sum(T[i:j]) = x$ :
+Calculez la complexité de l'algorithme suivant qui calcule le nombre de sous-tableaux non vides $T[i:j]$ (avec $i < j$) tels que $\sum(T[i:j]) = x$ :
 
 ```pseudocode/
 algorithme nombre4(T: []int, x: int) → int:
     ref nb ← 0
     ref s int
-    pour chaque i de [0 .. T.longueur - 1[:
-        pour chaque j de [i .. T.longueur]:
+    pour chaque i de [0 .. T.longueur[:
+        pour chaque j de [i + 1 .. T.longueur]:
             s ← 0
             pour chaque e de T[i:j]:
                 s ← s + e
@@ -679,13 +679,13 @@ algorithme nombre4(T: []int, x: int) → int:
 {% endexercice %}
 {% details "corrigé" %}
 
-On note $n = T.\texttt{\small longueur}$. Les boucles en $i$ et en $j$ font parcourir à $(i, j)$ tous les intervalles de $[0 .. n]$, il y en a $\Theta(n^2)$. Pour chacun d'eux, la boucle en $e$ va s'exécuter $j - i$ fois.
+On note $n = T.\texttt{\small longueur}$. Les boucles en $i$ et en $j$ font parcourir à $(i, j)$ tous les couples $0 \leq i < j \leq n$, il y en a $\frac{n(n+1)}{2} = \Theta(n^2)$. Pour chacun d'eux, la boucle en $e$ va s'exécuter $j - i$ fois.
 
 Les lignes 6, 9 et 10 sont donc exécutées $\Theta(n^2)$ fois et la ligne 8 :
 
 <div>
 $$
-\sum_{i=0}^{n-2}\sum_{j=i}^{n}(j-i) = \sum_{i=0}^{n-2}\frac{(n-i)(n-i+1)}{2} = \Theta(n^3)
+\sum_{i=0}^{n-1}\sum_{j=i+1}^{n}(j-i) = \sum_{i=0}^{n-1}\frac{(n-i)(n-i+1)}{2} = \Theta(n^3)
 $$
 </div>
 

@@ -79,7 +79,7 @@ def recherche(T, x):
             return True
     return False
 
-print(dis.dis(recherche))
+dis.dis(recherche)
 ```
 
 Qui va afficher le bytecode associé à la fonction `recherche`{.language-} :
@@ -110,7 +110,7 @@ Qui va afficher le bytecode associé à la fonction `recherche`{.language-} :
               RETURN_VALUE
 ```
 
-Les instructions élémentaires de python ne sont donc pas celles du pseudo-code. De plus, le byte-code correspond à des algorithmes, par exemple l'addition :
+Les instructions élémentaires de python ne sont donc pas celles du pseudo-code. De plus, le bytecode correspond à des algorithmes, par exemple l'addition :
 
 ```python
 >>> import dis
@@ -136,11 +136,11 @@ L'instruction de bytecode `BINARY_OP` utilisée est un algorithme qui va prendre
 ```
 
 
-On ne peut donc pas mesurer le temps mis pour chaque instruction du byte-code et sommer le tout car leurs durées dépendent de leurs paramètres. Ce qui n'est pas le cas des instructions du processeur.
+On ne peut donc pas mesurer le temps mis pour chaque instruction du bytecode et sommer le tout car leurs durées dépendent de leurs paramètres. Ce qui n'est pas le cas des instructions du processeur.
 
 #### Instructions processeur
 
-Une instruction du processeur va durer un certain nombre de cycles processeur (1 cycle correspond à la vitesse du processeur) fixe pour chaque instruction. Le problème est que chaque type de processeur va avoir son propre jeu d'instructions. Les processeurs x86 (en gros les PC) sont ainsi des [processeurs CISC](https://fr.wikipedia.org/wiki/Processeur_%C3%A0_jeu_d%27instructions_%C3%A9tendu) qui possèdent des instructions complexes et les processeurs ARM (portables, tablettes et Mac) sont a contrario des [processeurs RISC](https://fr.wikipedia.org/wiki/Processeur_%C3%A0_jeu_d%27instructions_r%C3%A9duit) avec peu d'instructions.
+Une instruction du processeur va durer un certain nombre de cycles processeur (la durée d'un cycle est l'inverse de la fréquence du processeur) fixe pour chaque instruction. Le problème est que chaque type de processeur va avoir son propre jeu d'instructions. Les processeurs x86 (en gros les PC) sont ainsi des [processeurs CISC](https://fr.wikipedia.org/wiki/Processeur_%C3%A0_jeu_d%27instructions_%C3%A9tendu) qui possèdent des instructions complexes et les processeurs ARM (portables, tablettes et Mac) sont a contrario des [processeurs RISC](https://fr.wikipedia.org/wiki/Processeur_%C3%A0_jeu_d%27instructions_r%C3%A9duit) avec peu d'instructions.
 
 Enfin, si les instructions ARM sont conçues pour durer le plus souvent 1 cycle, les instructions x86 vont varier grandement, de 1 cycle pour un test booléen, quelques dizaines de cycles pour une division de deux nombres codés sur 64 bits à plusieurs millions de cycles pour [l'instruction `WBINVD`](https://www.felixcloutier.com/x86/wbinvd). 
 
@@ -232,12 +232,12 @@ l'exécution de la fonction a duré : 2166 ns
 l'exécution de la fonction a duré : 2125 ns
 ```
 
-La première instruction a duré plus de 10 fois plus de temps que les 4 suivantes. Ceci est dû au fait que notre programme python ne tourne pas tout seul sur l'ordinateur, de nombreux autres programmes fonctionnent en concurrence, c'est-à-dire que chacun va tourner une fraction du temps puis passer la main à un autre programme. Cela va si vite qu'on ne se rend pas compte qu'il n'y a qu'un seul programme qui tourne sur 1 processeur.
+La première exécution a duré plus de 10 fois plus de temps que les 4 suivantes. Ceci est dû au fait que notre programme python ne tourne pas tout seul sur l'ordinateur, de nombreux autres programmes fonctionnent en concurrence, c'est-à-dire que chacun va tourner une fraction du temps puis passer la main à un autre programme. Cela va si vite qu'on ne se rend pas compte qu'à un instant donné un seul programme tourne sur un processeur.
 
 Notre chronomètre ne mesure donc pas le temps qu'a mis uniquement notre programme pour tourner mais également l'ensemble des programmes du système qui tournaient en même temps. Comme tous ces temps sont ajoutés, on peut relancer le programme plusieurs fois et prendre le minimum.
 
 {% retenir %}
-Pour minimiser les variations dues aux exécutions d'autres programmes concurrents, on mesure l'exécution plusieurs fois (typiquement 10 fois, mais on peut diminuer ce temps si l'exécution de notre mesure est longue) et on prend le minimum.
+Pour minimiser les variations dues aux exécutions d'autres programmes concurrents, on mesure l'exécution plusieurs fois (typiquement 10 fois, mais on peut diminuer ce nombre si l'exécution de notre mesure est longue) et on prend le minimum.
 {% endretenir %}
 
 Le code devient :
@@ -652,7 +652,7 @@ def affiche_complexité(N, c_min, c_moy, c_max):
 
 ## Fichiers finaux
 
-On a séparé notre code en 3 fichiers :
+On a séparé notre code en 4 fichiers :
 
 - `algorithmes.py`{.language-} qui contient le code à mesurer et `test_algorithmes.py`{.language-} qui contient les tests,
 - `mesure_temps.py`{.language-} qui contient les fonctions utiles pour les mesures,

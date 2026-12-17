@@ -10,7 +10,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-Tout comme pour les tris simples, il existe de nombreux algorithmes de tri optimaux. Nous allons en voir quatre, chacun avec leurs propres spécificités.
+Tout comme pour les tris simples, il existe de nombreux algorithmes de tri optimaux. Nous allons en voir trois qui partagent la même philosophie.
 
 ## Tri par patience
 
@@ -625,32 +625,48 @@ Prenons par exemple $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$. Il est formé de 6 monoto
 
 ### Découpage
 
-{% exercice %}
-Écrivez un algorithme de signature :
-
-```pseudocode
-algorithme monotonies(T: []int) → []int
-```
-
-qui rend le tableau `débuts`{.language-} associé au découpage de $T$ en monotonies. Sa complexité doit être en $\mathcal{O}(T.\texttt{\small longueur})$.
-{% endexercice %}
-{% details "corrigé" %}
-
-Le nombre $r$ de monotonies n'est pas connu à l'avance, mais il vaut au plus $n$. On remplit donc un tableau de longueur $n + 1$ dont on ne rend que les $r + 1$ premières cases :
+Le nombre $r$ de monotonies n'est pas connu à l'avance, mais il vaut au plus $n$. On remplit donc un tableau de longueur $n + 1$ dont on ne rend que les $r + 1$ premières cases. La première monotonie commence à l'indice $0$ et chaque monotonie commence là où la précédente se termine, c'est-à-dire au plus grand indice $b$ tel que `T[a:b]`{.language-} soit croissant si elle commence à l'indice $a$ :
 
 ```pseudocode
 algorithme monotonies(T: []int) → []int:
     ref débuts ← [T.longueur + 1]int
-    ref r ← 0
-    pour chaque i de [0 .. T.longueur[:
-        si (i == 0) ou (T[i - 1] > T[i]):  # T[i] commence une nouvelle monotonie
-            débuts[r] ← i
-            r ← r + 1
+    ref r, a ← 0, 0
+    tant que a < T.longueur:  # T[a] commence une nouvelle monotonie
+        débuts[r] ← a
+        r ← r + 1
+        a ← sous_tableau_croissant(T, a)
     débuts[r] ← T.longueur
     rendre débuts[:r + 1]
 ```
 
-La boucle fait $n$ itérations en $\mathcal{O}(1)$ et la copie de la tranche finale est en $\mathcal{O}(r) = \mathcal{O}(n)$ : l'algorithme est en $\mathcal{O}(n)$ opérations. Si $T$ est vide, il rend `[0]`{.language-} : aucune monotonie.
+Si $T$ est vide, l'algorithme rend `[0]`{.language-} : aucune monotonie.
+
+{% exercice %}
+Écrivez l'algorithme de signature :
+
+```pseudocode
+algorithme sous_tableau_croissant(T: []int, a: int) → int
+```
+
+utilisé par `monotonies`{.language-}, qui rend, pour $0 \leq a < T.\texttt{\small longueur}$, le plus grand indice $b$ tel que `T[a:b]`{.language-} soit croissant. Sa complexité doit être en $\mathcal{O}(b - a)$.
+
+En déduire que l'algorithme `monotonies`{.language-} est en $\mathcal{O}(T.\texttt{\small longueur})$ opérations.
+{% endexercice %}
+{% details "corrigé" %}
+
+On prolonge le sous-tableau tant qu'il reste croissant :
+
+```pseudocode
+algorithme sous_tableau_croissant(T: []int, a: int) → int:
+    ref b ← a + 1
+    tant que (b < T.longueur) et (T[b - 1] ≤ T[b]):
+        b ← b + 1
+    rendre b
+```
+
+Chaque itération est en $\mathcal{O}(1)$ et augmente $b$ de 1 : il y a $b - a - 1$ itérations.
+
+L'appel à `sous_tableau_croissant(T, a)`{.language-} dans `monotonies`{.language-} coûte donc $\mathcal{O}(1)$ plus la taille de la monotonie trouvée. Les monotonies étant disjointes, la boucle coûte $\mathcal{O}(r + n) = \mathcal{O}(n)$ opérations, et la copie de la tranche finale est en $\mathcal{O}(r) = \mathcal{O}(n)$ : l'algorithme est en $\mathcal{O}(n)$ opérations.
 
 {% enddetails %}
 
@@ -670,7 +686,7 @@ Les fusions se font ensuite comme [les combinaisons de piles du ramassage du tri
 Écrivez un algorithme de signature :
 
 ```pseudocode
-algorithme diviser_monotonies(T: []int, débuts: []int) → []int
+algorithme fusion_monotonies(T: []int, débuts: []int) → []int
 ```
 
 qui fusionne les monotonies deux à deux (la `0`{.language-} avec la `1`{.language-}, la `2`{.language-} avec la `3`{.language-}, etc.) et rend le tableau `débuts`{.language-} associé au nouveau découpage de $T$. Le nombre de tranches triées doit donc être divisé par deux (arrondi supérieur).
@@ -680,7 +696,7 @@ Sa complexité doit être en $\mathcal{O}(n)$.
 {% details "corrigé" %}
 
 ```pseudocode
-algorithme diviser_monotonies(T: []int, débuts: []int) → []int:
+algorithme fusion_monotonies(T: []int, débuts: []int) → []int:
     ref r ← débuts.longueur - 1  # nombre de tranches triées
     ref nouveaux ← [(r + 1) // 2 + 1]int
     ref a, b, c ← 0, 0, 0
@@ -699,7 +715,7 @@ Chaque élément de $T$ appartient à une unique tranche et donc à au plus une 
 
 {% enddetails %}
 
-Attention, après une fusion les tranches décrites par `débuts`{.language-} ne sont plus des monotonies : deux tranches triées consécutives peuvent former une tranche croissante, comme $[2, 5, 8]$ et $[9]$. Ce n'est pas un problème, l'algorithme `diviser_monotonies`{.language-} n'utilisant que le fait que chaque tranche est triée.
+Après une fusion, les tranches décrites par `débuts`{.language-} ne sont plus forcément des monotonies : deux tranches triées consécutives peuvent former ensemble un sous-tableau croissant. Ce n'est pas un problème, l'algorithme `fusion_monotonies`{.language-} n'utilisant que le fait que chaque tranche est triée. Enfin, comme l'algorithme utilise l'algorithme [`combiner`{.language-}](../algorithme-fusion/#fonctionnement-colle) du tri fusion, qui est stable, et ne fusionne que des tranches consécutives, le tri par monotonie est stable.
 
 ### Algorithme complet
 
@@ -720,7 +736,7 @@ On divise le nombre de tranches triées par deux jusqu'à n'en avoir plus qu'une
 algorithme tri_monotonie(T: []int):
     ref débuts ← monotonies(T)
     tant que débuts.longueur > 2:
-        débuts ← diviser_monotonies(T, débuts)
+        débuts ← fusion_monotonies(T, débuts)
 ```
 
 {% code "python" %}
@@ -745,18 +761,25 @@ def combiner(T1, T2):
     return T
 
 
+def sous_tableau_croissant(T, a):
+    b = a + 1
+    while b < len(T) and T[b - 1] <= T[b]:
+        b += 1
+    return b
+
+
 def monotonies(T):
     débuts = [None] * (len(T) + 1)
-    r = 0
-    for i in range(len(T)):
-        if i == 0 or T[i - 1] > T[i]:
-            débuts[r] = i
-            r += 1
+    r, a = 0, 0
+    while a < len(T):
+        débuts[r] = a
+        r += 1
+        a = sous_tableau_croissant(T, a)
     débuts[r] = len(T)
     return débuts[:r + 1]
 
 
-def diviser_monotonies(T, débuts):
+def fusion_monotonies(T, débuts):
     r = len(débuts) - 1
     nouveaux = [None] * ((r + 1) // 2 + 1)
     for j in range(r // 2):
@@ -772,7 +795,7 @@ def diviser_monotonies(T, débuts):
 def tri_monotonie(T):
     débuts = monotonies(T)
     while len(débuts) > 2:
-        débuts = diviser_monotonies(T, débuts)
+        débuts = fusion_monotonies(T, débuts)
 
 
 T = [5, 2, 8, 6, 3, 6, 2, 9, 7]
@@ -800,7 +823,7 @@ On a $1 \leq r \leq n$ pour $n \geq 1$ :
 
 C'est exactement le comportement inverse du tri par patience : les tableaux croissants sont triés en temps linéaire et ce sont les tableaux strictement décroissants qui sont les plus coûteux. Plus généralement, le tri par monotonie est d'autant plus rapide que le tableau est formé de peu de longues parties déjà triées, ce qui arrive fréquemment pour des données réelles.
 
-## Tim sort
+## Timsort
 
 [L'algorithme timsort](https://en.wikipedia.org/wiki/Timsort) est l'algorithme utilisé par python pour trier des listes. Avec l'exemple utilisé pour le tri par patience et le tri par monotonie :
 
@@ -817,12 +840,12 @@ Ce tri modifie directement la liste (la méthode `sort`{.language-} ne rend rien
 Pour un tableau de taille $n$, [l'algorithme timsort](https://en.wikipedia.org/wiki/Timsort) a :
 
 - une complexité maximale de $\mathcal{O}(n\ln(n))$
-- une complexité minimale de $\mathcal{O}(n)$ pour les tableaux (_presque_) triés
+- une complexité minimale de $\mathcal{O}(n)$ pour les tableaux (_presque_) triés de façon croissante ou décroissante
 - une complexité en moyenne de $\mathcal{O}(n\ln(n))$
 
 {% endnote %}
 
-Il améliore de nombreuses façons le [tri par monotonie](#tri-monotonie). Nous allons voir trois de ces améliorations, chacune corrigeant un défaut de l'algorithme `tri_monotonie`{.language-} :
+Il améliore de nombreuses façons le [tri par monotonie](#tri-monotonie). Nous allons en voir trois, chacune corrigeant un défaut de l'algorithme de tri par monotonie :
 
 1. les tableaux strictement décroissants sont les plus coûteux à trier,
 2. pour des données aléatoires, les monotonies sont très courtes et on passe son temps à fusionner de petites tranches,
@@ -831,6 +854,22 @@ Il améliore de nombreuses façons le [tri par monotonie](#tri-monotonie). Nous 
 ### Monotonies décroissantes
 
 Un tableau strictement décroissant est formé de $n$ monotonies d'un élément, alors qu'il suffit de le retourner pour le trier. Lors du découpage, on va donc aussi chercher les sous-tableaux **strictement** décroissants et les retourner pour obtenir des tranches triées.
+
+L'algorithme de découpage est identique à l'algorithme `monotonies`{.language-}, en remplaçant `sous_tableau_croissant`{.language-} par un algorithme `sous_tableau_monotone`{.language-} qui trouve la fin de la tranche commençant à l'indice $a$ et la trie :
+
+```pseudocode
+algorithme monotonies_tim(T: []int) → []int:
+    ref débuts ← [T.longueur + 1]int
+    ref r, a ← 0, 0
+    tant que a < T.longueur:  # T[a] commence une nouvelle tranche
+        débuts[r] ← a
+        r ← r + 1
+        a ← sous_tableau_monotone(T, a)
+    débuts[r] ← T.longueur
+    rendre débuts[:r + 1]
+```
+
+Une tranche strictement décroissante doit être retournée :
 
 {% exercice %}
 Écrivez un algorithme de signature :
@@ -853,47 +892,36 @@ algorithme retourner(T: []int, a: int, b: int):
         i, j ← i + 1, j - 1
 ```
 
-Chaque itération est en $\mathcal{O}(1)$ et rapproche `i`{.language-} et `j`{.language-} de 2 : il y a au plus $(b - a) / 2$ itérations.
-
 {% enddetails %}
 
-Le découpage lit alors le tableau de gauche à droite. Pour la tranche commençant à l'indice $a$ : si $T[a + 1] < T[a]$, on la prolonge tant qu'elle reste strictement décroissante puis on la retourne, sinon on la prolonge tant qu'elle reste croissante.
+L'algorithme `sous_tableau_monotone`{.language-} étend alors `sous_tableau_croissant`{.language-} au cas décroissant : si $T[a + 1] < T[a]$, on prolonge le sous-tableau commençant en $a$ tant qu'il reste strictement décroissant puis on le retourne, sinon on cherche le plus grand sous-tableau croissant commençant en $a$.
 
 {% exercice %}
-Écrivez un algorithme de signature :
+Écrivez l'algorithme de signature :
 
 ```pseudocode
-algorithme découpage(T: []int) → []int
+algorithme sous_tableau_monotone(T: []int, a: int) → int
 ```
 
-qui découpe $T$ en tranches croissantes ou strictement décroissantes, retourne les tranches strictement décroissantes et rend le tableau `débuts`{.language-} associé au découpage de $T$ en tranches triées. Sa complexité doit être en $\mathcal{O}(T.\texttt{\small longueur})$.
+qui, pour $0 \leq a < T.\texttt{\small longueur}$, rend le plus grand indice $b$ tel que `T[a:b]`{.language-} soit strictement décroissant si $T[a + 1] < T[a]$ et croissant sinon, et qui retourne `T[a:b]`{.language-} s'il est strictement décroissant : à la fin de l'algorithme, `T[a:b]`{.language-} est trié. Sa complexité doit être en $\mathcal{O}(b - a)$.
 
-Vérifiez que pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$, on obtient les 4 tranches triées $[2, 5]$, $[3, 6, 8]$, $[2, 6]$ et $[7, 9]$, au lieu des 6 monotonies du tri par monotonie.
+En déduire que `monotonies_tim`{.language-} est en $\mathcal{O}(T.\texttt{\small longueur})$ opérations et vérifiez que pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$, on obtient les 4 tranches triées $[2, 5]$, $[3, 6, 8]$, $[2, 6]$ et $[7, 9]$, au lieu des 6 monotonies du tri par monotonie.
 {% endexercice %}
 {% details "corrigé" %}
 
 ```pseudocode
-algorithme découpage(T: []int) → []int:
-    ref débuts ← [T.longueur + 1]int
-    ref r ← 0
-    ref a, b ← 0, 0
-    tant que a < T.longueur:
-        b ← a + 1
-        si (b < T.longueur) et (T[b] < T[a]):  # tranche strictement décroissante
-            tant que (b < T.longueur) et (T[b] < T[b - 1]):
-                b ← b + 1
-            retourner(T, a, b)
-        sinon:  # tranche croissante
-            tant que (b < T.longueur) et (T[b - 1] ≤ T[b]):
-                b ← b + 1
-        débuts[r] ← a
-        r ← r + 1
-        a ← b
-    débuts[r] ← T.longueur
-    rendre débuts[:r + 1]
+algorithme sous_tableau_monotone(T: []int, a: int) → int:
+    ref b ← a + 1
+    si (b < T.longueur) et (T[b] < T[a]):  # sous-tableau strictement décroissant
+        tant que (b < T.longueur) et (T[b - 1] > T[b]):
+            b ← b + 1
+        retourner(T, a, b)
+    sinon:  # sous-tableau croissant
+        b ← sous_tableau_croissant(T, a)
+    rendre b
 ```
 
-Chaque élément de $T$ est lu un nombre constant de fois et appartient à une unique tranche, retournée au plus une fois : l'algorithme est en $\mathcal{O}(n)$.
+La recherche de $b$ est en $\mathcal{O}(b - a)$, tout comme le retournement : l'algorithme est en $\mathcal{O}(b - a)$. L'algorithme `monotonies_tim`{.language-} est alors en $\mathcal{O}(n)$ pour les mêmes raisons que `monotonies`{.language-} : les tranches trouvées sont disjointes et chacune coûte un temps proportionnel à sa taille.
 
 Pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$ :
 
@@ -906,18 +934,15 @@ L'algorithme rend `[0, 2, 5, 7, 9]`{.language-}.
 
 {% enddetails %}
 
-En remplaçant `monotonies`{.language-} par `découpage`{.language-} dans `tri_monotonie`{.language-}, les tableaux strictement décroissants sont formés d'une unique tranche : ils sont triés en $\mathcal{O}(n)$ opérations, comme les tableaux croissants.
+En remplaçant `monotonies`{.language-} par `monotonies_tim`{.language-} dans `tri_monotonie`{.language-}, les tableaux strictement décroissants sont formés d'une unique tranche : ils sont triés en $\mathcal{O}(n)$ opérations, comme les tableaux croissants.
 
-{% exercice %}
-Montrez que si l'on retournait les tranches décroissantes au sens large, le tri ne serait plus [stable](../algorithme-fusion/#stabilité-fusion). Montrez qu'il l'est en ne retournant que les tranches strictement décroissantes.
-{% endexercice %}
-{% details "corrigé" %}
+Les tranches rendues par `monotonies_tim`{.language-} ne sont plus forcément des monotonies : pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$, les tranches $[2, 6]$ et $[7, 9]$ forment ensemble le sous-tableau croissant $[2, 6, 7, 9]$. Comme pour les tranches obtenues après une fusion, ce n'est pas un problème : `fusion_monotonies`{.language-} n'utilise que le fait que chaque tranche est triée.
 
-Avec $T = [2_1, 2_2, 1]$, la tranche décroissante au sens large $[2_1, 2_2, 1]$ serait retournée en $[1, 2_2, 2_1]$, qui est trié mais où $2_2$ est placé avant $2_1$.
+{% note %}
+On ne retourne que les tranches **strictement** décroissantes pour que le tri reste [stable](../algorithme-fusion/#stabilité-fusion). Une tranche strictement décroissante ne contient pas deux éléments égaux : la retourner ne change pas l'ordre relatif d'éléments égaux. Comme `combiner`{.language-} est stable et que l'on ne fusionne que des tranches consécutives, le tri est stable.
 
-Une tranche strictement décroissante ne contient pas deux éléments égaux : la retourner ne change pas l'ordre relatif d'éléments égaux, et les tranches croissantes ne sont pas modifiées. Comme `combiner`{.language-} est stable et que l'on ne fusionne que des tranches consécutives, le tri est stable.
-
-{% enddetails %}
+Ce ne serait plus le cas en retournant les tranches décroissantes au sens large : avec $T = [2_1, 2_2, 1]$, la tranche $[2_1, 2_2, 1]$ serait retournée en $[1, 2_2, 2_1]$, qui est trié mais où $2_2$ est placé avant $2_1$.
+{% endnote %}
 
 ### Taille minimale des tranches
 
@@ -926,115 +951,104 @@ Pour des données aléatoires, les monotonies sont très courtes :
 {% exercice %}
 Soit $T$ un [tableau aléatoire](/cours/algorithmie/2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire) de longueur $n \geq 1$.
 
-1. Montrez que le nombre moyen de monotonies de $T$ vaut $\frac{n+1}{2}$. En déduire que les monotonies ont une taille moyenne d'environ 2 éléments.
-2. Montrez que la probabilité que la première monotonie de $T$ contienne au moins $k$ éléments vaut $\frac{1}{k!}$ pour $1 \leq k \leq n$. En déduire que la taille moyenne de la première monotonie est inférieure à $e - 1 \approx 1.72$.
-3. Que deviennent ces résultats si l'on utilise l'algorithme `découpage(T)`{.language-} qui retourne aussi les tranches strictement décroissantes ?
-
+Montrez que le nombre moyen de monotonies de $T$ vaut $\frac{n+1}{2}$. En déduire que les monotonies ont une taille moyenne d'environ 2 éléments.
 {% endexercice %}
 {% details "corrigé" %}
 
-1. Une nouvelle monotonie commence à l'indice $0$ et à chaque indice $1 \leq i < n$ tel que $T[i - 1] > T[i]$. En notant $X_i$ la variable aléatoire valant 1 si $T[i - 1] > T[i]$ et 0 sinon, le nombre $R$ de monotonies vaut $R = 1 + \sum_{i=1}^{n-1} X_i$. Comme [l'ordre entre deux valeurs d'un tableau aléatoire est équiprobable](/cours/algorithmie/2-complexités/complexité-moyenne/#ordre-tableau-aléatoire), on a $\mathbb{E}[X_i] = \Pr[T[i - 1] > T[i]] = \frac{1}{2}$ et, par linéarité de l'espérance :
+Une nouvelle monotonie commence à l'indice $0$ et à chaque indice $1 \leq i < n$ tel que $T[i - 1] > T[i]$. En notant $X_i$ la variable aléatoire valant 1 si $T[i - 1] > T[i]$ et 0 sinon, le nombre $X$ de monotonies vaut $X = 1 + \sum_{i=1}^{n-1} X_i$. Comme [l'ordre entre deux valeurs d'un tableau aléatoire est équiprobable](/cours/algorithmie/2-complexités/complexité-moyenne/#ordre-tableau-aléatoire), on a $\mathbb{E}[X_i] = \Pr[T[i - 1] > T[i]] = \frac{1}{2}$ et, par linéarité de l'espérance :
 
-   <div>
-   $$
-   \mathbb{E}[R] = 1 + \sum_{i=1}^{n-1} \mathbb{E}[X_i] = 1 + \frac{n-1}{2} = \frac{n+1}{2}
-   $$
-   </div>
+<div>
+$$
+\mathbb{E}[X] = 1 + \sum_{i=1}^{n-1} \mathbb{E}[X_i] = 1 + \frac{n-1}{2} = \frac{n+1}{2}
+$$
+</div>
 
-   Les $n$ éléments de $T$ sont donc répartis en moyenne dans $\frac{n+1}{2}$ monotonies, de taille moyenne $\frac{2n}{n+1} < 2$.
-
-2. La première monotonie contient au moins $k$ éléments si et seulement si $T[0] < T[1] < \dots < T[k - 1]$. Regroupons les $n!$ permutations selon l'ensemble des valeurs qu'elles placent dans $T[0:k]$ et leurs valeurs dans $T[k:]$ : chaque groupe contient les $k!$ permutations obtenues en réordonnant les valeurs de $T[0:k]$, dont une seule est croissante. Il y a donc $\frac{n!}{k!}$ permutations pour lesquelles $T[0:k]$ est croissant et la probabilité cherchée vaut $\frac{1}{k!}$.
-
-   La taille $L$ de la première monotonie étant à valeurs dans $[1 .. n]$, on a $\mathbb{E}[L] = \sum_{k=1}^{n} k \cdot \Pr[L = k] = \sum_{k=1}^{n} \Pr[L \geq k]$, d'où :
-
-   <div>
-   $$
-   \mathbb{E}[L] = \sum_{k=1}^{n} \frac{1}{k!} < \sum_{k=1}^{+\infty} \frac{1}{k!} = e - 1
-   $$
-   </div>
-
-3. Pour $k \geq 2$, la première tranche contient au moins $k$ éléments si $T[0:k]$ est croissant ou décroissant, ce qui arrive avec une probabilité $\frac{2}{k!}$ (une seule des $k!$ façons d'ordonner les valeurs est décroissante). La taille moyenne de la première tranche vaut alors :
-
-   <div>
-   $$
-   1 + \sum_{k=2}^{n} \frac{2}{k!} < 1 + 2(e - 2) = 2e - 3 \approx 2.44
-   $$
-   </div>
-
-   Retourner les tranches décroissantes ne change donc presque rien pour des données aléatoires : les tranches restent de taille 2 ou 3 en moyenne.
+Les $n$ éléments de $T$ sont donc répartis en moyenne dans $\frac{n+1}{2}$ monotonies, de taille moyenne environ $\frac{2n}{n+1} < 2$.
 
 {% enddetails %}
 
-On passe alors beaucoup de temps à fusionner de toutes petites tranches, ce qui demande de copier les tranches dans des tableaux intermédiaires pour peu de gain. Le [tri par insertion](../../tris-simples/algorithme-insertion/) est au contraire très rapide pour de petits tableaux : il fait peu d'opérations et n'utilise pas de mémoire supplémentaire.
-
-On fixe donc une taille minimale $m$ des tranches : si une tranche trouvée lors du découpage contient moins de $m$ éléments, on la complète avec les éléments suivants pour qu'elle en contienne $m$ (ou jusqu'à la fin du tableau) et on la trie par insertion.
+Le timsort retourne aussi les sous-tableaux strictement décroissants, mais cela ne change presque rien. Les valeurs d'un tableau aléatoire étant deux à deux différentes, les tranches trouvées par `monotonies_tim`{.language-} sont strictement croissantes ou strictement décroissantes. Pour estimer leur taille, on étudie un découpage voisin, plus simple à analyser :
 
 {% exercice %}
-Écrivez un algorithme de signature :
+Soit $T$ un tableau aléatoire de longueur $n \geq 2$. On découpe $T$ en sous-tableaux strictement croissants ou strictement décroissants maximaux, deux sous-tableaux consécutifs partageant leur élément commun : $[1, 3, 2, 0]$ est par exemple découpé en $[1, 3]$ et $[3, 2, 0]$.
 
-```pseudocode
-algorithme insertion_tranche(T: []int, a: int, b: int, c: int)
-```
-
-qui trie la tranche `T[a:c]`{.language-} par insertion, sachant que la tranche `T[a:b]`{.language-} est déjà triée. Sa complexité doit être en $\mathcal{O}((c - a) \cdot (c - b))$.
+Montrez que le nombre moyen de sous-tableaux de ce découpage vaut $\frac{2n-1}{3}$. En déduire qu'ils contiennent en moyenne environ $2.5$ éléments.
 {% endexercice %}
 {% details "corrigé" %}
 
-C'est l'algorithme du tri par insertion dont la boucle principale commence à l'indice $b$ et dont la boucle intérieure s'arrête à l'indice $a$ :
+Un nouveau sous-tableau commence à l'indice $0$ et à chaque indice $1 \leq i \leq n - 2$ où $T$ change de sens, c'est-à-dire tel que $T[i]$ soit plus grand ou plus petit que ses deux voisins $T[i - 1]$ et $T[i + 1]$. En notant $X_i$ la variable aléatoire valant 1 si c'est le cas et 0 sinon, le nombre $X$ de sous-tableaux vaut $X = 1 + \sum_{i=1}^{n-2} X_i$.
+
+Comme pour [l'ordre entre deux valeurs](/cours/algorithmie/2-complexités/complexité-moyenne/#ordre-tableau-aléatoire), les $3! = 6$ ordres possibles entre $T[i - 1]$, $T[i]$ et $T[i + 1]$ sont équiprobables : permuter ces trois valeurs est une bijection entre les tableaux réalisant deux ordres différents. $T[i]$ est le plus grand des trois pour 2 de ces ordres et le plus petit pour 2 autres, donc $\mathbb{E}[X_i] = \frac{4}{6} = \frac{2}{3}$ et, par linéarité de l'espérance :
+
+<div>
+$$
+\mathbb{E}[X] = 1 + \sum_{i=1}^{n-2} \mathbb{E}[X_i] = 1 + \frac{2(n-2)}{3} = \frac{2n-1}{3}
+$$
+</div>
+
+Chacun des $X - 1$ changements de sens appartient à deux sous-tableaux : ils contiennent au total $n + X - 1$ éléments, soit en moyenne $\frac{n + X - 1}{X} = 1 + \frac{n - 1}{X}$ éléments chacun. Avec $X \approx \frac{2n}{3}$, cela fait environ $1 + \frac{3}{2} = 2.5$ éléments.
+
+Les tranches de `monotonies_tim`{.language-} ne partagent pas d'élément : une tranche commence juste après la fin de la précédente, et non sur son dernier élément. Elles sont donc encore un peu plus courtes en moyenne.
+
+{% enddetails %}
+
+On passe alors beaucoup de temps à fusionner de toutes petites tranches. Or, pour de petites tranches, ce n'est pas le nombre de comparaisons qui coûte cher dans une fusion mais tout ce qu'il y a autour : créer un tableau intermédiaire, y copier les tranches puis recopier le résultat dans $T$. Il vaut alors mieux utiliser un tri [in place](../../tris-simples/algorithme-sélection/#définition-in-place) comme le [tri par insertion](../../tris-simples/algorithme-insertion/) dans ces cas-là. Sa complexité est moins bonne, en $\mathcal{O}(n^2)$ pour un tableau de taille $n$, mais il ne fait aucune copie et chacune de ses itérations se réduit à une comparaison et un échange : pour $n$ petit, il est plus rapide que les fusions. On fixe donc une taille minimale $m$ des tranches : si une tranche trouvée lors du découpage contient moins de $m$ éléments, on la complète avec les éléments suivants pour qu'elle en contienne $m$ (ou jusqu'à la fin du tableau) et on la trie par insertion.
+
+{% retenir %}
+Un algorithme efficace pour les grandes entrées, comme le tri fusion, peut être plus lent qu'un algorithme simple pour les petites entrées : ce sont alors les opérations annexes (création de tableaux, copies, appels de fonctions) qui coûtent cher. Un **_tri hybride_** utilise donc l'algorithme efficace tant que les données sont grandes et passe à un algorithme simple, souvent le tri par insertion, en dessous d'une taille seuil.
+
+Dans le timsort, ce seuil est la taille minimale $m$ des tranches, appelée _minrun_.
+{% endretenir %}
+
+On met à jour l'algorithme `monotonies_tim`{.language-} : si la tranche `T[a:b]`{.language-} trouvée par `sous_tableau_monotone`{.language-} contient moins de $m$ éléments, on trie par insertion les $m$ cases à partir de $a$ :
 
 ```pseudocode
-algorithme insertion_tranche(T: []int, a: int, b: int, c: int):
+algorithme monotonies_tim(T: []int, m: int) → []int:
+    ref débuts ← [T.longueur + 1]int
+    ref r, a, b ← 0, 0, 0
+    tant que a < T.longueur:  # T[a] commence une nouvelle tranche
+        débuts[r] ← a
+        r ← r + 1
+        b ← sous_tableau_monotone(T, a)
+        si b - a < m:  # tranche trop petite
+            insertion(T, a, m)
+            b ← a + m
+        a ← b
+    débuts[r] ← T.longueur
+    rendre débuts[:r + 1]
+```
+
+Si `T[a:]`{.language-} contient moins de $m$ éléments, on a $b > T.\texttt{\small longueur}$ après l'insertion : la boucle s'arrête et la dernière case de `débuts`{.language-} vaut bien $T.\texttt{\small longueur}$. Toutes les tranches, sauf éventuellement la dernière, contiennent alors au moins $m$ éléments.
+
+{% exercice %}
+Écrivez l'algorithme de signature :
+
+```pseudocode
+algorithme insertion(T: []int, a: int, m: int)
+```
+
+utilisé par `monotonies_tim`{.language-}, qui trie les $m$ cases de $T$ à partir de l'indice $a$ (ou jusqu'à la fin du tableau s'il en reste moins de $m$) en adaptant [l'algorithme du tri par insertion](../../tris-simples/algorithme-insertion/#algorithme-tri-insertion). Donnez sa complexité.
+
+Vérifiez que pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$ et $m = 3$, l'algorithme `monotonies_tim(T, m)`{.language-} rend les tranches triées $[2, 5, 8]$, $[3, 6, 6]$ et $[2, 7, 9]$.
+{% endexercice %}
+{% details "corrigé" %}
+
+On calcule l'indice $b = \min(a + m, T.\texttt{\small longueur})$ de fin de la tranche, puis on utilise le tri par insertion dont la boucle principale commence à l'indice $a + 1$ et dont la boucle intérieure s'arrête à l'indice $a$ :
+
+```pseudocode
+algorithme insertion(T: []int, a: int, m: int):
+    ref b ← a + m
+    si b > T.longueur:
+        b ← T.longueur
     ref j int
-    pour chaque i de [b .. c[:
+    pour chaque i de [a + 1 .. b[:
         j ← i
         tant que (j > a) et (T[j] < T[j - 1]):
             T[j], T[j - 1] ← T[j - 1], T[j]
             j ← j - 1
 ```
 
-La boucle principale fait $c - b$ itérations et la boucle intérieure au plus $c - a$ itérations. Ce tri est stable, tout comme le tri par insertion.
-
-{% enddetails %}
-
-{% exercice %}
-Modifiez l'algorithme `découpage`{.language-} pour qu'il ait la signature :
-
-```pseudocode
-algorithme découpage(T: []int, m: int) → []int
-```
-
-et que toutes les tranches qu'il rend, sauf éventuellement la dernière, contiennent au moins $m$ éléments. Vérifiez que pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$ et $m = 3$, on obtient les tranches triées $[2, 5, 8]$, $[3, 6, 6]$ et $[2, 7, 9]$.
-{% endexercice %}
-{% details "corrigé" %}
-
-Une fois la tranche `T[a:b]`{.language-} trouvée (et éventuellement retournée), elle est triée. Si elle est trop courte, on la complète par insertion :
-
-```pseudocode
-algorithme découpage(T: []int, m: int) → []int:
-    ref débuts ← [T.longueur + 1]int
-    ref r ← 0
-    ref a, b, c ← 0, 0, 0
-    tant que a < T.longueur:
-        b ← a + 1
-        si (b < T.longueur) et (T[b] < T[a]):  # tranche strictement décroissante
-            tant que (b < T.longueur) et (T[b] < T[b - 1]):
-                b ← b + 1
-            retourner(T, a, b)
-        sinon:  # tranche croissante
-            tant que (b < T.longueur) et (T[b - 1] ≤ T[b]):
-                b ← b + 1
-        si b - a < m:  # tranche trop petite
-            c ← a + m
-            si c > T.longueur:
-                c ← T.longueur
-            insertion_tranche(T, a, b, c)
-            b ← c
-        débuts[r] ← a
-        r ← r + 1
-        a ← b
-    débuts[r] ← T.longueur
-    rendre débuts[:r + 1]
-```
+Il se comporte comme le tri par insertion appliqué au tableau `T[a:b]`{.language-} de taille au plus $m$ : il est en $\mathcal{O}(m^2)$ opérations et stable.
 
 Pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$ et $m = 3$ :
 
@@ -1045,17 +1059,19 @@ Pour $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$ et $m = 3$ :
 {% enddetails %}
 
 {% exercice %}
-Montrez que l'algorithme `découpage(T, m)`{.language-} est en $\mathcal{O}(n \cdot m)$ et qu'il rend au plus $\lceil n / m \rceil$ tranches. En déduire que le tri par monotonie utilisant ce découpage est en $\mathcal{O}(n \cdot m + n\ln(n / m))$ pour $m \geq 1$.
+Montrez que l'algorithme `monotonies_tim(T, m)`{.language-} est en $\mathcal{O}(n \cdot m)$ et qu'il rend au plus $\lceil n / m \rceil$ tranches. En déduire que le tri par monotonie utilisant ce découpage est en $\mathcal{O}(n \cdot m + n\ln(n / m))$ pour $1 \leq m \leq n$.
 {% endexercice %}
 {% details "corrigé" %}
 
-Sans les insertions, l'algorithme est en $\mathcal{O}(n)$. Une insertion n'est faite que pour une tranche `T[a:c]`{.language-} d'au plus $m$ éléments et coûte $\mathcal{O}(m^2)$ opérations. Les tranches étant disjointes, il y a au plus $\lceil n / m \rceil$ insertions (une par tranche) : les insertions coûtent $\mathcal{O}(\lceil n / m \rceil \cdot m^2) = \mathcal{O}(n \cdot m)$ opérations.
+Sans les insertions, l'algorithme est en $\mathcal{O}(n)$. Une insertion n'est faite que pour une tranche `T[a:b]`{.language-} d'au plus $m$ éléments et coûte $\mathcal{O}(m^2)$ opérations. Les tranches étant disjointes, il y a au plus $\lceil n / m \rceil$ insertions (une par tranche) : les insertions coûtent $\mathcal{O}(\lceil n / m \rceil \cdot m^2) = \mathcal{O}(n \cdot m)$ opérations.
 
-Toutes les tranches sauf éventuellement la dernière contiennent au moins $m$ éléments : il y en a au plus $\lceil n / m \rceil$. Les fusions coûtent alors $\mathcal{O}(n\ln(n / m))$ opérations, comme pour le tri par monotonie.
+Toutes les tranches sauf éventuellement la dernière contiennent au moins $m$ éléments : il y en a au plus $\lceil n / m \rceil$. Les fusions coûtent alors $\mathcal{O}(n + n\ln(n / m))$ opérations, comme pour le tri par monotonie, et le $\mathcal{O}(n)$ est absorbé par le $\mathcal{O}(n \cdot m)$ du découpage.
 
 {% enddetails %}
 
 Avec $m$ constant, la complexité reste en $\mathcal{O}(n\ln(n))$ et en $\mathcal{O}(n)$ pour les tableaux triés, mais on a remplacé les premiers niveaux de fusions par des tris par insertion, beaucoup plus rapides sur de petits tableaux. En python, $m$ est choisi entre 32 et 64.
+
+Enfin, notez que l'on utilise le tri par insertion, qui est stable, pour que le timsort reste stable.
 
 ### Fusion avec moins de mémoire
 
@@ -1064,7 +1080,7 @@ Pour fusionner les tranches consécutives `T[a:b]`{.language-} et `T[b:c]`{.lang
 On peut faire beaucoup mieux en ne copiant que la tranche de gauche dans un tableau $G$, puis en fusionnant $G$ et `T[b:c]`{.language-} directement dans `T[a:c]`{.language-}, de gauche à droite :
 
 ```pseudocode
-algorithme fusion_gauche(T: []int, a: int, b: int, c: int):
+algorithme combiner_gauche(T: []int, a: int, b: int, c: int):
     ref G ← T[a:b]  # copie de la tranche de gauche
     ref i, j, k ← 0, b, a
     tant que i < G.longueur:
@@ -1095,60 +1111,41 @@ Au départ `k = a`{.language-}, `i = 0`{.language-} et `j = b`{.language-}. À c
 
 {% enddetails %}
 
-L'algorithme `fusion_gauche`{.language-} n'utilise que $b - a$ cases mémoire supplémentaires. Si la tranche de droite est plus petite, on peut faire la même chose en la copiant et en fusionnant de droite à gauche :
-
-{% exercice %}
-Écrivez l'algorithme de signature :
+L'algorithme `combiner_gauche`{.language-} n'utilise que $b - a$ cases mémoire supplémentaires. Si la tranche de droite est plus petite, on fait la même chose en la copiant et en fusionnant de droite à gauche, du plus grand élément au plus petit : c'est l'algorithme `combiner_droite(T, a, b, c)`{.language-}, symétrique de `combiner_gauche`{.language-}. On choisit alors de copier la plus petite des deux tranches :
 
 ```pseudocode
-algorithme fusion_droite(T: []int, a: int, b: int, c: int)
-```
-
-qui fusionne les tranches `T[a:b]`{.language-} et `T[b:c]`{.language-} en ne copiant que la tranche `T[b:c]`{.language-}. Faites attention à ce que la fusion soit stable.
-{% endexercice %}
-{% details "corrigé" %}
-
-On place les éléments du plus grand au plus petit, en partant de la fin de `T[a:c]`{.language-}. En cas d'égalité, c'est l'élément de la tranche de droite qui doit être placé le plus à droite : on le place en premier.
-
-```pseudocode
-algorithme fusion_droite(T: []int, a: int, b: int, c: int):
-    ref D ← T[b:c]  # copie de la tranche de droite
-    ref i, j, k ← D.longueur - 1, b - 1, c - 1
-    tant que i ≥ 0:
-        si (j < a) ou (T[j] ≤ D[i]):
-            T[k] ← D[i]
-            i ← i - 1
-        sinon:
-            T[k] ← T[j]
-            j ← j - 1
-        k ← k - 1
-```
-
-On a cette fois `k = j + 1 + i`{.language-} : comme `i ≥ 0`{.language-} dans la boucle, `k > j`{.language-} et on n'écrase jamais un élément de `T[a:b]`{.language-} non encore placé. À la fin de la boucle, `k = j`{.language-} et les éléments de `T[a:j + 1]`{.language-} restants sont déjà à leur place.
-
-{% enddetails %}
-
-On choisit alors de copier la plus petite des deux tranches :
-
-```pseudocode
-algorithme fusion(T: []int, a: int, b: int, c: int):
+algorithme combiner_tim(T: []int, a: int, b: int, c: int):
     si b - a ≤ c - b:
-        fusion_gauche(T, a, b, c)
+        combiner_gauche(T, a, b, c)
     sinon:
-        fusion_droite(T, a, b, c)
+        combiner_droite(T, a, b, c)
 ```
 
-Cette fusion est stable, en $\mathcal{O}(c - a)$ opérations et n'utilise que $\min(b - a, c - b) \leq (c - a) / 2 \leq n / 2$ cases mémoire supplémentaires. Il suffit de remplacer l'instruction `T[a:c] ← combiner(T[a:b], T[b:c])`{.language-} par `fusion(T, a, b, c)`{.language-} dans l'algorithme `diviser_monotonies`{.language-}.
+Cette fusion est stable, en $\mathcal{O}(c - a)$ opérations et n'utilise que $\min(b - a, c - b) \leq (c - a) / 2 \leq n / 2$ cases mémoire supplémentaires. En remplaçant l'instruction `T[a:c] ← combiner(T[a:b], T[b:c])`{.language-} par `combiner_tim(T, a, b, c)`{.language-} dans l'algorithme `fusion_monotonies`{.language-}, on obtient l'algorithme `fusion_monotonies_tim`{.language-}.
 
 ### Algorithme final
 
-En rassemblant les trois améliorations, on obtient un tri stable, en $\mathcal{O}(n\ln(n))$ opérations, en $\mathcal{O}(n)$ opérations pour les tableaux croissants ou strictement décroissants, et dont les fusions n'utilisent que $n / 2$ cases mémoire supplémentaires :
+En rassemblant les trois améliorations, on obtient l'algorithme :
 
 ```pseudocode
+algorithme fusion_monotonies_tim(T: []int, débuts: []int) → []int:
+    ref r ← débuts.longueur - 1  # nombre de tranches triées
+    ref nouveaux ← [(r + 1) // 2 + 1]int
+    ref a, b, c ← 0, 0, 0
+
+    pour chaque j de [0 .. r // 2[:
+        a, b, c ← débuts[2 * j], débuts[2 * j + 1], débuts[2 * j + 2]
+        combiner_tim(T, a, b, c)
+        nouveaux[j] ← a
+    si r mod 2 == 1:  # la dernière tranche n'a pas été fusionnée
+        nouveaux[r // 2] ← débuts[r - 1]
+    nouveaux[(r + 1) // 2] ← débuts[r]
+    rendre nouveaux
+
 algorithme tri_tim(T: []int, m: int):
-    ref débuts ← découpage(T, m)
+    ref débuts ← monotonies_tim(T, m)
     tant que débuts.longueur > 2:
-        débuts ← diviser_monotonies(T, débuts)  # avec fusion(T, a, b, c)
+        débuts ← fusion_monotonies_tim(T, débuts)
 ```
 
 {% code "python" %}
@@ -1161,39 +1158,49 @@ def retourner(T, a, b):
         i, j = i + 1, j - 1
 
 
-def insertion_tranche(T, a, b, c):
-    for i in range(b, c):
+def insertion(T, a, m):
+    b = min(a + m, len(T))
+    for i in range(a + 1, b):
         j = i
         while j > a and T[j] < T[j - 1]:
             T[j], T[j - 1] = T[j - 1], T[j]
             j -= 1
 
 
-def découpage(T, m):
+def sous_tableau_croissant(T, a):
+    b = a + 1
+    while b < len(T) and T[b - 1] <= T[b]:
+        b += 1
+    return b
+
+
+def sous_tableau_monotone(T, a):
+    b = a + 1
+    if b < len(T) and T[b] < T[a]:
+        while b < len(T) and T[b - 1] > T[b]:
+            b += 1
+        retourner(T, a, b)
+    else:
+        b = sous_tableau_croissant(T, a)
+    return b
+
+
+def monotonies_tim(T, m):
     débuts = [None] * (len(T) + 1)
-    r = 0
-    a = 0
+    r, a = 0, 0
     while a < len(T):
-        b = a + 1
-        if b < len(T) and T[b] < T[a]:
-            while b < len(T) and T[b] < T[b - 1]:
-                b += 1
-            retourner(T, a, b)
-        else:
-            while b < len(T) and T[b - 1] <= T[b]:
-                b += 1
-        if b - a < m:
-            c = min(a + m, len(T))
-            insertion_tranche(T, a, b, c)
-            b = c
         débuts[r] = a
         r += 1
+        b = sous_tableau_monotone(T, a)
+        if b - a < m:
+            insertion(T, a, m)
+            b = a + m
         a = b
     débuts[r] = len(T)
     return débuts[:r + 1]
 
 
-def fusion_gauche(T, a, b, c):
+def combiner_gauche(T, a, b, c):
     G = T[a:b]
     i, j, k = 0, b, a
     while i < len(G):
@@ -1206,7 +1213,7 @@ def fusion_gauche(T, a, b, c):
         k += 1
 
 
-def fusion_droite(T, a, b, c):
+def combiner_droite(T, a, b, c):
     D = T[b:c]
     i, j, k = len(D) - 1, b - 1, c - 1
     while i >= 0:
@@ -1219,19 +1226,19 @@ def fusion_droite(T, a, b, c):
         k -= 1
 
 
-def fusion(T, a, b, c):
+def combiner_tim(T, a, b, c):
     if b - a <= c - b:
-        fusion_gauche(T, a, b, c)
+        combiner_gauche(T, a, b, c)
     else:
-        fusion_droite(T, a, b, c)
+        combiner_droite(T, a, b, c)
 
 
-def diviser_monotonies(T, débuts):
+def fusion_monotonies_tim(T, débuts):
     r = len(débuts) - 1
     nouveaux = [None] * ((r + 1) // 2 + 1)
     for j in range(r // 2):
         a, b, c = débuts[2 * j], débuts[2 * j + 1], débuts[2 * j + 2]
-        fusion(T, a, b, c)
+        combiner_tim(T, a, b, c)
         nouveaux[j] = a
     if r % 2 == 1:
         nouveaux[r // 2] = débuts[r - 1]
@@ -1240,9 +1247,9 @@ def diviser_monotonies(T, débuts):
 
 
 def tri_tim(T, m=32):
-    débuts = découpage(T, m)
+    débuts = monotonies_tim(T, m)
     while len(débuts) > 2:
-        débuts = diviser_monotonies(T, débuts)
+        débuts = fusion_monotonies_tim(T, débuts)
 
 
 T = [5, 2, 8, 6, 3, 6, 2, 9, 7]
@@ -1252,22 +1259,16 @@ print(T)
 
 {% endcode %}
 
+C'est un tri stable. Avec $m$ constant, il est en $\mathcal{O}(n\ln(n))$ opérations, en $\mathcal{O}(n)$ opérations pour les tableaux croissants ou strictement décroissants, et ses fusions n'utilisent que $n / 2$ cases mémoire supplémentaires.
+
 Le timsort utilisé par python ajoute de nombreuses autres améliorations, que nous ne détaillerons pas :
 
-- le choix de la taille minimale $m$ des tranches pour que les fusions soient équilibrées,
+- le choix de la taille minimale $m$ des tranches (_minrun_), entre 32 et 64 selon $n$, pour que les fusions soient équilibrées,
 - une insertion dichotomique pour compléter les tranches trop petites,
 - l'ordre des fusions : les tranches sont fusionnées au fur et à mesure du découpage en garantissant que l'on ne fusionne que des tranches de tailles proches,
 - la recherche par dichotomie, avant chaque fusion, des éléments des deux tranches qui sont déjà à leur place,
 - le mode _galop_ (_galloping_) qui, lors d'une fusion, recopie d'un coup les blocs d'éléments consécutifs d'une même tranche.
 
-
 {% retenir %}
 J'espère que ces différentes améliorations vous ont convaincus qu'on ne recode jamais son algorithme de tri : il sera **toujours** moins bon qu'un algorithme optimisé (avec amour et beaucoup d'huile de coude) par des professionnels.
 {% endretenir %}
-
-## Cycle sort
-
-<https://en.wikipedia.org/wiki/Cycle_sort>
-
-> TBD opti en nb d'écriture <https://www.youtube.com/watch?v=jTN7vLqzigc>
-

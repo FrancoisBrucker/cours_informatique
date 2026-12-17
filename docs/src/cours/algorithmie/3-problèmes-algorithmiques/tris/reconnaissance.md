@@ -86,8 +86,8 @@ Sous ce modèle pour $T$, la probabilité que notre algorithme de reconnaissance
 - 1 itération est $p_1 = {\Pr}[T[0] > T[1]]$ et vaut $1/2$
 - 2 itérations est $p_2 = {\Pr}[(T[0] < T[1]) \text{ et } (T[1] > T[2])]$
 - ...
-- i itérations est  $p_i = {\Pr}[(T[0] < T[1]) \text{ et } (T[1] < T[2]) \text{ et } \\;\dots\\; \text{ et } (T[i-2] < T[i-1]) \text{ et } (T[i-1] > T[i])]$
- 
+- $i$ itérations est $p_i = {\Pr}[(T[0] < T[1]) \text{ et } (T[1] < T[2]) \text{ et } \\;\dots\\; \text{ et } (T[i-2] < T[i-1]) \text{ et } (T[i-1] > T[i])]$
+
 Les évènements ne sont pas indépendants, on ne peut donc pas simplement multiplier les probabilités. Par exemple pour $p_2$ :
 
 <div>
@@ -136,18 +136,17 @@ Ce résultat est remarquable :
 {% retenir %}
 
 - Pour le problème de la reconnaissance : la complexité en moyenne est égale à la complexité minimale et est en temps constant !
-- Ce n'est pas parce que la complexité augmente qu'elle en devient forcément infinie.
+- Ce n'est pas parce que la complexité maximale augmente avec la taille des données que la complexité en moyenne augmente aussi : elle peut rester bornée.
 
 {% endretenir %}
 
 Je vois bien dans votre regard que vous ne me croyez pas. Essayez donc par vous-même :
 
 {% faire %}
-Testez le code suivant pour voir que le nombre maximum d'itérations est très inférieur à la longueur du tableau (chez moi le max était de 4). 
+Testez le code suivant pour voir que le nombre maximum d'itérations est très inférieur à la longueur du tableau (chez moi le max était de 4).
 
 Puis essayez avec des tableaux plus contraints (comme `T = 5 * list(range(4))`{.language-} par exemple) pour voir que c'est toujours vrai si le tableau possède quelques égalités.
 {% endfaire %}
-
 
 ```python
 from random import shuffle
@@ -155,7 +154,7 @@ from random import shuffle
 def compte(T):
     for i in range(len(T)-1):
         if T[i] > T[i+1]:
-            return i +1
+            return i + 1
     return len(T) - 1
 
 
@@ -174,7 +173,7 @@ print(max(nb))
 
 On peut aussi comprendre ce résultat en remarquant que les tableaux pour lesquels l'algorithme fait exactement $i$ itérations sont ceux pour lesquels :
 
-- le $i+1$ ème élément n'est pas le plus grand
+- le $(i+1)$ème élément n'est pas le plus grand des $i+1$ premiers
 - les $i$ premiers éléments sont triés
 
 Et il y en a très (très) peu : il n'y a que $i$ ordres des $i+1$ premiers éléments sur les $(i+1)!$ possibles qui vérifient cette condition. La probabilité $p_i = \frac{i}{(i+1)!}$ d'en attraper un tend très (très) vite vers 0 :
@@ -190,7 +189,7 @@ Et il y en a très (très) peu : il n'y a que $i$ ordres des $i+1$ premiers él�
 
 ## Complexité du problème de la reconnaissance
 
-Comme toute case du tableau peut rendre le tableau non trié, on utilise l'argument de [la complexité du problème de la _"recherche"_](../../définitions/#recherche), un algorithme résolvant ce problème doit considérer toutes les cases du tableau et donc une borne min du problème _"est trié ?"_ est $\Omega(n)$ où $n$ est la taille du tableau en entrée. Comme la complexité de `est_trie`{.language-} est de $\mathcal{O}(n)$. On en conclut :
+Comme toute case du tableau peut rendre le tableau non trié, on utilise l'argument de [la complexité du problème de la _"recherche"_](../../définitions/#recherche), un algorithme résolvant ce problème doit considérer toutes les cases du tableau et donc une borne min du problème _"est trié ?"_ est $\Omega(n)$ où $n$ est la taille du tableau en entrée. Comme la complexité de `est_trie`{.language-} est en $\mathcal{O}(n)$, on en conclut :
 
 {% note "**Proposition**" %}
 La complexité du problème _"est trié ?"_ est de $\Theta(n)$ où $n$ est la taille du tableau en entrée.

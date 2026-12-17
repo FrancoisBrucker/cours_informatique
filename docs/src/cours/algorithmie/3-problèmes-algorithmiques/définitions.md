@@ -93,9 +93,11 @@ Si on arrive à mettre la même valeur à gauche et à droite on aura trouvé la
 {% retenir %}
 Si l'on arrive à encadrer le problème à gauche par un $\Omega$ et à droite par un $\mathcal{O}$ avec le même algorithme :
 
+<div>
 $$
 \Omega(\text{complexité de l'algorithme A le résolvant}) = \text{complexité du problème} = \mathcal{O}(\text{complexité de l'algorithme A le résolvant})
 $$
+</div>
 
 on aura trouvé la complexité du problème : $\Theta(\text{complexité de l'algorithme A le résolvant})$.
 
@@ -181,7 +183,7 @@ Il faut montrer deux choses :
 Pour le premier point, l'algorithme juste au-dessus fonctionne et pour le second point on raisonne exactement comme pour le problème max :
 
 1. Supposons qu'il existe un algorithme résolvant le problème recherche en strictement moins de $n$ opérations.
-2. On prend un tableau $T$ de longueur $n$ et ne contenant pas $x$. L'algorithme hypothétique répond NON à la présence de $x$ dans $T$ en strictement moins de $n$ opérations : il n'a pas regardé la case $T[i^\star]$ lors de son exécution.
+2. On prend un tableau $T$ de longueur $n$ et ne contenant pas $x$. L'algorithme hypothétique répond `Faux`{.language-} à la présence de $x$ dans $T$ en strictement moins de $n$ opérations : il n'a pas regardé la case $T[i^\star]$ lors de son exécution.
 3. On crée le tableau $T'$ de longueur $n$ tel que :
    - $T'[i] = T[i]$ si $i \neq i^\star$
    - $T'[i^\star] = x$
@@ -212,20 +214,20 @@ On a cependant vu un algorithme permettant d'aller plus vite dans ce cas : [la r
 
 ```pseudocode
 algorithme recherche_dichotomique(T: []int, x: int) → bool:
-  ref a, b ← 0, T.longueur - 1
-  ref m int
+    ref a, b ← 0, T.longueur - 1
+    ref m int
 
-  tant que a ≤ b:
-      m ← (a + b) // 2  # division entière
+    tant que a ≤ b:
+        m ← (a + b) // 2  # division entière
 
-      si (T[m] == x):
-          rendre Vrai
-      si (T[m] < x):
-          a ← m + 1
-      si (T[m] > x):
-          b ← m - 1
+        si (T[m] == x):
+            rendre Vrai
+        si (T[m] < x):
+            a ← m + 1
+        si (T[m] > x):
+            b ← m - 1
 
-  rendre Faux
+    rendre Faux
 
 ```
 
@@ -247,11 +249,11 @@ En algorithmie, distinguer parmi plusieurs cas se fait par des tests (on utilise
 
 <span id="n-test-2n"></span>
 {% note "**Proposition**" %}
-Si un algorithme doit distinguer parmi $n$ cas, il devra posséder au moins $\log_2(n)$ tests. Sa complexité sera ainsi en $\Omega(\ln(n))$.
+Si un algorithme doit distinguer parmi $n$ cas, il devra effectuer au moins $\log_2(n)$ tests dans le pire des cas. Sa complexité sera ainsi en $\Omega(\ln(n))$.
 {% endnote %}
 {% details "preuve", "open" %}
 
-- s'il y a 0 test, un algorithme ne peut pas distinguer de cas.
+- s'il y a 0 test, un algorithme ne peut distinguer qu'un seul cas : il fait toujours la même chose.
 - s'il y a 1 test, un algorithme peut distinguer au plus 2 cas :
   - 1 cas si le test est vrai
   - 1 cas si le test est faux
@@ -279,5 +281,5 @@ Au final, le problème de la _"recherche ordonnée"_ pour un tableau à $n$ él�
 
 
 {% retenir %}
-La borne minimale d'un problème est supérieure au log du nombre de cas à distinguer parmi ses entrées.
+La borne minimale d'un problème est supérieure ou égale au logarithme du nombre de cas à distinguer parmi ses entrées.
 {% endretenir %}

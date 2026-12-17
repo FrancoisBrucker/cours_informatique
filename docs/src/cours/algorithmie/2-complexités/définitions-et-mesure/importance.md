@@ -70,7 +70,7 @@ Pour générer le tableau, on voit que le temps $t$ pour exécuter 1 opération 
 
 ## Nombre de problèmes résolus par heure
 
-En colonne la rapidité de la machine, en ligne la taille maximale d'un problème que l'on peut résoudre en 1 heure.
+En colonnes la rapidité de la machine, en lignes les complexités des algorithmes. Chaque case donne la taille maximale d'un problème que l'on peut résoudre en 1 heure.
 
 | complexité | machine actuelle | 100x plus rapide   | 1000x plus rapide   |
 | ---------- | ---------------- | ------------------ | ------------------- |
@@ -82,7 +82,7 @@ En colonne la rapidité de la machine, en ligne la taille maximale d'un problèm
 | $2^n$      | $N5$             | $N5 + 6.64$        | $N5 + 9.97$         |
 | $3^n$      | $N6$             | $N6 + 4.19$        | $N6 + 6.29$         |
 
-Là encore, l'évolution est dramatique plus la complexité augmente. Pour des complexités logarithmiques et polynomiales le nombre de problèmes augmente d'un facteur multiplicatif lorsque la vitesse augmente, mais ce n'est pas le cas pour des complexités exponentielles. Pour ces problèmes, augmenter la vitesse de la machine ne change pas fondamentalement le nombre de problèmes que l'on peut résoudre.
+Là encore, l'évolution est dramatique plus la complexité augmente. Pour des complexités logarithmiques et polynomiales la taille des problèmes que l'on peut résoudre augmente d'un facteur multiplicatif lorsque la vitesse augmente, mais ce n'est pas le cas pour des complexités exponentielles. Pour ces problèmes, augmenter la vitesse de la machine ne change pas fondamentalement la taille des problèmes que l'on peut résoudre.
 
 {% info %}
 Pour générer le tableau, on suppose que l'on peut résoudre $K$ opérations en 1 heure. On cherche alors $n$ tel que $f(n)$ soit égal à $K$ et donc $n = f^{-1}(K)$. En remarquant que $K$ est égal à la taille maximale d'un problème de complexité linéaire résoluble en 1 heure, la taille maximale $n$ d'un problème de complexité $f(n)$ résoluble en 1 heure pour une machine allant $k$ fois plus vite qu'une machine actuelle vaut $f^{-1}(k \cdot N1)$.
@@ -92,9 +92,11 @@ Pour générer le tableau, on suppose que l'on peut résoudre $K$ opérations en
 
 Souvent les étudiants veulent que leurs algorithmes soient de complexité $C(n) = n!$. Ce n'est **presque jamais exact** ! En effet, la [formule de Stirling](https://fr.wikipedia.org/wiki/Formule_de_Stirling) donne l'équivalent suivant pour $n!$ :
 
+<div>
 $$
 n! \sim \sqrt{2\pi n}\left(\frac{n}{e}\right)^n
 $$
+</div>
 
 {% info %}
 [une preuve de la formule](https://www.youtube.com/watch?v=Dgh8673ymdo)
@@ -107,7 +109,7 @@ Par exemple :
 - $10! = 3628800$
 - $2^{10} = 1024$
 
-Et la différence s’accroît exponentiellement avec le nombre :
+Et la différence s'accroît exponentiellement avec le nombre :
 
 - $74! = 330788544151938641225953028221253782145683251820934971170611926835411235700971565459250872320000000000000000$
 - $2^{74} = 18889465931478580854784$

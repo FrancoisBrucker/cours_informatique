@@ -9,7 +9,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-La notion d'algorithme stipule qu'il doit, à partir d'une entrée, rendre un calcul en un temps fini.
+La notion d'algorithme stipule qu'il doit, à partir d'une entrée, rendre un résultat en un temps fini.
 
 [La définition d'un programme](../définition/#définition-règles-générales) stipule qu'il doit respecter 3 propriétés faciles à vérifier, il suffit que :
 
@@ -157,7 +157,7 @@ Lorsque vous créez des algorithmes, il faut **toujours** démontrer qu'ils s'ar
 Cette partie est consacrée au [Théorème de Rice](https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Rice)
 {% endlien %}
 
-S'il est impossible de savoir a priori si un programme s'arrête ou pas, il est aussi impossible de savoir ce qu'il va faire... Il n'existe en effet pas de démonstration qu'un algorithme possède une _propriété_ donnée, et ce, quelle que soit celle-ci.
+S'il est impossible de savoir a priori si un programme s'arrête ou pas, il est aussi impossible de savoir ce qu'il va faire... Il n'existe en effet pas de méthode générale permettant de démontrer qu'un algorithme possède une _propriété_ donnée, et ce, quelle que soit celle-ci.
 
 Commençons par définir ce qu'est une propriété :
 
@@ -193,7 +193,7 @@ Nom : propriété-P
 Entrée :
     n : un entier représentant un programme
 Sortie :
-    1 si le programme en entrée vérifie la propriété P
+    1 si le programme en entrée satisfait la propriété P
     0 sinon
 ```
 
@@ -210,7 +210,7 @@ Programme :
     rendre A_0(n)
 ```
 
-Le programme `stop-via-P`{.language-} vérifie la propriété $P$ si et seulement si $A$ est un algorithme (s'il s'arrête). On en conclut que l'algorithme `propriété-P`{.language-} appliqué au numéro de `stop-via-P`{.language-} va rendre 1 si le programme `A` s'arrête et 0 sinon : c'est une autre façon d'écrire le programme `stop`{.language-} !
+Le programme `stop-via-P`{.language-} satisfait la propriété $P$ si et seulement si $A$ est un algorithme (s'il s'arrête). On en conclut que l'algorithme `propriété-P`{.language-} appliqué au numéro de `stop-via-P`{.language-} va rendre 1 si le programme $A$ s'arrête et 0 sinon : c'est une autre façon d'écrire le programme `stop`{.language-} !
 
 Comme l'algorithme `stop`{.language-} ne peut pas exister, `propriété-P`{.language-} non plus.
 

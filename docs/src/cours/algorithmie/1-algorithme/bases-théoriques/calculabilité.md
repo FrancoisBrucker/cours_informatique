@@ -174,7 +174,11 @@ On a vu qu'un algorithme et tout ce qu'il manipulait pouvait être considéré c
 {% note "**Proposition**" %}
 Un algorithme est une fonction :
 
-$$f: \\{0, 1\\}^\star \rightarrow \\{0, 1\\}^\star$$
+<div>
+$$
+f: \{0, 1\}^\star \rightarrow \{0, 1\}^\star
+$$
+</div>
 
 Où $\\{0, 1\\}^\star$ est l'ensemble des suites finies de $0$ et de $1$.
 {% endnote %}
@@ -185,7 +189,11 @@ Comme une suite finie de 0 et de 1 est une écriture binaire d'un entier positif
 {% note "**Proposition**" %}
 Un algorithme est une fonction :
 
-$$f: \mathbb{N} \rightarrow \mathbb{N}$$
+<div>
+$$
+f: \mathbb{N} \rightarrow \mathbb{N}
+$$
+</div>
 
 {% endnote %}
 
@@ -230,7 +238,7 @@ Il existe des fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ intraduisibles pa
 
 ### Exemple de fonction calculable
 
-La plupart des fonctions connues sont calculables. Prenons la plus connue d'entre elles, la fonction $\mbox{pgcd}(a, b)$ d'Euclide qui rend le plus grand commun diviseur de deux entiers positifs $a$ et $b$.
+La plupart des fonctions connues sont calculables. Prenons la plus connue d'entre elles, la fonction $\operatorname{pgcd}(a, b)$ d'Euclide qui rend le plus grand commun diviseur de deux entiers positifs $a$ et $b$.
 
 <span id="algorithme-euclide"></span>
 
@@ -249,14 +257,14 @@ Soit $k$ le $\operatorname{pgcd}$ de $a$ et $b$ : $k$ est le plus grand entier t
 
 Si $a = b$ on a bien $k = a = b$ et si $a > b$ on a :
 
- <div>
+<div>
 $$
 \begin{cases}
 a - b = \operatorname{pgcd}(a, b) \cdot(a' - b') > 0\\
 b = \operatorname{pgcd}(a, b) \cdot b' > 0\\
 \end{cases}
 $$
- </div>
+</div>
 
 Ce qui prouve que $\operatorname{pgcd}(a, b) \leq \operatorname{pgcd}(a-b, b)$. Réciproquement :
 
@@ -272,6 +280,7 @@ $$
 Donc $\operatorname{pgcd}(a-b, b) \leq \operatorname{pgcd}(a, b)$ ce qui conclut la preuve.
 
 {% enddetails %}
+
 {% exercice %}
 Montrer que l'algorithme d'Euclide peut s'écrire sous la forme d'une équation récurrente ayant un nombre fini d'étapes.
 {% endexercice %}
@@ -315,9 +324,9 @@ Entrées :
     n : un entier
 Programme :
     s'il existe n "5" consécutifs dans les décimales de π:
-        rend 1
+        rendre 1
     sinon:
-        rend 0
+        rendre 0
 ```
 
 Le texte ci-dessus n'est **pas** un programme car le "il existe" n'est pas une opération élémentaire que je peux effectuer de tête. De plus, sans connaissance a priori, je suis obligé de tester toutes les décimales de $\pi$ pour répondre à la question du "il existe", ce qui fait que s'il n'existe pas n "5" successifs, le programme ne s'arrêtera pas.
@@ -331,7 +340,7 @@ Nom : 5-consécutifs
 Entrées :
     n : un entier
 Programme :
-    rend 1
+    rendre 1
 ```
 
 Soit il existe au plus N "5" consécutifs dans les décimales de $\pi$ (avec N maximum) et le programme devient :
@@ -347,7 +356,7 @@ Programme :
         rendre 0
 ```
 
-Dans les deux cas, c'est un algorithme. Le problème est que l'on ne sait pas dans quel cas on est (on ne sait par exemple pas si π est [un nombre univers](https://fr.wikipedia.org/wiki/Nombre_univers)) et, dans le second cas, on ne connaît pas N : on ne sait pas quel algorithme est le bon.
+Dans les deux cas, c'est un algorithme. Le problème est que l'on ne sait pas dans quel cas on est (on ne sait par exemple pas si $\pi$ est [un nombre univers](https://fr.wikipedia.org/wiki/Nombre_univers)) et, dans le second cas, on ne connaît pas N : on ne sait pas quel algorithme est le bon.
 
 {% retenir %}
 Savoir qu'on peut créer un algorithme pour calculer une fonction ne signifie pas que c'est facile de le faire. Il faut souvent avoir des connaissances annexes, hors algorithmie, sur le problème à résoudre pour le faire.

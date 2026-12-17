@@ -9,7 +9,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-Le mot algorithme vient du nom latinisé (_Algoritmi_) d'un savant persan du 9ème siècle (né vers 780 et mort en 850 à Bagdad) nommé [Al-Khwârizmî](https://fr.wikipedia.org/wiki/Al-Khw%C3%A2rizm%C3%AE) qui a publié le premier manuel d'algèbre connu à ce jour. On doit le premier programme informatique publié à [Ada Lovelace](https://fr.wikipedia.org/wiki/Ada_Lovelace) (1815-1852), qui est ainsi le premier informaticien·ne de l'histoire.
+Le mot algorithme vient du nom latinisé (_Algoritmi_) d'un savant persan du IXe siècle (né vers 780 et mort en 850 à Bagdad) nommé [Al-Khwârizmî](https://fr.wikipedia.org/wiki/Al-Khw%C3%A2rizm%C3%AE) qui a publié le premier manuel d'algèbre connu à ce jour. On doit le premier programme informatique publié à [Ada Lovelace](https://fr.wikipedia.org/wiki/Ada_Lovelace) (1815-1852), qui est ainsi la première informaticienne de l'histoire.
 
 On va montrer quelques propriétés générales d'un programme et d'un algorithme.
 
@@ -228,7 +228,7 @@ Programme :
 
 Même si le programme ne s'arrête pas, chaque étape est bien finie : 
 
-- `x` est toujours un entier que l'on peut décrire comme des mots de l'alphabet $\\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\\}$
+- `x` est toujours un entier que l'on peut décrire comme un mot de l'alphabet $\\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\\}$
 - écrire un nombre sur une feuille de papier est toujours possible et prendra un temps proportionnel au nombre de ses chiffres à écrire.
 - ajouter 1 à `x` est possible en posant l'addition et cela prendra un temps proportionnel à son nombre de chiffres et l'[on peut décrire le principe de l'addition en français](https://fr.wikipedia.org/wiki/Addition#Proc%C3%A9d%C3%A9_de_calcul), donc avec un nombre fini de symboles (les lettres, les chiffres et quelques symboles de ponctuation)
 
@@ -386,7 +386,7 @@ Cet encodage est injectif puisque chaque caractère (`0`, `1` ou séparateur) es
 
 {% enddetails %}
 {% info %}
-Arrêtez-vous un instant sur les conséquences de ce que l'on vient de démontrer : il n'y a pas plus d'éléments dans $\\{0, 1\\}^\star \times \\{0, 1\\}^\star$ que dans $\\{0, 1\\}^\star$. Ce qui peut également se dire, en utilisant l'écriture en base 2 des entiers, qu'il n'y a pas plus d'éléments dans $\mathbb{Q}$ (l'ensemble des fractions, que l'on peut injecter dans $\mathbb{Z} \times \mathbb{N}$ en associant à chaque fraction sa forme irréductible) que dans $\mathbb{N}$ (qui est en bijection avec $\\{0, 1\\}^\star$). Étonnant, non ?
+Arrêtez-vous un instant sur les conséquences de ce que l'on vient de démontrer : il n'y a pas plus d'éléments dans $\\{0, 1\\}^\star \times \\{0, 1\\}^\star$ que dans $\\{0, 1\\}^\star$. Cela revient à dire, en utilisant l'écriture en base 2 des entiers, qu'il n'y a pas plus d'éléments dans $\mathbb{Q}$ (l'ensemble des fractions, que l'on peut injecter dans $\mathbb{Z} \times \mathbb{N}$ en associant à chaque fraction sa forme irréductible) que dans $\mathbb{N}$ (qui est en bijection avec $\\{0, 1\\}^\star$). Étonnant, non ?
 {% endinfo %}
 
 Cette proposition montre que l'on peut toujours représenter un algorithme à $p > 1$ paramètres dans $\\{0, 1\\}^\star$ en un algorithme avec $p-1$ paramètres dans $\\{0, 1\\}^\star$ en fusionnant les deux premiers paramètres (en utilisant l'injection définie dans la proposition précédente). On pourra ensuite retrouver ces deux paramètres en utilisant la procédure inverse au début de l'algorithme.
@@ -577,7 +577,7 @@ On note alors :
 $$
 G \coloneqq \bigcup_{i \in \mathbb{N}} G_i
 $$
-</div> 
+</div>
 
 Et $g$ la fonction de $E$ dans $F$ telle que :
 
@@ -622,7 +622,7 @@ Comme $f$ est une bijection de $A$ dans son image $f(A)$, $h^{-1} \circ f$ est u
 [Référence](https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Cantor-Bernstein#Premi%C3%A8re_d%C3%A9monstration)
 {% endinfo %}
 
-Jouer avec l'infini est à la fois rigolo et donne le vertige. De nombreux résultats sont contre-intuitifs comme le résultat précédent qui montre qu'il peut y avoir autant d'éléments dans un ensemble et une partie de celui-ci. Par exemple nos injections précédentes montrent qu'il y a autant d'entiers pairs que d'entiers impairs que d'entiers !
+Jouer avec l'infini est à la fois rigolo et donne le vertige. De nombreux résultats sont contre-intuitifs comme le résultat précédent qui montre qu'il peut y avoir autant d'éléments dans un ensemble que dans une partie de celui-ci. Par exemple nos injections précédentes montrent qu'il y a autant d'entiers pairs que d'entiers impairs que d'entiers !
 
 {% retenir %}
 Toute partie infinie de $\mathbb{N}$ (ou d'un ensemble dénombrable) est dénombrable : elle contient autant d'éléments que $\mathbb{N}$. 
@@ -636,7 +636,7 @@ Montrez que l'ensemble des mots d'un alphabet fini non vide est dénombrable.
 
 {% details "corrigé" %}
 
-On peut utiliser [notre injection](./#proposition-encodage-algorithme) pour passer des mots aux entiers et, par exemple, passer des entiers aux mots par l'injection qui associe à tout entier $k$ le mot formé de $k$ fois le même caractère choisi à l'avance.
+On peut utiliser [notre injection](./#paramètres-binaires) pour passer des mots aux entiers (une suite de `0` et de `1` commençant par `1` étant l'écriture en base 2 d'un entier) et, par exemple, passer des entiers aux mots par l'injection qui associe à tout entier $k$ le mot formé de $k$ fois le même caractère choisi à l'avance.
 
 {% enddetails %}
 
@@ -677,7 +677,7 @@ De façon plus précise on a la suite d'équivalences :
 2. (1) est équivalent à démontrer à l'aide d'une suite finie de déductions qu'une proposition logique est vraie ([Hilbert](https://fr.wikipedia.org/wiki/Syst%C3%A8me_%C3%A0_la_Hilbert), début XXe siècle)
 3. (en passant, [Gödel](https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8mes_d%27incompl%C3%A9tude_de_G%C3%B6del), en 1931, démontre qu'il existe des propositions logiques qui sont vraies mais qu'il est impossible de démontrer)
 4. [Curry puis Howard qui généralise](https://fr.wikipedia.org/wiki/Correspondance_de_Curry-Howard), en 1950 et 1980, montrent que (2) est équivalent à écrire en termes de [$\lambda$-calcul](https://fr.wikipedia.org/wiki/Lambda-calcul)
-5. [Turing](https://fr.wikipedia.org/wiki/Alan_Turing) démontre en 1937, que (4) est équivalent à écrire une machine de Turing.
+5. [Turing](https://fr.wikipedia.org/wiki/Alan_Turing) démontre en 1937 que (4) est équivalent à écrire une machine de Turing.
 6. (en passant, Turing démontre qu'il existe des machines de Turing qui ne s'arrêtent jamais et que savoir si une machine de Turing va s'arrêter est [indécidable](https://fr.wikipedia.org/wiki/Probl%C3%A8me_de_l%27arr%C3%AAt), ce qui est équivalent à (3))
 
 

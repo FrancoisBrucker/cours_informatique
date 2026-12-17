@@ -20,11 +20,10 @@ Il existe une vaste gamme d'algorithmes de tri. Nous allons en voir quelques-uns
 
 Le tri à bulles est très aimé des étudiants (et [d'un ancien président états-unien](https://www.youtube.com/watch?v=1nnj7r1wCD4&t=431s)) mais inefficace. Son procédé est similaire au tri par sélection dans le sens où au bout de la $i$ème itération les $i$ plus grandes valeurs du tableau sont à leur place. C'est [un tri in place](../algorithme-sélection/#définition-in-place). Pour obtenir cela il va procéder par une série d'inversions :
 
-
 ```pseudocode
 algorithme bulles_naif(T: []int):
-    pour chaque _ de [1 .. T.longueur -1]:  # boucle principale
-        pour chaque i de [0 .. T.longueur -1[:  # boucle intérieure
+    pour chaque _ de [1 .. T.longueur - 1]:  # boucle principale
+        pour chaque i de [0 .. T.longueur - 1[:  # boucle intérieure
             si T[i] > T[i+1]:
                 T[i], T[i+1] ← T[i+1], T[i]
 ```
@@ -36,8 +35,8 @@ Montrez qu'au bout de la première itération, la plus grande valeur de $T$ est 
 
 L'indice de la boucle intérieure va forcément arriver à un moment où la valeur de $T[i]$ vaudra le maximum des valeurs de $T$. À partir de ce moment, à chaque itération ultérieure on aura que $T[i]$ vaudra toujours le maximum. En effet si $T[i]$ vaut le max le test sera :
 
-- soit Vrai et on déplace ce max vers l'indice i+1 qui sera le nouvel indice à l'itération suivante,
-- soit Faux et $T[i + 1] = T[i]$.
+- soit `Vrai`{.language-} et on déplace ce max vers l'indice $i+1$ qui sera le nouvel indice à l'itération suivante,
+- soit `Faux`{.language-} et $T[i + 1] = T[i]$.
 
 {% enddetails %}
 
@@ -79,9 +78,9 @@ On obtient alors l'algorithme suivant :
 algorithme bulles(T: []int):
     ref trié bool
 
-    pour chaque _ de [1 .. T.longueur -1]:  # boucle principale
+    pour chaque _ de [1 .. T.longueur - 1]:  # boucle principale
         trié ← Vrai
-        pour chaque i de [0 .. T.longueur -1[:  # boucle intérieure
+        pour chaque i de [0 .. T.longueur - 1[:  # boucle intérieure
             si T[i] > T[i+1]:
                 T[i], T[i+1] ← T[i+1], T[i]
                 trié ← Faux
@@ -113,7 +112,7 @@ Une petite bizarrerie algorithmique comme on les aime.
 {% endlien %}
 {% info %}
 
-[La chaîne Youtube Polylog](https://www.youtube.com/@PolylogCS) est très bien ! Son niveau moyen est pour l'instant au-dessus de ce que l'on connaît ou que l'on sait faire, mais on abordera petit à petit toutes les notions qu'ils abordent et à l'issue du cours vous serez à l'aise avec son contenu.
+[La chaîne YouTube Polylog](https://www.youtube.com/@PolylogCS) est très bien ! Son niveau moyen est pour l'instant au-dessus de ce que l'on connaît ou que l'on sait faire, mais on abordera petit à petit toutes les notions qu'elle aborde et à l'issue du cours vous serez à l'aise avec son contenu.
 
 {% endinfo %}
 
@@ -187,7 +186,7 @@ La première boucle 2-5 (pour i=0) fait comme le tri par sélection : elle place
 
 À partir de la seconde boucle, on peut montrer que chaque boucle va trier les i+1 premiers éléments du tableau par ordre décroissant. Il se comporte comme le tri par insertion, adaptons son invariant de boucle à cet algorithme.
 
-Par récurrence, on suppose vrai à la fin de l'itération $i$. Au début de l'itération $i+1$, les éléments de 0 à i sont triés par ordre décroissant avec la plus petite valeur du tableau à la position $i$, lorsque j va progresser, il va commencer par placer $T[i+1]$ dans sa position dans le tableau (le plus petit indice i' tel que $T[i'] < T[i+1]$), puis placer l'indice échangé à sa nouvelle place et ainsi de suite jusqu'à placer la plus petite valeur du tableau en position $i+1$.
+Par récurrence, on suppose la propriété vraie à la fin de l'itération $i$. Au début de l'itération $i+1$, les éléments de 0 à i sont triés par ordre décroissant avec la plus petite valeur du tableau à la position $i$, lorsque j va progresser, il va commencer par placer $T[i+1]$ dans sa position dans le tableau (le plus petit indice i' tel que $T[i'] < T[i+1]$), puis placer l'indice échangé à sa nouvelle place et ainsi de suite jusqu'à placer la plus petite valeur du tableau en position $i+1$.
 
 {% enddetails %}
 
@@ -209,7 +208,6 @@ def tri_permutation(T):
                 T[i], T[j] = T[j], T[i]
 ```
 {% endcode %}
-
 
 {% exercice %}
 Pourquoi ?
@@ -338,7 +336,7 @@ Originellement posé pour des couleurs ordonnées selon le drapeau hollandais, o
 
 <span id="tri-clé"></span>
 
-Cela peut sembler réducteur de considérer des tableaux avec un nombre fixé de différences mais c'est souvent le cas lorsqu'on associe des clés à chaque valeur et que l'on trie par rapport à celles-ci. Par exemple une liste d'adresses triées par le numéro de la rue ou plus généralement les éléments d'une base de données selon le résultat d'une requête.
+Cela peut sembler réducteur de considérer des tableaux avec un nombre fixé de valeurs différentes mais c'est souvent le cas lorsqu'on associe des clés à chaque valeur et que l'on trie par rapport à celles-ci. Par exemple une liste d'adresses triées par le numéro de la rue ou plus généralement les éléments d'une base de données selon le résultat d'une requête.
 
 En python, on peut utiliser l'attribut `key`{.language-} de la [méthode `sort`{.language-}](https://docs.python.org/fr/3/library/stdtypes.html#list.sort) :
 
@@ -361,13 +359,13 @@ Nous allons chercher plusieurs algorithmes permettant de trier optimalement (en 
 #### Nombre minimum de lectures
 
 {% exercice %}
-Montrez que tout algorithme devant trier un tableau $T$ de valeurs 0 et 1 devra faire au moins $T.\texttt{longueur}-1$ lectures.
+Montrez que tout algorithme devant trier un tableau $T$ de valeurs 0 et 1 devra faire au moins $T.\texttt{\small longueur}-1$ lectures.
 {% endexercice %}
 {% details "corrigé" %}
 
 Comme l'algorithme peut procéder à des échanges, on va noter $T$ le tableau tel qu'il est au début de l'algorithme et $T'$ son état à la fin, après échanges.
 
-Si l'algorithme fait au plus $T.\texttt{longueur}-2$ lectures pour le tableau $T$, il lit au plus $T.\texttt{longueur}-2$ éléments distincts : il existe donc $i \neq j$ tels que les éléments initialement en $T[i]$ et en $T[j]$ ne sont jamais lus, quelles que soient les cases où ils se trouvent au cours des différents échanges que fait l'algorithme. On peut alors considérer sans perte de généralité qu'à la fin de l'algorithme le contenu de $T[i]$ se trouve en $T[i^\star]$ et le contenu de $T[j]$ se trouve en $T[j^\star]$ avec $i^\star < j^\star$. 
+Si l'algorithme fait au plus $T.\texttt{\small longueur}-2$ lectures pour le tableau $T$, il lit au plus $T.\texttt{\small longueur}-2$ éléments distincts : il existe donc $i \neq j$ tels que les éléments initialement en $T[i]$ et en $T[j]$ ne sont jamais lus, quelles que soient les cases où ils se trouvent au cours des différents échanges que fait l'algorithme. On peut alors considérer sans perte de généralité qu'à la fin de l'algorithme le contenu de $T[i]$ se trouve en $T[i^\star]$ et le contenu de $T[j]$ se trouve en $T[j^\star]$ avec $i^\star < j^\star$.
 
 Tout tableau $U$ tel que $U[k] = T[k]$ pour tout $k \neq i, j$ se comportera de la même manière que $T$ puisque chaque lecture donne la même valeur pour $U$ et pour $T$ (l'algorithme ne lit jamais les éléments initialement en $i$ et $j$). Il effectue donc les mêmes échanges, en particulier pour les valeurs initialement en $i$ et en $j$ : $U'[i^\star] = U[i]$ et $U'[j^\star] = U[j]$ quelles que soient les valeurs de $U[i]$ et de $U[j]$. C'est impossible car si $U[i] = 1$ et $U[j] = 0$ le tableau $U'$ ne sera pas trié à la fin.
 
@@ -383,14 +381,13 @@ Si un algorithme possède une boucle respectant l'invariant (2), que doivent val
 {% endexercice %}
 {% details "corrigé" %}
 
-Il suffit qu'à la fin de la boucle on ait `i₀ + 1 ≥ i₁`{.language-}. Comme l'invariant impose `i₀ < i₁`{.language-}, cela revient à avoir `i₀ + 1 = i₁`{.language-}. En effet à ce moment là :
+Il suffit qu'à la fin de la boucle on ait `i₀ + 1 ≥ i₁`{.language-}. Comme l'invariant impose `i₀ < i₁`{.language-}, cela revient à avoir `i₀ + 1 = i₁`{.language-}. En effet à ce moment-là :
 
 - `T[:i₀]`{.language-} ne contient que des 0
 - `T[i₁:]`{.language-} ne contient que des 1
 - quelle que soit la valeur de `T[i₀]`{.language-} le tableau sera trié.
 
 {% enddetails %}
-
 
 <div id="algorithme-invariant-2"></div>
 
@@ -427,7 +424,6 @@ Comme lors de l'arrêt on a `i₀ + 1 = i₁`{.language-}, le tableau sera bien 
 L'algorithme précédent lit les éléments situés entre deux intervalles, celui contenant des 0, au début du tableau, et celui contenant des 1, à la fin. On peut aussi tout de suite coller l'intervalle contenant les 1 à celui contenant les 0 et lire les éléments situés après :
 
 > **INVARIANT (3) :** au **DÉBUT** de chaque itération `i₀ ≤ i₁`{.language-}, `T[:i₀]`{.language-} ne contient que des 0 et `T[i₀:i₁]`{.language-} ne contient que des 1.
-
 
 <div id="partitionnement-lomuto"></div>
 
@@ -474,7 +470,6 @@ L'algorithme effectue `T.longueur - 1`{.language-} lectures : il est optimal en 
 
 #### Nombre minimum d'échanges
 
-
 On note $m_0$ le nombre de 0 du tableau $T$.
 
 {% exercice %}
@@ -512,7 +507,7 @@ On compte d'abord le nombre $m_0$ de 0 du tableau : il faut lire chaque case du 
 
 On parcourt ensuite $T[:m_0]$ de gauche à droite. Chaque 1 rencontré est échangé avec le 0 de $T[m_0:]$ le plus à droite : l'indice $j$ part de la fin du tableau et saute les 1, qui sont déjà bien placés. Comme $T[:m_0]$ contient autant de 1 que $T[m_0:]$ contient de 0, on trouve toujours un 0 avec $j \geq m_0$. On fait donc exactement autant d'échanges qu'il y a de 1 dans $T[:m_0]$, c'est minimal.
 
-Cette deuxième phase relit $m_0$ cases dans $T[:m_0]$, plus au plus $T.\texttt{longueur} - m_0$ cases dans $T[m_0:]$. Au total, l'algorithme fait au pire $2 \cdot T.\texttt{longueur}$ lectures.
+Cette deuxième phase relit $m_0$ cases dans $T[:m_0]$, plus au plus $T.\texttt{\small longueur} - m_0$ cases dans $T[m_0:]$. Au total, l'algorithme fait au pire $2 \cdot T.\texttt{\small longueur}$ lectures.
 
 {% enddetails %}
 
@@ -608,7 +603,6 @@ Corsons un peu le problème et autorisons-nous une valeur de plus : on considèr
 
 Commençons par montrer qu'il faut maintenant forcément lire tout le tableau. Il n'y a donc plus qu'un seul optimum à chercher, celui du nombre d'échanges.
 
-
 <div id="lectures-trois-couleurs"></div>
 
 {% exercice %}
@@ -689,8 +683,8 @@ Chaque itération fait au plus un échange. Pour montrer que l'algorithme fait a
 
 Cependant cet algorithme hérite des échanges inutiles des deux algorithmes qu'il généralise :
 
-- comme [l'algorithme respectant l'invariant (2)](#algorithme-invariant-2), il envoie les 2 à la fin du tableau sans savoir ce qui s'y trouve : pour un tableau ne contenant que des 2, il fait $T.\texttt{longueur} - 1$ échanges (inutiles),
-- comme [l'algorithme respectant l'invariant (3)](#partitionnement-lomuto), il déplace l'intervalle des 1 à chaque 0 lu : pour le tableau `[1, 0, 0, …, 0]`{.language-}, qui ne nécessite qu'un seul échange (le 1 avec le dernier 0), chaque 0 lu est échangé avec le 1, qui avance d'une case à chaque fois, et il fait aussi $T.\texttt{longueur} - 1$ échanges.
+- comme [l'algorithme respectant l'invariant (2)](#algorithme-invariant-2), il envoie les 2 à la fin du tableau sans savoir ce qui s'y trouve : pour un tableau ne contenant que des 2, il fait $T.\texttt{\small longueur} - 1$ échanges (inutiles),
+- comme [l'algorithme respectant l'invariant (3)](#partitionnement-lomuto), il déplace l'intervalle des 1 à chaque 0 lu : pour le tableau `[1, 0, 0, …, 0]`{.language-}, qui ne nécessite qu'un seul échange (le 1 avec le dernier 0), chaque 0 lu est échangé avec le 1, qui avance d'une case à chaque fois, et il fait aussi $T.\texttt{\small longueur} - 1$ échanges.
 
 #### Nombre minimum d'échanges
 
@@ -727,7 +721,6 @@ $$
 r \coloneqq |c_{01} - c_{10}|
 $$
 </div>
-
 
 {% exercice %}
 
@@ -770,10 +763,10 @@ Au départ, il y a $\min(c_{01}, c_{10}) + \min(c_{02}, c_{20}) + \min(c_{12}, c
 
 {% enddetails %}
 
-On peut maintenant généraliser l'algorithme naif pour obtenir un algorithme optimal en nombre d'échanges :
+On peut maintenant généraliser l'algorithme naïf pour obtenir un algorithme optimal en nombre d'échanges :
 
 {% exercice %}
-Généralisez [l'algorithme naif à 2 couleurs](#algorithme-01-opti-naif) pour obtenir un algorithme optimal en nombre d'échanges pour 3 couleurs.
+Généralisez [l'algorithme naïf à 2 couleurs](#algorithme-01-opti-naif) pour obtenir un algorithme optimal en nombre d'échanges pour 3 couleurs.
 {% endexercice %}
 {% details "corrigé" %}
 
@@ -832,7 +825,7 @@ La première phase fait $\min(c_{01}, c_{10}) + \min(c_{02}, c_{20}) + \min(c_{1
 
 {% enddetails %}
 
-Cet algorithme est optimal en nombre d'échanges, mais il le paye cher en lectures : il faut vérifier que chaque échange est pertinent avant de le faire, ce qui l'amène à relire plusieurs fois les zones. On voit facilement qu'il fait au plus $5 \cdot T.\texttt{longueur}$ lectures : $T.\texttt{longueur}$ pour le comptage, puis chaque phase parcourt chaque zone au plus deux fois. L'algorithme de Dijkstra fait lui exactement $T.\texttt{longueur}$ lectures et au plus $T.\texttt{longueur} - 1$ échanges : en économisant au mieux $T.\texttt{longueur} - 1$ échanges, on a payé jusqu'à $4 \cdot T.\texttt{longueur}$ lectures supplémentaires. Comme un échange coûte en pratique de l'ordre de deux lectures et deux écritures, le gain est au mieux nul et on préférera l'algorithme de Dijkstra, plus simple.
+Cet algorithme est optimal en nombre d'échanges, mais il le paye cher en lectures : il faut vérifier que chaque échange est pertinent avant de le faire, ce qui l'amène à relire plusieurs fois les zones. On voit facilement qu'il fait au plus $5 \cdot T.\texttt{\small longueur}$ lectures : $T.\texttt{\small longueur}$ pour le comptage, puis chaque phase parcourt chaque zone au plus deux fois. L'algorithme de Dijkstra fait lui exactement $T.\texttt{\small longueur}$ lectures et au plus $T.\texttt{\small longueur} - 1$ échanges : en économisant au mieux $T.\texttt{\small longueur} - 1$ échanges, on a payé jusqu'à $4 \cdot T.\texttt{\small longueur}$ lectures supplémentaires. Comme un échange coûte en pratique de l'ordre de deux lectures et deux écritures, le gain est au mieux nul et on préférera l'algorithme de Dijkstra, plus simple.
 
 La situation est différente de celle à deux couleurs, où le partitionnement de Hoare n'ajoutait qu'une seule lecture pour devenir optimal en échanges. Retenez cette leçon, elle est fondamentale :
 
@@ -951,7 +944,6 @@ Lors d'une itération on lit `v = T[i₁]`{.language-} :
 
 - si $v < h$, il faut décaler d'une case vers la droite les zones de gauche des valeurs $w$ allant de $h - 1$ à $v + 1$ : pour chacune, on échange son premier élément avec la case juste après sa fin, où se trouve `v`{.language-}. Ceci fait au plus $h - 1$ échanges.
 - si $v \geq h$, on l'échange avec le dernier élément non lu `T[début[h] - 1]`{.language-}, qui sera lu à une itération suivante, puis on décale d'une case vers la gauche les zones de droite des valeurs $w$ allant de $h$ à $v - 1$ : pour chacune, on échange son dernier élément avec la case juste avant son début, où se trouve `v`{.language-}. Ceci fait au plus $1 + (k - 1 - h) = k - h$ échanges.
-
 
 À chaque itération `début[h] - i₁`{.language-} diminue de 1 : la boucle fait exactement `T.longueur`{.language-} itérations, chacune avec une lecture. À la fin `i₁ = début[h]`{.language-}, il n'y a plus d'élément non lu et le tableau est trié.
 

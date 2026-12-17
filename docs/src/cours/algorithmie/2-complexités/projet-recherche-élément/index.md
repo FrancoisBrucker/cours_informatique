@@ -103,7 +103,7 @@ algorithme trouve(T: []int) → int:  # T.longueur > 1
             rendre i
 ```
 
-Sa complexité dans le cas le pire a lieu pour les tableaux dont le premier et seul col se trouve à l'avant-dernier indice (comme pour la liste $[5, 4, 3, 2, 1, 2]$ par exemple), forçant l'algorithme à :
+Sa complexité dans le cas le pire a lieu pour les tableaux dont le premier et seul col se trouve à l'avant-dernier indice (comme pour le tableau $[5, 4, 3, 2, 1, 2]$ par exemple), forçant l'algorithme à :
 
 - faire échouer le 1er test de la ligne 2 en $\mathcal{O}(1)$ opérations
 - faire échouer le 2e test de la ligne 5 en $\mathcal{O}(1)$ opérations
@@ -507,7 +507,7 @@ Puis on effectue une récursion sur :
 
 <span id="k-select-somme-longueurs"></span>
 
-Cette équation montre que le nombre d'opérations effectués pour un tableau $T$ donné sera proportionnelle à la somme des longueurs des différents tableaux appelés récursivement. Ceci va nous permettre de calculer les complexités minimale et maximale de l'algorithme en estimant ces différentes longueurs :
+Cette équation montre que le nombre d'opérations effectuées pour un tableau $T$ donné sera proportionnel à la somme des longueurs des différents tableaux appelés récursivement. Ceci va nous permettre de calculer les complexités minimale et maximale de l'algorithme en estimant ces différentes longueurs :
 
 {% exercice %}
 Montrez que la complexité minimale de l'algorithme `k_select(T: []int, k: int) → int`{.language-} pour des tableaux de longueur $n$ est en $\Theta(n)$ et donnez un exemple pour lequel elle est réalisée pour un $k$ donné.

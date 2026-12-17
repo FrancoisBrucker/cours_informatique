@@ -56,7 +56,7 @@ On va utiliser les méthodes d'écriture de code déjà vues. Pour une piqûre d
   - vérifiez que les cas simples avec nombre et/ou exposant à 1 fonctionnent
   - vérifiez qu'un cas général est correct (comme $2^3$ par exemple)
 
-Vérifier que vos tests se lancent bien dans le terminal.
+Vérifiez que vos tests se lancent bien dans le terminal.
 
 {% endfaire %}
 
@@ -89,7 +89,7 @@ En utilisant le débogueur, vérifiez l'invariant de boucle (vous pourrez utilis
 - dans le fichier `exponentiation.py`{.fichier} : implémentez [l'algorithme rapide](../étude-algorithmique/#algorithme-puissance-indienne) dans une fonction nommée `puissance_rapide`{.language-}
 - dans le fichier `test_exponentiation.py`{.fichier} : implémentez les tests de l'algorithme rapide en faisant les mêmes tests que pour l'algorithme naïf.
 
-Vérifier que vos tests se lancent bien dans le terminal.
+Vérifiez que vos tests se lancent bien dans le terminal.
 
 {% endfaire %}
 
@@ -107,7 +107,7 @@ En utilisant le débogueur, vérifiez que l'invariant de boucle est vérifié (v
 
 {% faire %}
 
-Créer un programme principal (dans le fichier `main.py`{.fichier}) qui demande à l'utilisateur un exposant $n$. Ce programme donne ensuite le résultat et le temps mis (utilisez le chronomètre [`time.perf_counter_ns`{.language-}](https://docs.python.org/fr/3.15/library/time.html#time.perf_counter_ns) pour mesurer le temps avant et après exécution du code) pour exécuter $3^n$ avec l'algorithme naïf et avec l'algorithme rapide.
+Créez un programme principal (dans le fichier `main.py`{.fichier}) qui demande à l'utilisateur un exposant $n$. Ce programme donne ensuite le résultat et le temps mis (utilisez le chronomètre [`time.perf_counter_ns`{.language-}](https://docs.python.org/fr/3.15/library/time.html#time.perf_counter_ns) pour mesurer le temps avant et après exécution du code) pour exécuter $3^n$ avec l'algorithme naïf et avec l'algorithme rapide.
 
 {% endfaire %}
 
@@ -132,7 +132,7 @@ Commençons par ajouter nos méthodes de mesures :
 
 {% faire %}
 
-Dans le fichier `main_temps.py`{.fichier} déterminez l'exposant max pour  calculer $3^n$ en 0.1 secondes.
+Dans le fichier `main_temps.py`{.fichier} déterminez l'exposant max pour calculer $3^n$ en 0.1 seconde.
 
 {% endfaire %}
 {% info %}
@@ -155,20 +155,19 @@ Dans le fichier `exponentiation.py`{.fichier}, commentez la ligne effectuant la 
 Comme les multiplications de nombres gigantesques seront aussi effectuées par l'exponentiation rapide et que l'on veut que notre algorithme calcule bien ce qu'il doit faire :
 
 {% faire %}
- Décommentez la ligne effectuant la multiplication et assurez-vous que les tests passent.
+Décommentez la ligne effectuant la multiplication et assurez-vous que les tests passent.
 {% endfaire %}
 
 On peut maintenant voir le temps mis pour l'exponentiation rapide :
 
 {% faire %}
-En gardant le `N_max`{.language-} déterminé en utilisant l'algorithme naïf, procédez comme dans le cours pour afficher la courbe de complexité de l'exponentiation indienne  (faites 10 mesures).
+En gardant le `N_max`{.language-} déterminé en utilisant l'algorithme naïf, procédez comme dans le cours pour afficher la courbe de complexité de l'exponentiation indienne (faites 10 mesures).
 {% endfaire %}
 
-Maintenant que l'on a les deux graphiques séparés, on peut rassembler les deux graphiques :
-
+Maintenant que l'on a les deux graphiques séparés, on peut les rassembler :
 
 {% faire %}
-Mettez les mesures pour l'algorithme naïf et rapide sur le même graphique 
+Mettez les mesures pour l'algorithme naïf et rapide sur le même graphique.
 {% endfaire %}
 
 Le temps mis par l'exponentiation rapide est très inférieur à celui effectué par l'algorithme d'exponentiation naïf, on ne le voit pratiquement pas (la courbe semble toute plate).

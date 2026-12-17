@@ -73,5 +73,5 @@ Plusieurs opérateurs ressemblant à l'égalité sont utilisés en pseudo-code, 
 
 Les autres opérateurs possibles en algorithmie sont :
 
-- `x := y`{.language-} : on définit `x`{.language-} comme étant `y`{.language-}. Par exemple $f(x) \coloneqq max(x, 10)$
+- `x := y`{.language-} : on définit `x`{.language-} comme étant `y`{.language-}. Par exemple $f(x) \coloneqq \max(x, 10)$
 - `x = y`{.language-} : avec les définitions et les propriétés de `x`{.language-} et `y`{.language-} les valeurs des deux variables sont toujours égales. C'est une conséquence comme $\cos(\pi) = -1$.

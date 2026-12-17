@@ -15,7 +15,7 @@ Le but d'un pseudo-code est d'être lu et compris par un humain. Il se doit d'ê
 - de contrôler le flux d'instructions (tests et boucles).
 
 {% attention %}
-Vous trouverez autant de types de pseudo-code différents que d'informaticiens. Je vous donne ici _"mon"_ pseudo-code. Son but est d'être assez explicite pour décrire sans ambiguïté les algorithmes de ce cours. Ne soyez donc pas étonnés si en lisant d'autres pseudo-codes ils ne suivent pas mes notations : ayez l'esprit ouvert.
+Vous trouverez autant de types de pseudo-code différents que d'informaticiens. Je vous donne ici _"mon"_ pseudo-code. Son but est d'être assez explicite pour décrire sans ambiguïté les algorithmes de ce cours. Ne soyez donc pas étonnés si d'autres pseudo-codes ne suivent pas mes notations : ayez l'esprit ouvert.
 {% endattention %}
 
 Nous allons montrer ici une version de pseudo-code sans accès direct à la mémoire (_ie._ sans pointeur). Ce modèle est tout à fait fonctionnel et est utilisé dans les langages de programmation comme python ou javascript par exemple. Nous ajouterons l'accès direct à la mémoire (bien) plus tard dans ce cours. Ce modèle est plus simple à comprendre et à implémenter que le modèle avec pointeur et ne change rien algorithmiquement. Il va cependant nécessiter des opérations élémentaires supplémentaires (on appelle ceci des _overheads_) pour trouver la valeur de la variable en mémoire par rapport à l'utilisation directe de pointeurs.
@@ -44,7 +44,7 @@ Les objets que nous aurons directement à notre disposition sans avoir besoin de
 
 Un **_objet basique_** peut être d'un des cinq **_types_** suivants :
 
-- le type `bool`{.language-} (booléen) qui contient deux objets : `vrai`{.language-} et `faux`{.language-}
+- le type `bool`{.language-} (booléen) qui contient deux objets : `Vrai`{.language-} et `Faux`{.language-}
 - le type `bit`{.language-} qui contient les 2 entiers : `0`{.language-} et `1`{.language-}
 - le type `int`{.language-} (entier) qui contient tous les entiers relatifs
 - le type `float`{.language-} (réel) qui contient un ensemble dénombrable d'approximations de réels (un nombre fini de décimales)
@@ -83,7 +83,7 @@ D'autres n'ont pas de limite fixée :
 - les chaînes de caractères
 
 
-Les objets que l'on manipule doivent pouvoir être conservés pour que l'on puisse les réutiliser tout au long du programme. Cet espace de stockage, que l'on nomme **_une mémoire_**, est identifié, d'un point de vue algorithmique, à une gigantesque suite de cases adjacentes à laquelle l'algorithme peut accéder en 1 instruction et pouvant contenir **_un objet basique_**. En algorithmie, on ne se préoccupe pas vraiment de ce qu'est la mémoire : cela peut être celle de l'informaticien lecteur ou sur un ordinateur : peu importe.
+Les objets que l'on manipule doivent pouvoir être conservés pour que l'on puisse les réutiliser tout au long du programme. Cet espace de stockage, que l'on nomme **_une mémoire_**, est identifié, d'un point de vue algorithmique, à une gigantesque suite de cases adjacentes à laquelle l'algorithme peut accéder en 1 instruction et pouvant contenir **_un objet basique_**. En algorithmie, on ne se préoccupe pas vraiment de ce qu'est la mémoire : cela peut être celle de l'informaticien lecteur ou celle d'un ordinateur : peu importe.
 
 {% retenir %}
 On considérera toujours que l'on possède assez de mémoire pour pouvoir exécuter nos programmes.
@@ -278,7 +278,7 @@ a ← 4
 a ← 2
 ```
 
-Après la troisième ligne, le code précédent associe la variable `a`{.language-} à un entier valant 4 et à un entier valant 2 après la cinquième ligne. Il est important de noter que :
+Après l'instruction `a ← 4`{.language-pseudocode}, le code précédent associe la variable `a`{.language-} à un entier valant 4, puis à un entier valant 2 après l'instruction `a ← 2`{.language-pseudocode}. Il est important de noter que :
 
 {% retenir %}
 Une variable n'est **pas** un objet, c'est un lien vers un objet qui pourra changer au cours du temps.
@@ -357,7 +357,7 @@ La longueur d'un tableau est déterminée à sa création et ne peut être modif
 
 Si le tableau est nommé $T$ :
 
-- $T.\texttt{longueur}$ sera égal à sa taille.
+- $T.\texttt{\small longueur}$ sera égal à sa taille.
 - $T[i]$ est sa variable d'indice $i$ si $0 \leq i < n$
 - $T[-i]$ vaut $T[n-i]$ si $0 < i \leq n$
 
@@ -390,7 +390,7 @@ Une fois le tableau créé, chaque case du tableau vaut `∅`{.language-}. Comme
 Un tableau est un mix entre variables et objets : c'est un objet contenant des variables de même type. 
 
 {% attention %}
-Lors de la définition d'un tableau on crée à la fois la variable contenant le tableau et le tableau lui-même qui est une suite de $n$ variables valant initialement `∅`{.language-}.
+Lors de la création d'un tableau on crée à la fois un objet (le tableau lui-même) et les $n$ variables qu'il contient, qui valent initialement `∅`{.language-}.
 
 {% endattention %}
 
@@ -488,14 +488,13 @@ Les blocs vont être utiles dans les très nombreuses situations où l'on veut, 
 
 ### <span id="tests"></span> Exécution conditionnelle d’instructions
 
-On veut pouvoir exécuter des instructions si une condition logique est VRAIE :
+On veut pouvoir exécuter des instructions si une condition logique est vraie :
 
 {% definition %}
 
 ```pseudocode
 si <condition logique>:
     instruction 1
-
     ...
     instruction n
 ```
@@ -609,7 +608,7 @@ pour chaque <variable> de <objet pouvant être énuméré>:
     instruction n
 ```
 
-On exécutera alors le bloc autant de fois qu'il y a d'éléments dans l'`<objet pouvant être énuméré>`{.language-} et à chaque itération du bloc, la variable (de type de celui des objets stockés dans le tableau) vaudra un autre élément de l'objet. 
+On exécutera alors le bloc autant de fois qu'il y a d'éléments dans l'`<objet pouvant être énuméré>`{.language-} et à chaque itération du bloc, la variable (du type des objets stockés dans l'objet énuméré) vaudra un autre élément de l'objet. 
 
 Par exemple : 
 
@@ -757,7 +756,7 @@ ref x int
 x ← donne int
 
 pour chaque d de [1 .. x]:
-    si (x mod d != 0):
+    si (x mod d ≠ 0):
         continue
 
     affiche d " divise " x
@@ -811,7 +810,7 @@ for x in range(1, 4):
         if x * y > 2:
             break
 
-        print("x =", x, "; y =", y)
+        print("x = " + str(x) + "; y = " + str(y))
 
 ```
 

@@ -29,7 +29,7 @@ base10(123) = [3, 2, 1]
 
 {% faire %}
 
-Écrivez (et prouvez) un algorithme de signature `étendre([]int, int) → []int`{.language-} qui ajoute n 0 à la fin du tableau. Par exemple :
+Écrivez (et prouvez) un algorithme de signature `étendre([]int, int) → []int`{.language-} qui ajoute $n$ zéros à la fin du tableau ($n$ étant le second paramètre). Par exemple :
 
 ```pseudocode
 étendre([3, 2, 1], 4) = [3, 2, 1, 0, 0, 0, 0]
@@ -85,7 +85,7 @@ entier([3, 2, 1]) = 123
 
 {% faire %}
 
-Si `s`{.language-} est une chaîne de caractères uniquement formée de parenthèses ouvrantes et fermantes, écrivez un algorithme de signature `couple(s: str, i: int) → int`{.language-} qui rend l'index de la parenthèse associée à celle d'indice `i`{.language-} ou -1 si elle n'existe pas (et `s`{.language-} n'est pas un bon parenthésage). Par exemple :
+Si `s`{.language-} est une chaîne de caractères uniquement formée de parenthèses ouvrantes et fermantes, écrivez un algorithme de signature `couple(s: str, i: int) → int`{.language-} qui rend l'indice de la parenthèse associée à celle d'indice `i`{.language-} ou -1 si elle n'existe pas (et `s`{.language-} n'est pas un bon parenthésage). Par exemple :
 
 - `couple("(())()", 0) = 3`{.language-}
 - `couple("(())()(", 5) = 4`{.language-}
@@ -126,7 +126,7 @@ Vous pourrez créer un algorithme récursif qui utilise le fait que si les chaî
 
 - **paramètres d'entrée** :
 
-  1. une liste de $n+1$ réels $[a_0, \dots, a_n]$ $n \geq 0$
+  1. un tableau de $n+1$ réels $[a_0, \dots, a_n]$ $n \geq 0$
   2. un réel $x$
 
 - **sortie** :
@@ -143,8 +143,8 @@ On pourra supposer que la fonction puissance $x^n$ existe pour tout réel $x$ et
 
 - **paramètres d'entrée** :
 
-  1. une liste de réels $[a_0, \dots, a_n]$
-  2. une liste de réels $[b_0, \dots, b_m]$
+  1. un tableau de réels $[a_0, \dots, a_n]$
+  2. un tableau de réels $[b_0, \dots, b_m]$
 
 - **sortie** :
   - $[a_0 + b_0, \dots, a_n+b_n]$ si $n = m$
@@ -159,8 +159,8 @@ On pourra supposer que la fonction puissance $x^n$ existe pour tout réel $x$ et
 Écrivez une fonction `produit`{.language-} telle que :
 
 - **paramètres d'entrée** :
-  1. une liste de réels $[a_0, \dots, a_n]$
-  2. une liste de réels $[b_0, \dots, b_m]$
+  1. un tableau de réels $[a_0, \dots, a_n]$
+  2. un tableau de réels $[b_0, \dots, b_m]$
 - **sortie** :
-  - une liste $[c_0, \dots, c_{m+n}]$ telle que $c_k = \sum_{i+j=k}a_ib_j$ pour tout $0\leq k \leq m+n$
+  - un tableau $[c_0, \dots, c_{m+n}]$ telle que $c_k = \sum_{i+j=k}a_ib_j$ pour tout $0\leq k \leq m+n$
 {% endfaire %}

@@ -1,5 +1,5 @@
 ---
-layout: layout/post.njk 
+layout: layout/post.njk
 title: "Algorithme du tri rapide"
 
 eleventyComputed:
@@ -8,8 +8,6 @@ eleventyComputed:
     title: "{{ title | safe }}"
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
-
-
 
 Le tri rapide est un algorithme qui a été très utilisé par le passé. On le montre encore maintenant car c'est un exemple [d'algorithme diviser pour régner](../algorithme-fusion/) et, surtout, le calcul de ses complexités est très intéressant.
 
@@ -28,7 +26,7 @@ Les preuves formelles de complexités sont ardues. On ne vous demande pas de les
 **En revanche** vous devez intégrer les preuves intuitives car les arguments exposés sont courants et vous permettront de sentir la complexité de nombreux algorithmes.
 {% endnote %}
 
-## pseudo-code
+## Pseudo-code
 
 En pseudo-code cela pourrait donner :
 
@@ -62,7 +60,7 @@ def rapide(T):
     return T1_trié + [T[0]] + T2_trié
 ```
 
-Les _list comprehension_ sont un moyen clair et efficace de générer des listes. Utilisez-les !
+Les _list comprehensions_ sont un moyen clair et efficace de générer des listes. Utilisez-les !
 
 {% endcode %}
 
@@ -70,7 +68,7 @@ Les _list comprehension_ sont un moyen clair et efficace de générer des listes
 
 L'algorithme `rapide`{.language-} est une implémentation de la méthode diviser pour régner : on trie deux tableaux, le premier contenant les éléments plus petits ou égaux à `T[0]`{.language-}, l'autre les éléments strictement plus grands, puis on les concatène. Son fonctionnement est donc assuré **si** les récursions s'arrêtent.
 
-C'est effectivement le cas ici puisque les tableaux `T₁`{.language-} et `T₂`{.language-} sont strictement plus petits que  `T`{.language-} et qu'il y a une condition d'arrêt sur la taille du tableau.
+C'est effectivement le cas ici puisque les tableaux `T₁`{.language-} et `T₂`{.language-} sont strictement plus petits que `T`{.language-} et qu'il y a une condition d'arrêt sur la taille du tableau.
 
 ## <span id="complexités-rapide"></span> Complexités
 
@@ -138,7 +136,6 @@ C_{\max}(0) = C_{\max}(1) = d
 $$
 </div>
 
-
 Montrons par récurrence que $C_{\max}$ est croissante sur $[0 .. n]$ pour tout $n \geq 1$. C'est vrai pour $n = 1$ et $n = 2$ ($C_{\max}(2) = 2c + 2d \geq d$), et on suppose la propriété vraie pour $n \geq 2$. Pour tout $0 \leq i < n$, l'hypothèse de récurrence nous permet d'écrire :
 
 <div>
@@ -147,7 +144,7 @@ C_{\max}(i) + C_{\max}(n-1-i) \leq C_{\max}(i) + C_{\max}(n-i)
 $$
 </div>
 
-Et donc : 
+Et donc :
 
 <div>
 $$
@@ -160,7 +157,6 @@ C_{\max}(n+1) &=& c\cdot (n + 1) + \max_{0 \leq i < n+1}(C_{\max}(i) + C_{\max}(
 \end{array}
 $$
 </div>
-
 
 La preuve pour $C_{\min}$ est identique, en associant cette fois à chaque découpage de $n+1$ un découpage de $n$ moins coûteux, obtenu en retirant un élément d'un des deux côtés.
 
@@ -254,7 +250,7 @@ $$
 {% enddetails %}
 
 {% retenir %}
-De façon générale, les courbes de complexités sont **croissantes et sans point d'inflexion** (d'où viendraient-ils de toute façon ?). 
+De façon générale, les courbes de complexités sont **croissantes et sans point d'inflexion** (d'où viendraient-ils de toute façon ?).
 
 Les complexités plus grandes que $\Theta(n)$ sont donc (quasiment) toutes convexes.
 {% endretenir %}
@@ -446,7 +442,6 @@ $$
 
 ouf.
 
-
 {% enddetails %}
 
 ## Optimisation
@@ -478,7 +473,6 @@ C'est exactement comme le paramètre `key`{.language-} de la méthode `sort`{.la
 - le [schéma de partitionnement de Hoare](../../tris-simples/projet/#partitionnement-hoare), optimal en nombre d'échanges, au prix d'une lecture de plus.
 
 Comme un échange coûte plus cher qu'une lecture, on utilise le partitionnement de Hoare, proposé par Tony Hoare en 1961 avec le tri rapide lui-même. L'algorithme `partition(T: []int, début: int, fin: int) → int`{.language-} reprend l'algorithme `tri_01_hoare`{.language-} en remplaçant les tests `T[i₀] == 0`{.language-} et `T[i₁ - 1] == 1`{.language-} par des comparaisons au pivot, et en ne travaillant que sur la partie `T[début:fin]`{.language-} du tableau. À la fin de ce tri, `T[début + 1:i₀]`{.language-} ne contient que des valeurs plus petites ou égales au pivot et `T[i₀:fin]`{.language-} que des valeurs strictement plus grandes. On échange alors le pivot avec le dernier élément de la première partie : le pivot est à sa place définitive, en `i₀ - 1`{.language-}, et l'algorithme rend sa position.
-
 
 Le tri rapide in place trie `T[début:fin]`{.language-} en partitionnant puis en triant récursivement les deux parties de chaque côté du pivot. Il n'y a plus rien à combiner puisque les deux parties sont déjà à leur place :
 
@@ -542,6 +536,6 @@ Le tri rapide a :
 
 C'est donc _rigolo_ :
 
-{% note "**Fun fact**"  %}
+{% note "**Fun fact**" %}
 Commencer par mélanger un tableau avant de le trier avec `rapide`{.language-} garantit, **quel que soit** le tableau en entrée, une complexité en $\Theta(n\ln(n))$ en moyenne sur les mélanges possibles, alors que le trier directement peut coûter $\Theta(n^2)$, par exemple s'il est déjà trié.
 {% endnote %}

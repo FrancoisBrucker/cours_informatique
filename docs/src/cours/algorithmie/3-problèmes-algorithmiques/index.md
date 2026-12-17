@@ -35,8 +35,3 @@ On va illustrer la recherche de la complexité d'un problème via deux exemples 
 {% aller %}
 [Problème du tri](./tris)
 {% endaller %}
-
-## On s'entraîne
-
-> TBD somme croissantes
-> TBD permutations ET MPCI 2025

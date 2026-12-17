@@ -105,11 +105,11 @@ L'accès à un indice particulier du tableau est rapide et ne nécessite qu'une 
 - accéder à un indice donné en lecture nécessite 1 instruction
 - accéder à un indice donné pour une affectation nécessite 1 instruction
 
-De là l'instruction :
+De là :
 
 - créer une variable de type tableau nécessite 1 instruction
 - créer un tableau de taille 42 nécessite 42 instructions
-- `afficher F[3]`{.language-} nécessite 2 instructions : une pour retrouver l'objet associé à `F[3]`{.language-} et l'autre pour l'afficher (on accède au quatrième élément du tableau, d'indice valant 3, on n'a pas besoin de créer un entier valant 3)
+- `affiche F[3]`{.language-} nécessite 2 instructions : une pour retrouver l'objet associé à `F[3]`{.language-} et l'autre pour l'afficher (on accède au quatrième élément du tableau, d'indice valant 3, on n'a pas besoin de créer un entier valant 3)
 - `F[3] ← 42`{.language-} nécessite aussi 2 instructions : une pour créer l'entier `42`{.language-} l'autre pour l'affecter au quatrième élément du tableau
 - `F[i] ← 42`{.language-} nécessite en revanche 3 instructions, une pour créer l'entier `42`{.language-}, une pour trouver l'objet associé à `i`{.language-} (ce n'est pas une constante) l'autre pour l'affecter
 - `F[i-1] ← 42`{.language-} nécessite 5 instructions, une pour créer l'entier `42`{.language-}, une pour trouver l'objet associé à `i`{.language-}, une pour créer l'entier 1, une pour l'addition et la dernière pour l'affectation.
@@ -184,7 +184,7 @@ instructions c'est-à-dire $40$ instructions.
 
 ## Complexité d'un algorithme
 
-Le pseudo-code suivant, qui calcule la dixième valeur de la suite de Fibonacci a une complexité $C = 160$ :
+Le pseudo-code suivant, qui calcule la dixième valeur de la suite de Fibonacci a une complexité $C = 177$ :
 
 ```pseudocode/
 ref F []int
@@ -193,7 +193,7 @@ F[0] ← 1
 F[1] ← 1
 
 ref i ← 2
-tant que i ≤ 9 :
+tant que i ≤ 9:
   F[i] ← F[i - 1] + F[i - 2]
   i ← i + 1
 
@@ -208,7 +208,7 @@ Explicitez les différentes instructions élémentaires pour justifier la valeur
 La complexité de chaque ligne :
 
 - ligne 1 : 1 instruction
-- ligne 2 : 10 instructions
+- ligne 2 : 11 instructions (création d'un tableau de longueur 10 puis affectation du tableau à la variable `F`{.language-})
 - ligne 3 : 2 instructions (une création et une affectation)
 - ligne 4 : 2 instructions (une création et une affectation)
 - ligne 5 : 0 instruction
@@ -218,10 +218,11 @@ La complexité de chaque ligne :
   - récupération de la variable `i`{.language-}
   - test logique `≤`{.language-}
   - gestion du `tant que`{.language-}
-- ligne 8 : 9 instructions
+- ligne 8 : 11 instructions
   - 2 créations d'entiers (l'entier 1 et 2)
   - 3 récupérations de la variable `i`{.language-}
   - 2 opérations `-`{.language-}
+  - 2 récupérations des objets associés à `F[i - 1]`{.language-} et `F[i - 2]`{.language-}
   - 1 opération `+`{.language-}
   - 1 affectation
 - ligne 9 : 4 instructions
@@ -238,7 +239,7 @@ Comme la ligne 7 est exécutée 9 fois et les lignes 8 et 9 sont exécutées 8 f
 
 <div>
 $$
-1+10+2+2+0+3 + 9 \cdot 4 + 8\cdot(9 + 4) + 0 + 2 =  160
+1+11+2+2+0+3 + 9 \cdot 4 + 8\cdot(11 + 4) + 0 + 2 = 177
 $$
 </div>
 
@@ -250,27 +251,33 @@ Transformons le pseudo-code précédent en algorithme pour qu'il puisse calculer
 
 
 ```pseudocode/
-algorithme fibonacci(n: int) → int:
+algorithme fibonacci(n: int) → int:  # n ≥ 2
     ref F []int
     F ← [n]int
     F[0] ← 1
     F[1] ← 1
 
     ref i ← 2
-    tant que i < n :
-        F[i] ← F[i - 1] + F[i - 2]    
+    tant que i < n:
+        F[i] ← F[i - 1] + F[i - 2]
         i ← i + 1
 
     rendre F[-1]
 ```
 
-Le nombre de fois où l'on rentre dans la boucle va dépendre de l'entrée $n$ et on a maintenant une complexité de :
+Le nombre de fois où l'on rentre dans la boucle va dépendre de l'entrée $n$. Par rapport au pseudo-code précédent :
+
+- la ligne 3 nécessite $n + 2$ instructions : récupération de l'objet associé à `n`{.language-}, création d'un tableau de longueur $n$ et affectation à la variable `F`{.language-},
+- la ligne 8 nécessite toujours 4 instructions (la récupération de l'objet associé à `n`{.language-} remplace la création de l'entier 9) et est exécutée $n-1$ fois,
+- les lignes 9 et 10 sont exécutées $n-2$ fois.
+
+On a maintenant une complexité de :
 
 <div>
 $$
 \begin{align}
-    C(n) &= 1+n+2+2+0+3 + (n-2 + 1) \cdot 4 +  (n-2)\cdot(9 + 4) + 0 + 2 \\
-         &= 18\cdot n - 20
+    C(n) &= 1+(n+2)+2+2+0+3 + (n-1) \cdot 4 + (n-2)\cdot(11 + 4) + 0 + 2 \\
+         &= 20\cdot n - 22
 \end{align}
 $$
 </div>
@@ -321,7 +328,7 @@ En prenant en compte les connaissances minimales que l'on a sur les entrées d'u
 
 En utilisant la définition ci-dessus, la complexité de l'algorithme `recherche`{.language-} vaut $6N+5$, en utilisant la longueur du tableau passé en entrée comme paramètre : pour tout tableau de longueur $N$ passé en paramètre, la complexité maximale est de $6N+5$ instructions.
 
-Lorsque les données sont de taille fixe, on ne peut pas utiliser la taille prise par les données comme paramètre. C'est le cas de la fonction `fibonacci(n)`{.language-}, puisque pour nous la taille de stockage d'un entier sera toujours de 1. On peut alors souvent utiliser la valeur elle-même des données comme paramètre, ce qui donne : pour des données de valeur $n$ la complexité de l'algorithme est de $18n - 20$.
+Lorsque les données sont de taille fixe, on ne peut pas utiliser la taille prise par les données comme paramètre. C'est le cas de la fonction `fibonacci(n)`{.language-}, puisque pour nous la taille de stockage d'un entier sera toujours de 1. On peut alors souvent utiliser la valeur elle-même des données comme paramètre, ce qui donne : pour des données de valeur $n$ la complexité de l'algorithme est de $20n - 22$.
 
 Il n'y a pas de règle immuable dans le choix des connaissances que l'on s'accorde sur les paramètres, mais ne vous inquiétez pas, cela ressortira immédiatement du calcul. En revanche, comme la nature du paramètre peut changer :
 
@@ -336,13 +343,13 @@ Lorsque l'on donne une complexité en fonction d'un paramètre, il faut :
 
 ### <span id="valeur-ou-taille"></span>Valeur ou taille d'un entier
 
-On a pris le parti en algorithmie de considérer qu'un entier prend une taille de 1 case mémoire. Ceci n'est bien sûr pas le cas en réalité puisqu'un programme ne manipule que des bits. Un entier est donc en réalité de type `[]bit`{.language-} et les manipuler prend donc toujours leur taille en compte ($\lceil\log_2(n)\rceil$ bits pour stocker l'entier $n$) : plus ils sont grands plus ça va prendre du temps. 
+On a pris le parti en algorithmie de considérer qu'un entier prend une taille de 1 case mémoire. Ceci n'est bien sûr pas le cas en réalité puisqu'un programme ne manipule que des bits. Un entier est donc en réalité de type `[]bit`{.language-} et les manipuler prend donc toujours leur taille en compte ($\lfloor\log_2(n)\rfloor + 1$ bits pour stocker l'entier $n > 0$) : plus ils sont grands plus ça va prendre du temps. 
 
 Cependant la très grande majorité des algorithmes manipulant des entiers sera linéaire en leur taille et donc cela ne change rien de considérer partout qu'ils sont de taille 1. Enfin, de façon pratique, les entiers manipulés seront toujours de taille bornée (actuellement un processeur travaille sur des entiers codés sur 64 bits et permet donc de travailler avec des entiers allant jusqu'à $2^{64} - 1 = 18446744073709551615$) et donc notre approximation est correcte.
 
 Là où ça va jouer c'est qu'une complexité polynomiale en la valeur $n$ d'un entier est exponentielle en sa taille $m = \log_2(n)$ :
 
-- la complexité de `fibonacci(n)`{.language-} vaut $18n - 20 = \Theta(n)$ en fonction de la valeur de $n$, mais $\Theta(2^m)$ en fonction de sa taille,
+- la complexité de `fibonacci(n)`{.language-} vaut $20n - 22 = \Theta(n)$ en fonction de la valeur de $n$, mais $\Theta(2^m)$ en fonction de sa taille,
 - tester si $n$ est premier en essayant tous les diviseurs de $2$ à $\sqrt{n}$ nécessite $\mathcal{O}(\sqrt{n})$ divisions, ce qui semble raisonnable. Mais c'est $\mathcal{O}(2^{m/2})$ en fonction de la taille : pour un entier de 4096 bits (la taille des clés [RSA](https://fr.wikipedia.org/wiki/Chiffrement_RSA) recommandée pour une bonne sécurité) il faudrait de l'ordre de $2^{2048}$ divisions.
 
 Si nos complexités sont liées à des valeurs, on cherchera ainsi à trouver des algorithmes linéaires en leur taille donc de l'ordre de $\log_2(n)$ opérations.
@@ -417,7 +424,7 @@ algorithme fibonacci_sobre(n: int) → int:
   ref c int
 
   ref i ← 2
-  tant que i < n :
+  tant que i < n:
     c ← a + b
     a ← b
     b ← c
@@ -427,7 +434,7 @@ algorithme fibonacci_sobre(n: int) → int:
   rendre b
 ```
 
-Il demande beaucoup moins de mémoire, 4 cases mémoires seulement pour stocker les 4 variables ($a$, $b$, $c$ et $i$), sans compter le paramètre $n$, ce qui lui permet de calculer de grandes valeurs de la suite de Fibonacci, plus grandes que la taille mémoire de l'ordinateur qui exécutera le code associé.
+Il demande beaucoup moins de mémoire, 4 cases mémoires seulement pour stocker les 4 variables ($a$, $b$, $c$ et $i$), sans compter le paramètre $n$, ce qui lui permet de calculer des termes de la suite de Fibonacci d'indice plus grand que la taille mémoire de l'ordinateur qui exécutera le code associé.
 
 {% info %}
 Ce n'est pas le cas ici mais souvent, lors du design de nos algorithmes, on aura le choix entre consommer beaucoup de mémoire et être sobre en instructions ou le contraire.
@@ -436,7 +443,7 @@ Ce n'est pas le cas ici mais souvent, lors du design de nos algorithmes, on aura
 Complexité et complexité spatiale sont liées :
 
 {% note "**Proposition**" %}
-Si toutes les variables définies sont affectées (cela inclut toutes les cases des objets de type tableau), la complexité spatiale est toujours inférieure à la complexité.
+Si toutes les variables définies sont affectées (cela inclut toutes les cases des objets de type tableau), la complexité spatiale est toujours inférieure ou égale à la complexité.
 {% endnote %}
 {% details "preuve", "open" %}
 

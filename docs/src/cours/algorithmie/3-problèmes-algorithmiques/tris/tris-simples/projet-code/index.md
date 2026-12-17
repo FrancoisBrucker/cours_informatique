@@ -263,7 +263,7 @@ print(tab)
 Le code précédent modifie [la version optimisée de l'algorithme `insertion`{.language-}](../algorithme-insertion/#optimisation), qui décale les éléments au lieu de les échanger, pour qu'il affiche dans un graphique le tableau après chaque modification.
 
 {% faire %}
-Exécutez le code précédent, et comprenez pourquoi il fonctionne.
+Exécutez le code précédent et comprenez pourquoi il fonctionne.
 {% endfaire %}
 
 ## Tri par sélection

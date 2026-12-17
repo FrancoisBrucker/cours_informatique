@@ -153,7 +153,7 @@ Pour notre problème de recherche, cette partition va correspondre à l'endroit 
 
 L'ensemble $\mathcal{E}_n$ de tous les tableaux de longueur $n$ peut alors se segmenter en $n+1$ classes :
 
-- les ensembles $\mathcal{E}^i_n$, pour $0 \leq i < n$, qui regroupent les tableaux contenant `x`{.language-} en position $i$
+- les ensembles $\mathcal{E}^i_n$, pour $0 \leq i < n$, qui regroupent les tableaux dont la première occurrence de `x`{.language-} est en position $i$
 - l'ensemble $\mathcal{E}^n_n$, qui regroupe tous les tableaux ne contenant pas `x`{.language-}
 
 La complexité en moyenne s'écrit alors :
@@ -187,7 +187,7 @@ C
 $$
 </div>
 
-Pour pouvoir calculer $C$ effectivement, il faut connaître les $p_i$. Comme on n'a pas de modèle a priori, on va considérer que chaque tableau de taille $n$ a la même probabilité d'être choisi et donc que la position de `x`{.language-} dans le tableau est équiprobable : $p_i = \frac{1}{n + 1}$ pour tout $0 \leq i \leq n$. On a alors :
+Pour pouvoir calculer $C$ effectivement, il faut connaître les $p_i$. Comme on n'a pas de modèle a priori, on va considérer que chacune de ces $n+1$ classes est équiprobable (`x`{.language-} a autant de chances d'apparaître pour la première fois à chaque position que de ne pas être dans le tableau) : $p_i = \frac{1}{n + 1}$ pour tout $0 \leq i \leq n$. On a alors :
 
 <div>
 $$
@@ -453,7 +453,7 @@ $$
 C_{\text{moy}}(n) 
 &=& \mathbb{E}[\sum\limits_{0\leq i < n}X_i] \\
 &=& \sum\limits_{0\leq i < n}\mathbb{E}[X_i] &\text{par linéarité de l'espérance}\\
-&=& \sum\limits_{0\leq i < n} (\Pr[X_i = 1] \cdot 1)& \text{par définition } E[Y] = \sum\limits_k P(Y = k)\cdot k \text{ pour toute variable aléatoire discrète }Y\\
+&=& \sum\limits_{0\leq i < n} (\Pr[X_i = 1] \cdot 1)& \text{par définition } \mathbb{E}[Y] = \sum\limits_k \Pr[Y = k]\cdot k \text{ pour toute variable aléatoire discrète }Y\\
 \end{array}
 $$
 </div>
@@ -462,9 +462,9 @@ $$
 Il nous faut maintenant calculer $\Pr[X_i = 1]$. 
 
 
-Pour qu'une permutation $T$ de $[1 .. n]$ soit telle que $T[i] = \max(T[:i+1])$ il faut :
+Pour qu'une permutation $T$ de $[0 \\, ..\\, n-1]$ soit telle que $T[i] = \max(T[:i+1])$ il faut :
 
-1. choisir $i+1$ éléments de $\\{1, ..., n\\}$ : il y a $\binom{n}{i+1}$ choix possibles.
+1. choisir $i+1$ éléments de $\\{0, \dots, n-1\\}$ : il y a $\binom{n}{i+1}$ choix possibles.
 2. placer le plus grand des éléments choisis précédemment à la position $T[i]$ : 1 choix possible
 3. placer les $i$ éléments restants aux $i$ premières places de $T$ : $(i)!$ choix possibles
 4. placer les $n-i-1$ éléments restants aux $n-i-1$ dernières places de $T$: $(n-i-1)!$ choix possibles
@@ -552,9 +552,9 @@ def maximum_compte(T):
 
 def calcule_moyenne(n, rep=10):
     T = list(range(n))
-    random.shuffle(T)
-    t = maximum_compte(T)[1]
-    for _ in range(rep-1):
+    t = 0
+    for _ in range(rep):
+        random.shuffle(T)
         t += maximum_compte(T)[1]
     return t / rep
 

@@ -28,7 +28,7 @@ Le but de cette partie est d'estimer le nombre (en $\mathcal{O}$) de multiplicat
 - **NOM** : valeur
 
 - **ENTRÉES** :
-  - une liste de $n+1$ réels $[a_0, \dots, a_n]$ $n \geq 0$
+  - un tableau de $n+1$ réels $[a_0, \dots, a_n]$ $n \geq 0$
   - un réel $x$
 - **SORTIE** : $\sum_{i=0}^na_i x^i$
 {% endnote %}
@@ -251,7 +251,7 @@ Donnez la complexité de l'algorithme `mul`{.language-} en fonction de `x`{.lang
 Démontrez que `mul(x, y) = x * y`{.language-}.
 {% endfaire %}
 
-### Multiplication russe
+### <span id="multiplication-russe"></span>Multiplication russe
 
 Une petite variation (astucieuse) de l'algorithme naïf :
 
@@ -287,7 +287,7 @@ Dans le calcul de la complexité précédent on a considéré, comme toujours, q
 
 <div>
 $$
-x = \sum_{0\leq i < T.\texttt{\tiny longueur}}2^i\cdot T[i]
+x = \sum_{0\leq i < T.\texttt{\small longueur}}2^i\cdot T[i]
 $$
 </div>
 
@@ -311,8 +311,11 @@ Donnez un algorithme `div2(T: []bit)`{.language-} ainsi que sa complexité perme
 Si les tableaux $T_x$ et $T_y$ représentant respectivement deux entiers `x`{.language-} et `y`{.language-} sont tels que $T_x[-1] = T_y[-1] = 1$, quelle est la taille du tableau représentant l'entier $x\cdot y$ ?
 {% endfaire %}
 {% faire %}
-Modifiez l'algorithme `mul(x: int, y: int) → int`{.language-} de la question 1 pour qu'il soit de signature : `mul(Tx: []bit, Ty: []bit) → []bit`{.language-}
+Modifiez l'algorithme [`mul_russe(x: int, y: int) → int`{.language-}](#multiplication-russe) pour qu'il soit de signature : `mul_russe(Tx: []bit, Ty: []bit) → []bit`{.language-} en utilisant les algorithmes `mul2`{.language-} et `div2`{.language-}.
 {% endfaire %}
+{% info %}
+Vous pourrez utiliser un algorithme `somme(Tx: []bit, Ty: []bit) → []bit`{.language-} d'addition de deux entiers écrits en binaire, de complexité $\mathcal{O}(\max(T_x.\texttt{\small longueur}, T_y.\texttt{\small longueur}))$, et utiliser la question précédente pour choisir la taille des tableaux.
+{% endinfo %}
 {% faire %}
 Donnez la complexité de ce nouvel algorithme par rapport à `Tx.longueur`{.language-} et `Ty.longueur`{.language-}.
 

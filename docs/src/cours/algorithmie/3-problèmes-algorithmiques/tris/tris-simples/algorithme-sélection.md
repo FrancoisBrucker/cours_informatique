@@ -15,7 +15,7 @@ On en déduit l'algorithme en pseudo-code suivant :
 
 <span id="algorithme-tri-sélection"></span>
 
-```pseudocode
+```pseudocode/
 algorithme sélection(T: []int):
     ref min_index int
     pour chaque i de [0 .. T.longueur - 1[:  # boucle principale

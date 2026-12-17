@@ -58,6 +58,7 @@ La complexité totale est donc en $\mathcal{O}(\texttt{début.longueur} + \textt
 {% aller %}
 [Création et preuve de l'algorithme d'intersection non vide](../../1-algorithme/projet/#algorithme-intersection-non-vide)
 {% endaller %}
+
 {% exercice %}
 Quelle est la complexité min et max de l'algorithme `intersection_non_vide`{.language-} ?
 {% endexercice %}
@@ -73,6 +74,7 @@ Quelle est la complexité min et max de l'algorithme `intersection_non_vide`{.la
 {% aller %}
 [Création et preuve de l'égalité des valeurs](../../1-algorithme/projet/#algorithme-égalité-valeurs)
 {% endaller %}
+
 {% exercice %}
 Quelle est la complexité min et max de l'algorithme `égalité_valeurs`{.language-} ?
 {% endexercice %}
@@ -89,6 +91,7 @@ Quelle est la complexité min et max de l'algorithme `égalité_valeurs`{.langua
 {% aller %}
 [Création et preuve de l'égalité des éléments](../../1-algorithme/projet/#algorithme-permutation)
 {% endaller %}
+
 {% exercice %}
 Quelle est la complexité min et max de l'algorithme `permutation`{.language-} ?
 {% endexercice %}
@@ -125,6 +128,7 @@ La complexité est donc en $\mathcal{O}(\texttt{T.longueur})$
 {% aller %}
 [Création et preuve de l'algorithme suppression valeurs récursif](../../1-algorithme/projet/#algorithme-suppression-valeur-récursif)
 {% endaller %}
+
 {% exercice %}
 Quelle est la complexité de l'algorithme `supprime_rec`{.language-} ?
 {% endexercice %}
@@ -234,6 +238,7 @@ Dérive directement de la définition et du fait qu'on a démontré que :
 - pour tout $n < 101$, il existe $k\geq 1$ et $90 \leq n' < 101$ tels que $M(n) = M^k(n')$
 
 {% enddetails %}
+
 {% exercice %}
 Montrer que le calcul de $M^k(91)$ passe par le calcul de $M^{k-1}(91)$ si $k>1$.
 {% endexercice %}

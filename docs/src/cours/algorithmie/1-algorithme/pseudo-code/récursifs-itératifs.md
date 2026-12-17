@@ -120,7 +120,7 @@ def pgcd(a, b):
 
 {% endcode %}
 
-À chaque récursion soit $a$ soit $b$ ([ou les deux](https://www.youtube.com/watch?v=mIUwEoG7ssM&t=59s)) diminue strictement : à chaque itération on se rapproche donc des deux cas sans récursion qui mettent fin à l'algorithme.
+À chaque récursion soit $a$ soit $b$ ([ou les deux](https://www.youtube.com/watch?v=mIUwEoG7ssM&t=59s)) diminue strictement : à chaque récursion on se rapproche donc des deux cas sans récursion qui mettent fin à l'algorithme.
 
 Notre algorithme effectue 5 récursions avant de terminer pour calculer le pgcd entre 8 et 6 :
 
@@ -193,7 +193,7 @@ La récursion terminale est sympathique car équivalente à la forme itérative 
 
 ```pseudocode
 algorithme f(n: A) → B:
-    tant que c(n) est Faux:
+    tant que c(n) == Faux:
         n ← h(n)
     rendre g(n)
 ```

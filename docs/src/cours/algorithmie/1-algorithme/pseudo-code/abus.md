@@ -115,7 +115,7 @@ Ces différentes affectations ne sont **pas** des instructions simples, mais né
 ### Affectation d'une tranche de tableau
 
 {% definition "**Abus de notation**" %}
-Plusieurs affectations en même temps :
+Affectation de plusieurs cases d'un tableau en même temps :
 
 ```pseudocode
 T[a:b] ← k
@@ -227,7 +227,7 @@ pour chaque i de [0 .. 9[:
 ### Concaténation
 
 {% definition "**Abus de notation**" %}
-Création de tableau par concaténation de deux tableaux de même type :
+Création de tableau par concaténation de deux tableaux de même type, par exemple deux tableaux d'entiers `T1`{.language-} et `T2`{.language-} :
 
 ```pseudocode
 ref T ← T1 + T2
@@ -238,7 +238,7 @@ ref T ← T1 + T2
 Pour remplacer :
 
 ```pseudocode
-ref T ← [T1.longueur + T2.longueur](type T1)
+ref T ← [T1.longueur + T2.longueur]int
 
 pour chaque i de [0 .. T1.longueur[:
     T[i] ← T1[i]
@@ -281,7 +281,7 @@ Ou, avec la notation mathématique :
 ```pseudocode
 [1 + 4 * k pour chaque k de [1 .. ] si 1 + 4 * k < 20]   # [5, 9, 13, 17]
 [1 + 4 * k | k ∈ [1 .. ], 1 + 4 * k < 20]  
-[1 + 4 * k |  1 ≤ k ≤ 4]  
+[1 + 4 * k | 1 ≤ k ≤ 4]  
 ```
 
 Pour que la notation mathématique soit déterministe, on suppose que la variable sera énumérée selon l'ordre sous-jacent de l'ensemble.
