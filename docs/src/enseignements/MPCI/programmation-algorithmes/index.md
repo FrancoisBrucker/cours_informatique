@@ -1,17 +1,6 @@
 ---
 layout: layout/post.njk
 title: "S2 : Programmation et Algorithmes (old)"
-
-tags: ["formation", "MPCI"]
-
-eleventyNavigation:
-  order: 3
-
-eleventyComputed:
-  eleventyNavigation:
-    key: "{{ page.url }}"
-    title: "{{ title }}"
-    parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
 Ce cours intitulé _Programmation et algorithmes_ est donné au second semestre de la licence MPCI ([lien AMeTICE AMU Informatique S2](https://ametice.univ-amu.fr/course/view.php?id=129120)). Il s'appuie sur le cours de _Programmation_ donné au S1 ([lien AMeTICE AMU Informatique S1](https://ametice.univ-amu.fr/course/view.php?id=125682)).

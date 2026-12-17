@@ -1,6 +1,6 @@
 ---
 layout: layout/post.njk 
-title: "S5 : Algorithmie 3 (avancée)"
+title: "S5 : Algorithmie 3 (revolutions)"
 
 eleventyNavigation:
   order: 5

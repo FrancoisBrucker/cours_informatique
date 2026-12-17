@@ -1,6 +1,6 @@
 ---
 layout: layout/post.njk
-title: "S2 : Algorithmie 1 (bases)"
+title: "S2 : Algorithmie 1"
 
 tags: ["formation", "MPCI"]
 
@@ -14,28 +14,31 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
+{% lien %}
+Ce cours intitulé _Algorithmie_ est donné au second semestre de la licence MPCI ([lien AMeTICE AMU Informatique S2](https://ametice.univ-amu.fr/course/view.php?id=168006)).
+{% endlien %}
 
-Ce cours intitulé _Algorithmie_ est donné au second semestre de la licence MPCI ([lien AMeTICE AMU Informatique S2](https://ametice.univ-amu.fr/course/view.php?id=129120)).
+Il donne les bases d'algorithmie nécessaires pour suivre tout cursus scientifique. Il fait partie des cours d'[Informatique de la licence MPCI](/enseignements/MPCI/informatique-mpci/) et est le début d'une longue aventure si vous vous trouvez des atomes crochus avec la matière.
 
 ## Note
 
 La note de  l'UE résulte de cette formule :
 
+<div>
 $$
 \max (\frac{CC+ DS + ET}{3}, ET)
 $$
+</div>
 
 Avec :
 
-- $CC = \frac{1}{4}(TUT + \sum TEST)$ où :
-  - $TUT$ est la moyenne formée de la note des 2 tutorats
-  - $\sum TEST$ est la somme des autres notes de contrôle continu
-- $DS$ est la note du devoir surveillé
-- $ET$ est l'examen terminal
+- $CC$ le contrôle continu. Il sera composé comme la moyennes des notes de contrôle continu (tutorat, tests, ...) multiplié par un coefficient d'attitude entre 0 et 1 (qui rend compte des absences non justifiées et de tout autre comportement qui exaspère les enseignants. Normalement il vaut 1 mais chaque année quelques uns se croient chez mémé).
+- $DS$ est la note du devoir surveillé.
+- $ET$ est l'examen terminal.
 
 ## Prérequis
 
-Il est nécessaire d'avoir quelques prérequis avant de commencer ce cours, en particulier vos cours d'informatique du S1 qui vous permettrons de coder en python les différents algorithme que ous allons étudier.
+Il est nécessaire d'avoir quelques prérequis avant de commencer ce cours, en particulier vos cours d'informatique du S1 qui vous permettrons de coder en python les différents algorithmes que ous allons étudier.
 
  Tout ce dont vous aurez besoin est également disponible dans le cours cours ci-après :
 
@@ -485,7 +488,7 @@ Complexité et preuves d'algorithmes sur feuille et implémentation. On vérifie
 Le cours était lié au cours de programmation. Les annales concernent donc les 2 matières. Prenez celle qui concerne l'algorithmie.
 
 {% lien %}
-[Annales du cours programmation et algorithmes](../programmation-algorithmes/annales/)
+[Annales du cours programmation et algorithmes](../annales-S2)
 {% endlien %}
 
 

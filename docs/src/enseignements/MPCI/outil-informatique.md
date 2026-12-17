@@ -191,11 +191,6 @@ Pour utiliser latex, rien de tel qu'un bon tuto :
 <https://www.tuteurs.ens.fr/logiciels/latex/>
 {% endlien %}
 
-Il existe un plugin vscode :
-
-{% lien %}
-<>
-{% endlien %}
 
 ### Graphiques
 

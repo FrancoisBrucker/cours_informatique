@@ -112,7 +112,7 @@ Nous montrerons ensuite un style de programmation, _la programmation objet_, qui
 - une représentation synthétique (diagramme UML) des différentes interactions dans le projet,
 - de garantir au client que les fonctionnalités attendues sont bien codées via l'utilisation de _user stories_.
 
-##### _Algorithmie 1 (bases)_ (36h)
+##### _Algorithmie 1_ (36h)
 
 {% lien  %}
 *fiche UE pas à jour*
@@ -185,9 +185,13 @@ Le langage de programmation des divers application est le python,
 [Fiche UE](https://formations.univ-amu.fr/UE/3SMP/SMP4U17?external=1)
 {% endlien %}
 
-L'objectif de cette  UE est de comprendre le formalisme de machine à état fini et les algorithmes reliés et les utiliser pour la modélisation. Comprendre et utiliser les formalismes d’expression régulières et de grammaires pour modéliser des langages. Comprendre l’utilisation de traduction d’un langage en un autre.
+L'objectif de cette  UE est de comprendre le formalisme de machine à état fini et les algorithmes reliés et les utiliser pour la modélisation. Comprendre et utiliser les formalismes d’expression régulières et de grammaires pour modéliser des langages. Comprendre l’utilisation de traduction d’un langage en un autre. 
 
-##### _Algorithmie 2 (résolution de problèmes)_ (38h)
+{% aller %}
+[Transparents de présentation 2026](./LAG-presentation_2026.pdf)
+{% endaller %}
+
+##### _Algorithmie 2 (_reloaded_)_ (38h)
 
 {% lien  %}
 *fiche UE pas à jour*
@@ -233,7 +237,7 @@ Présentation générale du domaine (data science, apprentissage automatique, IA
 Ces notions seront abordées sous la forme de CM/TD/TP. Les TD permettent en particulier de développer les fondements théoriques et mathématiques, et les TP la mise en œuvre des algorithmes et leur utilisation sur des scenarios 
 
 
-##### _Algorithmie 3 (avancé)_ (40h)
+##### _Algorithmie 3 (_revolutions_)_ (40h)
 
 {% lien  %}
 *fiche UE pas à jour*

@@ -1,6 +1,6 @@
 ---
 layout: layout/post.njk
-title: "S4 : Algorithmie 2 (résolution de problèmes)"
+title: "S4 : Algorithmie 2 (reloaded)"
 
 tags: ["formation", "MPCI"]
 

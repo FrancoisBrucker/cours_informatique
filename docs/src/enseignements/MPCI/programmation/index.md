@@ -15,12 +15,13 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-
-Ce cours intitulé _Programmation_ est donné au second semestre de la licence MPCI ([lien AMeTICE AMU Informatique S2](https://ametice.univ-amu.fr/course/view.php?id=129120)).
+{% attention "**Ancien cours**" %}
+Le cours existe toujours mais n'est plus donné par moi. Le laisse le déroulé au cas (improbable) où cela pourrait intéresser des gens.
+{% endattention %}
 
 Tous les exercices et rendu sont fait pour être réalisé sans IA :
 
-{% attention "**IA et code**" %}
+{% info "**IA et code**" %}
 
 Les agents IA sont de formidables accélérateurs en développement, **mais** :
 
@@ -40,7 +41,7 @@ Pour cela :
 - **faire vous même** les exercices et les TDs pour assimiler les concepts
 - utiliser l'IA dans les projets plus long en vérifiant chaque étape produite
 
-{% endattention %}
+{% endinfo %}
 
 ## Note
 
@@ -78,12 +79,7 @@ Programmer nécessite d'utiliser le web pour lire la doc, técharger des modules
 
 ## Cours
 
-Le cours est disponible via le site d'AMeTICE et en suivant les liens de chaque partie ci-après. Cela ne vous dispense pas de prendre des notes, mais vous aide à la révision ou aux divers prérequis que vous aurez à préparer avant le cours.
-
-Il est en 3 partie :
-
-0. Vérification des acquis à faire en autonomie
-1. 
+Cet enseignement est un sous-ensemble de [la partie A du cours de programmation et développement](/cours/coder-et-développer/apprendre-programmation/). N'hésitez pas à vous y référer pour trouver des exercices, aller plus loin, voir passer de bons moments.
 
 ## Partie 0 : Vérification des acquis
 
@@ -309,4 +305,12 @@ Vous l'avez sans doute vu, ce cours est une extraction d'un cours plus vaste sur
 
 {% lien %}
 [Coder et développer](/cours/coder-et-développer/)
+{% endlien %}
+
+## Annales
+
+Le cours était lié au cours d'algorithmie. Les annales concernent donc les 2 matières. Prenez celle qui concerne la programmation.
+
+{% lien %}
+[Annales du cours programmation et algorithmes](../annales-S2)
 {% endlien %}
