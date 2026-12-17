@@ -105,7 +105,7 @@ QW XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX  64b = 8B  2
 - taille cache
 - ombre d'atomes dans l'univers -->
 
-Lorsque l'on vous donne ce genre de grandeurs, ayez à l'esprit qu'il n'y a que de l'ordre de $10^{80}$ atomes dans l'univers, qui est environ égal à $2^{256}b = 2^{32}B$ soit 4 gibi byte ou encore 4.3 GB (ce qui est très peu au final).
+Lorsque l'on vous donne ce genre de grandeurs, ayez à l'esprit qu'il n'y a que de l'ordre de $10^{80}$ atomes dans l'univers, qui est environ égal à $2^{256}b$. On peut donc nommer tous ces atomes par une suite de seulement $256b = 32B$.
 
 {% retenir %}
 Le nombre de possibilité augmente de façon exponentielle par rapport à sa taille. 
