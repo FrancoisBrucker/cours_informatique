@@ -43,6 +43,222 @@ Nous allons voir son fonctionnement en détail
 
 ### Tri par monotonie
 
+Le tri fusion découpe le tableau en deux moitiés sans regarder ce qu'il contient : il fait autant d'opérations pour un tableau déjà trié que pour n'importe quel autre tableau. Le tri par monotonie, à la base du timsort, profite au contraire des parties du tableau qui sont déjà triées.
+
+{% definition "**Monotonie**" %}
+Une **_monotonie_** (_run_ en anglais) d'un tableau $T$ est un sous-tableau $T[a:b]$ non vide, croissant (au sens large) et maximal : on ne peut l'agrandir ni à gauche ni à droite en restant croissant.
+{% enddefinition %}
+
+Un tableau non vide se découpe de façon unique en monotonies consécutives : une nouvelle monotonie commence à l'indice $0$ et à chaque indice $i > 0$ tel que $T[i-1] > T[i]$. Le tri par monotonie fonctionne alors en deux temps :
+
+1. **le découpage** : on découpe le tableau en monotonies,
+2. **les fusions** : on fusionne les monotonies deux à deux, comme on a combiné les piles deux à deux lors du ramassage du tri par patience, jusqu'à n'en avoir plus qu'une.
+
+Prenons par exemple $T = [5, 2, 8, 6, 3, 6, 2, 9, 7]$. Il est formé de 6 monotonies et les fusions se déroulent ainsi :
+
+| étape      | monotonies                                   |
+| ---------- | -------------------------------------------- |
+| découpage  | [5], [2, 8], [6], [3, 6], [2, 9], [7]        |
+| fusion 1   | [2, 5, 8], [3, 6, 6], [2, 7, 9]              |
+| fusion 2   | [2, 3, 5, 6, 6, 8], [2, 7, 9]                |
+| fusion 3   | [2, 2, 3, 5, 6, 6, 7, 8, 9]                  |
+
+Les fusions ne créent pas de nouveaux tableaux de monotonies : elles se font directement dans $T$, dont chaque monotonie est une tranche. On représente donc le découpage de $T$ en $r$ monotonies par un tableau `débuts`{.language-} de longueur $r + 1$ :
+
+- `débuts[j]`{.language-} est l'indice dans $T$ du premier élément de la monotonie `j`{.language-}, pour $0 \leq j < r$,
+- `débuts[r]`{.language-} vaut $T.\text{\small longueur}$.
+
+La monotonie `j`{.language-} est ainsi la tranche `T[débuts[j]:débuts[j + 1]]`{.language-}. Pour l'exemple, on a `débuts = [0, 1, 3, 4, 6, 8, 9]`{.language-}.
+
+#### Découpage
+
+{% exercice %}
+Écrivez un algorithme de signature :
+
+```pseudocode
+algorithme monotonies(T: []int) → []int
+```
+
+qui rend le tableau `débuts`{.language-} associé au découpage de $T$ en monotonies. Sa complexité doit être en $\mathcal{O}(n)$, où $n = T.\text{\small longueur}$.
+{% endexercice %}
+{% details "corrigé" %}
+
+Le nombre $r$ de monotonies n'est pas connu à l'avance, mais il vaut au plus $n$. On remplit donc un tableau de longueur $n + 1$ dont on ne rend que les $r + 1$ premières cases :
+
+```pseudocode
+algorithme monotonies(T: []int) → []int:
+    ref débuts ← [T.longueur + 1]int
+    ref r ← 0
+    pour chaque i de [0 .. T.longueur[:
+        si (i == 0) ou (T[i - 1] > T[i]):  # T[i] commence une nouvelle monotonie
+            débuts[r] ← i
+            r ← r + 1
+    débuts[r] ← T.longueur
+    rendre débuts[:r + 1]
+```
+
+La boucle fait $n$ itérations en $\mathcal{O}(1)$ et la copie de la tranche finale est en $\mathcal{O}(r) = \mathcal{O}(n)$ : l'algorithme est en $\mathcal{O}(n)$ opérations. Si $T$ est vide, il rend `[0]`{.language-} : aucune monotonie.
+
+{% enddetails %}
+
+#### Fusions
+
+Deux monotonies consécutives `T[a:b]`{.language-} et `T[b:c]`{.language-} sont triées : on peut les fusionner en une seule tranche triée `T[a:c]`{.language-} avec l'algorithme [`combiner`{.language-}](../algorithme-fusion/#fonctionnement-colle) du tri fusion :
+
+```pseudocode
+T[a:c] ← combiner(T[a:b], T[b:c])
+```
+
+Cette instruction est en $\mathcal{O}(c - a)$ opérations : copie des deux tranches, combinaison, puis recopie du résultat dans $T$.
+
+{% exercice %}
+Écrivez un algorithme de signature :
+
+```pseudocode
+algorithme diviser_monotonies(T: []int, débuts: []int) → []int
+```
+
+qui fusionne les monotonies deux à deux (la `0`{.language-} avec la `1`{.language-}, la `2`{.language-} avec la `3`{.language-}, etc.) et rend le tableau `débuts`{.language-} associé au nouveau découpage de $T$. Le nombre de tranches triées doit donc être divisé par deux (arrondi supérieur).
+
+Sa complexité doit être en $\mathcal{O}(n)$.
+{% endexercice %}
+{% details "corrigé" %}
+
+```pseudocode
+algorithme diviser_monotonies(T: []int, débuts: []int) → []int:
+    ref r ← débuts.longueur - 1  # nombre de tranches triées
+    ref nouveaux ← [(r + 1) // 2 + 1]int
+    ref a, b, c ← 0, 0, 0
+
+    pour chaque j de [0 .. r // 2[:
+        a, b, c ← débuts[2 * j], débuts[2 * j + 1], débuts[2 * j + 2]
+        T[a:c] ← combiner(T[a:b], T[b:c])
+        nouveaux[j] ← a
+    si r mod 2 == 1:  # la dernière tranche n'a pas été fusionnée
+        nouveaux[r // 2] ← débuts[r - 1]
+    nouveaux[(r + 1) // 2] ← débuts[r]
+    rendre nouveaux
+```
+
+Chaque élément de $T$ appartient à une unique tranche et donc à au plus une fusion. Chaque fusion étant linéaire en le nombre d'éléments des deux tranches fusionnées, l'algorithme est en $\mathcal{O}(n + r) = \mathcal{O}(n)$ opérations.
+
+{% enddetails %}
+
+Attention, après une fusion les tranches décrites par `débuts`{.language-} ne sont plus des monotonies : deux tranches triées consécutives peuvent former une tranche croissante, comme $[2, 5, 8]$ et $[9]$. Ce n'est pas un problème, l'algorithme `diviser_monotonies`{.language-} n'utilisant que le fait que chaque tranche est triée.
+
+#### Algorithme complet
+
+{% exercice %}
+Utilisez les algorithmes précédents pour écrire l'algorithme de signature :
+
+```pseudocode
+algorithme tri_monotonie(T: []int)
+```
+
+qui trie le tableau $T$. Montrez que sa complexité est en $\mathcal{O}(n + n\ln(r))$, où $r$ est le nombre de monotonies de $T$.
+{% endexercice %}
+{% details "corrigé" %}
+
+On divise le nombre de tranches triées par deux jusqu'à n'en avoir plus qu'une (ou aucune si $T$ est vide), c'est-à-dire jusqu'à ce que `débuts`{.language-} soit de longueur au plus 2 :
+
+```pseudocode
+algorithme tri_monotonie(T: []int):
+    ref débuts ← monotonies(T)
+    tant que débuts.longueur > 2:
+        débuts ← diviser_monotonies(T, débuts)
+```
+
+Le découpage est en $\mathcal{O}(n)$. Le nombre de tranches triées est divisé par deux (arrondi supérieur) à chaque itération de la boucle `tant que`{.language-} : il y a $\lceil \log_2(r) \rceil$ itérations, chacune en $\mathcal{O}(n)$ opérations. Le tri est donc en $\mathcal{O}(n + n\ln(r))$ opérations.
+
+{% enddetails %}
+
+{% code "python" %}
+
+```python
+def combiner(T1, T2):
+    i1, i2 = 0, 0
+    T = [None] * (len(T1) + len(T2))
+    for i in range(len(T)):
+        if i2 == len(T2):
+            T[i] = T1[i1]
+            i1 += 1
+        elif i1 == len(T1):
+            T[i] = T2[i2]
+            i2 += 1
+        elif T1[i1] <= T2[i2]:
+            T[i] = T1[i1]
+            i1 += 1
+        else:
+            T[i] = T2[i2]
+            i2 += 1
+    return T
+
+
+def monotonies(T):
+    débuts = [None] * (len(T) + 1)
+    r = 0
+    for i in range(len(T)):
+        if i == 0 or T[i - 1] > T[i]:
+            débuts[r] = i
+            r += 1
+    débuts[r] = len(T)
+    return débuts[:r + 1]
+
+
+def diviser_monotonies(T, débuts):
+    r = len(débuts) - 1
+    nouveaux = [None] * ((r + 1) // 2 + 1)
+    for j in range(r // 2):
+        a, b, c = débuts[2 * j], débuts[2 * j + 1], débuts[2 * j + 2]
+        T[a:c] = combiner(T[a:b], T[b:c])
+        nouveaux[j] = a
+    if r % 2 == 1:
+        nouveaux[r // 2] = débuts[r - 1]
+    nouveaux[(r + 1) // 2] = débuts[r]
+    return nouveaux
+
+
+def tri_monotonie(T):
+    débuts = monotonies(T)
+    while len(débuts) > 2:
+        débuts = diviser_monotonies(T, débuts)
+
+
+T = [5, 2, 8, 6, 3, 6, 2, 9, 7]
+tri_monotonie(T)
+print(T)
+```
+
+{% endcode %}
+
+{% exercice %}
+Donnez les complexités minimale et maximale de l'algorithme `tri_monotonie`{.language-} et des exemples de tableaux les réalisant.
+{% endexercice %}
+{% details "corrigé" %}
+
+On a $1 \leq r \leq n$ pour $n \geq 1$ :
+
+- **complexité minimale** : il faut au moins lire les $n$ éléments, la complexité minimale est donc en $\Omega(n)$. Elle est atteinte si $T$ est trié : il est formé d'une unique monotonie, $r = 1$, et seul le découpage est effectué. La complexité est en $\Theta(n)$,
+- **complexité maximale** : comme $r \leq n$, la complexité est en $\mathcal{O}(n\ln(n))$. Elle est atteinte si $T$ est strictement décroissant : chaque élément forme une monotonie, $r = n$, et il faut $\lceil \log_2(n) \rceil$ itérations en $\Theta(n)$ pour fusionner les $n$ monotonies d'un seul élément. La complexité est en $\Theta(n\ln(n))$.
+
+{% enddetails %}
+
+C'est exactement le comportement inverse du tri par patience : les tableaux triés sont triés en temps linéaire et ce sont les tableaux strictement décroissants qui sont les plus coûteux. Plus généralement, le tri par monotonie est d'autant plus rapide que le tableau est formé de peu de longues parties déjà triées, ce qui arrive fréquemment pour des données réelles.
+
+{% exercice %}
+L'algorithme `combiner`{.language-} du tri fusion choisit l'élément de `T₂`{.language-} en cas d'égalité. Montrez qu'avec cet algorithme le tri par monotonie n'est pas [stable](/cours/algorithmie/3-problèmes-algorithmiques/tris/tris-simples/projet/#tri-stable), puis modifiez `combiner`{.language-} pour qu'il le devienne.
+{% endexercice %}
+{% details "corrigé" %}
+
+Avec le tableau $T = [1, 2_a, 0, 2_b]$, formé des monotonies $[1, 2_a]$ et $[0, 2_b]$, l'algorithme `combiner`{.language-} compare $2_a$ et $2_b$ après avoir placé 0 et 1. Comme $2_a < 2_b$ est faux, il place $2_b$ avant $2_a$ : le tableau trié est $[0, 1, 2_b, 2_a]$ et le tri n'est pas stable.
+
+Il suffit de remplacer le test `T₁[i₁] < T₂[i₂]`{.language-} par `T₁[i₁] ≤ T₂[i₂]`{.language-} dans `combiner`{.language-} pour prendre l'élément de `T₁`{.language-} en cas d'égalité (c'est ce que fait le code python précédent). Montrons qu'alors le tri est stable :
+
+- la tranche `T[a:b]`{.language-} étant toujours située avant la tranche `T[b:c]`{.language-} dans $T$, la fusion place les éléments égaux de la première tranche avant ceux de la seconde, et garde l'ordre relatif des éléments égaux de chaque tranche,
+- on ne fusionne que des tranches consécutives : par récurrence sur le nombre de fusions, chaque tranche triée contient des éléments égaux dans leur ordre relatif initial, et deux éléments égaux de deux tranches différentes sont dans le même ordre que leurs tranches.
+
+{% enddetails %}
+
 ### Tri par monotonie in place
 
 
