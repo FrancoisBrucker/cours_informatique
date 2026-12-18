@@ -12,32 +12,63 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
+On suppose connus, au moins intuitivement, les ensembles de nombres usuels :
+
+- $\mathbb{N} \coloneqq \\{0, 1, 2, \dots \\}$ l'ensemble des entiers positifs (qui contient $0$),
+- $\mathbb{Z}$ l'ensemble des entiers relatifs,
+- $\mathbb{Q}$ l'ensemble des fractions (rationnels),
+- $\mathbb{R}$ l'ensemble des réels, et $[a, b]$ l'intervalle des réels $x$ tels que $a \leq x \leq b$ ($[a, b[$ si l'on exclut $b$, _etc_).
+
+Un ensemble est une collection d'objets, appelés ses **_éléments_**. Cantor le définissait comme :
+
+> « _un groupement en un tout d'objets bien distincts de notre intuition ou de notre pensée_ » (Cantor, 1895)
+
 {% lien %}
 [Ensemble](https://fr.wikipedia.org/wiki/Ensemble)
 {% endlien %}
 
-Intuitivement, un ensemble est une collection d'objets, appelés ses **_éléments_**. Cantor le définissait en 1895 comme :
-
-> « _un groupement en un tout d'objets bien distincts de notre intuition ou de notre pensée_ »
-
-On ne définit pas plus précisément ici ce qu'est un ensemble. On partira uniquement de la notion d'appartenance, pour définir tout le reste.
+On ne définira pas plus précisément ici ce qu'est un ensemble, on partira uniquement de cette notion d'appartenance pour définir tout le reste.
 
 {% definition "Appartenance" %}
 On note $x \in E$ le fait que $x$ est un **_élément_** de l'ensemble $E$ (on dit que $x$ **_appartient_** à $E$), et $x \notin E$ sinon.
 {% enddefinition %}
 
-Un ensemble est entièrement déterminé par ses éléments : **deux ensembles sont égaux s'ils ont les mêmes éléments**. En conséquence :
+{% info %}
+Les éléments d'un ensemble peuvent eux-mêmes être des ensembles : $\\{1\\} \in \\{\\{1\\}, 2\\}$.
+{% endinfo %}
+
+Notre définition nous permet de décrire un ensemble de deux façons :
+
+- En donnant la liste de ses éléments : $\\{a, b, c\\}$. C'est possible pour un ensemble fini et, avec des points de suspension, pour certains ensembles infinis comme $\\{0, 1, 2, \dots\\}$ (comme on l'a fait plus haut pour définir les entiers). C'est une description **_en extension_**.
+- En donnant une propriété caractérisant ses éléments parmi ceux d'un autre ensemble **déjà connu**. Par exemple : $\\{ n \mid n \in \mathbb{N}, n \text{ est pair} \\}$ est l'ensemble des entiers pairs (la virgule se lit « et »). Ou plus généralement, $\\{x \mid x \in E, P(x)\\}$ est l'ensemble des éléments $x$ de $E$ pour lesquels la propriété $P(x)$ est vraie. C'est une description **_en compréhension_**. L'une des conditions doit toujours placer les éléments dans un ensemble déjà connu, ici $x \in E$ (voir le paradoxe de Russell ci-après).
+
+
+{% info "**Paradoxe de Russell**" %}
+La définition intuitive des ensembles mène à des contradictions si l'on autorise n'importe quelle propriété en compréhension, sans partir d'un ensemble déjà connu. Considérons « l'ensemble » des ensembles qui ne sont pas éléments d'eux-mêmes :
+
+<div>
+$$
+E \coloneqq \{x \mid x \notin x\}
+$$
+</div>
+
+Si $E \in E$, alors $E \notin E$ par définition de $E$, et si $E \notin E$, alors $E \in E$. Les deux cas sont impossibles : $E$ ne peut pas être un ensemble. C'est le [paradoxe de Russell](https://fr.wikipedia.org/wiki/Paradoxe_de_Russell) (1901). Notre définition, qui part d'un ensemble déjà connus (comme les ensembles d'entiers finis ou infinis), evite ce genre de soucis.
+
+{% endinfo %}
+
+## Inclusions et égalité
+
+Un ensemble est entièrement déterminé par ses éléments :
+
+{% definition "Égalité" %}
+Deux ensembles sont **_égaux_** s'ils ont les mêmes éléments. 
+{% enddefinition %}
+
+ En conséquence :
 
 - l'ordre ne compte pas : $\\{1, 2\\} = \\{2, 1\\}$,
 - les répétitions ne comptent pas : $\\{1, 1, 2\\} = \\{1, 2\\}$, un objet ne peut pas appartenir « deux fois » à un ensemble,
 - il n'existe qu'un seul ensemble sans élément, l'**_ensemble vide_**, noté $\varnothing$.
-
-Les éléments d'un ensemble peuvent eux-mêmes être des ensembles : $\\{1\\} \in \\{\\{1\\}, 2\\}$.
-
-On décrit un ensemble de deux façons :
-
-- **en extension**, en donnant la liste de ses éléments : $\\{a, b, c\\}$. C'est possible pour un ensemble fini et, de façon informelle avec des points de suspension, pour certains ensembles infinis comme $\\{0, 1, 2, \dots\\}$,
-- **en compréhension**, en donnant une propriété caractérisant ses éléments parmi ceux d'un ensemble $E$ : $\\{x \in E \mid P(x)\\}$ est l'ensemble des éléments $x$ de $E$ pour lesquels la propriété $P(x)$ est vraie. Par exemple $\\{n \in \mathbb{N} \mid n \text{ est pair}\\}$.
 
 {% definition "Inclusion" %}
 Un ensemble $A$ est **_inclus_** dans un ensemble $B$, noté $A \subseteq B$, si tout élément de $A$ est un élément de $B$ :
@@ -56,6 +87,16 @@ On a toujours $A \subseteq A$ et $\varnothing \subseteq A$ : l'ensemble vide n'a
 {% note "**Proposition (double inclusion)**" %}
 Deux ensembles $A$ et $B$ sont égaux si et seulement si $A \subseteq B$ et $B \subseteq A$.
 {% endnote %}
+{% details "preuve", "open" %}
+Si $A = B$, alors tout élément de $A$ est un élément de $B$ et réciproquement : on a $A \subseteq B$ et $B \subseteq A$.
+
+Réciproquement, supposons $A \subseteq B$ et $B \subseteq A$. Soit $x$ un objet quelconque :
+
+- si $x \in A$, alors $x \in B$ puisque $A \subseteq B$,
+- si $x \in B$, alors $x \in A$ puisque $B \subseteq A$.
+
+On a donc $x \in A$ si et seulement si $x \in B$ : les ensembles $A$ et $B$ ont les mêmes éléments. Comme un ensemble est entièrement déterminé par ses éléments, $A = B$.
+{% enddetails %}
 
 C'est la façon usuelle de démontrer que deux ensembles sont égaux : on montre que tout élément du premier est dans le second, puis l'inverse.
 
@@ -63,34 +104,17 @@ C'est la façon usuelle de démontrer que deux ensembles sont égaux : on montre
 Il ne faut pas confondre appartenance et inclusion : $1 \in \\{1, 2\\}$ mais $\\{1\\} \subseteq \\{1, 2\\}$. De même, $\varnothing \subseteq E$ est toujours vrai, alors que $\varnothing \in E$ n'est vrai que si l'ensemble vide est un élément de $E$, comme dans $E = \\{\varnothing, 1\\}$.
 {% endattention %}
 
-À partir de deux parties $A$ et $B$ d'un ensemble $E$, on construit :
+À partir de deux ensembles, on en construit de nouveaux :
 
-- leur **_union_** $A \cup B \coloneqq \\{x \in E \mid x \in A \text{ ou } x \in B\\}$,
-- leur **_intersection_** $A \cap B \coloneqq \\{x \in E \mid x \in A \text{ et } x \in B\\}$. Si $A \cap B = \varnothing$, on dit que $A$ et $B$ sont **_disjoints_**,
-- leur **_différence_** $A \backslash B \coloneqq \\{x \in E \mid x \in A \text{ et } x \notin B\\}$. La différence $E \backslash A$ est appelée **_complémentaire_** de $A$ dans $E$.
+{% definition "Union, intersection et différence" %}
+Soient $A$ et $B$ deux parties d'un ensemble $E$. On définit :
 
-{% info "**Paradoxe de Russell**" %}
-La définition intuitive des ensembles mène à des contradictions si l'on autorise n'importe quelle propriété en compréhension, sans partir d'un ensemble $E$ déjà connu. Considérons « l'ensemble » des ensembles qui ne sont pas éléments d'eux-mêmes :
+- leur **_union_** $A \cup B \coloneqq \\{x \mid x \in A \text{ ou } x \in B\\}$,
+- leur **_intersection_** $A \cap B \coloneqq \\{x \mid x \in A, x \in B\\}$. Si $A \cap B = \varnothing$, on dit que $A$ et $B$ sont **_disjoints_**,
+- leur **_différence_** $A \backslash B \coloneqq \\{x \mid x \in A, x \notin B\\}$. La différence $E \backslash A$ est appelée **_complémentaire_** de $A$ dans $E$.
 
-<div>
-$$
-R \coloneqq \\{x \mid x \notin x\\}
-$$
-</div>
+{% enddefinition %}
 
-Si $R \in R$, alors $R \notin R$ par définition de $R$, et si $R \notin R$, alors $R \in R$. Les deux cas sont impossibles : $R$ ne peut pas être un ensemble. C'est le [paradoxe de Russell](https://fr.wikipedia.org/wiki/Paradoxe_de_Russell) (1901), qui utilise le même argument que le [théorème de Cantor](../fonctions-cardinalité/#théorème-cantor).
-
-Pour l'éviter, la [théorie axiomatique des ensembles](https://fr.wikipedia.org/wiki/Th%C3%A9orie_des_ensembles_de_Zermelo-Fraenkel) ne forme un ensemble en compréhension qu'**à l'intérieur d'un ensemble déjà construit**, et ne construit de nouveaux ensembles que par des opérations autorisées (paires, unions, ensemble des parties, _etc_). C'est ce que l'on fait ici : on part des ensembles de nombres usuels et on construit à partir d'eux produits cartésiens, mots, ensembles des parties et suites. La vision intuitive des ensembles suffit alors.
-{% endinfo %}
-
-## <span id="ensembles-usuels"></span>Ensembles usuels
-
-On suppose connus, au moins intuitivement, les ensembles de nombres usuels :
-
-- $\mathbb{N} \coloneqq \\{0, 1, 2, \dots \\}$ l'ensemble des entiers positifs (qui contient $0$),
-- $\mathbb{Z}$ l'ensemble des entiers relatifs,
-- $\mathbb{Q}$ l'ensemble des fractions (rationnels),
-- $\mathbb{R}$ l'ensemble des réels, et $[a, b]$ l'intervalle des réels $x$ tels que $a \leq x \leq b$ ($[a, b[$ si l'on exclut $b$, _etc_).
 
 ## <span id="produit-cartésien"></span>Produit cartésien
 
