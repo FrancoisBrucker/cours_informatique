@@ -96,6 +96,8 @@ Cours en 4 parties et 4 DM :
 
 ### Semaine 1
 
+> 25/01-31/01 6h
+
 #### Mercredi : qu'est-ce qu'un algorithme
 
 > 2h
@@ -111,19 +113,6 @@ Notions abordées :
 {% aller %}
 [bases théoriques de l'algorithmie](/cours/algorithmie/1-algorithme/bases-théoriques)
 {% endaller %}
-
-
-<!-- TBD 2026/27
-
-Donner un premier DM avec les bases de python du S1.
-
-Utilisations de :
-
-- objets, fonctions (et lambdas)
-- listes et dictionnaires
-
-Avec de petits algos
--->
 
 #### Vendredi : écrire des algorithmes
 
@@ -157,27 +146,37 @@ Pour aller plus loin :
 
 <!-- TBD année prochaine 
 
-mettre un DM d'algo pour vérifier que Ok niveau algo base.
-
+- mettre un DM d'algo pour vérifier que Ok niveau algo base.
+- faire des exos d'une semaine sur l'autre avec test la rentrée
 prog sur l'année en 4 séquences alternée :
 
 1. code et DM algo  de production d'algorithmes idiots en python
-2. algo et DM code  de bonnes pratiques avec tests/code etc.
-3. code et DM algo  ET de l'année passée
-4. algo et DM code  ET de l'année passée
+2. code et DM algo  ET de l'année passée
+3. algo et DM code  ET de l'année passée
+
+Partie I algo/preuve/complexité algo et problème
+ 1 - CM - TD - TD
+ 2 - XXX
+ 3 - CM - TD 
+ 4 - XXX
+ 5 - TD - TD => CM - TD
+ 6 - CM      => TD
+ 7 - DS 
+Partie II structure de donnée matrice et tuples / et linéaire (pile/file/liste chaînée)
+ 7 - TD - TD => CM - TD (c'est la même semaine que le DS)
+ 8 - CM 
+ 9 - TD
+Partie III liste/dictionnaires/complexité amortie
+10 - XXX
+11 - CM - TD - TD
+12 - TD     => CM
+13 - XXX
+14 - TD - TD
 -->
 
 ### Semaine 2
 
-{% prerequis %}
-
-1. Rappels : [créer un projet python avec vscode](/cours/coder-et-développer/apprendre-programmation/coder-projets/outils/éditeur-vscode/)
-2. [Bases de système d'exploitation](/cours/système-et-réseau/bases-système/)
-3. [Modules externes python](/cours/coder-et-développer/apprendre-programmation/coder-projets/outils/modules-externes-python/)
-4. [tester son code](/cours/coder-et-développer/apprendre-programmation/coder-projets/écrire-code/tests-unitaires/)
-5. [Développer un projet informatique](/cours/coder-et-développer/écrire-code/tutoriel-hello-dev/)
-
-{% endprerequis %}
+> 08/02-14/02 4h
 
 #### Mercredi matin : complexité
 
