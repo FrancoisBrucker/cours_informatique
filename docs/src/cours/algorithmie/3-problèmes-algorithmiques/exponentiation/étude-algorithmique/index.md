@@ -350,7 +350,7 @@ L'exponentiation indienne n'a donc pas exactement le nombre minimum de multiplic
 Sous l'angle du nombre de multiplications, le calcul d'une exponentielle $x^n$ peut s'écrire comme :
 
 <span id="suite-multiplicative"></span>
-{% definition %}
+{% definition "Suite multiplicative" %}
 
 Une **_suite multiplicative pour $x^n$_** est une suite finie $(a_i)_{0\leq i \leq r}$ telle que :
 

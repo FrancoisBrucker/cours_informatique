@@ -94,7 +94,7 @@ La méthode la plus simple, on compte tout. C'est ce qu'on a fait avec les liste
 
 ### Définition de l'analyse par agrégat
 
-{% definition %}
+{% definition "Analyse par agrégat" %}
 **_L'analyse par agrégat_** consiste à considérer l'ensemble des $m$ exécutions comme un **tout**.
 
 On évalue la complexité des $m$ opérations en même temps, sans distinguer les différentes opérations.
@@ -165,7 +165,7 @@ La méthode comptable va associer des coûts différents à chaque opération, a
 
 ### Définition de la méthode comptable
 
-{% definition %}
+{% definition "Méthode comptable" %}
 
 La **_méthode comptable_** pour calculer la complexité totale de $m$ exécutions successives d'un même algorithme consiste à associer à la $i$ème exécution de coût réel $c_i$ un **_coût amorti_** $\hat{c_i}$ tel que pour tout $1 \leq k \leq m$ :
 
@@ -197,7 +197,7 @@ Cette méthode de calcul est une généralisation des deux méthodes précédent
 
 ### Définition de l'analyse par potentiel
 
-{% definition %}
+{% definition "Analyse par potentiel" %}
 L'**_analyse par potentiel_** calcule la complexité totale de $m$ exécutions successives d'un même algorithme consiste à associer à la $i$ème exécution de coût réel $c_i$ un **_potentiel_** $\Omega(i)$ tel que $\Omega(i) \geq \Omega(0)$ pour tout $i \geq 1$ (on prend généralement $\Omega(0) = 0$)
 
 Le **_coût amorti_** $\widehat{c_i}$ de la $i$ème exécution est alors défini tel que :

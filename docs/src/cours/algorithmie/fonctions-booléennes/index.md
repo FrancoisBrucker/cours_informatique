@@ -21,7 +21,7 @@ eleventyComputed:
 
 <span id="définition-fonction-booléenne"></span>
 
-{% definition %}
+{% definition "Fonction booléenne" %}
 Une **_fonction booléenne_** est une fonction
 
 <div>
@@ -61,7 +61,7 @@ Il y a 4 fonctions différentes dont l'entrée est réduite à 1 bit :
 
 On les décrit avec leurs On les représentent via leurs [tables de vérité](https://fr.wikipedia.org/wiki/Table_de_v%C3%A9rit%C3%A9) :
 
-{% definition %}
+{% definition "OU, ET et OU exclusif" %}
 
 On décrit les 3 fonctions $f: \\{0, 1\\}^2 \rightarrow \\{0, 1\\}$ **_OU_**, **_ET_** **_OU exclusif_** comme étant :
 
@@ -136,7 +136,7 @@ On a :
 
 Vous savez quoi, on peut même faire mieux en utilisant la fonction $\text{NAND}(x, y)$.
 
-{% definition %}
+{% definition "NAND" %}
 
 La fonction $\text{NAND}(x, y)$ est définie telle que :
 
@@ -337,7 +337,7 @@ Pour éviter toute confusion entre les entiers on écrira :
 
 ### Booléen
 
-{% definition %}
+{% definition "Booléens et bits" %}
 
 On note $b$ la bijection $b: \\{0, 1\\} \rightarrow \\{\text{Vrai}, \text{Faux}\\}$ telle que :
 
@@ -364,7 +364,7 @@ Un tableau de bit pourra être interprété de deux façons complémentaires :
 > 
 On utilise la représentation binaire classique :
 
-{% definition %}
+{% definition "Entiers non signés" %}
 
 On note $u$ la bijection $u: \\{0, 1\\}^\star \rightarrow \mathbb{N}$ telle que :
 
@@ -493,7 +493,7 @@ Calculer l'opposé d'un tableau de bit se fait en temps linéaire uniquement ave
 
 On a tout en notre possession pour associer des entiers relatifs aux tableaux de bit :
 
-{% definition %}
+{% definition "Entiers signés" %}
 
 On note $i_n: \\{0, 1\\}^n \rightarrow  [-2^{n-1}\mathrel{\{.\}\\,\{.\}} 2^{n-1}-1]$ la bijection telle que :
 
@@ -535,7 +535,7 @@ Remarquez deux choses :
 - Un même tableau de bit dont le bit de poids fort vaut 1 peut être vu comme un entier positif ou négatif
 - il ne suffit pas de changer le bit de signe pour avoir l'opposé d'un nombre.
 
-{% definition %}
+{% definition "Tableau signé, non signé" %}
 
 Un tableau de bit considéré comme :
 

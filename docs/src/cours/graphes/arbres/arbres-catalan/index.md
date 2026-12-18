@@ -18,7 +18,7 @@ Commençons par les définir de façon visuelle : Un **_arbre de Catalan_** est 
 
 Notez bien que les arbres de catalan sont une **généralisation stricte** des arbres planaires où chaque nœud a au plus 2 enfants. L'exemple précédent n'est pas planaire (un nœud n'a qu'un enfant droit). Pour éviter toute confusion, considérez la définition suivante, utilisant les suites finies de `0` et de `1` (d'où l'utilisation d'arbre binaires) :
 
-{% definition %}
+{% definition "Suites finies de 0 et de 1" %}
 L'ensemble des suites finies de 0 et de 1 est notée $\\{0, 1\\}^\star$ :
 <div>
 $$
@@ -28,7 +28,7 @@ $$
 
 Avec $\epsilon$ la suite vide et $\\{0, 1\\}^n$ le produit cartésien de taille $n$ de $\\{0, 1\\}$.
 {% enddefinition  %}
-{% definition %}
+{% definition "Arbre de Catalan" %}
 Un **_arbre de Catalan_** (ou **_arbre binaire_**) $\tau$ est un sous ensemble de $\\{0, 1\\}^\star$ tel que :
 
 - $\epsilon \in \tau$
@@ -140,7 +140,7 @@ C_n = \frac{1}{n + 1}\binom{2n}{n}
 $$
 </div>
 {% endnote %}
-{% definition %}
+{% definition "Nombres de Catalan" %}
 Les $C_n$ sont appelé [nombres de catalan](https://fr.wikipedia.org/wiki/Nombre_de_Catalan)
 {% enddefinition %}
 {% info %}
@@ -344,7 +344,7 @@ $$
 
 ## Arbres binaires complet
 
-{% definition %}
+{% definition "Arbre de Catalan complet" %}
 Un **_arbre de Catalan complet_** (ou **_arbre binaire complet_**) $\tau$ est :
 
 - un arbre de catalan

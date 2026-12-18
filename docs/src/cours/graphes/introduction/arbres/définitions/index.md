@@ -12,7 +12,7 @@ eleventyComputed:
 
 Explorer les propriétés et l'intérêt de l'arbre.
 
-{% definition %}
+{% definition "Arbre" %}
 Un **_arbre_** est un _graphe_ $T = (V, E)$ qui est :
 
 - [connexe](../../chemins-cycles-connexite/#définition-connexe)
@@ -28,7 +28,7 @@ Par exemple, seul le graphe du milieu est un arbre parmi les 3 graphes ci-dessou
 
 Finissons cette partie par une définissions filant la métaphore botaniste :
 
-{% definition %}
+{% definition "Forêt" %}
 Un _graphe_ dont chaque partie connexe est un arbre est appelée une **_forêt_**.
 
 {% enddefinition %}
@@ -36,7 +36,7 @@ Un _graphe_ dont chaque partie connexe est un arbre est appelée une **_forêt_*
 
 Les définitions précédentes concernaient les graphes, il existe un pendant pour les graphes orientés, les arborescences :
 
-{% definition %}
+{% definition "Arborescence" %}
 Une _**arborescence**_ est un graphe orienté $G = (V, E)$ tel que :
 
 - si $xy \in E$ alors $yx \notin E$
@@ -47,7 +47,7 @@ Une _**arborescence**_ est un graphe orienté $G = (V, E)$ tel que :
 
 On a parfois envie que les chemin ailles vers la racine plutôt qu'en partent et a pour ça la notion d'arbre dirigé enraciné :
 
-{% definition %}
+{% definition "Arbre dirigé enraciné" %}
 Un _**arbre dirigé enraciné en $r$**_ (on dit aussi _**arbre dirigé planté en $r$**_) est un graphe orienté $G = (V, E)$ si et seulement le graphe $G' = (V, E')$ tel que $xy \in E'$ si et seulement si $yx \in E$ est une arborescence de racine $r$.
 
 {% enddefinition %}
@@ -120,10 +120,10 @@ Les trois propositions suivantes sont équivalentes :
 
 ## Sommets et feuilles
 
-{% definition %}
+{% definition "Feuille et sommet interne d'un arbre" %}
 Une **_feuille_** d'un arbre $T = (V, E)$ est un sommet de degré 1. Un **_sommet interne_** est un sommet de degré strictement supérieur à 1.
 {% enddefinition %}
-{% definition %}
+{% definition "Feuille et sommet interne d'une arborescence" %}
 Une **_feuille_** d'une arborescence $T = (V, E)$ est un sommet de degré sortant 0. Un **_sommet interne_** est un sommet de degré sortant strictement supérieur à 0.
 {% enddefinition %}
 
@@ -198,7 +198,7 @@ Le même raisonnement implique que supprimer une arête d'un arbre produit une f
 
 Les deux exercices précédents nous permettent de conclure sur l'existence des **_ordres d'effeuillage_** pur tout arbre :
 
-{% definition %}
+{% definition "Ordre d'effeuillage" %}
 
 Pour tout arbre $T = (V, E)$, les ordres $x_1, \dots, x_n$ de ses sommets tels que $T \backslash \\{x_1, x_2, \dots x_i\\}$ est un arbre pour tout $1\leq i < \vert V \vert$ sont appelées **_ordre d'effeuillage_**.
 {% enddefinition %}

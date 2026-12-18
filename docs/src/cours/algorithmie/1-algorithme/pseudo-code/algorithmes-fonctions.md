@@ -13,7 +13,7 @@ Le pseudo-code permet d'écrire des algorithmes de façon claire et sans ambigu�
 
 ## Algorithme
 
-{% definition %}
+{% definition "Algorithme en pseudo-code" %}
 Un **_algorithme_** est une suite d'instructions de pseudo-code qui, à partir de paramètres d'entrée de type déterminé, rend une sortie de type déterminé. En pseudo-code, il s'écrit comme un bloc :
 
 ```pseudocode
@@ -117,7 +117,7 @@ algorithme bonjour(prénom: str):
 
 Dans un programme, de nombreuses phases sont répétées à divers endroits du code (sommer ou multiplier des vecteurs 3D dans un moteur physique par exemple). Pour éviter de devoir replacer toutes ces instructions à chaque fois on définit des _sous-programmes_ réutilisables à volonté, appelés **_fonctions_**.
 
-{% definition %}
+{% definition "Fonction" %}
 Une **_fonction_** est un algorithme. Elle a ainsi :
 
 - un nom
@@ -257,7 +257,7 @@ Vérifiez toujours très soigneusement vos algorithmes lorsque vous créez des t
 
 Lorsque l'on définit un algorithme ou une fonction on explicite le type des objets en entrée et en sortie :
 
-{% definition %}
+{% definition "Signature de fonction" %}
 Une **_signature de fonction_** associe :
 
 - son nom
@@ -278,7 +278,7 @@ Ou, lorsque le nom des paramètres peut être utile on pourra les ajouter ainsi 
 
 {% enddefinition %}
 
-{% definition %}
+{% definition "Type d'un algorithme" %}
 Le **_type_** d'un algorithme est sa signature sans son nom.
 
 {% enddefinition %}

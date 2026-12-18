@@ -26,7 +26,7 @@ Cette technique de séparation des pouvoirs via des utilisateurs et des droits s
 
 Du point de vue du système d'exploitation :
 
-{% definition %}
+{% definition "Utilisateur" %}
 Un **_utilisateur_**  un utilisateur est une entité permettant d'exécuter des processus. 
 
 Il peut utiliser uniquement les éléments (logiciel, fichier, dossier, ...) qui lui appartiennent ou qui appartiennent à ses groupes.
@@ -49,7 +49,7 @@ Il existe de nombreux groupes et utilisateurs utilisés par le système pour seg
 [Le super-utilisateur](https://fr.wikipedia.org/wiki/Utilisateur_root)
 {% endlien %}
 
-{% definition %}
+{% definition "Utilisateur root" %}
 L'**_utilisateur `root`_**, aussi appelé **_super utilisateur_** est l'utilisateur lié au système d'exploitation. Comme **Tout** processus a un propriétaire il existe toujours et est le propriétaire des process (démons) et interfaces du système d'exploitation.
 
 {% enddefinition %}
@@ -62,7 +62,7 @@ Le super-utilisateur a ainsi tous les droits (peut aller partout, réserver auta
 [L'administrateur système](https://fr.wikipedia.org/wiki/Administrateur_syst%C3%A8me)
 {% endlien %}
 
-{% definition %}
+{% definition "Groupe des administrateurs" %}
 **_Le groupe des administrateurs systèmes_** permet de modifier des paramètres systèmes d'exécuter ou stopper des démons et d'installer de nouveaux logiciels. Ces utilisateurs ont moins de pouvoirs que root qui peut tout faire mais permettent d'administrer le système au quotidien.
 {% enddefinition %}
 
@@ -90,7 +90,7 @@ Tous les autres utilisateurs qui ne peuvent exécuter que des programmes simples
 
 Du point de vue du système d'exploitation la gestion des droits se fait via les dossiers et les fichiers : 
 
-{% definition %}
+{% definition "Propriétaire" %}
 
 Les droits d'un processus ou d'un fichier/dossier sont liés à leur **_Le propriétaire_** :
 
@@ -105,7 +105,7 @@ Pour un processus le système d'exploitation décide de ses droits selon le type
 
 Pour un fichier/dossiers, les droits sont déterminés pour chaque utilisateur et sont appelés **_permissions_** :
 
-{% definition %}
+{% definition "Permissions" %}
 
 Chaque fichier et dossiers va accorder à des utilisateur ou groupe d'utilisateur des **_permissions_**. Il y en a trois types :
 

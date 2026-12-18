@@ -40,7 +40,7 @@ Le modèle du pseudo-code n'est pas la seule façon d'écrire des algorithmes. L
 
 Les programmes écrits sous la forme de pseudo-code sont équivalents (on le verra) aux algorithmes écrits grâce à une machine de Turing. Les modèles équivalents sont alors dits **_Turing complet_** :
 
-{% definition %}
+{% definition "Turing complet" %}
 Un système est dit [Turing complet](https://fr.wikipedia.org/wiki/Turing-complet) si tout programme du système peut s'écrire en pseudo-code et réciproquement.
 {% enddefinition %}
 
@@ -54,7 +54,7 @@ Avoir un modèle Turing complet nous assure, en suivant la thèse de Church-Turi
 
 Une machine de Turing est une structure minimaliste permettant d'être exécutée pour réaliser son programme. Commençons par définir sa structure :
 
-{% definition %}
+{% definition "Machine de Turing" %}
 Une **_machine de Turing_** est composée :
 
 - d'un **_ruban_** (supposé infini) constitué de cases contiguës pouvant chacune contenir soit le caractère `0` soit le caractère `1`
@@ -91,7 +91,7 @@ Par l'automate :
 
 Une machine c'est donc un **programme** (la fonction de transition) qui agit à partir de **données** (le ruban). Une machine de Turing n'a d'intérêt que si elle est **exécutée** :
 
-{% definition %}
+{% definition "Exécution d'une machine de Turing" %}
 L'**_exécution_** d'une machine de Turing se déroule comme suit :
 
 1. initialisation :
@@ -143,7 +143,7 @@ Remarquez la minimalité du fonctionnement :
 
 Et pourtant (nous le verrons dans quelque temps), elle capte toutes les possibilités d'un algorithme. Voyons juste ici comment ajouter une entrée et une sortie à une machine de Turing et faisons tourner le tout sur un exemple :
 
-{% definition %}
+{% definition "Paramètre d'entrée d'une machine de Turing" %}
 Le **_paramètre d'entrée_** de l'exécution d'une machine de Turing $M$ est une suite **finie** $E$ (pouvant être vide) de caractères `0` et `1`.
 
 Lors de l'initialisation de l'exécution de la machine on rajoute deux étapes :
@@ -156,7 +156,7 @@ L'exécution de la machine $M$ avec l'entrée $E$ s'écrit : $M(E)$
 
 Il existe plusieurs définitions de la sortie d'une machine de Turing, nous prenons celle-ci, qui est symétrique à l'entrée :
 
-{% definition %}
+{% definition "Sortie d'une machine de Turing" %}
 La **_sortie_** d'une machine de Turing est constituée de la partie finie du ruban allant du curseur à la case contenant le caractère `1` le plus à droite de celui-ci.
 {% enddefinition %}
 {% info %}
@@ -273,7 +273,7 @@ Le lambda calcul est une autre forme d'écriture équivalente au pseudo-code. On
 
 Le lambda calcul est formé d'un ensemble (les $\lambda$-termes) et de deux opérations (les $\alpha-$ et $\beta-$ réductions) sur celui-ci.
 
-{% definition %}
+{% definition "λ-termes" %}
 Soit $\mathcal{V}$ un ensemble infini dénombrable appelé **_variables_**. L'ensemble des **_$\lambda$-termes_** sur $\mathcal{V}$ est le plus petit ensemble $\Lambda$ tel que :
 
 - $\mathcal{V} \subset \Lambda$
@@ -309,7 +309,7 @@ est ambigu. Le $x$ rouge correspond-il au paramètre de la première ou de la se
 
 Comme on a une infinité de variables à notre disposition, c'est toujours possible en renommant si nécessaire les paramètres de $u$ par une variable non encore utilisée. Formalisons cette opération :
 
-{% definition %}
+{% definition "Variables libres et liées" %}
 Pour un $\lambda$-terme $u$ on définit ses **_variables libres $\operatorname{fv}(u)$_** (_free variable_) et ses **_variables liées $\operatorname{bv}(u)$_** (_bound variable_) récursivement :
 
 - $\operatorname{fv}(x) = \\{x\\}$ et $\operatorname{bv}(x) = \emptyset$ si $x$ est une variable,
@@ -318,7 +318,7 @@ Pour un $\lambda$-terme $u$ on définit ses **_variables libres $\operatorname{f
 
 {% enddefinition %}
 
-{% definition %}
+{% definition "Substitution" %}
 Soit $x\in \mathcal{V}$ et $u$, $v$ deux $\lambda$-termes tels que : 
 
 - $x \notin \operatorname{bv}(u)$ 
@@ -342,14 +342,14 @@ $$
 
 On peut maintenant définir le renommage d'un paramètre :
 
-{% definition %}
+{% definition "α-renommage" %}
 Soit $\lambda x \cdot u$ une abstraction et $y$ une variable tels que $x, y \notin \operatorname{bv}(u)$ et $y \notin \operatorname{fv}(u)$, un **_$\alpha$-renommage_** est l'opération qui consiste à remplacer : $\lambda x \cdot u$ par $\lambda y \cdot u[x \coloneqq y]$.
 
 {% enddefinition %}
 
 Toutes ces précautions nous permettent de définir proprement une "_exécution_" d'un $\lambda$-terme, appelée $\beta$-réduction :
 
-{% definition %}
+{% definition "β-réduction" %}
 La **_$\beta$-réduction_** d'un $\lambda$-terme $(\lambda x \cdot u) v$ tel que $x \notin \operatorname{bv}(u)$ et $\operatorname{fv}(v) \cap \operatorname{bv}(u) = \emptyset$, est l'opération qui la remplace par $u[x \coloneqq v]$.
 {% enddefinition %}
 

@@ -25,7 +25,7 @@ L'organisation de cette structure est différente selon les OS mais on retrouver
 
 Lorsque l'on démarre un ordinateur, il faut commencer par trouver le noyau du système d'exploitation appelé **_bootloader_**. Le bootloader et le noyau se trouvent dans [une partition spéciale](https://fr.wikipedia.org/wiki/Partition_(informatique)) du disque dur de démarrage.
 
-{% definition %}
+{% definition "Partition" %}
 [Une **_partition_**](https://fr.wikipedia.org/wiki/Partition_(informatique)) est une partie d'un disque dur. 
 {% enddefinition %}
 

@@ -10,7 +10,7 @@ eleventyComputed:
 ---
 
 
-{% definition %}
+{% definition "Réseau" %}
 Un **_réseau_** est un graphe (simple) orienté $G=(V, E)$ avec :
 
 - une **_capacité_** $c : E \rightarrow \mathbb{R}^{+\star}$ (réels strictement positifs)
@@ -25,7 +25,7 @@ exemple de réseau :
 Notez que si on veut une capacité nulle, il suffit de supprimer l'arc
 {% endinfo %}
 
-{% definition %}
+{% definition "Flot" %}
 Un **_flot_** dans un réseau donné est une application $f : E \rightarrow \mathbb{R}^{+}$ telle que :
 
 - $0 \leq f(u) \leq c(u)$ pour tout arc $u \in E$
@@ -40,7 +40,7 @@ Exemple de flot (nombres en bleu) :
 
 On peut d'ores et déjà noter qu'il existe toujours un flot dans n'importe quel réseau, le flot nul qui vaut $0$ pour tout arc.
 
-{% definition %}
+{% definition "Coupe" %}
 Une **_coupe_** est déterminée à partir d'un ensemble $S \subseteq V$ contenant $s$ et pas $p$. En notant $\overline{S} = V \backslash S$ le complémentaire de $S$, une coupe, notée $(S, \overline{S})$ est l'ensemble des arcs ayant leurs origines dans $S$ et leurs extrémités dans $\overline{S}$.
 {% enddefinition %}
 
@@ -50,7 +50,7 @@ Notez bien qu'une coupe $S$ n'est pas forcément connexe dans $G$. Exemples de c
 - $(V \backslash \\{p\\}, \\{p\\})$ qui contient les arcs $dp$ et $ep$
 - $(\\{s, d\\}, \overline{\\{s, d\\}})$ qui contient les arcs : $sa$, $sb$, $dp$ et $de$
 
-{% definition %}
+{% definition "Capacité d'une coupe" %}
 La **_capacité d'une coupe_** $c(S, \overline{S})$ est la somme des capacités des arcs de la coupe :
 
 $$c(S, \overline{S}) = \sum_{xy \in (S, \overline{S})}c(xy)$$

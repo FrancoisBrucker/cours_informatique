@@ -8,13 +8,13 @@ authors:
 
 Le but de ce projet est de trouver des palindromes dans un texte.
 
-{% definition %}
+{% definition "Palindrome" %}
 Une chaîne de caractères $s$ de longueur $n > 0$ est un ***palindrome*** si : $s[i] = s[n-1-i]$ pour tout $0 \leq i < n$
 {% enddefinition %}
 
 Par exemple `lol`, `elle` ou `snobons` sont des palindromes en Français. De façon plus générale, on appelle ***phrase palindrome***, les chaînes de caractères dont la concaténation de leurs lettres forme un palindrome :
 
-{% definition %}
+{% definition "Phrase palindrome" %}
 Soit $s$ une chaîne de caractères écrite en Français. On définit  $s^\star$ la sous-chaîne de $s$ ne contenant que les lettres de $s$ dont on a supprimé les accents et mis en majuscule.
 
 La chaîne $s$ est une ***phrase palindrome*** si $s^\star$ est un palindrome (donc également non vide).

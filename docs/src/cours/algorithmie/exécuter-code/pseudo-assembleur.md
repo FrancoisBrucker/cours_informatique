@@ -17,7 +17,7 @@ Nous allons présenter une version _"minimale"_ de pseudo-code que nous appeller
 
 ## Objet et variables
 
-{% definition %}
+{% definition "Objets du pseudo-assembleur" %}
 Les objets que peut manipuler le pseudo-assembleur sont les caractères `0` et `1` et les suites finies de ces caractères.
 {% enddefinition %}
 
@@ -29,7 +29,7 @@ o = 1011001
 
 Dans un pseudo-code, l'endroit où sont stockés les objets n'est pas défini, dans le pseudo-assembleur, on les stocke explicitement dans un tableau nommé **_mémoire_** :
 
-{% definition %}
+{% definition "Mémoire" %}
 La **_mémoire_** est un tableau $M$ de taille $N$ où chaque case peut contenir soit le caractère `0`, soit le caractère `1`.
 {% enddefinition %}
 
@@ -61,25 +61,25 @@ Comme toute convention, certains prennent la convention opposée, dite **_little
 
 Ce stockage permet de définir les références :
 
-{% definition %}
+{% definition "Référence" %}
 Une _**référence**_ d'un objet est l'adresse du premier indice en mémoire le contenant.
 {% enddefinition %}
 
 Une variable est alors une référence nommée :
 
-{% definition %}
+{% definition "Variable" %}
 Une _**variable**_ est un nom auquel est associé une référence à un objet.
 {% enddefinition %}
 
 La mémoire étant finie, la référence à un objet est toujours codée sur $S = \log_2(N)$ bits.
 
-{% definition %}
+{% definition "Taille de la mémoire" %}
 La taille $N$ de la mémoire sera toujours une puissance de $2$. On notera $S = \log_2(N)$, la taille (entière et en bit) du codage binaire d'une adresse.
 {% enddefinition %}
 
 Ceci permet de définir rigoureusement un tableau :
 
-{% definition %}
+{% definition "Tableau" %}
 Un _**tableau**_ de taille $n$ est suite finie et contiguë de $n \cdot S$ cases mémoire. Chaque $S$ bits successifs en mémoire contient la référence d'un objet.
 {% enddefinition %}
 
@@ -282,7 +282,7 @@ Les tests en pseudo-code sont de deux types :
 
 Ils n'existent pas à proprement parler en pseudo-assembleur, mais ils peuvent être simulé grâce aux **_drapeaux_**.
 
-{% definition %}
+{% definition "Drapeau" %}
 Un **_drapeau_** (**_flag_**)  est une variable binaire affectée automatiquement après une opération.
 {% enddefinition %}
 
@@ -295,7 +295,7 @@ Comme les nombres négatifs seront codés en [Complément à deux](https://fr.wi
 
 On peut donc faire tout nos test en utilisant uniquement le drapeau `ZÉRO` :
 
-{% definition %}
+{% definition "Drapeau ZÉRO" %}
 Le pseudo-assembleur possède un drapeau `ZÉRO` qui vaut `1` si la dernière opération arithmétique ou logique a donné un résultat de zéro, et `0` sinon.
 {% enddefinition %}
 
@@ -309,7 +309,7 @@ On peut créer les mêmes tests en pseudo-assembleur et en pseudo-code.
 
 Enfin, pour permettre de construire les structures de contrôle du pseudo-code, on ajoute les **_sauts conditionnels_** :
 
-{% definition %}
+{% definition "Saut conditionnel" %}
 Un saut conditionnel est de la forme :
 
 ```python
@@ -357,7 +357,7 @@ Les opérations autorisées en pseudo-code sont de deux ordres : logique et arit
 
 Par exemple l'addition (2 paramètres et une sortie) ou la négation (1 paramètre et une sortie). Notez que les opérations qui rendent plus que une sortie (comme la division euclidienne par exemple) peuvent être décomposées en plusieurs opérations rendant chacune une unique sortie (division entière et modulo pour la division euclidienne).
 
-{% definition %}
+{% definition "Opération" %}
 
 Le schéma général d'une **_opération_** en pseudo-assembleur est :
 
@@ -376,7 +376,7 @@ Les paramètres d'entrées et la sortie sont stockés dans des [registres](https
 
 ### Registres
 
-{% definition %}
+{% definition "Registre" %}
 
 Un **_registre_** est une mémoire de taille $S$ (donc suffisante pour stocker une adresse). Il en existe deux types :
 

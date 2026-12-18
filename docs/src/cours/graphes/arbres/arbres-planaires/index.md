@@ -20,7 +20,7 @@ Car les enfants de la racine ne sont pas placés de la même manière. En numér
 
 Pour éviter d'avoir des nœuds avec une même numérotations et avoir une définition formelle, on encode tout le chemin :
 
-{% definition %}
+{% definition "Suites finies d'entiers" %}
 L'ensemble des suites finies d'entiers strictement positifs ($\mathbb{N}^\star$) est noté $U$. On peut le définir tel que :
 
 <div>
@@ -31,7 +31,7 @@ $$
 
 Avec $\epsilon$ la suite vide et $(\mathbb{N}^\star)^n = \mathbb{N}^\star \times \dots \times \mathbb{N}^\star$ le produit cartésien de taille $n$ de l'ensemble $\mathbb{N}^\star$ des entiers strictement positifs.
 {% enddefinition  %}
-{% definition %}
+{% definition "Arbre planaire" %}
 Un **_arbre planaire_** $\tau$ est un sous ensemble de $U$ tel que :
 
 - $\epsilon \in \tau$
@@ -80,7 +80,7 @@ Les deux remarques sont fondamentales, puisque tout mot ayant les 2 propriétés
 
 On en déduit que ces mots de tailles $2p$ forment une bijection avec les arbres plantés à $p+1$ sommets. On se convaincra aisément que l'on peut aussi les décrire comme suit :
 
-{% definition %}
+{% definition "Chemin de Dyck" %}
 On appelle **_chemin de [Dyck](https://fr.wikipedia.org/wiki/Walther_von_Dyck)_** une suite finie $(u_i)_{1\leq i \leq 2p}$ de longueur $2p$ telle que :
 
 1. $u_i \in \\{-1, 1\\}$ pour tout $1\leq i \leq 2p$

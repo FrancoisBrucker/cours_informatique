@@ -16,7 +16,7 @@ eleventyComputed:
 
 Commençons par définir ce que l'on cherche à faire :
 
-{% definition %}
+{% definition "Coloration" %}
 Soit $G=(V, E)$ un graphe. Une **_$k$-coloration_** de $G$ est une fonction $c: V \to \\{1,\dots, k\\}$ telle que pour toute arête $xy \in E$, $c(x) \neq c(y)$.
 {% enddefinition %}
 
@@ -75,7 +75,7 @@ Explicitons cette borne minimum de coloration :
 
 <span id="définition-notation-coloration-minimum"></span>
 
-{% definition %}
+{% definition "Nombre chromatique" %}
 
 Soit $G=(V, E)$ un graphe. On note $\chi(G)$ le nombre minimum de couleurs qu'il faut pour colorier ses sommets et on l'appelle **_nombre chromatique de $G$_**.
 
@@ -256,7 +256,7 @@ Le problème de la 2-colorabilité définit une classe très importante de graph
 
 <span id="définition-biparti"></span>
 
-{% definition %}
+{% definition "Graphe biparti" %}
 Un graphe $G=(V, E)$ est **_biparti_** s'il existe une bipartition $V_1$ et $V_2$ de $V$ ($V_1 \cap V_2 = \varnothing$ et $V_1 \cup V_2 = V$) en deux [stables](../structure/#définition-stable).
 {% enddefinition  %}
 
@@ -523,7 +523,7 @@ Cet proposition toute simple montre que l'on peut parfois utiliser des coloratio
 
 Attention cependant, cela ne marche pas toujours. Il n'est par exemple pas possible de se restreindre (comme on en aurait envie) à une clique de taille maximum de $G$ (puisque $\omega(G) \leq \chi(G)$ pour tout graphe $G$) puis d'étendre sa coloration à tout le graphe. Cela ne marche pas : [graphe de Mycielski](https://fr.wikipedia.org/wiki/Graphe_de_Mycielski) est sans triangle (donc avec $\omega(G) = 2$) dont le nombre chromatique peut être aussi grand qu'on veut !
 
-{% definition %}
+{% definition "Graphes de Mycielski" %}
 **_Les graphes de Mycielski_**, notés $M_k = (V_k, E_k)$ pour tous $k\geq 2$ sont définis récursivement tels que $M_2 = (\\{u, v\\}, \\{uv \\})$ est le graphe complet à 2 sommets et $M_{k+1} = (V_{k+1}, E_{k+1})$ :
 
 <div>
@@ -585,7 +585,7 @@ Coller plusieurs graphes ensemble pour en former un plus gros peut se faire de m
 
 Commençons par la plus simple, qui ne rajoute aucune arête entre les deux graphes que l'on compose :
 
-{% definition %}
+{% definition "Union de graphes" %}
 Soient $G_1 = (V_1, E_1)$ et $G_2 = (V_2, E_2)$ deux graphes. On note $G_1 + G_2$ le graphe :
 
 <div>
@@ -634,7 +634,7 @@ Donnez une coloration optimale de
 
 On peut aussi utiliser l'approche opposée, qui consiste à ajouter toutes les arêtes possibles entre les deux graphes :
 
-{% definition %}
+{% definition "Liaison forte" %}
 Soient $G_1 = (V_1, E_1)$ et $G_2 = (V_2, E_2)$ deux graphes. On note $G_1 \vee G_2$ la **liaison forte** entre $G_1$ et $G_2$. C'est le graphe :
 
 <div>
@@ -682,7 +682,7 @@ Donnez une coloration optimale de
 
 Enfin, de façon plus subtile :
 
-{% definition %}
+{% definition "Produit cartésien de graphes" %}
 Soient $G_1 = (V_1, E_1)$ et $G_2 = (V_2, E_2)$ deux graphes. On note $G_1 \square G_2$ le **produit cartésien** entre $G_1$ et $G_2$. C'est le graphe :
 
 <div>

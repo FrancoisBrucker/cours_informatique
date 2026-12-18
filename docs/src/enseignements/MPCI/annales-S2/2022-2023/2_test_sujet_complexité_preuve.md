@@ -12,7 +12,7 @@ Vous avez 15min pour faire le test.
 
 Le but de ce test est d'étudier les ***cols*** d'un tableau.
 
-{% definition %}
+{% definition "Col d'un tableau" %}
 Un ***col*** d'un tableau d'entiers $T$ de taille $n > 1$ est un indice $0 \leq i < n$ tel que :
 
 * soit $i = 0$ et $T[i] \leq T[1]$

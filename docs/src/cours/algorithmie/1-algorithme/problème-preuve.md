@@ -15,7 +15,7 @@ Un algorithme est censé faire quelque chose : à partir de données passées en
 
 ## Problème algorithmique
 
-{% definition %}
+{% definition "Problème" %}
 Un **_problème_** est un texte composé de 3 parties :
 
 - **Nom** : le nom du problème
@@ -40,7 +40,7 @@ Comme tout problème n'admet pas forcément un algorithme pour le résoudre (par
 
 <span id="problème-algorithmique"></span>
 
-{% definition %}
+{% definition "Problème algorithmique" %}
 **_Un problème est algorithmique_** s'il existe un algorithme pour le résoudre, c'est-à-dire que cet algorithme :
 
 - prend en paramètres les entrées du problème
@@ -53,7 +53,7 @@ Il est clair que l'ensemble des algorithmes résolvant un problème algorithmiqu
 
 ## Preuve d'algorithme
 
-{% definition %}
+{% definition "Preuve d'un algorithme" %}
 
 **_Prouver un algorithme_** $A$ c'est démontrer qu'il résout un problème $P$ (qu'il fait partie de la propriété des algorithmes résolvant $P$). Pour cela :
 

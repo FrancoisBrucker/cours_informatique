@@ -128,7 +128,7 @@ T = 0011001101001100110011\\
 $$
 </div>
 
-{% definition %}
+{% definition "Encodage d'une machine de Turing" %}
 On note $\<M\>$ l'encodage de la fonction de transition associé à la machine de Turing $M$.
 {% enddefinition %}
 

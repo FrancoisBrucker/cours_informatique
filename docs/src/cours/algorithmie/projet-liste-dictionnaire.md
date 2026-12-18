@@ -212,7 +212,7 @@ def recherche(p, C):
 
 Utilisation des listes pour faire grossir des tableaux.
 
-{% definition %}
+{% definition "Monotonie" %}
 Étant donné un tableau $T$, **_une monotonie_** est une suite croissante maximale d'éléments consécutifs de $T$. 
 {% enddefinition %}
 

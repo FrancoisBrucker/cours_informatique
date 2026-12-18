@@ -48,7 +48,7 @@ Lorsque l'on travaille à plusieurs sur un projet on a coutume de partager, **_e
 
 L'opération de clonage effectue les opérations suivantes :
 
-{% definition %}
+{% definition "Cloner un projet" %}
 L'opération de **_cloner_** un projet consiste à :
 
 1. copier sa structure de donnée

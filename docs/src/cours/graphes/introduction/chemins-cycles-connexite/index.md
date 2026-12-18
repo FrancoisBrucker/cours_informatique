@@ -19,7 +19,7 @@ Un graphe $G=(V, E)$ rend compte d'une _relation_ (les arêtes) entre des objets
 Un chemin (et par extension un cycle) peut avoir de multiples définitions, selon ce que l'on cherche à faire. Commençons par la définition canonique :
 
 <span id="definition-longueur"></span>
-{% definition %}
+{% definition "Chemin" %}
 Soit $G = (V, E)$ un (multi-)graphe (non) orienté. Un **chemin allant de $v_0$ à $v_{k}$** est une suite finie :
 
 $$C = v_0v_1\dots v_i \dots v_{k}$$
@@ -35,7 +35,7 @@ Le chemin $C$ à une **longueur** de $k$ (c'est le nombre d'arêtes). Un chemin 
 
 On peut affaiblir la notion de chemin pour les graphes orienté :
 
-{% definition %}
+{% definition "Chaîne" %}
 Soit $G = (V, E)$ un (multi-)graphe orienté. Une **chaîne** est une suite :
 
 $$C = v_0v_1\dots v_i \dots v_{k}$$
@@ -52,7 +52,7 @@ La chaîne $C$ à une **longueur** de $k$ (c'est le nombre d'arcs).
 Un chemin nous permet de définir un cycle pour les graphes non-orientés :
 
 <span id="définition-cycle"></span>
-{% definition %}
+{% definition "Cycle d'un graphe non orienté" %}
 Soit $G = (V, E)$ un (multi-)graphe non orienté. Un **cycle** est un chemin
 
 $$C = v_0v_1\dots v_i \dots v_k$$
@@ -64,7 +64,7 @@ La cycle $C$ à une **longueur** de $k$ (c'est le nombre d'arêtes).
 
 Pour les graphes orientés, ça se complique un peu car on a coutume de différentier cycle (le sens de l'arc est indifférent) de circuit (on peut parcourir le cycle dans l'ordre) :
 
-{% definition %}
+{% definition "Cycle d'un graphe orienté" %}
 Soit $G = (V, E)$ un (multi-)graphe orienté. Un **cycle** est une suite finie :
 
 $$C = v_0v_1\dots v_i \dots v_k$$
@@ -78,7 +78,7 @@ de sommets du graphe telle que :
 {% enddefinition %}
 
 <span id="définition-circuit"></span>
-{% definition %}
+{% definition "Circuit" %}
 Soit $G = (V, E)$ un (multi-)graphe orienté. Un **_circuit_** est un cycle :
 
 $$C = v_0v_1\dots v_i \dots v_k$$
@@ -104,11 +104,11 @@ Réciproquement, s'il existe un cycle, prenons en un de longueur minimum : $c_0c
 Les définitions de chemins et cycles supposent que les arêtes ou arcs n'apparaissent pas deux fois. Si cette précaution permet d'éviter les chemin de taille infini, certains problèmes nécessitent de pouvoir passer plusieurs fois par les mêmes arêtes ou au contraire de ne passer qu'une seule fois par chaque sommet :
 
 <span id="définition-pseudo-"></span>
-{% definition %}
+{% definition "Pseudo-chemin" %}
 Soit $G = (V, E)$ un graphe orienté. Un **_pseudo-chemin_** est une suite finie $C = v_0v_1\dots v_i \dots v_{k}$ une suite de sommets du graphe telle que $v_iv_{i+1}$ est un arc du graphe quelque soit $0 \leq i < k$.
 {% enddefinition  %}
 <span id="définition-élémentaire"></span>
-{% definition %}
+{% definition "Chemin élémentaire" %}
 Soit $G = (V, E)$ un graphe orienté. Un **_chemin élémentaire_** (_resp._ cycle ou circuit élémentaire) est un chemin (_resp._ cycle ou circuit) $C = v_0v_1\dots v_i \dots v_{k}$ tel que $v_i \neq v_j$ quelque soit $i \neq j$.
 {% enddefinition  %}
 
@@ -141,7 +141,7 @@ La réduction d'un pseudo-cycles (ou pseudo-circuit) peut engendrer un cycle (ou
 > 
 Pour tout $n$, il existe deux graphes représentant un chemin ert un cycle :
 
-{% definition %}
+{% definition "Graphes chemin et cycle" %}
 Pur tout entier $n$ on note :
 
 - $P_n = (V, E)$ le graphe composé d'un chemin de longueur $n$ :
@@ -156,7 +156,7 @@ Enfin, on dira qu'un chemin (_resp._ cycle) est induit pour graphe $G$ si la res
 
 ### <span id="induit"></span>Chemins et cycles induits
 
-{% definition %}
+{% definition "Chemin induit" %}
 Un chemin, cycle ou circuit est dit **_induit_** pour graphe $G$ s'ils sont des sous-graphes induits de $G$.
 {% enddefinition %}
 
@@ -166,7 +166,7 @@ Les chemins ou cycle induits n'ont en particulier pas d'arêtes reliant des somm
 ## Connexité
 
 <span id="définition-connexe"></span>
-{% definition %}
+{% definition "Graphe connexe" %}
 Un graphe est dit **connexe** si pour toute paire de sommets $x$ et $y$ il existe un chemin allant de $x$ à $y$ dans $G$.
 
 Si le graphe est orienté :
@@ -177,7 +177,7 @@ Si le graphe est orienté :
 
 La connexité est une notion très importante en théorie des graphes. Elle permet de relier deux sommets entre eux par des relations. D'un point de vue pratique on aime bien les graphes connexes, pensez à _google maps_ où l'on aime bien pouvoir faire des aller-retours.
 
-{% definition %}
+{% definition "Composante connexe" %}
 Soit $G=(V, E)$ un graphe orienté ou non.
 
 - Un **ensemble connexe** $Y \subseteq V$ de $G$ est tel que quelque soit $x \neq y \in Y$ il existe un chemin entre $x$ et $y$ ou entre $y$ et $x$.
@@ -211,7 +211,7 @@ Les composantes connexes d'un graphe orienté ne sont pas forcément disjointes,
 
 Enfin, Du point de vue de la connexité, certains sommet ou arêtes sont plus important que d'autres :
 
-{% definition %}
+{% definition "Isthme et nœud d'articulation" %}
 Soit $G$ un graphe connexe.
 
 - Un **isthme** est une arête qui déconnecte le graphe si on la supprime
@@ -225,7 +225,7 @@ Plus généralement, on parlera d'ensemble séparant :
 
 <div id="séparateur"></div>
 
-{% definition %}
+{% definition "Séparateur" %}
 Soit $G$ un graphe connexe. Un ensemble de sommets est dit être **_séparateur_** de $G$ si leur suppression de $G$ le déconnecte.
 
 Un sous graphe induit sera dit **_séparant_** si l'ensemble de ses sommets est un séparateur de $G$.

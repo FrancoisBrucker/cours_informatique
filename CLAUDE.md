@@ -81,7 +81,7 @@ All are paired shortcodes (content between open/close tags, rendered as markdown
 | `{% info %}...{% endinfo %}` | Informational callout (cyan) |
 | `{% attention %}...{% endattention %}` | Warning callout |
 | `{% note %}...{% endnote %}` | Note callout |
-| `{% definition "Title" %}...{% enddefinition %}` | Definition callout |
+| `{% definition "Titre" %}...{% enddefinition %}` | Definition callout, rendered "**Définition** (Titre)". Always give a plain title (the defined concept, no `**`, no backslash: Nunjucks strings eat them). Anything that is not a definition (abus de notation, problème, proposition, théorème…) uses `{% note "**…**" %}` instead |
 | `{% retenir %}...{% endretenir %}` | "À retenir" callout |
 | `{% faire %}...{% endfaire %}` | Action/task callout |
 | `{% exercice %}...{% endexercice %}` | Exercise block |

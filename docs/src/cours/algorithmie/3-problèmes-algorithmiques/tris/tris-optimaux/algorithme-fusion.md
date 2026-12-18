@@ -235,7 +235,7 @@ Tout comme le tri par sélection, le tri fusion a la particularité d'avoir touj
 
 On ne trie pas toujours des nombres mais souvent des objets plus complexes [selon une clé](../../tris-simples/projet/#tri-clé) : des élèves selon leur note, des adresses selon le numéro de la rue, les lignes d'une base de données selon une de leurs colonnes, etc. Deux éléments différents peuvent alors avoir la même clé et leur ordre dans le tableau trié n'est pas fixé par le tri. On souhaite souvent qu'il soit celui du tableau initial :
 
-{% definition %}
+{% definition "Tri stable" %}
 Un algorithme de tri est **_stable_** si deux éléments égaux (ou de même clé) du tableau en entrée sont dans le même ordre relatif dans le tableau en sortie : si $T[i] = T[j]$ avec $i < j$, l'élément $T[i]$ sera placé avant l'élément $T[j]$ dans le tableau trié.
 {% enddefinition %}
 

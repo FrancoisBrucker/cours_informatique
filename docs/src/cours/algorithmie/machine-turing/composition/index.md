@@ -24,7 +24,7 @@ Nous allons montrer comment combiner plusieurs machines entres-elles afin de ré
 Nous formalisons ici l'[addition](../définitions/#addition-turing) vue dans la partie entrée.
 
 <span id="exécution-séquentielle"></span>
-{% definition %}
+{% definition "Exécution séquentielle" %}
 Soient $M_i$, $1\leq i \leq n$, $n$ machines de Turing de fonctions de transition respectives $\delta^i(q, r) = (\delta^i_e(q, r), \delta^i_c(q, r), \delta^i_d(q, r))$.
 
 L'**_exécution séquentielle_** des $M_i$ machines est alors la machine définie par la fonction de transition $\delta$ telle que :
@@ -57,7 +57,7 @@ Chaque ligne correspond à une _instruction_ indépendante, l'interaction entre 
 
 L'exécution séquentielle des machines permet de créer une machine permettant de _sauter_ à une autre ligne du programme. Pour cette machine, on ne relabelle que ses états `START` et `START'` pour coller à son numéro de ligne dans le programme, son état interne sautant déjà vers une ligne donnée du programme :
 
-{% definition %}
+{% definition "Machine GOTO LIGNE" %}
 Dans un programme, La machine **_GOTO LIGNE_** est définie par la fonction de transition :
 
 - $\delta(\text{START}, r) = (\text{START}', r,\rightarrow)$
@@ -72,7 +72,7 @@ Comme pour la machine de saut, on ne relabelle que ses états `START`, `START'` 
 La machine suivante saute à une ligne particulière
  :
 
-{% definition %}
+{% definition "Machine IF 1 GOTO LIGNE" %}
 La machine **_IF 1 GOTO LIGNE_** est définie par la fonction de transition :
 
 - $\delta(START, 0) = (\text{STOP}, 0,\rightarrow)$
@@ -102,7 +102,7 @@ Souvent lorsque l'on crée un programme avec une machine de Turing on se trouve 
 
 Pour permettre d'écrire cela de façon condensée on peut définir des labels spéciaux dans nos programmes :
 
-{% definition %}
+{% definition "Label générique" %}
 
 Dans un programme, on permet de définir un label générique **LIGNE: ($p_1, \dots, p_k$): M** où les $p_i$ peuvent prendre toutes les valeurs d'un ensemble $P_i$ **fini**. On peut utiliser les noms $p_i$ ($1\leq i \leq k$) dans la définition de la machine M.
 

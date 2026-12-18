@@ -79,9 +79,9 @@ def test_multiplication():
 
 Nous n'avons pas encore écrit de classe `Dollar`{.language-}, mais on l'utilise déjà...
 
-{% definition "**Principe du TDD**" %}
+{% note "**Principe du TDD**" %}
 En TDD on utilise notre code avant de l'écrire. Avoir une idée de comment utiliser le code nous donne une idée de comment il doit fonctionner.
-{% enddefinition %}
+{% endnote %}
 
 L'écriture de notre test (un cas d'utilisation de la classe dollar qui valide l'item courant de la todo list) nous montre des choses que l'on doit pouvoir faire, et par là augmente notre todo list avec des choses à implémenter ou des questions auxquelles il va falloir répondre un jour.
 
@@ -344,22 +344,22 @@ Le test nous pose quelques questions quand à l'utilisation de la classe dollar.
 
 La procédure utilisée dans cette étape sera générale :
 
-{% definition "**Principe du TDD**" %}
+{% note "**Principe du TDD**" %}
 
 1. on crée un test
 2. on exécute nos tests et on voit que ça ne marche pas. Le test que l'on vient d'écrire est le seul test qui doit rater : **rouge**
 3. on change le code pour que nos tests fonctionne. Le but est que le test passe donc on peut commettre les pires atrocités pour cela (comme on a fait en mettant directement 10 à montant par exemple). Pour cela, la façon la plus simple est de se laisser guider par l'interpréteur.
 4. Une fois que les tests passent, on est **vert**. A partir de là, on ne modifiera **jamais** de code si tout les tests ne passent pas
 5. on supprime petit à petit les duplications tout en s'assurant que les tests sont toujours vert
-{% enddefinition %}
+{% endnote %}
 
 La méthode qu'on a utilisé pour faire passer nos tests en dupliquant la réponse du test dans le code à un nom :
 
-{% definition "**Pattern de TDD**" %}
+{% note "**Pattern de TDD**" %}
 
 Dupliquer la réponse du test dans le code est la méthode appelée : **_fake it_**.
 
-{% enddefinition %}
+{% endnote %}
 
 ## 2 - value object
 
@@ -427,7 +427,7 @@ Le *code smell* s'acquiert avec le temps, mais vous pouvez accélérer son acqui
 
 Une façon simple et élégante de régler notre soucis est d'utiliser des objet qui ne peuvent être modifiés.
 
-{% definition %}
+{% definition "Value object" %}
 Un objet non modifiable est appelé [**value object**](https://martinfowler.com/bliki/ValueObject.html).
 {% enddefinition %}
 
@@ -469,9 +469,9 @@ On exécute nos tests et — comme attendu — ça rate.
 
 Ce coup ci, pas besoin de grandes manipulations pour faire passer le test. Il faut que la méthode *fois* rende un objet `Dollar`{.language-}. Si l'implémentation semble évidente, autant la coder de suite (mais après le test !).  On vient de découvrir une autre règle :
 
-{% definition "**Pattern de TDD**" %}
+{% note "**Pattern de TDD**" %}
 L'implémentation directe du test est appelée : ***obvious implementation***.
-{% enddefinition %}
+{% endnote %}
 
 Utilisez ce pattern pour :
 
@@ -563,11 +563,11 @@ Avec ce code lorsque l'on écrit `x == y`{.language-}, python le re-écrit en : 
 
 Maintenant, les choses sérieuses : on supprime les duplications. On suppose que l'on ne sait pas résoudre le problème. Pour trouver une solution, on utilise le dernier pattern du TDD :
 
-{% definition "**Pattern de TDD**" %}
+{% note "**Pattern de TDD**" %}
 
 Pour supprimer ds duplications non évidente on utilise la ***triangulation***
 
-{% enddefinition %}
+{% endnote %}
 
 Pour utiliser la triangulation, on écrit deux tests différents pour le même problème : si le test est différent du premier, pour que les deux testent passent en même temps, il faudra supprimer des duplications.
 
@@ -777,10 +777,10 @@ Ceci arrive inévitablement.
 
 On fait petit à petit disparaître des tests les références explicites à l'implémentation des classes. C'est une bonne pratique.
 
-{% definition "**Test pattern**" %}
+{% note "**Test pattern**" %}
 
  Lorsque l'on teste, il est important de toujours tester du point de vue de l'utilisation. Il faut éviter le plus possible de tester des attributs internes à la classe.
-{% enddefinition %}
+{% endnote %}
 
 ### <span id="todo-list-5.2"></span> Todo list
 

@@ -18,7 +18,7 @@ Enfin comme la taille des clés est finie un algorithme brute force arrivera tou
 
 ## Sécurisé en temps
 
-{% definition %}
+{% definition "Méthode (t, ε)-sécurisée" %}
 Une méthode de chiffrement est **_$(t, \epsilon)$-sécurisée_** si tout algorithme passant $t$ secondes à résoudre le problème ne peut réussir à résoudre le problème avec une probabilité supérieure à $0\leq \epsilon \leq 1$.
 {% enddefinition  %}
 
@@ -62,7 +62,7 @@ La notion de $(t, \epsilon)$-sécurité est indissociable de l'algorithme qui d�
 
 Lorsque l'on calcule la complexité des algorithmes de décryptage on le fait (comme toujours) par rapports à la taille de ses entrées. Les entrées correspondent aux différents paramètres de la méthode de chiffrement :
 
-{% definition %}
+{% definition "Paramètre de sécurité" %}
 Pour calculer une complexité, il faut connaître la taille de l'entrée, c'est à dire les informations données à l'adversaire.
 
 De façon classique, la taille de cette entrée ($n$), nommé **_paramètre de sécurité_**, consiste en la taille de la clé (valant $s$) plus la taille du message à chiffrer (valant $t$) :
@@ -79,7 +79,7 @@ Ce paramètre de sécurité permet d'exprimer la $(t, \epsilon)$-sécurité non 
 
 Tout comme le passage de la complexité temporelle (mesurable) à la complexité en nombre d'opérations (calculable) permet une étude plus théorique des performances d'un algorithme, le paramètre de sécurité va nous permettre de comparer les algorithme de déchiffrement de façon générale et abstraite :
 
-{% definition %}
+{% definition "Avantage d'un algorithme de décryptage" %}
 L'avantage $\epsilon$ d'un algorithme de décryptage est sa probabilité de résoudre le problème pour un temps d'exécution de 1 instruction.
 {% enddefinition %}
 
@@ -194,7 +194,7 @@ Ce jeu explicite le fait que toute la cryptographie se résume à savoir si la s
 
 L'adversaire possède un **[avantage](<https://en.wikipedia.org/wiki/Advantage_(cryptography)>)** si la probabilité que `A(x)=b'` coïncide avec $b$ soit supérieure à 1/2. Comme $P[b=1] = P[b=0] = 1/2$ cet avantage vaut :
 
-{% definition %}
+{% definition "Avantage dans un jeu" %}
 L'avantage $\epsilon(A)$ pour l'adversaire $A$ dans un jeu est défini tel que :
 
 <div>
@@ -294,7 +294,7 @@ Si $D0$ et $D1$ sont équivalent (l'algorithme répond le contraire si on invers
 
 De là :
 
-{% definition %}
+{% definition "Lois équivalentes, statistiquement et sémantiquement sécurisées" %}
 Deux lois seront dites :
 
 - **_équivalentes_** si $D0 = D1$ : on ne peut les distinguer par le jeu de la reconnaissance
@@ -345,7 +345,7 @@ Le jeu consiste alors en 6 étapes :
 
 Le jeu du chiffrement est un cas particulier du cas du jeu de la reconnaissance puisque l'on cherche à différentier la loi suivie par $E(k, m_0)$ de celle suivi par $E(k, m_1)$ lorsque $k$ est distribué de façon uniforme. Ce type d'attaque, bien qu'elle ne permet pas de déchiffrer les messages permet tout de même d'avoir des informations sur le type de message chiffré, par exemple si la réponse est positive (`m0 = "oui"`) ou négative (`m1 = "non"`).
 
-{% definition %}
+{% definition "Sécurité sémantique" %}
 Une méthode de chiffrement est **_sémantiquement sécurisée_** (_Semantically secured_) si un adversaire efficace ne peut obtenir qu'un avantage négligeable au jeu du chiffrement.
 {% enddefinition %}
 

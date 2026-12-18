@@ -11,7 +11,7 @@ eleventyComputed:
 
 Le problème de couplage peut être défini ainsi :
 
-{% definition %}
+{% definition "Couplage" %}
 Soit $G=(V, E)$ un graphe. Un **_couplage_** est un ensemble $M \subseteq E$ tel que si $xy, x'y' \in E$ alors $xy \cap x'y' = \varnothing$ (le degré de tout sommet du graphe $G'=(V, M)$ est strictement inférieur à 2).
 
 Un sommet $x$ est :
@@ -32,14 +32,14 @@ Admet l'ensemble des arêtes rouges comme couplage :
 
 On définit plusieurs types de couplages selon le graphe :
 
-{% definition %}
+{% definition "Couplage maximal, maximum, parfait" %}
 Soit $G=(V, E)$ un graphe. Un **_couplage_** $M$ est dit :
 
 - **_maximal_** s'il n'existe pas de couplage $M'$ l'incluant (toute arête de $G$ possède une extrémité co;;une avec une arête de $M$)
 - **_maximum_** s'il n'existe pas de couplage $M'$ tels que $\vert M'\vert > \vert M\vert$
 - **_parfait_** si pour tout sommet de $V$ il existe une arête de $M$ l'ayant comme extrémité. Un couplage parfait ne peut exister que s'il y a un nombre pair de sommet et à forcément $\vert V \vert/2$ arêtes.
 {% enddefinition %}
-{% definition %}
+{% definition "Nombre de couplage" %}
 Pour tout graphe $G=(V, E)$, on note $\nu(G)$ le nombre d'arête de ses couplages maximum.
 
 {% enddefinition %}

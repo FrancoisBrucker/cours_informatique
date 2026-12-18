@@ -163,7 +163,7 @@ Commençons par définir ce qu'est une propriété :
 
 <div id="définition-propriété"></div>
 
-{% definition %}
+{% definition "Propriété d'algorithmes" %}
 Une **_propriété_** $P$ est un sous-ensemble non trivial d'algorithmes, c'est-à-dire que :
 
 - il existe au moins un algorithme dans $P$

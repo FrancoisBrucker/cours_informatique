@@ -336,12 +336,12 @@ La proposition précédente montre deux choses :
 
 Pour pouvoir capter le pseudo-code que l'on écrit avec des boucles `tant que` il faut ajouter une opérations sur les fonctions récursives primitives.
 
-{% definition %}
+{% definition "Fonctions récursives" %}
 **_Les fonctions récursives_** sont toutes les fonctions que l'on peut obtenir en combinant les fonctions de base (zéro, projections et successeur) en utilisant les règles de composition, de récursion et de **_minimisation_**.
 
 {% enddefinition %}
 <div id="minimisation"></div>
-{% definition %}
+{% definition "Minimisation" %}
 Soit $f: \mathbb{N}^{n+1} \to \mathbb{N}$. La **_minimisation_** de $f$ est notée $\mu^n(f)$ et vaut :
 
 <div>

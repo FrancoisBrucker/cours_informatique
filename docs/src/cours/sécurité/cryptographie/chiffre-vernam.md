@@ -95,7 +95,7 @@ Tout code doit avoir une clé choisie uniformément et indépendante du message.
 
 <span id="confidentialité-parfaite"></span>
 
-{% definition %}
+{% definition "Confidentialité parfaite" %}
 Un code $(E, D)$ assure une **_confidentialité parfaite_** si pour :
 
 - tous messages $m$ et $m'$ de même taille

@@ -15,35 +15,28 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-> TBD mettre de l'ordre.
-
 Nous mettrons ici divers sujets (essentiellement des rappels mathématiques, définitions et quelques propriétés sur les probabilités, _etc_) dont nous aurons besoin aux cours des sujets traités. Ils sont assez généraux pour avoir leurs parties à eux mais pas assez _"informatique"_ pour être traité de façon extensive.
 
-## Unités
+## Éléments de mathématique
 
-[unités et ordres de grandeur](./unités-ordres-grandeur)
+Propédeutique mathématiques pour un cours d'informatique. 
 
-## Récurrence
+### Fonctions et ensembles
+
+{% aller %}
+[Fonctions et ensembles](./fonctions-ensembles)
+{% endaller %}
+
+### Raisonnement par récurrence
 
 {% aller %}
 [Raisonnement par récurrence](./récurrence)
 {% endaller %}
 
-## Fonction
-
-- ensembles, produit cartésiens et mots
-- image et image réciproque
-- injection
-- surjection
-- bijection
-- cardinal d'un ensemble infini p20 <https://www-lisic.univ-littoral.fr/~verel/TEACHING/13-14/IASF-M1app/cm01.pdf>
-- dénombrable
-- autres infinis
-
-## Langage go
+### Aléatoire
 
 {% aller %}
-[Go](golang)
+[Probabilités (discrètes)](./probabilités)
 {% endaller %}
 
 ## Électronique
@@ -52,17 +45,23 @@ Nous mettrons ici divers sujets (essentiellement des rappels mathématiques, dé
 [Électronique](./électronique/)
 {% endaller %}
 
+## Faute de place adéquate pour l'instant
 
-## Aléatoire
+> TBD Ces parties vont être petit à petit déplacé vers leurs places définitives.
 
-{% aller %}
-[Probabilités (discrètes)](./probabilités)
-{% endaller %}
 {% aller %}
 [Aléatoire en informatique](./aléatoire)
 {% endaller %}
+{% aller %}
+[Le langage Go](golang)
+{% endaller %}
+{% aller %}
+[unités et ordres de grandeur](./unités-ordres-grandeur)
+{% endaller %}
 
-## Entiers
+
+
+### Entiers
 
 Les algorithmes de cryptographie nécessitent certaines connaissances en arithmétique et leurs algorithmes associés, en particulier sur les anneaux et corps finis.
 
@@ -81,23 +80,23 @@ C'est pourquoi les complexités (voir Knuth) sont souvent données en fonction d
 [Arithmétique entière](nombres)
 {% endaller %}
 
-## Corps Z/pZ
+### Corps Z/pZ
 
 {% aller %}
 [Corps $\mathbb{Z}/p\mathbb{Z}$](corps-ZpZ)
 {% endaller %}
 
-## Courbes elliptiques
+### Courbes elliptiques
 
 {% aller %}
 [Courbes elliptiques](courbes-elliptiques)
 {% endaller %}
 
-## Méthode symbolique
+### Méthode symbolique
 
 > TBD reprendre et étendre ce que l'on a vu pour les arbres catalan.
 
-## Groupe $(\\{0, 1\\}^L, \oplus)$
+### Groupe $(\\{0, 1\\}^L, \oplus)$
 
 Le groupe commutatif $(\\{0, 1\\}^L, \oplus)$ est l'extension cartésienne du groupe $(\\{0, 1\\}, \oplus)$. On notera $\mathbb{0} = (0, \dots, 0)$ (l'élément neutre) et $\mathbb{1} = (1, \dots, 1)$.
 
@@ -106,8 +105,6 @@ On a les propriétés remarquables suivantes, qui seront utiles à de multiples 
 - $x \oplus x = \mathbb{0}$
 - $\mathbb{0} \oplus x = x$
 - $\mathbb{1} \oplus x = \bar{x}$
-
-### tbd
 
 - division euclidienne donne Bezout et donne inversion avec les éléments indivisibles
 
@@ -118,7 +115,7 @@ On a les propriétés remarquables suivantes, qui seront utiles à de multiples 
   - <https://arxiv.org/pdf/2205.00879>
 - Analyse combinatoire : <https://algo.inria.fr/flajolet/Publications/book.pdf>
 
-## TBD
+### notions à aborder
 
 - crypto dépend beaucoup :
   - division euclidienne et le modulo pour contrôler les sorties
@@ -134,9 +131,7 @@ On a les propriétés remarquables suivantes, qui seront utiles à de multiples 
 - génération de nombres premiers
 
 
-## complexité
-
-### Nombres premiers
+### Nombres premiers et complexité
 
 {% exercice %}
 Montrez que le problème de savoir si un nombre entier est premier (problème PRIME) est équivalent au problème de savoir si un nombre entier est composé (problème COMPOSÉ).

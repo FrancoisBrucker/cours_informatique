@@ -14,7 +14,7 @@ eleventyComputed:
 
 Une classe de langages particulier, décidables, sont très utiles, c'est ceux que l'on peut créer avec un **_automate (fini)_** :
 
-{% definition %}
+{% definition "Automate" %}
 Un **_automate_** est un décideur admettant comme entrée les mots d'un alphabet $\mathcal{A}$.
 
 Il est défini grace à une **_fonction de transition_** $f: \mathcal{A} \times Q \rightarrow Q$, où $Q$ est un ensemble fini d'**_états_** et deux paramètres :
@@ -44,7 +44,7 @@ Un automate est une version simplifiée d'une machine de Turing (donc d'un algor
 
 Les langages reconnaissables par un automates sont strictement inclus dans les langages décidables :
 
-{% definition %}
+{% definition "Langage rationnel" %}
 Un langage est dit **_rationnel_** s'il existe un automate pour le reconnaître.
 {% enddefinition %}
 

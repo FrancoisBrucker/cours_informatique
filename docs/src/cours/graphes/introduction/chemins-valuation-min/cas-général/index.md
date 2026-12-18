@@ -15,7 +15,7 @@ eleventyComputed:
 
 Il peut en effet exister des [circuits](../../chemins-cycles-connexite#définition-circuit) de poids négatifs :
 
-{% definition %}
+{% definition "Circuit absorbant" %}
 Soit $(G, f)$ un graphe orienté valué. Un **circuit absorbant** est un circuit $c$ de poids strictement négatif.
 {% enddefinition %}
 

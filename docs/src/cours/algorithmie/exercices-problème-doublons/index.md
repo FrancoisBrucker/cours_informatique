@@ -259,7 +259,7 @@ Réfléchissez-y un instant avant de continuer. Pensez-vous que ce soit possible
 
 Nous allons montrer que notre problème est équivalent à celui de [la recherche de points fixe d'une suite ultimement périodique](..//projet-complexité-problème/#point-fixe) que nous avons déjà étudié.
 
-{% definition "**Problème algorithmique**" %}
+{% note "**Problème algorithmique**" %}
 
 - Nom : Point fixe
 - Entrées :
@@ -267,11 +267,11 @@ Nous allons montrer que notre problème est équivalent à celui de [la recherch
   - $x \in [\\![ 1, n]\\!]$
 - Sortie : Un entier positif $x'$ tel qu'il existe $u \neq v$ pour lesquels $f^u(x) = f^{v}(x) = x'$
 
-{% enddefinition %}
+{% endnote %}
 
 Commençons par rappeler ce qu'est une suite ultimement périodique :
 
-{% definition %}
+{% definition "Suite ultimement périodique" %}
 
 Une suite $(a_i)_{1\leq i}$ est dite _ultimement périodique_ si il existe $\lambda$ et $\mu$ tels que :
 

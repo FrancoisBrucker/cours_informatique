@@ -139,7 +139,7 @@ Sauf que l'on ne pas pas si une telle chaîne existe...
 
 Considérons le graphe **orienté** suivant, appelé _graphe de Bruijn_ :
 
-{% definition %}
+{% definition "Graphe de Bruijn" %}
  Le **_graphe de Bruijn_** noté $B(n, p) = (V, E)$ est un graphe orienté défini pour tous $n\geq1$ et $p\geq2$ tel que :
 
 - $V$ est l'ensemble des mots de longueur $p-1$ de l'alphabet $[0 .. n[$

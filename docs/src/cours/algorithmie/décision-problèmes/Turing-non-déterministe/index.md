@@ -17,7 +17,7 @@ Une machine de Turing non déterministe est un modèle abstrait  de machine ou i
 
 ## Définition
 
-{% definition %}
+{% definition "Machine de Turing non déterministe" %}
 Une **_machine de Turing non déterministe_** $M$ est une machine de Turing  telle que :
 
 - à chaque transition $\delta(q, r)$ on a plusieurs choix possibles : la fonction de transition est définie sur $2^{Q \times \\{0, 1\\} \times \\{\leftarrow, \rightarrow\\}}$.
@@ -45,7 +45,7 @@ Donc la sortie de $M(01) = 1$
 
 Avec une entrée vide en revanche, tous les choix mènent à une sortie en 0 ou une boucle infinie (faites le test) et donc $M()$ n'est pas déterminé.
 
-{% definition %}
+{% definition "Machine de Turing non déterministe polynomiale" %}
 Une **_machine de Turing non déterministe polynomiale_** $M$ est une machine de Turing non déterministe qui s'arrête sur toutes les entrées $E$ quelques soient les transitions effectuées en $\mathcal{O}(\vert E \vert^k)$ opérations.
 {% enddefinition %}
 

@@ -12,7 +12,7 @@ eleventyComputed:
 
 Un graphe est une structure abstraite. Lorsque l'on veut la représenter graphiquement, il faut la dessiner. Cette opération instinctive peut s'écrire formellement ainsi :
 
-{% definition %}
+{% definition "Dessin d'un graphe" %}
 Un **dessin** d'un graphe $G= (V, E)$ est un couple de fonctions :
 
 - une injection $f: V \rightarrow \mathbb{R}^2$ associant les sommets à des points du plan (les sommets sont distincts),
@@ -22,7 +22,7 @@ Un **dessin** d'un graphe $G= (V, E)$ est un couple de fonctions :
 {% info %}
 La dernière condition n'est pas restrictive puisqu'on peut toujours modifier d'un epsilon une courbe pour qu'elle évite un nombre finis de points.
 {% endinfo %}
-{% definition %}
+{% definition "Courbe" %}
 Une **_courbe_** est une fonction $\gamma$ continue de $[0, 1]$ dans $\mathbb{R}^2$ telle que $\gamma(s) \neq \gamma(t)$ si $s\neq t$ et $\\{s, t\\} \neq \\{0, 1\\}$.
 {% enddefinition %}
 
@@ -59,7 +59,7 @@ Par défaut, on ne considérera ici que des graphes connexes.
 
 Nous allons nous intéresser ici à la représentation d'un graphe avec le moins d'**_intersections_**.
 
-{% definition %}
+{% definition "Intersection" %}
 Une **_intersection_** d'un dessin dessin $(f, g)$ d'un graphe $G= (V, E)$ est un point d'intersection de deux courbes représentant des arêtes. C'est à dire un point $p$ tel que $p = g(xy)(s) = g(zt)(t)$
 {% enddefinition %}
 
@@ -67,7 +67,7 @@ Une **_intersection_** d'un dessin dessin $(f, g)$ d'un graphe $G= (V, E)$ est u
 
 Les dessins sans intersections sont dit planaires :
 
-{% definition %}
+{% definition "Dessin planaire" %}
 Un **_dessin planaire_** d'un graphe est un dessin sans intersections.
 {% enddefinition %}
 
@@ -118,7 +118,7 @@ On va ici supposer que l'on a un dessin planaire d'un graphe $G$.
 
 Un outil géométrique important pour étudier les graphes planaires est [la courbe de Jordan](https://www.bibmath.net/dico/index.php?action=affiche&quoi=./c/courbejordan.html) et son [célèbre théorème associé](https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Jordan) :
 
-{% definition %}
+{% definition "Courbe de Jordan" %}
 Une **_courbe de Jordan_** est une courbe $\gamma$ telle que $\gamma(0) = \gamma(1)$.
 {% enddefinition %}
 
@@ -178,7 +178,7 @@ Et en analysant les autres arêtes il n'y a pas assez de place à l'intérieur e
 
 Ceci nous donne une réponse à notre première question : NON tous les graphes n'admettent pas de dessin planaire. Ce qui nous permet de définir les **_graphes planaires_** :
 
-{% definition %}
+{% definition "Graphe planaire" %}
 Un graphe est **_planaire_** s'il admet un dessin planaire.
 {% enddefinition %}
 {% info %}
@@ -194,13 +194,13 @@ Ceci nous donne aussi une technique de preuve pour savoir si un graphe hamiltoni
 
 ### Faces
 
-{% definition %}
+{% definition "Ensemble connexe du plan" %}
 Un ensemble $A \subseteq \mathcal{R}^2$ est connexe si pour tous $x, y \in A$ il existe une courbe $\gamma$ telle que :
 
 - $\gamma(0) = x$, $\gamma(1) = y$
 - $\gamma([0, 1]) \subseteq A$
 {% enddefinition %}
-{% definition %}
+{% definition "Faces" %}
 Les **_faces_** d'un dessin planaire $(f, g)$ d'un graphe connexe $G=(V, E)$ sont les régions connexes de $\mathcal{R}^2 \backslash (\cup_{xy \in E}g(xy)([0, 1]))$.
 {% enddefinition %}
 
@@ -209,7 +209,7 @@ Les faces sont bien ce que l'on pense qu'elles sont, si on n'oublie pas la face 
 ![faces](./faces.png)
 
 
-{% definition %}
+{% definition "Frontière d'une face" %}
 **_La frontière d'une face_** est le cycle de $G$ qui la borde.
 {% enddefinition %}
 

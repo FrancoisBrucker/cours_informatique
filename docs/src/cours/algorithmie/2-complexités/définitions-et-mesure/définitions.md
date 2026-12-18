@@ -305,7 +305,7 @@ On calcule la complexité d'un algorithme par rapport à un paramètre qui rend 
 
 Les connaissances minimales que l'on possède sur les données sont leurs tailles de stockage en mémoire.
 
-{% definition %}
+{% definition "Taille des entrées" %}
 
 **_La taille des entrées d'un algorithme_** est le nombre de cases mémoires nécessaires pour stocker toutes ses entrées.
 {% enddefinition %}
@@ -320,7 +320,7 @@ Dans la partie pseudo-code on a considéré deux types de données :
 En prenant en compte les connaissances minimales que l'on a sur les entrées d'un algorithme, sa complexité est définie comme suit :
 
 <div id="complexité"></div>
-{% definition %}
+{% definition "Complexité" %}
 
 **_La complexité_** $C(N)$ d'un algorithme $A$ est le nombre maximum d'instructions élémentaires effectuées pour exécuter l'algorithme $A$ pour des données de paramètre $N$.
 
@@ -375,7 +375,7 @@ Lorsque l'on parle de complexité d'un algorithme ce sera toujours en utilisant 
 
 Lorsqu'à paramètre fixé le nombre d'instructions varie selon les paramètres utilisés (l'algorithme `recherche`{.language-} par exemple), la complexité prend le maximum ($6N+5$ où $N$ est la taille du tableau en entrée pour l'algorithme `recherche`{.language-}) mais il peut être utile de connaître le minimum ($11$ pour l'algorithme `recherche`{.language-}, indépendant de la taille du tableau en entrée) pour voir la variation de ce nombre en fonction des entrées.
 
-{% definition %}
+{% definition "Complexité minimum" %}
 
 **_La complexité minimum_** $C_{\min}(N)$ d'un algorithme $A(p_1, \dots, p_m)$ est le nombre minimum d'instructions élémentaires effectuées pour exécuter l'algorithme $A$ avec des entrées de paramètre $N$.
 {% enddefinition %}
@@ -384,7 +384,7 @@ Lorsqu'à paramètre fixé le nombre d'instructions varie selon les paramètres 
 
 Lorsqu'un algorithme est codé, on peut l'exécuter et mesurer son temps d'exécution. On peut alors définir la **_complexité en temps_** d'exécution d'un code :
 
-{% definition %}
+{% definition "Complexité temporelle" %}
 
 **_La complexité temporelle_** $T(N)$ d'un algorithme $A(p_1, \dots, p_m)$ est le temps maximum pris pour exécuter le code $A$ avec des entrées de paramètre $N$.
 {% enddefinition %}
@@ -402,7 +402,7 @@ Si l'on connaît le jeu de paramètres d'entrée réalisant la complexité $C(N)
 Enfin, l'autre paramètre utile que l'on mesure est le nombre de cases mémoires utilisées par l'algorithme, c'est-à-dire la taille des variables dont il a eu besoin pour fonctionner.
 
 <div id="complexité-spatiale"></div>
-{% definition %}
+{% definition "Complexité spatiale" %}
 
 **_La complexité spatiale_** $S(N)$ d'un algorithme $A(p_1, \dots, p_m)$ (aussi appelée **_complexité en mémoire_**) est le nombre maximum de cases mémoires utilisées (lues ou modifiées) pendant l'exécution de l'algorithme $A$ avec des entrées de paramètre $N$.
 

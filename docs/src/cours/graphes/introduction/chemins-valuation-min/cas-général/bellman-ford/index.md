@@ -21,7 +21,7 @@ Cet algorithme, appelé [_"algorithme de Bellman-Ford"_](https://fr.wikipedia.or
 
 On va utiliser un réseau ferré comme donnée. Il est constitué d'une liste de tronçons reliant deux gares, chaque tronçon ne contenant aucune gare de passage.
 
-{% definition %}
+{% definition "Tronçon" %}
 
 Un **_tronçon_** entre deux gares $x$ et $y$ est une ligne de rails connectant directement les deux gares, sans gare intermédiaire.
 
@@ -34,7 +34,7 @@ Pour un ensemble de gares $G$, on note $T$ la relation telle que :
 
 Aller d'une gare à une autre revient à suivre une suite de tronçons. Formalisons ceci :
 
-{% definition %}
+{% definition "Chemin entre deux gares" %}
 
 Un **_chemin_** entre deux gares $x$ et $y$ est soit :
 
@@ -164,7 +164,7 @@ La complexité de cet algorithme est clairement en $\mathcal{O}(n^3)$ avec $n$ l
 
 En reprenant les données du premier exemple, la liste de tronçons pour un ensemble de gares, on se pose la question de savoir s'il existe un chemin entre deux gares quelconques. On aimerait avoir une relation $C$ nous permettant de savoir si l'on peut voyager de la gare $x$ à la gare $y$ :
 
-{% definition %}
+{% definition "Relation chemin" %}
 Pour un ensemble de gares $G$, on note $C$ **_la relation chemin_**  telle que :
 
 - $C[x][y]$ est **vrai** s'il existe un chemin entre les gares $x$ et $y$

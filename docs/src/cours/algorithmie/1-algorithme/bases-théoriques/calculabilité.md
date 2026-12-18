@@ -4,6 +4,7 @@ title: Calculabilité
 
 eleventyNavigation:
     prerequis:
+        - "/cours/misc/fonctions-ensembles/"
         - "/cours/misc/récurrence/"
 
 eleventyComputed:
@@ -22,7 +23,7 @@ Vous pouvez [consulter ce lien](https://perso.ens-lyon.fr/pierre.lescanne/PUBLIC
 
 ## Algorithmes et nombres
 
-{% definition %}
+{% definition "Réel calculable" %}
 Un réel $x$ est **_calculable_** s'il existe un algorithme $A$ tel que :
 
 - $A(0)$ rend la partie entière de $x$
@@ -209,7 +210,7 @@ Programme :
 
 De même, je vous laisse reprendre vos cours de primaire pour le faire, les fonctions $f(n) = 42 \cdot n$ ou encore $f(n) = 2 \cdot n$ sont des algorithmes. On dit que ces fonctions sont **_calculables_** :
 
-{% definition %}
+{% definition "Fonction calculable" %}
 Une fonction $f: \mathbb{N} \rightarrow \mathbb{N}$ est **_calculable_** s'il existe un algorithme qui permet de la calculer.
 
 {% enddefinition %}
@@ -372,7 +373,7 @@ Savoir qu'on peut créer un algorithme pour calculer une fonction ne signifie pa
 
 La [fonction de Takeuchi](https://fr.wikipedia.org/wiki/Fonction_de_Takeuchi) est surprenante, bien malin qui sait ce qu'elle fait juste en la regardant.
 
-{% definition %}
+{% definition "Fonction de Takeuchi" %}
 
 La [fonction de Takeuchi](https://fr.wikipedia.org/wiki/Fonction_de_Takeuchi) est définie pour tous entiers relatifs $x$, $y$ et $z$ tels que :
 
@@ -530,7 +531,7 @@ Ce nombre existe mais n'est évidemment pas calculable car si on pouvait le fair
 
 La complexité de Kolmogorov est un exemple classique de fonction non calculable.
 
-{% definition %}
+{% definition "Complexité de Kolmogorov" %}
 La complexité de Kolmogorov est une fonction $k: \mathbb{N} \rightarrow \mathbb{N}$ telle que $k(n)$ soit le nombre de caractères minimum d'un algorithme sans paramètre dont la sortie est l'affichage à l'écran du nombre $n$
 {% enddefinition %}
 {% info %}

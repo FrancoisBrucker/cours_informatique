@@ -156,7 +156,7 @@ Mais il y a des restrictions. Fonctionne si :
 
 On utilise alors souvent cette construction, plus complexe, mais sécurisée :
 
-{% definition %}
+{% definition "HMAC" %}
 
 Le **_HMAC_** est définie à partir d'une fonction de hash $H$ telle que :
 

@@ -42,7 +42,7 @@ affiche à l'écran p[1]  # va afficher 25
 
 En revanche, il est impossible de modifier un tuple une fois créé. 
 
-{% definition %}
+{% definition "Tuple" %}
 Un **_tuple_** est un regroupement fini et ordonné d'objets de types pouvant être différent.
 
 - Son type est composé des types des différents objets le contenant entre parenthèses et séparé par des virgules. Ce n'est **pas** un tableau même si on peut accéder à chaque élément d'un tuple par son indice.

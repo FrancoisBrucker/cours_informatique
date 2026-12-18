@@ -27,7 +27,7 @@ eleventyComputed:
 
 La caractérisation des graphes planaire se fait par "_mineur exclu_". C'est à dire caractériser les graphes qui vont nous empêcher de réussir un dessin planaire
 
-{% definition %}
+{% definition "Mineur" %}
 Soit $G$ un graphe. Un graphe $H$ est un mineur de $G$ s'il peut être obtenu par un nombre quelconque des opérations suivantes :
 
 - suppression d'un sommet sans voisin
@@ -93,7 +93,7 @@ La caractérisation des graphes planaire est tres liée à la notion de 2-connex
 
 <span id="définition-k-connexité"></span>
 
-{% definition %}
+{% definition "Connectivité" %}
 
 Un graphe est dit $k$-connexe si la suppression d'un ensemble quelconque de $k-1$ de ses sommets ne déconnecte pas $G$.
 
@@ -140,11 +140,11 @@ Comme $j>i$ on a une contradiction.
 
 Tout comme un graphe peut se décomposer en composantes connexes, on peut le décomposer en ses composantes 2-connexes
 
-{% definition %}
+{% definition "Ensemble 2-connexe" %}
 Un ensemble de sommet d'un graphe est 2-connexe si la restriction du graphe à cet ensemble est 2-connexe.
 
 {% enddefinition %}
-{% definition %}
+{% definition "Composante 2-connexe" %}
 Un ensemble de sommets d'un graphe est une composante 2-connexe si :
 
 - il est 2-connexe,
@@ -180,7 +180,7 @@ Pour toute arête $xy$ d'un graphe il existe une unique composante 2-connexe con
 Comme $\\{x, y\\}$ est 2-connexe si $xy \in E(G)$, il fait partie d'une composante 2-connexe et la proposition précédente permet de conclure.
 {% enddetails %}
 
-{% definition %}
+{% definition "Nœud d'articulation" %}
 On appelle **_nœud d'articulation_** d'un graphe les sommets à l'intersection de deux composantes 2-connexes.
 
 {% enddefinition %}
@@ -325,7 +325,7 @@ On obtient l'arbre suivant (l'ordre de passage va de gauche à droite) :
 
 L'algorithme est donc à la fois très rapide (il est linéaire en la taille du graphe) et montre des propriétés insoupçonnée du DFS.
 
-{% definition %}
+{% definition "Oreille" %}
 
 Soit $G$ un graphe. Un chemin $P$ est une **_oreille_** de $G$ si :
 

@@ -260,7 +260,7 @@ Remarquez que l'opération `+`{.language-} n'est pas identique pour `1 + 2`{.lan
 
 Certaines méthodes peuvent-être utilisées autrement que via la notation pointée que python détermine (comme la méthode `__add__`{.language-} qui permet d'additionner 2 objets en utilisant l'opérateur `+`). 
 
-{% definition %}
+{% definition "Méthodes spéciales" %}
 Python définie des **_méthodes spéciales_** que l'on peut utiliser autrement que via la notation pointée. Ces méthodes sont **toujours** définies de la même manière, en commençant et finissant par deux underscores :
 
 ```txt

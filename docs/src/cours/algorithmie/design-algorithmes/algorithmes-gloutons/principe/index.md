@@ -315,7 +315,7 @@ Les algorithmes gloutons suivants ne sont pas optimaux, mais on peut démontrer 
 
 <span id="définition-performance-garantie"></span>
 
-{% definition %}
+{% definition "Performance garantie" %}
 Un algorithme est **_à performance garantie_** si sa solution est plus grande que $\alpha \cdot P(e)$ où $P(e)$ est la solution optimale pour une entrée $e$.
 {% enddefinition %}
 

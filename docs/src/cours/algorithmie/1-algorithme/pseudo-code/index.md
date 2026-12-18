@@ -21,7 +21,7 @@ Ce n'est pas non plus un langage informatique dont le but est d'être exécuté 
 
 <div id="définition-pseudo-code"></div>
 
-{% definition %}
+{% definition "Pseudo-code" %}
 Un **_pseudo-code_** est une succession de lignes qui seront exécutées **_en séquence_**.
 
 - chaque ligne est composée d'une instruction qu'il faut réaliser avant de passer à la ligne suivante,

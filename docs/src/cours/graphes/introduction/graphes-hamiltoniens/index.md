@@ -12,7 +12,7 @@ eleventyComputed:
 
 
 <div id="definition-graphe-hamiltonien"></div>
-{% definition %}
+{% definition "Graphe hamiltonien" %}
 Un graphe (_resp._ graphe dirigé) admet un **_cycle_** (_resp._ **_circuit_**) **_hamiltonien_** s'il existe un cycle (_resp._ un circuit) élémentaire passant par tous les sommets.
 
 Un **_graphe est hamiltonien_** s'il possède un cycle hamiltonien.
@@ -43,7 +43,7 @@ Et au final le cycle hamiltonien :
 
 La définition suivante est également très utilisée :
 
-{% definition %}
+{% definition "Chemin hamiltonien" %}
 Un graphe (_resp._ graphe dirigé) admet un **_chemin hamiltonien_** s'il existe un chemin élémentaire passant par tous les sommets.
 
 {% enddefinition %}

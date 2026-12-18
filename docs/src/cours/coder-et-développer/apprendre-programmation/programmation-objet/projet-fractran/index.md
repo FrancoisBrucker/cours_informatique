@@ -105,7 +105,7 @@ Vous pourrez utiliser le fait qu'en python  `a ** b`{.language-} rend $a^b$.
 
 ## Fractran
 
-{% definition %}
+{% definition "Fractran" %}
 Le Fractran est un langage de programmation où un programme est une liste finie de fractions :
 
 <div>

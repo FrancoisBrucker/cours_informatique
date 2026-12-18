@@ -38,7 +38,7 @@ Si habituellement un commit n'a qu'un seul parent (la version précédente du do
 
 La structure de branches permet de gérer les évolutions possiblement divergentes du code :
 
-{% definition %}
+{% definition "Branche" %}
 Une **_branche_** est une référence vers un commit donné. L'historique d'une branche est constitué du commit qu'elle référence et de tous ses ancêtres.
 
 Un utilisateur accède à la structure de sauvegarde via les branches qui constituent les différentes évolutions du projet.
@@ -62,7 +62,7 @@ Notre structure de stockage est complète. Il nous reste à faire en sorte que l
 
 On dispose pour cela d'une référence sur la branche courante (ou un commit, mais c'est plus rare), appelé **_HEAD_**.
 
-{% definition %}
+{% definition "HEAD" %}
 Le pointeur courant **_HEAD_** est une référence vers une branche ou un commit donné. Il permet de faire le lien entre commit et working directory.
 {% enddefinition %}
 

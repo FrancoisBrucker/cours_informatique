@@ -630,7 +630,7 @@ Le but de cette série d'exercices est d'étudier les modifications d'une chaîn
 
 Commençons par une variante d'[un exercice que l'on a déjà résolu](../../2-complexités/projet-recherche-élément/#sous-mot). Soient deux chaînes de caractères $S_1$ et $S_2$ de longueurs $n_1$ et $n_2$ respectivement.
 
-{% definition %}
+{% definition "Sous-séquence" %}
 La chaîne $S_2$ est **_une sous-séquence_** de $S_1$ s'il existe une fonction strictement croissante $f: [0, n_2[ \to [0, n_1[$ telle que $S_1[f(j)] = S_2[j]$ pour tout $j$ de $[0, n_2[$.
 {% enddefinition %}
 {% exercice %}
@@ -773,7 +773,7 @@ Pour cela, il nous faut :
 
 L'ordre classique entre les tableaux d'entiers est l'[ordre lexicographique](https://fr.wikipedia.org/wiki/Ordre_lexicographique) :
 
-{% definition %}
+{% definition "Ordre lexicographique" %}
 L'**_ordre lexicographique_** entre tableaux d'entiers est défini tel que si $T_1$ et $T_2$ sont deux tableaux d'entiers :
 
 - $T_1 = T_2$ si $|T_1| = |T_2|$ et $T_1[i] = T_2[i]$ pour tout $0 \leq i < |T_1|$

@@ -41,7 +41,7 @@ Comme on est en informatique, on va considérer des ensembles finis ou au pire d
 
 ### Définitions
 
-{% definition %}
+{% definition "Probabilité sur un univers fini" %}
 
 - **_univers_** : $\Omega$ un ensemble fini.
 - **_probabilité_** : $p : \Omega \rightarrow [0, 1]$ telle que $\sum\limits_{x \in \Omega} p(x) = 1$.
@@ -53,7 +53,7 @@ Par défaut, toutes les probabilités seront uniformes.
 
 On étend la notion de probabilité aux ensembles :
 
-{% definition %}
+{% definition "Probabilité d'un évènement" %}
 
 On définit la **_probabilité_** $\mathbb{P}(A)$ d'un **_évènement_** $A \subseteq \Omega$ comme étant :
 
@@ -67,7 +67,7 @@ $$
 
 Cette définition se généralise simplement aux ensembles dénombrables (ce qui est réaliste, à défaut d'être réel, en informatique) :
 
-{% definition %}
+{% definition "Espace probabilisé" %}
 
 - **_univers_** : $\Omega$ un ensemble dénombrable.
 - **_probabilité_** : $\mathbb{P} : \mathcal{P}(\Omega) \rightarrow [0, 1]$ telle que :
@@ -80,7 +80,7 @@ Notez que la définition dénombrable généralise bien la définition du cas fi
 
 Un exemple d'espace probabilisé pourrait être $(\mathbb{N}, \mathbb{P})$ avec $\mathbb{P}$ défini uniquement sur les entiers : $\mathbb{P}(\\{n\\}) = \frac{n}{2^{n+1}}$. On a alors $\mathbb{P}(A) = \sum_{x\in A} \mathbb{P}(\\{x\\})$. Cet exemple montre que, comme dans le cas fini, on n'a besoin que de peu d'évènements pour inférer toute la probabilité. Ce ne sont plus forcément des singletons mais des partitions de $\Omega$ que l'on appelle **systèmes complets d'évènements** :
 
-{% definition %}
+{% definition "Système complet d'évènements" %}
 
 Soit $\Omega$ un ensemble dénombrable. Un **_système complet d'évènements_** est une **partition** $\Omega$, c'est à dire une suite $(A_n)_{n\in \mathbb{N}}$ d'éléments deux à deux disjoints de $\mathcal{P}(\Omega)$ telle que $\bigcup_n A_n = \Omega$.
 
@@ -103,7 +103,7 @@ Pour tout espace probabilisé $(\Omega, \mathbb{P})$ on a :
 
 Une notion que l'on utilisera souvent est **_la notion d'indépendance entre 2 ensembles_**. L'ensemble $A$ est dit indépendant de l'ensemble $B$ si la probabilité d'être dans $A$ pour un élément de l'univers ($\frac{\mathbb{P}(A)}{\mathbb{P}(\Omega)}$) est la même que la probabilité d'être dans $A$ pour les éléments de $B$ ($\frac{\mathbb{P}(A \cap B)}{\mathbb{P}(B)}$). Comme $\mathbb{P}(\Omega) = 1$ on utilise la définition suivante :
 
-{% definition %}
+{% definition "Évènements indépendants" %}
 
 Soit $\mathbb{P}$ une probabilité sur $\Omega$. Les ensembles $A$ et $B$ sont dits **_indépendants_** si :
 
@@ -119,7 +119,7 @@ $$
 
 Le pendant de l'indépendance est le conditionnement où on ne considère que les probabilités où un évènement donné est réalisé. Cela permet de répondre aux questions de type _"quelle est la probabilité de $A$ sachant que $B$ est vrai ?"_. On peut alors définir la notion ainsi :
 
-{% definition %}
+{% definition "Probabilité conditionnelle" %}
 
 Soit $\mathbb{P}$ une probabilité sur $\Omega$ et $B$ un évènement tel que $\mathbb{P}(B) > 0$. La **_probabilité de $A$ sachant $B$_** est définie telle que :
 
@@ -196,7 +196,7 @@ Les événements se manifestent via des **_variables aléatoires_**. L'univers �
 
 ### Définitions et notations
 
-{% definition %}
+{% definition "Variable aléatoire" %}
 
 Une **_variable aléatoire_** $X$ est une fonction $X : \Omega \rightarrow \mathcal{U}$ ($\mathcal{U}$ quelconque a priori) où $(\Omega, \mathbb{P})$ est un espace probabilisé. On note alors :
 
@@ -222,7 +222,7 @@ S'il n'y a pas ambiguïté, on écrira :
 
 Enfin, pour nos cas d'application on utilisera toujours ces types de variables aléatoires :
 
-{% definition %}
+{% definition "Variable aléatoire réelle, simple, discrète" %}
 Une variable aléatoire est dite :
 - **_réelle_** si elle prend ses valeurs dans $\mathbb{R}$
 - **_simple_** si elle prend un nombre fini de valeurs,
@@ -240,7 +240,7 @@ Lorsque l'on parlera de :
 Les variables aléatoires discrètes s'écrivent trivialement comme une somme d'[indicatrices](https://fr.wikipedia.org/wiki/Fonction_caract%C3%A9ristique_(th%C3%A9orie_des_ensembles)) :
 
 
-{% definition %}
+{% definition "Fonction indicatrice" %}
 La fonction $\mathbb{1}_{A}$ est appelée **_indicatrice_**, **_fonction indicatrice_** ou encore **_fonction caractéristique_** et est définie telle que :
 
 <div>
@@ -278,7 +278,7 @@ Nos notations permettent d'étendre les définitions des évènements aux variab
 
 ### Conditionnement 
 
-{% definition %}
+{% definition "Conditionnement" %}
 
 Pour deux expressions $A$ et $B$ on définit le **_conditionnement_** comme étant :
 <div>
@@ -291,13 +291,13 @@ $$
 
 ### Uniformité et Indépendance
 
-{% definition %}
+{% definition "Variable aléatoire uniforme" %}
 
 Une variable aléatoire est dite **_uniforme_** si $\Pr[X = x]$ est une constante pour tout $x \in U$. On la notera $u \xleftarrow{U} \mathcal{U}$.
 
 {% enddefinition %}
 
-{% definition %}
+{% definition "Variables aléatoires indépendantes" %}
 
 Deux variables aléatoires $X : \Omega \rightarrow \mathcal{U}$ et $Y : \Omega \rightarrow \mathcal{U}'$ sur le même espace probabilisé sont **_indépendantes_** si les évènements qui les dirigent sont eux-mêmes indépendants, c'est-à-dire que $\mathbb{P}(X^{-1}(U) \cap Y^{-1}(V)) = \mathbb{P}(X^{-1}(U)) \cdot \mathbb{P}(Y^{-1}(V))$ quels que soient $U \subseteq \mathcal{U}$ et $V \subseteq \mathcal{U}'$.
 {% enddefinition %}
@@ -319,7 +319,7 @@ $$
 [La notion d'espérance](https://fr.wikipedia.org/wiki/Esp%C3%A9rance_math%C3%A9matique) en probabilité généralise la notion de moyenne.
 
 
-{% definition %}
+{% definition "Espérance d'une variable aléatoire simple" %}
 
 Soit $X$ $X : \Omega \rightarrow \mathbb{R}$ une variable aléatoire simple sur l'espace probabilisé $(\Omega, \mathbb{P})$. **_L'espérance de $X$_** est définie telle que :
 
@@ -347,7 +347,7 @@ $$
 
 Cette proposition se généralise _mutatis mutandis_ aux variables aléatoires discrètes si la somme converge et permet de donner une définition de l'espérance pour celle ci :
 
-{% definition %}
+{% definition "Espérance d'une variable aléatoire discrète" %}
 
 Soit $X$ une variable aléatoire discrète de valeurs $(x_i)$ ($i \in \mathbb{N}$). 
 
@@ -503,7 +503,7 @@ $$
 
 En sécurité on utilisera souvent la notation suivante pour expliciter les variables aléatoires :
 
-{% definition %}
+{% definition "Variable aléatoire de loi donnée" %}
 
 On définit $u \xleftarrow{\mathbb{P}} \mathcal{U}$ comme étant une variable aléatoire :
 
@@ -514,7 +514,7 @@ On définit $u \xleftarrow{\mathbb{P}} \mathcal{U}$ comme étant une variable al
 
 Les lois de probabilités pouvant changer on les précisera si nécessaires en utilisant la notation suivante :
 
-{% definition %}
+{% definition "Probabilité d'une variable aléatoire de loi donnée" %}
 
 <div>
 $$

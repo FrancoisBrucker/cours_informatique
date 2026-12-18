@@ -31,10 +31,10 @@ Vous devrez rendre le dossier d'un projet vscode (vous pouvez le compresser si n
 
 ## Sujet
 
-{% definition "**But**" %}
+{% note "**But**" %}
 Le but du sujet est de construire un ordinateur !
 
-{% enddefinition %}
+{% endnote %}
 On utilisera pour cela [le FRACTRAN](https://fr.wikipedia.org/wiki/FRACTRAN) qui est un langage de programmation inventé par John Conway (à qui l'on doit aussi le célèbre [jeu de la vie](https://fr.wikipedia.org/wiki/Jeu_de_la_vie)). Nous allons y aller pas à pas, il suffit de suivre les différentes étapes.
 
 ### Fractions
@@ -122,7 +122,7 @@ Vous pourrez utiliser le fait qu'en python  `a ** b`{.language-} rend $a^b$.
 
 ### Fractran
 
-{% definition %}
+{% definition "Fractran" %}
 Le Fractran est un langage de programmation où un programme est une liste finie de fractions :
 
 <div>

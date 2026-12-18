@@ -11,7 +11,7 @@ eleventyComputed:
 
 
 <span id="definition-clique"></span>
-{% definition %}
+{% definition "Clique" %}
 Une **_clique_** $C$ d'un graphe $G=(V, E)$ est un ensemble de sommets tel que quelque soient $x \neq y \in C \subseteq V$, $xy \in E$.
 {% enddefinition %}
 
@@ -19,7 +19,7 @@ Un **_stable_** est l'opposé :
 
 <span id="definition-stable"></span>
 
-{% definition %}
+{% definition "Stable" %}
 Une **_stable_** $S$ d'un graphe $G=(V, E)$ est un ensemble de sommets tel que quelque soient $x \neq y \in S$, $xy \notin E$.
 {% enddefinition %}
 
@@ -33,7 +33,7 @@ On appelle **_clique maximum_** (_resp._ **_stable maximum_**) une clique maxima
 
 <span id="définition-notation-clique-stable-maximum"></span>
 
-{% definition %}
+{% definition "Nombres de clique et de stabilité" %}
 Soit $G$ un graphe. On note :
 
 - $\omega(G)$ la taille de ses cliques maximum
@@ -239,7 +239,7 @@ C'est le premier problème de graphe que l'on voit NP-complet, il va y en avoir 
 
 <span id="problème-graphe-couverture"></span>
 
-{% definition %}
+{% definition "Couverture" %}
 Une **_couverture_** d'un graphe $G=(V, E)$ est un ensemble de sommets $C \subseteq V$ tel que toute arête de $G$ possède une extrémité dans $C$.
 {% enddefinition %}
 

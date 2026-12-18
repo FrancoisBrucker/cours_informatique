@@ -235,7 +235,7 @@ $$
 
 En toute généralité on a :
 
-{% definition %}
+{% definition "Fonction d'adressage" %}
 Une **_fonction d'adressage_** est une famille $f_m$ de fonctions : de $\mathbb{N}$ dans $[0\mathrel{ {...} } m[$ définis pour tout entier $m$.
 {% enddefinition %}
 

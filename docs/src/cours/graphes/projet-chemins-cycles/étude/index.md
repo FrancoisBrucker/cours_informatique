@@ -133,7 +133,7 @@ On reprend la relation $C$ du deuxième exemple de la partie consacrée à la pr
 
 Le fait que la relation *chemin*  soit une relation d'équivalence montre que le réseau ferré est connexe si et seulement si cette relation n'admet qu'une seule classe d'équivalence ($C(x) = C(y)$ quelques soient les villes $x$ et $y$).
 
-{% definition %}
+{% definition "Classe d'équivalence" %}
 Si $C$ est une relation d'équivalence sur $V$, la **_classe d'équivalence_** de $x \in V$ est :
 
 $$
@@ -241,7 +241,7 @@ Il y a au pire $\frac{n(n-1)}{2}$ segments (un pour chaque couple) et la conditi
 
 ## Création du réseau ferré
 
-{% definition %}
+{% definition "Coût de construction" %}
 
 - le **_coût de construction_** d'un tronçon entre deux gares $x$ et $y$ est $K \cdot d(x, y)$ où $d(x, y)$ est la distance entre les coordonnées géographiques de $x$ et de $y$
 - le **_coût de construction_** d'un réseau ferré est la somme des coûts de construction des tronçons qui le composent.

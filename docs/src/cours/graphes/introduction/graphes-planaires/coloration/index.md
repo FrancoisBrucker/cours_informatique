@@ -83,7 +83,7 @@ On peut donc échanger les couleurs rouge et jaunes uniquement dans l'encercleme
 
 Les chaînes de Kempe forment un outils important pour la coloration de graphes. Donnons en une définition :
 
-{% definition %}
+{% definition "Chaîne de Kempe" %}
 Étant donné une coloratiojn d'un graphe, une **_chaîne de kempe_** entre deux sommets $x$ et $y$ est un chemin entre $x$ et $y$ dont la couleur de ses sommets alterne entre celle de $x$ et celle de $y$.
 {% enddefinition %}
 

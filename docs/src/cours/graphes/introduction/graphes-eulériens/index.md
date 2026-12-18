@@ -37,7 +37,7 @@ Le problème revient maintenant de trouver un cycle qui passe par toutes les ar�
 ## Problème de graphe
 
 <div id="definition-cycle-eulerien"></div>
-{% definition %}
+{% definition "Cycle eulérien" %}
 Soit $G= (V, E)$ un **multi-graphe non orienté**. Un **cycle eulérien** de $G$ est un cycle passant par toutes les arêtes du graphe.
 {% enddefinition %}
 {% info %}
@@ -225,9 +225,9 @@ chemin(x, G):
 
 ```
 
-{% definition "**Proposition**" %}
+{% note "**Proposition**" %}
 Si G est eulérien l'algorithme chemin fonctionne.
-{% enddefinition %}
+{% endnote %}
 {% details "preuve", "open" %}
 
 Seuls c[0] et c[-1] sont de degrés impair dans le G courant. Comme initialement les sommets de G sont tous de degré pair : on retombera forcément sur c[0] à un moment.
@@ -269,7 +269,7 @@ Il existe de nombreuses généralisations aux cycles eulérien. Citons en trois 
 ### Chemin eulérien
 
 <div id="definition-chemin-eulerien"></div>
-{% definition %}
+{% definition "Chemin eulérien" %}
 Soit $G= (V, E)$ un multi-graphe non orienté. Un **chemin eulérien entre $x$ et $y$** est un chemin entre $x$ et $y$ qui prend toutes les arêtes du graphe
 {% enddefinition %}
 
@@ -287,7 +287,7 @@ Un multi-graphe non orienté $G= (V, E)$ possède un chemin eulérien entre deux
 
 ### Graphes orientés
 
-{% definition %}
+{% definition "Circuit eulérien" %}
 Soit $G= (V, E)$ un multi-graphe orienté. Un **circuit eulérien** de $G$ est un circuit passant par tous les arcs du graphe.
 {% enddefinition %}
 
@@ -307,7 +307,7 @@ Réciproquement, [l'exercice sur les degrés d'un graphe orienté](../chemins-cy
 
 Le cas d'intérêt pratique des circuit eulérien est lorsque l'on utilise des multi-graphes mixtes puisqu'ils permettent de modéliser un réseau routier avec des routes à sens unique ou à double sens et plusieurs routes menant à des mêmes croisements.
 
-{% definition %}
+{% definition "Circuit eulérien d'un graphe mixte" %}
 Soit $G= (V, E, A)$ un multi-graphe mixte. Un **circuit eulérien** de $G$ est alors un circuit de $G$ prenant tous les arc et toutes les arêtes de $G$.
 {% enddefinition %}
 

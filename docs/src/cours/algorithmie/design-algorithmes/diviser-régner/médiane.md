@@ -23,7 +23,7 @@ Le problème est classique et joli. Il devient cependant de plus en plus diffici
 
 ## Définitions
 
-{% definition %}
+{% definition "Médiane" %}
 La **_médiane_** d'un ensemble fini d'entiers $E$ est un élément $m$ de cet ensemble tel que :
 
 - $\vert E \vert / 2$ éléments de $E$ sont plus petit ou égal à $m$

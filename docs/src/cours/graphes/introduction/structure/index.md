@@ -24,7 +24,7 @@ Cette définition permet de considérer des ensemble a priori non dénombrable, 
 
 En pratique, on aura toujours un nombre fini de sommets et d'arêtes (ou au pire dénombrable), on choisit donc une définition plus restrictive, mais plus facilement manipulable en informatique :
 
-{% definition %}
+{% definition "Multi-graphe" %}
 
 Un **_multi-graphe_** est un couple $G = (V, E)$ où :
 
@@ -38,7 +38,7 @@ Notez que la définition précédente s'étant sans problème aux ensemble infin
 
 Pour ne pas avoir à toujours rappeler l'ensemble des sommets et des arêtes d'une graphe, on utilisera parfois les notations suivantes :
 
-{% definition %}
+{% definition "Notations des sommets et arcs" %}
 
 Si $G$ est un multi-graphe, on note :
 
@@ -110,7 +110,7 @@ Enfin, ils procurent une satisfaction purement esthétique de part la grande bea
 
 Notre définition est tellement générale, qu'elle est très peu utilisée telle quelle. On utilisera souvent des cas particuliers selon le problème que l'on veut résoudre :
 
-{% definition %}
+{% definition "Multi-graphes particuliers" %}
 
 Un multi-graphe sera dit :
 - **_sans boucles_** si es arcs commencent et finissent toujours sur nœuds différents.
@@ -124,7 +124,7 @@ Ainsi, un **_multi-graphe non orienté sans boucle_** est un multigraphe tel que
 Le cas le plus simple (et donc celui que l'on utilisera en priorité) est le multi-graphe sans boucle, sans arcs multiples et non orienté. On les appelle **_graphes_** et on peut les définir comme suit :
 
 <span id="definition-graphe"></span>
-{% definition %}
+{% definition "Graphe" %}
 Un **graphe** est un couple $G = (V, E)$ où :
 
 - $V$ est un ensemble fini. Ses éléments sont appelés **_sommets_**.
@@ -135,7 +135,7 @@ Un **graphe** est un couple $G = (V, E)$ où :
 De cette définition minimale on pourra alors définir d'autres cas, comme le **_graphe orienté_** :
 
 <span id="definition-graphe-orienté"></span>
-{% definition %}
+{% definition "Graphe orienté" %}
 
 Un **_graphe orienté_** est un multi-graphe sans boucle et sans arcs multiples. C'est un couple $G = (V, E)$ où :
 
@@ -147,7 +147,7 @@ Un **_graphe orienté_** est un multi-graphe sans boucle et sans arcs multiples.
 Enfin, plus rarement, vous pourrez rencontrer des **graphes mixtes** qui permettent de rendre compte de situations réelles comme lorsque l'on modélise des réseaux routiers où il existe à la fois des routes à doubles sens et à sens unique et où l'on ne veut parcourir une route qu'une seule fois (pas une fois dans un sens et une fois dans l'autre pour les routes à double sens) :
 
 <span id="definition-graphe-mixte"></span>
-{% definition %}
+{% definition "Graphe mixte" %}
 
 Un **graphe mixte** est un triplet $G= (V, E, A)$ tel que $G_1=(V, E)$ soit un graphe non orienté et $G_2=(V, A)$ soit un graphe orienté.
 
@@ -174,14 +174,14 @@ On a parfois envie de découper un graphe pour en étudier une partie (s'il est 
 
 <div id="definition-sous-graphe"></div>
 
-{% definition %}
+{% definition "Sous-graphe" %}
 Soit $G = (V, E)$ un (multi-)graphe (non) orienté. Si $V' \subsetneq V$ et $E' \subsetneq V' \times V' \cap E$, alors $\left.G\right|_{V'} = (V', E')$ est un **_sous-graphe_** de $G$.
 {% enddefinition %}
 
 Un sous-graphe admet deux cas particuliers :
 
 <div id="definition-graphe-partiel"></div>
-{% definition %}
+{% definition "Graphe partiel et sous-graphe induit" %}
 
 Soit $G = (V, E)$ un (multi-)graphe (non) orienté, $V' \subsetneq V$ et $E' \subsetneq V' \times V' \cap E$.
 
@@ -195,7 +195,7 @@ Un cas d'intérêt particulier de sous-graphes induits pour les graphes sont les
 <div id="définition-clique"></div>
 <div id="définition-stable"></div>
 
-{% definition %}
+{% definition "Clique et stable" %}
 Soit $G = (V, E)$ un graphe. L'ensemble $V' \subseteq V$ est dit être :
 
 - une **_clique_** de $G$ si son sous-graphe induit par $V'$ est complet,
@@ -214,7 +214,7 @@ Par exemple pour le graphe $G$ suivant :
 
 ### Taille et ordre
 
-{% definition %}
+{% definition "Ordre et taille" %}
 
 Pour un graphe (potentiellement orienté) $G = (V, E)$ on appellera :
 
@@ -226,21 +226,21 @@ Pour un graphe (potentiellement orienté) $G = (V, E)$ on appellera :
 A ordre fixé, les graphes de taille maximum son dit **_complet_** :
 
 <span id="definition-graphe-complet"></span>
-{% definition %}
+{% definition "Graphe complet" %}
 Un graphe est **_complet_** s'il possède toutes les arêtes : pour tous $x, y \in V$ $xy$ est une arête. On le note $K_n$ et $m = n(n-1)/2$.
 {% enddefinition %}
 
 Réciproquement, un graphe sans arête est dit **_discret_** :
 
 <span id="definition-graphe-discret"></span>
-{% definition %}
+{% definition "Graphe discret" %}
 Un graphe est **_discret_** s'il ne possède aucune arête.
 {% enddefinition %}
 
 On peut noter qu'un graphe orienté ayant un nombre maximum d'arêtes est en fait un graphe (non orienté) complet. C'est pour cela que la définition d'un **_graphe orienté complet_** n'existe pas. On préfère parler de [tournoi](<https://fr.wikipedia.org/wiki/Tournoi_(th%C3%A9orie_des_graphes)>) :
 
 <span id="definition-tournoi"></span>
-{% definition %}
+{% definition "Tournoi" %}
 Un **_tournoi_** est un graphe orienté $G=(V, E)$ tel que :
 
 - si $xy \in E$ alors $yx \notin E$
@@ -255,7 +255,7 @@ Un **_arc_** $xy$ est un élément de $E$ pour les graphes orientés. On le repr
 
 Quelques notations et définitions relatives aux arcs :
 
-{% definition %}
+{% definition "Voisinage et degré sortants et entrants" %}
 
 - $x$ est l'**_origine_** de l'arc,
 - $y$ est la **_destination_** de l'arc.
@@ -280,7 +280,7 @@ $$\delta^-(y) = \vert N^-(y) \vert$$
 
 Lorsque l'on a besoin d'inclure l'élément dans le voisinage, on considère les voisinages fermés :
 
-{% definition %}
+{% definition "Voisinage fermé" %}
 
 On appelle **_voisinage fermé de $x$_** l'ensemble des arcs d'origine $x$ plus $x$ et on le note :
 
@@ -300,7 +300,7 @@ Une **_arête_** $xy$ est un élément de $E$ pour les graphes non orienté. On 
 
 Contrairement aux arcs, il n'y a pas de distinction entre origine et destination :
 
-{% definition %}
+{% definition "Voisinage et degré" %}
 Le **_voisinage_** d'un sommet $x$ est l'ensemble des sommets $y$ tels que $xy \in E$. On les notes :
 
 $$N(x) = \\{ y \mid  xy \in E\\}$$
@@ -331,7 +331,7 @@ Enfin :
 
 <span id="degré-max-min-graphe"></span>
 
-{% definition %}
+{% definition "Degrés maximum et minimum" %}
 Si $G=(V, E)$  est un graphe, on note :
 
 - $\Delta(G) = \max(\\{\delta(x) \vert x \in V\\})$
@@ -342,7 +342,7 @@ Si $G=(V, E)$  est un graphe, on note :
 Si tous les sommets ont mêmes degré, on les appelle régulier :
 
 <span id="graphe-régulier"></span>
-{% definition %}
+{% definition "Graphe régulier" %}
 Un graphe $G$ est dit **k-_régulier_** (ou parfois juste **_régulier_**) si $\Delta(G) = \delta(G) = k$.
 {% enddefinition %}
 
@@ -423,7 +423,7 @@ Pour un graphe, chaque arête $uv$ est unique et est comptée 2 fois dans la som
 
 Deux graphes sont **_isomorphes_** s'ils sont identique au noms de leurs sommets prêt. Formalisons cette intuition :
 
-{% definition %}
+{% definition "Isomorphisme" %}
 Deux graphes $G = (V, E)$ et $G' = (V', E')$ sont isomorphes s'il existe une bijection $f: V\to V'$ telle que $xy \in E$ si et seulement si $f(x)f(y) \in E'$.
 
 La fonction $f$ est appelé **_isomorphisme_** entre $G$ et $G'$.
@@ -475,7 +475,7 @@ C'est pourquoi lorsque l'on énumère des graphes on le fera la plupart du temps
 
 Enfin, on peut chercher les isomorphismes entre un graphe et lui-même. Il en existe toujours au moins un puisque la fonction identité marchera toujours.
 
-{% definition %}
+{% definition "Automorphisme" %}
 Un isomorphisme d'un graphe dans lui-même est appelé **_automorphisme_**.
 
 {% enddefinition %}

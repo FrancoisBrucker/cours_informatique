@@ -13,7 +13,7 @@ eleventyComputed:
 
 Une chaîne de caractères est dans toute sa généralité définie comme un **_mot_** produit par un **_alphabet_** :
 
-{% definition %}
+{% definition "Alphabet, mot et langage" %}
 
 - Un **_alphabet_** $\mathcal{A}$ est un ensemble fini
 - un **_mot_** est une suite finie d'éléments de $\mathcal{A}$
@@ -57,14 +57,14 @@ Nous verrons également comment passer d'un alphabet binaire à un alphabet quel
 ## Langages et algorithmes
 
 <div id="décideur"></div>
-{% definition %}
+{% definition "Décideur" %}
 Un **_décideur_** est un programme de :
 
 $$f: \\{0, 1\\}^\star \rightarrow \\{0, 1 \\}$$
 
 {% enddefinition %}
 
-{% definition %}
+{% definition "Langage décidable" %}
 On appelle **_langage_** d'un décideur $d$ l'ensemble $d^{-1}(1)$.
 
 On dira qu'un décideur $d$ **_accepte le langage_** $L$ si $L = d^{-1}(1)$ et qu'un langage $L$ est **_décidable_** s'il existe un algorithme pour l'accepter.

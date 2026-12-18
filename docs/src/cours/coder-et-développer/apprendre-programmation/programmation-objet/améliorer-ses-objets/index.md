@@ -64,7 +64,7 @@ class Compteur:
     # ...
 ```
 
-{% definition "**Méthode de programmation**" %}
+{% note "**Méthode de programmation**" %}
 On définira **toujours** les différents attributs de l'objet dans le constructeur `__init__`{.language-}.
 On le fera de cette façon :
 
@@ -72,7 +72,7 @@ On le fera de cette façon :
 self.nom_attribut = valeur_attribut
 ```
 
-{% enddefinition %}
+{% endnote %}
 
 Cette façon de faire :
 
@@ -237,7 +237,7 @@ Et de créer un compteur qui n'incrémente jamais...
 
 Pour éviter cela, on peut rendre l'attribut `pas`{.language-} privé ce qui interdit à l’utilisateur d'y acceder.
 
-{% definition %}
+{% definition "Attributs et méthodes privés" %}
 Un attribut ou une méthode **_privée_** est un attribut/méthode qui ne doit pas être utilisé autre part que dans le code des méthodes de la classe. Les attributs/méthodes directement utilisables dans tout code sont dit **_publics_**.
 
 En UML on distingue les attributs/méthodes privés des attributs public en mettant devant le nom de l'attribut :
@@ -250,7 +250,7 @@ Mais rendre `pas`{.language-} privé interdit complètement à l'utilisateur d'y
 - ajouter une méthode publique qui rend la valeur de l'attribut `pas` appelée accesseur
 - ajouter une méthode publique qui modifie l'attribut `pas` (on peut alors vérifier que la modification est légale) appelée mutateur
 
-{% definition %}
+{% definition "Accesseur et mutateur" %}
 - Un **_accesseur_** (**_getter_**) est une méthode dont le but est de rendre un attribut privé. On la nomme usuellement : `get_[nom de l'attribut]()`{.language-}
 - Un **_mutateur_** (**_setter_**) est une méthode dont le but est de modifier un attribut privé. On la nomme usuellement : `set_[nom de l'attribut](nouvelle_valeur)`{.language-}
 {% enddefinition %}
@@ -309,7 +309,7 @@ def test_accesseur_mutateur():
 
 Chaque classe ayant son propre espace de nommage contenant ses méthode, rien ne nous empêche de l'utiliser pour définir des attributs pour la classe.
 
-{% definition %}
+{% definition "Attribut de classe" %}
 Un **_attribut de classe_** (**_getter_**) est un attribut qui est le même pour tout objet de la classe.
 
 En UML le nom d'un attribut de classe est souligné.
@@ -465,7 +465,7 @@ def test_accesseur_mutateur():
 
 Pour rendre l'utilisation des objets pus agréable et intuitive, python va associer des méthodes spécifiques à des actions spécifiques. Ces méthodes sont appelées méthodes spéciales :
 
-{% definition %}
+{% definition "Méthodes spéciales" %}
 **_Les méthodes spéciales_** de python se présentent sous la forme `__nom_de_la_méthode__`{.language-} et sont utilisés par python dans des cas spécifiques. [La documentation officielle](https://docs.python.org/3/reference/datamodel.html#special-method-names) les liste. Elles sont rès pratiques car elles permettent d'utiliser nos objets de façon intuitive, comme si on utilisait des objets de python (affichage à l'écran, comparaison, exécution comme une fonction, ...).
 {% enddefinition %}
 
@@ -541,7 +541,7 @@ La méthode `__repr__`{.language-} permet :
 
 C'est ce que l'on appelle [sérialisation](https://en.wikipedia.org/wiki/Serialization) :
 
-{% definition %}
+{% definition "Sérialisation" %}
 La sérialisation d'un objet est sa transformation sous une forme textuelle permettant de le reconstituer.
 {% enddefinition %}
 

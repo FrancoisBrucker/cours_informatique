@@ -30,7 +30,7 @@ Pour qu'une structure de donnée puisse être utilisée, il est crucial de conna
 
 Une structure de donnée est composée d'**_attributs_** qui la définisse :
 
-{% definition %}
+{% definition "Structure" %}
 Une structure de donnée est définie par ses **_attributs_** qui sont des variables. Par exemple :
 
 ```pseudocode
@@ -93,7 +93,7 @@ Va modifier les attributs du premier paramètre.
 
 ## Création
 
-{% definition %}
+{% definition "Création d'un objet" %}
 **_Créer_** un objet d'une structure revient à créer ses attributs (des variables) **et** y affecter des objets. 
 
 La taille en mémoire d'un objet est proportionnelle à la taille de ses attributs.
@@ -130,7 +130,7 @@ p ← Point{x: 0.0, y:0.0}
 
 On utilisera tout au long de ce cours le processus de construction d'objets suivant :
 
-{% definition %}
+{% definition "Construction d'un objet" %}
 
 Processus de construction d'une structure de donnée :
 
@@ -173,7 +173,7 @@ Comme l'attribut `y` est affecté à la construction, l'initiation par défaut d
 
 L'intérêt fondamental des structures de données est de leur associer des fonctions spécifiques, appelées **_méthodes_**. Le but des méthodes est d'opérer sur les objets de la structure.
 
-{% definition %}
+{% definition "Méthode" %}
 Une **_méthode_** est une fonction spéciale de signature :
 
 ```pseudocode
@@ -218,7 +218,7 @@ affiche p1.x et p1.y  # affiche 5 et 7
 
 Manipuler des objets ou des structures en algorithmie va nécessiter des opérations élémentaires qu'il faut compter pour en connaître la complexité. On peut classer ces manipulations en trois grandes catégories :
 
-{% definition %}
+{% definition "Complexités d'un type" %}
 
 Pour chaque type de donnée (base ou structure) ses **_complexités_** sont  :
 

@@ -43,7 +43,7 @@ L'exemple précédent à créé une liste de variables `x`{.language-} qui conti
 
 ![liste 3 éléments](./liste-2.png)
 
-{% definition %}
+{% definition "Index d'une liste" %}
 Les variables de la listes sont accessible via leur **_index_** allant de 0 au nombre d'élément moins un. Pour cela on fait suivre le nom de la liste par des `[]` et en mettant l'index voulu :
 
 - le premier élément de la liste `x`{.language-} est associé à la variable `x[0]`{.language-}, ici un entier valant 1

@@ -20,7 +20,7 @@ Il n'est jamais bon de copier/coller un bout de programme qui se répète plusie
 
 ## Définition d'une fonction
 
-{% definition %}
+{% definition "Fonction" %}
 Une **_fonction_** est [un bloc](./#bloc) auquel on donne un nom (le nom de la fonction) qui peut être exécuté lorsqu'on l'invoque par son nom.
 
 ```python
@@ -209,7 +209,7 @@ def puissance(x, y=2):
 
 ## Retour d'une fonction
 
-{% definition %}
+{% definition "Valeur de retour" %}
 Toute fonction rend une valeur. On utilise le mot-clef `return`{.language-} suivi de la valeur à rendre pour cela et ce sera toujours la dernière instruction effectuée.
 
 {% enddefinition %}

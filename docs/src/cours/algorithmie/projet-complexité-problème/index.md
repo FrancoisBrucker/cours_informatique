@@ -21,7 +21,7 @@ Nous montrerons ici quelques problème ainsi que des algorithmes permettant d'at
 
 Nous allons étudier le problème algorithmique suivant :
 
-{% definition %}
+{% definition "Suite ultimement périodique" %}
 
 Une suite $(a_i)_{1\leq i}$ est dite _ultimement périodique_ si il existe $\lambda$ et $\mu$ tels que :
 
@@ -30,13 +30,13 @@ Une suite $(a_i)_{1\leq i}$ est dite _ultimement périodique_ si il existe $\lam
 
 {% enddefinition %}
 
-{% definition "**Problème algorithmique**" %}
+{% note "**Problème algorithmique**" %}
 
 - Nom : Point fixe
 - Entrée : une suite $(a_i)_{1\leq i}$ ultimement périodique
 - Sortie : $\mu$
 
-{% enddefinition %}
+{% endnote %}
 
 Cet problème est magnifique car :
 
@@ -261,14 +261,14 @@ algorithme mu(a: (int) → int) → int:
 
 L'algorithme du lièvre et de la tortue est très utilisé pour trouver des points fixes de fonctions.
 
-{% definition "**Problème algorithmique**" %}
+{% note "**Problème algorithmique**" %}
 
 - Nom : Point fixe
 - Entrées :
   - $f: \mathbb{N} \to [\\![ 1, n]\\!]$
 - Sortie : Un couple d'entiers $x$ et $y$ tels que $f(x) = f(y)$
 
-{% enddefinition %}
+{% endnote %}
 
 Commençons par lier nos fonctions à des suite ultimement périodiques :
 
@@ -334,7 +334,7 @@ algorithme point_fixe(f: (int) → int, a1: int)  # on suppose que a1 ≠ f(a1)
 
 On considérera toujours en algorithmie que lorsque l'on manipule des entiers les opérations de sommes et de multiplications sont en $\mathcal{O}(1)$ opérations. Si cette approximation fonctionne lorsque les nombres sont bornés (sur 64 bits usuellement), ce n'est bien sur pas possible si les nombres deviennent très grands où il faut considérer leur représentation interne.
 
-{% definition %}
+{% definition "Entiers non signés" %}
 
 On note $u$ la bijection $u: \\{0, 1\\}^\star \rightarrow \mathbb{N}$ telle que :
 

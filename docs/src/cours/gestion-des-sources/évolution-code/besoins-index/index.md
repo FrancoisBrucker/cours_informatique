@@ -15,7 +15,7 @@ Les commits d'un projet ajoutent, modifient voir suppriment des fichiers à un p
 
 <span id="déf-commit"></span>
 
-{% definition %}
+{% definition "Commit" %}
 Un **_commit_** d'un projet est constitué :
 
 - d'une sauvegarde du répertoire de travail (un **snapshot** du working directory)
@@ -75,7 +75,7 @@ L'index présente ce que vous allez sauver dans votre sauvegarde. À tout moment
 - les différences entre votre sauvegarde actuelle et ce que vous aller ajouter
 - les différences et ce que vous aller sauver et votre travail actuel
 
-{% definition %}
+{% definition "Diff" %}
 On appelle **_`diff`_** les différences entre deux commits, entre le répertoire de travail et l'index ou encore entre deux fichiers.
 
 A savoir :

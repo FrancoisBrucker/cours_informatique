@@ -14,7 +14,7 @@ Nous allons illustrer l'importance pratique de la complexité en considérant 5 
 
 <div id="allure"></div>
 
-{% definition %}
+{% definition "Allure de la complexité" %}
 On note $C(n)$ la complexité d'un algorithme. On dira de cette complexité que son **_allure_** est une (avec $K$ et $k$ deux constantes et $\sim$ l'[équivalent mathématique](https://fr.wikipedia.org/wiki/%C3%89quivalent)) :
 
 - **_complexité constante_** si $C(n) \sim_{+\infty} K$

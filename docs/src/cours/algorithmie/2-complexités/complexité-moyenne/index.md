@@ -15,7 +15,7 @@ eleventyComputed:
 
 Lorsque le nombre d'opérations d'un algorithme varie fortement selon ses entrées ou que l'on veut mesurer physiquement le temps mis par un code pour être exécuté, on a coutume d'utiliser la mesure de complexité en moyenne qui permet de connaître le nombre d'opérations espéré pour un tableau quelconque de taille donnée :
 
-{% definition %}
+{% definition "Complexité en moyenne" %}
 La **_complexité en moyenne_** d'un algorithme est le nombre moyen d'opérations nécessaires pour se terminer par rapport à toutes les entrées de mêmes paramètres.
 {% enddefinition %}
 {% info %}
@@ -40,7 +40,7 @@ La complexité en moyenne de l'algorithme est alors l'espérance $\mathbb{E}[N]$
 
 Or, pour calculer une espérance il faut connaître la probabilité d'apparition de chaque valeur, on a alors la définition formelle suivante :
 
-{% definition %}
+{% definition "Complexité en moyenne, formule" %}
 La **_complexité en moyenne_** de l'algorithme $A$ pour une entrée de paramètre $n$ est :
 
 <div>
@@ -318,7 +318,7 @@ Lorsque le paramètre d'un algorithme est un tableau d'entiers, très souvent se
 
 <span id="définition-modèle-tableau-aléatoire"></span>
 
-{% definition %}
+{% definition "Tableau aléatoire" %}
 
 Un tableau $T$ d'entiers de longueur $n$ est **_un tableau aléatoire_** s'il résulte de la procédure suivante :
 

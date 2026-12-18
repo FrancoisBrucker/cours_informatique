@@ -122,7 +122,7 @@ Pour connaître le type d'un objet, on peut utiliser la fonction `type`{.languag
 
 Les entiers sont donc de type ` class 'int'`{.language-}, ce que l'on traduit par : l'entier 42 est objet de la classe entier :
 
-{% definition %}
+{% definition "Type d'un objet" %}
 Chaque objet de python possède un unique type. Ce type est très souvent une classe :
 **Dans le cadre de ce cours on considérera que type et classe sont deux synonymes**
 {% enddefinition %}
@@ -155,7 +155,7 @@ Quelle est la classe de chaque objet de base ?
 
 Le type d'un objet n'est pas modifiable : par exemple un entier (3) n'est pas un réel (3.0) et réciproquement. Il est en revanche possible de créer un nouvel objet du type choisi à partir d'un objet d'un autre type. Pr exemple pour créer un objet te type réel depuis un entier 3, on peut écrire : `float(3)`{.language-}. Ceci se généralise :
 
-{% definition %}
+{% definition "Conversion de type" %}
 Créer un objet de type `<un type>`{.language-} à partir d'un objet `<un objet>`{.language-} s'écrit :
 
 ```txt
@@ -286,7 +286,7 @@ Une chaîne de caractère est fausse si elle est vide et vraie sinon.
 
 ## Variables
 
-{% definition %}
+{% definition "Variable" %}
 Une **_variable_** est un nom qui représente un objet : une variable n'est **pas** un objet, c'est un moyen d'y accéder.
  
 {% enddefinition %}
@@ -296,7 +296,7 @@ Les variables permettent à l'interpréteur de se rappeler d'objets qu'il a cré
 
 ### Affecter une variable
 
-{% definition %}
+{% definition "Affectation" %}
 
 Une variable est un **_nom_** auquel est associé un objet. Pour associer un nom à un objet on utilise **_l’opérateur d’affectation_** `=`{.language-} :
 
@@ -742,7 +742,7 @@ C'est un objet :
 <class 'builtin_function_or_method'>
 ```
 
-{% definition %}
+{% definition "Exécution d'une fonction" %}
 On **_exécute_** l'objet en faisant suivre son nom de parenthèses :
 
 ```txt
@@ -760,7 +760,7 @@ Par exemple :
 
 Va exécuter la fonction `print`{.language-} de python qui affiche à l'écran le caractère [retour à la ligne](https://fr.wikipedia.org/wiki/Retour_chariot) ce qui a pour effet d'aller à la ligne.
 
-{% definition %}
+{% definition "Paramètres d'une fonction" %}
 De nombreuses fonctions peuvent être exécutées avec des **_paramètres_** qui sont placées les un à la suite des autres entre les parenthèses et séparés par des virgules :
 
 ```txt
@@ -823,7 +823,7 @@ coucou
 L'exécution de toute fonction va retourner un objet. 
 
 
-{% definition %}
+{% definition "Retour d'une fonction" %}
 Le retour de l'exécution est un objet qui peut être stockée dans une variable via une affectation :
 
 ```txt
@@ -864,7 +864,7 @@ Savoir lire la documentation d'une fonction est très important. Cela fait gagne
 
 En regardant [la documentation de la fonction `print`{.language-}](https://docs.python.org/fr/3/library/functions.html#print), on remarque que les premiers paramètres sont sans noms (value, ...) puis les paramètres ont des noms (`sep`{.language-}, `end`{.language-}, `file`{.language-}, `flush`{.language-}) suivi d'une valeur. Ce sont des paramètres qui ont une valeur par défaut (par défaut `sep` vaut `" "`{.language-}).
 
-{% definition %}
+{% definition "Paramètres obligatoires et optionnels" %}
 Les paramètres sans valeurs par défaut sont **obligatoires** lorsque l'on appelle une fonction, les paramètres ayant une valeur par défaut sont **optionnels**.
 {% enddefinition %}
 
@@ -875,13 +875,13 @@ On cependant bien sur utiliser, en le nommant, un paramètre ayant une valeur pa
 coucou***les gens***!
 ```
 
-{% definition %}
+{% note "**Ordre des paramètres**" %}
 Les paramètres d'une fonctions doivent être mis dans cet ordre :
 
 1. **tous** les paramètres sans valeurs par défaut dans l'ordre de la définition
 2. **puis** les paramètres optionnels utilisés sans nom, dans l'ordre de leurs définitions
 3. **puis** les paramètres optionnels utilisés avec leur nom (`nom=valeur`{.language-}) que l'on peut les mettre dans n'importe quel ordre.
-{% enddefinition %}
+{% endnote %}
 
 {% info %}
 La fonction print n'a pas de nombre déterminé de paramètres sans valeurs par défaut (il y a un `...`), la règle 2 ne s'applique donc pas pour print.
@@ -1022,7 +1022,7 @@ Tout ce qui vient de l'utilisateur est une **chaîne de caractère**. Si l'on ve
 
 Les méthodes sont un autre moyen d'agir sur un objet :
 
-{% definition %}
+{% definition "Méthode" %}
 ```python
 <retour de la méthode> = <un objet>.<nom de la méthode>(<paramètre 1>, <paramètre 2>, ..., <paramètre n>)
 ```
@@ -1116,7 +1116,7 @@ On peut voir les méthodes comme des fonctions définies dans l'espace de nom de
 
 C'est plus rare, mais certaines classes possèdent des également des _attributs_ en plus des méthodes. 
 
-{% definition %}
+{% definition "Attribut" %}
 Un attribut est un nom représentant un objet :
 
 ```python

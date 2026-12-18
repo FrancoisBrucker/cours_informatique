@@ -26,7 +26,7 @@ Nous allons dans cette partie analyser le problème de la _recherche d'un sous-m
 
 Une définition formelle de _sous-mot_ étant :
 
-{% definition %}
+{% definition "Sous-mot" %}
 Soient $a$ et $b$ deux chaines de caractères de longueurs $n$ et $m <n$ respectivement.
 
 La chaîne $b$ est un **sous-mot** de $a$ s'il existe $0 \leq i < n$ tel que l'on ait pour tout $0 \leq j < m$ :

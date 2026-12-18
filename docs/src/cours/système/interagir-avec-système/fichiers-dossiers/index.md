@@ -18,7 +18,7 @@ Pour que l'on puisse utiliser un ordinateur sans avoir besoin d'écrire en mémo
 
 Qu'est-ce qu'un fichier ? Un dossier ? Comment naviguer dans un système de fichier avec le terminal ou l'explorateur de fichier.
 
-{% definition %}
+{% definition "Fichiers et dossiers" %}
 Votre ordinateur est composé de **_fichiers_** et de **_dossiers_** (aussi appelé **_répertoires_**) :
 
 - un **_dossier_** est un conteneur qui peut contenir soit d'autres dossiers, soit des fichiers

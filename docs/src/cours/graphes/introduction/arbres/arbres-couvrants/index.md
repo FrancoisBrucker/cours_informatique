@@ -13,7 +13,7 @@ eleventyComputed:
 
 Un arbre couvrant est un sous graphe d'un graphe connexe :
 
-{% definition %}
+{% definition "Arbre couvrant" %}
 Un **_arbre couvrant d'un graphe connexe_** $G=(V, E)$  est un arbre $T=(V, E')$ tel que $E' \subseteq E$.
 {% enddefinition %}
 
@@ -33,7 +33,7 @@ Les arbres couvrant d'un graphe sont beaucoup utilisés en optimisation où chaq
 
 <span id="graphe_valué"></span>
 
-{% definition %}
+{% definition "Graphe valué" %}
 Un **graphe (orienté) valué** est un couple $(G, f)$ où :
 
 - $G=(V, E)$ est un graphe (orienté)
@@ -45,7 +45,7 @@ La **valuation** d'un graphe $G$, noté $f(G)$ est la somme des valuations de se
 
 On cherche alors un arbre de valuation minimum/maximum :
 
-{% definition %}
+{% definition "Arbre couvrant de poids minimum" %}
 Un **_arbre couvrant de poids minimum (_resp._ maximum) d'un graphe connexe valué_** $(G, f)$  est un arbre couvrant $T=(V, E')$ tel que la somme de la valuation de ses arêtes est minimum (_resp._ maximum) parti tous les arbres couvrants de $G$.
 {% enddefinition %}
 

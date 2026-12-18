@@ -40,7 +40,7 @@ Les objets sont ce que l'on manipule en algorithmie. [On a vu](../../bases-théo
 
 Les objets que nous aurons directement à notre disposition sans avoir besoin de les définir sont appelés **_objets basiques_** et correspondent aux cinq **_types_** suivants :
 
-{% definition %}
+{% definition "Objets basiques et types" %}
 
 Un **_objet basique_** peut être d'un des cinq **_types_** suivants :
 
@@ -62,7 +62,7 @@ Le type `str`{.language-} (chaîne de caractères) contient l'[ensemble des mots
 
 En algorithmie on a également coutume de se doter d'un élément vide `∅`{.language-} (nommé `None`{.language-} en python, `null`{.language-} en javascript ou encore `void`{.language-} en C) qui sera à la fois considéré comme un type ou un objet :
 
-{% definition %}
+{% definition "Type vide et objet vide" %}
 
 - **le type vide** `∅`{.language-} ne contient aucun objet. On l'utilise pour des fonctions ne rendant aucun objet par exemple
 - **l'objet vide** `∅`{.language-} est de tous les types (le `∅`{.language-} `int`{.language-}, `bit`{.language-}, ...). Utilisé pour simuler un souci ou un cas particulier : une fonction division pouvant rendre soit un réel soit le vide si on divise par 0 par exemple.
@@ -134,7 +134,7 @@ donne int
 
 #### Opérations
 
-{% definition %}
+{% definition "Opération" %}
 
 Une **_opération_** est une fonction dont l'espace de départ est un produit cartésien de types et l'espace d'arrivée un type donné. Elle prend en paramètre des objets (de l'espace de départ) et produit un objet du type de l'espace d'arrivée.
 
@@ -185,7 +185,7 @@ Qui va afficher à la suite les cinq objets : `40`{.language-}, `" plus "`{.lang
 
 Une **_variable_** permet de retrouver un objet stocké en mémoire pour sa réutilisation :
 
-{% definition %}
+{% definition "Variable" %}
 Une **_variable_** est une référence contenant l'endroit en mémoire où est stocké un objet d'**un type donné**.
 {% enddefinition %}
 
@@ -224,7 +224,7 @@ ref a int
 
 La ligne précédente crée une nouvelle variable nommée `a`{.language-} pouvant référencer des objets de type entier. Dans tout le reste du pseudo-code, on sera sûr que `a`{.language-} contient une valeur entière.
 
-{% definition %}
+{% definition "Définition de variable" %}
 On utilise l'**_opérateur de définition_** `ref`{.language-} pour créer une variable. Le format général d'une définition de variable est :
 
 ```pseudocode
@@ -251,7 +251,7 @@ a ← 3
 
 La ligne précédente associe à la variable `a`{.language-} un objet entier valant 3.
 
-{% definition %}
+{% definition "Affectation" %}
 On utilise l'**_opérateur d'affectation_** `←`{.language-} pour affecter une variable. Le format général de l'affectation d'un objet à une variable est :
 
 ```pseudocode
@@ -298,7 +298,7 @@ affiche a
 
 Le code précédent affiche l'objet référencé par $a$. Il est équivalent à : `affiche 42`{.language-}.
 
-{% definition %}
+{% definition "Utilisation d'une variable" %}
 **_Utiliser_** une variable dans un code revient à la remplacer par l'objet qu'elle référence. Ce remplacement **se fait avant** l'exécution de l'instruction.
 
 {% enddefinition %}
@@ -350,7 +350,7 @@ ref b (type a)
 
 ## <span id="tableaux"></span>Tableaux
 
-{% definition %}
+{% definition "Tableau" %}
 Un **_tableau_** est un conteneur nommé pouvant contenir $n$ variables **de même type**, où $n$ est la **_longueur_** ou la **_taille_** du tableau. 
 
 La longueur d'un tableau est déterminée à sa création et ne peut être modifiée. Chaque variable du tableau peut être accédée via son **_indice_**, qui est un entier entre $0$ et $n-1$.
@@ -379,7 +379,7 @@ ref T []int  # création de la variable pouvant accueillir un tableau d'entiers
 T ← [13]int  # création d'un tableau pouvant contenir 13 variables entières
 ```
 
-{% definition %}
+{% definition "Création d'un tableau" %}
 
 - le format général de la création d'une variable tableau : `ref nom_du_tableau []T`{.language-}
 - création d'un tableau de longueur $n$ : `[n]T`{.language-}
@@ -471,7 +471,7 @@ Ces formes d'instruction nécessitent de grouper les instructions en blocs.
 On regroupe les instructions en blocs grâce à l'indentation. Ce formalisme a été popularisé par python et permet de voir du premier coup d'œil un bloc et ses instructions :
 
 
-{% definition %}
+{% definition "Bloc d'instructions" %}
 **_Un bloc d'instructions_** est une suite d'instructions décalées. 
 
 ```pseudocode
@@ -490,7 +490,7 @@ Les blocs vont être utiles dans les très nombreuses situations où l'on veut, 
 
 On veut pouvoir exécuter des instructions si une condition logique est vraie :
 
-{% definition %}
+{% definition "Exécution conditionnelle" %}
 
 ```pseudocode
 si <condition logique>:
@@ -584,7 +584,7 @@ On doit pouvoir répéter un bloc tant qu'une condition logique est vérifiée. 
 
 #### Boucles `tant que`{.language-}
 
-{% definition %}
+{% definition "Boucle tant que" %}
 
 ```pseudocode
 tant que <condition logique>:

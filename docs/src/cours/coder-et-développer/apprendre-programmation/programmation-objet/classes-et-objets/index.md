@@ -20,7 +20,7 @@ Un objet, n'est donc pas isolé, il partage ses fonctionnalités avec tous les o
 
 De façon générale, on peut définir un objet et une classe comme :
 
-{% definition %}
+{% definition "Objet et classe" %}
 Un **_objet_** est une structure de données (les champs de la structure de donnée sont appelés **_attributs_**) sur laquelle on peut effectuer des opérations (appelées **_méthodes_**).
 
 Pour pouvoir facilement créer une structure particulière et donner un moyen simple d'effectuer les opérations sur celle-ci, on utilise des **_classes_** comme patron de ces objets :
@@ -85,7 +85,7 @@ L'UML peut être très compliqué. Nous allons uniquement l'utiliser ici comme u
 
 ![une classe UML](classes-1.png)
 
-{% definition %}
+{% definition "Diagramme UML d'une classe" %}
 Un diagramme UML est une boite qui décrit une classe. Elle contient 4 informations  :
 
 - `<nom de la classe>` qui sera un nom sans espace. En python ce nom sera avec une majuscule.
@@ -203,7 +203,7 @@ De façon formelle :
 
 <div id="espace-nommage"></div>
 
-{% definition %}
+{% definition "Classe en python" %}
 Une classe en python est un **_objet de type classe_** contenant [un espace de nommage](../../concepts/utilisation-modules/#définition-espace-nommage).
 
 {% enddefinition %}
@@ -219,7 +219,7 @@ L'espace de nommage de la classe `Compteur`{.language-} contient deux méthodes 
 
 Les deux méthodes prennent comme premier paramètre un objet nommé `self`{.language-}, qui est la manière explicite de python de montrer quel objet est utilisé lors de l'appel de méthodes :
 
-{% definition %}
+{% definition "Paramètre self" %}
 le premier paramètre de toute méthode, noté `self`{.language-}, est l'objet sur lequel on va appliquer la méthode (l'objet à gauche du `.`{.language-} lors de l'appel à celle-ci par une notation pointée).
 
 {% enddefinition %}

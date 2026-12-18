@@ -155,7 +155,7 @@ franoisbruca7be\fbrucker
 
 Une ligne de commande sera toujours composée de mots séparé par des espaces :
 
-{% definition %}
+{% definition "Ligne de commande" %}
 Une **_ligne de commande_** est une chaîne de caractères composées de mots séparés par un ou plusieurs espaces tes que :
 
 - le premier mot est la commande et sera :

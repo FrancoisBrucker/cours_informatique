@@ -59,7 +59,7 @@ Démontrez que **la complexité du problème de reconnaissance** d'un palindrome
 
 Cette partie est consacrée à l'étude des mots palindromiques d'une chaîne de caractères. Commençons par définir ce qu'est ***un mot*** :
 
-{% definition %}
+{% definition "Mot d'une chaîne" %}
 Un mot $s[i:j]$ ($0 \leq i < j \leq n$) d'une chaîne de caractères $s=\text{"}s_0\dots s_{n-1}\text{"}$ est la chaîne :
 
 <div>
@@ -72,7 +72,7 @@ $$
 
 Puis de caractériser les mots palindromiques :
 
-{% definition %}
+{% definition "Sous-palindrome" %}
 Un mot $s[i:j]$ ($0 \leq i < j \leq n$) d'une chaîne de caractères $s$ de longueur $n > 0$ est un ***sous-palindrome de $s$*** si $s[i:j]$ est un palindrome.
 {% enddefinition %}
 
@@ -125,7 +125,7 @@ Le but de la fin de la partie algorithmique de cette étude est de montrer que l
 
 On va associer à la chaîne $s$ dont on veut trouver le plus grand sous-palindrome une [une matrice carrée triangulaire supérieure](https://fr.wikipedia.org/wiki/Matrice_triangulaire#Matrices_triangulaires_supérieures) qui va expliciter si le mot $s[i:j+1]$ est un sous-palindrome ou pas :
 
-{% definition %}
+{% definition "Matrice des sous-palindromes" %}
 Soit $M_s$ une matrice carrée à $n$ lignes ($M_s[i]$, $0 \leq i < n$, est un tableau représentant la ligne $i$ et $M_s[i][j]$, $0 \leq i, j < n$, correspond à la case de ligne $i$ et colonne $j$ de $M_s$) et $s$ une chaîne de caractères de longueur $n$.
 
 La matrice $M_s$ est définie telle que
@@ -185,7 +185,7 @@ L'algorithme que nous allons développer dans cette partie nécessite de n'avoir
 
 #### De $s$ à $s^\sharp$
 
-{% definition %}
+{% definition "Chaîne entrelacée" %}
 Soit $s =\text{"}s_0 \dots s_{n-1}\text{"}$ une chaîne de caractères et $\sharp$ un caractère non présent dans $s$. On note $s^\sharp$ la chaîne de caractères de longueur $2n+1$ telle que :
 
 <div>
@@ -216,7 +216,7 @@ En utilisant la chaîne de caractères $s = \text{"babba"}$, explicitez les sous
 
 Les palindromes de longueur impaire sont centrés autour d'un élément :
 
-{% definition %}
+{% definition "Centre et rayon d'un sous-palindrome" %}
 Soit $s[i:j]$ un sous-palindrome de longueur impaire de $s$. On appelle :
 
 - ***centre du sous-palindrome*** l'index $(i+j -1)/2$.
@@ -232,7 +232,7 @@ Plutôt que de calculer tous les mot d'une chaîne et de vérifier s'ils sont pa
 
 #### Tableau $T_s$
 
-{% definition %}
+{% definition "Tableau des rayons" %}
 Soit $s$ une chaîne de caractères. On note $T_s$ le tableau de taille $n$ tel que $T_s[i]$ est la taille du plus grand rayon d'un sous-palindrome de taille impaire centré en $i$.
 {% enddefinition  %}
 

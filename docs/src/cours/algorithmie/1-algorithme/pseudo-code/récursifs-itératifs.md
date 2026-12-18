@@ -35,7 +35,7 @@ Pour expliciter la différence entre les deux approches nous allons utiliser not
 
 ## Algorithmes itératifs
 
-{% definition %}
+{% definition "Algorithme itératif" %}
 
 **Un algorithme itératif** va gérer les 2 points d'adaptation aux données en modifiant des variables locales et en utilisant des boucles `pour chaque`{.language-pseudocode} et `tant que`{.language-}. Il va avoir tendance à aller du cas particulier vers le cas général en stockant les éléments intermédiaires dans des variables.
 {% enddefinition %}
@@ -73,7 +73,7 @@ Lorsque l'on construit un algorithme itératif, il faut faire attention au fait 
 
 ## Algorithmes récursifs
 
-{% definition %}
+{% definition "Algorithme récursif" %}
 
 **Un algorithme récursif** va gérer les 2 points d'adaptation aux données en se rappelant lui-même (une **_récursion_**) avec de nouveaux paramètres d'entrée un nombre fini de fois (nécessite une **_condition d'arrêt_** pour stopper la récursion). Il va avoir tendance à aller du cas général vers le cas particulier en stockant les éléments intermédiaires dans ses paramètres d'entrée.
 
@@ -167,7 +167,7 @@ L'algorithme effectue plusieurs cas que nous allons examiner :
 
 La récursion terminale est un algorithme écrit sous une forme récursive pouvant facilement se mettre sous forme itérative :
 
-{% definition %}
+{% definition "Récursion terminale" %}
 
 Soit l'algorithme `f`{.language-} suivant où `c: A → bool`{.language-}, `g: A → B`{.language-} et `h: A → A`{.language-} sont trois fonctions parfaitement définies :
 

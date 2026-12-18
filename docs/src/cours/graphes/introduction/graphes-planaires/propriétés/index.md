@@ -234,7 +234,7 @@ On utilise des graphe de degré minimal au moins 5 car cette technique a été d
 
 Enfin, une dernière propriété sur les graphes nom planaires.
 
-{% definition %}
+{% definition "Nombre de croisements" %}
 Pour tout graphe $G$, on note $\text{cr}(G)$ le nombre minimum de croisements d'arêtes qu'un dessin de $G$ peut avoir.
 {% enddefinition %}
 

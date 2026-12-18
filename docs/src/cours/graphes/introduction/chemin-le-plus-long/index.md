@@ -169,7 +169,7 @@ Ce problème est même NP-complet puisque si $K$ vaut le nombre de sommets moins
 
 De plus, il est facile (par dichotomie) de résoudre le chemin le plus long à partir d'un algorithme résolvant le problème "chemin de longueur donné" : ces deux problèmes sont donc à un facteur log prêt de même complexité :
 
-{% definition %}
+{% definition "NP-difficile" %}
 Un problème est dit **NP-difficile**. si son pendant à paramètre fixé est NP-Complet.
 {% enddefinition %}
 
@@ -227,7 +227,7 @@ Donc la longueur du chemin entre $X$ et $X'$ est plus petite que la longueur du 
 
 Il existe un cas où trouver un chemin le plu long est facile : dans les graphes orientés qui ne contiennent pas de circuit :
 
-{% definition %}
+{% definition "DAG" %}
 Un graphe orienté sans circuit est appelé DAG (_direct acyclic graph_)
 {% enddefinition %}
 

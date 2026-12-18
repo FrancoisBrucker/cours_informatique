@@ -52,7 +52,7 @@ Un module contient un objet python appelé _espace de nommage_ et qui permet d'a
 
 <div id="définition-espace-nommage"></div>
 
-{% definition %}
+{% definition "Espace de nommage" %}
 Un **_espace de nommage_** est un endroit où sont stockées des variables.
 
 C'est un espace de variables "_local_", par opposition à l'espace de variable "_global_" qui est créé au démarrage de l'interpréteur.
@@ -74,7 +74,7 @@ Pour accéder aux objets d'un espace de nommage, on utilise la notation pointée
 
 <div id="définition-notation-pointée"></div>
 
-{% definition %}
+{% definition "Notation pointée" %}
 Lorsqu'un objet `o`{.language-} contient un espace de nommage, on peut accéder aux noms qui y sont stockés en utilisant **_la notation pointée_** :
 
 ```python

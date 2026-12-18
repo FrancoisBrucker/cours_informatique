@@ -830,7 +830,7 @@ Enfin, pour savoir si un modèle donné est général, il suffit de montrer qu'i
 
 Grâce à la machine de Turing universelle, démontrer qu'un langage est [Turing complet](https://fr.wikipedia.org/wiki/Turing-complet) c'est à dire qu'il permet de calculer tout ce qu'une machine de Turing peut calculer revient à montrer qu'on peut simuler une machine de Turing.
 
-{% definition %}
+{% definition "Turing complet" %}
 Un système est dit [Turing complet](./https://fr.wikipedia.org/wiki/Turing-complet) s'il permet de faire tout ce qu'une machine de Turing peut faire.
 {% enddefinition %}
 

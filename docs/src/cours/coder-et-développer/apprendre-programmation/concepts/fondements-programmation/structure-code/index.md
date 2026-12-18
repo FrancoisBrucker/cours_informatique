@@ -27,7 +27,7 @@ Python structure son code en [_blocs_ d'instructions](./#bloc) qui permettent di
 
 Si python ne pouvait qu'exécuter ligne à ligne un code on ne pourrait pas faire grand chose. Le principe des programmes est de pouvoir grouper les instructions en blocs.
 
-{% definition %}
+{% definition "Bloc" %}
 
 Les **_blocs_** en python permettent de grouper des lignes de code qui seront exécutées ensemble sous certaines conditions. Un bloc est toujours défini de la même manière :
 

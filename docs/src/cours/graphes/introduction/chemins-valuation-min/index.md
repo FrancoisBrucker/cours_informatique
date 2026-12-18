@@ -15,7 +15,7 @@ Pour cette partie, nous n'allons considérer **que des graphes orientés** car l
 
 Commençons par définir le problème :
 
-{% definition %}
+{% definition "Chemin de longueur minimum" %}
 Soit $G = (V, E)$ un graphe orienté et $a, b$ deux sommets. Un **chemin de longueur minimum entre $a$ et $b$** est un chemin $v_0 \dots v_{k}$ tel que :
 
 - $a = v_0$ et $b=v_{k}$
@@ -25,7 +25,7 @@ Soit $G = (V, E)$ un graphe orienté et $a, b$ deux sommets. Un **chemin de long
 Que l'on généralise souvent aux **graphes (orientés) valués** :
 
 
-{% definition %}
+{% definition "Chemin de poids minimum" %}
 Soit $(G, f)$ un graphe valué et $a, b$ deux sommets de $G$. Un **chemin de poids minimum entre $a$ et $b$** est un chemin $c=v_0 \dots v_{k}$ tel que :
 
 - $a = v_0$ et $b=v_{k}$

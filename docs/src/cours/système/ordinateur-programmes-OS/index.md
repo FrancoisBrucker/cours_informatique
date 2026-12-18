@@ -16,7 +16,7 @@ Nous allons présenter ici les principes d'un OS de bureau (W11, Linux Ubuntu, M
 
 Le but d'un [ordinateur](https://fr.wikipedia.org/wiki/Ordinateur) est de permettre à des utilisateurs d'exécuter des applications :
 
-{% definition %}
+{% definition "Ordinateur" %}
 Un **_ordinateur_** est composé de multiples composants physiques qui interagissent entre eux via [une carte mère](https://fr.wikipedia.org/wiki/Carte_m%C3%A8re) :
 
 - le [**_processeur_**](https://fr.wikipedia.org/wiki/Processeur) qui exécute des instructions sur des variables appelés **_registre_** pouvant contenir 64[bit](https://fr.wikipedia.org/wiki/Bit) d'information (il existe des registres génériques que l'on peut utiliser de façon interchangeable pour de nombreuses instructions et des registres spécialisés dans une tâche bien précise).
@@ -50,7 +50,7 @@ Un programme est une suite d'instructions exécutée l'une après l'autre par le
 1. le seul endroit où peut être stocké un programme est en mémoire : chaque instruction du processeur doit être associé à un nombre binaire. 
 2. le processeur doit connaître la prochaine instruction qu'il doit exécuter : un de ses registres spécialisé nommé **_pointeur d'instruction_** (d’abréviation _IP_) contiendra toujours l'adresse en mémoire de la **prochaine** instruction à exécuter.
 
-{% definition %}
+{% definition "Exécution d'un programme" %}
 Exécuter un programme sur un ordinateur de fait en suivant les étapes suivantes :
 
 1. initialisation :
@@ -167,7 +167,7 @@ Le but premier d'un système d'exploitation est de faire le lien entre la partie
 
 Lorsqu'un logiciel veut avoir accès à un périphérique (afficher une chaîne de caractère à l'écran, lire un fichier sur le disque dur, accéder au clavier, etc) il passe par l'intermédiaire du système d'exploitation via [un appel système](https://fr.wikipedia.org/wiki/Appel_syst%C3%A8me) qui fait l'opération pour lui. Pour que ceci fonctionne il faut que le système connaisse le fonctionnement du matériel, il faut donc installer des programmes spécifiques à son matériel pour le système d'exploitation :
 
-{% definition %}
+{% definition "Driver" %}
 Chaque matériel vient avec un programme nommé [**_driver_**](https://fr.wikipedia.org/wiki/Pilote_informatique) (**_pilote_** en Français) devant être utilisé par le système d'exploitation pour y acceder.     
 
 Un programme demande l'accès au matériel via un [appel système](https://fr.wikipedia.org/wiki/Appel_syst%C3%A8me) unique pour une catégorie de périphérique donné.
@@ -193,11 +193,11 @@ Ce principe universel est une instanciation de la [deuxième partie du discours 
 
 <div id="TFIL"></div>
 
-{% definition "**Théorème**" %}
+{% note "**Théorème**" %}
 
 Le **_Théorème Fondamental de l’Ingénierie Logicielle_** stipule que l'on peut régler tous les problèmes en ajoutant une couche d'indirection.
 
-{% enddefinition %}
+{% endnote %}
 
 On retrouvera ce fonctionnement tout au long de notre découverte du fonctionnement d'un système d'exploitation.
 
@@ -234,7 +234,7 @@ Enfin, le système d'exploitation doit permettre aux programmes de communiquer e
 
 Un programme est intimement lié au système d'exploitation qui l'exécute. 
 
-{% definition %}
+{% definition "Application et processus" %}
 
 On fait la distinction entre plusieurs types de programmes :
 
@@ -251,7 +251,7 @@ Enfin, lorsque un processus est en cours d'exécution, le noyau lui donne l'impr
 
 L'architecture d'un ordinateur et les systèmes d'exploitations ont co-évolué. Les besoins des uns modifiant l'architecture des autres et réciproquement. En suivant le [TFIL](./#TFIL) ces diverses responsabilités sont séparées en 3 couches :
 
-{% definition %}
+{% definition "Système d'exploitation" %}
 
 Un système d'exploitation est constitué de 3 couches :
 
@@ -265,7 +265,7 @@ Un système d'exploitation est constitué de 3 couches :
 
 Seul le noyau a accès au matériel et a un contrôle total de la machine. 
 
-{% definition %}
+{% definition "Kernel mode et user mode" %}
 
 On distingue deux états d'une machine :
 

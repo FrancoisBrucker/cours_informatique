@@ -22,7 +22,7 @@ Dans toute la suite, $P$ est une propriété dépendant d'un paramètre ($P(n)$ 
 
 ## <span id="récurrence-simple"></span>Récurrence simple
 
-{% definition "**Récurrence simple**" %}
+{% definition "Récurrence simple" %}
 Soit $n_0$ un entier et $P(n)$ une propriété dépendant d'un entier $n \geq n_0$. Si :
 
 - **initialisation** : $P(n_0)$ est vraie,
@@ -56,7 +56,7 @@ La récurrence n'est donc qu'une façon de condenser en un seul raisonnement une
 
 Il arrive souvent que $P(n)$ ne se déduise pas de $P(n-1)$ mais d'une (ou plusieurs) des propriétés $P(m)$ avec $m < n$. C'est par exemple le cas des algorithmes _diviser pour régner_ où un problème de taille $n$ se ramène à des problèmes de taille $\frac{n}{2}$. On utilise alors une hypothèse de récurrence plus forte :
 
-{% definition "**Récurrence forte**" %}
+{% definition "Récurrence forte" %}
 Soit $n_0$ un entier et $P(n)$ une propriété dépendant d'un entier $n \geq n_0$. Si :
 
 - **initialisation** : $P(n_0)$ est vraie,
@@ -87,7 +87,7 @@ $Q(n)$ est donc vraie pour tout $n \geq n_0$, et $P(n)$ aussi puisque $Q(n)$ imp
 
 La récurrence forte utilise uniquement le fait que l'on ne peut pas descendre indéfiniment dans les entiers. On peut alors généraliser le raisonnement par récurrence à tout ensemble muni d'un ordre ayant cette propriété.
 
-{% definition "**Ordre bien fondé**" %}
+{% definition "Ordre bien fondé" %}
 Un ordre strict $\prec$ sur un ensemble $E$ est **_bien fondé_** s'il n'existe pas de suite infinie strictement décroissante $x_0 \succ x_1 \succ x_2 \succ \dots$ d'éléments de $E$.
 {% enddefinition %}
 
@@ -156,7 +156,7 @@ Le plus souvent l'ordre utilisé est l'ordre sur les entiers appliqué à la tai
 
 Jusqu'ici on a supposé que les entiers étaient donnés et on a démontré que la récurrence fonctionnait. On peut faire l'inverse : poser la récurrence comme axiome et s'en servir pour construire les entiers, puis tout le reste de l'arithmétique. C'est ce que fait Giuseppe Peano en 1889.
 
-{% definition "**Axiomes de Peano**" %}
+{% definition "Axiomes de Peano" %}
 Il existe un ensemble $\mathbb{N}$, un élément $0 \in \mathbb{N}$ et une fonction successeur $s: \mathbb{N} \to \mathbb{N}$ tels que :
 
 1. $0$ n'est le successeur d'aucun entier : $s(n) \neq 0$ pour tout $n \in \mathbb{N}$,
@@ -177,7 +177,7 @@ C'est une définition récursive d'un type de données : un entier est soit $0$,
 
 Il n'y a ni addition, ni multiplication, ni ordre dans les axiomes : tout se définit récursivement à partir du successeur. L'axiome de récurrence garantit qu'une telle définition associe bien une unique valeur à chaque entier.
 
-{% definition "**Opérations sur les entiers**" %}
+{% definition "Opérations sur les entiers" %}
 Pour tous entiers $a$ et $b$ :
 
 - **addition** : $a + 0 \coloneqq a$ et $a + s(b) \coloneqq s(a + b)$,

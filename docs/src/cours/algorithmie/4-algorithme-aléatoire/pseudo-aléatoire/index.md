@@ -12,7 +12,7 @@ eleventyComputed:
 
 La plupart des algorithme générant des nombre "_aléatoires_" en informatique sont en fait seulement [pseudo-aléatoire](https://fr.wikipedia.org/wiki/Pseudo-al%C3%A9atoire) :
 
-{% definition %}
+{% definition "Séquence pseudo-aléatoire" %}
 Une séquence finie $(x_i)_{0 \leq i < n}$ de $n$ entiers positifs inférieur strictement à $m$ d'entiers est **_pseudo-aléatoire_** si elle :
 
 - est générée par un algorithme `pseudo_random(x: int) → int`{.language-} de complexité polynomiale à un paramètre telle que :

@@ -138,7 +138,7 @@ Les messages ping sont envoyés en utilisant le protocole [ICMP](https://fr.wiki
 
 Cette notion de sous-réseau est importante pour l'organisation des machines sur le réseau. On considère que des machines de numéro proches donc d'un même sous-réseau, sont aussi proche physiquement et peuvent être routé par le même routeur.
 
-{% definition %}
+{% definition "Routeur" %}
 Un **_routeur_** est un ordinateur du réseau permettant de rediriger des paquets IP d'un sous-réseau à un autre.
 
 {% enddefinition %}

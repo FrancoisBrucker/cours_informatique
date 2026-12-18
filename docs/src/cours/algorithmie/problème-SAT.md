@@ -15,7 +15,7 @@ Pour cela, commençons par définir un concept fondamental en logique la **_conj
 
 <div id="définition-clauses"></div>
 
-{% definition %}
+{% definition "Littéral, clause et conjonction de clauses" %}
 Soient $x_1, \dots, x_n$, $n$ variables booléennes. On définit :
 
 - un **_littéral_** $l$ comme étant soit une variable $l = x_i$, soit sa négation $l = \overline{x_i}$
@@ -35,7 +35,7 @@ Le problème `SAT` cherche à savoir s'il existe des valeurs pour lesquelles $f$
 
 ## Formule logique et SAT
 
-{% definition %}
+{% definition "Formule logique" %}
 [Une formule logique](https://fr.wikipedia.org/wiki/Formule_logique) est soit :
 
 - une variable booléenne

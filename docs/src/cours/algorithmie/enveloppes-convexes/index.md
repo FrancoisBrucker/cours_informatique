@@ -23,7 +23,7 @@ Nous nous restreignons ici à la géométrie du plan euclidien $\mathbb{R}^2$. C
 
 La notion de _convexité_, très générale, est utilisée lorsque l'on manipule des objets _pleins_ et de forme _bombée_. Elle se formalise en utilisant les segments :
 
-{% definition %}
+{% definition "Segment" %}
 Soit deux points $A=(x, y)$ et $B=(x', y')$. Le **_segment $[A, B]$_** est l'ensemble des points $C$ tels que :
 
 <div>
@@ -50,7 +50,7 @@ De nombreux problèmes d'optimisations deviennent facile lorsque l'objet étudi�
 <https://fr.wikipedia.org/wiki/Fonction_convexe>
 {% endlien %}
 
-{% definition %}
+{% definition "Fonction convexe" %}
 Une fonction $f: \mathbb{R} \rightarrow \mathbb{R}$ est **_convexe_** si pour tous $x, x' \in \mathbb{R}$ et $0 \leq \lambda \leq 1$ :
 
 <div>
@@ -72,7 +72,7 @@ Les fonctions convexes sont sympathiques en optimisation car tout minimum local 
 <https://fr.wikipedia.org/wiki/Ensemble_convexe>
 {% endlien %}
 
-{% definition %}
+{% definition "Ensemble convexe" %}
 Un ensemble $C \subseteq \mathbb{R}^2$ est **_convexe_** si pour tous $x, y \in C$, $[x, y] \subseteq C$.
 {% enddefinition %}
 
@@ -126,7 +126,7 @@ En informatique (et dans la vie réelle), les ensembles convexes se rencontrent 
 
 #### Définition
 
-{% definition %}
+{% definition "Polygone" %}
 Un [**_polygone_**](https://fr.wikipedia.org/wiki/Polygone) est une suite finie de points $[p_1, \dots, p_h]$ :
 
 ![exemple polygones](./exemple-polygones.png)
@@ -136,7 +136,7 @@ Le polygone de droite est dit **_croisé_** ou **_complexe_** car il y a au moin
 
 Un polygone simple est une surface :
 
-{% definition %}
+{% definition "Intérieur d'un polygone" %}
 
 L'**_intérieur_** d'un polygone simple est la surface formé par la ligne polygonale fermée.
 
@@ -145,7 +145,7 @@ On confond souvent intérieur et polygone simple.
 
 Un polygone convexe est un polygone simple particulier :
 
-{% definition %}
+{% definition "Polygone convexe" %}
 Un polygone simple est convexe si et seulement si l'ensemble des points qui le constituent forme un ensemble convexe.
 {% enddefinition %}
 
@@ -211,7 +211,7 @@ Les résultats précédents en deux dimensions se généralisent à $\mathbb{R}^
 
 ### Enveloppe convexe
 
-{% definition %}
+{% definition "Enveloppe convexe" %}
 L'**_enveloppe convexe_** $\text{Conv}(P)$ d'un ensemble de points $P$ est le plus petit ensemble convexe contenant $P$.
 {% enddefinition %}
 

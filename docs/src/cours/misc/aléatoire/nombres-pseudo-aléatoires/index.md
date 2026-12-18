@@ -30,7 +30,7 @@ En tant qu'informaticien, nous ne nous intéresserons qu'à la génération d'en
 
 Un suite finie ne peut être considérée aléatoire qu'à l'aune d'un ensemble déterminé de tests qu'elle satisfait. De plus, on veut pouvoir générer des suite avec des algorithmes efficaces (_ie._ polynomiaux). On obtient alors la définition générale suivante :
 
-{% definition %}
+{% definition "Séquence pseudo-aléatoire" %}
 Une séquence finie $(x_i)_{0 \leq i < n}$ de $n$ entiers positifs inférieur strictement à $m$ d'entiers est **_[pseudo-aléatoire](https://fr.wikipedia.org/wiki/Pseudo-al%C3%A9atoire)_** si elle :
 
 - est générée par un algorithme polynomial à un paramètre, noté **_graine_** (**_seed_** en anglais)

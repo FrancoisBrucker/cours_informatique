@@ -30,7 +30,7 @@ De façon formelle :
 
 <span id="définition-espace-nommage"></span>
 
-{% definition %}
+{% definition "Espace de nommage" %}
 Un **_espace de nommage_** est constitué de deux parties :
 
 - une table de correspondance ([un dictionnaire](../concepts/conteneurs/dictionnaires)) associant des noms (les clés) à des objets (les valeurs). 
@@ -50,7 +50,7 @@ On accède aux noms (et donc aux objets qu'ils référencent) des espaces de nom
 
 <span id="définition-notation-pointée"></span>
 
-{% definition %}
+{% definition "Notation pointée" %}
 Le **_notation pointée_** permet d'accéder aux noms d'un espace de nommage. Si `o`{.language-} est un objet contenant un espace de nom on peut :
 
 - accéder à un nom `n`{.language-} défini dans l'espace un nom de `o` avec l'instruction `o.n`{.language-} (si on a importé le module random on peut utiliser la fonction `randrange`{.language-} qui y est défini avec l'instruction `random.randrange(1, 7)`{.language-}). 
@@ -338,7 +338,7 @@ math.pi = 3.2
 L'exécution de fonction nécessite l'utilisation d'espaces de nommages pour
 compartimenter l'usage des variables.
 
-{% definition %}
+{% definition "Espace de nommage courant" %}
 L'interpréteur possède à chaque instant **_un espace de nommage courant_**  qui est l'espace par défaut des noms :
 
 - python commence par rechercher un nom dans cet espace puis cherche dans l'espace parent s'il n'est pas trouvé
@@ -407,7 +407,7 @@ On voit bien que :
 
 [Un espace de nommage est créé pour chaque fonction lors de son exécution](../creation-fonctions/#espace-nommage), on peut s'en rendre compte en examinant les noms de l'espace de nommage courant :
 
-{% definition %}
+{% definition "Espace de nommage d'une fonction" %}
 Un espace de nommage est crée lors de chaque **exécution** d'une fonction. 
 
 Cet espace aura un parent non vide qui sera **toujours le même**, celui qui contient la définition de la fonction.
@@ -458,7 +458,7 @@ La variable `n`{.language-} existe dans **tous** les espaces de nommages, une fo
 
 L'espace de nommage parent permet de hiérarchiser la recherche de noms :
 
-{% definition %}
+{% definition "Recherche d'un nom" %}
 
 Lorsque python cherche à **_trouver l'objet associé à un nom_** il procède récursivement :
 
@@ -471,7 +471,7 @@ Lorsque python cherche à **_trouver l'objet associé à un nom_** il procède r
 
 En revanche, lorsque l'on affecte un nom, la règle est simple :
 
-{% definition %}
+{% definition "Affectation d'un nom" %}
 
 Lorsque python cherche à **_affecter un objet à un nom_** il rajoute la correspondance nom/objet au dictionnaire de l'**_espace de nommage courant_**.
 

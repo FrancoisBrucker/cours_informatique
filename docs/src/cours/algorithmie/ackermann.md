@@ -160,7 +160,7 @@ Donnons une valeur à la fonction d'Ackermann. On doit cette évaluation à [D. 
 
 On définit cette opération comme suit :
 
-{% definition %}
+{% definition "Notation de Knuth" %}
 Soient $a$ et $b$ deux entiers strictement positif. On note :
 
 <div>

@@ -15,7 +15,7 @@ eleventyComputed:
 
 L'[algorithme de Dijkstra](https://fr.wikipedia.org/wiki/Algorithme_de_Dijkstra) permet, à partir d'un graphe orienté valué **positivement**, de trouver un chemin de longueur minimum entre deux sommets $d$ (départ) et $a$ (arrivée). Il cherche à créer un **_arborescence_** à partir d'un graphe initial $G$. Précisons cela.
 
-{% definition %}
+{% definition "Arborescence des chemins minimum" %}
 
 Soit $G =(V, E)$ un graphe orienté, $f$ une valuation positive des arcs de $G$ et $x$ un sommet du graphe. Une **_arborescence_** $T_{x} = (V', E')$ est un graphe tel que :
 

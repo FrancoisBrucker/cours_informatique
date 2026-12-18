@@ -13,7 +13,7 @@ On peut facilement créer des matrices en combinant des tableaux. Ce type est te
 
 Pour cela on utilisera le paradigme suivant :
 
-{% definition %}
+{% definition "Matrice" %}
 
 Une matrice de dimension $k$ est constitué d'un tableau de matrices de dimensions $k-1$
 {% enddefinition %}

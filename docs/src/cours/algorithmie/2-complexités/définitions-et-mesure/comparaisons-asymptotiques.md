@@ -28,15 +28,15 @@ On considérera dans la suite de ce cours uniquement des fonctions plus grandes 
 
 On utilise en algorithmie 3 _fonctions_ asymptotiques différentes, la plus utilisée étant la fonction $\mathcal{O}()$ :
 
-{% definition %}
+{% definition "Notations O, Ω et Θ" %}
 - Une fonction <span>$f(n)$</span> est en $\mathcal{O}(g(n))$ s'il existe 2 constantes $C_0$ et $N_0$ telles que $f(n) \leq C_0 \cdot g(n)$ pour tout $n > N_0$,
 - une fonction <span>$f(n)$</span> est en $\Omega(g(n))$ s'il existe 2 constantes $C_0 > 0$ et $N_0$ telles que $f(n) \geq C_0 \cdot g(n)$ pour tout $n > N_0$,
 - une fonction <span>$f(n)$</span> est en $\Theta(g(n))$ si $f(n)$ est en $\mathcal{O}(g(n))$ et $f(n)$ est en $\Omega(g(n))$.
 {% enddefinition %}
 
-{% definition "**Abus de notation**" %}
+{% note "**Abus de notation**" %}
 Par abus de langage on associera $\mathcal{O}(f(N))$ à une fonction en $\mathcal{O}(f(N))$ ce qui nous permettra d'écrire $f(N) = \mathcal{O}(g(N))$ plutôt que : "la fonction $f(N)$ est en $\mathcal{O}(g(N))$"
-{% enddefinition %}
+{% endnote %}
 
 Ces trois fonctions partagent nombre de propriétés, ce qui les rend faciles à manipuler. Par exemple la transitivité :
 

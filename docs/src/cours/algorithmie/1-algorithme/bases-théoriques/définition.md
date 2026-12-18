@@ -2,6 +2,10 @@
 layout: layout/post.njk
 title: Définitions d'un algorithme
 
+eleventyNavigation:
+    prerequis:
+        - "/cours/misc/fonctions-ensembles/"
+
 eleventyComputed:
   eleventyNavigation:
     key: "{{ page.url }}"
@@ -15,7 +19,7 @@ On va montrer quelques propriétés générales d'un programme et d'un algorithm
 
 ## <span id="algorithme"></span> Algorithme ?
 
-{% definition %}
+{% definition "Algorithme, première approche" %}
 Un **_algorithme_** est un ensemble des règles opératoires propres à un _calcul_.
 {% enddefinition %}
 
@@ -67,7 +71,7 @@ N'hésitez pas à regarder cette vidéo, [petite biographie de Donald Knuth](htt
 On peut en déduire la définition suivante : Un **_programme_** est une succession d'instructions simples et clairement définies. Ou, de façon équivalente :
 
 <div id="définition-règles-générales"></div>
-{% definition %}
+{% definition "Programme" %}
 Un **_programme_** est défini par les trois propriétés suivantes :
 
 1. il est constitué d'une **suite finie d'instructions**, chacune décrite avec **un nombre fini de symboles**
@@ -78,7 +82,7 @@ Un **_programme_** est défini par les trois propriétés suivantes :
 
 Un algorithme est un programme qui s'arrête à coup sûr :
 
-{% definition %}
+{% definition "Algorithme" %}
 
 Un **_algorithme_** est un programme qui s'arrête quelles que soient ses entrées après **un nombre fini d'étapes** (une étape étant l'application d'une instruction) successives.
 
@@ -203,7 +207,7 @@ Donc la description du programme ainsi que les données doivent être décrites 
 
 <div id="définition-mot"></div>
 
-{% definition %}
+{% definition "Alphabet, mot et langage" %}
 
 - un **_alphabet_** est un ensemble fini non vide
 - une **_lettre_** est un élément d'un alphabet
@@ -315,7 +319,7 @@ On associe bien de façon unique à toute chaîne de caractères $(c_i)_{0\leq i
 
 La proposition précédente montre que l'on peut représenter toute suite finie d'éléments d'un ensemble fini par une suite finie de `0` et de `1` de façon unique. On en déduit le résultat que tout le monde connaît :
 
-{% definition %}
+{% definition "Bit" %}
 Un caractère (`0` ou `1`) [est appelé **_bit_**](https://fr.wikipedia.org/wiki/Bit).
 {% enddefinition %}
 
@@ -512,147 +516,23 @@ Comme tout programme est une suite finie $c_1 \dots c_n$ de caractères Unicode,
 {% enddetails %}
 
 
-On déduit immédiatement la proposition suivante :
+On en déduit immédiatement la proposition suivante :
 
 <span id="proposition-nb-dénombrable-algorithmes"></span>
 {% note "**Proposition**" %}
-Il y a exactement autant de programmes différents que de nombres entiers.
+Il y a exactement autant de programmes différents que de nombres entiers : l'ensemble des programmes est [dénombrable](/cours/misc/fonctions-ensembles/fonctions-cardinalité/#dénombrable).
 {% endnote %}
 {% details "preuve", "open" %}
 
-Soit $f: \mathcal{P} \rightarrow \mathbb{N}$ une injection permettant d'associer un entier à un programme donné.
-
-On peut alors ordonner les programmes selon l'ordre induit par $f$. On note :
-
-- $P_1$ est le programme de plus petit nombre associé
-- pour $k > 1$, $P_k$ est le programme dont le nombre associé est le plus petit qui est plus grand que le nombre associé à $P_{k-1}$
-
-On a alors :
-
-- $P_k$ existe pour tout entier $k$ (puisqu'il y a une infinité de programmes différents, donc de descriptions différentes)
-- pour tout programme $P$, il existe $k$ tel que $P=P_k$
-
-Ce qui implique que la fonction qui associe à tout algorithme sa position dans la suite $(P_k)_{k \geq 1}$ est une bijection entre l'ensemble des programmes et l'ensemble des entiers strictement positifs.
+Soit $f: \mathcal{P} \rightarrow \mathbb{N}$ une injection associant un entier à chaque programme. Comme il y a une infinité de programmes différents, $f(\mathcal{P})$ est une partie infinie de $\mathbb{N}$ : elle est donc [dénombrable](/cours/misc/fonctions-ensembles/fonctions-cardinalité/#dénombrable). Enfin, $f$ est une bijection de $\mathcal{P}$ sur son image $f(\mathcal{P})$ : l'ensemble des programmes est en bijection avec $\mathbb{N}$.
 
 {% enddetails %}
 
-La preuve ci-dessus est classique et est basée sur le fait que deux ensembles sont de même cardinal s'il existe une bijection entre les deux. Cette définition est évidente lorsque les ensembles sont finis et elle s'étend lorsque les ensembles sont infinis :
+La preuve ci-dessus repose sur le fait que deux ensembles ont même cardinal s'il existe une bijection entre eux. Évidente pour les ensembles finis, cette définition permet de comparer la taille des ensembles infinis et donne des résultats contre-intuitifs : il y a autant d'entiers pairs que d'entiers, autant de fractions que d'entiers, mais strictement plus de réels que d'entiers. Ces notions sont détaillées dans les rappels :
 
-{% definition %}
-Un ensemble est dénombrable s'il est en bijection avec $\mathbb{N}$.
-{% enddefinition %}
-
-Il faut faire un peu attention avec les infinis, par exemple les deux fonctions suivantes sont des injections :
-
-- $f(n) = 2n$ pour tout entier positif $n$,
-- $g(n) = 2n+1$ pour tout entier positif $n$.
-
-Ceci montre que :
-
-- il n'y a pas plus d'entiers que d'entiers pairs,
-- il n'y a pas plus d'entiers que d'entiers impairs.
-
-On peut alors utiliser le théorème suivant pour en conclure qu'il y a autant d'entiers que d'entiers pairs et que d'entiers impairs !
-
-{% note "**Proposition**" %}
-S'il y a une injection d'un ensemble $E$ dans une partie $F$ de celui-ci, alors $E$ et $F$ sont en bijection.
-
-{% endnote %}
-{% details "preuve" %}
-
-On suppose que $f$ est une injection de $E$ dans $F \subsetneq E$ et on note :
-
-<div>
-$$
-G_i \coloneqq \begin{cases}
-        G_0 = E \backslash F & \text{si } i = 0\\
-        G_{i} = f(G_{i-1}) & \text{sinon }
-    \end{cases}
-$$
-</div>
-
-On note alors :
-
-<div>
-$$
-G \coloneqq \bigcup_{i \in \mathbb{N}} G_i
-$$
-</div>
-
-Et $g$ la fonction de $E$ dans $F$ telle que :
-
-<div>
-$$
-g(x) \coloneqq \begin{cases}
-        f(x) & \text{si } x \in G\\
-        x & \text{sinon}
-    \end{cases}
-$$
-</div>
-
-Nous allons montrer que $g$ est une bijection de $E$ dans $F$, ce qui conclura la preuve :
-
-- $g$ est une injection car :
-  - si $x \in G$, alors $g(x) = f(x) \in G$ et $g$ restreinte à $G$ est une injection de $G$ dans $G$ (car $f(G) \subseteq G$)
-  - si $x \notin G$, $g$ restreinte à $E\backslash G$ est l'identité de $E\backslash G$ dans $E\backslash G$
-  - les images de $G$ et de $E\backslash G$ par $g$ sont donc disjointes
-- $g$ est bien à valeurs dans $F$ : $f(E) \subseteq F$ et $E\backslash G \subseteq F$ puisque $G_0 = E \backslash F \subseteq G$
-- $g$ est une surjection sur $F$ : soit $x \in F$. Si $x \notin G$ alors $g(x) = x$. Sinon il existe un entier $i$ tel que $x \in G_i$. Soit $i^\star$ le plus petit $i$ tel que $x \in G_{i^\star}$. On a $i^\star > 0$ puisque $F \cap G_0 = \varnothing$ et donc il existe $y \in G_{i^\star -1} \subseteq G$ tel que $g(y) = f(y) = x$
-
-{% enddetails %}
-
-Dont on déduit le célèbre théorème :
-
-{% note "**Théorème (Cantor-Bernstein)**" %}
-S'il y a une injection d'un ensemble $A$ dans un ensemble $B$ et une injection de $B$ dans $A$, alors $A$ et $B$ sont en bijection.
-{% endnote %}
-{% details "preuve" %}
-
-Soit :
-
-- $f$ une injection de $A$ vers $B$
-- $g$ une injection de $B$ vers $A$
-
-Donc $f \circ g$ est une injection de $B$ dans $f(A) \subseteq B$ : la proposition précédente montre qu'il existe une bijection $h$ de $B$ dans $f(A)$.
-
-Comme $f$ est une bijection de $A$ dans son image $f(A)$, $h^{-1} \circ f$ est une bijection de $A$ vers $B$ ce qui conclut la preuve.
-
-{% enddetails %}
-{% info %}
-[Référence](https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Cantor-Bernstein#Premi%C3%A8re_d%C3%A9monstration)
-{% endinfo %}
-
-Jouer avec l'infini est à la fois rigolo et donne le vertige. De nombreux résultats sont contre-intuitifs comme le résultat précédent qui montre qu'il peut y avoir autant d'éléments dans un ensemble que dans une partie de celui-ci. Par exemple nos injections précédentes montrent qu'il y a autant d'entiers pairs que d'entiers impairs que d'entiers !
-
-{% retenir %}
-Toute partie infinie de $\mathbb{N}$ (ou d'un ensemble dénombrable) est dénombrable : elle contient autant d'éléments que $\mathbb{N}$. 
-{% endretenir %}
-
-À vous, pour voir si vous avez compris :
-
-{% exercice %}
-Montrez que l'ensemble des mots d'un alphabet fini non vide est dénombrable.
-{% endexercice %}
-
-{% details "corrigé" %}
-
-On peut utiliser [notre injection](./#paramètres-binaires) pour passer des mots aux entiers (une suite de `0` et de `1` commençant par `1` étant l'écriture en base 2 d'un entier) et, par exemple, passer des entiers aux mots par l'injection qui associe à tout entier $k$ le mot formé de $k$ fois le même caractère choisi à l'avance.
-
-{% enddetails %}
-
-
-Enfin, ce théorème permet de démontrer que :
-
-{% note "**Proposition**" %}
-
-Les ensembles $\mathbb{N}$ et $\mathbb{Q}$ sont en bijection.
-{% endnote %}
-{% details "preuve", "open" %}
-
-
-On utilise [la proposition du produit cartésien](./#proposition-cartésien) qui montre qu'il existe une injection de $\mathbb{Q}$ dans $\mathbb{N}$ (une fraction irréductible étant un couple d'entiers, en codant le signe dans le premier entier) et comme les entiers sont dans $\mathbb{Q}$ (c'est $n / 1$) il existe une injection de $\mathbb{N}$ dans $\mathbb{Q}$.
-
-{% enddetails %}
+{% aller %}
+[Cardinalité des ensembles](/cours/misc/fonctions-ensembles/fonctions-cardinalité/#cardinalité)
+{% endaller %}
 
 D'un point de vue informatique, on conclut de cette partie que tout ce qu'on manipule en informatique sont des suites finies de `0` et de `1`, que ce soit les données ou les programmes eux-mêmes :
 

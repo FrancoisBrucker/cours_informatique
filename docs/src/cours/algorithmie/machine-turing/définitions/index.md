@@ -16,7 +16,7 @@ Une machine de Turing est une structure minimaliste permettant d'être exécuté
 
 
 > TBD voir par rapport à au cours algo 1 : turing church.
-{% definition %}
+{% definition "Machine de Turing" %}
 Une **_machine de Turing_** est composée :
 
 - d'un **_ruban_** (supposé infini) constitué de cases contiguës pouvant chacune contenir soit le caractère `0` soit le caractère `1`
@@ -33,7 +33,7 @@ Une **_machine de Turing_** est composée :
 
 Une machine c'est donc un **programme** (la fonction de transition) qui agit à partir de **données** (le ruban). Une machine de Turing n'a d'intérêt que si elle est **exécutée** :
 
-{% definition %}
+{% definition "Exécution d'une machine de Turing" %}
 L'**_exécution_** d'une machine de Turing se déroule comme suit :
 
 1. initialisation :
@@ -359,7 +359,7 @@ table:
 > TBD attention, j'ai changé de convention pour la sortie dans Turing/church// prendre celle là car elle est classique et défini une configuration.
 Mais si la machine s'arrête, le ruban constitue sa **_sortie_**. Comme la machine a effectuée un nombre fini d'étape avant de s'arrêter, on peut uniquement considérer une portion finie de celui-ci :
 
-{% definition %}
+{% definition "Sortie d'une machine de Turing" %}
 La **_sortie_** d'une machine de Turing est constituée la partie finie du ruban entourant le curseur allant de :
 
 - la case contenant le caractère `1` le plus à gauche du curseur ou la case contenant le curseur s'il n'y a que des `0` à gauche du curseur
@@ -391,7 +391,7 @@ Cette définition de sortie n'est pas totalement satisfaisante puisqu'elle est v
 Avant de définir l'**_entrée_** d'une machine de Turing, commençons par une propriété anodine mais avec de grosses conséquences :
 
 <span id="addition-turing"></span>
-{% definition %}
+{% definition "Machine M+M'" %}
 Si $M$ et $M'$ sont deux machines de Turing, on définit la machine de Turing $M+M'$ en suivant la procédure suivante :
 
 - on s'assure que les états de $M$ et les états de $M'$ (à part `START`{.language-} et `STOP`{.language-}) soient différents
@@ -543,7 +543,7 @@ table:
 
 Ce cas étant très courant, plutôt que de concaténer une machine qui initialise le ruban à la machine principale, on donne la possibilité de donner une entrée à l'exécution d'une machine :
 
-{% definition %}
+{% definition "Paramètre d'entrée d'une machine de Turing" %}
 Le **_paramètre d'entrée_** de l'exécution d'une machine de Turing $M$ est une suite **finie** $E$ (pouvant être vide) de caractères `0` et `1`.
 
 Lors de l'initialisation de l'exécution de la machine on rajoute deux étapes :
@@ -618,7 +618,7 @@ table:
 
 Attention cependant, une machine peut s'arrêter pour certaines entrées et pas d'autres. On défini alors :
 
-{% definition %}
+{% definition "Acceptation et langage" %}
 
 Un machine de Turing $M$ **_accepte_** la chaîne de caractères $E\in \\{0, 1\\}^\star$ (qui peut être vide) si l'exécution de $M(E)$ s'arrête. Par abus de notation, on associera alors $M(E)$ à sa sortie.
 

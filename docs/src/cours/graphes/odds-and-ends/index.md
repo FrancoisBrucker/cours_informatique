@@ -50,7 +50,7 @@ Les notions définies dans cette partie le seront -- par commodité -- pour des 
 
 ### Définitions
 
-{% definition %}
+{% definition "Morphisme" %}
 Soient $G = (V, E)$ et $G' = (V', E')$ deux graphes. Une fonction $f: V\to V'$ est un **_morphisme_** entre $G$ et $G'$ si $xy \in E$ implique $f(x)f(y) \in E'$.
 
 {% enddefinition %}
@@ -60,7 +60,7 @@ Soient $G = (V, E)$ et $G' = (V', E')$ deux graphes. Une fonction $f: V\to V'$ e
 
 On le voit dans l'exemple $f$ n'est pas forcément une bijection de $V$ dans $V'$ et l'implication n'est que dans un sens : l'arête  $f(x)f(y)$ peut exister dans $G'$ alors que $xy \notin E$. Pour avoir une correspondance parfaite entre $G$ et $G'$ il faut qu'il existe un **_isomorphisme_** entre eux :
 
-{% definition %}
+{% definition "Isomorphisme" %}
 Soient $G = (V, E)$ et $G' = (V', E')$ deux graphes.  Une fonction $f: V\to V'$ est un **_isomorphisme_** entre $G$ et $G'$ si :
 
 - $f$ est une bijection

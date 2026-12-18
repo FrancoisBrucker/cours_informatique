@@ -31,7 +31,7 @@ Pour que l'algorithme de Vernam fonctionne il faut que $K$ le plus uniforme poss
 
 <div id="CPRNG"></div>
 
-{% definition %}
+{% definition "Générateur pseudo-aléatoire sécurisé" %}
 Un **_générateur de nombres pseudo-aléatoire sécurisé_** (_cryptographic pseudo random generator **CPRNG**_) doit avoir les propriétés suivantes :
 
 - $G: \\{0, 1\\}^s \rightarrow \\{0, 1\\}^t$, avec $s <<t$
@@ -91,7 +91,7 @@ Pour trouver une partie de la clé. Si à partir de là on peut prédire la suit
 
 Heureusement pour nous, non-prédictabilité et générateur de nombres pseudo-aléatoire sécurisé sont deux notions équivalentes.
 
-{% definition %}
+{% definition "Suite non prédictible" %}
 Une suite $({x^k_i})\_{i\geq 0}$ avec $k \in \\{0, 1\\}^s$ est **_non prédictible_** si tout algorithme efficace ne peut peut prédire $x^k_{m+1}$ sachant $x^k_1, \dots x^k_{m}$ qu'avec un avantage négligeable.
 {% enddefinition %}
 
@@ -273,7 +273,7 @@ Nous allons procéder en deux temps :
 
 <div id="PRF"></div>
 
-{% definition %}
+{% definition "Fonction pseudo-aléatoire sécurisée" %}
 Soit $F: \\{0, 1\\}^s \times \\{0, 1\\}^t \rightarrow \\{0, 1\\}^t$ une fonction implémentable par un algorithme efficace.
 
 $F$ est dite être une **fonction pseudo-aléatoire sécurisée** (_secure pseudo random function **PRF**_) si tout algorithme efficace ne peut avoir qu'un avantage négligeable au [jeu de la reconnaissance](../définition-sécurité/#jeu-reconnaissance) entre :
@@ -324,7 +324,7 @@ Notez qu'on est passé d'un générateur à un paramètre $G(k)$ à un générat
 
 <div id="PRP"></div>
 
-{% definition %}
+{% definition "Permutation pseudo-aléatoire sécurisée" %}
 Soit $F: \\{0, 1\\}^s \times \\{0, 1\\}^t \rightarrow \\{0, 1\\}^t$ une fonction pseudo-aléatoire sécurisée.
 
 $F$ est une **permutation pseudo-aléatoire sécurisée** (_secure **PRP**, pseudo random permutation_) si :

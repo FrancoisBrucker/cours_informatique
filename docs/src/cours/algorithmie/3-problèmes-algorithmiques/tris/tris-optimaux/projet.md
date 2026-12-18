@@ -603,7 +603,7 @@ Comme $k \leq n$, c'est mieux que $\mathcal{O}(n\ln(n))$.
 
 Le tri fusion découpe le tableau en deux moitiés sans regarder ce qu'il contient : il fait autant d'opérations pour un tableau déjà trié que pour n'importe quel autre tableau. Le tri par monotonie profite au contraire des parties du tableau qui sont déjà triées.
 
-{% definition %}
+{% definition "Monotonie" %}
 Une **_monotonie_** (_run_) d'un tableau $T$ est un sous-tableau $T[a:b]$ non vide, croissant (au sens large) et maximal : on ne peut l'agrandir ni à gauche ni à droite en restant croissant.
 {% enddefinition %}
 

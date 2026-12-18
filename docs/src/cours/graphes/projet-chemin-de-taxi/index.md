@@ -23,11 +23,11 @@ D'un point de vue graphe, tout revient à chercher un chemin dans le graphe orie
 
 ![chemin de taxi](./chemin-taxi-orienté.png)
 
-{% definition %}
+{% definition "Chemin de taxi" %}
 Un **_chemin de taxi_** de taille $(n, m)$ est un chemin allant du sommet $(0, 0)$ au sommet $(n, m)$ sur la grille orientée de taille $(n + 1, m + 1)$.
 
 {% enddefinition %}
-{% definition %}
+{% definition "Grille orientée" %}
 La **_grille orientée_** de taille $(n + 1, m + 1)$ est le graphe dont :
 
 - l'ensemble des sommets est l'ensemble des couples $(i, j)$ avec $0\leq i \leq m$ et $0\leq j \leq n$

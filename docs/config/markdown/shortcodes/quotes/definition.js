@@ -8,13 +8,12 @@ export default async function(eleventyConfig) {
 
   eleventyConfig.addPairedShortcode('definition', (content, arg) => {
     let val
-    
+
     if (arg) {
-      val = ''
+      val = `<div class="pl-8 mb-2 mr-8">\n\n**Définition** (${arg})\n\n</div>`
     }
     else {
       val = '<div class="pl-8 mb-2 mr-8"><strong>Définition</strong></div>'
-      
     }
 
     return `
@@ -23,7 +22,7 @@ export default async function(eleventyConfig) {
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
 </svg>
 ${val}
-${template(content, arg)}
+${template(content)}
 </div>
 `
   })

@@ -29,7 +29,7 @@ Lorsque l'on répond OUI, il faut donner une raison (le certificat), c'est à di
 
 Pour vérifier qu'il n'y a pas de réponse au problème de décision il n'y a pas de certificat à demander, il faut faire tous les cas.
 
-{% definition %}
+{% definition "Problème co-NP" %}
 
 **_Un problème (de décision) est dit_** co-$NP$ s'il existe un vérifieur efficace $v$ tel que pour toute entrée $e$ **fausse** du problème il existe $t$, appelé **_certificat de_** $e$ tel que $v(e, t)$ soit vrai.
 
@@ -51,7 +51,7 @@ On voit bien que NON et OUI ont des comportements différents à cause du certif
 
 Une définition alternative de co-NP est souvent faite en utilisant les langages :
 
-{% definition %}
+{% definition "Langage co-NP" %}
 
 Un langage est dans co-$NP$ si sont complémentaire est dans NP.
 

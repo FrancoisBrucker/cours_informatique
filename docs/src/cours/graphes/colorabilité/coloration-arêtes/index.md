@@ -16,7 +16,7 @@ eleventyComputed:
 
 La coloration des arêtes est un sujet moins populaire que la coloration des sommets en partie parce que l'on peut résoudre le problème via [le line-graph](https://fr.wikipedia.org/wiki/Line_graph)
 
-{% definition %}
+{% definition "Line graph" %}
 Si $G=(V, E)$ est un graphe, son **_line graph_** $L(G) = (V_L, E_L)$ est défini tel que :
 
 - $V_L = E$
@@ -84,7 +84,7 @@ Si $G$ est un graphe biparti, alors  $\chi'(G) = \Delta(G)$
 
 > TBD preuve donne outil : Chaîne de Kempe pour les arête. On la retrouvera pour les sommet lorsque l'on traitera de coloration de graphe planaire. [Chaîne de Kempe](https://en.wikipedia.org/wiki/Kempe_chain).
 
-{% definition %}
+{% definition "Chaîne de Kempe" %}
 > TBD chaîne de Kempe
 {% enddefinition %}
 

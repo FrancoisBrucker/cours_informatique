@@ -25,7 +25,7 @@ Le langage d'application n'a que peu d'intérêt en soit. On choisit celui qui e
 
 ## Un projet
 
-{% definition %}
+{% definition "Projet informatique" %}
 Un projet informatique est un dossier contenant :
 
 - le code du projet,
@@ -54,7 +54,7 @@ Lorsque l'on code et que l'on ne veut pas de problèmes en développement, les n
 
 Un projet étant fait pour être exécuté, créons tout de suite le moyen de l'exécuter :
 
-{% definition %}
+{% definition "Exécution d'un projet python" %}
 Un projet informatique python s'exécute en demandant à l'interpréteur d'exécuter le fichier `main.py`{.fichier} présent à la racine du code.
 
 {% enddefinition %}
@@ -107,7 +107,7 @@ print("bonjour les gens !")
 
 Un projet python avec un fichier `main.py`{.interne} est le moyen classique d'exécuter un fichier. Pour qu'un utilisateur sache ce qu'il exécute, on ajoute un fichier de documentation de projet :
 
-{% definition %}
+{% definition "Documentation d'un projet" %}
 Un projet informatique doit avoir une documentation qui permettent aux utilisateur de savoir ce qu'ils exécute et comment le faire. L'usage veut que ce fichier soit écrit en markdown et s'appelle `README.md`{.fichier}.
 
 {% enddefinition %}
@@ -205,7 +205,7 @@ Toute action qui se fait souvent va avoir son raccourci clavier. Regardez le vot
 
 ## Séparer code et main
 
-{% definition %}
+{% definition "Code, main et tests" %}
 
 Un projet c'est trois choses d'égale importance :
 

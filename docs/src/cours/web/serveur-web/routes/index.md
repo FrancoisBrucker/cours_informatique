@@ -18,7 +18,7 @@ Gestion des routes avec un serveur web.
 
 <!-- fin résumé -->
 
-{% definition %}
+{% definition "Route" %}
 Le but d'un serveur web est de répondre quelque chose à partir d'une requête constituée d'une url et d'une méthode (GET ou POST). Ces différentes url auxquelles peut répondre un serveur sont appelées **routes**.
 
 {% enddefinition %}

@@ -107,7 +107,7 @@ En gros, une fonction $f$ est à sens unique s'il est :
 
 Ce qui donne la définition suivante :
 
-{% definition %}
+{% definition "Fonction à sens unique" %}
 Une fonction $f: \\{0, 1\\}^t \rightarrow \\{0, 1\\}^t$ dont il existe un algorithme efficace pour la calculer est **_à sens unique_** si pour tout algorithme efficace $F$, la probabilité suivante est négligeable :
 <div>
 $$
@@ -119,7 +119,7 @@ $$
 
 En utilisant les définitions de efficace et négligeable suivantes :
 
-{% definition %}
+{% definition "Fonction efficace, fonction négligeable" %}
 
 - une fonction $f(n)$ est **_efficace_** si $f(n) = \mathcal{O}(n^d)$ pour **un** entier $d$.
 - une fonction $f(n)$ est **_négligeable_** si $f(n) = \mathcal{O}(1/n^d)$ pour **tout** entier $d$.

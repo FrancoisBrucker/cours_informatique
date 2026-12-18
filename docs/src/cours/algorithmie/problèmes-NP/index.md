@@ -23,7 +23,7 @@ Mais parmi ces derniers, pour être utile en pratique, encore faut-il que l'on p
 
 ### Résolution efficace
 
-{% definition %}
+{% definition "Problème polynomial" %}
 Un problème algorithmique est dit **_polynomial_** s'il existe un pseudo-code de complexité polynomiale en la taille de son entrée permettant de le résoudre.
 
 L'ensemble des problèmes polynomiaux est nommé $P$.
@@ -53,7 +53,7 @@ Il existe de nombreux problèmes dont on ne connaît pas d'algorithme polynomiau
 
 <div id="définition-vérifieur"></div>
 
-{% definition %}
+{% definition "Vérifieur" %}
 Un **_vérifieur_** est un algorithme de :
 
 $$v: \\{0, 1\\}^\star \times \\{0, 1\\}^\star \rightarrow \\{0, 1\\}$$
@@ -63,7 +63,7 @@ On peut voir le vérifieur comme une preuve (il y a équivalence entre preuve ma
 
 Mais pour que cette vérification puisse être utilisable en pratique il ne faut pas qu'elle dure trop longtemps : elle doit "_efficace_" (_ie._ polynomiale, donc pouvant être écrite puis lue par des humains). Formalisons cette notion de vérification efficace :
 
-{% definition %}
+{% definition "Vérifieur efficace" %}
 Un **_vérifieur efficace d'un problème décidable_** $p$ ayant pour entrée $e \in E$ et pour sortie $s \in S$ est un algorithme $V: E \times S \rightarrow \\{0, 1\\}$ tel que :
 
 - $V(e, s)$ vaut 1 si et seulement si $s$ est une sortie de $p(e)$
@@ -132,7 +132,7 @@ L'algorithme qui, pour une entrée $e$ donnée testes toutes les solutions possi
 
 Les problèmes utiles qui s'appellent en algorithmie les problèmes NP :
 
-{% definition %}
+{% definition "Problème NP" %}
 **_Un problème algorithmique est dit_** $NP$ s'il existe un vérifieur efficace de ses solutions.
 {% enddefinition %}
 
@@ -194,7 +194,7 @@ Le problème SAT cherche à vérifier si une formule logique spéciale peut-êtr
 
 <div id="définition-clauses"></div>
 
-{% definition %}
+{% definition "Littéral, clause et conjonction de clauses" %}
 Soient $x_1, \dots, x_n$, $n$ variables booléennes. On définit :
 
 - un **_littéral_** $l$ comme étant soit une variable $l = x_i$, soit sa négation $l = \overline{x_i}$
@@ -568,7 +568,7 @@ $$
 
 Le théorème de Levin et Cook stipule que tout problème de NP peut se réduire polynomialement à un cas particulier de SAT : le problème SAT est un élément maximal de l'ordre entre problèmes de NP induit par la réduction polynomiale. Ce théorème montre l'existence de problèmes _universels_, on les appelle **_NP-complet_**, dont tous les autres problèmes ne sont que des cas particuliers :
 
-{% definition %}
+{% definition "Problème NP-complet" %}
 Un problème $A$ de NP est NP-complet si $B \leq A$ pour tout problème $B$ de NP.
 {% enddefinition %}
 

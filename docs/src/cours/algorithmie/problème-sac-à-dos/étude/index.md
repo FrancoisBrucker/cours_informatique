@@ -641,7 +641,7 @@ On a choisi de fixer $x_1$, mais il est évident à une renumérotation prêt, q
 
 On peut ainsi fixer n'importe quel sous-ensemble de variables et toujours avoir à résoudre un problème de sac à dos.
 
-{% definition %}
+{% definition "Solution ouverte" %}
 Soient $p_i$ ($1\leq i \leq n$), $k_i$ ($1\leq i \leq n$) et $K$ les données d'un sac à dos à $n$ variables $x_i$ ($1\leq i \leq n$).
 
 Une **_solution ouverte_** est une suite $y_i$ ($1\leq i \leq n$) telle que :

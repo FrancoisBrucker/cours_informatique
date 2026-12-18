@@ -26,7 +26,7 @@ Ces exercices sont plus durs que ceux précédemment vus et sont de difficulté 
 
 Le but de cet exercice est d'étudier les **_cols_** d'un tableau.
 
-{% definition %}
+{% definition "Col d'un tableau" %}
 Un **_col_** d'un tableau d'entiers $T$ de taille $n > 1$ est un indice $0 \leq i < n$ tel que :
 
 - soit $i = 0$ et $T[i] \leq T[1]$

@@ -44,7 +44,7 @@ L'algorithme `sélection`{.language-} **modifie** le tableau passé en paramètr
 
 <span id="définition-in-place"></span>
 
-{% definition %}
+{% definition "Algorithme in place" %}
 Les algorithmes qui modifient directement leurs entrées, sans utiliser de mémoire supplémentaire autre qu'un nombre constant de variables, sont appelés [**_in place_**](https://en.wikipedia.org/wiki/In-place_algorithm)
 {% enddefinition %}
 

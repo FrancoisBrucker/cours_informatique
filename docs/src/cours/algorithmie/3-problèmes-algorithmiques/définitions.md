@@ -13,7 +13,7 @@ eleventyComputed:
 
 ## Définitions
 
-{% definition %}
+{% definition "Problème algorithmique" %}
 Un **_problème algorithmique_** possède : 
 - un nom,
 - des paramètres d'entrée,
@@ -37,7 +37,7 @@ Le problème _max_ est bien algorithmique puisqu'il existe un algorithme pour le
 
 Lorsque la sortie est un booléen, on parlera alors plutôt de problèmes de décision :
 
-{% definition %}
+{% definition "Problème de décision" %}
 Un **_problème de décision_** est un problème algorithmique dont la sortie est un booléen. Plutôt qu'une sortie, on parle pour ces problèmes de **_question_**.
 {% enddefinition %}
 {% info %}
@@ -60,7 +60,7 @@ Par exemple :
 
 Un même problème peut cependant avoir plusieurs algorithmes solutions, certains étant meilleurs que d'autres. On peut alors se poser la question de la complexité d'un problème algorithmique. C'est-à-dire :
 
-{% definition %}
+{% definition "Complexité d'un problème" %}
 La **_complexité (maximale) d'un problème_** algorithmique est **la complexité du meilleur algorithme** (celui de complexité maximale la plus faible) qui le résout.
 {% enddefinition %}
 

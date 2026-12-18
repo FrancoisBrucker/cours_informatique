@@ -32,7 +32,7 @@ Il faut trouver un moyen d'authentifier avec certitude le correspondant.
 
 Un moyen de parvenir à cela est la [cryptographie asymétrique](https://fr.wikipedia.org/wiki/Cryptographie_asym%C3%A9trique) :
 
-{% definition %}
+{% definition "Cryptographie asymétrique" %}
 La cryptographie asymétrique est un chiffre $(E, D)$ qui permet, avec un couple $(k, k')$ de clés d'avoir les deux conditions d'intégrité suivante, de façon sécurisée :
 
 - $D(k', E(k, m)) = m$

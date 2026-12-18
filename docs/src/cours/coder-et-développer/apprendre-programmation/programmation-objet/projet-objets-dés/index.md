@@ -258,12 +258,12 @@ def test_lancer():
 
 ## User stories
 
-{% definition %}
+{% definition "User story" %}
 Une [user story](https://fr.wikipedia.org/wiki/R%C3%A9cit_utilisateur) est un récit qui nous permet de savoir comment et par qui va être utilisé notre code.
 {% enddefinition %}
 
 L'idée est d'écrire une succession d'actions faites par un utilisateur typique afin de réaliser une tâche précise avec notre programme. Par exemple :
-{% definition "**User story**" %}
+{% note "**User story**" %}
 
 - Nom : "Aléatoire ?"
 - Utilisateur : un professeur.
@@ -273,7 +273,7 @@ L'idée est d'écrire une succession d'actions faites par un utilisateur typique
   2. afficher à l'écran sa valeur (ça doit être 1)
   3. lancer le dé 10 fois et affiche la valeur du dé après chaque lancer. Quelle est la probabilité que le dé ne change jamais ?.
 
-{% enddefinition %}
+{% endnote %}
 
 Codez cette user story si on devait la coder :
 
@@ -306,7 +306,7 @@ for i in range(10):
 
 La user story fait office de **test fonctionnel** qui permet de vérifier que le code correspond aux attentes des utilisateurs :
 
-{% definition %}
+{% definition "Test fonctionnel" %}
 Un **test fonctionnel** est un programme qui démontre les fonctionnalités d'une application. Il est l'implémentation d'une user story.
 {% enddefinition %}
 

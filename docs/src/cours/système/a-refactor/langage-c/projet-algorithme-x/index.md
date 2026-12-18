@@ -38,7 +38,7 @@ Notez que l'on ne suppose pas qu'il existe une solution au problème.
 
 Informatiquement parlant, on préfère une formulation matricielle, utilisant des matrices binaires :
 
-{% definition %}
+{% definition "Matrice binaire" %}
 
 Une ***matrice binaire*** est une matrice à $n$ lignes et $m$ colonnes
 <div>

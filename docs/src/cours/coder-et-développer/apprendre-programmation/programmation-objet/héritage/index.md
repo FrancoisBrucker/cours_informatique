@@ -16,7 +16,7 @@ Le mécanisme d'héritage permet d'organiser les classes entre elles et de réut
 
 ## Définitions
 
-{% definition %}
+{% definition "Héritage" %}
 **_L'héritage_** rend compte de la relation _est un_ entre classes. La classe $B$ hérite de $A$ si, de façon équivalente :
 
 - $B$ est un cas particulier de $A$,
@@ -44,7 +44,7 @@ Par exemple (ils seront développés par la suite) :
 
 ### UML
 
-{% definition %}
+{% definition "Héritage en UML" %}
 La flèche qui montre la relation d'héritage est :
 ![flèche héritage](flèche_héritage.png)
 {% enddefinition %}

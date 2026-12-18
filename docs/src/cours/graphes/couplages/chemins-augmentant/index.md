@@ -36,7 +36,7 @@ Dans notre graphe de couplage ceci s'écrit comme un chemin de longueur impaire 
 
 <span id="définition-chemin-alternant"></span>
 
-{% definition %}
+{% definition "Chemins alternant et augmentant" %}
 Soit $G=(V, E)$ un graphe et $M$ un de ses couplages.
 
 - **_Un chemin alternant_** $x_0\dots x_k$ est tel que :

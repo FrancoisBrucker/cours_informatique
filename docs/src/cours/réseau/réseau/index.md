@@ -37,7 +37,7 @@ Vous aurez besoin d'avoir la commande `ip` très utile en réseau. Ils font part
 
 La couche de transmission utilise pour cela la notion de [port](<https://fr.wikipedia.org/wiki/Port_(logiciel)>) :
 
-{% definition %}
+{% definition "Port" %}
 Un **_port_** est un nombre entre 0 et $2^{16}-1 = 65535$ (codé sur 2B) associé à un système.
 
 Le système peut associer une application à un port particulier via une [socket](https://fr.wikipedia.org/wiki/Berkeley_sockets), on dit que l'application **_écoute_** ce port.
@@ -247,7 +247,7 @@ netstat -s
 
 Il y a de très très nombreux protocoles applicatif. Chaque application peut avoir le sien. La très grande majorité d'entre eux sont organisés autour de la notion de client et de serveur :
 
-{% definition %}
+{% definition "Protocole client-serveur" %}
 Un [protocole client-serveur](https://fr.wikipedia.org/wiki/Client-serveur) permet à deux applications nommées ***client*** et ***serveur*** respectivement de communiquer par question-réponse.
 
 1. l'application ***cliente*** va faire une ***requête*** au serveur

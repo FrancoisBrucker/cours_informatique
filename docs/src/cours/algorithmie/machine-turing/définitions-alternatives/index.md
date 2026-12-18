@@ -25,7 +25,7 @@ Nous allons pour cela donner 4 définitions alternatives mais équivalentes d'un
 
 Commençons par un cas simple, le fait de ne pas avoir à se déplacer que de 1 case à la fois :
 
-{% definition %}
+{% definition "Machine de Turing à accès aléatoire" %}
 Une **_machine de Turing à accès aléatoire en mémoire_** est composée :
 
 - d'un **_ruban_** (supposé infini) constitué de cases contiguës pouvant chacune contenir soit le caractère `0` soit le caractère `1`
@@ -73,7 +73,7 @@ Les deux notions sont donc équivalentes.
 
 Une machine de Turing à $k$ curseurs peut être définie comme suit.
 
-{% definition %}
+{% definition "Machine de Turing à k curseurs" %}
 Une **_machine de Turing à $k$ curseurs_** est composée :
 
 - de un **_ruban_** (supposé infini) constitué de cases contiguës pouvant chacune contenir soit le caractère `0` soit le caractère `1`
@@ -242,7 +242,7 @@ Les deux notions sont donc équivalentes.
 
 Une machine de Turing à $k$ rubans peut être définie comme suit.
 
-{% definition %}
+{% definition "Machine de Turing à k rubans" %}
 Une **_machine de Turing à $k$ rubans_** est composée :
 
 - de $k$ **_rubans_** (supposés infinis) constitués de cases contiguës pouvant chacune contenir soit le caractère `0` soit le caractère `1`
@@ -328,7 +328,7 @@ En utilisant les technique de preuve précédentes on arrive facilement à montr
 
 Ne travailler qu'avec des `0` et des `1` peut sembler réducteur :
 
-{% definition %}
+{% definition "Machine de Turing sur un alphabet" %}
 Une **_machine de Turing sur un alphabet $\mathcal{A}$_** est composée :
 
 - d'un ensemble fini $\mathcal{A}$ nommé **_alphabet_**
@@ -384,7 +384,7 @@ Les deux notions sont donc équivalentes.
 
 La définition d'une machine de Turing la plus couramment utilisée en algorithmie théorique est la machine de Turing d'alphabet $\\{0, 1, \sharp\\}$ avec `#` comme caractère blanc et la possibilité de ne pas avancer le ruban :
 
-{% definition %}
+{% definition "Machine de Turing 01#" %}
 Nous nommerons : **_Machine de Turing `01#`_** une machine $M$ de Turing d'alphabet $\\{0, 1, \sharp\\}$ avec `#` comme caractère blanc avec les caractéristiques suivantes :
 
 - $\delta_d(q, r)$ (ou les $\delta_{d_i}(q, r_1, \dots, r_p)$ si la machine possède plusieurs rubans ou curseurs) prend ses valeurs dans $\\{ \leftarrow, \emptyset, \rightarrow \\}$. Si la valeur est $\emptyset$ le curseur ne bouge pas.

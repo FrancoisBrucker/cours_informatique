@@ -72,7 +72,7 @@ Cette procédure, un peu plus complexe que la précédente, permet à nouveau de
 
 ## Définition
 
-{% definition %}
+{% definition "Réduction" %}
 Soient $P_1$ et $P_2$ deux problèmes algorithmiques. Une **_réduction_** de $P_1$ en $P_2$ est un couple d'algorithmes $A_{1\rightarrow 2}$ et $A_{2\rightarrow 1}$ tels que :
 
 - Si $E_1$ est une entrée du problème $P_1$ alors $A_{1\rightarrow 2}(E_1)$ est une entrée de du problème $P_2$
@@ -105,7 +105,7 @@ Notez bien que comme on cherche à borner la complexité du problème $P_1$, tou
 
 <span id="définition-réduction-polynomiale"></span>
 
-{% definition %}
+{% definition "Réduction polynomiale" %}
 
 Une **_réduction polynomiale_** du problème algorithmique $P_1$ au problème algorithmique $P_2$ est une réduction où les algorithmes $A_{1\rightarrow 2}$ (passage d'une entrée du problème $P_1$ à une entrée du problème $P_2$) et $A_{2\rightarrow 1}$ (passage d'une solution du problème $P_2$ à une solution du problème $P_1$) sont tous deux de complexité polynomiale.
 
