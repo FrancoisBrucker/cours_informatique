@@ -71,21 +71,10 @@
       
 <article data-pagefind-body="">
 
-  <h1 class="mb-1">Fonctions et cardinalité</h1>
-  <div data-pagefind-ignore="" class="mb-4">
+  <h1>Fonctions et cardinalité</h1>
+  <div data-pagefind-ignore="">
     
 
-    
-      <div class=" px-4 flex items-center">
-        
-          <div class="font-bold">Auteur : </div>
-        
-        <ul class="flex not-prose list-none my-0 last:after:content-['•'] last:after:px-1 mx-0 px-1">
-          
-            <li class="before:content-['•'] before:px-1">François Brucker</li>
-          
-        </ul>
-      </div>
     
   </div>
 
@@ -109,18 +98,8 @@
   </div>
   
 
-  <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
-</svg>
-<div class="pl-8 mr-8">
-<ul>
-<li><a href="https://fr.wikipedia.org/wiki/Application_(math%C3%A9matiques)">Application (mathématiques)</a></li>
-<li><a href="https://fr.wikipedia.org/wiki/Bijection">Injection, surjection et bijection</a></li>
-</ul>
-</div>
-</div>
-<p>On utilise les ensembles et notations de la <a href="../ensembles/">partie précédente</a>. On définit les fonctions entre ensembles, puis on s'en sert pour comparer la taille de deux ensembles, finis ou infinis.</p>
+  <p>La plupart de ces notions devraient être connues
+On utilise les ensembles et notations de la <a href="../ensembles/">partie précédente</a>. On définit les fonctions entre ensembles, puis on s'en sert pour comparer la taille de deux ensembles, finis ou infinis.</p>
 <h2 id="fonctions"><span id="fonction"></span>Fonctions</h2>
 <h3 id="definition">Définition</h3>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
@@ -361,6 +340,7 @@ $$
 </details>     
 </div>
 <p>Toute injection $f: E \rightarrow F$ devient une bijection de $E$ sur son image $f(E)$ lorsque l'on restreint son ensemble d'arrivée à $f(E)$. On peut donc toujours « décoder » un élément de $f(E)$ en utilisant la réciproque de cette bijection.</p>
+<p><span id="entiers-bijections"></span>Par exemple, les <a href="../ensembles/#entiers-von-neumann">entiers de von Neumann</a> $v_n$ sont deux à deux distincts : la fonction $n \mapsto v_n$ est donc une bijection de $\mathbb{N}$ sur l'ensemble $\mathcal{V} \coloneqq \{v_n \mid n \in \mathbb{N}\}$. C'est une représentation des entiers par des ensembles.</p>
 <h3 id="mot-caracteristique-d-une-partie"><span id="mot-caractéristique"></span>Mot caractéristique d'une partie</h3>
 <p>Les bijections permettent de coder les éléments d'un ensemble par ceux d'un autre, sans perte d'information. Un exemple important est le codage des <a href="../ensembles/#parties">parties</a> d'un ensemble fini par des mots binaires. On numérote les éléments de $E = \{e_1, \dots, e_n\}$ et on associe à toute partie $A \subseteq E$ son <strong><em>mot caractéristique</em></strong> $b_1 \dots b_n \in \{0, 1\}^n$, où $b_i \coloneqq 1$ si $e_i \in A$ et $b_i \coloneqq 0$ sinon. Pour $E = \{a, b, c\}$ :</p>
 <table>
@@ -545,201 +525,6 @@ $$
 </div>
 </details>     
 </div>
-<h2 id="construire-les-entiers-a-partir-de-l-ensemble-vide"><span id="entiers-ensemble-vide"></span>Construire les entiers à partir de l'ensemble vide</h2>
-<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
-</svg>
-<div class="pl-8 mr-8">
-<p><a href="https://fr.wikipedia.org/wiki/Construction_des_entiers_naturels">Construction des entiers naturels</a></p>
-</div>
-</div>
-<p>On a supposé les entiers connus, mais on peut les construire à partir du seul ensemble vide, comme on l'a esquissé avec les <a href="../ensembles/#puissances-it%C3%A9r%C3%A9es">puissances itérées</a> de $\varnothing$. Il suffit de choisir un ensemble pour représenter $0$ et une façon de construire, à partir de l'ensemble représentant un entier, celui qui représente l'entier suivant. Les bijections permettent alors de vérifier que l'on a bien obtenu une copie de $\mathbb{N}$. On présente deux constructions classiques.</p>
-<h3 id="construction-de-von-neumann"><span id="entiers-von-neumann"></span>Construction de von Neumann</h3>
-<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-</svg>
-<div class="pl-8 mb-2 mr-8">
-<p><strong>Définition</strong> (Entiers de von Neumann)</p>
-</div>
-<div class="pl-8 mr-8">
-<p>Les <strong><em>entiers de von Neumann</em></strong> sont les ensembles $v_n$ définis par récurrence :</p>
-<div>
-$$
-v_0 \coloneqq \varnothing \qquad \text{et} \qquad v_{n+1} \coloneqq v_n \cup \{v_n\} \text{ pour tout } n \in \mathbb{N}
-$$
-</div>
-</div>
-</div>
-<p>On obtient :</p>
-<div>
-$$
-\begin{array}{rcl}
-v_0 & = & \varnothing\\
-v_1 & = & \{\varnothing\}\\
-v_2 & = & \{\varnothing, \{\varnothing\}\}\\
-v_3 & = & \{\varnothing, \{\varnothing\}, \{\varnothing, \{\varnothing\}\}\}
-\end{array}
-$$
-</div>
-<p>Chaque entier est l'ensemble des entiers qui le précèdent : $v_3 = \{v_0, v_1, v_2\}$.</p>
-<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-</svg>
-<div class="pl-8 mb-2 mr-8">
-<p><strong>Proposition</strong></p>
-</div><div class="pl-8 mr-8">
-<p>Pour tout $n \in \mathbb{N}$, $v_n = \{v_0, \dots, v_{n-1}\}$ et $v_n$ a exactement $n$ éléments. En particulier, la fonction $n \mapsto v_n$ est une bijection de $\mathbb{N}$ dans l'ensemble $\mathcal{V} \coloneqq \{v_n \mid n \in \mathbb{N}\}$.</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details open="">
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>preuve</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>On procède par récurrence sur $n$. Pour $n = 0$, $v_0 = \varnothing$ n'a aucun élément.</p>
-<p>Supposons que $v_n = \{v_0, \dots, v_{n-1}\}$ ait $n$ éléments et que, pour tout $k &lt; n$, $v_k$ ait $k$ éléments. Alors $v_{n+1} = v_n \cup \{v_n\} = \{v_0, \dots, v_{n-1}, v_n\}$. De plus, $v_n \notin v_n$ : les éléments de $v_n$ sont les $v_k$ avec $k &lt; n$, qui ont $k \neq n$ éléments et sont donc différents de $v_n$. L'ensemble $v_{n+1}$ a donc $n + 1$ éléments.</p>
-<p>Enfin, deux entiers $n \neq m$ donnent des ensembles $v_n$ et $v_m$ qui n'ont pas le même nombre d'éléments, donc différents : $n \mapsto v_n$ est injective. Elle est surjective sur $\mathcal{V}$ par définition de $\mathcal{V}$.</p>
-</div>
-</details>     
-</div>
-<p>Les entiers de von Neumann ont une propriété particulière : leurs éléments sont aussi des parties.</p>
-<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-</svg>
-<div class="pl-8 mb-2 mr-8">
-<p><strong>Définition</strong> (Ensemble transitif)</p>
-</div>
-<div class="pl-8 mr-8">
-<p>Un ensemble $X$ est <strong><em>transitif</em></strong> si tout élément de $X$ est aussi une partie de $X$ : pour tout $x \in X$, on a $x \subseteq X$.</p>
-</div>
-</div>
-<p>Par exemple $\{\varnothing, \{\varnothing\}\}$ est transitif : $\varnothing \subseteq X$ et $\{\varnothing\} \subseteq X$. En revanche $\{\{\varnothing\}\}$ ne l'est pas : son élément $\{\varnothing\}$ contient $\varnothing$, qui n'est pas un élément de $\{\{\varnothing\}\}$.</p>
-<p><span id="von-neumann-transitif"></span></p>
-<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-</svg>
-<div class="pl-8 mb-2 mr-8">
-<p><strong>Proposition</strong></p>
-</div><div class="pl-8 mr-8">
-<p>Pour tout $n \in \mathbb{N}$, l'ensemble $v_n$ est transitif. En particulier, si $v_m \in v_n$ alors $v_m \subseteq v_n$.</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details open="">
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>preuve</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>Par récurrence sur $n$. L'ensemble $v_0 = \varnothing$ est transitif puisqu'il n'a pas d'élément.</p>
-<p>Supposons $v_n$ transitif et soit $x \in v_{n+1} = v_n \cup \{v_n\}$ :</p>
-<ul>
-<li>si $x \in v_n$, alors $x \subseteq v_n$ car $v_n$ est transitif, et donc $x \subseteq v_{n+1}$ puisque $v_n \subseteq v_{n+1}$,</li>
-<li>sinon $x = v_n$, et $v_n \subseteq v_{n+1}$ par définition de $v_{n+1}$.</li>
-</ul>
-<p>Dans les deux cas $x \subseteq v_{n+1}$ : $v_{n+1}$ est transitif.</p>
-</div>
-</details>     
-</div>
-<p>Un ensemble $X$ est transitif si et seulement si $X \subseteq \mathcal{P}(X)$, puisque $x \subseteq X$ signifie $x \in \mathcal{P}(X)$. C'est ce que l'on a montré pour les <a href="../ensembles/#puissances-it%C3%A9r%C3%A9es">puissances itérées</a> de l'ensemble vide : $\mathcal{P}^i(\varnothing) \subseteq \mathcal{P}^{i+1}(\varnothing)$ dit exactement que $\mathcal{P}^i(\varnothing)$ est transitif.</p>
-<p>Cette construction a de bonnes propriétés : l'ordre des entiers se lit sur les ensembles ($m &lt; n$ si et seulement si $v_m \in v_n$, si et seulement si $v_m \subsetneq v_n$) et l'ensemble $v_n$ a $n$ éléments. Un ensemble fini a donc $n$ éléments s'il est en bijection avec $v_n$ : c'est ainsi que l'on peut définir le nombre d'éléments d'un ensemble fini sans supposer les entiers connus.</p>
-<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-</svg>
-<div class="pl-8 mr-8">
-<p>Les trois premiers entiers de von Neumann sont les trois premières <a href="../ensembles/#puissances-it%C3%A9r%C3%A9es">puissances itérées</a> de l'ensemble vide : $v_0 = \varnothing$, $v_1 = \mathcal{P}(\varnothing)$ et $v_2 = \mathcal{P}^2(\varnothing)$. Mais $\mathcal{P}^3(\varnothing)$ a $4$ éléments alors que $v_3$ en a $3$ : la suite des puissances itérées grandit trop vite pour représenter les entiers.</p>
-</div>
-</div>
-<h3 id="construction-de-zermelo"><span id="entiers-zermelo"></span>Construction de Zermelo</h3>
-<p>Une construction encore plus simple consiste à emballer l'entier précédent dans un ensemble :</p>
-<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-</svg>
-<div class="pl-8 mb-2 mr-8">
-<p><strong>Définition</strong> (Entiers de Zermelo)</p>
-</div>
-<div class="pl-8 mr-8">
-<p>Les <strong><em>entiers de Zermelo</em></strong> sont les ensembles $z_n$ définis par récurrence :</p>
-<div>
-$$
-z_0 \coloneqq \varnothing \qquad \text{et} \qquad z_{n+1} \coloneqq \{z_n\} \text{ pour tout } n \in \mathbb{N}
-$$
-</div>
-</div>
-</div>
-<p>On obtient $z_0 = \varnothing$, $z_1 = \{\varnothing\}$, $z_2 = \{\{\varnothing\}\}$, $z_3 = \{\{\{\varnothing\}\}\}$, <em>etc</em>.</p>
-<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-</svg>
-<div class="pl-8 mb-2 mr-8">
-<p><strong>Proposition</strong></p>
-</div><div class="pl-8 mr-8">
-<p>La fonction $n \mapsto z_n$ est une bijection de $\mathbb{N}$ dans l'ensemble $\mathcal{Z} \coloneqq \{z_n \mid n \in \mathbb{N}\}$.</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details open="">
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>preuve</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>Elle est surjective sur $\mathcal{Z}$ par définition de $\mathcal{Z}$. Montrons par récurrence sur $n$ que $z_n \neq z_m$ pour tout $m \neq n$ :</p>
-<ul>
-<li>pour $n = 0$ : si $m \neq 0$, $z_m = \{z_{m-1}\}$ a un élément alors que $z_0 = \varnothing$ n'en a pas,</li>
-<li>si la propriété est vraie pour $n$, soit $m \neq n + 1$. Si $m = 0$, on conclut comme ci-dessus. Sinon $z_{n+1} = z_m$ s'écrit $\{z_n\} = \{z_{m-1}\}$, donc $z_n = z_{m-1}$ et $m - 1 = n$ par hypothèse de récurrence, ce qui est exclu.</li>
-</ul>
-<p>La fonction est donc injective.</p>
-</div>
-</details>     
-</div>
-<p>Ici, tous les entiers non nuls ont un seul élément : on ne peut pas lire le nombre d'éléments sur l'ensemble, mais seulement le nombre d'accolades.</p>
-<h3 id="tout-reconstruire-a-partir-de-l-ensemble-vide">Tout reconstruire à partir de l'ensemble vide</h3>
-<p>Les ensembles $\mathcal{V}$ et $\mathcal{Z}$ sont différents, mais tous deux en bijection avec $\mathbb{N}$ : chacun est une représentation des entiers, et le choix de l'une ou de l'autre importe peu. Ce qui compte, c'est que l'on dispose d'un premier élément, d'un successeur et que tous les éléments soient obtenus à partir du premier en appliquant le successeur, sans jamais boucler : ce sont les <a href="/cours_informatique/cours/misc/r%C3%A9currence/#axiomes-peano">axiomes de Peano</a>.</p>
-<p>On peut donc ne partir que de l'ensemble vide et tout reconstruire : les entiers comme ci-dessus, puis les entiers relatifs et les rationnels comme des couples d'entiers (<a href="../ensembles/#produit-cart%C3%A9sien">produit cartésien</a>), puis les réels comme des suites ou des parties de rationnels. C'est le programme suivi par le groupe <a href="https://fr.wikipedia.org/wiki/Nicolas_Bourbaki">Nicolas Bourbaki</a>, qui a entrepris à partir de 1935 de refonder l'ensemble des mathématiques sur la seule théorie des ensembles. Bourbaki définit les entiers comme les nombres d'éléments (les cardinaux) des ensembles finis, en utilisant les bijections.</p>
-<blockquote>
-<p>TBD il suffit de supposer le rien pour avoir (le) tout.</p>
-</blockquote>
 <h2 id="cardinalite"><span id="cardinalité"></span>Cardinalité</h2>
 <p>Les injections, surjections et bijections permettent de comparer la taille de deux ensembles, qu'ils soient finis ou infinis. C'est ce qui permettra de montrer qu'il existe des fonctions qu'aucun algorithme ne peut calculer : <a href="/cours_informatique/cours/algorithmie/1-algorithme/bases-th%C3%A9oriques/calculabilit%C3%A9/#non-calculable">il y a moins d'algorithmes que de fonctions</a>.</p>
 <h3 id="ensembles-finis">Ensembles finis</h3>
@@ -749,7 +534,7 @@ $$
 <li>s'il existe une surjection de $E$ dans $F$, alors $|E| \geq |F|$,</li>
 <li>il existe une bijection de $E$ dans $F$ si et seulement si $|E| = |F|$.</li>
 </ul>
-<p>Compter les éléments d'un ensemble fini $E$, c'est d'ailleurs exactement construire une bijection entre $\{1, \dots, n\}$ et $E$ (on numérote les éléments) : on a alors $|E| = n$.</p>
+<p>Compter les éléments d'un ensemble fini $E$, c'est d'ailleurs exactement construire une bijection entre $\{1, \dots, n\}$ et $E$ (on numérote les éléments) : on a alors $|E| = n$. Avec les <a href="../ensembles/#entiers-von-neumann">entiers de von Neumann</a>, on peut même en faire une définition qui ne suppose pas les entiers connus : un ensemble $E$ a $n$ éléments s'il est en bijection avec $v_n = \{v_0, \dots, v_{n-1}\}$.</p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
@@ -1293,6 +1078,15 @@ $$
 <li>les ensembles finis, les mots, $\mathbb{N}$, $\mathbb{Z}$, $\mathbb{Q}$ sont au plus dénombrables,</li>
 <li>$\{0, 1\}^\mathbb{N}$, $\mathcal{P}(\mathbb{N})$, $\mathbb{R}$ et l'ensemble $\mathbb{N}^\mathbb{N}$ des fonctions de $\mathbb{N}$ dans $\mathbb{N}$ ne sont pas dénombrables : on le démontre par l'argument diagonal de Cantor.</li>
 </ul>
+</div>
+</div>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Le groupe <a href="https://fr.wikipedia.org/wiki/Nicolas_Bourbaki">Bourbaki</a> définit les entiers à partir des cardinaux : l'entier $n$ est ce qu'ont en commun tous les ensembles à $n$ éléments, c'est-à-dire tous les ensembles en bijection entre eux. C'est l'idée de Frege, mais la collection de tous ces ensembles n'est pas un ensemble. Bourbaki contourne le problème avec un opérateur de choix : $\text{Card}(E)$ est <strong>un</strong> ensemble en bijection avec $E$, choisi une fois pour toutes, puis $0 \coloneqq \text{Card}(\varnothing)$ et $1 \coloneqq \text{Card}(\{\varnothing\})$. On ne sait pas qui sont ces ensembles, seulement qu'ils ont la bonne taille.</p>
+<p>Cette définition est correcte mais très lourde. Adrian Mathias a calculé que le terme définissant $1$ dans le formalisme de la première édition de la <em>Théorie des ensembles</em> (1954) comporte $4\,523\,659\,424\,929$ symboles, sans compter plus de mille milliards de liens entre ces symboles (<a href="https://doi.org/10.1023/A:1020827725055">A Term of Length 4,523,659,424,929</a>, <em>Synthese</em>, 2002). Dans l'édition de 1970, où les couples sont eux-mêmes définis comme des ensembles, ce nombre dépasse $10^{50}$.</p>
 </div>
 </div>
 <h2 id="tbd-a-recaser">tbd a recaser</h2>
