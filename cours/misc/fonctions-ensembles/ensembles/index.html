@@ -109,14 +109,7 @@
   </div>
   
 
-  <p>On suppose connus, au moins intuitivement, les ensembles de nombres usuels :</p>
-<ul>
-<li>$\mathbb{N} \coloneqq \{0, 1, 2, \dots \}$ l'ensemble des entiers positifs (qui contient $0$),</li>
-<li>$\mathbb{Z}$ l'ensemble des entiers relatifs,</li>
-<li>$\mathbb{Q}$ l'ensemble des fractions (rationnels),</li>
-<li>$\mathbb{R}$ l'ensemble des réels, et $[a, b]$ l'intervalle des réels $x$ tels que $a \leq x \leq b$ ($[a, b[$ si l'on exclut $b$, <em>etc</em>).</li>
-</ul>
-<p>Un ensemble est une collection d'objets, appelés ses <strong><em>éléments</em></strong>. Cantor le définissait comme :</p>
+  <p>Un ensemble est une collection d'objets, appelés ses <strong><em>éléments</em></strong>. Cantor le définissait comme :</p>
 <blockquote>
 <p>« <em>un groupement en un tout d'objets bien distincts de notre intuition ou de notre pensée</em> » (Cantor, 1895)</p>
 </blockquote>
@@ -128,6 +121,13 @@
 <p><a href="https://fr.wikipedia.org/wiki/Ensemble">Ensemble</a></p>
 </div>
 </div>
+<p>On suppose connus, au moins intuitivement, les ensembles de nombres usuels :</p>
+<ul>
+<li>$\mathbb{N} \coloneqq \{0, 1, 2, \dots \}$ l'ensemble des entiers positifs (qui contient $0$),</li>
+<li>$\mathbb{Z}$ l'ensemble des entiers relatifs,</li>
+<li>$\mathbb{Q}$ l'ensemble des fractions (rationnels),</li>
+<li>$\mathbb{R}$ l'ensemble des réels, et $[a, b]$ l'intervalle des réels $x$ tels que $a \leq x \leq b$ ($[a, b[$ si l'on exclut $b$, <em>etc</em>).</li>
+</ul>
 <p>On ne définira pas plus précisément ici ce qu'est un ensemble, on partira uniquement de cette notion d'appartenance pour définir tout le reste.</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -149,10 +149,22 @@
 </div>
 </div>
 <p>Notre définition nous permet de décrire un ensemble de deux façons :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Extension et compréhension)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Un ensemble peut être décrit :</p>
 <ul>
-<li>En donnant la liste de ses éléments : $\{a, b, c\}$. C'est possible pour un ensemble fini et, avec des points de suspension, pour certains ensembles infinis comme $\{0, 1, 2, \dots\}$ (comme on l'a fait plus haut pour définir les entiers). C'est une description <strong><em>en extension</em></strong>.</li>
-<li>En donnant une propriété caractérisant ses éléments parmi ceux d'un autre ensemble <strong>déjà connu</strong>. Par exemple : $\{ n \mid n \in \mathbb{N}, n \text{ est pair} \}$ est l'ensemble des entiers pairs (la virgule se lit « et »). Ou plus généralement, $\{x \mid x \in E, P(x)\}$ est l'ensemble des éléments $x$ de $E$ pour lesquels la propriété $P(x)$ est vraie. C'est une description <strong><em>en compréhension</em></strong>. L'une des conditions doit toujours placer les éléments dans un ensemble déjà connu, ici $x \in E$ (voir le paradoxe de Russell ci-après).</li>
+<li><strong><em>en extension</em></strong>, en donnant la liste de ses éléments : $\{a, b, c\}$,</li>
+<li><strong><em>en compréhension</em></strong>, en donnant une propriété $P$ caractérisant ses éléments parmi ceux d'un ensemble $E$ <strong>déjà connu</strong> : $\{x \mid x \in E,\; P(x)\}$ est l'ensemble des éléments $x$ de $E$ pour lesquels la propriété $P(x)$ est vraie.</li>
 </ul>
+</div>
+</div>
+<p>Une description en extension est possible pour un ensemble fini et, avec des points de suspension, pour certains ensembles infinis comme $\{0, 1, 2, \dots\}$ (c'est ainsi que l'on à défini $\mathbb{N}$ plus haut). Dans une description en compréhension, la virgule se lit « et ». Par exemple, $\{ n \mid n \in \mathbb{N},\; n \text{ est pair} \}$ est l'ensemble des entiers pairs.</p>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
@@ -199,13 +211,13 @@ $$
 <p>Un ensemble $A$ est <strong><em>inclus</em></strong> dans un ensemble $B$, noté $A \subseteq B$, si tout élément de $A$ est un élément de $B$ :</p>
 <div>
 $$
-A \subseteq B \quad \text{si} \quad \forall x, \; x \in A \Rightarrow x \in B
+A \subseteq B \quad \text{si} \quad \forall x \in A, \; x \in B
 $$
 </div>
-<p>On dit aussi que $A$ est une <strong><em>partie</em></strong> ou un <strong><em>sous-ensemble</em></strong> de $B$. L'inclusion est <strong><em>stricte</em></strong>, notée $A \subsetneq B$, si $A \subseteq B$ et $A \neq B$.</p>
+<p>On dit aussi que $A$ est une <strong><em>partie</em></strong> ou un <strong><em>sous-ensemble</em></strong> de $B$. Si $A \subseteq B$ et $A \neq B$ on dira que l'inclusion est <strong><em>stricte</em></strong> et on la note $A \subsetneq B$</p>
 </div>
 </div>
-<p>On a toujours $A \subseteq A$ et $\varnothing \subseteq A$ : l'ensemble vide n'a aucun élément qui pourrait ne pas être dans $A$. Comme un ensemble est déterminé par ses éléments, on obtient :</p>
+<p>On a toujours $A \subseteq A$ et $\varnothing \subseteq A$ puisque l'ensemble vide n'a aucun élément qui pourrait ne pas être dans $A$. Comme un ensemble est déterminé par ses éléments, on obtient :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -243,7 +255,6 @@ $$
 </div>
 </details>     
 </div>
-<p>C'est la façon usuelle de démontrer que deux ensembles sont égaux : on montre que tout élément du premier est dans le second, puis l'inverse.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
@@ -252,7 +263,8 @@ $$
 <p>Il ne faut pas confondre appartenance et inclusion : $1 \in \{1, 2\}$ mais $\{1\} \subseteq \{1, 2\}$. De même, $\varnothing \subseteq E$ est toujours vrai, alors que $\varnothing \in E$ n'est vrai que si l'ensemble vide est un élément de $E$, comme dans $E = \{\varnothing, 1\}$.</p>
 </div>
 </div>
-<p>À partir de deux ensembles, on en construit de nouveaux :</p>
+<h2 id="composition-d-ensembles">Composition d'ensembles</h2>
+<p>Les relations entre deux ensembles peuvent être caractérisées par compréhension :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -269,7 +281,9 @@ $$
 </ul>
 </div>
 </div>
-<h2 id="produit-cartesien"><span id="produit-cartésien"></span>Produit cartésien</h2>
+<p>Il existe de nombreuses façons de composer des ensembles à partir d'autres. On va en voir 3 canoniques, chacune correspondant à un usage : le produit cartésien, les mots et l'ensemble des parties.</p>
+<h3 id="produit-cartesien"><span id="produit-cartésien"></span>Produit cartésien</h3>
+<p>Le produit cartésien sert à regrouper un <strong>nombre fixé</strong> d'objets en tenant compte de leur ordre : les coordonnées d'un point, les paramètres d'une fonction ou d'un algorithme, <em>etc</em>.</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -281,7 +295,7 @@ $$
 <p>Le <strong><em>produit cartésien</em></strong> de deux ensembles $E$ et $F$ est l'ensemble des couples :</p>
 <div>
 $$
-E \times F \coloneqq \\{ (x, y) \mid x \in E, y \in F \\}
+E \times F \coloneqq \{ (x, y) \mid x \in E, y \in F \}
 $$
 </div>
 <p>Plus généralement, $E_1 \times \dots \times E_n$ est l'ensemble des $n$-uplets $(x_1, \dots, x_n)$ avec $x_i \in E_i$ pour tout $i$. On note $E^n \coloneqq E \times \dots \times E$ ($n$ fois).</p>
@@ -296,8 +310,8 @@ $$
 <p>Lorsque les ensembles sont finis, le nombre d'éléments de $E \times F$ est le produit du nombre d'éléments de $E$ et de celui de $F$, d'où le nom de <em>produit</em>.</p>
 </div>
 </div>
-<h2 id="mots"><span id="mots"></span>Mots</h2>
-<p>Les données manipulées par un programme sont des suites finies de symboles :</p>
+<h3 id="mots-d-un-ensemble"><span id="mots"></span>Mots d'un ensemble</h3>
+<p>Les mots servent à représenter des suites finies d'objets <strong>de longueur quelconque</strong>, pris dans un même ensemble : un texte, un nombre écrit en base 2, les données d'un programme, <em>etc</em>. Ce sont des suites finies de symboles :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -318,7 +332,24 @@ $$
 </div>
 </div>
 </div>
-<p>Par exemple $\{0, 1\}^\star$ est l'ensemble des suites finies de $0$ et de $1$ : $\varepsilon$, $0$, $1$, $00$, $01$, $10$, $11$, $000$, <em>etc</em>. On note $|u|$ la longueur du mot $u$ et $uv$ la <strong><em>concaténation</em></strong> de deux mots $u$ et $v$ : les lettres de $u$ suivies de celles de $v$, de sorte que $|uv| = |u| + |v|$.</p>
+<p>Par exemple $\{0, 1\}^\star$ est l'ensemble des suites finies de $0$ et de $1$ : $\varepsilon$, $0$, $1$, $00$, $01$, $10$, $11$, $000$, <em>etc</em>.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Longueur et concaténation)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Soient $u = u_1 \dots u_n$ et $v = v_1 \dots v_m$ deux mots de $\mathcal{A}^\star$ :</p>
+<ul>
+<li>la <strong><em>longueur</em></strong> de $u$, notée $|u|$, est son nombre de lettres : $|u| \coloneqq n$,</li>
+<li>la <strong><em>concaténation</em></strong> de $u$ et $v$ est le mot $uv \coloneqq u_1 \dots u_n v_1 \dots v_m$, formé des lettres de $u$ suivies de celles de $v$.</li>
+</ul>
+</div>
+</div>
+<p>On a $|uv| = |u| + |v|$ et $u\varepsilon = \varepsilon u = u$ pour tous mots $u$ et $v$. Par exemple, la concaténation de $01$ et $110$ est $01110$, de longueur $5 = 2 + 3$.</p>
+<p>Un mot de longueur $n$ n'est rien d'autre qu'un <strong>$n$-uplet</strong> : tout élément $(a_1, \dots, a_n)$ du produit cartésien $\mathcal{A}^n$ est un mot, que l'on écrit sans parenthèses ni virgules. Plus généralement, si $E_1, \dots, E_n$ sont des ensembles finis, un élément $(x_1, \dots, x_n)$ de $E_1 \times \dots \times E_n$ est un mot de longueur $n$ sur l'alphabet $E_1 \cup \dots \cup E_n$ : sa $i$ème lettre est $x_i$.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
@@ -327,8 +358,8 @@ $$
 <p>L'ensemble $\mathcal{A}^\star$ est infini mais chacun de ses éléments est de longueur <strong>finie</strong>. Une suite infinie de $0$ et de $1$ n'est pas un mot.</p>
 </div>
 </div>
-<h2 id="ensemble-des-parties"><span id="parties"></span>Ensemble des parties</h2>
-<p>Les sous-ensembles d'un ensemble forment eux-mêmes un ensemble :</p>
+<h3 id="ensemble-des-parties-d-un-ensemble"><span id="parties"></span>Ensemble des parties d'un ensemble</h3>
+<p>L'ensemble des parties sert lorsque l'on <strong>choisit des éléments</strong> d'un ensemble, sans ordre ni répétition : un sous-ensemble de sommets d'un graphe, l'ensemble des solutions d'un problème, <em>etc</em>. Les sous-ensembles d'un ensemble forment eux-mêmes un ensemble :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -340,16 +371,10 @@ $$
 <p>L'<strong><em>ensemble des parties</em></strong> d'un ensemble $E$ est l'ensemble de tous ses sous-ensembles :</p>
 <div>
 $$
-\mathcal{P}(E) \coloneqq \\{ A \mid A \subseteq E \\}
+\mathcal{P}(E) \coloneqq \{ A \mid A \subseteq E \}
 $$
 </div>
 </div>
-</div>
-<p>Les éléments de $\mathcal{P}(E)$ sont des ensembles. Il contient toujours $\varnothing$ et $E$. Par exemple :</p>
-<div>
-$$
-\mathcal{P}(\\{a, b, c\\}) = \\{\varnothing, \\{a\\}, \\{b\\}, \\{c\\}, \\{a, b\\}, \\{a, c\\}, \\{b, c\\}, \\{a, b, c\\}\\}
-$$
 </div>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -359,98 +384,11 @@ $$
 <p>Il ne faut pas confondre un élément et un ensemble : si $x \in E$, alors $\{x\} \in \mathcal{P}(E)$ et $\{x\} \subseteq E$, mais $x \notin \mathcal{P}(E)$ en général. De même, $\mathcal{P}(\varnothing) = \{\varnothing\}$ n'est pas vide : il contient un élément, l'ensemble vide.</p>
 </div>
 </div>
-<p>Lorsque $E$ est fini, on peut coder ses parties par des mots binaires. On numérote les éléments de $E = \{e_1, \dots, e_n\}$ et on associe à toute partie $A \subseteq E$ son <strong><em>mot caractéristique</em></strong> $b_1 \dots b_n \in \{0, 1\}^n$, où $b_i \coloneqq 1$ si $e_i \in A$ et $b_i \coloneqq 0$ sinon. Pour $E = \{a, b, c\}$ :</p>
-<table>
-<thead>
-<tr>
-<th style="text-align:center">partie</th>
-<th style="text-align:center">$\varnothing$</th>
-<th style="text-align:center">$\{a\}$</th>
-<th style="text-align:center">$\{b\}$</th>
-<th style="text-align:center">$\{c\}$</th>
-<th style="text-align:center">$\{a, b\}$</th>
-<th style="text-align:center">$\{a, c\}$</th>
-<th style="text-align:center">$\{b, c\}$</th>
-<th style="text-align:center">$\{a, b, c\}$</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:center">mot</td>
-<td style="text-align:center">$000$</td>
-<td style="text-align:center">$100$</td>
-<td style="text-align:center">$010$</td>
-<td style="text-align:center">$001$</td>
-<td style="text-align:center">$110$</td>
-<td style="text-align:center">$101$</td>
-<td style="text-align:center">$011$</td>
-<td style="text-align:center">$111$</td>
-</tr>
-</tbody>
-</table>
-<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-</svg>
-<div class="pl-8 mb-2 mr-8">
-<p><strong>Proposition</strong></p>
-</div><div class="pl-8 mr-8">
-<p>Si $E$ est un ensemble fini à $n$ éléments, $\mathcal{P}(E)$ a $2^n$ éléments.</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details open="">
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>preuve</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>Chaque partie a un unique mot caractéristique et, réciproquement, chaque mot $b_1 \dots b_n$ de $\{0, 1\}^n$ est le mot caractéristique d'une unique partie : $\{e_i \mid b_i = 1\}$. Il y a donc autant de parties de $E$ que de mots de $\{0, 1\}^n$, c'est-à-dire $2^n$ puisque $\{0, 1\}^n$ est un produit cartésien de $n$ ensembles à $2$ éléments.</p>
-</div>
-</details>     
-</div>
-<p>C'est pourquoi l'ensemble des parties de $E$ est parfois noté $2^E$.</p>
-<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-<div class="pl-8 mr-8">
-<p>Donnez $\mathcal{P}(\mathcal{P}(\{0\}))$.</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details>
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>corrigé</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>On a $\mathcal{P}(\{0\}) = \{\varnothing, \{0\}\}$, qui a deux éléments. Ses parties sont donc au nombre de $2^2 = 4$ :</p>
+<p>Les éléments de $\mathcal{P}(E)$ sont des ensembles. Il contient toujours $\varnothing$ et $E$. Par exemple :</p>
 <div>
 $$
-\mathcal{P}(\mathcal{P}(\\{0\\})) = \\{\varnothing, \\{\varnothing\\}, \\{\\{0\\}\\}, \\{\varnothing, \\{0\\}\\}\\}
+\mathcal{P}(\{a, b, c\}) = \{\varnothing, \{a\}, \{b\}, \{c\}, \{a, b\}, \{a, c\}, \{b, c\}, \{a, b, c\}\}
 $$
-</div>
-</div>
-</details>     
 </div>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -479,8 +417,121 @@ $$
 </div>
 </details>     
 </div>
+<p><span id="nombre-parties"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Si $E$ est un ensemble fini à $n$ éléments, $\mathcal{P}(E)$ a $2^n$ éléments.</p>
+</div>
+</div>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>C'est pourquoi l'ensemble des parties de $E$ est parfois noté $2^E$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On procède par récurrence sur $n$.</p>
+<ul>
+<li>
+<p><strong>Initialisation</strong> : si $n = 0$, alors $E = \varnothing$ et $\mathcal{P}(\varnothing) = \{\varnothing\}$ a $1 = 2^0$ élément.</p>
+</li>
+<li>
+<p><strong>Hérédité</strong> : supposons la propriété vraie pour les ensembles à $n$ éléments et soit $E$ un ensemble à $n + 1$ éléments. On choisit un élément $x \in E$ et on note $E' \coloneqq E \backslash \{x\}$, qui a $n$ éléments. Les parties de $E$ se répartissent en deux groupes disjoints :</p>
+<ul>
+<li>celles qui ne contiennent pas $x$ : ce sont exactement les parties de $E'$, il y en a $2^n$ par hypothèse de récurrence,</li>
+<li>celles qui contiennent $x$ : elles s'écrivent de façon unique $A \cup \{x\}$ avec $A$ une partie de $E'$ (on retrouve $A$ en retirant $x$), il y en a donc aussi $2^n$.</li>
+</ul>
+<p>$E$ a donc $2^n + 2^n = 2^{n+1}$ parties.</p>
+</li>
+</ul>
+</div>
+</details>     
+</div>
+<p><span id="puissances-itérées"></span></p>
+<p>Comme $\mathcal{P}(E)$ est un ensemble, on peut à nouveau prendre l'ensemble de ses parties, et ainsi de suite. On définit les <strong><em>puissances itérées</em></strong> de $E$ par récurrence :</p>
+<div>
+$$
+\mathcal{P}^0(E) \coloneqq E \qquad \text{et} \qquad \mathcal{P}^{i+1}(E) \coloneqq \mathcal{P}(\mathcal{P}^i(E)) \text{ pour tout } i \in \mathbb{N}
+$$
+</div>
+<p>D'après la proposition précédente, si $E$ a $n$ éléments, $\mathcal{P}^2(E)$ en a $2^{2^n}$, $\mathcal{P}^3(E)$ en a $2^{2^{2^n}}$, <em>etc</em> : leur nombre d'éléments croît extrêmement vite.</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>On part de l'ensemble vide :</p>
+<ol>
+<li>donnez $\mathcal{P}^i(\varnothing)$ pour $0 \leq i \leq 3$,</li>
+<li>donnez le nombre d'éléments de $\mathcal{P}^i(\varnothing)$ pour $0 \leq i \leq 5$,</li>
+<li>montrez que $\mathcal{P}^i(\varnothing) \subsetneq \mathcal{P}^{i+1}(\varnothing)$ pour tout $i \in \mathbb{N}$.</li>
+</ol>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<ol>
+<li>
+<p>On obtient :</p>
+<div>
+$$
+\begin{array}{rcl}
+\mathcal{P}^0(\varnothing) & = & \varnothing\\
+\mathcal{P}^1(\varnothing) & = & \{\varnothing\}\\
+\mathcal{P}^2(\varnothing) & = & \{\varnothing, \{\varnothing\}\}\\
+\mathcal{P}^3(\varnothing) & = & \{\varnothing, \{\varnothing\}, \{\{\varnothing\}\}, \{\varnothing, \{\varnothing\}\}\}
+\end{array}
+$$
+</div>
+</li>
+<li>
+<p>Si $\mathcal{P}^i(\varnothing)$ a $t_i$ éléments, $\mathcal{P}^{i+1}(\varnothing)$ en a $t_{i+1} = 2^{t_i}$. Comme $t_0 = 0$, on obtient successivement $0$, $1$, $2$, $4$, $16$ et $2^{16} = 65536$ éléments.</p>
+</li>
+<li>
+<p>Par récurrence sur $i$. Pour $i = 0$, on a bien $\varnothing \subseteq \mathcal{P}^1(\varnothing)$. Si $\mathcal{P}^i(\varnothing) \subseteq \mathcal{P}^{i+1}(\varnothing)$, l'exercice précédent donne $\mathcal{P}(\mathcal{P}^i(\varnothing)) \subseteq \mathcal{P}(\mathcal{P}^{i+1}(\varnothing))$, c'est-à-dire $\mathcal{P}^{i+1}(\varnothing) \subseteq \mathcal{P}^{i+2}(\varnothing)$. L'inclusion est stricte puisque, d'après la question précédente, $\mathcal{P}^i(\varnothing)$ a $t_i$ éléments et $\mathcal{P}^{i+1}(\varnothing)$ en a $2^{t_i}$, et que $k &lt; 2^k$ pour tout entier $k$.</p>
+</li>
+</ol>
+</div>
+</details>     
+</div>
 <h2 id="suites"><span id="suites"></span>Suites</h2>
-<p>Un mot est une suite <strong>finie</strong> de lettres. On a aussi besoin de suites <strong>infinies</strong> :</p>
+<p>Un mot est une suite <strong>finie</strong> de lettres d'un ensemble. Une suite est son pendant infini :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -489,33 +540,58 @@ $$
 <p><strong>Définition</strong> (Suite)</p>
 </div>
 <div class="pl-8 mr-8">
-<p>Une <strong><em>suite</em></strong> d'éléments d'un ensemble $E$ associe à chaque entier $i \in \mathbb{N}$ un élément $u_i \in E$, appelé <strong><em>terme</em></strong> d'indice $i$. On la note $(u_i)<em>{i \in \mathbb{N}}$, ou $(u_i)</em>{i \geq 0}$.</p>
+<ul>
+<li>Une <strong><em>suite</em></strong> d'éléments d'un ensemble $E$ associe à chaque entier $i \in \mathbb{N}$ un élément $u_i \in E$, appelé <strong><em>terme</em></strong> d'indice $i$. On la note $(u_i)_{i \in \mathbb{N}}$, ou $(u_i)_{i \geq 0}$.</li>
+<li>On note $E^\mathbb{N}$ l'ensemble des suites d'éléments de $E$.</li>
+<li>Deux suites sont égales si elles ont les mêmes termes à chaque indice : $(u_i)_{i \in \mathbb{N}} = (v_i)_{i \in \mathbb{N}}$ si $u_i = v_i$ pour tout $i$.</li>
+</ul>
 </div>
 </div>
-<p>Une suite peut aussi commencer à un autre indice, par exemple $(u_i)<em>{i \geq 1}$. Deux suites sont égales si elles ont les mêmes termes à chaque indice : $(u_i)</em>{i \in \mathbb{N}} = (v_i)_{i \in \mathbb{N}}$ si $u_i = v_i$ pour tout $i$.</p>
-<p>Par exemple, la suite $(b_i)_{i \geq 1}$ définie par $b_i \coloneqq 0$ si $i$ est impair et $b_i \coloneqq 1$ sinon est la suite infinie de bits $0, 1, 0, 1, 0, 1, \dots$</p>
-<p>On dit qu'une suite $(u_i)_{i \in \mathbb{N}}$ est :</p>
-<ul>
-<li><strong><em>constante</em></strong> si $u_i = u_0$ pour tout $i$,</li>
-<li><strong><em>ultimement constante</em></strong> s'il existe un indice $n_0$ à partir duquel elle est constante : $u_i = u_{n_0}$ pour tout $i \geq n_0$,</li>
-<li><strong><em>ultimement périodique</em></strong> s'il existe deux entiers $n_0 \geq 0$ et $T \geq 1$ tels que $u_{i + T} = u_i$ pour tout $i \geq n_0$ : à partir de l'indice $n_0$, le même motif de $T$ termes se répète indéfiniment.</li>
-</ul>
-<p>La suite $0, 1, 0, 1, \dots$ est périodique de période $T = 2$, la suite $1, 1, 0, 0, 0, \dots$ est ultimement constante.</p>
-<p>Les suites infinies de bits permettent de coder les parties de $\mathbb{N}$, comme les <a href="#parties">mots caractéristiques</a> codent les parties d'un ensemble fini : on associe à $A \subseteq \mathbb{N}$ la suite $(b_i)_{i \in \mathbb{N}}$ telle que $b_i \coloneqq 1$ si $i \in A$ et $b_i \coloneqq 0$ sinon. Par exemple :</p>
-<ul>
-<li>l'ensemble des entiers pairs correspond à la suite $1, 0, 1, 0, \dots$,</li>
-<li>la partie ${1, 2}$ correspond à la suite $0, 1, 1, 0, 0, 0, \dots$</li>
-</ul>
-<p>Chaque partie de $\mathbb{N}$ correspond à une unique suite de bits et chaque suite de bits à une unique partie de $\mathbb{N}$. Les parties <strong>finies</strong> de $\mathbb{N}$ correspondent exactement aux suites ultimement constantes égales à $0$.</p>
-<p>On verra dans la <a href="../fonctions-cardinalit%C3%A9/#ensemble-fonctions">partie suivante</a> qu'une suite d'éléments de $E$ n'est rien d'autre qu'une fonction de $\mathbb{N}$ dans $E$ : on note $E^\mathbb{N}$ l'ensemble des suites d'éléments de $E$. Par exemple $\{0, 1\}^\mathbb{N}$ est l'ensemble des suites infinies de bits.</p>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Une suite finie $(u_1, \dots, u_n)$ est un $n$-uplet, c'est-à-dire un élément de $E^n$. Les mots sont donc les suites finies de lettres, et $\{0, 1\}^\star$ (suites finies de bits) est très différent de $\{0, 1\}^\mathbb{N}$ (suites infinies de bits) : on verra que le premier est <a href="../fonctions-cardinalit%C3%A9/#d%C3%A9nombrable">dénombrable</a> et pas le second.</p>
+<p>Une suite peut aussi commencer à un autre indice, par exemple $(u_i)_{i \geq 1}$.</p>
 </div>
 </div>
+<p>Par exemple, la suite $(b_i)_{i \geq 1}$ définie par :</p>
+<div>
+$$
+b_i \coloneqq \begin{cases}
+1 & \text{si } i \text{ est multiple de }42\\
+0 & \text{sinon}
+\end{cases}
+$$
+</div>
+<p>Une suite finie $(u_1, \dots, u_n)$ est un $n$-uplet, c'est-à-dire un élément de $E^n$ : les <a href="#mots">mots</a> sur $E$ sont les suites finies d'éléments de $E$. Il ne faut donc pas confondre :</p>
+<ul>
+<li>$E^\star$, l'ensemble des suites <strong>finies</strong> d'éléments de $E$,</li>
+<li>$E^\mathbb{N}$, l'ensemble des suites <strong>infinies</strong> d'éléments de $E$.</li>
+</ul>
+<p>Par exemple $\{0, 1\}^\star$ est l'ensemble des suites finies de bits et $\{0, 1\}^\mathbb{N}$ celui des suites infinies de bits.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Suites constantes et périodiques)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Une suite $(u_i)_{i \in \mathbb{N}}$ est :</p>
+<ul>
+<li><strong><em>constante</em></strong> si $u_i = u_0$ pour tout $i$,</li>
+<li><strong><em>ultimement constante</em></strong> s'il existe un indice $n_0$ à partir duquel elle est constante : $u_i = u_{n_0}$ pour tout $i \geq n_0$,</li>
+<li><strong><em>périodique</em></strong> de <strong><em>période</em></strong> $T \geq 1$ si $u_{i + T} = u_i$ pour tout $i \geq 0$ : le même motif de $T$ termes se répète indéfiniment,</li>
+<li><strong><em>ultimement périodique</em></strong> s'il existe deux entiers $n_0 \geq 0$ et $T \geq 1$ tels que $u_{i + T} = u_i$ pour tout $i \geq n_0$ : à partir de l'indice $n_0$, le même motif de $T$ termes se répète indéfiniment.</li>
+</ul>
+</div>
+</div>
+<p>Par exemple :</p>
+<ul>
+<li>la suite $0, 1, 0, 1, \dots$ est périodique de période $T = 2$,</li>
+<li>la suite $1, 1, 0, 0, 0, \dots$ est ultimement constante.</li>
+</ul>
 
 
 </article>
