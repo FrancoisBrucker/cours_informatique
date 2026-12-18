@@ -1,9 +1,6 @@
 ---
 layout: layout/post.njk
 title: "Fonctions et cardinalité"
-authors:
-  - François Brucker
-resume: "Fonctions, image, composition, injection, surjection, bijection, et comparaison de la taille des ensembles finis et infinis : dénombrabilité, théorèmes de Cantor-Bernstein et de Cantor."
 
 eleventyComputed:
   eleventyNavigation:
@@ -12,13 +9,8 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-{% lien %}
 
-- [Application (mathématiques)](https://fr.wikipedia.org/wiki/Application_(math%C3%A9matiques))
-- [Injection, surjection et bijection](https://fr.wikipedia.org/wiki/Bijection)
-
-{% endlien %}
-
+La plupart de ces notions devraient être connues
 On utilise les ensembles et notations de la [partie précédente](../ensembles/). On définit les fonctions entre ensembles, puis on s'en sert pour comparer la taille de deux ensembles, finis ou infinis.
 
 ## <span id="fonction"></span>Fonctions
@@ -184,6 +176,8 @@ Enfin, si $g$ et $g'$ conviennent toutes les deux, alors $g = g \circ \text{id}\
 
 Toute injection $f: E \rightarrow F$ devient une bijection de $E$ sur son image $f(E)$ lorsque l'on restreint son ensemble d'arrivée à $f(E)$. On peut donc toujours « décoder » un élément de $f(E)$ en utilisant la réciproque de cette bijection.
 
+<span id="entiers-bijections"></span>Par exemple, les [entiers de von Neumann](../ensembles/#entiers-von-neumann) $v\_n$ sont deux à deux distincts : la fonction $n \mapsto v\_n$ est donc une bijection de $\mathbb{N}$ sur l'ensemble $\mathcal{V} \coloneqq \\{v\_n \mid n \in \mathbb{N}\\}$. C'est une représentation des entiers par des ensembles.
+
 ### <span id="mot-caractéristique"></span>Mot caractéristique d'une partie
 
 Les bijections permettent de coder les éléments d'un ensemble par ceux d'un autre, sans perte d'information. Un exemple important est le codage des [parties](../ensembles/#parties) d'un ensemble fini par des mots binaires. On numérote les éléments de $E = \\{e\_1, \dots, e\_n\\}$ et on associe à toute partie $A \subseteq E$ son **_mot caractéristique_** $b\_1 \dots b\_n \in \\{0, 1\\}^n$, où $b\_i \coloneqq 1$ si $e\_i \in A$ et $b\_i \coloneqq 0$ sinon. Pour $E = \\{a, b, c\\}$ :
@@ -269,125 +263,6 @@ est une bijection. On peut donc encoder deux entiers en un seul entier et les re
 Tout entier $n \geq 1$ s'écrit de façon unique sous la forme $n = 2^a \cdot m$ avec $m$ impair : $a$ est le nombre de fois que l'on peut diviser $n$ par $2$ et $m = 2b + 1$ le quotient obtenu. Ceci montre que $(a, b) \mapsto 2^a \cdot (2b + 1)$ est une bijection de $\mathbb{N} \times \mathbb{N}$ dans $\mathbb{N} \backslash \\{0\\}$, et donc que $c$ est une bijection de $\mathbb{N} \times \mathbb{N}$ dans $\mathbb{N}$ (composée avec la bijection $n \mapsto n - 1$ de $\mathbb{N} \backslash \\{0\\}$ dans $\mathbb{N}$).
 {% enddetails %}
 
-## <span id="entiers-ensemble-vide"></span>Construire les entiers à partir de l'ensemble vide
-
-{% lien %}
-[Construction des entiers naturels](https://fr.wikipedia.org/wiki/Construction_des_entiers_naturels)
-{% endlien %}
-
-On a supposé les entiers connus, mais on peut les construire à partir du seul ensemble vide, comme on l'a esquissé avec les [puissances itérées](../ensembles/#puissances-itérées) de $\varnothing$. Il suffit de choisir un ensemble pour représenter $0$ et une façon de construire, à partir de l'ensemble représentant un entier, celui qui représente l'entier suivant. Les bijections permettent alors de vérifier que l'on a bien obtenu une copie de $\mathbb{N}$. On présente deux constructions classiques.
-
-### <span id="entiers-von-neumann"></span>Construction de von Neumann
-
-{% definition "Entiers de von Neumann" %}
-Les **_entiers de von Neumann_** sont les ensembles $v\_n$ définis par récurrence :
-
-<div>
-$$
-v_0 \coloneqq \varnothing \qquad \text{et} \qquad v_{n+1} \coloneqq v_n \cup \{v_n\} \text{ pour tout } n \in \mathbb{N}
-$$
-</div>
-
-{% enddefinition %}
-
-On obtient :
-
-<div>
-$$
-\begin{array}{rcl}
-v_0 & = & \varnothing\\
-v_1 & = & \{\varnothing\}\\
-v_2 & = & \{\varnothing, \{\varnothing\}\}\\
-v_3 & = & \{\varnothing, \{\varnothing\}, \{\varnothing, \{\varnothing\}\}\}
-\end{array}
-$$
-</div>
-
-Chaque entier est l'ensemble des entiers qui le précèdent : $v\_3 = \\{v\_0, v\_1, v\_2\\}$.
-
-{% note "**Proposition**" %}
-Pour tout $n \in \mathbb{N}$, $v\_n = \\{v\_0, \dots, v\_{n-1}\\}$ et $v\_n$ a exactement $n$ éléments. En particulier, la fonction $n \mapsto v\_n$ est une bijection de $\mathbb{N}$ dans l'ensemble $\mathcal{V} \coloneqq \\{v\_n \mid n \in \mathbb{N}\\}$.
-{% endnote %}
-{% details "preuve", "open" %}
-On procède par récurrence sur $n$. Pour $n = 0$, $v\_0 = \varnothing$ n'a aucun élément.
-
-Supposons que $v\_n = \\{v\_0, \dots, v\_{n-1}\\}$ ait $n$ éléments et que, pour tout $k < n$, $v\_k$ ait $k$ éléments. Alors $v\_{n+1} = v\_n \cup \\{v\_n\\} = \\{v\_0, \dots, v\_{n-1}, v\_n\\}$. De plus, $v\_n \notin v\_n$ : les éléments de $v\_n$ sont les $v\_k$ avec $k < n$, qui ont $k \neq n$ éléments et sont donc différents de $v\_n$. L'ensemble $v\_{n+1}$ a donc $n + 1$ éléments.
-
-Enfin, deux entiers $n \neq m$ donnent des ensembles $v\_n$ et $v\_m$ qui n'ont pas le même nombre d'éléments, donc différents : $n \mapsto v\_n$ est injective. Elle est surjective sur $\mathcal{V}$ par définition de $\mathcal{V}$.
-{% enddetails %}
-
-Les entiers de von Neumann ont une propriété particulière : leurs éléments sont aussi des parties.
-
-{% definition "Ensemble transitif" %}
-Un ensemble $X$ est **_transitif_** si tout élément de $X$ est aussi une partie de $X$ : pour tout $x \in X$, on a $x \subseteq X$.
-{% enddefinition %}
-
-Par exemple $\\{\varnothing, \\{\varnothing\\}\\}$ est transitif : $\varnothing \subseteq X$ et $\\{\varnothing\\} \subseteq X$. En revanche $\\{\\{\varnothing\\}\\}$ ne l'est pas : son élément $\\{\varnothing\\}$ contient $\varnothing$, qui n'est pas un élément de $\\{\\{\varnothing\\}\\}$.
-
-<span id="von-neumann-transitif"></span>
-
-{% note "**Proposition**" %}
-Pour tout $n \in \mathbb{N}$, l'ensemble $v\_n$ est transitif. En particulier, si $v\_m \in v\_n$ alors $v\_m \subseteq v\_n$.
-{% endnote %}
-{% details "preuve", "open" %}
-Par récurrence sur $n$. L'ensemble $v\_0 = \varnothing$ est transitif puisqu'il n'a pas d'élément.
-
-Supposons $v\_n$ transitif et soit $x \in v\_{n+1} = v\_n \cup \\{v\_n\\}$ :
-
-- si $x \in v\_n$, alors $x \subseteq v\_n$ car $v\_n$ est transitif, et donc $x \subseteq v\_{n+1}$ puisque $v\_n \subseteq v\_{n+1}$,
-- sinon $x = v\_n$, et $v\_n \subseteq v\_{n+1}$ par définition de $v\_{n+1}$.
-
-Dans les deux cas $x \subseteq v\_{n+1}$ : $v\_{n+1}$ est transitif.
-{% enddetails %}
-
-Un ensemble $X$ est transitif si et seulement si $X \subseteq \mathcal{P}(X)$, puisque $x \subseteq X$ signifie $x \in \mathcal{P}(X)$. C'est ce que l'on a montré pour les [puissances itérées](../ensembles/#puissances-itérées) de l'ensemble vide : $\mathcal{P}^i(\varnothing) \subseteq \mathcal{P}^{i+1}(\varnothing)$ dit exactement que $\mathcal{P}^i(\varnothing)$ est transitif.
-
-Cette construction a de bonnes propriétés : l'ordre des entiers se lit sur les ensembles ($m < n$ si et seulement si $v\_m \in v\_n$, si et seulement si $v\_m \subsetneq v\_n$) et l'ensemble $v\_n$ a $n$ éléments. Un ensemble fini a donc $n$ éléments s'il est en bijection avec $v\_n$ : c'est ainsi que l'on peut définir le nombre d'éléments d'un ensemble fini sans supposer les entiers connus.
-
-{% info %}
-Les trois premiers entiers de von Neumann sont les trois premières [puissances itérées](../ensembles/#puissances-itérées) de l'ensemble vide : $v\_0 = \varnothing$, $v\_1 = \mathcal{P}(\varnothing)$ et $v\_2 = \mathcal{P}^2(\varnothing)$. Mais $\mathcal{P}^3(\varnothing)$ a $4$ éléments alors que $v\_3$ en a $3$ : la suite des puissances itérées grandit trop vite pour représenter les entiers.
-{% endinfo %}
-
-### <span id="entiers-zermelo"></span>Construction de Zermelo
-
-Une construction encore plus simple consiste à emballer l'entier précédent dans un ensemble :
-
-{% definition "Entiers de Zermelo" %}
-Les **_entiers de Zermelo_** sont les ensembles $z\_n$ définis par récurrence :
-
-<div>
-$$
-z_0 \coloneqq \varnothing \qquad \text{et} \qquad z_{n+1} \coloneqq \{z_n\} \text{ pour tout } n \in \mathbb{N}
-$$
-</div>
-
-{% enddefinition %}
-
-On obtient $z\_0 = \varnothing$, $z\_1 = \\{\varnothing\\}$, $z\_2 = \\{\\{\varnothing\\}\\}$, $z\_3 = \\{\\{\\{\varnothing\\}\\}\\}$, _etc_.
-
-{% note "**Proposition**" %}
-La fonction $n \mapsto z\_n$ est une bijection de $\mathbb{N}$ dans l'ensemble $\mathcal{Z} \coloneqq \\{z\_n \mid n \in \mathbb{N}\\}$.
-{% endnote %}
-{% details "preuve", "open" %}
-Elle est surjective sur $\mathcal{Z}$ par définition de $\mathcal{Z}$. Montrons par récurrence sur $n$ que $z\_n \neq z\_m$ pour tout $m \neq n$ :
-
-- pour $n = 0$ : si $m \neq 0$, $z\_m = \\{z\_{m-1}\\}$ a un élément alors que $z\_0 = \varnothing$ n'en a pas,
-- si la propriété est vraie pour $n$, soit $m \neq n + 1$. Si $m = 0$, on conclut comme ci-dessus. Sinon $z\_{n+1} = z\_m$ s'écrit $\\{z\_n\\} = \\{z\_{m-1}\\}$, donc $z\_n = z\_{m-1}$ et $m - 1 = n$ par hypothèse de récurrence, ce qui est exclu.
-
-La fonction est donc injective.
-{% enddetails %}
-
-Ici, tous les entiers non nuls ont un seul élément : on ne peut pas lire le nombre d'éléments sur l'ensemble, mais seulement le nombre d'accolades.
-
-### Tout reconstruire à partir de l'ensemble vide
-
-Les ensembles $\mathcal{V}$ et $\mathcal{Z}$ sont différents, mais tous deux en bijection avec $\mathbb{N}$ : chacun est une représentation des entiers, et le choix de l'une ou de l'autre importe peu. Ce qui compte, c'est que l'on dispose d'un premier élément, d'un successeur et que tous les éléments soient obtenus à partir du premier en appliquant le successeur, sans jamais boucler : ce sont les [axiomes de Peano](/cours/misc/récurrence/#axiomes-peano).
-
-On peut donc ne partir que de l'ensemble vide et tout reconstruire : les entiers comme ci-dessus, puis les entiers relatifs et les rationnels comme des couples d'entiers ([produit cartésien](../ensembles/#produit-cartésien)), puis les réels comme des suites ou des parties de rationnels. C'est le programme suivi par le groupe [Nicolas Bourbaki](https://fr.wikipedia.org/wiki/Nicolas_Bourbaki), qui a entrepris à partir de 1935 de refonder l'ensemble des mathématiques sur la seule théorie des ensembles. Bourbaki définit les entiers comme les nombres d'éléments (les cardinaux) des ensembles finis, en utilisant les bijections.
-
-
-> TBD il suffit de supposer le rien pour avoir (le) tout.
-
 ## <span id="cardinalité"></span>Cardinalité
 
 Les injections, surjections et bijections permettent de comparer la taille de deux ensembles, qu'ils soient finis ou infinis. C'est ce qui permettra de montrer qu'il existe des fonctions qu'aucun algorithme ne peut calculer : [il y a moins d'algorithmes que de fonctions](/cours/algorithmie/1-algorithme/bases-théoriques/calculabilité/#non-calculable).
@@ -400,7 +275,7 @@ Pour un ensemble fini $E$, on note $|E|$ le nombre d'éléments de $E$, appelé 
 - s'il existe une surjection de $E$ dans $F$, alors $|E| \geq |F|$,
 - il existe une bijection de $E$ dans $F$ si et seulement si $|E| = |F|$.
 
-Compter les éléments d'un ensemble fini $E$, c'est d'ailleurs exactement construire une bijection entre $\\{1, \dots, n\\}$ et $E$ (on numérote les éléments) : on a alors $|E| = n$.
+Compter les éléments d'un ensemble fini $E$, c'est d'ailleurs exactement construire une bijection entre $\\{1, \dots, n\\}$ et $E$ (on numérote les éléments) : on a alors $|E| = n$. Avec les [entiers de von Neumann](../ensembles/#entiers-von-neumann), on peut même en faire une définition qui ne suppose pas les entiers connus : un ensemble $E$ a $n$ éléments s'il est en bijection avec $v\_n = \\{v\_0, \dots, v\_{n-1}\\}$.
 
 {% exercice %}
 Montrez que si $E$ et $F$ sont finis et de même cardinal, une fonction $f: E \rightarrow F$ est injective si et seulement si elle est surjective. Montrez que c'est faux si $E = F = \mathbb{N}$.
@@ -698,6 +573,12 @@ On note $2^{\aleph\_0} \coloneqq |\mathcal{P}(\mathbb{N})| = |\mathbb{R}|$ le ca
 - $\\{0, 1\\}^\mathbb{N}$, $\mathcal{P}(\mathbb{N})$, $\mathbb{R}$ et l'ensemble $\mathbb{N}^\mathbb{N}$ des fonctions de $\mathbb{N}$ dans $\mathbb{N}$ ne sont pas dénombrables : on le démontre par l'argument diagonal de Cantor.
 
 {% endretenir %}
+
+{% info %}
+Le groupe [Bourbaki](https://fr.wikipedia.org/wiki/Nicolas_Bourbaki) définit les entiers à partir des cardinaux : l'entier $n$ est ce qu'ont en commun tous les ensembles à $n$ éléments, c'est-à-dire tous les ensembles en bijection entre eux. C'est l'idée de Frege, mais la collection de tous ces ensembles n'est pas un ensemble. Bourbaki contourne le problème avec un opérateur de choix : $\text{Card}(E)$ est **un** ensemble en bijection avec $E$, choisi une fois pour toutes, puis $0 \coloneqq \text{Card}(\varnothing)$ et $1 \coloneqq \text{Card}(\\{\varnothing\\})$. On ne sait pas qui sont ces ensembles, seulement qu'ils ont la bonne taille.
+
+Cette définition est correcte mais très lourde. Adrian Mathias a calculé que le terme définissant $1$ dans le formalisme de la première édition de la *Théorie des ensembles* (1954) comporte $4\\,523\\,659\\,424\\,929$ symboles, sans compter plus de mille milliards de liens entre ces symboles ([A Term of Length 4,523,659,424,929](https://doi.org/10.1023/A:1020827725055), _Synthese_, 2002). Dans l'édition de 1970, où les couples sont eux-mêmes définis comme des ensembles, ce nombre dépasse $10^{50}$.
+{% endinfo %}
 
 
 

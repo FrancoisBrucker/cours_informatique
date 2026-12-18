@@ -1,9 +1,6 @@
 ---
 layout: layout/post.njk
 title: "Fonctions et ensembles"
-authors:
-  - François Brucker
-resume: "Rappels sur les ensembles et les fonctions utilisés en algorithmie : produit cartésien, mots, parties, suites, fonctions, cardinalité, construction des nombres à partir de {0, 1}, fonctions et algorithmes."
 
 eleventyComputed:
   eleventyNavigation:
@@ -16,7 +13,7 @@ On rappelle ici les définitions et propriétés des ensembles et des fonctions 
 
 ## Ensembles
 
-Notions intuitive d'u ensemble et de ce qu'on peut faire avec.
+Qu'est ce qu'un ensemble et de ce qu'on peut faire avec.
 
 {% aller %}
 [Ensembles](./ensembles/)
@@ -24,7 +21,8 @@ Notions intuitive d'u ensemble et de ce qu'on peut faire avec.
 
 ## Fonctions et cardinalité
 
-On définit les fonctions entre ensembles (image, composition, injection, surjection, bijection), puis on s'en sert pour comparer la taille de deux ensembles, finis ou infinis : ensembles dénombrables, théorème de Cantor-Bernstein et arguments diagonaux de Cantor.
+On définit les fonctions entre ensembles (image, composition, injection, surjection, bijection), puis on s'en sert pour comparer la taille de deux ensembles, finis ou infinis.
+
 
 {% aller %}
 [Fonctions et cardinalité](./fonctions-cardinalité/)

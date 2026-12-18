@@ -3,7 +3,7 @@ layout: layout/post.njk
 title: "Ensembles"
 authors:
   - François Brucker
-resume: "Ensembles, inclusion, ensembles usuels et ensembles construits à partir d'eux : produit cartésien, mots, ensemble des parties et suites."
+resume: "Ensembles, inclusion, ensembles usuels et ensembles construits à partir d'eux : produit cartésien, mots, ensemble des parties et suites. Construction des entiers à partir de l'ensemble vide et des réels par les coupures de Dedekind."
 
 eleventyComputed:
   eleventyNavigation:
@@ -12,9 +12,12 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-Un ensemble est une collection d'objets, appelés ses **_éléments_**. Cantor le définissait comme :
+Un ensemble est une collection d'objets, appelés ses **_éléments_**. Cantor (1895) le définissait ainsi :
 
-> « _un groupement en un tout d'objets bien distincts de notre intuition ou de notre pensée_ » (Cantor, 1895)
+{% definition "Ensemble" %}
+Un **_ensemble_** est un groupement en un tout d'objets bien distincts de notre intuition ou de notre pensée.
+{% enddefinition %}
+
 
 {% lien %}
 [Ensemble](https://fr.wikipedia.org/wiki/Ensemble)
@@ -23,11 +26,11 @@ Un ensemble est une collection d'objets, appelés ses **_éléments_**. Cantor l
 On suppose connus, au moins intuitivement, les ensembles de nombres usuels :
 
 - $\mathbb{N} \coloneqq \\{0, 1, 2, \dots \\}$ l'ensemble des entiers positifs (qui contient $0$),
-- $\mathbb{Z}$ l'ensemble des entiers relatifs,
-- $\mathbb{Q}$ l'ensemble des fractions (rationnels),
+- $\mathbb{Z} \coloneqq \\{n \mid n \in \mathbb{N}\\} \cup \\{-n \mid n \in \mathbb{N}\\}$ l'ensemble des entiers relatifs,
+- $\mathbb{Q} \coloneqq \\{\frac{p}{q} \mid p \in \mathbb{Z},\\; q \in \mathbb{N},\\; q \neq 0\\}$ l'ensemble des fractions (rationnels),
 - $\mathbb{R}$ l'ensemble des réels, et $[a, b]$ l'intervalle des réels $x$ tels que $a \leq x \leq b$ ($[a, b[$ si l'on exclut $b$, _etc_).
 
-On ne définira pas plus précisément ici ce qu'est un ensemble, on partira uniquement de cette notion d'appartenance pour définir tout le reste.
+On ne définira pas plus précisément ici ce qu'est un ensemble : on partira uniquement de la notion d'appartenance pour définir tout le reste.
 
 {% definition "Appartenance" %}
 On note $x \in E$ le fait que $x$ est un **_élément_** de l'ensemble $E$ (on dit que $x$ **_appartient_** à $E$), et $x \notin E$ sinon.
@@ -47,7 +50,7 @@ Un ensemble peut être décrit :
 
 {% enddefinition %}
 
-Une description en extension est possible pour un ensemble fini et, avec des points de suspension, pour certains ensembles infinis comme $\\{0, 1, 2, \dots\\}$ (c'est ainsi que l'on à défini $\mathbb{N}$ plus haut). Dans une description en compréhension, la virgule se lit « et ». Par exemple, $\\{ n \mid n \in \mathbb{N},\\; n \text{ est pair} \\}$ est l'ensemble des entiers pairs. 
+Une description en extension est possible pour un ensemble fini et, avec des points de suspension, pour certains ensembles infinis comme $\\{0, 1, 2, \dots\\}$ (c'est ainsi que l'on a défini $\mathbb{N}$ plus haut). Dans une description en compréhension, la virgule se lit « et ». Par exemple, $\\{ n \mid n \in \mathbb{N},\\; n \text{ est pair} \\}$ est l'ensemble des entiers pairs.
 
 {% info "**Paradoxe de Russell**" %}
 La définition intuitive des ensembles mène à des contradictions si l'on autorise n'importe quelle propriété en compréhension, sans partir d'un ensemble déjà connu. Considérons « l'ensemble » des ensembles qui ne sont pas éléments d'eux-mêmes :
@@ -58,7 +61,7 @@ E \coloneqq \{x \mid x \notin x\}
 $$
 </div>
 
-Si $E \in E$, alors $E \notin E$ par définition de $E$, et si $E \notin E$, alors $E \in E$. Les deux cas sont impossibles : $E$ ne peut pas être un ensemble. C'est le [paradoxe de Russell](https://fr.wikipedia.org/wiki/Paradoxe_de_Russell) (1901). Notre définition, qui part d'un ensemble déjà connus (comme les ensembles d'entiers finis ou infinis), evite ce genre de soucis.
+Si $E \in E$, alors $E \notin E$ par définition de $E$, et si $E \notin E$, alors $E \in E$. Les deux cas sont impossibles : $E$ ne peut pas être un ensemble. C'est le [paradoxe de Russell](https://fr.wikipedia.org/wiki/Paradoxe_de_Russell) (1901). Notre définition, qui part d'un ensemble déjà connu (comme les ensembles d'entiers finis ou infinis), évite ce genre de soucis.
 
 {% endinfo %}
 
@@ -70,7 +73,7 @@ Un ensemble est entièrement déterminé par ses éléments :
 Deux ensembles sont **_égaux_** s'ils ont les mêmes éléments. 
 {% enddefinition %}
 
- En conséquence :
+En conséquence :
 
 - l'ordre ne compte pas : $\\{1, 2\\} = \\{2, 1\\}$,
 - les répétitions ne comptent pas : $\\{1, 1, 2\\} = \\{1, 2\\}$, un objet ne peut pas appartenir « deux fois » à un ensemble,
@@ -85,7 +88,7 @@ A \subseteq B \quad \text{si} \quad \forall x \in A, \; x \in B
 $$
 </div>
 
-On dit aussi que $A$ est une **_partie_** ou un **_sous-ensemble_** de $B$. Si $A \subseteq B$ et $A \neq B$ on dira que l'inclusion est **_stricte_** et on la note $A \subsetneq B$
+On dit aussi que $A$ est une **_partie_** ou un **_sous-ensemble_** de $B$. Si $A \subseteq B$ et $A \neq B$ on dira que l'inclusion est **_stricte_** et on la note $A \subsetneq B$.
 {% enddefinition %}
 
 On a toujours $A \subseteq A$ et $\varnothing \subseteq A$ puisque l'ensemble vide n'a aucun élément qui pourrait ne pas être dans $A$. Comme un ensemble est déterminé par ses éléments, on obtient :
@@ -111,7 +114,7 @@ Il ne faut pas confondre appartenance et inclusion : $1 \in \\{1, 2\\}$ mais $\\
 
 ## Composition d'ensembles
 
-Les relations entre deux ensembles peuvent être caractérisées par compréhension :
+La compréhension permet de construire de nouveaux ensembles à partir de deux ensembles donnés :
 
 {% definition "Union, intersection et différence" %}
 Soient $A$ et $B$ deux parties d'un ensemble $E$. On définit :
@@ -208,11 +211,12 @@ $$
 \mathcal{P}(\{a, b, c\}) = \{\varnothing, \{a\}, \{b\}, \{c\}, \{a, b\}, \{a, c\}, \{b, c\}, \{a, b, c\}\}
 $$
 </div>
+
 {% exercice %}
 Montrez que si $A \subseteq B$, alors $\mathcal{P}(A) \subseteq \mathcal{P}(B)$.
 {% endexercice %}
 {% details "corrigé" %}
-Soit $X \in \mathcal{P}(A)$, c'est-à-dire $X \subseteq A$. Comme $A \subseteq B$, on a $X \subseteq B$ et donc $X \in \mathcal{P}(B)$.
+Soit $C \in \mathcal{P}(A)$, c'est-à-dire $C \subseteq A$. Comme $A \subseteq B$, on a $C \subseteq B$ et donc $C \in \mathcal{P}(B)$.
 {% enddetails %}
 
 
@@ -221,9 +225,6 @@ Soit $X \in \mathcal{P}(A)$, c'est-à-dire $X \subseteq A$. Comme $A \subseteq B
 {% note "**Proposition**" %}
 Si $E$ est un ensemble fini à $n$ éléments, $\mathcal{P}(E)$ a $2^n$ éléments.
 {% endnote %}
-{% info %}
-C'est pourquoi l'ensemble des parties de $E$ est parfois noté $2^E$.
-{% endinfo %}
 {% details "preuve", "open" %}
 On procède par récurrence sur $n$.
 
@@ -235,6 +236,10 @@ On procède par récurrence sur $n$.
   $E$ a donc $2^n + 2^n = 2^{n+1}$ parties.
 
 {% enddetails %}
+
+{% info %}
+C'est pourquoi l'ensemble des parties de $E$ est parfois noté $2^E$.
+{% endinfo %}
 
 
 <span id="puissances-itérées"></span>
@@ -287,7 +292,7 @@ Un mot est une suite **finie** de lettres d'un ensemble. Une suite est son penda
 - Deux suites sont égales si elles ont les mêmes termes à chaque indice : $(u\_i)\_{i \in \mathbb{N}} = (v\_i)\_{i \in \mathbb{N}}$ si $u\_i = v\_i$ pour tout $i$.
 {% enddefinition %}
 {% info %}
-Une suite peut aussi commencer à un autre indice, par exemple $(u\_i)\_{i \geq 1}$. 
+Une suite peut aussi commencer à un autre indice, par exemple $(u\_i)\_{i \geq 1}$.
 {% endinfo %}
 
 Par exemple, la suite $(b\_i)\_{i \geq 1}$ définie par :
@@ -300,6 +305,8 @@ b_i \coloneqq \begin{cases}
 \end{cases}
 $$
 </div>
+
+vaut $1$ aux indices multiples de $42$ et $0$ ailleurs.
 
 Une suite finie $(u\_1, \dots, u\_n)$ est un $n$-uplet, c'est-à-dire un élément de $E^n$ : les [mots](#mots) sur $E$ sont les suites finies d'éléments de $E$. Il ne faut donc pas confondre :
 
@@ -320,5 +327,198 @@ Une suite $(u\_i)\_{i \in \mathbb{N}}$ est :
 
 Par exemple :
 
-- la suite $0, 1, 0, 1, \dots$ est périodique de période $T = 2$, 
+- la suite $0, 1, 0, 1, \dots$ est périodique de période $T = 2$,
+- la suite $(b\_i)\_{i \geq 1}$ ci-dessus est périodique de période $T = 42$,
 - la suite $1, 1, 0, 0, 0, \dots$ est ultimement constante.
+
+## <span id="ensembles-connus"></span>Retrouver les ensembles connus
+
+On a supposé connus $\mathbb{N}$ et $\mathbb{R}$, et décrit $\mathbb{Z}$ et $\mathbb{Q}$ à partir de $\mathbb{N}$. On montre ici que l'on peut aussi construire $\mathbb{N}$ à partir du seul ensemble vide, puis $\mathbb{R}$ à partir de $\mathbb{Q}$ : tous les ensembles de nombres usuels s'obtiennent alors avec les seuls outils de cette partie.
+
+{% retenir %}
+On verra que l'on peut reconstruire tous les ensembles de nombres connus, donc toutes les mathématiques, uniquement à partir de l'ensemble vide et des quelques définitions du début.
+
+C'est le programme suivi par le groupe [Nicolas Bourbaki](https://fr.wikipedia.org/wiki/Nicolas_Bourbaki), qui a entrepris à partir de 1935 de refonder l'ensemble des mathématiques sur la seule théorie des ensembles (nous verrons sa construction des entiers un peu plus tard).
+
+{% endretenir %}
+
+### <span id="entiers-ensemble-vide"></span>Entiers naturels à partir de l'ensemble vide
+
+{% lien %}
+[Construction des entiers naturels](https://fr.wikipedia.org/wiki/Construction_des_entiers_naturels)
+{% endlien %}
+
+On a supposé les entiers connus, mais on peut les représenter par des ensembles construits à partir du seul ensemble vide, comme on l'a esquissé avec les [puissances itérées](#puissances-itérées) de $\varnothing$. Il suffit de choisir un ensemble pour représenter $0$ et une façon de construire, à partir de l'ensemble représentant un entier, celui qui représente l'entier suivant : on obtient une suite d'ensembles définie par récurrence.
+
+#### <span id="entiers-von-neumann"></span>Construction de von Neumann
+
+{% definition "Entiers de von Neumann" %}
+Les **_entiers de von Neumann_** sont les ensembles $v\_n$ définis par récurrence :
+
+<div>
+$$
+v_n \coloneqq \begin{cases}
+\varnothing & \text{si } n = 0\\
+v_{n-1} \cup \{v_{n-1}\} & \text{sinon}
+\end{cases}
+$$
+</div>
+
+{% enddefinition %}
+
+On obtient :
+
+<div>
+$$
+\begin{array}{rcl}
+v_0 & = & \varnothing\\
+v_1 & = & \{\varnothing\}\\
+v_2 & = & \{\varnothing, \{\varnothing\}\}\\
+v_3 & = & \{\varnothing, \{\varnothing\}, \{\varnothing, \{\varnothing\}\}\}
+\end{array}
+$$
+</div>
+
+Chaque entier est l'ensemble des entiers qui le précèdent : $v\_3 = \\{v\_0, v\_1, v\_2\\}$. C'est l'analogue ensembliste de l'intervalle d'indices $[0 .. n[$ d'un tableau de longueur $n$.
+
+{% note "**Proposition**" %}
+Pour tout $n \in \mathbb{N}$, $v\_n = \\{v\_0, \dots, v\_{n-1}\\}$ et $v\_n$ a exactement $n$ éléments. En particulier, les ensembles $v\_n$ sont deux à deux distincts.
+{% endnote %}
+{% details "preuve", "open" %}
+On procède par récurrence sur $n$. Pour $n = 0$, $v\_0 = \varnothing$ n'a aucun élément.
+
+Supposons que $v\_n = \\{v\_0, \dots, v\_{n-1}\\}$ ait $n$ éléments et que, pour tout $k < n$, $v\_k$ ait $k$ éléments. Alors $v\_{n+1} = v\_n \cup \\{v\_n\\} = \\{v\_0, \dots, v\_{n-1}, v\_n\\}$. De plus, $v\_n \notin v\_n$ : les éléments de $v\_n$ sont les $v\_k$ avec $k < n$, qui ont $k \neq n$ éléments et sont donc différents de $v\_n$. L'ensemble $v\_{n+1}$ a donc $n + 1$ éléments.
+
+Enfin, si $n \neq m$, les ensembles $v\_n$ et $v\_m$ n'ont pas le même nombre d'éléments : ils sont différents.
+{% enddetails %}
+
+Les entiers de von Neumann ont une propriété particulière : leurs éléments sont aussi des parties. Cette propriété, la transitivité, est importante : c'est elle qui permet de définir l'ordre sur $\mathbb{N}$ à partir des seuls ensembles, et cet ordre est à la base de tout ce que l'on fait avec les entiers (comparer, compter, raisonner par récurrence, _etc_).
+
+{% definition "Ensemble transitif" %}
+Un ensemble $E$ est **_transitif_** si tout élément de $E$ est aussi une partie de $E$ : pour tout $x \in E$, on a $x \subseteq E$.
+{% enddefinition %}
+
+Par exemple $\\{\varnothing, \\{\varnothing\\}\\}$ est transitif : $\varnothing \subseteq E$ et $\\{\varnothing\\} \subseteq E$. En revanche $\\{\\{\varnothing\\}\\}$ ne l'est pas : son élément $\\{\varnothing\\}$ contient $\varnothing$, qui n'est pas un élément de $\\{\\{\varnothing\\}\\}$.
+
+<span id="von-neumann-transitif"></span>
+
+{% note "**Proposition**" %}
+Pour tout $n \in \mathbb{N}$, l'ensemble $v\_n$ est transitif. En particulier, si $v\_m \in v\_n$ alors $v\_m \subseteq v\_n$.
+{% endnote %}
+{% details "preuve", "open" %}
+Par récurrence sur $n$. L'ensemble $v\_0 = \varnothing$ est transitif puisqu'il n'a pas d'élément.
+
+Supposons $v\_n$ transitif et soit $x \in v\_{n+1} = v\_n \cup \\{v\_n\\}$ :
+
+- si $x \in v\_n$, alors $x \subseteq v\_n$ car $v\_n$ est transitif, et donc $x \subseteq v\_{n+1}$ puisque $v\_n \subseteq v\_{n+1}$,
+- sinon $x = v\_n$, et $v\_n \subseteq v\_{n+1}$ par définition de $v\_{n+1}$.
+
+Dans les deux cas $x \subseteq v\_{n+1}$ : $v\_{n+1}$ est transitif.
+{% enddetails %}
+
+La transitivité permet de lire l'ordre des entiers sur les ensembles :
+
+<span id="von-neumann-ordre"></span>
+
+{% note "**Proposition**" %}
+Pour tous $m, n \in \mathbb{N}$, on a : $m < n \iff v\_m \in v\_n \iff v\_m \subsetneq v\_n$.
+{% endnote %}
+{% details "preuve", "open" %}
+On utilise que $v\_n = \\{v\_k \mid k \in \mathbb{N},\\; k < n\\}$ et que les $v\_k$ sont deux à deux distincts.
+
+- $m < n \iff v\_m \in v\_n$ : $v\_m$ est un élément de $v\_n$ si et seulement s'il est égal à l'un des $v\_k$ avec $k < n$. Comme les $v\_k$ sont deux à deux distincts, cela revient à $m = k$ pour un certain $k < n$, c'est-à-dire $m < n$.
+- $m < n \Rightarrow v\_m \subsetneq v\_n$ : si $m < n$, alors $v\_m \in v\_n$ d'après le point précédent, donc $v\_m \subseteq v\_n$ par transitivité de $v\_n$. L'inclusion est stricte car $v\_m \in v\_n$ alors que $v\_m \notin v\_m$ (on n'a pas $m < m$).
+- $v\_m \subsetneq v\_n \Rightarrow m < n$ : si on n'avait pas $m < n$, on aurait soit $m = n$ et alors $v\_m = v\_n$, soit $n < m$ et alors $v\_n \subsetneq v\_m$ d'après le point précédent. Les deux cas contredisent $v\_m \subsetneq v\_n$.
+
+{% enddetails %}
+
+{% retenir %}
+Grâce à la transitivité, l'ordre des entiers se lit sur les ensembles de von Neumann :
+
+<div>
+$$
+m < n \iff v_m \in v_n \iff v_m \subsetneq v_n
+$$
+</div>
+
+et l'ensemble $v\_n$ a exactement $n$ éléments.
+{% endretenir %}
+
+{% exercice %}
+
+Montrez que les [puissances itérées](#puissances-itérées) $\mathcal{P}^i(\varnothing)$ de l'ensemble vide sont toutes transitives.
+
+{% endexercice %}
+{% info %}
+Vous pourrez montrer qu'un ensemble $E$ est transitif si et seulement si $E \subseteq \mathcal{P}(E)$.
+{% endinfo %}
+{% details "corrigé" %}
+
+Pour $x \in E$, dire que $x \subseteq E$ revient à dire que $x \in \mathcal{P}(E)$. Donc « tout élément de $E$ est une partie de $E$ » signifie exactement « tout élément de $E$ est un élément de $\mathcal{P}(E)$ », c'est-à-dire $E \subseteq \mathcal{P}(E)$.
+
+On conclut en remarquant qu'on a montré dans l'exercice sur les puissances itérées que $\mathcal{P}^i(\varnothing) \subseteq \mathcal{P}^{i+1}(\varnothing) = \mathcal{P}(\mathcal{P}^i(\varnothing))$.
+
+{% enddetails %}
+
+
+### <span id="réels-coupures"></span>Réels : coupures de Dedekind
+
+{% lien %}
+
+- [Coupure de Dedekind](https://fr.wikipedia.org/wiki/Coupure_de_Dedekind)
+- [Construction des nombres réels](https://fr.wikipedia.org/wiki/Construction_des_nombres_r%C3%A9els)
+
+{% endlien %}
+
+Les rationnels ont été décrits à partir des entiers au début de cette partie. Pour les réels, l'idée de Dedekind (1872) est qu'un réel $x$ est entièrement déterminé par l'ensemble des rationnels qui lui sont strictement inférieurs : $\\{q \mid q \in \mathbb{Q},\\; q < x\\}$. On ne peut pas utiliser cette écriture comme définition, puisque $x$ n'existe pas encore, mais on peut caractériser les parties de $\mathbb{Q}$ qui ont cette forme :
+
+{% definition "Coupure" %}
+Une **_coupure_** est une partie $A$ de $\mathbb{Q}$ telle que :
+
+- $A \neq \varnothing$ et $A \neq \mathbb{Q}$,
+- $A$ est **_stable vers le bas_** : si $a \in A$ et $q \in \mathbb{Q}$ avec $q < a$, alors $q \in A$,
+- $A$ n'a pas de plus grand élément : pour tout $a \in A$, il existe $a' \in A$ avec $a < a'$.
+
+On définit alors l'ensemble des réels comme l'ensemble des coupures :
+
+<div>
+$$
+\mathbb{R} \coloneqq \{A \mid A \in \mathcal{P}(\mathbb{Q}),\; A \text{ est une coupure}\}
+$$
+</div>
+
+{% enddefinition %}
+
+C'est une description en compréhension au sens strict : on sélectionne des éléments de l'ensemble déjà connu $\mathcal{P}(\mathbb{Q})$ par une propriété.
+
+
+On peut associer une coupure à tout réel $x$ en regardant son écriture décimale. Par exemple, si $x = 3.14159\dots$, ses troncatures $d\_0(x) = 3$, $d\_1(x) = 3.1$, $d\_2(x) = 3.14$, _etc_ sont des rationnels qui croissent vers $x$, avec $d\_n(x) \leq x < d\_n(x) + 10^{-n}$. Un rationnel $q$ est strictement plus petit que $x$ si et seulement s'il est strictement plus petit que l'une de ses troncatures. La coupure associée à $x$ est alors :
+
+<div>
+$$
+\hat{x} \coloneqq \{q \mid q \in \mathbb{Q},\; \text{il existe } n \in \mathbb{N} \text{ tel que } q < d_n(x)\}
+$$
+</div>
+
+Il nous reste à définir l'ordre sur les réels pour conclure cette partie. Il est tout simple, c'est l'inclusion, comme pour les entiers : on pose $A \leq B$ si $A \subseteq B$ (et donc $A < B$ si $A \subsetneq B$). On retrouve ainsi l'ordre usuel des réels, et deux réels sont toujours comparables :
+
+<span id="coupures-ordre"></span>
+
+{% note "**Proposition**" %}
+Si $A$ et $B$ sont deux coupures, alors $A \subseteq B$ ou $B \subseteq A$.
+{% endnote %}
+{% details "preuve", "open" %}
+Supposons que $A \not\subseteq B$ : il existe $a \in A$ avec $a \notin B$. Soit $b \in B$. Si on avait $a \leq b$, alors $a \in B$ (c'est $b$ lui-même si $a = b$, et par stabilité vers le bas sinon), ce qui est exclu. On a donc $b < a$, et $b \in A$ par stabilité vers le bas de $A$. Ceci étant vrai pour tout $b \in B$, on a $B \subseteq A$.
+{% enddetails %}
+
+{% retenir %}
+L'ordre des réels se lit sur les coupures. Pour deux réels $x$ et $y$ :
+
+<div>
+$$
+x \leq y \iff \hat{x} \subseteq \hat{y}
+$$
+</div>
+
+{% endretenir %}
+
