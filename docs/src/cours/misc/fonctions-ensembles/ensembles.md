@@ -12,13 +12,6 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-On suppose connus, au moins intuitivement, les ensembles de nombres usuels :
-
-- $\mathbb{N} \coloneqq \\{0, 1, 2, \dots \\}$ l'ensemble des entiers positifs (qui contient $0$),
-- $\mathbb{Z}$ l'ensemble des entiers relatifs,
-- $\mathbb{Q}$ l'ensemble des fractions (rationnels),
-- $\mathbb{R}$ l'ensemble des réels, et $[a, b]$ l'intervalle des réels $x$ tels que $a \leq x \leq b$ ($[a, b[$ si l'on exclut $b$, _etc_).
-
 Un ensemble est une collection d'objets, appelés ses **_éléments_**. Cantor le définissait comme :
 
 > « _un groupement en un tout d'objets bien distincts de notre intuition ou de notre pensée_ » (Cantor, 1895)
@@ -26,6 +19,13 @@ Un ensemble est une collection d'objets, appelés ses **_éléments_**. Cantor l
 {% lien %}
 [Ensemble](https://fr.wikipedia.org/wiki/Ensemble)
 {% endlien %}
+
+On suppose connus, au moins intuitivement, les ensembles de nombres usuels :
+
+- $\mathbb{N} \coloneqq \\{0, 1, 2, \dots \\}$ l'ensemble des entiers positifs (qui contient $0$),
+- $\mathbb{Z}$ l'ensemble des entiers relatifs,
+- $\mathbb{Q}$ l'ensemble des fractions (rationnels),
+- $\mathbb{R}$ l'ensemble des réels, et $[a, b]$ l'intervalle des réels $x$ tels que $a \leq x \leq b$ ($[a, b[$ si l'on exclut $b$, _etc_).
 
 On ne définira pas plus précisément ici ce qu'est un ensemble, on partira uniquement de cette notion d'appartenance pour définir tout le reste.
 
@@ -39,9 +39,15 @@ Les éléments d'un ensemble peuvent eux-mêmes être des ensembles : $\\{1\\} \
 
 Notre définition nous permet de décrire un ensemble de deux façons :
 
-- En donnant la liste de ses éléments : $\\{a, b, c\\}$. C'est possible pour un ensemble fini et, avec des points de suspension, pour certains ensembles infinis comme $\\{0, 1, 2, \dots\\}$ (comme on l'a fait plus haut pour définir les entiers). C'est une description **_en extension_**.
-- En donnant une propriété caractérisant ses éléments parmi ceux d'un autre ensemble **déjà connu**. Par exemple : $\\{ n \mid n \in \mathbb{N}, n \text{ est pair} \\}$ est l'ensemble des entiers pairs (la virgule se lit « et »). Ou plus généralement, $\\{x \mid x \in E, P(x)\\}$ est l'ensemble des éléments $x$ de $E$ pour lesquels la propriété $P(x)$ est vraie. C'est une description **_en compréhension_**. L'une des conditions doit toujours placer les éléments dans un ensemble déjà connu, ici $x \in E$ (voir le paradoxe de Russell ci-après).
+{% definition "Extension et compréhension" %}
+Un ensemble peut être décrit :
 
+- **_en extension_**, en donnant la liste de ses éléments : $\\{a, b, c\\}$,
+- **_en compréhension_**, en donnant une propriété $P$ caractérisant ses éléments parmi ceux d'un ensemble $E$ **déjà connu** : $\\{x \mid x \in E,\\; P(x)\\}$ est l'ensemble des éléments $x$ de $E$ pour lesquels la propriété $P(x)$ est vraie.
+
+{% enddefinition %}
+
+Une description en extension est possible pour un ensemble fini et, avec des points de suspension, pour certains ensembles infinis comme $\\{0, 1, 2, \dots\\}$ (c'est ainsi que l'on à défini $\mathbb{N}$ plus haut). Dans une description en compréhension, la virgule se lit « et ». Par exemple, $\\{ n \mid n \in \mathbb{N},\\; n \text{ est pair} \\}$ est l'ensemble des entiers pairs. 
 
 {% info "**Paradoxe de Russell**" %}
 La définition intuitive des ensembles mène à des contradictions si l'on autorise n'importe quelle propriété en compréhension, sans partir d'un ensemble déjà connu. Considérons « l'ensemble » des ensembles qui ne sont pas éléments d'eux-mêmes :
@@ -75,14 +81,14 @@ Un ensemble $A$ est **_inclus_** dans un ensemble $B$, noté $A \subseteq B$, si
 
 <div>
 $$
-A \subseteq B \quad \text{si} \quad \forall x, \; x \in A \Rightarrow x \in B
+A \subseteq B \quad \text{si} \quad \forall x \in A, \; x \in B
 $$
 </div>
 
-On dit aussi que $A$ est une **_partie_** ou un **_sous-ensemble_** de $B$. L'inclusion est **_stricte_**, notée $A \subsetneq B$, si $A \subseteq B$ et $A \neq B$.
+On dit aussi que $A$ est une **_partie_** ou un **_sous-ensemble_** de $B$. Si $A \subseteq B$ et $A \neq B$ on dira que l'inclusion est **_stricte_** et on la note $A \subsetneq B$
 {% enddefinition %}
 
-On a toujours $A \subseteq A$ et $\varnothing \subseteq A$ : l'ensemble vide n'a aucun élément qui pourrait ne pas être dans $A$. Comme un ensemble est déterminé par ses éléments, on obtient :
+On a toujours $A \subseteq A$ et $\varnothing \subseteq A$ puisque l'ensemble vide n'a aucun élément qui pourrait ne pas être dans $A$. Comme un ensemble est déterminé par ses éléments, on obtient :
 
 {% note "**Proposition (double inclusion)**" %}
 Deux ensembles $A$ et $B$ sont égaux si et seulement si $A \subseteq B$ et $B \subseteq A$.
@@ -98,13 +104,14 @@ Réciproquement, supposons $A \subseteq B$ et $B \subseteq A$. Soit $x$ un objet
 On a donc $x \in A$ si et seulement si $x \in B$ : les ensembles $A$ et $B$ ont les mêmes éléments. Comme un ensemble est entièrement déterminé par ses éléments, $A = B$.
 {% enddetails %}
 
-C'est la façon usuelle de démontrer que deux ensembles sont égaux : on montre que tout élément du premier est dans le second, puis l'inverse.
-
 {% attention %}
 Il ne faut pas confondre appartenance et inclusion : $1 \in \\{1, 2\\}$ mais $\\{1\\} \subseteq \\{1, 2\\}$. De même, $\varnothing \subseteq E$ est toujours vrai, alors que $\varnothing \in E$ n'est vrai que si l'ensemble vide est un élément de $E$, comme dans $E = \\{\varnothing, 1\\}$.
 {% endattention %}
 
-À partir de deux ensembles, on en construit de nouveaux :
+
+## Composition d'ensembles
+
+Les relations entre deux ensembles peuvent être caractérisées par compréhension :
 
 {% definition "Union, intersection et différence" %}
 Soient $A$ et $B$ deux parties d'un ensemble $E$. On définit :
@@ -115,19 +122,22 @@ Soient $A$ et $B$ deux parties d'un ensemble $E$. On définit :
 
 {% enddefinition %}
 
+Il existe de nombreuses façons de composer des ensembles à partir d'autres. On va en voir 3 canoniques, chacune correspondant à un usage : le produit cartésien, les mots et l'ensemble des parties.
 
-## <span id="produit-cartésien"></span>Produit cartésien
+### <span id="produit-cartésien"></span>Produit cartésien
+
+Le produit cartésien sert à regrouper un **nombre fixé** d'objets en tenant compte de leur ordre : les coordonnées d'un point, les paramètres d'une fonction ou d'un algorithme, _etc_.
 
 {% definition "Produit cartésien" %}
 Le **_produit cartésien_** de deux ensembles $E$ et $F$ est l'ensemble des couples :
 
 <div>
 $$
-E \times F \coloneqq \\{ (x, y) \mid x \in E, y \in F \\}
+E \times F \coloneqq \{ (x, y) \mid x \in E, y \in F \}
 $$
 </div>
 
-Plus généralement, $E_1 \times \dots \times E_n$ est l'ensemble des $n$-uplets $(x_1, \dots, x_n)$ avec $x_i \in E_i$ pour tout $i$. On note $E^n \coloneqq E \times \dots \times E$ ($n$ fois).
+Plus généralement, $E\_1 \times \dots \times E\_n$ est l'ensemble des $n$-uplets $(x\_1, \dots, x\_n)$ avec $x\_i \in E\_i$ pour tout $i$. On note $E^n \coloneqq E \times \dots \times E$ ($n$ fois).
 {% enddefinition %}
 
 L'ordre compte : $(1, 2) \neq (2, 1)$. Deux $n$-uplets sont égaux si et seulement s'ils sont égaux coordonnée par coordonnée.
@@ -136,14 +146,14 @@ L'ordre compte : $(1, 2) \neq (2, 1)$. Deux $n$-uplets sont égaux si et seuleme
 Lorsque les ensembles sont finis, le nombre d'éléments de $E \times F$ est le produit du nombre d'éléments de $E$ et de celui de $F$, d'où le nom de _produit_.
 {% endinfo %}
 
-## <span id="mots"></span>Mots
+### <span id="mots"></span>Mots d'un ensemble
 
-Les données manipulées par un programme sont des suites finies de symboles :
+Les mots servent à représenter des suites finies d'objets **de longueur quelconque**, pris dans un même ensemble : un texte, un nombre écrit en base 2, les données d'un programme, _etc_. Ce sont des suites finies de symboles :
 
 {% definition "Mots" %}
 
 - un **_alphabet_** $\mathcal{A}$ est un ensemble fini non vide dont les éléments sont appelés **_lettres_**,
-- un **_mot_** de longueur $n \in \mathbb{N}$ sur l'alphabet $\mathcal{A}$ est un élément $(a_1, \dots, a_n)$ de $\mathcal{A}^n$, que l'on note simplement $a_1 a_2 \dots a_n$. Le mot de longueur $0$ est le **_mot vide_**, noté $\varepsilon$,
+- un **_mot_** de longueur $n \in \mathbb{N}$ sur l'alphabet $\mathcal{A}$ est un élément $(a\_1, \dots, a\_n)$ de $\mathcal{A}^n$, que l'on note simplement $a\_1 a\_2 \dots a\_n$. Le mot de longueur $0$ est le **_mot vide_**, noté $\varepsilon$,
 - on note $\mathcal{A}^\star$ l'ensemble de tous les mots de $\mathcal{A}$ :
 
 <div>
@@ -154,68 +164,50 @@ $$
 
 {% enddefinition %}
 
-Par exemple $\\{0, 1\\}^\star$ est l'ensemble des suites finies de $0$ et de $1$ : $\varepsilon$, $0$, $1$, $00$, $01$, $10$, $11$, $000$, _etc_. On note $|u|$ la longueur du mot $u$ et $uv$ la **_concaténation_** de deux mots $u$ et $v$ : les lettres de $u$ suivies de celles de $v$, de sorte que $|uv| = |u| + |v|$.
+Par exemple $\\{0, 1\\}^\star$ est l'ensemble des suites finies de $0$ et de $1$ : $\varepsilon$, $0$, $1$, $00$, $01$, $10$, $11$, $000$, _etc_.
+
+{% definition "Longueur et concaténation" %}
+Soient $u = u\_1 \dots u\_n$ et $v = v\_1 \dots v\_m$ deux mots de $\mathcal{A}^\star$ :
+
+- la **_longueur_** de $u$, notée $|u|$, est son nombre de lettres : $|u| \coloneqq n$,
+- la **_concaténation_** de $u$ et $v$ est le mot $uv \coloneqq u\_1 \dots u\_n v\_1 \dots v\_m$, formé des lettres de $u$ suivies de celles de $v$.
+
+{% enddefinition %}
+
+On a $|uv| = |u| + |v|$ et $u\varepsilon = \varepsilon u = u$ pour tous mots $u$ et $v$. Par exemple, la concaténation de $01$ et $110$ est $01110$, de longueur $5 = 2 + 3$.
+
+Un mot de longueur $n$ n'est rien d'autre qu'un **$n$-uplet** : tout élément $(a\_1, \dots, a\_n)$ du produit cartésien $\mathcal{A}^n$ est un mot, que l'on écrit sans parenthèses ni virgules. Plus généralement, si $E\_1, \dots, E\_n$ sont des ensembles finis, un élément $(x\_1, \dots, x\_n)$ de $E\_1 \times \dots \times E\_n$ est un mot de longueur $n$ sur l'alphabet $E\_1 \cup \dots \cup E\_n$ : sa $i$ème lettre est $x\_i$.
 
 {% attention %}
 L'ensemble $\mathcal{A}^\star$ est infini mais chacun de ses éléments est de longueur **finie**. Une suite infinie de $0$ et de $1$ n'est pas un mot.
 {% endattention %}
 
-## <span id="parties"></span>Ensemble des parties
+### <span id="parties"></span>Ensemble des parties d'un ensemble
 
-Les sous-ensembles d'un ensemble forment eux-mêmes un ensemble :
+L'ensemble des parties sert lorsque l'on **choisit des éléments** d'un ensemble, sans ordre ni répétition : un sous-ensemble de sommets d'un graphe, l'ensemble des solutions d'un problème, _etc_. Les sous-ensembles d'un ensemble forment eux-mêmes un ensemble :
 
 {% definition "Ensemble des parties" %}
 L'**_ensemble des parties_** d'un ensemble $E$ est l'ensemble de tous ses sous-ensembles :
 
 <div>
 $$
-\mathcal{P}(E) \coloneqq \\{ A \mid A \subseteq E \\}
+\mathcal{P}(E) \coloneqq \{ A \mid A \subseteq E \}
 $$
 </div>
 
 {% enddefinition %}
+{% attention %}
+Il ne faut pas confondre un élément et un ensemble : si $x \in E$, alors $\\{x\\} \in \mathcal{P}(E)$ et $\\{x\\} \subseteq E$, mais $x \notin \mathcal{P}(E)$ en général. De même, $\mathcal{P}(\varnothing) = \\{\varnothing\\}$ n'est pas vide : il contient un élément, l'ensemble vide.
+{% endattention %}
+
 
 Les éléments de $\mathcal{P}(E)$ sont des ensembles. Il contient toujours $\varnothing$ et $E$. Par exemple :
 
 <div>
 $$
-\mathcal{P}(\\{a, b, c\\}) = \\{\varnothing, \\{a\\}, \\{b\\}, \\{c\\}, \\{a, b\\}, \\{a, c\\}, \\{b, c\\}, \\{a, b, c\\}\\}
+\mathcal{P}(\{a, b, c\}) = \{\varnothing, \{a\}, \{b\}, \{c\}, \{a, b\}, \{a, c\}, \{b, c\}, \{a, b, c\}\}
 $$
 </div>
-
-{% attention %}
-Il ne faut pas confondre un élément et un ensemble : si $x \in E$, alors $\\{x\\} \in \mathcal{P}(E)$ et $\\{x\\} \subseteq E$, mais $x \notin \mathcal{P}(E)$ en général. De même, $\mathcal{P}(\varnothing) = \\{\varnothing\\}$ n'est pas vide : il contient un élément, l'ensemble vide.
-{% endattention %}
-
-Lorsque $E$ est fini, on peut coder ses parties par des mots binaires. On numérote les éléments de $E = \\{e_1, \dots, e_n\\}$ et on associe à toute partie $A \subseteq E$ son **_mot caractéristique_** $b_1 \dots b_n \in \\{0, 1\\}^n$, où $b_i \coloneqq 1$ si $e_i \in A$ et $b_i \coloneqq 0$ sinon. Pour $E = \\{a, b, c\\}$ :
-
-| partie | $\varnothing$ | $\\{a\\}$ | $\\{b\\}$ | $\\{c\\}$ | $\\{a, b\\}$ | $\\{a, c\\}$ | $\\{b, c\\}$ | $\\{a, b, c\\}$ |
-|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
-| mot | $000$ | $100$ | $010$ | $001$ | $110$ | $101$ | $011$ | $111$ |
-
-{% note "**Proposition**" %}
-Si $E$ est un ensemble fini à $n$ éléments, $\mathcal{P}(E)$ a $2^n$ éléments.
-{% endnote %}
-{% details "preuve", "open" %}
-Chaque partie a un unique mot caractéristique et, réciproquement, chaque mot $b_1 \dots b_n$ de $\\{0, 1\\}^n$ est le mot caractéristique d'une unique partie : $\\{e_i \mid b_i = 1\\}$. Il y a donc autant de parties de $E$ que de mots de $\\{0, 1\\}^n$, c'est-à-dire $2^n$ puisque $\\{0, 1\\}^n$ est un produit cartésien de $n$ ensembles à $2$ éléments.
-{% enddetails %}
-
-C'est pourquoi l'ensemble des parties de $E$ est parfois noté $2^E$.
-
-{% exercice %}
-Donnez $\mathcal{P}(\mathcal{P}(\\{0\\}))$.
-{% endexercice %}
-{% details "corrigé" %}
-On a $\mathcal{P}(\\{0\\}) = \\{\varnothing, \\{0\\}\\}$, qui a deux éléments. Ses parties sont donc au nombre de $2^2 = 4$ :
-
-<div>
-$$
-\mathcal{P}(\mathcal{P}(\\{0\\})) = \\{\varnothing, \\{\varnothing\\}, \\{\\{0\\}\\}, \\{\varnothing, \\{0\\}\\}\\}
-$$
-</div>
-
-{% enddetails %}
-
 {% exercice %}
 Montrez que si $A \subseteq B$, alors $\mathcal{P}(A) \subseteq \mathcal{P}(B)$.
 {% endexercice %}
@@ -223,35 +215,110 @@ Montrez que si $A \subseteq B$, alors $\mathcal{P}(A) \subseteq \mathcal{P}(B)$.
 Soit $X \in \mathcal{P}(A)$, c'est-à-dire $X \subseteq A$. Comme $A \subseteq B$, on a $X \subseteq B$ et donc $X \in \mathcal{P}(B)$.
 {% enddetails %}
 
+
+<span id="nombre-parties"></span>
+
+{% note "**Proposition**" %}
+Si $E$ est un ensemble fini à $n$ éléments, $\mathcal{P}(E)$ a $2^n$ éléments.
+{% endnote %}
+{% info %}
+C'est pourquoi l'ensemble des parties de $E$ est parfois noté $2^E$.
+{% endinfo %}
+{% details "preuve", "open" %}
+On procède par récurrence sur $n$.
+
+- **Initialisation** : si $n = 0$, alors $E = \varnothing$ et $\mathcal{P}(\varnothing) = \\{\varnothing\\}$ a $1 = 2^0$ élément.
+- **Hérédité** : supposons la propriété vraie pour les ensembles à $n$ éléments et soit $E$ un ensemble à $n + 1$ éléments. On choisit un élément $x \in E$ et on note $E' \coloneqq E \backslash \\{x\\}$, qui a $n$ éléments. Les parties de $E$ se répartissent en deux groupes disjoints :
+  - celles qui ne contiennent pas $x$ : ce sont exactement les parties de $E'$, il y en a $2^n$ par hypothèse de récurrence,
+  - celles qui contiennent $x$ : elles s'écrivent de façon unique $A \cup \\{x\\}$ avec $A$ une partie de $E'$ (on retrouve $A$ en retirant $x$), il y en a donc aussi $2^n$.
+
+  $E$ a donc $2^n + 2^n = 2^{n+1}$ parties.
+
+{% enddetails %}
+
+
+<span id="puissances-itérées"></span>
+
+Comme $\mathcal{P}(E)$ est un ensemble, on peut à nouveau prendre l'ensemble de ses parties, et ainsi de suite. On définit les **_puissances itérées_** de $E$ par récurrence :
+
+<div>
+$$
+\mathcal{P}^0(E) \coloneqq E \qquad \text{et} \qquad \mathcal{P}^{i+1}(E) \coloneqq \mathcal{P}(\mathcal{P}^i(E)) \text{ pour tout } i \in \mathbb{N}
+$$
+</div>
+
+D'après la proposition précédente, si $E$ a $n$ éléments, $\mathcal{P}^2(E)$ en a $2^{2^n}$, $\mathcal{P}^3(E)$ en a $2^{2^{2^n}}$, _etc_ : leur nombre d'éléments croît extrêmement vite.
+
+{% exercice %}
+On part de l'ensemble vide :
+
+1. donnez $\mathcal{P}^i(\varnothing)$ pour $0 \leq i \leq 3$,
+2. donnez le nombre d'éléments de $\mathcal{P}^i(\varnothing)$ pour $0 \leq i \leq 5$,
+3. montrez que $\mathcal{P}^i(\varnothing) \subsetneq \mathcal{P}^{i+1}(\varnothing)$ pour tout $i \in \mathbb{N}$.
+
+{% endexercice %}
+{% details "corrigé" %}
+
+1. On obtient :
+
+   <div>
+   $$
+   \begin{array}{rcl}
+   \mathcal{P}^0(\varnothing) & = & \varnothing\\
+   \mathcal{P}^1(\varnothing) & = & \{\varnothing\}\\
+   \mathcal{P}^2(\varnothing) & = & \{\varnothing, \{\varnothing\}\}\\
+   \mathcal{P}^3(\varnothing) & = & \{\varnothing, \{\varnothing\}, \{\{\varnothing\}\}, \{\varnothing, \{\varnothing\}\}\}
+   \end{array}
+   $$
+   </div>
+
+2. Si $\mathcal{P}^i(\varnothing)$ a $t\_i$ éléments, $\mathcal{P}^{i+1}(\varnothing)$ en a $t\_{i+1} = 2^{t\_i}$. Comme $t\_0 = 0$, on obtient successivement $0$, $1$, $2$, $4$, $16$ et $2^{16} = 65536$ éléments.
+3. Par récurrence sur $i$. Pour $i = 0$, on a bien $\varnothing \subseteq \mathcal{P}^1(\varnothing)$. Si $\mathcal{P}^i(\varnothing) \subseteq \mathcal{P}^{i+1}(\varnothing)$, l'exercice précédent donne $\mathcal{P}(\mathcal{P}^i(\varnothing)) \subseteq \mathcal{P}(\mathcal{P}^{i+1}(\varnothing))$, c'est-à-dire $\mathcal{P}^{i+1}(\varnothing) \subseteq \mathcal{P}^{i+2}(\varnothing)$. L'inclusion est stricte puisque, d'après la question précédente, $\mathcal{P}^i(\varnothing)$ a $t\_i$ éléments et $\mathcal{P}^{i+1}(\varnothing)$ en a $2^{t\_i}$, et que $k < 2^k$ pour tout entier $k$.
+
+{% enddetails %}
+
 ## <span id="suites"></span>Suites
 
-Un mot est une suite **finie** de lettres. On a aussi besoin de suites **infinies** :
+Un mot est une suite **finie** de lettres d'un ensemble. Une suite est son pendant infini :
 
 {% definition "Suite" %}
-Une **_suite_** d'éléments d'un ensemble $E$ associe à chaque entier $i \in \mathbb{N}$ un élément $u_i \in E$, appelé **_terme_** d'indice $i$. On la note $(u_i)_{i \in \mathbb{N}}$, ou $(u_i)_{i \geq 0}$.
+- Une **_suite_** d'éléments d'un ensemble $E$ associe à chaque entier $i \in \mathbb{N}$ un élément $u\_i \in E$, appelé **_terme_** d'indice $i$. On la note $(u\_i)\_{i \in \mathbb{N}}$, ou $(u\_i)\_{i \geq 0}$.
+- On note $E^\mathbb{N}$ l'ensemble des suites d'éléments de $E$.
+- Deux suites sont égales si elles ont les mêmes termes à chaque indice : $(u\_i)\_{i \in \mathbb{N}} = (v\_i)\_{i \in \mathbb{N}}$ si $u\_i = v\_i$ pour tout $i$.
+{% enddefinition %}
+{% info %}
+Une suite peut aussi commencer à un autre indice, par exemple $(u\_i)\_{i \geq 1}$. 
+{% endinfo %}
+
+Par exemple, la suite $(b\_i)\_{i \geq 1}$ définie par :
+
+<div>
+$$
+b_i \coloneqq \begin{cases}
+1 & \text{si } i \text{ est multiple de }42\\
+0 & \text{sinon}
+\end{cases}
+$$
+</div>
+
+Une suite finie $(u\_1, \dots, u\_n)$ est un $n$-uplet, c'est-à-dire un élément de $E^n$ : les [mots](#mots) sur $E$ sont les suites finies d'éléments de $E$. Il ne faut donc pas confondre :
+
+- $E^\star$, l'ensemble des suites **finies** d'éléments de $E$,
+- $E^\mathbb{N}$, l'ensemble des suites **infinies** d'éléments de $E$.
+
+Par exemple $\\{0, 1\\}^\star$ est l'ensemble des suites finies de bits et $\\{0, 1\\}^\mathbb{N}$ celui des suites infinies de bits.
+
+{% definition "Suites constantes et périodiques" %}
+Une suite $(u\_i)\_{i \in \mathbb{N}}$ est :
+
+- **_constante_** si $u\_i = u\_0$ pour tout $i$,
+- **_ultimement constante_** s'il existe un indice $n\_0$ à partir duquel elle est constante : $u\_i = u\_{n\_0}$ pour tout $i \geq n\_0$,
+- **_périodique_** de **_période_** $T \geq 1$ si $u\_{i + T} = u\_i$ pour tout $i \geq 0$ : le même motif de $T$ termes se répète indéfiniment,
+- **_ultimement périodique_** s'il existe deux entiers $n\_0 \geq 0$ et $T \geq 1$ tels que $u\_{i + T} = u\_i$ pour tout $i \geq n\_0$ : à partir de l'indice $n\_0$, le même motif de $T$ termes se répète indéfiniment.
+
 {% enddefinition %}
 
-Une suite peut aussi commencer à un autre indice, par exemple $(u_i)_{i \geq 1}$. Deux suites sont égales si elles ont les mêmes termes à chaque indice : $(u_i)_{i \in \mathbb{N}} = (v_i)_{i \in \mathbb{N}}$ si $u_i = v_i$ pour tout $i$.
+Par exemple :
 
-Par exemple, la suite $(b_i)_{i \geq 1}$ définie par $b_i \coloneqq 0$ si $i$ est impair et $b_i \coloneqq 1$ sinon est la suite infinie de bits $0, 1, 0, 1, 0, 1, \dots$
-
-On dit qu'une suite $(u_i)_{i \in \mathbb{N}}$ est :
-
-- **_constante_** si $u_i = u_0$ pour tout $i$,
-- **_ultimement constante_** s'il existe un indice $n_0$ à partir duquel elle est constante : $u_i = u_{n_0}$ pour tout $i \geq n_0$,
-- **_ultimement périodique_** s'il existe deux entiers $n_0 \geq 0$ et $T \geq 1$ tels que $u_{i + T} = u_i$ pour tout $i \geq n_0$ : à partir de l'indice $n_0$, le même motif de $T$ termes se répète indéfiniment.
-
-La suite $0, 1, 0, 1, \dots$ est périodique de période $T = 2$, la suite $1, 1, 0, 0, 0, \dots$ est ultimement constante.
-
-Les suites infinies de bits permettent de coder les parties de $\mathbb{N}$, comme les [mots caractéristiques](#parties) codent les parties d'un ensemble fini : on associe à $A \subseteq \mathbb{N}$ la suite $(b_i)_{i \in \mathbb{N}}$ telle que $b_i \coloneqq 1$ si $i \in A$ et $b_i \coloneqq 0$ sinon. Par exemple :
-
-- l'ensemble des entiers pairs correspond à la suite $1, 0, 1, 0, \dots$,
-- la partie $\{1, 2\}$ correspond à la suite $0, 1, 1, 0, 0, 0, \dots$
-
-Chaque partie de $\mathbb{N}$ correspond à une unique suite de bits et chaque suite de bits à une unique partie de $\mathbb{N}$. Les parties **finies** de $\mathbb{N}$ correspondent exactement aux suites ultimement constantes égales à $0$.
-
-On verra dans la [partie suivante](../fonctions-cardinalité/#ensemble-fonctions) qu'une suite d'éléments de $E$ n'est rien d'autre qu'une fonction de $\mathbb{N}$ dans $E$ : on note $E^\mathbb{N}$ l'ensemble des suites d'éléments de $E$. Par exemple $\\{0, 1\\}^\mathbb{N}$ est l'ensemble des suites infinies de bits.
-
-{% info %}
-Une suite finie $(u_1, \dots, u_n)$ est un $n$-uplet, c'est-à-dire un élément de $E^n$. Les mots sont donc les suites finies de lettres, et $\\{0, 1\\}^\star$ (suites finies de bits) est très différent de $\\{0, 1\\}^\mathbb{N}$ (suites infinies de bits) : on verra que le premier est [dénombrable](../fonctions-cardinalité/#dénombrable) et pas le second.
-{% endinfo %}
+- la suite $0, 1, 0, 1, \dots$ est périodique de période $T = 2$, 
+- la suite $1, 1, 0, 0, 0, \dots$ est ultimement constante.

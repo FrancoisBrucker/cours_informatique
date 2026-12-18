@@ -69,15 +69,15 @@ On note $F^E$ l'ensemble de toutes les fonctions de $E$ dans $F$.
 
 La notation vient du cas fini : si $E$ a $n$ éléments et $F$ en a $m$, il y a $m$ choix pour l'image de chacun des $n$ éléments de $E$, donc $m^n$ fonctions de $E$ dans $F$.
 
-Une [suite](../ensembles/#suites) $(u_i)_{i \in \mathbb{N}}$ d'éléments de $E$ est exactement la fonction $i \mapsto u_i$ de $\mathbb{N}$ dans $E$ : c'est pourquoi on note $E^\mathbb{N}$ l'ensemble des suites d'éléments de $E$.
+Une [suite](../ensembles/#suites) $(u\_i)\_{i \in \mathbb{N}}$ d'éléments de $E$ est exactement la fonction $i \mapsto u\_i$ de $\mathbb{N}$ dans $E$ : c'est pourquoi on note $E^\mathbb{N}$ l'ensemble des suites d'éléments de $E$.
 
-Par exemple $\mathbb{N}^\mathbb{N}$ est l'ensemble des fonctions de $\mathbb{N}$ dans $\mathbb{N}$. On peut alors parler d'une suite de fonctions $f_0, f_1, \dots$ de $\mathbb{N}^\mathbb{N}$, ou construire une nouvelle fonction à partir d'autres, comme $g: i \mapsto f_i(i) + 1$. C'est ce que l'on fera dans [l'argument diagonal](#diagonale-fonctions).
+Par exemple $\mathbb{N}^\mathbb{N}$ est l'ensemble des fonctions de $\mathbb{N}$ dans $\mathbb{N}$. On peut alors parler d'une suite de fonctions $f\_0, f\_1, \dots$ de $\mathbb{N}^\mathbb{N}$, ou construire une nouvelle fonction à partir d'autres, comme $g: i \mapsto f\_i(i) + 1$. C'est ce que l'on fera dans [l'argument diagonal](#diagonale-fonctions).
 
 {% exercice %}
-Montrez que la fonction $g: i \mapsto f_i(i) + 1$ est différente de chacune des fonctions $f_i$.
+Montrez que la fonction $g: i \mapsto f\_i(i) + 1$ est différente de chacune des fonctions $f\_i$.
 {% endexercice %}
 {% details "corrigé" %}
-Soit $i \in \mathbb{N}$. On a $g(i) = f_i(i) + 1 \neq f_i(i)$ : les fonctions $g$ et $f_i$ diffèrent au point $i$, elles sont donc différentes.
+Soit $i \in \mathbb{N}$. On a $g(i) = f\_i(i) + 1 \neq f\_i(i)$ : les fonctions $g$ et $f\_i$ diffèrent au point $i$, elles sont donc différentes.
 {% enddetails %}
 
 ## Image et image réciproque
@@ -114,10 +114,10 @@ $$
 
 On applique d'abord $f$ **puis** $g$ : la notation se lit de droite à gauche. La composition est associative ($h \circ (g \circ f) = (h \circ g) \circ f$) mais pas commutative : avec $f: x \mapsto x + 1$ et $g: x \mapsto 2x$, on a $(g \circ f)(x) = 2x + 2$ et $(f \circ g)(x) = 2x + 1$.
 
-La fonction **_identité_** $\text{id}_E: x \mapsto x$ de $E$ dans $E$ est l'élément neutre de la composition : $f \circ \text{id}_E = \text{id}_F \circ f = f$ pour toute fonction $f: E \rightarrow F$.
+La fonction **_identité_** $\text{id}\_E: x \mapsto x$ de $E$ dans $E$ est l'élément neutre de la composition : $f \circ \text{id}\_E = \text{id}\_F \circ f = f$ pour toute fonction $f: E \rightarrow F$.
 
 {% definition "Restriction" %}
-Si $f: E \rightarrow F$ et $A \subseteq E$, la **_restriction_** de $f$ à $A$ est la fonction $f_{|A}: A \rightarrow F$ telle que $f_{|A}(x) \coloneqq f(x)$ pour tout $x \in A$.
+Si $f: E \rightarrow F$ et $A \subseteq E$, la **_restriction_** de $f$ à $A$ est la fonction $f\_{|A}: A \rightarrow F$ telle que $f\_{|A}(x) \coloneqq f(x)$ pour tout $x \in A$.
 {% enddefinition %}
 
 On peut aussi restreindre l'ensemble d'arrivée à toute partie $B$ de $F$ contenant $f(E)$, en particulier à l'image $f(E)$ elle-même.
@@ -167,7 +167,7 @@ Une fonction $f: E \rightarrow F$ est une **_bijection_** (on dit aussi qu'elle 
 {% enddefinition %}
 
 {% note "**Proposition**" %}
-Une fonction $f: E \rightarrow F$ est une bijection si et seulement s'il existe une fonction $g: F \rightarrow E$ telle que $g \circ f = \text{id}_E$ et $f \circ g = \text{id}_F$.
+Une fonction $f: E \rightarrow F$ est une bijection si et seulement s'il existe une fonction $g: F \rightarrow E$ telle que $g \circ f = \text{id}\_E$ et $f \circ g = \text{id}\_F$.
 
 Cette fonction $g$ est alors unique, on l'appelle la **_réciproque_** de $f$ et on la note $f^{-1}$.
 {% endnote %}
@@ -179,10 +179,36 @@ Réciproquement, supposons qu'un tel $g$ existe :
 - $f$ est injective : si $f(x) = f(x')$ alors $x = g(f(x)) = g(f(x')) = x'$,
 - $f$ est surjective : tout $y \in F$ s'écrit $y = f(g(y))$, il a donc $g(y)$ pour antécédent.
 
-Enfin, si $g$ et $g'$ conviennent toutes les deux, alors $g = g \circ \text{id}_F = g \circ (f \circ g') = (g \circ f) \circ g' = \text{id}_E \circ g' = g'$.
+Enfin, si $g$ et $g'$ conviennent toutes les deux, alors $g = g \circ \text{id}\_F = g \circ (f \circ g') = (g \circ f) \circ g' = \text{id}\_E \circ g' = g'$.
 {% enddetails %}
 
 Toute injection $f: E \rightarrow F$ devient une bijection de $E$ sur son image $f(E)$ lorsque l'on restreint son ensemble d'arrivée à $f(E)$. On peut donc toujours « décoder » un élément de $f(E)$ en utilisant la réciproque de cette bijection.
+
+### <span id="mot-caractéristique"></span>Mot caractéristique d'une partie
+
+Les bijections permettent de coder les éléments d'un ensemble par ceux d'un autre, sans perte d'information. Un exemple important est le codage des [parties](../ensembles/#parties) d'un ensemble fini par des mots binaires. On numérote les éléments de $E = \\{e\_1, \dots, e\_n\\}$ et on associe à toute partie $A \subseteq E$ son **_mot caractéristique_** $b\_1 \dots b\_n \in \\{0, 1\\}^n$, où $b\_i \coloneqq 1$ si $e\_i \in A$ et $b\_i \coloneqq 0$ sinon. Pour $E = \\{a, b, c\\}$ :
+
+| partie | $\varnothing$ | $\\{a\\}$ | $\\{b\\}$ | $\\{c\\}$ | $\\{a, b\\}$ | $\\{a, c\\}$ | $\\{b, c\\}$ | $\\{a, b, c\\}$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| mot | $000$ | $100$ | $010$ | $001$ | $110$ | $101$ | $011$ | $111$ |
+
+{% note "**Proposition**" %}
+Soit $E = \\{e\_1, \dots, e\_n\\}$ un ensemble fini à $n$ éléments. La fonction $\varphi: \mathcal{P}(E) \rightarrow \\{0, 1\\}^n$ qui associe à toute partie son mot caractéristique est une bijection, de réciproque :
+
+<div>
+$$
+\begin{array}{rcl}
+\varphi^{-1}: \{0, 1\}^n & \rightarrow & \mathcal{P}(E)\\
+b_1 \dots b_n & \mapsto & \{e_i \mid b_i = 1\}
+\end{array}
+$$
+</div>
+{% endnote %}
+{% details "preuve", "open" %}
+Notons $\psi$ la fonction $b\_1 \dots b\_n \mapsto \\{e\_i \mid b\_i = 1\\}$. Pour toute partie $A$, la partie $\psi(\varphi(A))$ contient exactement les $e\_i$ tels que $e\_i \in A$ : $\psi \circ \varphi = \text{id}\_{\mathcal{P}(E)}$. Pour tout mot $b\_1 \dots b\_n$, le $i$ème bit du mot caractéristique de $\psi(b\_1 \dots b\_n)$ vaut $1$ si et seulement si $b\_i = 1$ : $\varphi \circ \psi = \text{id}\_{\\{0, 1\\}^n}$. La [proposition précédente](#bijection) montre que $\varphi$ est une bijection de réciproque $\psi$.
+{% enddetails %}
+
+Une bijection entre deux ensembles finis montre qu'ils ont le même nombre d'éléments : on retrouve qu'un ensemble à $n$ éléments a [$2^n$ parties](../ensembles/#nombre-parties), puisqu'il y a $2^n$ mots binaires de longueur $n$.
 
 ### Exemples et exercices
 
@@ -204,7 +230,7 @@ Soient $f: E \rightarrow F$ et $g: F \rightarrow G$.
 - si $f$ et $g$ sont injectives et $g(f(x)) = g(f(x'))$, alors $f(x) = f(x')$ par injectivité de $g$, puis $x = x'$ par injectivité de $f$,
 - si $f$ et $g$ sont surjectives et $z \in G$, il existe $y \in F$ tel que $g(y) = z$ puis $x \in E$ tel que $f(x) = y$, donc $g(f(x)) = z$.
 
-Une bijection étant injective et surjective, la composée de deux bijections est une bijection. Enfin $(f^{-1} \circ g^{-1}) \circ (g \circ f) = f^{-1} \circ (g^{-1} \circ g) \circ f = f^{-1} \circ f = \text{id}_E$ et, de même, $(g \circ f) \circ (f^{-1} \circ g^{-1}) = \text{id}_G$ : la proposition précédente montre que $f^{-1} \circ g^{-1}$ est la réciproque de $g \circ f$.
+Une bijection étant injective et surjective, la composée de deux bijections est une bijection. Enfin $(f^{-1} \circ g^{-1}) \circ (g \circ f) = f^{-1} \circ (g^{-1} \circ g) \circ f = f^{-1} \circ f = \text{id}\_E$ et, de même, $(g \circ f) \circ (f^{-1} \circ g^{-1}) = \text{id}\_G$ : la proposition précédente montre que $f^{-1} \circ g^{-1}$ est la réciproque de $g \circ f$.
 {% enddetails %}
 
 {% exercice %}
@@ -220,7 +246,7 @@ Donnez un exemple où $g \circ f$ est une bijection mais où ni $f$ ni $g$ ne so
 1. si $f(x) = f(x')$ alors $g(f(x)) = g(f(x'))$ et donc $x = x'$ par injectivité de $g \circ f$,
 2. soit $z \in G$. Il existe $x \in E$ tel que $g(f(x)) = z$ : $f(x)$ est un antécédent de $z$ par $g$.
 
-Avec $f: x \mapsto x + 1$ et $g: x \mapsto \max(x - 1, 0)$ de $\mathbb{N}$ dans $\mathbb{N}$, on a $g \circ f = \text{id}_\mathbb{N}$ qui est une bijection, alors que $f$ n'est pas surjective et que $g$ n'est pas injective ($g(0) = g(1) = 0$).
+Avec $f: x \mapsto x + 1$ et $g: x \mapsto \max(x - 1, 0)$ de $\mathbb{N}$ dans $\mathbb{N}$, on a $g \circ f = \text{id}\_\mathbb{N}$ qui est une bijection, alors que $f$ n'est pas surjective et que $g$ n'est pas injective ($g(0) = g(1) = 0$).
 {% enddetails %}
 
 <span id="exercice-couples"></span>
@@ -242,6 +268,125 @@ est une bijection. On peut donc encoder deux entiers en un seul entier et les re
 {% details "corrigé" %}
 Tout entier $n \geq 1$ s'écrit de façon unique sous la forme $n = 2^a \cdot m$ avec $m$ impair : $a$ est le nombre de fois que l'on peut diviser $n$ par $2$ et $m = 2b + 1$ le quotient obtenu. Ceci montre que $(a, b) \mapsto 2^a \cdot (2b + 1)$ est une bijection de $\mathbb{N} \times \mathbb{N}$ dans $\mathbb{N} \backslash \\{0\\}$, et donc que $c$ est une bijection de $\mathbb{N} \times \mathbb{N}$ dans $\mathbb{N}$ (composée avec la bijection $n \mapsto n - 1$ de $\mathbb{N} \backslash \\{0\\}$ dans $\mathbb{N}$).
 {% enddetails %}
+
+## <span id="entiers-ensemble-vide"></span>Construire les entiers à partir de l'ensemble vide
+
+{% lien %}
+[Construction des entiers naturels](https://fr.wikipedia.org/wiki/Construction_des_entiers_naturels)
+{% endlien %}
+
+On a supposé les entiers connus, mais on peut les construire à partir du seul ensemble vide, comme on l'a esquissé avec les [puissances itérées](../ensembles/#puissances-itérées) de $\varnothing$. Il suffit de choisir un ensemble pour représenter $0$ et une façon de construire, à partir de l'ensemble représentant un entier, celui qui représente l'entier suivant. Les bijections permettent alors de vérifier que l'on a bien obtenu une copie de $\mathbb{N}$. On présente deux constructions classiques.
+
+### <span id="entiers-von-neumann"></span>Construction de von Neumann
+
+{% definition "Entiers de von Neumann" %}
+Les **_entiers de von Neumann_** sont les ensembles $v\_n$ définis par récurrence :
+
+<div>
+$$
+v_0 \coloneqq \varnothing \qquad \text{et} \qquad v_{n+1} \coloneqq v_n \cup \{v_n\} \text{ pour tout } n \in \mathbb{N}
+$$
+</div>
+
+{% enddefinition %}
+
+On obtient :
+
+<div>
+$$
+\begin{array}{rcl}
+v_0 & = & \varnothing\\
+v_1 & = & \{\varnothing\}\\
+v_2 & = & \{\varnothing, \{\varnothing\}\}\\
+v_3 & = & \{\varnothing, \{\varnothing\}, \{\varnothing, \{\varnothing\}\}\}
+\end{array}
+$$
+</div>
+
+Chaque entier est l'ensemble des entiers qui le précèdent : $v\_3 = \\{v\_0, v\_1, v\_2\\}$.
+
+{% note "**Proposition**" %}
+Pour tout $n \in \mathbb{N}$, $v\_n = \\{v\_0, \dots, v\_{n-1}\\}$ et $v\_n$ a exactement $n$ éléments. En particulier, la fonction $n \mapsto v\_n$ est une bijection de $\mathbb{N}$ dans l'ensemble $\mathcal{V} \coloneqq \\{v\_n \mid n \in \mathbb{N}\\}$.
+{% endnote %}
+{% details "preuve", "open" %}
+On procède par récurrence sur $n$. Pour $n = 0$, $v\_0 = \varnothing$ n'a aucun élément.
+
+Supposons que $v\_n = \\{v\_0, \dots, v\_{n-1}\\}$ ait $n$ éléments et que, pour tout $k < n$, $v\_k$ ait $k$ éléments. Alors $v\_{n+1} = v\_n \cup \\{v\_n\\} = \\{v\_0, \dots, v\_{n-1}, v\_n\\}$. De plus, $v\_n \notin v\_n$ : les éléments de $v\_n$ sont les $v\_k$ avec $k < n$, qui ont $k \neq n$ éléments et sont donc différents de $v\_n$. L'ensemble $v\_{n+1}$ a donc $n + 1$ éléments.
+
+Enfin, deux entiers $n \neq m$ donnent des ensembles $v\_n$ et $v\_m$ qui n'ont pas le même nombre d'éléments, donc différents : $n \mapsto v\_n$ est injective. Elle est surjective sur $\mathcal{V}$ par définition de $\mathcal{V}$.
+{% enddetails %}
+
+Les entiers de von Neumann ont une propriété particulière : leurs éléments sont aussi des parties.
+
+{% definition "Ensemble transitif" %}
+Un ensemble $X$ est **_transitif_** si tout élément de $X$ est aussi une partie de $X$ : pour tout $x \in X$, on a $x \subseteq X$.
+{% enddefinition %}
+
+Par exemple $\\{\varnothing, \\{\varnothing\\}\\}$ est transitif : $\varnothing \subseteq X$ et $\\{\varnothing\\} \subseteq X$. En revanche $\\{\\{\varnothing\\}\\}$ ne l'est pas : son élément $\\{\varnothing\\}$ contient $\varnothing$, qui n'est pas un élément de $\\{\\{\varnothing\\}\\}$.
+
+<span id="von-neumann-transitif"></span>
+
+{% note "**Proposition**" %}
+Pour tout $n \in \mathbb{N}$, l'ensemble $v\_n$ est transitif. En particulier, si $v\_m \in v\_n$ alors $v\_m \subseteq v\_n$.
+{% endnote %}
+{% details "preuve", "open" %}
+Par récurrence sur $n$. L'ensemble $v\_0 = \varnothing$ est transitif puisqu'il n'a pas d'élément.
+
+Supposons $v\_n$ transitif et soit $x \in v\_{n+1} = v\_n \cup \\{v\_n\\}$ :
+
+- si $x \in v\_n$, alors $x \subseteq v\_n$ car $v\_n$ est transitif, et donc $x \subseteq v\_{n+1}$ puisque $v\_n \subseteq v\_{n+1}$,
+- sinon $x = v\_n$, et $v\_n \subseteq v\_{n+1}$ par définition de $v\_{n+1}$.
+
+Dans les deux cas $x \subseteq v\_{n+1}$ : $v\_{n+1}$ est transitif.
+{% enddetails %}
+
+Un ensemble $X$ est transitif si et seulement si $X \subseteq \mathcal{P}(X)$, puisque $x \subseteq X$ signifie $x \in \mathcal{P}(X)$. C'est ce que l'on a montré pour les [puissances itérées](../ensembles/#puissances-itérées) de l'ensemble vide : $\mathcal{P}^i(\varnothing) \subseteq \mathcal{P}^{i+1}(\varnothing)$ dit exactement que $\mathcal{P}^i(\varnothing)$ est transitif.
+
+Cette construction a de bonnes propriétés : l'ordre des entiers se lit sur les ensembles ($m < n$ si et seulement si $v\_m \in v\_n$, si et seulement si $v\_m \subsetneq v\_n$) et l'ensemble $v\_n$ a $n$ éléments. Un ensemble fini a donc $n$ éléments s'il est en bijection avec $v\_n$ : c'est ainsi que l'on peut définir le nombre d'éléments d'un ensemble fini sans supposer les entiers connus.
+
+{% info %}
+Les trois premiers entiers de von Neumann sont les trois premières [puissances itérées](../ensembles/#puissances-itérées) de l'ensemble vide : $v\_0 = \varnothing$, $v\_1 = \mathcal{P}(\varnothing)$ et $v\_2 = \mathcal{P}^2(\varnothing)$. Mais $\mathcal{P}^3(\varnothing)$ a $4$ éléments alors que $v\_3$ en a $3$ : la suite des puissances itérées grandit trop vite pour représenter les entiers.
+{% endinfo %}
+
+### <span id="entiers-zermelo"></span>Construction de Zermelo
+
+Une construction encore plus simple consiste à emballer l'entier précédent dans un ensemble :
+
+{% definition "Entiers de Zermelo" %}
+Les **_entiers de Zermelo_** sont les ensembles $z\_n$ définis par récurrence :
+
+<div>
+$$
+z_0 \coloneqq \varnothing \qquad \text{et} \qquad z_{n+1} \coloneqq \{z_n\} \text{ pour tout } n \in \mathbb{N}
+$$
+</div>
+
+{% enddefinition %}
+
+On obtient $z\_0 = \varnothing$, $z\_1 = \\{\varnothing\\}$, $z\_2 = \\{\\{\varnothing\\}\\}$, $z\_3 = \\{\\{\\{\varnothing\\}\\}\\}$, _etc_.
+
+{% note "**Proposition**" %}
+La fonction $n \mapsto z\_n$ est une bijection de $\mathbb{N}$ dans l'ensemble $\mathcal{Z} \coloneqq \\{z\_n \mid n \in \mathbb{N}\\}$.
+{% endnote %}
+{% details "preuve", "open" %}
+Elle est surjective sur $\mathcal{Z}$ par définition de $\mathcal{Z}$. Montrons par récurrence sur $n$ que $z\_n \neq z\_m$ pour tout $m \neq n$ :
+
+- pour $n = 0$ : si $m \neq 0$, $z\_m = \\{z\_{m-1}\\}$ a un élément alors que $z\_0 = \varnothing$ n'en a pas,
+- si la propriété est vraie pour $n$, soit $m \neq n + 1$. Si $m = 0$, on conclut comme ci-dessus. Sinon $z\_{n+1} = z\_m$ s'écrit $\\{z\_n\\} = \\{z\_{m-1}\\}$, donc $z\_n = z\_{m-1}$ et $m - 1 = n$ par hypothèse de récurrence, ce qui est exclu.
+
+La fonction est donc injective.
+{% enddetails %}
+
+Ici, tous les entiers non nuls ont un seul élément : on ne peut pas lire le nombre d'éléments sur l'ensemble, mais seulement le nombre d'accolades.
+
+### Tout reconstruire à partir de l'ensemble vide
+
+Les ensembles $\mathcal{V}$ et $\mathcal{Z}$ sont différents, mais tous deux en bijection avec $\mathbb{N}$ : chacun est une représentation des entiers, et le choix de l'une ou de l'autre importe peu. Ce qui compte, c'est que l'on dispose d'un premier élément, d'un successeur et que tous les éléments soient obtenus à partir du premier en appliquant le successeur, sans jamais boucler : ce sont les [axiomes de Peano](/cours/misc/récurrence/#axiomes-peano).
+
+On peut donc ne partir que de l'ensemble vide et tout reconstruire : les entiers comme ci-dessus, puis les entiers relatifs et les rationnels comme des couples d'entiers ([produit cartésien](../ensembles/#produit-cartésien)), puis les réels comme des suites ou des parties de rationnels. C'est le programme suivi par le groupe [Nicolas Bourbaki](https://fr.wikipedia.org/wiki/Nicolas_Bourbaki), qui a entrepris à partir de 1935 de refonder l'ensemble des mathématiques sur la seule théorie des ensembles. Bourbaki définit les entiers comme les nombres d'éléments (les cardinaux) des ensembles finis, en utilisant les bijections.
+
+
+> TBD il suffit de supposer le rien pour avoir (le) tout.
 
 ## <span id="cardinalité"></span>Cardinalité
 
@@ -323,8 +468,8 @@ Nous allons montrer que $g$ est une bijection de $E$ dans $F$, ce qui conclura l
   - si $x \in G$, alors $g(x) = f(x) \in G$ et $g$ restreinte à $G$ est une injection de $G$ dans $G$ (car $f(G) \subseteq G$)
   - si $x \notin G$, $g$ restreinte à $E\backslash G$ est l'identité de $E\backslash G$ dans $E\backslash G$
   - les images de $G$ et de $E\backslash G$ par $g$ sont donc disjointes
-- $g$ est bien à valeurs dans $F$ : $f(E) \subseteq F$ et $E\backslash G \subseteq F$ puisque $G_0 = E \backslash F \subseteq G$
-- $g$ est une surjection sur $F$ : soit $x \in F$. Si $x \notin G$ alors $g(x) = x$. Sinon il existe un entier $i$ tel que $x \in G_i$. Soit $i^\star$ le plus petit $i$ tel que $x \in G_{i^\star}$. On a $i^\star > 0$ puisque $F \cap G_0 = \varnothing$ et donc il existe $y \in G_{i^\star -1} \subseteq G$ tel que $g(y) = f(y) = x$
+- $g$ est bien à valeurs dans $F$ : $f(E) \subseteq F$ et $E\backslash G \subseteq F$ puisque $G\_0 = E \backslash F \subseteq G$
+- $g$ est une surjection sur $F$ : soit $x \in F$. Si $x \notin G$ alors $g(x) = x$. Sinon il existe un entier $i$ tel que $x \in G\_i$. Soit $i^\star$ le plus petit $i$ tel que $x \in G\_{i^\star}$. On a $i^\star > 0$ puisque $F \cap G\_0 = \varnothing$ et donc il existe $y \in G\_{i^\star -1} \subseteq G$ tel que $g(y) = f(y) = x$
 
 {% enddetails %}
 
@@ -371,20 +516,20 @@ L'identité est une injection de $]0, 1[$ dans $[0, 1]$, et $x \mapsto \frac{x +
 Le plus petit des infinis est celui des entiers :
 
 {% definition "Ensemble dénombrable" %}
-Un ensemble est **_dénombrable_** s'il est en bijection avec $\mathbb{N}$. On note $\aleph_0 \coloneqq |\mathbb{N}|$ son cardinal.
+Un ensemble est **_dénombrable_** s'il est en bijection avec $\mathbb{N}$. On note $\aleph\_0 \coloneqq |\mathbb{N}|$ son cardinal.
 
 Un ensemble est **_au plus dénombrable_** s'il est fini ou dénombrable, c'est-à-dire s'il existe une injection de cet ensemble dans $\mathbb{N}$.
 {% enddefinition %}
 
-Un ensemble $E$ est dénombrable si l'on peut numéroter ses éléments $e_0, e_1, \dots, e_n, \dots$ de sorte que chaque élément ait un unique numéro : la bijection est $n \mapsto e_n$.
+Un ensemble $E$ est dénombrable si l'on peut numéroter ses éléments $e\_0, e\_1, \dots, e\_n, \dots$ de sorte que chaque élément ait un unique numéro : la bijection est $n \mapsto e\_n$.
 
 {% note "**Proposition**" %}
 Toute partie infinie $A$ de $\mathbb{N}$ est dénombrable.
 {% endnote %}
 {% details "preuve", "open" %}
-On numérote les éléments de $A$ dans l'ordre croissant : $a_0$ est le plus petit élément de $A$, puis, pour tout $n$, $a_{n+1}$ est le plus petit élément de $A \backslash \\{a_0, \dots, a_n\\}$, qui existe car cet ensemble est une partie non vide de $\mathbb{N}$ (puisque $A$ est infini).
+On numérote les éléments de $A$ dans l'ordre croissant : $a\_0$ est le plus petit élément de $A$, puis, pour tout $n$, $a\_{n+1}$ est le plus petit élément de $A \backslash \\{a\_0, \dots, a\_n\\}$, qui existe car cet ensemble est une partie non vide de $\mathbb{N}$ (puisque $A$ est infini).
 
-La fonction $n \mapsto a_n$ est injective puisque $a_0 < a_1 < \dots$. Elle est surjective : si $x \in A$, il n'y a qu'un nombre fini d'éléments de $A$ plus petits que $x$, disons $k$, et on montre par récurrence que $a_k = x$.
+La fonction $n \mapsto a\_n$ est injective puisque $a\_0 < a\_1 < \dots$. Elle est surjective : si $x \in A$, il n'y a qu'un nombre fini d'éléments de $A$ plus petits que $x$, disons $k$, et on montre par récurrence que $a\_k = x$.
 {% enddetails %}
 
 On en déduit qu'un ensemble au plus dénombrable et infini est dénombrable : s'il existe une injection $f$ de $E$ dans $\mathbb{N}$ et que $E$ est infini, $E$ est en bijection avec la partie infinie $f(E)$ de $\mathbb{N}$, elle-même en bijection avec $\mathbb{N}$. Il n'y a donc pas d'infini « entre » le fini et le dénombrable.
@@ -434,7 +579,7 @@ Tous les ensembles infinis ne sont pas dénombrables. L'outil pour le démontrer
 L'ensemble $\\{0, 1\\}^\mathbb{N}$ des suites infinies de bits n'est pas dénombrable.
 {% endnote %}
 {% details "preuve", "open" %}
-Supposons qu'il existe une bijection entre $\mathbb{N}$ et $\\{0, 1\\}^\mathbb{N}$ : on peut alors numéroter toutes les suites de bits $u^0, u^1, u^2, \dots$, où $u^k = (u^k_i)_{i \in \mathbb{N}}$. On range ces suites dans un tableau infini, la ligne $k$ contenant les bits de $u^k$ :
+Supposons qu'il existe une bijection entre $\mathbb{N}$ et $\\{0, 1\\}^\mathbb{N}$ : on peut alors numéroter toutes les suites de bits $u^0, u^1, u^2, \dots$, où $u^k = (u^k\_i)\_{i \in \mathbb{N}}$. On range ces suites dans un tableau infini, la ligne $k$ contenant les bits de $u^k$ :
 
 <div>
 $$
@@ -450,7 +595,7 @@ u^3    & u^3_0 & u^3_1 & u^3_2 & \mathbf{u^3_3} & \dots \\
 $$
 </div>
 
-On construit la suite $v$ en changeant chaque bit de la diagonale : $v_i \coloneqq 1 - u^i_i$ pour tout $i \in \mathbb{N}$. Cette suite est une suite de bits, mais elle n'est égale à aucune suite $u^k$ puisqu'elle en diffère au moins à l'indice $k$ : $v_k \neq u^k_k$. C'est une contradiction : $v$ devrait apparaître dans la numérotation.
+On construit la suite $v$ en changeant chaque bit de la diagonale : $v\_i \coloneqq 1 - u^i\_i$ pour tout $i \in \mathbb{N}$. Cette suite est une suite de bits, mais elle n'est égale à aucune suite $u^k$ puisqu'elle en diffère au moins à l'indice $k$ : $v\_k \neq u^k\_k$. C'est une contradiction : $v$ devrait apparaître dans la numérotation.
 {% enddetails %}
 
 Comme les suites de bits [correspondent aux parties de $\mathbb{N}$](../ensembles/#suites), on en déduit que $\mathcal{P}(\mathbb{N})$ n'est pas dénombrable non plus.
@@ -463,7 +608,7 @@ Le même argument montre qu'il y a strictement plus de fonctions de $\mathbb{N}$
 L'ensemble $\mathbb{N}^\mathbb{N}$ des fonctions de $\mathbb{N}$ dans $\mathbb{N}$ n'est pas dénombrable.
 {% endnote %}
 {% details "preuve", "open" %}
-Les fonctions constantes $x \mapsto k$, pour $k \in \mathbb{N}$, sont deux à deux différentes : il y a au moins autant de fonctions de $\mathbb{N}$ dans $\mathbb{N}$ que d'entiers. Supposons qu'il y en ait autant : on peut alors numéroter toutes ces fonctions $f_0, f_1, \dots, f_n, \dots$ et construire la fonction :
+Les fonctions constantes $x \mapsto k$, pour $k \in \mathbb{N}$, sont deux à deux différentes : il y a au moins autant de fonctions de $\mathbb{N}$ dans $\mathbb{N}$ que d'entiers. Supposons qu'il y en ait autant : on peut alors numéroter toutes ces fonctions $f\_0, f\_1, \dots, f\_n, \dots$ et construire la fonction :
 
 <div>
 $$
@@ -474,7 +619,7 @@ i & \mapsto & f_i(i) + 1
 $$
 </div>
 
-On a [vu](#ensemble-fonctions) que $g$ est différente de chaque $f_i$ puisque $g(i) \neq f_i(i)$ : $g$ n'apparaît pas dans la numérotation, ce qui est impossible.
+On a [vu](#ensemble-fonctions) que $g$ est différente de chaque $f\_i$ puisque $g(i) \neq f\_i(i)$ : $g$ n'apparaît pas dans la numérotation, ce qui est impossible.
 {% enddetails %}
 
 #### <span id="diagonale-réels"></span>Nombres réels
@@ -487,7 +632,7 @@ Comme $\mathbb{N}$ est infini et que $n \mapsto \frac{1}{n + 1}$ est une injecti
 
 On utilise le développement décimal des réels. Un réel peut en avoir deux, comme $0.1000\dots = 0.0999\dots$, mais un réel dont le développement ne contient ni $0$ ni $9$ n'en a qu'un ([référence](https://fr.wikipedia.org/wiki/D%C3%A9veloppement_d%C3%A9cimal#Cas_des_nombres_r%C3%A9els)).
 
-Supposons qu'il existe une bijection entre $\mathbb{N}$ et $[0, 1]$ : on peut alors numéroter tous les réels de $[0, 1]$, $r_0, r_1, r_2, \dots$, et écrire leur développement décimal :
+Supposons qu'il existe une bijection entre $\mathbb{N}$ et $[0, 1]$ : on peut alors numéroter tous les réels de $[0, 1]$, $r\_0, r\_1, r\_2, \dots$, et écrire leur développement décimal :
 
 <div>
 $$
@@ -500,7 +645,7 @@ r_2 & = & 0.r_{2,1} r_{2,2} \mathbf{r_{2,3}} \dots\\
 $$
 </div>
 
-On construit le réel $r \coloneqq 0.c_1 c_2 c_3 \dots$ dont la $i$ème décimale vaut $c_i \coloneqq 5$ si $r_{i-1, i} \neq 5$ et $c_i \coloneqq 4$ sinon. Le réel $r$ est dans $[0, 1]$ et son développement ne contient ni $0$ ni $9$ : c'est son unique développement décimal. Il diffère de celui de $r_{i-1}$ à la $i$ème décimale, donc $r \neq r_{i-1}$ pour tout $i \geq 1$. C'est une contradiction : $r$ devrait apparaître dans la numérotation.
+On construit le réel $r \coloneqq 0.c\_1 c\_2 c\_3 \dots$ dont la $i$ème décimale vaut $c\_i \coloneqq 5$ si $r\_{i-1, i} \neq 5$ et $c\_i \coloneqq 4$ sinon. Le réel $r$ est dans $[0, 1]$ et son développement ne contient ni $0$ ni $9$ : c'est son unique développement décimal. Il diffère de celui de $r\_{i-1}$ à la $i$ème décimale, donc $r \neq r\_{i-1}$ pour tout $i \geq 1$. C'est une contradiction : $r$ devrait apparaître dans la numérotation.
 {% enddetails %}
 
 Comme $[0, 1] \subseteq \mathbb{R}$, l'ensemble $\mathbb{R}$ n'est pas dénombrable non plus.
@@ -517,7 +662,7 @@ Soit $f: E \rightarrow \mathcal{P}(E)$ une fonction quelconque. On considère la
 
 <div>
 $$
-D \coloneqq \\{ x \in E \mid x \notin f(x) \\}
+D \coloneqq \{ x \in E \mid x \notin f(x) \}
 $$
 </div>
 
@@ -540,11 +685,11 @@ Montrez que $\mathbb{R}$ et $\mathcal{P}(\mathbb{N})$ ont même cardinal.
 On utilise le théorème de Cantor-Bernstein, et le fait que $\mathcal{P}(\mathbb{N})$ et $\\{0, 1\\}^\mathbb{N}$ ont même cardinal :
 
 - $\mathbb{R}$ s'injecte dans $\mathcal{P}(\mathbb{Q})$ par $x \mapsto \\{ q \in \mathbb{Q} \mid q < x \\}$ (deux réels différents sont séparés par un rationnel), et $\mathcal{P}(\mathbb{Q})$ est en bijection avec $\mathcal{P}(\mathbb{N})$ puisque $\mathbb{Q}$ est dénombrable,
-- $\\{0, 1\\}^\mathbb{N}$ s'injecte dans $\mathbb{R}$ en associant à la suite $(u_n)_{n \in \mathbb{N}}$ le réel dont le développement décimal est $0.u_0 u_1 u_2 \dots$ : ce développement ne contient que des $0$ et des $1$ et ne finit donc pas par une infinité de $9$, il est l'unique développement décimal de ce réel.
+- $\\{0, 1\\}^\mathbb{N}$ s'injecte dans $\mathbb{R}$ en associant à la suite $(u\_n)\_{n \in \mathbb{N}}$ le réel dont le développement décimal est $0.u\_0 u\_1 u\_2 \dots$ : ce développement ne contient que des $0$ et des $1$ et ne finit donc pas par une infinité de $9$, il est l'unique développement décimal de ce réel.
 
 {% enddetails %}
 
-On note $2^{\aleph_0} \coloneqq |\mathcal{P}(\mathbb{N})| = |\mathbb{R}|$ le cardinal du continu. Savoir s'il existe un ensemble de cardinal strictement compris entre $\aleph_0$ et $2^{\aleph_0}$ est l'[hypothèse du continu](https://fr.wikipedia.org/wiki/Hypoth%C3%A8se_du_continu) : Gödel (1938) puis Cohen (1963) ont montré qu'elle ne pouvait être ni démontrée ni réfutée avec les axiomes usuels des mathématiques.
+On note $2^{\aleph\_0} \coloneqq |\mathcal{P}(\mathbb{N})| = |\mathbb{R}|$ le cardinal du continu. Savoir s'il existe un ensemble de cardinal strictement compris entre $\aleph\_0$ et $2^{\aleph\_0}$ est l'[hypothèse du continu](https://fr.wikipedia.org/wiki/Hypoth%C3%A8se_du_continu) : Gödel (1938) puis Cohen (1963) ont montré qu'elle ne pouvait être ni démontrée ni réfutée avec les axiomes usuels des mathématiques.
 
 {% retenir %}
 
@@ -553,3 +698,9 @@ On note $2^{\aleph_0} \coloneqq |\mathcal{P}(\mathbb{N})| = |\mathbb{R}|$ le car
 - $\\{0, 1\\}^\mathbb{N}$, $\mathcal{P}(\mathbb{N})$, $\mathbb{R}$ et l'ensemble $\mathbb{N}^\mathbb{N}$ des fonctions de $\mathbb{N}$ dans $\mathbb{N}$ ne sont pas dénombrables : on le démontre par l'argument diagonal de Cantor.
 
 {% endretenir %}
+
+
+
+## tbd a recaser 
+
+Une suite finie $(u\_1, \dots, u\_n)$ est un $n$-uplet, c'est-à-dire un élément de $E^n$. Les mots sont donc les suites finies de lettres, et $\\{0, 1\\}^\star$ (suites finies de bits) est très différent de $\\{0, 1\\}^\mathbb{N}$ (suites infinies de bits) : lk'un dénombrable, l'autre non.

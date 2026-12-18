@@ -69,7 +69,7 @@ Pour le deuxième, on remarque que $s(n)$ finit par $1$ si et seulement si $n = 
 Pour le troisième, on montre par récurrence sur les mots $1 \dots 1$ que $A$ contient tous les entiers qui ne sont pas plus longs. C'est vrai pour $\varepsilon$. Supposons que $A$ contienne tous les entiers pas plus longs que $1 \dots 1$ ($k$ fois). Le successeur de ce dernier est $10 \dots 0$, qui est donc dans $A$. Les définitions de $s(u0)$ et de $s(u1)$ montrent que, pour un mot de $k + 1$ bits autre que $1\dots 1$, le successeur est le mot suivant de même longueur dans l'ordre du dictionnaire. En partant de $10\dots 0$, on obtient ainsi tous les entiers de $k + 1$ bits jusqu'à $1 \dots 1$ ($k + 1$ fois), qui sont tous dans $A$.
 {% enddetails %}
 
-Les axiomes de Peano suffisent à [définir l'addition, la multiplication et l'ordre](/cours/misc/récurrence/#tout-se-construit-par-recursion) : nos mots binaires **sont** les entiers. On démontre alors par récurrence que le mot $b_{k-1} \dots b_1 b_0$ correspond à l'entier :
+Les axiomes de Peano suffisent à [définir l'addition, la multiplication et l'ordre](/cours/misc/récurrence/#tout-se-construit-par-recursion) : nos mots binaires **sont** les entiers. On démontre alors par récurrence que le mot $b\_{k-1} \dots b\_1 b\_0$ correspond à l'entier :
 
 <div>
 $$
@@ -77,7 +77,7 @@ $$
 $$
 </div>
 
-C'est ce que l'on appelle l'écriture en base 2. Le bit $b_0$, à droite, est le **_bit de poids faible_**.
+C'est ce que l'on appelle l'écriture en base 2. Le bit $b\_0$, à droite, est le **_bit de poids faible_**.
 
 {% info %}
 L'addition définie par Peano ($a + s(b) \coloneqq s(a + b)$) applique $b$ fois le successeur : son nombre d'opérations est de l'ordre de $2^k$ pour des entiers de $k$ bits. L'addition posée de l'école, bit à bit avec retenue, en fait de l'ordre de $k$. Ce sont deux algorithmes différents qui calculent [la même fonction](../fonctions-algorithmes/#fonctions-et-algorithmes). De même, l'ordre $a \leq b$ se teste directement sur les mots : le plus court est le plus petit et, à longueur égale, on compare dans l'ordre du dictionnaire.
@@ -86,29 +86,29 @@ L'addition définie par Peano ($a + s(b) \coloneqq s(a + b)$) applique $b$ fois 
 Les autres ensembles de nombres se construisent à partir de $\mathbb{N}$ et se codent eux aussi par des mots : un **_entier relatif_** de $\mathbb{Z}$ est un signe et un entier naturel, et un **_rationnel_** de $\mathbb{Q}$ est une fraction irréductible $\frac{p}{q}$ avec $p \in \mathbb{Z}$ et $q \in \mathbb{N} \backslash \\{0\\}$, c'est-à-dire un couple d'entiers.
 
 {% exercice %}
-Montrez que $(1\dots 1)_2 = 2^k - 1$ lorsque le mot contient $k$ fois le bit $1$, et que $s(1\dots1) = 10\dots0$ est bien cohérent avec cette égalité.
+Montrez que $(1\dots 1)\_2 = 2^k - 1$ lorsque le mot contient $k$ fois le bit $1$, et que $s(1\dots1) = 10\dots0$ est bien cohérent avec cette égalité.
 {% endexercice %}
 {% details "corrigé" %}
-On a $(1\dots 1)_2 = \sum_{i=0}^{k-1} 2^i = 2^k - 1$ (somme géométrique). Son successeur doit valoir $2^k$, et $(10\dots 0)_2$ avec $k$ fois le bit $0$ vaut bien $2^k$.
+On a $(1\dots 1)\_2 = \sum\_{i=0}^{k-1} 2^i = 2^k - 1$ (somme géométrique). Son successeur doit valoir $2^k$, et $(10\dots 0)\_2$ avec $k$ fois le bit $0$ vaut bien $2^k$.
 {% enddetails %}
 
 ## <span id="réels"></span>Nombres réels
 
-Un réel possède en général une infinité de chiffres après la virgule : on ne peut plus se contenter de mots, il faut des suites **infinies** de bits. Une telle suite $(b_i)_{i \geq 1}$ associe un bit $b_i \in \\{0, 1\\}$ à chaque entier $i \geq 1$ : c'est une [fonction](../fonctions-cardinalité/#fonction) de $\mathbb{N} \backslash \\{0\\}$ dans $\\{0, 1\\}$.
+Un réel possède en général une infinité de chiffres après la virgule : on ne peut plus se contenter de mots, il faut des suites **infinies** de bits. Une telle suite $(b\_i)\_{i \geq 1}$ associe un bit $b\_i \in \\{0, 1\\}$ à chaque entier $i \geq 1$ : c'est une [fonction](../fonctions-cardinalité/#fonction) de $\mathbb{N} \backslash \\{0\\}$ dans $\\{0, 1\\}$.
 
-On va construire les réels à partir de ces suites, **sans les supposer connus**. On ne peut donc pas définir un réel comme la limite de la somme $\sum_i b_i 2^{-i}$ : une limite est un réel, ce serait circulaire. On commence par les réels de l'intervalle $[0, 1[$.
+On va construire les réels à partir de ces suites, **sans les supposer connus**. On ne peut donc pas définir un réel comme la limite de la somme $\sum\_i b\_i 2^{-i}$ : une limite est un réel, ce serait circulaire. On commence par les réels de l'intervalle $[0, 1[$.
 
 {% definition "Réels de $[0, 1[$" %}
-Un **_réel de $[0, 1[$_** est une suite infinie de bits $(b_i)_{i \geq 1}$ qui **ne finit pas par une infinité de $1$**. On le note $(0.b_1 b_2 b_3 \dots)_2$ et on note $\mathbb{I}$ l'ensemble de ces réels.
+Un **_réel de $[0, 1[$_** est une suite infinie de bits $(b\_i)\_{i \geq 1}$ qui **ne finit pas par une infinité de $1$**. On le note $(0.b\_1 b\_2 b\_3 \dots)\_2$ et on note $\mathbb{I}$ l'ensemble de ces réels.
 
-Deux réels $x = (0.b_1 b_2 \dots)_2$ et $y = (0.b'_1 b'_2 \dots)_2$ différents sont **_ordonnés_** selon le premier indice $k$ où leurs bits diffèrent : $x < y$ si $b_k = 0$ et $b'_k = 1$.
+Deux réels $x = (0.b\_1 b\_2 \dots)\_2$ et $y = (0.b'\_1 b'\_2 \dots)\_2$ différents sont **_ordonnés_** selon le premier indice $k$ où leurs bits diffèrent : $x < y$ si $b\_k = 0$ et $b'\_k = 1$.
 {% enddefinition %}
 
-La notation $(0.b_1 b_2 \dots)_2$ n'est pour l'instant qu'une notation : il n'y a ni somme ni limite. L'ordre est l'[ordre lexicographique](/cours/misc/récurrence/#ordre-lexicographique) (l'ordre du dictionnaire) : deux réels différents sont toujours comparables, l'ordre est **_total_**. La raison pour laquelle on interdit les suites finissant par une infinité de $1$ apparaîtra plus bas.
+La notation $(0.b\_1 b\_2 \dots)\_2$ n'est pour l'instant qu'une notation : il n'y a ni somme ni limite. L'ordre est l'[ordre lexicographique](/cours/misc/récurrence/#ordre-lexicographique) (l'ordre du dictionnaire) : deux réels différents sont toujours comparables, l'ordre est **_total_**. La raison pour laquelle on interdit les suites finissant par une infinité de $1$ apparaîtra plus bas.
 
 ### Préfixes et nombres dyadiques
 
-Les rationnels de la forme $\frac{k}{2^n}$ sont appelés **_nombres dyadiques_**. Le préfixe $b_1 \dots b_n$ d'un réel $x$ est l'écriture en base 2 (éventuellement précédée de $0$) d'un entier $k_n < 2^n$, auquel on associe le dyadique :
+Les rationnels de la forme $\frac{k}{2^n}$ sont appelés **_nombres dyadiques_**. Le préfixe $b\_1 \dots b\_n$ d'un réel $x$ est l'écriture en base 2 (éventuellement précédée de $0$) d'un entier $k\_n < 2^n$, auquel on associe le dyadique :
 
 <div>
 $$
@@ -116,20 +116,20 @@ d_n(x) \coloneqq \frac{(b_1 \dots b_n)_2}{2^n} = \frac{k_n}{2^n}
 $$
 </div>
 
-Inversement, on identifie le dyadique $\frac{k}{2^n} \in [0, 1[$ au réel $(0.b_1 \dots b_n 000 \dots)_2$ où $b_1 \dots b_n$ est l'écriture de $k$ sur $n$ bits : les dyadiques de $[0, 1[$ sont exactement les réels dont les bits finissent par une infinité de $0$. Par exemple $\frac{3}{8} = (0.011000\dots)_2$.
+Inversement, on identifie le dyadique $\frac{k}{2^n} \in [0, 1[$ au réel $(0.b\_1 \dots b\_n 000 \dots)\_2$ où $b\_1 \dots b\_n$ est l'écriture de $k$ sur $n$ bits : les dyadiques de $[0, 1[$ sont exactement les réels dont les bits finissent par une infinité de $0$. Par exemple $\frac{3}{8} = (0.011000\dots)\_2$.
 
 Les dyadiques permettent d'approcher n'importe quel réel :
 
 {% note "**Proposition**" %}
 
-- pour tout $x \in \mathbb{I}$ et tout $n \geq 1$ : $d_n(x) \leq x < d_n(x) + \frac{1}{2^n}$,
+- pour tout $x \in \mathbb{I}$ et tout $n \geq 1$ : $d\_n(x) \leq x < d\_n(x) + \frac{1}{2^n}$,
 - entre deux réels $x < y$ de $\mathbb{I}$, il existe toujours un dyadique $d$ tel que $x < d \leq y$.
 
 {% endnote %}
 {% details "preuve" %}
-Le réel $d_n(x)$ a les mêmes $n$ premiers bits que $x$, suivis de $0$ : il est inférieur ou égal à $x$. Le dyadique $d_n(x) + \frac{1}{2^n} = \frac{k_n + 1}{2^n}$ s'obtient en appliquant le successeur au préfixe $b_1 \dots b_n$. S'il vaut $1$, il est plus grand que tout élément de $\mathbb{I}$. Sinon, soit $j \leq n$ l'indice du dernier $0$ du préfixe : $d_n(x) + \frac{1}{2^n}$ a les mêmes bits que $x$ avant $j$ et un $1$ en position $j$, où $x$ a un $0$ : il est strictement plus grand que $x$.
+Le réel $d\_n(x)$ a les mêmes $n$ premiers bits que $x$, suivis de $0$ : il est inférieur ou égal à $x$. Le dyadique $d\_n(x) + \frac{1}{2^n} = \frac{k\_n + 1}{2^n}$ s'obtient en appliquant le successeur au préfixe $b\_1 \dots b\_n$. S'il vaut $1$, il est plus grand que tout élément de $\mathbb{I}$. Sinon, soit $j \leq n$ l'indice du dernier $0$ du préfixe : $d\_n(x) + \frac{1}{2^n}$ a les mêmes bits que $x$ avant $j$ et un $1$ en position $j$, où $x$ a un $0$ : il est strictement plus grand que $x$.
 
-Si $x < y$ diffèrent pour la première fois à l'indice $k$, le dyadique $d \coloneqq d_k(y)$ vérifie $d \leq y$, a les mêmes bits que $x$ avant $k$ et un $1$ en position $k$ où $x$ a un $0$ : $x < d$.
+Si $x < y$ diffèrent pour la première fois à l'indice $k$, le dyadique $d \coloneqq d\_k(y)$ vérifie $d \leq y$, a les mêmes bits que $x$ avant $k$ et un $1$ en position $k$ où $x$ a un $0$ : $x < d$.
 {% enddetails %}
 
 ### Borne supérieure
@@ -140,19 +140,19 @@ La propriété fondamentale des réels, celle qui manque aux rationnels, est l'e
 Toute partie non vide $A$ de $\mathbb{I}$ admet une **_borne supérieure_** dans $\mathbb{I} \cup \\{1\\}$ : un plus petit élément parmi ceux qui sont plus grands ou égaux à tous les éléments de $A$.
 {% endnote %}
 {% details "preuve" %}
-On construit la borne supérieure bit par bit. On pose $A_0 \coloneqq A$ puis, pour $i \geq 1$ :
+On construit la borne supérieure bit par bit. On pose $A\_0 \coloneqq A$ puis, pour $i \geq 1$ :
 
-- $s_i$ est le plus grand des $i$èmes bits des éléments de $A_{i-1}$,
-- $A_i$ est l'ensemble des éléments de $A_{i-1}$ dont le $i$ème bit vaut $s_i$.
+- $s\_i$ est le plus grand des $i$èmes bits des éléments de $A\_{i-1}$,
+- $A\_i$ est l'ensemble des éléments de $A\_{i-1}$ dont le $i$ème bit vaut $s\_i$.
 
-Les ensembles $A_i$ ne sont jamais vides et la suite $s = (s_i)_{i \geq 1}$ est plus grande ou égale (dans l'ordre lexicographique) à tout $a \in A$ : si $a \neq s$ et que $k$ est le premier indice où ils diffèrent, alors $a \in A_{k-1}$, donc $a_k \leq s_k$ et donc $a_k = 0 < 1 = s_k$.
+Les ensembles $A\_i$ ne sont jamais vides et la suite $s = (s\_i)\_{i \geq 1}$ est plus grande ou égale (dans l'ordre lexicographique) à tout $a \in A$ : si $a \neq s$ et que $k$ est le premier indice où ils diffèrent, alors $a \in A\_{k-1}$, donc $a\_k \leq s\_k$ et donc $a\_k = 0 < 1 = s\_k$.
 
-Si $s$ ne finit pas par une infinité de $1$, c'est un élément de $\mathbb{I}$ et c'est le plus petit majorant : si $m < s$ diffère de $s$ pour la première fois à l'indice $k$, tout élément de $A_k$ a les mêmes $k$ premiers bits que $s$ et est donc strictement plus grand que $m$, qui n'est pas un majorant.
+Si $s$ ne finit pas par une infinité de $1$, c'est un élément de $\mathbb{I}$ et c'est le plus petit majorant : si $m < s$ diffère de $s$ pour la première fois à l'indice $k$, tout élément de $A\_k$ a les mêmes $k$ premiers bits que $s$ et est donc strictement plus grand que $m$, qui n'est pas un majorant.
 
-Si $s$ finit par une infinité de $1$, soit $s = (0.s_1 \dots s_{j-1} 0 111\dots)_2$ et la borne supérieure est le dyadique $(0.s_1 \dots s_{j-1} 1000 \dots)_2$, soit $s = (0.111\dots)_2$ et la borne supérieure est $1$ : aucun élément de $\mathbb{I}$ ne se trouve lexicographiquement entre $s$ et ce majorant, et le raisonnement précédent s'applique.
+Si $s$ finit par une infinité de $1$, soit $s = (0.s\_1 \dots s\_{j-1} 0 111\dots)\_2$ et la borne supérieure est le dyadique $(0.s\_1 \dots s\_{j-1} 1000 \dots)\_2$, soit $s = (0.111\dots)\_2$ et la borne supérieure est $1$ : aucun élément de $\mathbb{I}$ ne se trouve lexicographiquement entre $s$ et ce majorant, et le raisonnement précédent s'applique.
 {% enddetails %}
 
-Par exemple la borne supérieure de l'ensemble des dyadiques $(0.01)_2$, $(0.011)_2$, $(0.0111)_2$, _etc_ est $(0.1)_2$ : c'est la raison pour laquelle la suite $(0.0111\dots)_2$ ne définit pas un nouveau réel, elle « vaut » $(0.1000\dots)_2$, comme $0.999\dots = 1$ en base 10. Interdire les suites qui finissent par une infinité de $1$ revient à choisir un unique représentant pour chaque réel.
+Par exemple la borne supérieure de l'ensemble des dyadiques $(0.01)\_2$, $(0.011)\_2$, $(0.0111)\_2$, _etc_ est $(0.1)\_2$ : c'est la raison pour laquelle la suite $(0.0111\dots)\_2$ ne définit pas un nouveau réel, elle « vaut » $(0.1000\dots)\_2$, comme $0.999\dots = 1$ en base 10. Interdire les suites qui finissent par une infinité de $1$ revient à choisir un unique représentant pour chaque réel.
 
 ### Tous les réels
 
@@ -162,13 +162,13 @@ Un réel quelconque est un entier relatif (sa **_partie entière_**) et un réel
 L'ensemble des **_réels_** est $\mathbb{R} \coloneqq \mathbb{Z} \times \mathbb{I}$, le couple $(n, x)$ représentant le réel $n + x$. Les réels sont ordonnés selon leur partie entière puis, à partie entière égale, selon leur partie fractionnaire.
 {% enddefinition %}
 
-Les opérations se définissent à partir des dyadiques, sur lesquels on sait calculer puisque ce sont des rationnels. Par exemple, pour deux réels $x$ et $y$ positifs, $x + y$ est la borne supérieure des sommes $d_n(x) + d_n(y)$ pour $n \geq 1$, et $x \cdot y$ celle des produits $d_n(x) \cdot d_n(y)$. On démontre alors, ce qui est long mais sans difficulté, que :
+Les opérations se définissent à partir des dyadiques, sur lesquels on sait calculer puisque ce sont des rationnels. Par exemple, pour deux réels $x$ et $y$ positifs, $x + y$ est la borne supérieure des sommes $d\_n(x) + d\_n(y)$ pour $n \geq 1$, et $x \cdot y$ celle des produits $d\_n(x) \cdot d\_n(y)$. On démontre alors, ce qui est long mais sans difficulté, que :
 
 {% note "**Théorème**" %}
 L'ensemble $\mathbb{R}$ ainsi construit est un corps totalement ordonné qui contient $\mathbb{Q}$ et dans lequel toute partie non vide et majorée admet une borne supérieure.
 {% endnote %}
 
-Ce sont exactement les propriétés qui caractérisent les réels : tous les cours de mathématiques en découlent. On peut alors **démontrer** ce qui n'était qu'une notation : comme $0 \leq x - d_n(x) < 2^{-n}$, les dyadiques $d_n(x)$ tendent vers $x$ et :
+Ce sont exactement les propriétés qui caractérisent les réels : tous les cours de mathématiques en découlent. On peut alors **démontrer** ce qui n'était qu'une notation : comme $0 \leq x - d\_n(x) < 2^{-n}$, les dyadiques $d\_n(x)$ tendent vers $x$ et :
 
 <div>
 $$
@@ -176,7 +176,7 @@ $$
 $$
 </div>
 
-On dit que la suite $(b_i)_{i \geq 1}$ est le **_développement binaire_** du réel.
+On dit que la suite $(b\_i)\_{i \geq 1}$ est le **_développement binaire_** du réel.
 
 {% retenir %}
 
@@ -187,7 +187,7 @@ On dit que la suite $(b_i)_{i \geq 1}$ est le **_développement binaire_** du r�
 {% endretenir %}
 
 {% attention %}
-Même si un réel est une suite de bits, ses opérations ne se calculent pas bit à bit. Pour connaître le premier bit de $(0.0101\dots)_2 + (0.1010\dots)_2$, il faut savoir si une retenue finira par arriver de la droite : tant que les bits lus donnent une somme $(0.11\dots1)_2$, on ne peut pas conclure. C'est une première indication que [calculer avec les réels](/cours/algorithmie/1-algorithme/bases-théoriques/calculabilité/) est délicat.
+Même si un réel est une suite de bits, ses opérations ne se calculent pas bit à bit. Pour connaître le premier bit de $(0.0101\dots)\_2 + (0.1010\dots)\_2$, il faut savoir si une retenue finira par arriver de la droite : tant que les bits lus donnent une somme $(0.11\dots1)\_2$, on ne peut pas conclure. C'est une première indication que [calculer avec les réels](/cours/algorithmie/1-algorithme/bases-théoriques/calculabilité/) est délicat.
 {% endattention %}
 
 C'est cette construction qui permet de montrer qu'[il y a strictement plus de réels que d'entiers](../fonctions-cardinalité/#non-dénombrable) et c'est elle qu'utilise la définition des [réels calculables](/cours/algorithmie/1-algorithme/bases-théoriques/calculabilité/) : un réel est calculable s'il existe un algorithme qui, pour tout $i$, rend son $i$ème bit.
@@ -204,7 +204,7 @@ $$
 
 Ces inégalités ne font intervenir que des rationnels : on n'a pas besoin des réels pour calculer les bits d'un rationnel.
 
-Lorsque le rationnel n'est pas dyadique, le développement est infini mais se répète. On dit qu'une suite $(b_i)_{i \geq 1}$ est **_ultimement périodique_** s'il existe deux entiers $n_0 \geq 0$ et $T \geq 1$ tels que $b_{i + T} = b_i$ pour tout $i > n_0$ : après les $n_0$ premiers bits, le même motif de $T$ bits se répète indéfiniment. Par exemple :
+Lorsque le rationnel n'est pas dyadique, le développement est infini mais se répète. On dit qu'une suite $(b\_i)\_{i \geq 1}$ est **_ultimement périodique_** s'il existe deux entiers $n\_0 \geq 0$ et $T \geq 1$ tels que $b\_{i + T} = b\_i$ pour tout $i > n\_0$ : après les $n\_0$ premiers bits, le même motif de $T$ bits se répète indéfiniment. Par exemple :
 
 <div>
 $$
@@ -216,17 +216,17 @@ $$
 Un réel $x \in [0, 1[$ est rationnel si et seulement si son développement binaire est ultimement périodique.
 {% endnote %}
 {% details "preuve", "open" %}
-Soit $x = \frac{p}{q}$ avec $0 \leq p < q$. L'encadrement s'écrit $k_n q \leq 2^n p < (k_n + 1) q$ avec $k_n \coloneqq (b_1 \dots b_n)_2$ : $k_n$ est le quotient de la division euclidienne de $2^n p$ par $q$. Notons $r_n \coloneqq 2^n p - k_n q$ son reste. Comme $k_n = 2k_{n-1} + b_n$, on a $r_0 = p$ et, pour $i \geq 1$ :
+Soit $x = \frac{p}{q}$ avec $0 \leq p < q$. L'encadrement s'écrit $k\_n q \leq 2^n p < (k\_n + 1) q$ avec $k\_n \coloneqq (b\_1 \dots b\_n)\_2$ : $k\_n$ est le quotient de la division euclidienne de $2^n p$ par $q$. Notons $r\_n \coloneqq 2^n p - k\_n q$ son reste. Comme $k\_n = 2k\_{n-1} + b\_n$, on a $r\_0 = p$ et, pour $i \geq 1$ :
 
-- $b_i = \left\lfloor \frac{2 r_{i-1}}{q} \right\rfloor$,
-- $r_i = 2 r_{i-1} - b_i q$, c'est-à-dire que $r_i$ est le reste de la division de $2 r_{i-1}$ par $q$.
+- $b\_i = \left\lfloor \frac{2 r\_{i-1}}{q} \right\rfloor$,
+- $r\_i = 2 r\_{i-1} - b\_i q$, c'est-à-dire que $r\_i$ est le reste de la division de $2 r\_{i-1}$ par $q$.
 
-C'est la division posée, en base 2. Chaque bit $b_i$ et le reste $r_i$ ne dépendent que du reste précédent $r_{i-1}$, qui ne peut prendre que $q$ valeurs : il existe donc deux indices $n_0 < n_0 + T$ tels que $r_{n_0} = r_{n_0 + T}$ et, à partir de là, les bits et les restes se répètent avec une période $T$.
+C'est la division posée, en base 2. Chaque bit $b\_i$ et le reste $r\_i$ ne dépendent que du reste précédent $r\_{i-1}$, qui ne peut prendre que $q$ valeurs : il existe donc deux indices $n\_0 < n\_0 + T$ tels que $r\_{n\_0} = r\_{n\_0 + T}$ et, à partir de là, les bits et les restes se répètent avec une période $T$.
 
-Réciproquement, si $(b_i)$ est ultimement périodique, on note $a \coloneqq (b_1 \dots b_{n_0})_2$ et $m \coloneqq (b_{n_0 + 1} \dots b_{n_0 + T})_2$ les entiers écrits en base 2 par le début et par le motif. Alors $2^{n_0} x = a + y$ avec $y = (0.b_{n_0+1} b_{n_0+2} \dots)_2$, qui vérifie $2^T y = m + y$. On en déduit $y = \frac{m}{2^T - 1}$ puis $x = \frac{1}{2^{n_0}}\left(a + \frac{m}{2^T - 1}\right)$, qui est rationnel.
+Réciproquement, si $(b\_i)$ est ultimement périodique, on note $a \coloneqq (b\_1 \dots b\_{n\_0})\_2$ et $m \coloneqq (b\_{n\_0 + 1} \dots b\_{n\_0 + T})\_2$ les entiers écrits en base 2 par le début et par le motif. Alors $2^{n\_0} x = a + y$ avec $y = (0.b\_{n\_0+1} b\_{n\_0+2} \dots)\_2$, qui vérifie $2^T y = m + y$. On en déduit $y = \frac{m}{2^T - 1}$ puis $x = \frac{1}{2^{n\_0}}\left(a + \frac{m}{2^T - 1}\right)$, qui est rationnel.
 {% enddetails %}
 
-La preuve donne un algorithme pour calculer les $n$ premiers bits d'une fraction $\frac{p}{q}$ de $[0, 1[$, la case `B[i]`{.language-} contenant le bit $b_{i+1}$ :
+La preuve donne un algorithme pour calculer les $n$ premiers bits d'une fraction $\frac{p}{q}$ de $[0, 1[$, la case `B[i]`{.language-} contenant le bit $b\_{i+1}$ :
 
 ```pseudocode
 algorithme bits(p: int, q: int, n: int) → []int:
@@ -257,25 +257,48 @@ print(bits(1, 3, 8))  # [0, 1, 0, 1, 0, 1, 0, 1]
 
 On peut en tirer deux conséquences :
 
-- **les rationnels approchent tous les réels** : les dyadiques $d_n(x)$ sont des rationnels à distance au plus $2^{-n}$ de $x$, et entre deux réels distincts il y a toujours un dyadique, donc un rationnel ($\mathbb{Q}$ est **_dense_** dans $\mathbb{R}$),
+- **les rationnels approchent tous les réels** : les dyadiques $d\_n(x)$ sont des rationnels à distance au plus $2^{-n}$ de $x$, et entre deux réels distincts il y a toujours un dyadique, donc un rationnel ($\mathbb{Q}$ est **_dense_** dans $\mathbb{R}$),
 - **les rationnels sont rares** : les suites ultimement périodiques se décrivent par un nombre fini de bits (le début et le motif), elles forment donc un ensemble [dénombrable](../fonctions-cardinalité/#dénombrable), alors que les suites infinies de bits n'en forment [pas un](../fonctions-cardinalité/#non-dénombrable). Presque tous les réels sont irrationnels, et leurs bits ne se répètent jamais.
 
 {% exercice %}
 Donnez le développement binaire de $\frac{1}{5}$ et de $\frac{2}{7}$.
 {% endexercice %}
 {% details "corrigé" %}
-Pour $\frac{1}{5}$, les restes successifs sont $1, 2, 4, 3, 1, \dots$ et les bits $0, 0, 1, 1$, d'où $\frac{1}{5} = (0.00110011\dots)_2$, de période $T = 4$.
+Pour $\frac{1}{5}$, les restes successifs sont $1, 2, 4, 3, 1, \dots$ et les bits $0, 0, 1, 1$, d'où $\frac{1}{5} = (0.00110011\dots)\_2$, de période $T = 4$.
 
-Pour $\frac{2}{7}$, les restes successifs sont $2, 4, 1, 2, \dots$ et les bits $0, 1, 0$, d'où $\frac{2}{7} = (0.010010\dots)_2$, de période $T = 3$.
+Pour $\frac{2}{7}$, les restes successifs sont $2, 4, 1, 2, \dots$ et les bits $0, 1, 0$, d'où $\frac{2}{7} = (0.010010\dots)\_2$, de période $T = 3$.
 {% enddetails %}
 
 {% exercice %}
-Quel est le rationnel dont le développement binaire est $(0.1\,011\,011\,011\dots)_2$ ?
+Quel est le rationnel dont le développement binaire est $(0.1\\,011\\,011\\,011\dots)\_2$ ?
 {% endexercice %}
 {% details "corrigé" %}
-Avec les notations de la preuve, $n_0 = 1$, $a = (1)_2 = 1$, $T = 3$ et $m = (011)_2 = 3$. On a donc $y = \frac{3}{7}$ et $x = \frac{1}{2}\left(1 + \frac{3}{7}\right) = \frac{5}{7}$.
+Avec les notations de la preuve, $n\_0 = 1$, $a = (1)\_2 = 1$, $T = 3$ et $m = (011)\_2 = 3$. On a donc $y = \frac{3}{7}$ et $x = \frac{1}{2}\left(1 + \frac{3}{7}\right) = \frac{5}{7}$.
 {% enddetails %}
 
 {% info %}
-Le type `float`{.language-} des langages de programmation n'est ni l'un ni l'autre : il ne contient qu'un nombre fini de nombres dyadiques (un nombre fini de bits après la virgule, multiplié par une puissance de 2). Par exemple $0.1 = \frac{1}{10}$, dont le développement binaire $(0.000110011\dots)_2$ est infini, n'est pas un `float`{.language-} : il est arrondi au `float`{.language-} le plus proche, ce qui explique que `0.1 + 0.2 == 0.3`{.language-python} vaut `False`{.language-python} en python.
+Le type `float`{.language-} des langages de programmation n'est ni l'un ni l'autre : il ne contient qu'un nombre fini de nombres dyadiques (un nombre fini de bits après la virgule, multiplié par une puissance de 2). Par exemple $0.1 = \frac{1}{10}$, dont le développement binaire $(0.000110011\dots)\_2$ est infini, n'est pas un `float`{.language-} : il est arrondi au `float`{.language-} le plus proche, ce qui explique que `0.1 + 0.2 == 0.3`{.language-python} vaut `False`{.language-python} en python.
 {% endinfo %}
+
+
+## misc a mettre a la place
+
+Les suites infinies de bits permettent de coder les parties de $\mathbb{N}$, comme les [mots caractéristiques](../fonctions-cardinalité/#mot-caractéristique) codent les parties d'un ensemble fini : on associe à $A \subseteq \mathbb{N}$ la suite $(b\_i)\_{i \in \mathbb{N}}$ telle que :
+
+<div>
+$$
+b_i \coloneqq \begin{cases}
+1 & \text{si } i \in A\\
+0 & \text{sinon}
+\end{cases}
+$$
+</div>
+
+Par exemple :
+
+- l'ensemble des entiers pairs correspond à la suite $1, 0, 1, 0, \dots$,
+- la partie $\\{1, 2\\}$ correspond à la suite $0, 1, 1, 0, 0, 0, \dots$
+
+Chaque partie de $\mathbb{N}$ correspond à une unique suite de bits et chaque suite de bits à une unique partie de $\mathbb{N}$. Les parties **finies** de $\mathbb{N}$ correspondent exactement aux suites ultimement constantes égales à $0$.
+
+On verra dans la [partie suivante](../fonctions-cardinalité/#ensemble-fonctions) qu'une suite d'éléments de $E$ n'est rien d'autre qu'une fonction de $\mathbb{N}$ dans $E$ : on note $E^\mathbb{N}$ l'ensemble des suites d'éléments de $E$. Par exemple $\\{0, 1\\}^\mathbb{N}$ est l'ensemble des suites infinies de bits.

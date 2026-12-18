@@ -143,6 +143,11 @@ $$
 </div>
 ```
 
+Inline math goes through markdown before MathJax sees it; display math inside `<div>` does not (it is an HTML block). Hence:
+
+- in inline math, any backslash before ASCII punctuation is eaten by markdown, so double it: set braces `$\\{0, 1\\}$`, spaces `\\,` `\\;`. In display math write them normally: `\{0, 1\}`, `\,`;
+- in inline math, write subscripts `\_`: two `_` next to punctuation in the same paragraph (`$(u_i)_{i \in \mathbb{N}}$ … $(v_i)_{i \geq 0}$`) are read as emphasis, and the `{…}` that follows can be swallowed as a markdown-it-attrs attribute. Write `$(u_i)\_{i \in \mathbb{N}}$`. Display math keeps plain `_`.
+
 When introducing a notation (defining a quantity), use `:=` written `\coloneqq`, not `=`: `$r \coloneqq |c_{01} - c_{10}|$`. Keep `=` for equalities that are stated or proved.
 
 Logarithms are written `\ln` (e.g. `$\mathcal{O}(n\ln(n))$`, `\ln^2(n)`), never a bare `\log`. Use `\log` only with an explicit base: `\log_2(n)`, `\log_b(n)`, `\log_{10}(n)`.
