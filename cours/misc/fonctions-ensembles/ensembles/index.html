@@ -109,7 +109,18 @@
   </div>
   
 
-  <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
+  <p>On suppose connus, au moins intuitivement, les ensembles de nombres usuels :</p>
+<ul>
+<li>$\mathbb{N} \coloneqq \{0, 1, 2, \dots \}$ l'ensemble des entiers positifs (qui contient $0$),</li>
+<li>$\mathbb{Z}$ l'ensemble des entiers relatifs,</li>
+<li>$\mathbb{Q}$ l'ensemble des fractions (rationnels),</li>
+<li>$\mathbb{R}$ l'ensemble des réels, et $[a, b]$ l'intervalle des réels $x$ tels que $a \leq x \leq b$ ($[a, b[$ si l'on exclut $b$, <em>etc</em>).</li>
+</ul>
+<p>Un ensemble est une collection d'objets, appelés ses <strong><em>éléments</em></strong>. Cantor le définissait comme :</p>
+<blockquote>
+<p>« <em>un groupement en un tout d'objets bien distincts de notre intuition ou de notre pensée</em> » (Cantor, 1895)</p>
+</blockquote>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
 </svg>
@@ -117,11 +128,7 @@
 <p><a href="https://fr.wikipedia.org/wiki/Ensemble">Ensemble</a></p>
 </div>
 </div>
-<p>Intuitivement, un ensemble est une collection d'objets, appelés ses <strong><em>éléments</em></strong>. Cantor le définissait en 1895 comme :</p>
-<blockquote>
-<p>« <em>un groupement en un tout d'objets bien distincts de notre intuition ou de notre pensée</em> »</p>
-</blockquote>
-<p>On ne définit pas plus précisément ici ce qu'est un ensemble. On partira uniquement de la notion d'appartenance, pour définir tout le reste.</p>
+<p>On ne définira pas plus précisément ici ce qu'est un ensemble, on partira uniquement de cette notion d'appartenance pour définir tout le reste.</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -133,17 +140,53 @@
 <p>On note $x \in E$ le fait que $x$ est un <strong><em>élément</em></strong> de l'ensemble $E$ (on dit que $x$ <strong><em>appartient</em></strong> à $E$), et $x \notin E$ sinon.</p>
 </div>
 </div>
-<p>Un ensemble est entièrement déterminé par ses éléments : <strong>deux ensembles sont égaux s'ils ont les mêmes éléments</strong>. En conséquence :</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Les éléments d'un ensemble peuvent eux-mêmes être des ensembles : $\{1\} \in \{\{1\}, 2\}$.</p>
+</div>
+</div>
+<p>Notre définition nous permet de décrire un ensemble de deux façons :</p>
+<ul>
+<li>En donnant la liste de ses éléments : $\{a, b, c\}$. C'est possible pour un ensemble fini et, avec des points de suspension, pour certains ensembles infinis comme $\{0, 1, 2, \dots\}$ (comme on l'a fait plus haut pour définir les entiers). C'est une description <strong><em>en extension</em></strong>.</li>
+<li>En donnant une propriété caractérisant ses éléments parmi ceux d'un autre ensemble <strong>déjà connu</strong>. Par exemple : $\{ n \mid n \in \mathbb{N}, n \text{ est pair} \}$ est l'ensemble des entiers pairs (la virgule se lit « et »). Ou plus généralement, $\{x \mid x \in E, P(x)\}$ est l'ensemble des éléments $x$ de $E$ pour lesquels la propriété $P(x)$ est vraie. C'est une description <strong><em>en compréhension</em></strong>. L'une des conditions doit toujours placer les éléments dans un ensemble déjà connu, ici $x \in E$ (voir le paradoxe de Russell ci-après).</li>
+</ul>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Paradoxe de Russell</strong></p>
+</div><div class="pl-8 mr-8">
+<p>La définition intuitive des ensembles mène à des contradictions si l'on autorise n'importe quelle propriété en compréhension, sans partir d'un ensemble déjà connu. Considérons « l'ensemble » des ensembles qui ne sont pas éléments d'eux-mêmes :</p>
+<div>
+$$
+E \coloneqq \{x \mid x \notin x\}
+$$
+</div>
+<p>Si $E \in E$, alors $E \notin E$ par définition de $E$, et si $E \notin E$, alors $E \in E$. Les deux cas sont impossibles : $E$ ne peut pas être un ensemble. C'est le <a href="https://fr.wikipedia.org/wiki/Paradoxe_de_Russell">paradoxe de Russell</a> (1901). Notre définition, qui part d'un ensemble déjà connus (comme les ensembles d'entiers finis ou infinis), evite ce genre de soucis.</p>
+</div>
+</div>
+<h2 id="inclusions-et-egalite">Inclusions et égalité</h2>
+<p>Un ensemble est entièrement déterminé par ses éléments :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Égalité)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Deux ensembles sont <strong><em>égaux</em></strong> s'ils ont les mêmes éléments.</p>
+</div>
+</div>
+<p>En conséquence :</p>
 <ul>
 <li>l'ordre ne compte pas : $\{1, 2\} = \{2, 1\}$,</li>
 <li>les répétitions ne comptent pas : $\{1, 1, 2\} = \{1, 2\}$, un objet ne peut pas appartenir « deux fois » à un ensemble,</li>
 <li>il n'existe qu'un seul ensemble sans élément, l'<strong><em>ensemble vide</em></strong>, noté $\varnothing$.</li>
-</ul>
-<p>Les éléments d'un ensemble peuvent eux-mêmes être des ensembles : $\{1\} \in \{\{1\}, 2\}$.</p>
-<p>On décrit un ensemble de deux façons :</p>
-<ul>
-<li><strong>en extension</strong>, en donnant la liste de ses éléments : $\{a, b, c\}$. C'est possible pour un ensemble fini et, de façon informelle avec des points de suspension, pour certains ensembles infinis comme $\{0, 1, 2, \dots\}$,</li>
-<li><strong>en compréhension</strong>, en donnant une propriété caractérisant ses éléments parmi ceux d'un ensemble $E$ : $\{x \in E \mid P(x)\}$ est l'ensemble des éléments $x$ de $E$ pour lesquels la propriété $P(x)$ est vraie. Par exemple $\{n \in \mathbb{N} \mid n \text{ est pair}\}$.</li>
 </ul>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -173,6 +216,33 @@ $$
 <p>Deux ensembles $A$ et $B$ sont égaux si et seulement si $A \subseteq B$ et $B \subseteq A$.</p>
 </div>
 </div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Si $A = B$, alors tout élément de $A$ est un élément de $B$ et réciproquement : on a $A \subseteq B$ et $B \subseteq A$.</p>
+<p>Réciproquement, supposons $A \subseteq B$ et $B \subseteq A$. Soit $x$ un objet quelconque :</p>
+<ul>
+<li>si $x \in A$, alors $x \in B$ puisque $A \subseteq B$,</li>
+<li>si $x \in B$, alors $x \in A$ puisque $B \subseteq A$.</li>
+</ul>
+<p>On a donc $x \in A$ si et seulement si $x \in B$ : les ensembles $A$ et $B$ ont les mêmes éléments. Comme un ensemble est entièrement déterminé par ses éléments, $A = B$.</p>
+</div>
+</details>     
+</div>
 <p>C'est la façon usuelle de démontrer que deux ensembles sont égaux : on montre que tout élément du premier est dans le second, puis l'inverse.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -182,37 +252,23 @@ $$
 <p>Il ne faut pas confondre appartenance et inclusion : $1 \in \{1, 2\}$ mais $\{1\} \subseteq \{1, 2\}$. De même, $\varnothing \subseteq E$ est toujours vrai, alors que $\varnothing \in E$ n'est vrai que si l'ensemble vide est un élément de $E$, comme dans $E = \{\varnothing, 1\}$.</p>
 </div>
 </div>
-<p>À partir de deux parties $A$ et $B$ d'un ensemble $E$, on construit :</p>
-<ul>
-<li>leur <strong><em>union</em></strong> $A \cup B \coloneqq \{x \in E \mid x \in A \text{ ou } x \in B\}$,</li>
-<li>leur <strong><em>intersection</em></strong> $A \cap B \coloneqq \{x \in E \mid x \in A \text{ et } x \in B\}$. Si $A \cap B = \varnothing$, on dit que $A$ et $B$ sont <strong><em>disjoints</em></strong>,</li>
-<li>leur <strong><em>différence</em></strong> $A \backslash B \coloneqq \{x \in E \mid x \in A \text{ et } x \notin B\}$. La différence $E \backslash A$ est appelée <strong><em>complémentaire</em></strong> de $A$ dans $E$.</li>
-</ul>
-<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+<p>À partir de deux ensembles, on en construit de nouveaux :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
 </svg>
 <div class="pl-8 mb-2 mr-8">
-<p><strong>Paradoxe de Russell</strong></p>
-</div><div class="pl-8 mr-8">
-<p>La définition intuitive des ensembles mène à des contradictions si l'on autorise n'importe quelle propriété en compréhension, sans partir d'un ensemble $E$ déjà connu. Considérons « l'ensemble » des ensembles qui ne sont pas éléments d'eux-mêmes :</p>
-<div>
-$$
-R \coloneqq \\{x \mid x \notin x\\}
-$$
+<p><strong>Définition</strong> (Union, intersection et différence)</p>
 </div>
-<p>Si $R \in R$, alors $R \notin R$ par définition de $R$, et si $R \notin R$, alors $R \in R$. Les deux cas sont impossibles : $R$ ne peut pas être un ensemble. C'est le <a href="https://fr.wikipedia.org/wiki/Paradoxe_de_Russell">paradoxe de Russell</a> (1901), qui utilise le même argument que le <a href="../fonctions-cardinalit%C3%A9/#th%C3%A9or%C3%A8me-cantor">théorème de Cantor</a>.</p>
-<p>Pour l'éviter, la <a href="https://fr.wikipedia.org/wiki/Th%C3%A9orie_des_ensembles_de_Zermelo-Fraenkel">théorie axiomatique des ensembles</a> ne forme un ensemble en compréhension qu'<strong>à l'intérieur d'un ensemble déjà construit</strong>, et ne construit de nouveaux ensembles que par des opérations autorisées (paires, unions, ensemble des parties, <em>etc</em>). C'est ce que l'on fait ici : on part des ensembles de nombres usuels et on construit à partir d'eux produits cartésiens, mots, ensembles des parties et suites. La vision intuitive des ensembles suffit alors.</p>
-</div>
-</div>
-<h2 id="ensembles-usuels"><span id="ensembles-usuels"></span>Ensembles usuels</h2>
-<p>On suppose connus, au moins intuitivement, les ensembles de nombres usuels :</p>
+<div class="pl-8 mr-8">
+<p>Soient $A$ et $B$ deux parties d'un ensemble $E$. On définit :</p>
 <ul>
-<li>$\mathbb{N} \coloneqq \{0, 1, 2, \dots \}$ l'ensemble des entiers positifs (qui contient $0$),</li>
-<li>$\mathbb{Z}$ l'ensemble des entiers relatifs,</li>
-<li>$\mathbb{Q}$ l'ensemble des fractions (rationnels),</li>
-<li>$\mathbb{R}$ l'ensemble des réels, et $[a, b]$ l'intervalle des réels $x$ tels que $a \leq x \leq b$ ($[a, b[$ si l'on exclut $b$, <em>etc</em>).</li>
+<li>leur <strong><em>union</em></strong> $A \cup B \coloneqq \{x \mid x \in A \text{ ou } x \in B\}$,</li>
+<li>leur <strong><em>intersection</em></strong> $A \cap B \coloneqq \{x \mid x \in A, x \in B\}$. Si $A \cap B = \varnothing$, on dit que $A$ et $B$ sont <strong><em>disjoints</em></strong>,</li>
+<li>leur <strong><em>différence</em></strong> $A \backslash B \coloneqq \{x \mid x \in A, x \notin B\}$. La différence $E \backslash A$ est appelée <strong><em>complémentaire</em></strong> de $A$ dans $E$.</li>
 </ul>
+</div>
+</div>
 <h2 id="produit-cartesien"><span id="produit-cartésien"></span>Produit cartésien</h2>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
