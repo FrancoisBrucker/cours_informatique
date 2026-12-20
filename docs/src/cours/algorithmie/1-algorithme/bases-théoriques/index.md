@@ -3,6 +3,10 @@ layout: layout/post.njk
 
 title: Bases théoriques
 
+eleventyNavigation:
+    prerequis:
+        - "/cours/misc/ensembles-fonctions/"
+
 eleventyComputed:
   eleventyNavigation:
     key: "{{ page.url }}"

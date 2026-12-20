@@ -15,7 +15,7 @@ On utilise les [fonctions](../fonctions/) pour mesurer la taille d'un ensemble, 
 Le **_cardinal_** d'un ensemble $E$, noté $|E|$, est sa classe d'équivalence pour l'équipotence. On a donc $|E| = |F|$ si et seulement si $E$ et $F$ sont équipotents.
 {% enddefinition %}
 
-## Taille et ordonnancements  
+## Taille et ordre
 
 La notion de cardinal permet de comparer des ensembles quelconques, finis ou infinis :
 
@@ -28,22 +28,20 @@ Soient $E$ et $F$ deux ensembles :
 
 {% enddefinition %}
 
-Les propriétés des fonctions montrent que ces notations se comportent comme on l'attend : la composée de deux bijections (resp. injections) étant une bijection (resp. une injection), si $|E| = |F|$ et $|F| = |G|$ alors $|E| = |G|$, et si $|E| \leq |F|$ et $|F| \leq |G|$ alors $|E| \leq |G|$. Il est en revanche beaucoup moins évident que $|E| \leq |F|$ et $|F| \leq |E|$ impliquent $|E| = |F|$ : on dispose de deux injections, mais pas d'une bijection. C'est pourtant vrai : c'est le [théorème de Cantor-Bernstein](https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Cantor-Bernstein) :
+Les propriétés des fonctions montrent que ces notations se comportent comme on l'attend : la composée de deux bijections (resp. injections) étant une bijection (resp. une injection), si $|E| = |F|$ et $|F| = |G|$ alors $|E| = |G|$, et si $|E| \leq |F|$ et $|F| \leq |G|$ alors $|E| \leq |G|$. Il est en revanche beaucoup moins évident que $|E| \leq |F|$ et $|F| \leq |E|$ impliquent $|E| = |F|$ : on dispose de deux injections, mais pas d'une bijection. C'est pourtant vrai : c'est le [théorème de Cantor-Bernstein](https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Cantor-Bernstein), que l'on démontre à l'aide d'un lemme :
 
-
-{% proposition %}
+{% proposition "", "Lemme" %}
 S'il y a une injection d'un ensemble $E$ dans une partie $F$ de celui-ci, alors $E$ et $F$ sont en bijection.
-
 {% endproposition %}
 {% details "preuve" %}
 
-On suppose que $f$ est une injection de $E$ dans $F \subsetneq E$ et on note :
+Si $F = E$, l'identité convient. On suppose donc que $f$ est une injection de $E$ dans $F \subsetneq E$ et on note :
 
 <div>
 $$
 G_i \coloneqq \begin{cases}
-        G_0 = E \backslash F & \text{si } i = 0\\
-        G_{i} = f(G_{i-1}) & \text{sinon }
+        E \backslash F & \text{si } i = 0\\
+        f(G_{i-1}) & \text{sinon}
     \end{cases}
 $$
 </div>
@@ -70,11 +68,11 @@ $$
 Nous allons montrer que $g$ est une bijection de $E$ dans $F$, ce qui conclura la preuve :
 
 - $g$ est une injection car :
-  - si $x \in G$, alors $g(x) = f(x) \in G$ et $g$ restreinte à $G$ est une injection de $G$ dans $G$ (car $f(G) \subseteq G$)
-  - si $x \notin G$, $g$ restreinte à $E\backslash G$ est l'identité de $E\backslash G$ dans $E\backslash G$
-  - les images de $G$ et de $E\backslash G$ par $g$ sont donc disjointes
-- $g$ est bien à valeurs dans $F$ : $f(E) \subseteq F$ et $E\backslash G \subseteq F$ puisque $G\_0 = E \backslash F \subseteq G$
-- $g$ est une surjection sur $F$ : soit $x \in F$. Si $x \notin G$ alors $g(x) = x$. Sinon il existe un entier $i$ tel que $x \in G\_i$. Soit $i^\star$ le plus petit $i$ tel que $x \in G\_{i^\star}$. On a $i^\star > 0$ puisque $F \cap G\_0 = \varnothing$ et donc il existe $y \in G\_{i^\star -1} \subseteq G$ tel que $g(y) = f(y) = x$
+  - sa restriction à $G$ est $f$, injective et à valeurs dans $G$ puisque $f(G\_i) = G\_{i+1}$ pour tout $i$,
+  - sa restriction à $E \backslash G$ est l'identité de $E \backslash G$,
+  - les images de $G$ et de $E \backslash G$ par $g$ sont donc disjointes ;
+- $g$ est bien à valeurs dans $F$ : $f(E) \subseteq F$ et $E \backslash G \subseteq F$ puisque $G\_0 = E \backslash F \subseteq G$ ;
+- $g$ est une surjection sur $F$ : soit $x \in F$. Si $x \notin G$ alors $g(x) = x$. Sinon il existe un entier $i$ tel que $x \in G\_i$. Soit $i^\star$ le plus petit $i$ tel que $x \in G\_{i^\star}$. On a $i^\star > 0$ puisque $F \cap G\_0 = \varnothing$, et donc il existe $y \in G\_{i^\star -1} \subseteq G$ tel que $g(y) = f(y) = x$.
 
 {% enddetails %}
 
@@ -85,19 +83,13 @@ S'il y a une injection d'un ensemble $A$ dans un ensemble $B$ et une injection d
 {% endproposition %}
 {% details "preuve" %}
 
-Soit :
+Soient $f$ une injection de $A$ vers $B$ et $g$ une injection de $B$ vers $A$. La composée $f \circ g$ est une injection de $B$ dans $f(A) \subseteq B$ : le lemme précédent montre qu'il existe une bijection $h$ de $B$ dans $f(A)$.
 
-- $f$ une injection de $A$ vers $B$
-- $g$ une injection de $B$ vers $A$
-
-Donc $f \circ g$ est une injection de $B$ dans $f(A) \subseteq B$ : la proposition précédente montre qu'il existe une bijection $h$ de $B$ dans $f(A)$.
-
-Comme $f$ est une bijection de $A$ dans son image $f(A)$, $h^{-1} \circ f$ est une bijection de $A$ vers $B$ ce qui conclut la preuve.
+Comme $f$ est une bijection de $A$ dans son image $f(A)$, $h^{-1} \circ f$ est une bijection de $A$ vers $B$, ce qui conclut la preuve.
 
 {% enddetails %}
 
-Ce théorème rend l'idée utilisable en pratique : pour montrer que deux ensembles ont même cardinal, il suffit de trouver une injection dans chaque sens et permet d'obtenir une relation d'ordre transitive.
-
+Ce théorème est très utile en pratique : pour montrer que deux ensembles ont même cardinal, il suffit de trouver une injection dans chaque sens. Il fait aussi de $\leq$ une relation d'ordre sur les cardinaux :
 
 <span id="ordre-cardinaux"></span>
 
@@ -112,7 +104,7 @@ Le cardinal range donc les ensembles en classes d'équivalence, et ces classes s
 
 {% endretenir %}
 
-Enfin finissons cette partie en montrant qu'il y a une infinité de cardinaux (quel'on peut de plus ordonner) puisque :
+Il n'y a pas de plus grand cardinal : partant de n'importe quel ensemble, on peut toujours en construire un strictement plus gros.
 
 <span id="théorème-cantor"></span>
 
@@ -136,7 +128,7 @@ Soit $f: E \rightarrow \mathcal{P}(E)$ une fonction quelconque. On considère la
 
 <div>
 $$
-D \coloneqq \{ x \in E \mid x \notin f(x) \}
+D \coloneqq \{ x \mid x \in E,\; x \notin f(x) \}
 $$
 </div>
 
@@ -148,12 +140,9 @@ Supposons qu'il existe $d \in E$ tel que $f(d) = D$. Alors :
 $D$ n'a donc pas d'antécédent par $f$, qui ne peut donc pas être surjective.
 {% enddetails %}
 
+Le théorème de Cantor ne suppose rien sur l'ensemble $E$, qui peut être infini. En l'appliquant aux [puissances itérées](../ensembles/#puissances-itérées) de $E$, on obtient $|E| < |\mathcal{P}(E)| < |\mathcal{P}^2(E)| < \dots$ : il y a une infinité de cardinaux différents, et même une infinité de cardinaux infinis.
 
-La proposition précédente est très générale puisqu'elle ne présuppose rien sur les ensembles. Ils peuvent être infini. Si les classes d'équivalence d'ensembles s'appellent cardinal, c'est qu'il doit y avoir une relation avec des nombres ou au moins quelque chose qu'on appelle nombre. Ceci peut se faire en choisissant un représentant pour chaque classe d'équivalence :
-
-- $\\{1, \dots, n\\}$ pour les ensembles finis à $n$ éléments,
-- $\mathbb{N}$ pour les ensembles dénombrables,
-- $\mathbb{R}$ pour le premier cardinal non dénombrable que l'on rencontre, celui du continu.
+Le mot cardinal évoque un nombre. On peut associer un « nombre » à une classe d'équivalence en y choisissant un représentant : $\\{1, \dots, n\\}$ pour les ensembles à $n$ éléments, $\mathbb{N}$, $\mathbb{R}$, _etc_.
 
 Les cardinaux ont un plus petit élément, celui de l'ensemble vide, que l'on note $|\varnothing| = 0$ :
 
@@ -172,18 +161,19 @@ On va voir comment ordonner les ensembles en partant de ce minimum : d'abord les
 
 ## <span id="ensembles-finis"></span>Ensembles finis
 
-Pour les ensembles finis, le cardinal est bien le nombre d'éléments au sens usuel. Compter les éléments d'un ensemble fini $E$, c'est exactement construire une bijection entre $\\{1, \dots, n\\}$ et $E$ (on numérote les éléments). Avec les [entiers de von Neumann](../ensembles/#entiers-von-neumann), on peut même en faire une définition qui ne suppose pas les entiers connus : 
+Pour les ensembles finis, le cardinal est bien le nombre d'éléments au sens usuel. Compter les éléments d'un ensemble fini $E$, c'est exactement construire une bijection entre $\\{1, \dots, n\\}$ et $E$ (on numérote les éléments). Avec les [entiers de von Neumann](../ensembles/#entiers-von-neumann), on peut même en faire une définition qui ne suppose pas les entiers connus :
 
-{% definition %}
-Un ensemble $E$ a $n$ éléments si $|E| = |v\_n|$ (si $E$ est en bijection avec $v\_n$).
+{% definition "Ensemble fini" %}
+Un ensemble $E$ a $n$ éléments si $|E| = |v\_n|$ (si $E$ est en bijection avec $v\_n$). Un ensemble est **_fini_** s'il a $n$ éléments pour un certain $n \in \mathbb{N}$, et **_infini_** sinon.
 {% enddefinition %}
 
-Cette correspondance est fondamentale, elle permet d'ordonner les éléments d'un ensemble fini et est à la base de tout ce qu'on peut faire avec des ensembles :
+Comme $v\_n = \\{v\_0, \dots, v\_{n-1}\\}$, la fonction $v\_i \mapsto i + 1$ est une bijection de $v\_n$ dans $\\{1, \dots, n\\}$ : on retrouve la numérotation usuelle de $1$ à $n$. Cette correspondance est fondamentale, elle permet d'ordonner les éléments d'un ensemble fini et est à la base de tout ce qu'on peut faire avec des ensembles :
+
 <span id="ordonner-fini"></span>
 
 {% retenir %}
 
- Dès que l'on écrit $E = \\{e\_1, \dots, e\_n\\}$, on utilise cette bijection. C'est elle qui permet de compter les éléments, de coder les parties par des mots binaires ou de parcourir les éléments un à un dans une boucle.
+Dès que l'on écrit $E = \\{e\_1, \dots, e\_n\\}$, on utilise cette bijection. C'est elle qui permet de compter les éléments, de coder les parties par des mots binaires ou de parcourir les éléments un à un dans une boucle.
 {% endretenir %}
 
 Deux ensembles finis sont alors équipotents si et seulement s'ils ont le même nombre d'éléments. Si $E$ et $F$ ont tous les deux $n$ éléments, numérotés par les bijections $\alpha: \\{1, \dots, n\\} \rightarrow E$ et $\beta: \\{1, \dots, n\\} \rightarrow F$, la composée $\beta \circ \alpha^{-1}$ est une bijection de $E$ dans $F$. Réciproquement, il n'existe pas de bijection entre $\\{1, \dots, n\\}$ et $\\{1, \dots, m\\}$ si $n \neq m$. C'est une conséquence du [principe des tiroirs](https://fr.wikipedia.org/wiki/Principe_des_tiroirs) (si l'on range plus de chaussettes que l'on a de tiroirs, un tiroir contient au moins deux chaussettes), que l'on peut démontrer par récurrence :
@@ -302,9 +292,7 @@ Les ensembles $\mathcal{P}(E)$ et $\\{0, 1\\}^n$ sont donc équipotents, ce qui 
 Si $E$ est un ensemble fini, alors $|\mathcal{P}(E)| = 2^{|E|}$.
 {% endproposition %}
 {% details "preuve", "open" %}
-Si $E$ est vide, $\mathcal{P}(E) = \\{\varnothing\\}$ a bien $1 = 2^0$ élément. Sinon, notons $n \coloneqq |E| \geq 1$. D'après la proposition précédente, $|\mathcal{P}(E)| = |\\{0, 1\\}^n|$. On montre par récurrence sur $n$ que $|\\{0, 1\\}^n| = 2^n$.
-
-Pour $n = 1$, il y a deux mots, $0$ et $1$. Si $|\\{0, 1\\}^n| = 2^n$, la fonction $(b\_1 \dots b\_n, b) \mapsto b\_1 \dots b\_n b$ est une bijection de $\\{0, 1\\}^n \times \\{0, 1\\}$ dans $\\{0, 1\\}^{n + 1}$ (on ajoute une lettre à la fin d'un mot, ou on l'enlève). Le cardinal du produit cartésien donne $|\\{0, 1\\}^{n + 1}| = 2^n \cdot 2 = 2^{n + 1}$.
+Si $E$ est vide, $\mathcal{P}(E) = \\{\varnothing\\}$ a bien $1 = 2^0$ élément. Sinon, notons $n \coloneqq |E| \geq 1$. D'après la proposition précédente, $|\mathcal{P}(E)| = |\\{0, 1\\}^n|$, et l'[exercice sur le nombre de mots](#exercice-cardinal-mots) appliqué à l'alphabet $\\{0, 1\\}$ donne $|\\{0, 1\\}^n| = 2^n$.
 {% enddetails %}
 
 On retrouve ainsi qu'un ensemble à $n$ éléments a [$2^n$ parties](../ensembles/#nombre-parties).
@@ -312,7 +300,7 @@ On retrouve ainsi qu'un ensemble à $n$ éléments a [$2^n$ parties](../ensemble
 <span id="exercice-collectionneurs"></span>
 
 {% exercice %}
-Dans la [Bibliothèque de Babel](#exercice-babel), dont on a compté le nombre $N$ de livres dans la partie précédente, les livres sont rangés par **collection**, c'est-à-dire un ensemble de livres de la bibliothèque (éventuellement vide).
+Dans la [Bibliothèque de Babel](#exercice-babel), dont on a compté le nombre $N$ de livres, les livres sont rangés par **collection**, c'est-à-dire un ensemble de livres de la bibliothèque (éventuellement vide).
 
 1. Combien de collections différentes peut-on constituer ?
 2. On fixe un livre $x$ de la bibliothèque. Combien de collections contiennent $x$ ?
@@ -339,12 +327,11 @@ On note $\mathcal{B}$ l'ensemble des livres de la bibliothèque. Une collection 
 
 {% enddetails %}
 
-
 ### Ordre total
 
-On peut ranger les ensembles finis par cardinal croissant : $|v\_0| < |v\_1| < |v\_2| < \dots$ D'après le principe des tiroirs, $|v\_m| \leq |v\_n|$ si et seulement si $m \leq n$ : cet ordre est celui des entiers, il est donc **total**. Deux ensembles finis sont toujours comparables. On va montrer ici qu'il n'y a pas d'autre cardinal parmi eux : un ensemble dont le cardinal est coincé entre ceux de deux entiers consécutifs est fini, et son cardinal est l'un de ces deux entiers. 
+On peut ranger les ensembles finis par cardinal croissant : $|v\_0| < |v\_1| < |v\_2| < \dots$ D'après le principe des tiroirs, $|v\_m| \leq |v\_n|$ si et seulement si $m \leq n$ : cet ordre est celui des entiers, il est donc **total**. Deux ensembles finis sont toujours comparables. On va montrer ici qu'il n'y a pas d'autre cardinal parmi eux : un ensemble dont le cardinal est coincé entre ceux de deux entiers consécutifs est fini, et son cardinal est l'un de ces deux entiers.
 
- On commence par remarquer qu'une partie d'un ensemble fini est elle-même finie, et a moins d'éléments que lui :
+On commence par remarquer qu'une partie d'un ensemble fini est elle-même finie, et a moins d'éléments que lui :
 
 <span id="parties-ensemble-fini"></span>
 
@@ -377,23 +364,18 @@ Comme $|v\_n| \leq |E|$, il existe une injection de $v\_n$ dans $E$, donc une in
 - si $m = 0$ et $n \geq 1$, il faudrait une fonction de $\\{1, \dots, n\\}$ dans $\varnothing$, ce qui est impossible puisque $1$ n'aurait pas d'image : ce cas ne se produit pas.
 
 On a donc $n \leq m \leq n + 1$, c'est-à-dire $m = n$ ou $m = n + 1$.
-
-Entre deux entiers consécutifs, il n'y a donc pas de cardinal intermédiaire. C'est exactement la question que l'on ne sait pas trancher entre $\mathbb{N}$ et $\mathbb{R}$ : c'est l'hypothèse du continu.
-
 {% enddetails %}
 
-
-On peut donc ordonner tous ensembles selon qu'ils sont plus grand ou plus petit qu'un entier donné et tout ensemble est plus grand que 0. De plus tous les ensembles finis s'ordonnent totalement.
+Les cardinaux finis sont donc totalement ordonnés, comme les entiers, et sans trou : il n'y a pas de cardinal intermédiaire entre deux entiers consécutifs.
 
 ## <span id="dénombrable"></span>Ensembles dénombrables
 
-Les choses se corsent pour les ensembles infinis : on ne peut plus les numéroter de $1$ à $n$, et l'intuition acquise sur les ensembles finis devient trompeuse. Ajouter ou retirer un élément ne change pas le cardinal d'un ensemble infini : la fonction $n \mapsto n + 1$ est une bijection de $\mathbb{N}$ dans $\mathbb{N} \backslash \\{0\\}$. On peut même retirer une infinité d'éléments puisque l'ensemble des entiers pairs est équipotent à $\mathbb{N}$ (via la fonction la bijection $n \mapsto \frac{n}{2}$) !
-
+Les choses se corsent pour les ensembles infinis : on ne peut plus les numéroter de $1$ à $n$, et l'intuition acquise sur les ensembles finis devient trompeuse. Retirer un élément à $\mathbb{N}$ ne change pas son cardinal : la fonction $n \mapsto n + 1$ est une bijection de $\mathbb{N}$ dans $\mathbb{N} \backslash \\{0\\}$. On peut même lui retirer une infinité d'éléments :
 
 {% attention %}
 Un ensemble infini peut être équipotent à une de ses parties strictes : $n \mapsto 2n$ est une bijection de $\mathbb{N}$ dans l'ensemble des entiers pairs, il y a donc « autant » d'entiers pairs que d'entiers.
 
-C'est même une caractérisation : un ensemble est infini si et seulement s'il est en bijection avec une de ses parties strictes.
+C'est même une caractérisation (avec l'[axiome du choix](https://fr.wikipedia.org/wiki/Axiome_du_choix)) : un ensemble est infini si et seulement s'il est en bijection avec une de ses parties strictes.
 {% endattention %}
 
 On va maintenant caractériser le cardinal de $\mathbb{N}$. On commence par vérifier qu'il est strictement plus grand que tous les cardinaux finis :
@@ -435,10 +417,10 @@ Un ensemble est **_au plus dénombrable_** s'il est fini ou dénombrable, c'est-
 {% retenir %}
 L'utilité d'un ensemble dénombrable est son **ordre**. Comme pour les ensembles finis, une bijection $n \mapsto e\_n$ de $\mathbb{N}$ dans $E$ permet d'ordonner ses éléments : $E = \\{e\_0, e\_1, \dots, e\_n, \dots\\}$, chaque élément ayant un unique numéro. On peut ainsi parcourir tous ses éléments un à un, chacun étant atteint après un nombre fini d'étapes.
 
-C'est ce qui permet d'utiliser la [récurrence](../../récurrence/) : pour montrer qu'une propriété est vraie pour tous les éléments de $E$, il suffit de montrer par récurrence sur $n$ qu'elle est vraie pour $e\_n$.
+C'est ce qui permet d'utiliser la récurrence : pour montrer qu'une propriété est vraie pour tous les éléments de $E$, il suffit de montrer par récurrence sur $n$ qu'elle est vraie pour $e\_n$.
 {% endretenir %}
 
-On n'a donc souvent pas besoin que nos ensembles soient finis, juste dénombrables :
+En particulier, les parties de $\mathbb{N}$ sont toutes au plus dénombrables :
 
 {% proposition %}
 Toute partie $A$ de $\mathbb{N}$ est au plus dénombrable : elle est finie, ou dénombrable si elle est infinie.
@@ -446,8 +428,6 @@ Toute partie $A$ de $\mathbb{N}$ est au plus dénombrable : elle est finie, ou d
 {% details "preuve", "open" %}
 Si $A$ est finie, elle est au plus dénombrable par définition. Si elle est infinie, la preuve de la [proposition précédente](#plus-petit-que-N) montre qu'elle est en bijection avec $\mathbb{N}$ : elle est dénombrable.
 {% enddetails %}
-
-
 
 Des ensembles qui semblent beaucoup plus gros que $\mathbb{N}$ lui sont en fait équipotents. Par exemple $\mathbb{Z}$ :
 
@@ -472,7 +452,7 @@ $$
 Les entiers pairs sont envoyés de façon bijective sur $\mathbb{N}$ et les entiers impairs de façon bijective sur les entiers strictement négatifs : $f$ est une bijection.
 {% enddetails %}
 
-Le produit cartésien $\mathbb{N} \times \mathbb{N}$ et par extension tout produit cartésien fini :
+Le produit cartésien $\mathbb{N} \times \mathbb{N}$ aussi, et par extension tout produit cartésien fini d'ensembles dénombrables :
 
 <span id="exercice-couples"></span>
 
@@ -495,7 +475,7 @@ Tout entier $n \geq 1$ s'écrit de façon unique sous la forme $n = 2^a \cdot m$
 {% enddetails %}
 
 {% exercice %}
-Déduire de l'exercice précédent que tout produit cartésien fini est dénombrable.
+Déduire de l'exercice précédent que tout produit cartésien fini d'ensembles dénombrables est dénombrable.
 {% endexercice %}
 {% details "corrigé" %}
 
@@ -516,7 +496,7 @@ Si maintenant $E\_1, \dots, E\_k$ sont dénombrables, de bijections $f\_i: E\_i 
 
 {% enddetails %}
 
-Ce qui amène (trivialement) la dénombrabilité de $\mathbb{Q}$ :
+On en déduit que $\mathbb{Q}$ est dénombrable :
 
 <span id="exercice-rationnels"></span>
 
@@ -539,10 +519,9 @@ L'intérêt de la dénombrabilité est que l'on peut ordonner les éléments de 
 Un ordre strict $\prec$ sur un ensemble $E$ est **_bien fondé_** s'il n'existe pas de suite infinie strictement décroissante $x\_0 \succ x\_1 \succ x\_2 \succ \dots$ d'éléments de $E$.
 {% enddefinition %}
 
-L'ordre $e\_0 \prec e\_1 \prec \dots$ d'un ensemble dénombrable est bien fondé, puisque chaque élément n'a qu'un nombre fini d'éléments plus petits que lui. C'est cette propriété qui sera cruciale pour le [raisonnement par récurrence](../../récurrence/#récurrence-bien-fondée).
+L'ordre $e\_0 \prec e\_1 \prec \dots$ d'un ensemble dénombrable est bien fondé, puisque chaque élément n'a qu'un nombre fini d'éléments plus petits que lui. C'est cette propriété qui permet de raisonner par récurrence.
 
-
-Cet ordre n'est cependant pas donné avec l'ensemble : savoir qu'une bijection existe (par exemple grâce au théorème de Cantor-Bernstein, comme pour $\mathbb{Q}$) ne dit pas comment ranger ses éléments. Il faut le trouver. Par exemple l'ordre usuel entre entiers $<$ est bien fondé sur $\mathbb{N}$ mais pas sur $\mathbb{Z}$ (la suite $0 > -1 > -2 > \dots$ est infinie) ni sur les rationnels positifs (la suite $1 > \frac{1}{2} > \frac{1}{4} > \dots$ est infinie). Il est parfois cependant simple d'en expliciter un :
+Cet ordre n'est cependant pas donné avec l'ensemble : savoir qu'une bijection existe (par exemple grâce au théorème de Cantor-Bernstein, comme pour $\mathbb{Q}$) ne dit pas comment ranger ses éléments. Il faut le trouver. Par exemple l'ordre usuel entre entiers $<$ est bien fondé sur $\mathbb{N}$ mais pas sur $\mathbb{Z}$ (la suite $0 > -1 > -2 > \dots$ est infinie) ni sur les rationnels positifs (la suite $1 > \frac{1}{2} > \frac{1}{4} > \dots$ est infinie). Il est cependant parfois simple d'en expliciter un :
 
 <span id="ordre-relatifs"></span>
 
@@ -550,7 +529,7 @@ Cet ordre n'est cependant pas donné avec l'ensemble : savoir qu'une bijection e
 L'ordre usuel $<$ n'est pas bien fondé sur $\mathbb{Z}$. Donnez un ordre bien fondé $\prec$ sur $\mathbb{Z}$.
 {% endexercice %}
 {% info %}
-Vous pourrez Utiliser la [bijection de $\mathbb{N}$ dans $\mathbb{Z}$](#exercice-relatifs) trouvée précédemment.
+Vous pourrez utiliser la [bijection de $\mathbb{N}$ dans $\mathbb{Z}$](#exercice-relatifs) trouvée précédemment.
 {% endinfo %}
 {% details "corrigé" %}
 La bijection $f$ range les entiers relatifs dans l'ordre :
@@ -595,7 +574,7 @@ Tout rationnel s'écrit $\frac{p}{q}$ avec $p \in \mathbb{Z}$ et $q \geq 1$, c'e
 Cantor parcourait le tableau des fractions diagonale par diagonale plutôt qu'en colimaçon : le principe est le même, chaque diagonale étant finie.
 {% enddetails %}
 
-Enfin, pour ranger des mots, on utilise l'ordre du dictionnaire, qui généralise l'[ordre lexicographique](../../récurrence/#ordre-lexicographique) sur les couples d'entiers :
+Enfin, pour ranger des mots, on utilise l'ordre du dictionnaire :
 
 <span id="ordre-lexicographique"></span>
 
@@ -634,8 +613,6 @@ Réciproquement, si $u \neq v$ et $r(u) < r(v)$, on ne peut pas avoir $v \prec u
 
 {% enddetails %}
 
-
-
 On peut alors ranger tous les mots, quelle que soit leur longueur :
 
 <span id="exercice-mots-dénombrable"></span>
@@ -653,12 +630,12 @@ On ne peut pas ranger tous les mots dans l'ordre lexicographique (en plaçant un
 
 {% enddetails %}
 
-En déduire que l'on peut améliorer la [Bibliothèque de Babel](#exercice-babel) :
+On peut alors améliorer la [Bibliothèque de Babel](#exercice-babel) :
 
 <span id="exercice-babel-infinie"></span>
 
 {% exercice %}
-On suppose que l'on possède une bibliothèque contenant tous les livres d'un alphabet $\mathcal{A}$ (chaque livre doit pouvoir être lu, il sont donc tous de longueur finie).
+On suppose que l'on possède une bibliothèque contenant tous les livres sur un alphabet $\mathcal{A}$ (chaque livre doit pouvoir être lu, ils sont donc tous de longueur finie).
 
 Montrez que l'on peut tout de même écrire une table des matières ordonnée de la bibliothèque, où chaque livre apparaît à une position finie : on peut toujours trouver un livre, même si la bibliothèque est infinie. Qu'en déduit-on sur l'ensemble des livres ?
 {% endexercice %}
@@ -668,21 +645,19 @@ La bibliothèque est l'ensemble $\mathcal{A}^\star$ des mots sur $\mathcal{A}$. 
 
 {% enddetails %}
 
-
-
 ## <span id="non-dénombrable"></span>Au-delà du dénombrable
 
 Le cardinal de $\mathbb{N}$ est la limite des ensembles finis : tout ensemble $E$ tel que $|E| < |\mathbb{N}|$ est fini, comme on l'a démontré. Au-delà de $\mathbb{N}$, c'est le far-west : on va voir que les ensembles infinis peuvent être de tailles très différentes, et que l'intuition ne nous aide plus beaucoup.
 
-Commençons par montrer que $|\mathbb{N}| < |\mathbb{R}|$ en utilisant le (ou plutôt un des) célébrissime théorème de Cantor :
+Commençons par montrer que $|\mathbb{N}| < |\mathbb{R}|$ avec un autre célèbre théorème de Cantor, son argument diagonal :
 
 <span id="diagonale-réels"></span>
 
-{% proposition "", "Théorème" %}
+{% proposition "argument diagonal de Cantor", "Théorème" %}
 Il existe strictement plus de réels dans l'intervalle $]0, 1[$ que d'entiers.
 {% endproposition %}
 {% details "preuve", "open" %}
-Comme $\mathbb{N}$ est infini et que $n \mapsto \frac{1}{n + 2}$ est une injection de $\mathbb{N}$ dans $]0, 1[$, il suffit de montrer qu'il n'existe pas de bijection entre les deux ensembles.
+Comme $n \mapsto \frac{1}{n + 2}$ est une injection de $\mathbb{N}$ dans $]0, 1[$, il suffit de montrer qu'il n'existe pas de bijection entre les deux ensembles.
 
 On utilise le développement décimal des réels. Un réel de $]0, 1[$ peut en avoir deux, comme $0.1000\dots = 0.0999\dots$, mais il en a toujours exactement un qui ne se termine pas par une infinité de $9$ : son [**_développement propre_**](https://fr.wikipedia.org/wiki/D%C3%A9veloppement_d%C3%A9cimal#Cas_des_nombres_r%C3%A9els). Ceci nous donne une bijection entre les réels et leurs développements propres.
 
@@ -704,7 +679,7 @@ On construit le réel $r \coloneqq 0.c\_1 c\_2 c\_3 \dots$ dont la $i$ème déci
 C'est une contradiction : $r$ devrait apparaître dans la numérotation.
 {% enddetails %}
 
-Comme $]0, 1[ \subseteq \mathbb{R}$, l'ensemble $\mathbb{R}$ n'est pas dénombrable non plus : on a bien $|\mathbb{N}| < |\mathbb{R}|$. Comme il n'y pas plus de réels dans $]0, 1[$ que dans $\mathbb{R}$ (la fonction $x \mapsto \frac{1}{2} \cdot (1 + \frac{x}{1 + |x|})$ étant une bijection de $\mathbb{R}$ dans $]0, 1[$) on a au final :
+Comme $]0, 1[ \subseteq \mathbb{R}$, l'ensemble $\mathbb{R}$ n'est pas dénombrable non plus : on a bien $|\mathbb{N}| < |\mathbb{R}|$. Comme il n'y a pas plus de réels dans $]0, 1[$ que dans $\mathbb{R}$ (la fonction $x \mapsto \frac{1}{2} \cdot (1 + \frac{x}{1 + |x|})$ étant une bijection de $\mathbb{R}$ dans $]0, 1[$) on a au final :
 
 {% retenir %}
 
@@ -713,11 +688,12 @@ $$
 |\mathbb{N}| < |]0, 1[| = |\mathbb{R}|
 $$
 </div>
+
 La droite réelle n'a pas plus d'éléments que l'intervalle $]0, 1[$, mais strictement plus que $\mathbb{N}$.
 {% endretenir %}
 
 <span id="hypothèse-continu"></span>
-On a noté $\aleph\_0 \coloneqq |\mathbb{N}|$ le cardinal des ensembles dénombrables. On note $\aleph\_1$ le cardinal qui vient juste après : le plus petit cardinal strictement plus grand que $\aleph\_0$. Il serait naturel de penser que $|\mathbb{R}| = \aleph\_1$, c'est-à-dire qu'il n'y a « personne » entre $\mathbb{N}$ et $\mathbb{R}$, mais on ne le sait pas.  Savoir s'il existe un ensemble de cardinal strictement compris entre $|\mathbb{N}|$ et $|\mathbb{R}|$ est l'[hypothèse du continu](https://fr.wikipedia.org/wiki/Hypoth%C3%A8se_du_continu) : Gödel (1938) puis Cohen (1963) ont montré qu'elle ne pouvait être ni démontrée ni réfutée avec les axiomes usuels des mathématiques.
+On a noté $\aleph\_0 \coloneqq |\mathbb{N}|$ le cardinal des ensembles dénombrables. On note $\aleph\_1$ le cardinal qui vient juste après : le plus petit cardinal strictement plus grand que $\aleph\_0$. Il serait naturel de penser que $|\mathbb{R}| = \aleph\_1$, c'est-à-dire qu'il n'y a « personne » entre $\mathbb{N}$ et $\mathbb{R}$, mais on ne le sait pas. Pour les ensembles finis, on a montré qu'il n'y a [pas de cardinal entre deux entiers consécutifs](#pas-entre-entiers). Savoir s'il existe un ensemble de cardinal strictement compris entre $|\mathbb{N}|$ et $|\mathbb{R}|$ est l'[hypothèse du continu](https://fr.wikipedia.org/wiki/Hypoth%C3%A8se_du_continu) : Gödel (1938) puis Cohen (1963) ont montré qu'elle ne pouvait être ni démontrée ni réfutée avec les axiomes usuels des mathématiques.
 
 {% lien %}
 [Aleph (nombre)](https://fr.wikipedia.org/wiki/Aleph_%28nombre%29)
@@ -737,15 +713,15 @@ $$
 </div>
 {% endproposition %}
 {% details "preuve", "open" %}
-Comme $|\mathbb{R}| = |]0, 1[|$, il suffit de montrer que $|\mathcal{A}^\mathbb{N}| = |]0, 1|$, ce que l'on fait avec le [théorème de Cantor-Bernstein en construisant une injection dans chaque sens. On note $b \geq 2$ le nombre de lettres de $\mathcal{A}$, que l'on numérote $\mathcal{A} = \\{a\_1, \dots, a\_b\\}$. On code chaque lettre $a\_i$ par le [mot caractéristique](#mot-caractéristique) $\varphi(\\{a\_i\\})$ de la partie $\\{a\_i\\}$ de $\mathcal{A}$ : c'est le mot binaire de longueur $b$ dont seule la $i$ème lettre vaut $1$. De même, on code chaque chiffre $d$ par le mot caractéristique de la partie $\\{d\\}$ de $\\{0, \dots, 9\\}$, mot binaire de longueur $10$ dont seule la $(d + 1)$ème lettre vaut $1$. Comme $\varphi$ est une bijection, deux lettres (ou deux chiffres) différentes ont des codes différents.
+Comme $|\mathbb{R}| = |]0, 1[|$, il suffit de montrer que $|\mathcal{A}^\mathbb{N}| = |]0, 1[|$, ce que l'on fait avec le [théorème de Cantor-Bernstein](#théorème-cantor-bernstein) en construisant une injection dans chaque sens. On note $b \geq 2$ le nombre de lettres de $\mathcal{A}$, que l'on numérote $\mathcal{A} = \\{a\_1, \dots, a\_b\\}$. On code chaque lettre $a\_i$ par le [mot caractéristique](#mot-caractéristique) $\varphi(\\{a\_i\\})$ de la partie $\\{a\_i\\}$ de $\mathcal{A}$ : c'est le mot binaire de longueur $b$ dont seule la $i$ème lettre vaut $1$. De même, on code chaque chiffre $d$ par le mot caractéristique de la partie $\\{d\\}$ de $\\{0, \dots, 9\\}$, mot binaire de longueur $10$ dont seule la $(d + 1)$ème lettre vaut $1$. Comme $\varphi$ est une bijection, deux lettres (ou deux chiffres) différents ont des codes différents.
 
 - **De $\mathcal{A}^\mathbb{N}$ dans $]0, 1[$.** On remplace chaque lettre de la suite par son mot caractéristique, dans lequel on remplace chaque bit $0$ par le chiffre $1$ et chaque bit $1$ par le chiffre $2$. En mettant bout à bout ces blocs de $b$ chiffres, on obtient le développement décimal d'un réel. Ce réel est dans $]0, 1[$ puisqu'il est compris entre $0.111\dots$ et $0.222\dots$, et ce développement est son développement propre puisqu'il ne se termine pas par une infinité de $9$. Deux suites différentes donnent deux développements propres différents (on retrouve les lettres en découpant en blocs de $b$ chiffres), donc deux réels différents par unicité du développement propre : la fonction est injective.
 - **De $]0, 1[$ dans $\mathcal{A}^\mathbb{N}$.** On associe au réel $x$ de développement propre $0.d\_1 d\_2 d\_3 \dots$ la suite obtenue en mettant bout à bout les mots caractéristiques de $d\_1$, $d\_2$, $d\_3$, _etc_, puis en remplaçant chaque bit $0$ par la lettre $a\_1$ et chaque bit $1$ par la lettre $a\_2$. On retrouve les $d\_i$ en découpant la suite en blocs de $10$ lettres, puis $x$ grâce à l'unicité du développement propre : la fonction est injective.
 {% enddetails %}
 
-Ce résultat montre bien le passage de fini vers dénombrable vers continu : 
+Ce résultat montre bien le passage du fini au dénombrable, puis au continu :
 
-- un alphabet fini,
+- un alphabet est fini,
 - l'ensemble de ses mots est dénombrable,
 - l'ensemble de ses suites a la puissance du continu.
 
@@ -758,10 +734,11 @@ On reprend la [bibliothèque infinie](#exercice-babel-infinie), dont on a pu éc
 Non. Un livre infini est une suite $(a\_n)\_{n \in \mathbb{N}}$ de caractères, c'est-à-dire un élément de $\mathcal{A}^\mathbb{N}$. D'après la proposition précédente, cet ensemble a le même cardinal que $\mathbb{R}$ : il n'est pas dénombrable. Une table des matières, qui serait une bijection avec $\mathbb{N}$, ne peut donc pas exister.
 {% enddetails %}
 
-On peut maintenant passer aux entiers :
+On en déduit le cardinal de deux ensembles construits à partir des entiers :
 
 {% proposition %}
-On a : 
+L'ensemble $\mathcal{P}(\mathbb{N})$ des parties de $\mathbb{N}$ vérifie :
+
 <div>
 $$
 |\mathcal{P}(\mathbb{N})| = |\mathbb{R}|
@@ -772,16 +749,15 @@ $$
 La fonction $A \mapsto \chi\_A$ qui associe à une partie de $\mathbb{N}$ sa [fonction caractéristique](../fonctions/#fonction-caractéristique) est une [bijection](../fonctions/#exercice-caractéristique-bijection) de $\mathcal{P}(\mathbb{N})$ dans $\\{0, 1\\}^\mathbb{N}$. D'après la [proposition précédente](#cardinal-suites) appliquée à l'alphabet $\\{0, 1\\}$, on a donc $|\mathcal{P}(\mathbb{N})| = |\\{0, 1\\}^\mathbb{N}| = |\mathbb{R}|$.
 {% enddetails %}
 
-
 {% proposition %}
+L'ensemble $\mathbb{N}^\mathbb{N}$ des fonctions de $\mathbb{N}$ dans $\mathbb{N}$ (c'est-à-dire des suites d'entiers) vérifie :
 
-On a : 
 <div>
 $$
 |\mathbb{N}^\mathbb{N}| = |\mathbb{R}|
 $$
 </div>
-($\mathbb{N}^\mathbb{N}$ est l'ensemble des fonctions de $\mathbb{N}$ dans $\mathbb{N}$)
+
 {% endproposition %}
 {% details "preuve", "open" %}
 On a vu que $|\\{0, 1\\}^\mathbb{N}| = |\mathbb{R}|$ [en appliquant](#cardinal-suites) la proposition sur les suites à l'alphabet $\\{0, 1\\}$. On montre que $|\mathbb{N}^\mathbb{N}| = |\\{0, 1\\}^\mathbb{N}|$ avec le théorème de Cantor-Bernstein :
@@ -800,7 +776,6 @@ On a vu que $|\\{0, 1\\}^\mathbb{N}| = |\mathbb{R}|$ [en appliquant](#cardinal-s
 On a donc $|\mathbb{N}^\mathbb{N}| = |\\{0, 1\\}^\mathbb{N}| = |\mathbb{R}|$.
 {% enddetails %}
 
-
 <span id="exercice-babel-collections"></span>
 
 {% exercice %}
@@ -812,9 +787,7 @@ Non. L'ensemble des livres est $\mathcal{A}^\star$, qui est dénombrable, et l'e
 On peut donc cataloguer tous les livres, mais pas toutes les collections de livres.
 {% enddetails %}
 
-Terminons cette partie par le soucis principal que l'on va avoir avec les réels : on ne peut pas directement bien les ordonner. Il faut rajouter un axiome qui dit qu'on peut le faire, c'est 
-l'[axiome du choix](https://fr.wikipedia.org/wiki/Axiome_du_choix). À partir de lui on peut démontrer le [théorème de Zermelo](https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Zermelo), qui affirme que tout ensemble peut être muni d'un bon ordre. Cet axiome semble être parfait puisque grace à lui, il est aussi possible de démontrer que pour deux ensembles $E$ et $F$ quelconques, on a toujours $|E| \leq |F|$ ou $|F| \leq |E|$. On peut le comprendre avec le théorème de Zermelo : une fois $E$ et $F$ munis d'un bon ordre, on associe leurs éléments un à un dans l'ordre, du plus petit au plus grand, jusqu'à épuiser l'un des deux ensembles, ce qui donne une injection de l'un dans l'autre. Sans l'axiome du choix, on ne peut pas démontrer que deux cardinaux sont toujours comparables : c'est même équivalent à l'axiome du choix.
-
+Terminons cette partie par le souci principal que l'on va avoir avec les réels : on ne sait pas les ranger avec un ordre total et [bien fondé](#ordre-bien-fondé), ce que l'on appelle un **_bon ordre_**. Il faut ajouter un axiome qui dit qu'on peut le faire, l'[axiome du choix](https://fr.wikipedia.org/wiki/Axiome_du_choix). À partir de lui, on peut démontrer le [théorème de Zermelo](https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Zermelo), qui affirme que tout ensemble peut être muni d'un bon ordre. Cet axiome semble parfait puisque, grâce à lui, il est aussi possible de démontrer que pour deux ensembles $E$ et $F$ quelconques, on a toujours $|E| \leq |F|$ ou $|F| \leq |E|$. On peut le comprendre avec le théorème de Zermelo : une fois $E$ et $F$ munis d'un bon ordre, on associe leurs éléments un à un dans l'ordre, du plus petit au plus grand, jusqu'à épuiser l'un des deux ensembles, ce qui donne une injection de l'un dans l'autre. Sans l'axiome du choix, on ne peut pas démontrer que deux cardinaux sont toujours comparables : c'est même équivalent à l'axiome du choix.
 
 {% attention %}
 L'axiome du choix a cependant de grandes conséquences sur la théorie. Il permet par exemple de démontrer l'existence de parties de $\mathbb{R}$ auxquelles on ne peut pas attribuer de longueur (les ensembles de Vitali), ou rend possible l'existence du [paradoxe de Banach-Tarski](https://fr.wikipedia.org/wiki/Paradoxe_de_Banach-Tarski) : on peut découper une boule en un nombre fini de morceaux et les réassembler en deux boules identiques à la première.

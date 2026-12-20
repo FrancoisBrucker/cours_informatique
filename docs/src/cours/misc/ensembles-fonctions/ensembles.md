@@ -49,7 +49,7 @@ Un ensemble peut être décrit :
 
 {% enddefinition %}
 
-Une description en extension est possible pour un ensemble fini et, avec des points de suspension, pour certains ensembles infinis comme $\\{0, 1, 2, \dots\\}$ (c'est ainsi que l'on a défini $\mathbb{N}$ plus haut, on verra [plus loin](#ensembles-infinis) pourquoi cet ensemble existe). Dans une description en compréhension, la virgule se lit « et ». Par exemple, $\\{ n \mid n \in \mathbb{N},\\; n \text{ est pair} \\}$ est l'ensemble des entiers pairs.
+Une description en extension est possible pour un ensemble fini et, avec des points de suspension, pour certains ensembles infinis comme $\\{0, 1, 2, \dots\\}$ (c'est ainsi que l'on a défini $\mathbb{N}$ plus haut). Dans une description en compréhension, la virgule se lit « et ». Par exemple, $\\{ n \mid n \in \mathbb{N},\\; n \text{ est pair} \\}$ est l'ensemble des entiers pairs.
 
 <span id="paradoxe-russell"></span>
 
@@ -62,7 +62,7 @@ E \coloneqq \{x \mid x \notin x\}
 $$
 </div>
 
-Si $E \in E$, alors $E \notin E$ par définition de $E$, et si $E \notin E$, alors $E \in E$. Les deux cas sont impossibles : $E$ ne peut pas être un ensemble. C'est le [paradoxe de Russell](https://fr.wikipedia.org/wiki/Paradoxe_de_Russell) (1901). Notre définition, qui part d'un ensemble déjà connu (comme les ensembles d'entiers finis ou infinis), évite ce genre de soucis.
+Si $E \in E$, alors $E \notin E$ par définition de $E$, et si $E \notin E$, alors $E \in E$. Les deux cas sont impossibles : $E$ ne peut pas être un ensemble. C'est le [paradoxe de Russell](https://fr.wikipedia.org/wiki/Paradoxe_de_Russell) (1901). Notre définition, qui sélectionne les éléments dans un ensemble déjà connu (comme $\mathbb{N}$), évite ce genre de soucis.
 
 {% endinfo %}
 
@@ -71,7 +71,7 @@ Si $E \in E$, alors $E \notin E$ par définition de $E$, et si $E \notin E$, alo
 Un ensemble est entièrement déterminé par ses éléments :
 
 {% definition "Égalité" %}
-Deux ensembles sont **_égaux_** s'ils ont les mêmes éléments. 
+Deux ensembles sont **_égaux_** s'ils ont les mêmes éléments.
 {% enddefinition %}
 
 En conséquence :
@@ -109,7 +109,7 @@ On a donc $x \in A$ si et seulement si $x \in B$ : les ensembles $A$ et $B$ ont 
 {% enddetails %}
 
 {% attention %}
-Il ne faut pas confondre appartenance et inclusion : $1 \in \\{1, 2\\}$ mais $\\{1\\} \subseteq \\{1, 2\\}$. De même, $\varnothing \subseteq E$ est toujours vrai, alors que $\varnothing \in E$ n'est vrai que si l'ensemble vide est un élément de $E$, comme dans $E = \\{\varnothing, 1\\}$.
+Il ne faut pas confondre appartenance et inclusion : $1 \in \\{1, 2\\}$ et $\\{1\\} \subseteq \\{1, 2\\}$, mais $\\{1\\} \notin \\{1, 2\\}$. De même, $\varnothing \subseteq E$ est toujours vrai, alors que $\varnothing \in E$ n'est vrai que si l'ensemble vide est un élément de $E$, comme dans $E = \\{\varnothing, 1\\}$.
 {% endattention %}
 
 ## Composition d'ensembles
@@ -119,13 +119,13 @@ La compréhension permet de construire de nouveaux ensembles à partir de deux e
 {% definition "Union, intersection et différence" %}
 Soient $A$ et $B$ deux parties d'un ensemble $E$. On définit :
 
-- leur **_union_** $A \cup B \coloneqq \\{x \mid x \in A \text{ ou } x \in B\\}$,
-- leur **_intersection_** $A \cap B \coloneqq \\{x \mid x \in A, x \in B\\}$. Si $A \cap B = \varnothing$, on dit que $A$ et $B$ sont **_disjoints_**,
-- leur **_différence_** $A \backslash B \coloneqq \\{x \mid x \in A, x \notin B\\}$. La différence $E \backslash A$ est appelée **_complémentaire_** de $A$ dans $E$.
+- leur **_union_** $A \cup B \coloneqq \\{x \mid x \in E,\\; x \in A \text{ ou } x \in B\\}$,
+- leur **_intersection_** $A \cap B \coloneqq \\{x \mid x \in A,\\; x \in B\\}$. Si $A \cap B = \varnothing$, on dit que $A$ et $B$ sont **_disjoints_**,
+- leur **_différence_** $A \backslash B \coloneqq \\{x \mid x \in A,\\; x \notin B\\}$. La différence $E \backslash A$ est appelée **_complémentaire_** de $A$ dans $E$.
 
 {% enddefinition %}
 
-Il existe de nombreuses façons de composer des ensembles à partir d'autres. On va en voir 3 canoniques, chacune correspondant à un usage : le produit cartésien, les mots et l'ensemble des parties.
+Il existe de nombreuses façons de composer des ensembles à partir d'autres. On va en voir trois canoniques, chacune correspondant à un usage : le produit cartésien, les mots et l'ensemble des parties.
 
 ### <span id="produit-cartésien"></span>Produit cartésien
 
@@ -136,7 +136,7 @@ Le **_produit cartésien_** de deux ensembles $E$ et $F$ est l'ensemble des coup
 
 <div>
 $$
-E \times F \coloneqq \{ (x, y) \mid x \in E, y \in F \}
+E \times F \coloneqq \{ (x, y) \mid x \in E,\; y \in F \}
 $$
 </div>
 
@@ -203,7 +203,7 @@ $$
 Il ne faut pas confondre un élément et un ensemble : si $x \in E$, alors $\\{x\\} \in \mathcal{P}(E)$ et $\\{x\\} \subseteq E$, mais $x \notin \mathcal{P}(E)$ en général. De même, $\mathcal{P}(\varnothing) = \\{\varnothing\\}$ n'est pas vide : il contient un élément, l'ensemble vide.
 {% endattention %}
 
-Les éléments de $\mathcal{P}(E)$ sont des ensembles. Il contient toujours $\varnothing$ et $E$. Par exemple :
+Les éléments de $\mathcal{P}(E)$ sont des ensembles, et $\mathcal{P}(E)$ contient toujours $\varnothing$ et $E$. Par exemple :
 
 <div>
 $$
@@ -284,9 +284,11 @@ On part de l'ensemble vide :
 Un mot est une suite **finie** de lettres d'un ensemble. Une suite est son pendant infini :
 
 {% definition "Suite" %}
+
 - Une **_suite_** d'éléments d'un ensemble $E$ associe à chaque entier $i \in \mathbb{N}$ un élément $u\_i \in E$, appelé **_terme_** d'indice $i$. On la note $(u\_i)\_{i \in \mathbb{N}}$, ou $(u\_i)\_{i \geq 0}$.
 - On note $E^\mathbb{N}$ l'ensemble des suites d'éléments de $E$.
 - Deux suites sont égales si elles ont les mêmes termes à chaque indice : $(u\_i)\_{i \in \mathbb{N}} = (v\_i)\_{i \in \mathbb{N}}$ si $u\_i = v\_i$ pour tout $i$.
+
 {% enddefinition %}
 {% info %}
 Une suite peut aussi commencer à un autre indice, par exemple $(u\_i)\_{i \geq 1}$.
@@ -317,15 +319,15 @@ Une suite $(u\_i)\_{i \in \mathbb{N}}$ est :
 
 - **_constante_** si $u\_i = u\_0$ pour tout $i$,
 - **_ultimement constante_** s'il existe un indice $n\_0$ à partir duquel elle est constante : $u\_i = u\_{n\_0}$ pour tout $i \geq n\_0$,
-- **_périodique_** de **_période_** $T \geq 1$ si $u\_{i + T} = u\_i$ pour tout $i \geq 0$ : le même motif de $T$ termes se répète indéfiniment,
-- **_ultimement périodique_** s'il existe deux entiers $n\_0 \geq 0$ et $T \geq 1$ tels que $u\_{i + T} = u\_i$ pour tout $i \geq n\_0$ : à partir de l'indice $n\_0$, le même motif de $T$ termes se répète indéfiniment.
+- **_périodique_** de **_période_** $p \geq 1$ si $u\_{i + p} = u\_i$ pour tout $i \geq 0$ : le même motif de $p$ termes se répète indéfiniment,
+- **_ultimement périodique_** s'il existe deux entiers $n\_0 \geq 0$ et $p \geq 1$ tels que $u\_{i + p} = u\_i$ pour tout $i \geq n\_0$ : à partir de l'indice $n\_0$, le même motif de $p$ termes se répète indéfiniment.
 
 {% enddefinition %}
 
 Par exemple :
 
-- la suite $0, 1, 0, 1, \dots$ est périodique de période $T = 2$,
-- la suite $(b\_i)\_{i \geq 1}$ ci-dessus est périodique de période $T = 42$,
+- la suite $0, 1, 0, 1, \dots$ est périodique de période $p = 2$,
+- la suite $(b\_i)\_{i \geq 1}$ ci-dessus est périodique de période $p = 42$,
 - la suite $1, 1, 0, 0, 0, \dots$ est ultimement constante.
 
 ## <span id="ensembles-connus"></span>Retrouver les ensembles connus
@@ -333,10 +335,7 @@ Par exemple :
 On a supposé connus $\mathbb{N}$ et $\mathbb{R}$, et décrit $\mathbb{Z}$ et $\mathbb{Q}$ à partir de $\mathbb{N}$. On montre ici que l'on peut aussi construire $\mathbb{N}$ à partir du seul ensemble vide, $\mathbb{Z}$ à partir de $\mathbb{N}$, $\mathbb{Q}$ à partir de $\mathbb{Z}$, puis $\mathbb{R}$ à partir de $\mathbb{Q}$ : tous les ensembles de nombres usuels s'obtiennent alors avec les seuls outils de cette partie.
 
 {% retenir %}
-On verra que l'on peut reconstruire tous les ensembles de nombres connus, donc toutes les mathématiques, uniquement à partir de l'ensemble vide et des quelques définitions du début. Bref que _tout_ découle _du rien_ : C'est [le principe même du Tao](https://essentiels.bnf.fr/fr/extrait/a7c7d69b-37ed-4c43-bca3-cd635df77500-vide-espace-creation-1) !
-
-C'est aussi le programme suivi par le groupe [Nicolas Bourbaki](https://fr.wikipedia.org/wiki/Nicolas_Bourbaki), qui a entrepris à partir de 1935 de refonder l'ensemble des mathématiques sur la seule théorie des ensembles (nous verrons sa construction des entiers un peu plus tard).
-
+On peut reconstruire tous les ensembles de nombres connus, donc toutes les mathématiques, uniquement à partir de l'ensemble vide et des quelques définitions du début. Bref, _tout_ découle _du rien_ : c'est [le principe même du Tao](https://essentiels.bnf.fr/fr/extrait/a7c7d69b-37ed-4c43-bca3-cd635df77500-vide-espace-creation-1) !
 {% endretenir %}
 
 ### <span id="entiers-ensemble-vide"></span>Les entiers naturels à partir de $\varnothing$
@@ -395,7 +394,7 @@ Les entiers de von Neumann ont une propriété particulière : leurs éléments 
 Un ensemble $E$ est **_transitif_** si tout élément de $E$ est aussi une partie de $E$ : pour tout $x \in E$, on a $x \subseteq E$.
 {% enddefinition %}
 
-Par exemple $\\{\varnothing, \\{\varnothing\\}\\}$ est transitif : $\varnothing \subseteq E$ et $\\{\varnothing\\} \subseteq E$. En revanche $\\{\\{\varnothing\\}\\}$ ne l'est pas : son élément $\\{\varnothing\\}$ contient $\varnothing$, qui n'est pas un élément de $\\{\\{\varnothing\\}\\}$.
+Par exemple $E \coloneqq \\{\varnothing, \\{\varnothing\\}\\}$ est transitif : $\varnothing \subseteq E$ et $\\{\varnothing\\} \subseteq E$. En revanche $\\{\\{\varnothing\\}\\}$ ne l'est pas : son élément $\\{\varnothing\\}$ contient $\varnothing$, qui n'est pas un élément de $\\{\\{\varnothing\\}\\}$.
 
 <span id="von-neumann-transitif"></span>
 
@@ -455,7 +454,7 @@ Vous pourrez montrer qu'un ensemble $E$ est transitif si et seulement si $E \sub
 
 Pour $x \in E$, dire que $x \subseteq E$ revient à dire que $x \in \mathcal{P}(E)$. Donc « tout élément de $E$ est une partie de $E$ » signifie exactement « tout élément de $E$ est un élément de $\mathcal{P}(E)$ », c'est-à-dire $E \subseteq \mathcal{P}(E)$.
 
-On conclut en remarquant qu'on a montré dans l'exercice sur les puissances itérées que $\mathcal{P}^i(\varnothing) \subseteq \mathcal{P}^{i+1}(\varnothing) = \mathcal{P}(\mathcal{P}^i(\varnothing))$.
+On conclut en remarquant qu'on a montré dans l'[exercice sur les puissances itérées](#puissances-itérées) que $\mathcal{P}^i(\varnothing) \subseteq \mathcal{P}^{i+1}(\varnothing) = \mathcal{P}(\mathcal{P}^i(\varnothing))$.
 
 {% enddetails %}
 
@@ -463,13 +462,14 @@ On conclut en remarquant qu'on a montré dans l'exercice sur les puissances ité
 
 La construction de von Neumann donne chaque entier $v\_n$, mais pas l'ensemble $\mathbb{N}$ de tous les entiers. Pourquoi cet ensemble existe-t-il ?
 
-Les règles de construction d'ensembles vues jusqu'ici (réunion, [parties](#parties), compréhension, …) ne produisent que des ensembles finis à partir d'ensembles finis : elles permettent de construire chaque $v\_n$, mais jamais un ensemble qui les contienne tous. On ne peut pas non plus écrire $\\{x \mid x \text{ est un entier}\\}$ : la compréhension demande un ensemble de départ déjà connu. L'existence d'un ensemble infini doit donc être posée comme un axiome.
+Les ensembles infinis rencontrés jusqu'ici ([mots](#mots), [suites](#suites), …) ont été construits en supposant $\mathbb{N}$ connu. Si l'on veut reconstruire les ensembles infinis connus à partir du seul ensemble vide, on ne peut pas le faire directement : appliquées à des ensembles finis, les règles de construction d'ensembles (réunion, [parties](#parties), compréhension, …) ne produisent que des ensembles finis. Elles permettent de construire chaque $v\_n$, mais jamais un ensemble qui les contienne tous. On ne peut pas non plus écrire $\\{x \mid x \text{ est un entier}\\}$ : la compréhension demande un ensemble de départ déjà connu. L'existence d'un ensemble infini doit donc être posée comme un axiome.
 
 {% definition "Ensemble inductif" %}
 Un ensemble $I$ est **_inductif_** si :
 
 - $\varnothing \in I$,
 - pour tout $x \in I$, on a $x \cup \\{x\\} \in I$.
+
 {% enddefinition %}
 
 Un ensemble inductif contient $v\_0 = \varnothing$, puis $v\_1$, $v\_2$, et tous les $v\_n$. Il peut aussi contenir d'autres éléments.
@@ -488,7 +488,7 @@ $$
 
 Cet ensemble ne dépend pas du choix de $I$ : c'est le plus petit ensemble inductif, et ses éléments sont exactement les entiers de von Neumann $v\_n$.
 
-Cette définition contient le principe de récurrence : une partie de $\mathbb{N}$ qui contient $0 = \varnothing$ et qui est stable par successeur $x \mapsto x \cup \\{x\\}$ est inductive, elle contient donc $\mathbb{N}$. Les entiers et la récurrence sont les deux faces d'une même notion, ce que l'on retrouve avec les [axiomes de Peano](../../récurrence/#axiomes-peano).
+Cette définition contient le principe de récurrence : une partie de $\mathbb{N}$ qui contient $0 = \varnothing$ et qui est stable par successeur $x \mapsto x \cup \\{x\\}$ est inductive, elle contient donc $\mathbb{N}$. Les entiers et la récurrence sont les deux faces d'une même notion.
 
 ### <span id="relatifs-classes"></span>L'ensemble $\mathbb{Z}$
 
@@ -505,7 +505,7 @@ Une **_relation_** $\sim$ sur un ensemble $E$ associe à chaque couple $(x, y)$ 
 - **_symétrique_** : si $x \sim y$ alors $y \sim x$,
 - **_transitive_** : si $x \sim y$ et $y \sim z$ alors $x \sim z$.
 
-La **_classe d'équivalence_** de $x \in E$ est l'ensemble $[x] \coloneqq \\{y \mid y \in E,\; x \sim y\\}$ des éléments équivalents à $x$.
+La **_classe d'équivalence_** de $x \in E$ est l'ensemble $[x] \coloneqq \\{y \mid y \in E,\\; x \sim y\\}$ des éléments équivalents à $x$.
 {% enddefinition %}
 
 Les classes d'équivalence de deux éléments sont soit égales (si $x \sim y$), soit disjointes : elles découpent $E$ en morceaux disjoints, et chaque élément de $E$ est dans exactement une classe.
@@ -557,10 +557,10 @@ $$
 
 Au début de cette page, on a écrit $\mathbb{Q}$ comme l'ensemble des fractions $\frac{p}{q}$, en supposant connu ce qu'est une fraction. Une fraction n'est cependant pas simplement un couple $(p, q)$ : les couples $(1, 2)$ et $(2, 4)$ sont différents alors que les fractions $\frac{1}{2}$ et $\frac{2}{4}$ sont égales. L'idée est de regrouper tous les couples qui représentent la même fraction : $\frac{p}{q} = \frac{p'}{q'}$ si et seulement si $p \cdot q' = p' \cdot q$, égalité qui ne fait intervenir que des entiers.
 
-On procède donc comme pour $\mathbb{Z}$ : on considère des couples de $\mathbb{Z} \times \mathbb{N}^\star$, avec $\mathbb{N}^\star \coloneqq \mathbb{N} \backslash \\{0\\}$, et on regroupe ceux qui représentent la même fraction grâce à une [relation d'équivalence](#relation-équivalence).
+On procède donc comme pour $\mathbb{Z}$ : on considère des couples de $\mathbb{Z} \times (\mathbb{N} \backslash \\{0\\})$, et on regroupe ceux qui représentent la même fraction grâce à une [relation d'équivalence](#relation-équivalence).
 
 {% proposition %}
-La relation définie sur $\mathbb{Z} \times \mathbb{N}^\star$ par $(p, q) \sim (p', q')$ si $p \cdot q' = p' \cdot q$ est une relation d'équivalence.
+La relation définie sur $\mathbb{Z} \times (\mathbb{N} \backslash \\{0\\})$ par $(p, q) \sim (p', q')$ si $p \cdot q' = p' \cdot q$ est une relation d'équivalence.
 {% endproposition %}
 {% details "preuve", "open" %}
 Elle est réflexive car $p \cdot q = p \cdot q$ et symétrique car l'égalité $p \cdot q' = p' \cdot q$ est symétrique.
@@ -581,7 +581,7 @@ L'ensemble des **_rationnels_** est l'ensemble des classes d'équivalence de $\s
 
 <div>
 $$
-\mathbb{Q} \coloneqq \{[(p, q)] \mid (p, q) \in \mathbb{Z} \times \mathbb{N}^\star\}
+\mathbb{Q} \coloneqq \{[(p, q)] \mid (p, q) \in \mathbb{Z} \times (\mathbb{N} \backslash \{0\})\}
 $$
 </div>
 
@@ -590,7 +590,7 @@ On note $\frac{p}{q} \coloneqq [(p, q)]$ la classe du couple $(p, q)$, et on mun
 
 Il faut vérifier que cette définition ne dépend pas du couple choisi dans chaque classe : si $(p, q) \sim (r, s)$, alors $p \cdot q' \leq p' \cdot q$ si et seulement si $p \cdot q' \cdot s \leq p' \cdot q \cdot s$ (on multiplie par $s > 0$), c'est-à-dire $r \cdot q \cdot q' \leq p' \cdot q \cdot s$ puisque $p \cdot s = r \cdot q$, ou encore $r \cdot q' \leq p' \cdot s$ en simplifiant par $q > 0$. Cet ordre est total puisque celui de $\mathbb{Z}$ l'est.
 
-Chaque classe est une partie de $\mathbb{Z} \times \mathbb{N}^\star$ : $\mathbb{Q}$ est donc une partie de $\mathcal{P}(\mathbb{Z} \times \mathbb{N}^\star)$, ce qui en fait une définition en compréhension valide. Par exemple :
+Chaque classe est une partie de $\mathbb{Z} \times (\mathbb{N} \backslash \\{0\\})$ : $\mathbb{Q}$ est donc une partie de $\mathcal{P}(\mathbb{Z} \times (\mathbb{N} \backslash \\{0\\}))$, ce qui en fait une définition en compréhension valide. Par exemple :
 
 <div>
 $$
@@ -631,7 +631,7 @@ muni de l'**_ordre total_** donné par l'inclusion : $A \leq B$ si $A \subseteq 
 
 C'est une description en compréhension au sens strict : on sélectionne des éléments de l'ensemble déjà connu $\mathcal{P}(\mathbb{Q})$ par une propriété.
 
-On peut associer une coupure à tout réel $x$ en regardant son écriture décimale. Par exemple, si $x = 3.14159\dots$, ses troncatures $d\_0(x) = 3$, $d\_1(x) = 3.1$, $d\_2(x) = 3.14$, _etc_ sont des rationnels qui croissent vers $x$, avec $d\_n(x) \leq x < d\_n(x) + 10^{-n}$. Un rationnel $q$ est strictement plus petit que $x$ si et seulement s'il est strictement plus petit que l'une de ses troncatures. La coupure associée à $x$ est alors :
+On peut associer une coupure à tout réel $x$ en regardant son écriture décimale. On le fait ici pour un réel $x$ positif, la construction étant identique pour les réels négatifs. Par exemple, si $x = 3.14159\dots$, ses troncatures $d\_0(x) = 3$, $d\_1(x) = 3.1$, $d\_2(x) = 3.14$, _etc_ sont des rationnels qui croissent vers $x$, avec $d\_n(x) \leq x < d\_n(x) + 10^{-n}$. Un rationnel $q$ est strictement plus petit que $x$ si et seulement s'il est strictement plus petit que l'une de ses troncatures. La coupure associée à $x$ est alors :
 
 <div>
 $$
@@ -639,7 +639,7 @@ $$
 $$
 </div>
 
-L'ordre sur les réels est l'inclusion des coupures, comme pour les [entiers de von Neumann](#von-neumann-ordre) : $A \leq B$ si $A \subseteq B$ (et donc $A < B$ si $A \subsetneq B$). On retrouve ainsi l'ordre usuel des réels, et c'est bien un ordre total :
+Comme pour les [entiers de von Neumann](#von-neumann-ordre), l'ordre est l'inclusion (et donc $A < B$ si $A \subsetneq B$). On retrouve ainsi l'ordre usuel des réels, et c'est bien un ordre total :
 
 <span id="coupures-ordre"></span>
 
@@ -660,4 +660,3 @@ $$
 </div>
 
 {% endretenir %}
-

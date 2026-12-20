@@ -9,8 +9,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-
-La plupart de ces notions devraient être connues. On rappelle juste toutes les notions qui nous seront utiles dans les différents cours.
+La plupart des notions de cette partie devraient être connues : on rappelle celles qui nous seront utiles dans les différents cours.
 
 {% definition "Fonction" %}
 Une **_fonction_** $f: E \rightarrow F$ associe à **chaque** élément $x$ de $E$ un **unique** élément de $F$, noté $f(x)$ :
@@ -24,8 +23,7 @@ Une **_fonction_** $f: E \rightarrow F$ associe à **chaque** élément $x$ de $
 Lorsque ce sera clair, on se passera de définir les ensembles de départ et d'arrivée et on écrira directement ce que fait la fonction : $f: x \mapsto f(x)$. Par exemple $x \mapsto 2x$ pour des entiers.
 {% endinfo %}
 
-<span id="égalité-fonctions"></span>Une fonction est entièrement déterminée par ses ensembles de départ et d'arrivée et par la valeur qu'elle prend en chaque point.  Deux fonctions $f, g: E \rightarrow F$ sont **égales** si $f(x) = g(x)$ pour tout $x \in E$. Elles sont donc **différentes** dès qu'il existe un $x \in E$ tel que $f(x) \neq g(x)$.
-
+<span id="égalité-fonctions"></span>Une fonction est entièrement déterminée par ses ensembles de départ et d'arrivée et par la valeur qu'elle prend en chaque point. Deux fonctions $f, g: E \rightarrow F$ sont **égales** si $f(x) = g(x)$ pour tout $x \in E$. Elles sont donc **différentes** dès qu'il existe un $x \in E$ tel que $f(x) \neq g(x)$.
 
 Une fonction à plusieurs paramètres est une fonction dont l'ensemble de départ est un produit cartésien. Par exemple l'addition des entiers est la fonction :
 
@@ -42,7 +40,6 @@ De même, une fonction rendant plusieurs valeurs est une fonction dont l'ensembl
 
 <span id="ensemble-fonctions"></span>Enfin, une [suite](../ensembles/#suites) $(u\_i)\_{i \in \mathbb{N}}$ d'éléments de $E$ est exactement la fonction $i \mapsto u\_i$ de $\mathbb{N}$ dans $E$.
 
-
 Une fonction est un objet mathématique comme un autre, on peut donc considérer des ensembles de fonctions :
 
 {% definition "Ensemble des fonctions" %}
@@ -58,8 +55,6 @@ La notation vient du cas fini : si $E$ a $n$ éléments et $F$ en a $m$, il y a 
 Soit $A \subseteq E$. La **_fonction caractéristique_** de $A$ est la fonction $\chi\_A: E \rightarrow \\{0, 1\\}$ définie par $\chi\_A(x) \coloneqq 1$ si $x \in A$ et $\chi\_A(x) \coloneqq 0$ sinon.
 {% enddefinition %}
 
-
-Utilisons là pour créer des fonctions :
 <span id="exercice-fonction-caractéristique"></span>
 
 {% exercice %}
@@ -72,32 +67,32 @@ Pour $E = \\{a, b, c\\}$, donnez les fonctions caractéristiques $\chi\_\varnoth
 - $\chi\_E$ est la fonction constante égale à $1$ : $a \mapsto 1$, $b \mapsto 1$, $c \mapsto 1$.
 
 {% enddetails %}
+
 {% exercice %}
 Soit $E$ un ensemble. Montrez que l'on définit une fonction $\Phi: \mathcal{P}(E) \rightarrow \\{0, 1\\}^E$ en associant à toute partie $A \subseteq E$ sa fonction caractéristique : $\Phi(A) \coloneqq \chi\_A$.
-
-
 {% endexercice %}
 {% details "corrigé" %}
 Pour toute partie $A \subseteq E$, la fonction caractéristique $\chi\_A$ est une fonction de $E$ dans $\\{0, 1\\}$, c'est-à-dire un élément de $\\{0, 1\\}^E$, et elle est entièrement déterminée par $A$. On associe donc à chaque élément de $\mathcal{P}(E)$ un unique élément de $\\{0, 1\\}^E$ : $\Phi$ est bien une fonction.
 
 {% enddetails %}
 
-## <span id="image-réciproque"></span>Image et image réciproque de fonctions
+## <span id="image-réciproque"></span>Image, image réciproque et composition
 
 {% definition "Image et image réciproque" %}
 Soit $f: E \rightarrow F$ une fonction.
 
 - l'**_image_** d'une partie $A \subseteq E$ est l'ensemble $f(A) \coloneqq \\{ f(x) \mid x \in A \\} \subseteq F$,
-- l'**_image réciproque_** d'une partie $B \subseteq F$ est l'ensemble $f^{-1}(B) \coloneqq \\{ x \in E \mid f(x) \in B \\} \subseteq E$ (cet ensemble peut être vide).
+- l'**_image réciproque_** d'une partie $B \subseteq F$ est l'ensemble $f^{-1}(B) \coloneqq \\{x \mid x \in E,\\; f(x) \in B\\} \subseteq E$ (cet ensemble peut être vide).
 
 L'ensemble $f(E)$ est appelé **_image de $f$_**. Il est inclus dans l'ensemble d'arrivée $F$ mais ne lui est pas forcément égal : l'image de $x \mapsto 2x$ de $\mathbb{N}$ dans $\mathbb{N}$ est l'ensemble des entiers pairs.
 
 {% enddefinition %}
-{% definition %}
+
+{% definition "Restriction" %}
 Si $f: E \rightarrow F$ et $A \subseteq E$, la **_restriction_** de $f$ à $A$ est la fonction $f\_{|A}: A \rightarrow F$ telle que $f\_{|A}(x) \coloneqq f(x)$ pour tout $x \in A$.
 {% enddefinition %}
 
-On peut composer les fonctions et utiliser l'espace d'arrivée de l'une comme départ de l'autre :
+On peut composer les fonctions et utiliser l'ensemble d'arrivée de l'une comme départ de l'autre :
 
 {% definition "Composition" %}
 Si $f: E \rightarrow F$ et $g: F \rightarrow G$, la **_composée_** de $f$ par $g$ est la fonction :
@@ -137,8 +132,7 @@ La fonction identité est l'élément neutre de la composition : pour toute fonc
 Les trois fonctions vont de $E$ dans $F$ et, pour tout $x \in E$ : $(f \circ \text{id}\_E)(x) = f(\text{id}\_E(x)) = f(x)$ et $(\text{id}\_F \circ f)(x) = \text{id}\_F(f(x)) = f(x)$.
 {% enddetails %}
 
-
-On peut aussi faire le contraire et restreindre la fonction à une partie de son ensemble de départ :
+## Injections, surjections et bijections
 
 ### <span id="injection"></span>Injection
 
@@ -158,8 +152,7 @@ En pratique on démontre plutôt la contraposée, équivalente : si $f(x) = f(x'
 Une injection est un **encodage** sans perte d'information : connaissant $f(x)$, on peut retrouver $x$. C'est pourquoi on l'utilise constamment en informatique pour représenter des objets (caractères, couples, programmes) par d'autres (suites de $0$ et de $1$, entiers).
 
 {% exercice %}
-Soient $f: E \rightarrow F$ et $g: F \rightarrow G$. Montrez que si $g \circ f$ est injective, alors $f$ est injective,
-
+Soient $f: E \rightarrow F$ et $g: F \rightarrow G$. Montrez que si $g \circ f$ est injective, alors $f$ est injective.
 {% endexercice %}
 {% details "corrigé" %}
 
@@ -185,7 +178,6 @@ Montrez que la fonction $\Phi: A \mapsto \chi\_A$ de $\mathcal{P}(E)$ dans $\\{0
 {% details "corrigé" %}
 Soient $A$ et $A'$ deux parties différentes de $E$. Il existe alors un élément $x$ qui appartient à l'une sans appartenir à l'autre, par exemple $x \in A$ et $x \notin A'$ (sinon, on échange $A$ et $A'$). On a alors $\chi\_A(x) = 1 \neq 0 = \chi\_{A'}(x)$ : les fonctions $\chi\_A$ et $\chi\_{A'}$ sont [différentes](#égalité-fonctions), donc $\Phi(A) \neq \Phi(A')$.
 {% enddetails %}
-
 
 ### <span id="surjection"></span>Surjection
 
@@ -216,7 +208,7 @@ Soit $z \in G$. Il existe $x \in E$ tel que $g(f(x)) = z$ : $f(x)$ est un antéc
 {% enddetails %}
 
 {% exercice %}
-Montrez que la composée de deux surjections est une surjection. 
+Montrez que la composée de deux surjections est une surjection.
 {% endexercice %}
 {% details "corrigé" %}
 Soient $f: E \rightarrow F$ et $g: F \rightarrow G$.
@@ -231,7 +223,7 @@ Si $f$ et $g$ sont surjectives et $z \in G$, il existe $y \in F$ tel que $g(y) =
 Montrez que la fonction $\Phi: A \mapsto \chi\_A$ de $\mathcal{P}(E)$ dans $\\{0, 1\\}^E$, définie dans l'[exercice sur la fonction caractéristique](#exercice-fonction-caractéristique), est surjective.
 {% endexercice %}
 {% details "corrigé" %}
-Soit $g: E \rightarrow \\{0, 1\\}$. On considère son [image réciproque](#image-réciproque) $A \coloneqq g^{-1}(\\{1\\}) = \\{x \in E \mid g(x) = 1\\}$, qui est une partie de $E$. Pour tout $x \in E$ :
+Soit $g: E \rightarrow \\{0, 1\\}$. On considère son [image réciproque](#image-réciproque) $A \coloneqq g^{-1}(\\{1\\}) = \\{x \mid x \in E,\\; g(x) = 1\\}$, qui est une partie de $E$. Pour tout $x \in E$ :
 
 <div>
 $$
@@ -242,8 +234,7 @@ $$
 Comme $\chi\_A$ et $g$ ne prennent que les valeurs $0$ et $1$, on a $\chi\_A(x) = g(x)$ pour tout $x \in E$, donc $\Phi(A) = \chi\_A = g$ : $g$ a un antécédent par $\Phi$.
 {% enddetails %}
 
-
-## <span id="bijection"></span>Bijections
+### <span id="bijection"></span>Bijection
 
 {% definition "Bijection" %}
 Une fonction $f: E \rightarrow F$ est une **_bijection_** (on dit aussi qu'elle est **_bijective_**) si elle est à la fois injective et surjective : tout élément de $F$ a **exactement** un antécédent.
@@ -276,7 +267,6 @@ Par exemple, pour $f: x \mapsto x^2$ de $\mathbb{Z}$ dans $\mathbb{Z}$, l'image 
 
 Toute injection $f: E \rightarrow F$ devient une bijection de $E$ sur son image $f(E)$ lorsque l'on restreint son ensemble d'arrivée à $f(E)$. On peut donc toujours « décoder » un élément de $f(E)$ en utilisant la réciproque de cette bijection.
 
-
 {% exercice %}
 Donnez un exemple où $g \circ f$ est une bijection mais où ni $f$ ni $g$ ne sont des bijections.
 {% endexercice %}
@@ -301,17 +291,17 @@ Montrez que la fonction $\Phi: A \mapsto \chi\_A$ de $\mathcal{P}(E)$ dans $\\{0
 {% details "corrigé" %}
 On a montré que $\Phi$ est [injective](#exercice-caractéristique-injection) et [surjective](#exercice-caractéristique-surjection) : c'est une bijection.
 
-Sa réciproque est $\Phi^{-1}: g \mapsto g^{-1}(\\{1\\})$. En effet, l'exercice sur la surjectivité montre que $\Phi(g^{-1}(\\{1\\})) = g$ pour tout $g \in \\{0, 1\\}^E$, et pour toute partie $A$ on a $\chi\_A^{-1}(\\{1\\}) = \\{x \in E \mid \chi\_A(x) = 1\\} = A$. La [caractérisation des bijections](#bijection) permet de conclure.
+Sa réciproque est $\Phi^{-1}: g \mapsto g^{-1}(\\{1\\})$. En effet, l'exercice sur la surjectivité montre que $\Phi(g^{-1}(\\{1\\})) = g$ pour tout $g \in \\{0, 1\\}^E$, et pour toute partie $A$ on a $\chi\_A^{-1}(\\{1\\}) = \\{x \mid x \in E,\\; \chi\_A(x) = 1\\} = A$. La [caractérisation des bijections](#bijection) permet de conclure.
 
 On remarque les deux usages de la notation $^{-1}$ : $\Phi^{-1}$ est la fonction réciproque de la bijection $\Phi$, alors que $g^{-1}(\\{1\\})$ est l'image réciproque d'une partie par une fonction $g$ quelconque.
 {% enddetails %}
 
-Il peut se passer des choses "bizarres" avec les bijections lorsque les ensembles sont infinis. Par exemple :
+Il peut se passer des choses « bizarres » avec les bijections lorsque les ensembles sont infinis. Par exemple :
 
 <span id="exercice-pairs-impairs"></span>
 
 {% exercice %}
-Montrez que l'ensemble des entiers pairs $\\{2n \mid n \in \mathbb{N}\\}$ est en bijection avec l'ensemble des entiers impairs $\\{2n + 1 \mid n \in \mathbb{N}\\}$, lui même en bijection avec l'ensemble des entiers $\mathbb{N}$.
+Montrez que l'ensemble des entiers pairs $\\{2n \mid n \in \mathbb{N}\\}$ est en bijection avec l'ensemble des entiers impairs $\\{2n + 1 \mid n \in \mathbb{N}\\}$, lui-même en bijection avec l'ensemble des entiers $\mathbb{N}$.
 {% endexercice %}
 {% details "corrigé" %}
 
@@ -458,7 +448,7 @@ On étend ensuite la multiplication aux autres réels avec la règle des signes 
 
 De là, on construit toutes les mathématiques usuelles de la même façon :
 
-- la **soustraction** et la **division** s'obtiennent avec l'opposé ($-[(a, b)] = [(b, a)]$ dans $\mathbb{Z}$) et l'inverse ($\frac{q}{p}$ est l'inverse de $\frac{p}{q}$ si $p \neq 0$),
+- la **soustraction** et la **division** s'obtiennent avec l'opposé ($-[(a, b)] = [(b, a)]$ dans $\mathbb{Z}$) et l'inverse ($\frac{q}{p}$ est l'inverse de $\frac{p}{q}$ si $p > 0$, et $\frac{-q}{-p}$ si $p < 0$),
 - les **puissances** se définissent par récurrence à partir de la multiplication ($a^0 \coloneqq 1$ et $a^{s(b)} \coloneqq a^b \cdot a$),
 - les **fonctions de la variable réelle** (polynômes, racines, exponentielle, logarithme, sinus, …) sont des fonctions de $\mathbb{R}$ dans $\mathbb{R}$, définies à partir de ces opérations et de limites, elles-mêmes définies à partir de l'ordre.
 
@@ -490,8 +480,8 @@ On utilise la [caractérisation des bijections](#bijection) par l'existence d'un
 
 - $\text{id}\_E$ est une bijection de $E$ dans $E$, puisque $\text{id}\_E \circ \text{id}\_E = \text{id}\_E$,
 - si $f: E \rightarrow F$ est une bijection, sa réciproque $f^{-1}: F \rightarrow E$ en est une aussi, de réciproque $f$, puisque $f \circ f^{-1} = \text{id}\_F$ et $f^{-1} \circ f = \text{id}\_E$,
-- si $f: E \rightarrow F$ et $g: F \rightarrow G$ sont des bijections, $g \circ f: E \rightarrow G$ est une bijection de réciproque $f^{-1} \circ g^{-1}$, puisque $(f^{-1} \circ g^{-1}) \circ (g \circ f) = f^{-1} \circ (g^{-1} \circ g) \circ f = f^{-1} \circ f = \text{id}\_E$ et, de même, $(g \circ f) \circ (f^{-1} \circ g^{-1}) = \text{id}\_G$.
+- si $f: E \rightarrow F$ et $g: F \rightarrow G$ sont des bijections, $g \circ f: E \rightarrow G$ est une bijection d'après l'[exercice sur la composée de deux bijections](#exercice-composée-bijections).
 
 {% enddetails %}
 
-Comme toute relation d'équivalence, l'équipotence répartit les ensembles en **_classes d'équivalence_** : la classe de $E$ regroupe tous les ensembles équipotents à $E$, et deux ensembles sont dans la même classe si et seulement s'ils sont en bijection. 
+Comme toute relation d'équivalence, l'équipotence répartit les ensembles en **_classes d'équivalence_** : la classe de $E$ regroupe tous les ensembles équipotents à $E$, et deux ensembles sont dans la même classe si et seulement s'ils sont en bijection.
