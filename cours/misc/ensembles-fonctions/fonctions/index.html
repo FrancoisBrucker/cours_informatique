@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Fonctions</title>
+
+    
+
+    <link href="https://prismjs.catppuccin.com/latte.css" rel="stylesheet">
+
+    <link href="/cours_informatique/assets/node_modules/prismjs/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet">
+    <script src="/cours_informatique/assets/node_modules/prismjs/plugins/line-numbers/prism-line-numbers.min.js"></script>
+    
+    <link href="/cours_informatique/assets/stylesheets/main.css" rel="stylesheet">
+
+  </head>
+  <body>
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [
+            [
+              '$', '$'
+            ],
+            [
+              '\\(', '\\)'
+            ]
+          ]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
+
+      function goTop() {
+        window.scrollTo({top: 0});
+      }
+      function goBottom() {
+        window.scrollTo({top: document.body.scrollHeight});
+      }
+    </script>
+    <script type="text/javascript" id="MathJax-script" src="/cours_informatique/assets/node_modules/mathjax/es5/tex-svg-full.js"></script>
+
+    <header class="border-b-2 border-gray-200 mb-4">
+      <div class="max-w-[1200px] mx-auto px-4 relative">
+        <div class="min-h-[50px] flex justify-between items-center">
+          <a class="mx-2 inline-flex items-center gap-1" href="/cours_informatique/"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path></svg>Home</a>
+        </div>
+
+        <div class="min-h-[50px] flex justify-center items-center absolute right-0 top-0">
+          <a class="mx-2 inline-flex items-center gap-1" href="/cours_informatique/recherche/" title="Rechercher dans le site"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"></path></svg>Recherche</a>
+          <button onclick="goTop()" id="myBtn" title="Go to top">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11.25l-3-3m0 0l-3 3m3-3v7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+
+          <button onclick="goBottom()" id="myBtn" title="Go to top">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l3 3m0 0l3-3m-3 3v-7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <main class="max-w-[1200px] mx-auto px-4">
+      
+<article data-pagefind-body="">
+
+  <h1>Fonctions</h1>
+  <div data-pagefind-ignore="">
+    
+
+    
+  </div>
+
+  
+  <div data-pagefind-ignore="">
+
+    
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-purple-500 bg-purple-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-purple-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z"></path>
+</svg>
+<div class="pl-8 mr-8">
+
+<a class="interne" href="/cours_informatique/cours/">Cours</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/misc/">Misc</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/misc/ensembles-fonctions/">Ensembles et Fonctions</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/misc/ensembles-fonctions/fonctions/">Fonctions</a>
+
+</div>
+</div>
+
+
+    
+  </div>
+  
+
+  <p>La plupart de ces notions devraient être connues. On rappelle juste toutes les notions qui nous seront utiles dans les différents cours.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Fonction)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Une <strong><em>fonction</em></strong> $f: E \rightarrow F$ associe à <strong>chaque</strong> élément $x$ de $E$ un <strong>unique</strong> élément de $F$, noté $f(x)$ :</p>
+<ul>
+<li>$E$ est l'<strong><em>ensemble de départ</em></strong> de $f$,</li>
+<li>$F$ est l'<strong><em>ensemble d'arrivée</em></strong> de $f$,</li>
+<li>$f(x)$ est l'<strong><em>image</em></strong> de $x$ par $f$, et $x$ est un <strong><em>antécédent</em></strong> de $f(x)$.</li>
+</ul>
+</div>
+</div>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Lorsque ce sera clair, on se passera de définir les ensembles de départ et d'arrivée et on écrira directement ce que fait la fonction : $f: x \mapsto f(x)$. Par exemple $x \mapsto 2x$ pour des entiers.</p>
+</div>
+</div>
+<p><span id="égalité-fonctions"></span>Une fonction est entièrement déterminée par ses ensembles de départ et d'arrivée et par la valeur qu'elle prend en chaque point.  Deux fonctions $f, g: E \rightarrow F$ sont <strong>égales</strong> si $f(x) = g(x)$ pour tout $x \in E$. Elles sont donc <strong>différentes</strong> dès qu'il existe un $x \in E$ tel que $f(x) \neq g(x)$.</p>
+<p>Une fonction à plusieurs paramètres est une fonction dont l'ensemble de départ est un produit cartésien. Par exemple l'addition des entiers est la fonction :</p>
+<div>
+$$
+\begin{array}{rcl}
++: \mathbb{N} \times \mathbb{N} & \rightarrow & \mathbb{N}\\
+(a, b) & \mapsto & a + b
+\end{array}
+$$
+</div>
+<p>De même, une fonction rendant plusieurs valeurs est une fonction dont l'ensemble d'arrivée est un produit cartésien. Il suffit donc de considérer des fonctions à un paramètre et une sortie, quitte à ce que ce paramètre et cette sortie soient des $n$-uplets.</p>
+<p><span id="ensemble-fonctions"></span>Enfin, une <a href="../ensembles/#suites">suite</a> $(u_i)_{i \in \mathbb{N}}$ d'éléments de $E$ est exactement la fonction $i \mapsto u_i$ de $\mathbb{N}$ dans $E$.</p>
+<p>Une fonction est un objet mathématique comme un autre, on peut donc considérer des ensembles de fonctions :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Ensemble des fonctions)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>On note $F^E$ l'ensemble de toutes les fonctions de $E$ dans $F$.</p>
+</div>
+</div>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>La notation vient du cas fini : si $E$ a $n$ éléments et $F$ en a $m$, il y a $m$ choix pour l'image de chacun des $n$ éléments de $E$, donc $m^n$ fonctions de $E$ dans $F$.</p>
+</div>
+</div>
+<p><span id="fonction-caractéristique"></span>Une fonction très utile, que l'on retrouvera souvent, permet de représenter une partie d'un ensemble par une fonction à valeurs dans $\{0, 1\}$ :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Fonction caractéristique)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Soit $A \subseteq E$. La <strong><em>fonction caractéristique</em></strong> de $A$ est la fonction $\chi_A: E \rightarrow \{0, 1\}$ définie par $\chi_A(x) \coloneqq 1$ si $x \in A$ et $\chi_A(x) \coloneqq 0$ sinon.</p>
+</div>
+</div>
+<p>Utilisons là pour créer des fonctions :
+<span id="exercice-fonction-caractéristique"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Pour $E = \{a, b, c\}$, donnez les fonctions caractéristiques $\chi_\varnothing$, $\chi_{\{a, c\}}$ et $\chi_E$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<ul>
+<li>$\chi_\varnothing$ est la fonction constante égale à $0$ : $a \mapsto 0$, $b \mapsto 0$, $c \mapsto 0$,</li>
+<li>$\chi_{\{a, c\}}$ est la fonction $a \mapsto 1$, $b \mapsto 0$, $c \mapsto 1$,</li>
+<li>$\chi_E$ est la fonction constante égale à $1$ : $a \mapsto 1$, $b \mapsto 1$, $c \mapsto 1$.</li>
+</ul>
+</div>
+</details>     
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Soit $E$ un ensemble. Montrez que l'on définit une fonction $\Phi: \mathcal{P}(E) \rightarrow \{0, 1\}^E$ en associant à toute partie $A \subseteq E$ sa fonction caractéristique : $\Phi(A) \coloneqq \chi_A$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Pour toute partie $A \subseteq E$, la fonction caractéristique $\chi_A$ est une fonction de $E$ dans $\{0, 1\}$, c'est-à-dire un élément de $\{0, 1\}^E$, et elle est entièrement déterminée par $A$. On associe donc à chaque élément de $\mathcal{P}(E)$ un unique élément de $\{0, 1\}^E$ : $\Phi$ est bien une fonction.</p>
+</div>
+</details>     
+</div>
+<h2 id="image-et-image-reciproque-de-fonctions"><span id="image-réciproque"></span>Image et image réciproque de fonctions</h2>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Image et image réciproque)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Soit $f: E \rightarrow F$ une fonction.</p>
+<ul>
+<li>l'<strong><em>image</em></strong> d'une partie $A \subseteq E$ est l'ensemble $f(A) \coloneqq \{ f(x) \mid x \in A \} \subseteq F$,</li>
+<li>l'<strong><em>image réciproque</em></strong> d'une partie $B \subseteq F$ est l'ensemble $f^{-1}(B) \coloneqq \{ x \in E \mid f(x) \in B \} \subseteq E$ (cet ensemble peut être vide).</li>
+</ul>
+<p>L'ensemble $f(E)$ est appelé <strong><em>image de $f$</em></strong>. Il est inclus dans l'ensemble d'arrivée $F$ mais ne lui est pas forcément égal : l'image de $x \mapsto 2x$ de $\mathbb{N}$ dans $\mathbb{N}$ est l'ensemble des entiers pairs.</p>
+</div>
+</div>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>Définition</strong></div>
+<div class="pl-8 mr-8">
+<p>Si $f: E \rightarrow F$ et $A \subseteq E$, la <strong><em>restriction</em></strong> de $f$ à $A$ est la fonction $f_{|A}: A \rightarrow F$ telle que $f_{|A}(x) \coloneqq f(x)$ pour tout $x \in A$.</p>
+</div>
+</div>
+<p>On peut composer les fonctions et utiliser l'espace d'arrivée de l'une comme départ de l'autre :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Composition)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Si $f: E \rightarrow F$ et $g: F \rightarrow G$, la <strong><em>composée</em></strong> de $f$ par $g$ est la fonction :</p>
+<div>
+$$
+\begin{array}{rcl}
+g \circ f: E & \rightarrow & G\\
+x & \mapsto & g(f(x))
+\end{array}
+$$
+</div>
+</div>
+</div>
+<p>On applique d'abord $f$ <strong>puis</strong> $g$ : la notation se lit de droite à gauche. La composition est associative ($h \circ (g \circ f) = (h \circ g) \circ f$) mais pas commutative : avec $f: x \mapsto x + 1$ et $g: x \mapsto 2x$, on a $(g \circ f)(x) = 2x + 2$ et $(f \circ g)(x) = 2x + 1$.</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez que la composition est associative : si $f: E \rightarrow F$, $g: F \rightarrow G$ et $h: G \rightarrow H$, alors $h \circ (g \circ f) = (h \circ g) \circ f$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Les deux fonctions vont de $E$ dans $H$ et, pour tout $x \in E$ :</p>
+<ul>
+<li>$(h \circ (g \circ f))(x) = h((g \circ f)(x)) = h(g(f(x)))$,</li>
+<li>$((h \circ g) \circ f)(x) = (h \circ g)(f(x)) = h(g(f(x)))$.</li>
+</ul>
+<p>Elles prennent la même valeur en tout point : elles sont égales.</p>
+</div>
+</details>     
+</div>
+<p>On note $\text{id}_E: x \mapsto x$ la fonction <strong><em>identité</em></strong> de $E$ dans $E$.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>La fonction identité est l'élément neutre de la composition : pour toute fonction $f: E \rightarrow F$, on a $f \circ \text{id}_E = \text{id}_F \circ f = f$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Les trois fonctions vont de $E$ dans $F$ et, pour tout $x \in E$ : $(f \circ \text{id}_E)(x) = f(\text{id}_E(x)) = f(x)$ et $(\text{id}_F \circ f)(x) = \text{id}_F(f(x)) = f(x)$.</p>
+</div>
+</details>     
+</div>
+<p>On peut aussi faire le contraire et restreindre la fonction à une partie de son ensemble de départ :</p>
+<h3 id="injection"><span id="injection"></span>Injection</h3>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Injection)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Une fonction $f: E \rightarrow F$ est une <strong><em>injection</em></strong> (on dit aussi qu'elle est <strong><em>injective</em></strong>) si deux éléments différents ont des images différentes :</p>
+<div>
+$$
+\forall x, x' \in E, \quad x \neq x' \Rightarrow f(x) \neq f(x')
+$$
+</div>
+</div>
+</div>
+<p>En pratique on démontre plutôt la contraposée, équivalente : si $f(x) = f(x')$ alors $x = x'$. Autrement dit, tout élément de $F$ a <strong>au plus</strong> un antécédent.</p>
+<p>Une injection est un <strong>encodage</strong> sans perte d'information : connaissant $f(x)$, on peut retrouver $x$. C'est pourquoi on l'utilise constamment en informatique pour représenter des objets (caractères, couples, programmes) par d'autres (suites de $0$ et de $1$, entiers).</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Soient $f: E \rightarrow F$ et $g: F \rightarrow G$. Montrez que si $g \circ f$ est injective, alors $f$ est injective,</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Si $f(x) = f(x')$ alors $g(f(x)) = g(f(x'))$ et donc $x = x'$ par injectivité de $g \circ f$.</p>
+</div>
+</details>     
+</div>
+<p><span id="exercice-composée-injections"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez que la composée de deux injections est une injection.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Soient $f: E \rightarrow F$ et $g: F \rightarrow G$.</p>
+<p>Si $f$ et $g$ sont injectives et $g(f(x)) = g(f(x'))$, alors $f(x) = f(x')$ par injectivité de $g$, puis $x = x'$ par injectivité de $f$.</p>
+</div>
+</details>     
+</div>
+<p><span id="exercice-caractéristique-injection"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez que la fonction $\Phi: A \mapsto \chi_A$ de $\mathcal{P}(E)$ dans $\{0, 1\}^E$, définie dans l'<a href="#exercice-fonction-caract%C3%A9ristique">exercice sur la fonction caractéristique</a>, est injective.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Soient $A$ et $A'$ deux parties différentes de $E$. Il existe alors un élément $x$ qui appartient à l'une sans appartenir à l'autre, par exemple $x \in A$ et $x \notin A'$ (sinon, on échange $A$ et $A'$). On a alors $\chi_A(x) = 1 \neq 0 = \chi_{A'}(x)$ : les fonctions $\chi_A$ et $\chi_{A'}$ sont <a href="#%C3%A9galit%C3%A9-fonctions">différentes</a>, donc $\Phi(A) \neq \Phi(A')$.</p>
+</div>
+</details>     
+</div>
+<h3 id="surjection"><span id="surjection"></span>Surjection</h3>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Surjection)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Une fonction $f: E \rightarrow F$ est une <strong><em>surjection</em></strong> (on dit aussi qu'elle est <strong><em>surjective</em></strong>) si tout élément de $F$ a <strong>au moins</strong> un antécédent :</p>
+<div>
+$$
+\forall y \in F, \exists x \in E, \quad f(x) = y
+$$
+</div>
+</div>
+</div>
+<p>De façon équivalente, $f$ est surjective si son image est égale à son ensemble d'arrivée : $f(E) = F$.</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Toute fonction est surjective sur son image : si l'on restreint l'ensemble d'arrivée de $f: E \rightarrow F$ à $f(E)$, la fonction $f: E \rightarrow f(E)$ obtenue est surjective, puisque tout élément de $f(E)$ s'écrit $f(x)$ avec $x \in E$. Par exemple, $x \mapsto 2x$ n'est pas surjective de $\mathbb{N}$ dans $\mathbb{N}$, mais elle l'est de $\mathbb{N}$ dans l'ensemble des entiers pairs.</p>
+</div>
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Soient $f: E \rightarrow F$ et $g: F \rightarrow G$. Montrez que si $g \circ f$ est surjective, alors $g$ est surjective.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Soit $z \in G$. Il existe $x \in E$ tel que $g(f(x)) = z$ : $f(x)$ est un antécédent de $z$ par $g$.</p>
+</div>
+</details>     
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez que la composée de deux surjections est une surjection.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Soient $f: E \rightarrow F$ et $g: F \rightarrow G$.</p>
+<p>Si $f$ et $g$ sont surjectives et $z \in G$, il existe $y \in F$ tel que $g(y) = z$ puis $x \in E$ tel que $f(x) = y$, donc $g(f(x)) = z$.</p>
+</div>
+</details>     
+</div>
+<p><span id="exercice-caractéristique-surjection"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez que la fonction $\Phi: A \mapsto \chi_A$ de $\mathcal{P}(E)$ dans $\{0, 1\}^E$, définie dans l'<a href="#exercice-fonction-caract%C3%A9ristique">exercice sur la fonction caractéristique</a>, est surjective.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Soit $g: E \rightarrow \{0, 1\}$. On considère son <a href="#image-r%C3%A9ciproque">image réciproque</a> $A \coloneqq g^{-1}(\{1\}) = \{x \in E \mid g(x) = 1\}$, qui est une partie de $E$. Pour tout $x \in E$ :</p>
+<div>
+$$
+\chi_A(x) = 1 \iff x \in A \iff g(x) = 1
+$$
+</div>
+<p>Comme $\chi_A$ et $g$ ne prennent que les valeurs $0$ et $1$, on a $\chi_A(x) = g(x)$ pour tout $x \in E$, donc $\Phi(A) = \chi_A = g$ : $g$ a un antécédent par $\Phi$.</p>
+</div>
+</details>     
+</div>
+<h2 id="bijections"><span id="bijection"></span>Bijections</h2>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Bijection)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Une fonction $f: E \rightarrow F$ est une <strong><em>bijection</em></strong> (on dit aussi qu'elle est <strong><em>bijective</em></strong>) si elle est à la fois injective et surjective : tout élément de $F$ a <strong>exactement</strong> un antécédent.</p>
+</div>
+</div>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Une fonction $f: E \rightarrow F$ est une bijection si et seulement s'il existe une fonction $g: F \rightarrow E$ telle que $g \circ f = \text{id}_E$ et $f \circ g = \text{id}_F$.</p>
+<p>Cette fonction $g$ est alors unique, on l'appelle la <strong><em>réciproque</em></strong> de $f$ et on la note $f^{-1}$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Si $f$ est une bijection, on définit $g(y)$ comme l'unique antécédent de $y$ par $f$. Par construction $f(g(y)) = y$ pour tout $y \in F$ et, comme $x$ est l'unique antécédent de $f(x)$, $g(f(x)) = x$ pour tout $x \in E$.</p>
+<p>Réciproquement, supposons qu'un tel $g$ existe :</p>
+<ul>
+<li>$f$ est injective : si $f(x) = f(x')$ alors $x = g(f(x)) = g(f(x')) = x'$,</li>
+<li>$f$ est surjective : tout $y \in F$ s'écrit $y = f(g(y))$, il a donc $g(y)$ pour antécédent.</li>
+</ul>
+<p>Enfin, si $g$ et $g'$ conviennent toutes les deux, alors $g = g \circ \text{id}_F = g \circ (f \circ g') = (g \circ f) \circ g' = \text{id}_E \circ g' = g'$.</p>
+</div>
+</details>     
+</div>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>La notation $f^{-1}$ désigne deux choses différentes :</p>
+<ul>
+<li>l'<a href="#image-r%C3%A9ciproque">image réciproque</a> $f^{-1}(B)$ d'une partie $B \subseteq F$ est une <strong>partie</strong> de $E$, définie pour <strong>toute</strong> fonction $f$,</li>
+<li>la réciproque $f^{-1}: F \rightarrow E$ est une <strong>fonction</strong>, qui n'existe que si $f$ est une bijection.</li>
+</ul>
+<p>Par exemple, pour $f: x \mapsto x^2$ de $\mathbb{Z}$ dans $\mathbb{Z}$, l'image réciproque $f^{-1}(\{4\}) = \{-2, 2\}$ existe, mais la fonction $f^{-1}$ n'existe pas. Lorsque $f$ est une bijection, les deux notations sont cohérentes : l'image réciproque $f^{-1}(B)$ est égale à l'image de $B$ par la fonction réciproque $f^{-1}$.</p>
+</div>
+</div>
+<p>Toute injection $f: E \rightarrow F$ devient une bijection de $E$ sur son image $f(E)$ lorsque l'on restreint son ensemble d'arrivée à $f(E)$. On peut donc toujours « décoder » un élément de $f(E)$ en utilisant la réciproque de cette bijection.</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Donnez un exemple où $g \circ f$ est une bijection mais où ni $f$ ni $g$ ne sont des bijections.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Avec $f: x \mapsto x + 1$ et $g: x \mapsto \max(x - 1, 0)$ de $\mathbb{N}$ dans $\mathbb{N}$, on a $g \circ f = \text{id}_\mathbb{N}$ qui est une bijection, alors que $f$ n'est pas surjective et que $g$ n'est pas injective ($g(0) = g(1) = 0$).</p>
+</div>
+</details>     
+</div>
+<p><span id="exercice-composée-bijections"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez que la composée de deux bijections est une bijection et que $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Une bijection étant injective et surjective, la composée de deux bijections est une bijection. Enfin $(f^{-1} \circ g^{-1}) \circ (g \circ f) = f^{-1} \circ (g^{-1} \circ g) \circ f = f^{-1} \circ f = \text{id}_E$ et, de même, $(g \circ f) \circ (f^{-1} \circ g^{-1}) = \text{id}_G$ : la proposition précédente montre que $f^{-1} \circ g^{-1}$ est la réciproque de $g \circ f$.</p>
+</div>
+</details>     
+</div>
+<p><span id="exercice-caractéristique-bijection"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez que la fonction $\Phi: A \mapsto \chi_A$ de $\mathcal{P}(E)$ dans $\{0, 1\}^E$ est une bijection, et donnez sa réciproque.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On a montré que $\Phi$ est <a href="#exercice-caract%C3%A9ristique-injection">injective</a> et <a href="#exercice-caract%C3%A9ristique-surjection">surjective</a> : c'est une bijection.</p>
+<p>Sa réciproque est $\Phi^{-1}: g \mapsto g^{-1}(\{1\})$. En effet, l'exercice sur la surjectivité montre que $\Phi(g^{-1}(\{1\})) = g$ pour tout $g \in \{0, 1\}^E$, et pour toute partie $A$ on a $\chi_A^{-1}(\{1\}) = \{x \in E \mid \chi_A(x) = 1\} = A$. La <a href="#bijection">caractérisation des bijections</a> permet de conclure.</p>
+<p>On remarque les deux usages de la notation $^{-1}$ : $\Phi^{-1}$ est la fonction réciproque de la bijection $\Phi$, alors que $g^{-1}(\{1\})$ est l'image réciproque d'une partie par une fonction $g$ quelconque.</p>
+</div>
+</details>     
+</div>
+<p>Il peut se passer des choses &quot;bizarres&quot; avec les bijections lorsque les ensembles sont infinis. Par exemple :</p>
+<p><span id="exercice-pairs-impairs"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez que l'ensemble des entiers pairs $\{2n \mid n \in \mathbb{N}\}$ est en bijection avec l'ensemble des entiers impairs $\{2n + 1 \mid n \in \mathbb{N}\}$, lui même en bijection avec l'ensemble des entiers $\mathbb{N}$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On note $P \coloneqq \{2n \mid n \in \mathbb{N}\}$ et $I \coloneqq \{2n + 1 \mid n \in \mathbb{N}\}$.</p>
+<ul>
+<li>La fonction $f: P \rightarrow I$ définie par $f(x) \coloneqq x + 1$ est bien à valeurs dans $I$, puisque $2n + 1$ est impair. La fonction $g: I \rightarrow P$ définie par $g(y) \coloneqq y - 1$ est bien à valeurs dans $P$, puisque $(2n + 1) - 1 = 2n$. On a $g(f(x)) = x$ pour tout $x \in P$ et $f(g(y)) = y$ pour tout $y \in I$ : $f$ est une <a href="#bijection">bijection</a> de réciproque $g$.</li>
+<li>La fonction $h: \mathbb{N} \rightarrow I$ définie par $h(n) \coloneqq 2n + 1$ a pour réciproque $y \mapsto \frac{y - 1}{2}$, qui est bien à valeurs dans $\mathbb{N}$ puisque tout $y \in I$ s'écrit $2n + 1$ : $h$ est une bijection, et $I$ est en bijection avec $\mathbb{N}$.</li>
+</ul>
+<p>Enfin, la composée $h^{-1} \circ f$ est une bijection de $P$ dans $\mathbb{N}$ (voir l'<a href="#exercice-compos%C3%A9e-bijections">exercice sur la composée de deux bijections</a>) : il y a « autant » d'entiers pairs que d'entiers impairs, et autant que d'entiers.</p>
+</div>
+</details>     
+</div>
+<h2 id="fonctions-et-operations"><span id="opérations"></span>Fonctions et opérations</h2>
+<p>Les opérations usuelles sont des fonctions comme les autres. L'addition des entiers associe à deux entiers un troisième, leur somme : c'est une fonction de $\mathbb{N} \times \mathbb{N}$ dans $\mathbb{N}$.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Opération)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Une <strong><em>opération</em></strong> (ou <strong><em>loi interne</em></strong>) sur un ensemble $E$ est une fonction $\star: E \times E \rightarrow E$. On note $x \star y$ plutôt que $\star((x, y))$ l'image du couple $(x, y)$.</p>
+</div>
+</div>
+<p>Dans la partie sur les ensembles, on a <a href="../ensembles/#ensembles-connus">construit</a> $\mathbb{N}$, puis $\mathbb{Z}$, $\mathbb{Q}$ et $\mathbb{R}$, chacun à partir du précédent. On peut construire leurs opérations de la même manière, en définissant celle d'un ensemble à partir de celle de l'ensemble précédent. Voyons-le pour l'addition et la multiplication.</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<p>Chaque opération sera une fonction définie à partir de l'opération de l'ensemble précédent :</p>
+<div>
+$$
+\underbrace{s}_{\text{von Neumann}} \longrightarrow +_{\mathbb{N}} \longrightarrow +_{\mathbb{Z}} \longrightarrow +_{\mathbb{Q}} \longrightarrow +_{\mathbb{R}}
+$$
+</div>
+<p>Tout reposera finalement sur le successeur $s(n) = n \cup \{n\}$ d'un entier, c'est-à-dire sur l'ensemble vide et les règles de construction des ensembles.</p>
+</div>
+</div>
+<h3 id="operations-sur-mathbb-n"><span id="opérations-N"></span>Opérations sur $\mathbb{N}$</h3>
+<p>Avec les <a href="../ensembles/#entiers-von-neumann">entiers de von Neumann</a>, le seul outil de départ est le <strong><em>successeur</em></strong> $s: \mathbb{N} \rightarrow \mathbb{N}$, défini par $s(n) \coloneqq n \cup \{n\}$ : c'est l'entier qui suit $n$. L'addition $+: \mathbb{N} \times \mathbb{N} \rightarrow \mathbb{N}$ se définit alors par récurrence sur le second argument :</p>
+<div>
+$$
+\begin{array}{rcl}
+a + 0 & \coloneqq & a\\
+a + s(b) & \coloneqq & s(a + b)
+\end{array}
+$$
+</div>
+<p>Ajouter $b + 1$, c'est ajouter $b$ puis passer au suivant. Par exemple, comme $1 = s(0)$ et $2 = s(1)$ :</p>
+<div>
+$$
+2 + 2 = 2 + s(1) = s(2 + 1) = s(2 + s(0)) = s(s(2 + 0)) = s(s(2)) = s(3) = 4
+$$
+</div>
+<p>La multiplication $\cdot: \mathbb{N} \times \mathbb{N} \rightarrow \mathbb{N}$ se définit de la même façon à partir de l'addition : multiplier par $b + 1$, c'est multiplier par $b$ puis ajouter une fois de plus $a$.</p>
+<div>
+$$
+\begin{array}{rcl}
+a \cdot 0 & \coloneqq & 0\\
+a \cdot s(b) & \coloneqq & a \cdot b + a
+\end{array}
+$$
+</div>
+<p>Par exemple $2 \cdot 2 = 2 \cdot s(1) = 2 \cdot 1 + 2 = (2 \cdot 0 + 2) + 2 = (0 + 2) + 2 = 4$.</p>
+<h3 id="operations-sur-mathbb-z"><span id="opérations-Z"></span>Opérations sur $\mathbb{Z}$</h3>
+<p>Un entier relatif est une <a href="../ensembles/#relatifs-classes">classe de couples</a> $[(a, b)]$ d'entiers naturels, le couple $(a, b)$ représentant la différence $a - b$. Comme $(a - b) + (c - d) = (a + c) - (b + d)$ et $(a - b) \cdot (c - d) = (a \cdot c + b \cdot d) - (a \cdot d + b \cdot c)$, on pose :</p>
+<div>
+$$
+\begin{array}{rcl}
+[(a, b)] + [(c, d)] & \coloneqq & [(a + c, b + d)]\\
+{[(a, b)]} \cdot [(c, d)] & \coloneqq & [(a \cdot c + b \cdot d, a \cdot d + b \cdot c)]
+\end{array}
+$$
+</div>
+<p>Les membres de droite n'utilisent que l'addition et la multiplication <strong>sur $\mathbb{N}$</strong>, déjà définies. L'opposé de $[(a, b)]$ est $[(b, a)]$ : on a bien $[(a, b)] + [(b, a)] = [(a + b, a + b)] = [(0, 0)] = 0$.</p>
+<p>Il faut cependant vérifier que le résultat ne dépend pas des couples choisis pour représenter chaque classe :</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez que l'addition des entiers relatifs ne dépend pas des couples choisis : si $(a, b) \sim (a', b')$, alors $[(a, b)] + [(c, d)] = [(a', b')] + [(c, d)]$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Il faut montrer que $(a + c, b + d) \sim (a' + c, b' + d)$, c'est-à-dire $(a + c) + (b' + d) = (a' + c) + (b + d)$. Après avoir retiré $c + d$ des deux côtés, c'est exactement l'hypothèse $a + b' = a' + b$.</p>
+</div>
+</details>     
+</div>
+<h3 id="operations-sur-mathbb-q"><span id="opérations-Q"></span>Opérations sur $\mathbb{Q}$</h3>
+<p>Un rationnel est une <a href="../ensembles/#rationnels-classes">classe de couples</a> $\frac{p}{q} = [(p, q)]$ avec $p \in \mathbb{Z}$ et $q \in \mathbb{N} \backslash \{0\}$. On met les deux fractions au même dénominateur pour l'addition, et on multiplie numérateurs et dénominateurs entre eux pour la multiplication :</p>
+<div>
+$$
+\begin{array}{rcl}
+\frac{p}{q} + \frac{p'}{q'} & \coloneqq & \frac{p \cdot q' + p' \cdot q}{q \cdot q'}\\
+\frac{p}{q} \cdot \frac{p'}{q'} & \coloneqq & \frac{p \cdot p'}{q \cdot q'}
+\end{array}
+$$
+</div>
+<p>Les membres de droite n'utilisent que l'addition et la multiplication <strong>sur $\mathbb{Z}$</strong>, déjà définies. Il faut là encore vérifier que le résultat ne dépend pas des couples choisis :</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez que l'addition des rationnels ne dépend pas des couples choisis : si $(p, q) \sim (r, s)$, alors $\frac{p}{q} + \frac{p'}{q'} = \frac{r}{s} + \frac{p'}{q'}$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Il faut montrer que $(p \cdot q' + p' \cdot q, q \cdot q') \sim (r \cdot q' + p' \cdot s, s \cdot q')$, c'est-à-dire :</p>
+<div>
+$$
+(p \cdot q' + p' \cdot q) \cdot s \cdot q' = (r \cdot q' + p' \cdot s) \cdot q \cdot q'
+$$
+</div>
+<p>En développant, le membre de gauche vaut $p \cdot s \cdot q'^2 + p' \cdot q \cdot s \cdot q'$ et celui de droite $r \cdot q \cdot q'^2 + p' \cdot s \cdot q \cdot q'$. Les seconds termes sont égaux, et les premiers aussi puisque $p \cdot s = r \cdot q$.</p>
+</div>
+</details>     
+</div>
+<h3 id="operations-sur-mathbb-r"><span id="opérations-R"></span>Opérations sur $\mathbb{R}$</h3>
+<p>Un réel est une <a href="../ensembles/#r%C3%A9els-coupures">coupure</a> : l'ensemble $A$ des rationnels strictement plus petits que lui. Les rationnels plus petits que $x + y$ s'obtiennent en ajoutant un rationnel plus petit que $x$ et un rationnel plus petit que $y$. On pose donc :</p>
+<div>
+$$
+A + B \coloneqq \{q \mid q \in \mathbb{Q},\; \text{il existe } a \in A \text{ et } b \in B \text{ tels que } q = a + b\}
+$$
+</div>
+<p>La multiplication est plus délicate à cause des signes : multiplier deux rationnels négatifs donne un rationnel positif. Pour deux réels strictement positifs (c'est-à-dire $0 \in A$ et $0 \in B$), les rationnels plus petits que $x \cdot y$ sont les rationnels négatifs ou nuls et les produits d'un rationnel strictement positif plus petit que $x$ par un rationnel strictement positif plus petit que $y$ :</p>
+<div>
+$$
+A \cdot B \coloneqq \{q \mid q \in \mathbb{Q},\; q \leq 0 \text{ ou il existe } a \in A \text{ et } b \in B \text{ tels que } a > 0,\; b > 0 \text{ et } q = a \cdot b\}
+$$
+</div>
+<p>On étend ensuite la multiplication aux autres réels avec la règle des signes : $(-x) \cdot y = -(x \cdot y)$, <em>etc</em>. Ces définitions n'utilisent que l'addition, la multiplication et l'ordre <strong>sur $\mathbb{Q}$</strong>, et l'on vérifie que $A + B$ et $A \cdot B$ sont bien des coupures.</p>
+<h3 id="et-le-reste">Et le reste</h3>
+<p>De là, on construit toutes les mathématiques usuelles de la même façon :</p>
+<ul>
+<li>la <strong>soustraction</strong> et la <strong>division</strong> s'obtiennent avec l'opposé ($-[(a, b)] = [(b, a)]$ dans $\mathbb{Z}$) et l'inverse ($\frac{q}{p}$ est l'inverse de $\frac{p}{q}$ si $p \neq 0$),</li>
+<li>les <strong>puissances</strong> se définissent par récurrence à partir de la multiplication ($a^0 \coloneqq 1$ et $a^{s(b)} \coloneqq a^b \cdot a$),</li>
+<li>les <strong>fonctions de la variable réelle</strong> (polynômes, racines, exponentielle, logarithme, sinus, …) sont des fonctions de $\mathbb{R}$ dans $\mathbb{R}$, définies à partir de ces opérations et de limites, elles-mêmes définies à partir de l'ordre.</li>
+</ul>
+<p>Les nombres sont des ensembles, et les opérations sur ces nombres sont des fonctions. Une fonction $f: E \rightarrow F$ peut elle-même être vue comme un ensemble : son <strong><em>graphe</em></strong> $\{(x, f(x)) \mid x \in E\}$, qui est une partie de $E \times F$. C'est en ce sens que la théorie des ensembles fonde toutes les mathématiques.</p>
+<h2 id="ensembles-equipotents"><span id="équipotence"></span>Ensembles équipotents</h2>
+<p>Une bijection $f: E \rightarrow F$ associe à chaque élément de $E$ un unique élément de $F$, et réciproquement. On peut remplacer les éléments de $E$ par ceux de $F$ sans perte d'information, $E$ et $F$ sont interchangeables :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Ensembles équipotents)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Deux ensembles $E$ et $F$ sont <strong><em>équipotents</em></strong> s'il existe une bijection de $E$ dans $F$. On note alors $E \sim F$.</p>
+</div>
+</div>
+<p>Par exemple :</p>
+<ul>
+<li>$\{a, b\} \sim \{1, 2\}$ : la fonction $f$ définie par $f(a) = 1$ et $f(b) = 2$ est une bijection,</li>
+<li>$\mathcal{P}(\{a, b\}) \sim \{1, 2, 3, 4\}$ : la fonction $g$ définie par $g(\varnothing) = 1$, $g(\{a\}) = 2$, $g(\{b\}) = 3$ et $g(\{a, b\}) = 4$ est une bijection. Les éléments des deux ensembles n'ont pas la même nature (des entiers d'un côté, des ensembles de l'autre), mais seul compte qu'on puisse les associer un à un.</li>
+</ul>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>L'équipotence est une relation d'équivalence. Pour tous ensembles $E$, $F$ et $G$ :</p>
+<ul>
+<li><strong>réflexivité</strong> : $E \sim E$,</li>
+<li><strong>symétrie</strong> : si $E \sim F$ alors $F \sim E$,</li>
+<li><strong>transitivité</strong> : si $E \sim F$ et $F \sim G$ alors $E \sim G$.</li>
+</ul>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On utilise la <a href="#bijection">caractérisation des bijections</a> par l'existence d'une réciproque :</p>
+<ul>
+<li>$\text{id}_E$ est une bijection de $E$ dans $E$, puisque $\text{id}_E \circ \text{id}_E = \text{id}_E$,</li>
+<li>si $f: E \rightarrow F$ est une bijection, sa réciproque $f^{-1}: F \rightarrow E$ en est une aussi, de réciproque $f$, puisque $f \circ f^{-1} = \text{id}_F$ et $f^{-1} \circ f = \text{id}_E$,</li>
+<li>si $f: E \rightarrow F$ et $g: F \rightarrow G$ sont des bijections, $g \circ f: E \rightarrow G$ est une bijection de réciproque $f^{-1} \circ g^{-1}$, puisque $(f^{-1} \circ g^{-1}) \circ (g \circ f) = f^{-1} \circ (g^{-1} \circ g) \circ f = f^{-1} \circ f = \text{id}_E$ et, de même, $(g \circ f) \circ (f^{-1} \circ g^{-1}) = \text{id}_G$.</li>
+</ul>
+</div>
+</details>     
+</div>
+<p>Comme toute relation d'équivalence, l'équipotence répartit les ensembles en <strong><em>classes d'équivalence</em></strong> : la classe de $E$ regroupe tous les ensembles équipotents à $E$, et deux ensembles sont dans la même classe si et seulement s'ils sont en bijection.</p>
+
+
+</article>
+
+
+<script>
+  (function () {
+    const article = document.querySelector("main article");
+    if (!article) return;
+
+    const headings = Array.from(article.querySelectorAll("h2, h3"))
+      .filter((h) => !h.closest("details"));
+    if (headings.length < 2) return;
+
+    const used = new Set(Array.from(document.querySelectorAll("[id]"), (e) => e.id));
+    function slug(text) {
+      let base = text.normalize("NFD").replace(/[̀-ͯ]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+      let id = base, i = 2;
+      while (used.has(id)) id = base + "-" + i++;
+      used.add(id);
+      return id;
+    }
+
+    const nav = document.createElement("nav");
+    nav.id = "toc";
+    nav.setAttribute("aria-label", "Sommaire");
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = "toc-toggle";
+    button.title = "Sommaire";
+    button.setAttribute("aria-expanded", "false");
+    button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg><span>Sommaire</span>';
+
+    const list = document.createElement("ol");
+    list.id = "toc-list";
+
+    const links = [];
+    headings.forEach((h) => {
+      if (!h.id) h.id = slug(h.textContent);
+      const li = document.createElement("li");
+      li.className = "toc-" + h.tagName.toLowerCase();
+      const a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.className = "toc-link";
+      // copie du contenu du titre (formules comprises), sans liens imbriqués
+      const clone = h.cloneNode(true);
+      clone.querySelectorAll("a").forEach((inner) => inner.replaceWith(...inner.childNodes));
+      a.append(...clone.childNodes);
+      li.appendChild(a);
+      list.appendChild(li);
+      links.push(a);
+    });
+
+    // les flèches haut/bas de l'entête sont déplacées à droite du bouton du sommaire
+    const bar = document.createElement("div");
+    bar.id = "toc-bar";
+    bar.append(button);
+    document.querySelectorAll("header button[onclick]").forEach((b) => {
+      b.classList.add("toc-arrow");
+      bar.append(b);
+    });
+
+    nav.append(bar, list);
+    document.body.appendChild(nav);
+
+    const wide = window.matchMedia("(min-width: 1700px)");
+    function setOpen(open) {
+      nav.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+    }
+    setOpen(false);
+    button.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    list.addEventListener("click", (e) => {
+      if (e.target.closest("a") && !wide.matches) setOpen(false);
+    });
+
+    // mise en évidence de la section courante
+    function update() {
+      let current = 0;
+      headings.forEach((h, i) => {
+        if (h.getBoundingClientRect().top < 100) current = i;
+      });
+      links.forEach((a, i) => a.classList.toggle("active", i === current));
+    }
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => { update(); ticking = false; });
+      }
+    }, { passive: true });
+    update();
+  })();
+</script>
+
+    </main>
+
+    <footer class="min-h-[50px] border-t-2 border-gray-200 mt-4">
+      <div class="max-w-[1200px] mx-auto px-4 relative">
+        <div class="min-h-[50px] flex justify-center items-center">
+          <p>
+            Cours d'informatique de François Brucker
+          </p>
+        </div>
+        <div class="min-h-[50px] flex justify-center items-center absolute right-0 top-0">
+          <a class="mx-2" href="/cours_informatique/about">About</a>
+        </div>
+
+      </div>
+    </footer>
+
+    <script>
+      MathJax
+        .startup
+        .document
+        .getMathItemsWithin(document.body);
+    </script>
+
+  </body>
+</html>

@@ -1,0 +1,1674 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Cardinaux</title>
+
+    
+
+    <link href="https://prismjs.catppuccin.com/latte.css" rel="stylesheet">
+
+    <link href="/cours_informatique/assets/node_modules/prismjs/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet">
+    <script src="/cours_informatique/assets/node_modules/prismjs/plugins/line-numbers/prism-line-numbers.min.js"></script>
+    
+    <link href="/cours_informatique/assets/stylesheets/main.css" rel="stylesheet">
+
+  </head>
+  <body>
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [
+            [
+              '$', '$'
+            ],
+            [
+              '\\(', '\\)'
+            ]
+          ]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
+
+      function goTop() {
+        window.scrollTo({top: 0});
+      }
+      function goBottom() {
+        window.scrollTo({top: document.body.scrollHeight});
+      }
+    </script>
+    <script type="text/javascript" id="MathJax-script" src="/cours_informatique/assets/node_modules/mathjax/es5/tex-svg-full.js"></script>
+
+    <header class="border-b-2 border-gray-200 mb-4">
+      <div class="max-w-[1200px] mx-auto px-4 relative">
+        <div class="min-h-[50px] flex justify-between items-center">
+          <a class="mx-2 inline-flex items-center gap-1" href="/cours_informatique/"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path></svg>Home</a>
+        </div>
+
+        <div class="min-h-[50px] flex justify-center items-center absolute right-0 top-0">
+          <a class="mx-2 inline-flex items-center gap-1" href="/cours_informatique/recherche/" title="Rechercher dans le site"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"></path></svg>Recherche</a>
+          <button onclick="goTop()" id="myBtn" title="Go to top">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11.25l-3-3m0 0l-3 3m3-3v7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+
+          <button onclick="goBottom()" id="myBtn" title="Go to top">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l3 3m0 0l3-3m-3 3v-7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <main class="max-w-[1200px] mx-auto px-4">
+      
+<article data-pagefind-body="">
+
+  <h1>Cardinaux</h1>
+  <div data-pagefind-ignore="">
+    
+
+    
+  </div>
+
+  
+  <div data-pagefind-ignore="">
+
+    
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-purple-500 bg-purple-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-purple-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z"></path>
+</svg>
+<div class="pl-8 mr-8">
+
+<a class="interne" href="/cours_informatique/cours/">Cours</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/misc/">Misc</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/misc/ensembles-fonctions/">Ensembles et Fonctions</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/">Cardinaux</a>
+
+</div>
+</div>
+
+
+    
+  </div>
+  
+
+  <p>On utilise les <a href="../fonctions/">fonctions</a> pour mesurer la taille d'un ensemble, fini ou infini. Deux ensembles sont <a href="../fonctions/#%C3%A9quipotence">équipotents</a> s'ils sont en bijection, et l'équipotence est une relation d'équivalence qui répartit les ensembles en classes.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Cardinal)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Le <strong><em>cardinal</em></strong> d'un ensemble $E$, noté $|E|$, est sa classe d'équivalence pour l'équipotence. On a donc $|E| = |F|$ si et seulement si $E$ et $F$ sont équipotents.</p>
+</div>
+</div>
+<h2 id="taille-et-ordonnancements">Taille et ordonnancements</h2>
+<p>La notion de cardinal permet de comparer des ensembles quelconques, finis ou infinis :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Comparaison de cardinaux)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Soient $E$ et $F$ deux ensembles :</p>
+<ul>
+<li>$E$ et $F$ ont <strong><em>même cardinal</em></strong>, noté $|E| = |F|$, s'il existe une bijection de $E$ dans $F$ (ils sont <a href="../fonctions/#%C3%A9quipotence">équipotents</a>),</li>
+<li>le cardinal de $E$ est <strong><em>inférieur ou égal</em></strong> à celui de $F$, noté $|E| \leq |F|$, s'il existe une injection de $E$ dans $F$,</li>
+<li>le cardinal de $E$ est <strong><em>strictement inférieur</em></strong> à celui de $F$, noté $|E| &lt; |F|$, si $|E| \leq |F|$ et $|E| \neq |F|$ : il existe une injection de $E$ dans $F$ mais aucune bijection.</li>
+</ul>
+</div>
+</div>
+<p>Les propriétés des fonctions montrent que ces notations se comportent comme on l'attend : la composée de deux bijections (resp. injections) étant une bijection (resp. une injection), si $|E| = |F|$ et $|F| = |G|$ alors $|E| = |G|$, et si $|E| \leq |F|$ et $|F| \leq |G|$ alors $|E| \leq |G|$. Il est en revanche beaucoup moins évident que $|E| \leq |F|$ et $|F| \leq |E|$ impliquent $|E| = |F|$ : on dispose de deux injections, mais pas d'une bijection. C'est pourtant vrai : c'est le <a href="https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Cantor-Bernstein">théorème de Cantor-Bernstein</a> :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>S'il y a une injection d'un ensemble $E$ dans une partie $F$ de celui-ci, alors $E$ et $F$ sont en bijection.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On suppose que $f$ est une injection de $E$ dans $F \subsetneq E$ et on note :</p>
+<div>
+$$
+G_i \coloneqq \begin{cases}
+        G_0 = E \backslash F & \text{si } i = 0\\
+        G_{i} = f(G_{i-1}) & \text{sinon }
+    \end{cases}
+$$
+</div>
+<p>On note alors :</p>
+<div>
+$$
+G \coloneqq \bigcup_{i \in \mathbb{N}} G_i
+$$
+</div>
+<p>Et $g$ la fonction de $E$ dans $F$ telle que :</p>
+<div>
+$$
+g(x) \coloneqq \begin{cases}
+        f(x) & \text{si } x \in G\\
+        x & \text{sinon}
+    \end{cases}
+$$
+</div>
+<p>Nous allons montrer que $g$ est une bijection de $E$ dans $F$, ce qui conclura la preuve :</p>
+<ul>
+<li>$g$ est une injection car :
+<ul>
+<li>si $x \in G$, alors $g(x) = f(x) \in G$ et $g$ restreinte à $G$ est une injection de $G$ dans $G$ (car $f(G) \subseteq G$)</li>
+<li>si $x \notin G$, $g$ restreinte à $E\backslash G$ est l'identité de $E\backslash G$ dans $E\backslash G$</li>
+<li>les images de $G$ et de $E\backslash G$ par $g$ sont donc disjointes</li>
+</ul>
+</li>
+<li>$g$ est bien à valeurs dans $F$ : $f(E) \subseteq F$ et $E\backslash G \subseteq F$ puisque $G_0 = E \backslash F \subseteq G$</li>
+<li>$g$ est une surjection sur $F$ : soit $x \in F$. Si $x \notin G$ alors $g(x) = x$. Sinon il existe un entier $i$ tel que $x \in G_i$. Soit $i^\star$ le plus petit $i$ tel que $x \in G_{i^\star}$. On a $i^\star &gt; 0$ puisque $F \cap G_0 = \varnothing$ et donc il existe $y \in G_{i^\star -1} \subseteq G$ tel que $g(y) = f(y) = x$</li>
+</ul>
+</div>
+</details>     
+</div>
+<p><span id="théorème-cantor-bernstein"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Théorème</strong> (Cantor-Bernstein)</p>
+</div><div class="pl-8 mr-8">
+<p>S'il y a une injection d'un ensemble $A$ dans un ensemble $B$ et une injection de $B$ dans $A$, alors $A$ et $B$ sont en bijection.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Soit :</p>
+<ul>
+<li>$f$ une injection de $A$ vers $B$</li>
+<li>$g$ une injection de $B$ vers $A$</li>
+</ul>
+<p>Donc $f \circ g$ est une injection de $B$ dans $f(A) \subseteq B$ : la proposition précédente montre qu'il existe une bijection $h$ de $B$ dans $f(A)$.</p>
+<p>Comme $f$ est une bijection de $A$ dans son image $f(A)$, $h^{-1} \circ f$ est une bijection de $A$ vers $B$ ce qui conclut la preuve.</p>
+</div>
+</details>     
+</div>
+<p>Ce théorème rend l'idée utilisable en pratique : pour montrer que deux ensembles ont même cardinal, il suffit de trouver une injection dans chaque sens et permet d'obtenir une relation d'ordre transitive.</p>
+<p><span id="ordre-cardinaux"></span></p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<p>Ce qui importe pour un ensemble, c'est son cardinal : deux ensembles de même cardinal sont en bijection, et l'on peut passer de l'un à l'autre sans perte d'information. Tous les ensembles d'un même cardinal se comportent donc de la même manière : ce que l'on montre sur l'un se transporte aux autres par la bijection.</p>
+<p>Le cardinal range donc les ensembles en classes d'équivalence, et ces classes sont <strong>ordonnées</strong> par $\leq$ :</p>
+<ul>
+<li><strong>réflexivité</strong> : $|E| \leq |E|$ (l'identité est une injection),</li>
+<li><strong>transitivité</strong> : si $|E| \leq |F|$ et $|F| \leq |G|$ alors $|E| \leq |G|$ (la composée de deux injections est une injection),</li>
+<li><strong>antisymétrie</strong> : si $|E| \leq |F|$ et $|F| \leq |E|$ alors $|E| = |F|$ : c'est exactement le théorème de Cantor-Bernstein.</li>
+</ul>
+</div>
+</div>
+<p>Enfin finissons cette partie en montrant qu'il y a une infinité de cardinaux (quel'on peut de plus ordonner) puisque :</p>
+<p><span id="théorème-cantor"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Théorème</strong> (Cantor)</p>
+</div><div class="pl-8 mr-8">
+<p>Pour tout ensemble $E$ on a :</p>
+<div>
+$$
+|E| < |\mathcal{P}(E)|
+$$
+</div>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>La fonction $x \mapsto \{x\}$ est une injection de $E$ dans $\mathcal{P}(E)$, puisque $\{x\} = \{y\}$ implique $x = y$ : on a donc $|E| \leq |\mathcal{P}(E)|$.</p>
+<p>Il nous reste à montrer qu'il n'existe pas de surjection de $E$ dans $\mathcal{P}(E)$ pour conclure.</p>
+<p>Soit $f: E \rightarrow \mathcal{P}(E)$ une fonction quelconque. On considère la partie :</p>
+<div>
+$$
+D \coloneqq \{ x \in E \mid x \notin f(x) \}
+$$
+</div>
+<p>Supposons qu'il existe $d \in E$ tel que $f(d) = D$. Alors :</p>
+<ul>
+<li>si $d \in D$, par définition de $D$ on a $d \notin f(d) = D$, ce qui est impossible,</li>
+<li>si $d \notin D$, alors $d \notin f(d)$ et donc $d \in D$ par définition de $D$, ce qui est impossible aussi.</li>
+</ul>
+<p>$D$ n'a donc pas d'antécédent par $f$, qui ne peut donc pas être surjective.</p>
+</div>
+</details>     
+</div>
+<p>La proposition précédente est très générale puisqu'elle ne présuppose rien sur les ensembles. Ils peuvent être infini. Si les classes d'équivalence d'ensembles s'appellent cardinal, c'est qu'il doit y avoir une relation avec des nombres ou au moins quelque chose qu'on appelle nombre. Ceci peut se faire en choisissant un représentant pour chaque classe d'équivalence :</p>
+<ul>
+<li>$\{1, \dots, n\}$ pour les ensembles finis à $n$ éléments,</li>
+<li>$\mathbb{N}$ pour les ensembles dénombrables,</li>
+<li>$\mathbb{R}$ pour le premier cardinal non dénombrable que l'on rencontre, celui du continu.</li>
+</ul>
+<p>Les cardinaux ont un plus petit élément, celui de l'ensemble vide, que l'on note $|\varnothing| = 0$ :</p>
+<p><span id="cardinal-vide"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Pour tout ensemble $E$, on a $|\varnothing| \leq |E|$, et $|\varnothing| &lt; |E|$ si $E$ n'est pas vide.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>La fonction vide, qui n'associe rien puisque $\varnothing$ n'a pas d'élément, est une fonction de $\varnothing$ dans $E$. Elle est injective : il n'existe pas deux éléments différents de $\varnothing$ ayant la même image. On a donc $|\varnothing| \leq |E|$.</p>
+<p>Si $E$ n'est pas vide, il n'existe aucune fonction de $E$ dans $\varnothing$, puisqu'un élément de $E$ n'aurait pas d'image. Il n'y a donc pas de bijection entre $\varnothing$ et $E$, et $|\varnothing| &lt; |E|$.</p>
+</div>
+</details>     
+</div>
+<p>On va voir comment ordonner les ensembles en partant de ce minimum : d'abord les ensembles finis, puis les ensembles dénombrables, et enfin au-delà.</p>
+<h2 id="ensembles-finis"><span id="ensembles-finis"></span>Ensembles finis</h2>
+<p>Pour les ensembles finis, le cardinal est bien le nombre d'éléments au sens usuel. Compter les éléments d'un ensemble fini $E$, c'est exactement construire une bijection entre $\{1, \dots, n\}$ et $E$ (on numérote les éléments). Avec les <a href="../ensembles/#entiers-von-neumann">entiers de von Neumann</a>, on peut même en faire une définition qui ne suppose pas les entiers connus :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>Définition</strong></div>
+<div class="pl-8 mr-8">
+<p>Un ensemble $E$ a $n$ éléments si $|E| = |v_n|$ (si $E$ est en bijection avec $v_n$).</p>
+</div>
+</div>
+<p>Cette correspondance est fondamentale, elle permet d'ordonner les éléments d'un ensemble fini et est à la base de tout ce qu'on peut faire avec des ensembles :
+<span id="ordonner-fini"></span></p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<p>Dès que l'on écrit $E = \{e_1, \dots, e_n\}$, on utilise cette bijection. C'est elle qui permet de compter les éléments, de coder les parties par des mots binaires ou de parcourir les éléments un à un dans une boucle.</p>
+</div>
+</div>
+<p>Deux ensembles finis sont alors équipotents si et seulement s'ils ont le même nombre d'éléments. Si $E$ et $F$ ont tous les deux $n$ éléments, numérotés par les bijections $\alpha: \{1, \dots, n\} \rightarrow E$ et $\beta: \{1, \dots, n\} \rightarrow F$, la composée $\beta \circ \alpha^{-1}$ est une bijection de $E$ dans $F$. Réciproquement, il n'existe pas de bijection entre $\{1, \dots, n\}$ et $\{1, \dots, m\}$ si $n \neq m$. C'est une conséquence du <a href="https://fr.wikipedia.org/wiki/Principe_des_tiroirs">principe des tiroirs</a> (si l'on range plus de chaussettes que l'on a de tiroirs, un tiroir contient au moins deux chaussettes), que l'on peut démontrer par récurrence :</p>
+<p><span id="principe-tiroirs"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong> (Principe des tiroirs)</p>
+</div><div class="pl-8 mr-8">
+<p>Soient $m, n \geq 1$. Il existe une injection de $\{1, \dots, m\}$ dans $\{1, \dots, n\}$ si et seulement si $m \leq n$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Si $m \leq n$, on a $\{1, \dots, m\} \subseteq \{1, \dots, n\}$ et la fonction $i \mapsto i$ est une injection de $\{1, \dots, m\}$ dans $\{1, \dots, n\}$.</p>
+<p>Réciproquement, on montre par récurrence sur $n$ que l'existence d'une injection implique $m \leq n$. Pour $n = 1$, une fonction $f$ de $\{1, \dots, m\}$ dans $\{1\}$ vaut $1$ partout. Si $m \geq 2$, on aurait $f(1) = f(2)$ avec $1 \neq 2$ : $f$ ne serait pas injective. On a donc $m = 1 \leq n$.</p>
+<p>Supposons la propriété vraie pour $n$ et soit $f$ une injection de $\{1, \dots, m\}$ dans $\{1, \dots, n + 1\}$. Si $m = 1$, on a bien $m \leq n + 1$. Sinon $m \geq 2$, on pose $k \coloneqq f(m)$ et on note $\tau$ la fonction de $\{1, \dots, n + 1\}$ dans lui-même qui échange $k$ et $n + 1$ et laisse les autres éléments fixes. On a $\tau \circ \tau = \text{id}$, donc $\tau$ est une bijection et $g \coloneqq \tau \circ f$ est une injection, <a href="../fonctions/#exercice-compos%C3%A9e-injections">composée de deux injections</a>, qui vérifie $g(m) = n + 1$.</p>
+<p>Comme $g$ est injective, $g(i) \neq n + 1$ pour tout $i &lt; m$ : la restriction de $g$ à $\{1, \dots, m - 1\}$ est une injection dans $\{1, \dots, n\}$. L'hypothèse de récurrence donne $m - 1 \leq n$, c'est-à-dire $m \leq n + 1$.</p>
+</div>
+</details>     
+</div>
+<p>Si $\{1, \dots, m\}$ et $\{1, \dots, n\}$ sont en bijection, la bijection et sa réciproque sont des injections dans chaque sens : on a $m \leq n$ et $n \leq m$, donc $m = n$.</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<p>On identifie donc le cardinal d'un ensemble fini à $n$ éléments à l'entier $n$, et on écrit $|E| = n$.</p>
+</div>
+</div>
+<h3 id="cardinaux-connus">Cardinaux connus</h3>
+<p>On peut alors calculer le cardinal d'ensembles construits à partir d'ensembles finis. Commençons par le <a href="../ensembles/#produit-cart%C3%A9sien">produit cartésien</a> :</p>
+<p><span id="cardinal-produit"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Si $E$ et $F$ sont deux ensembles finis, alors $|E \times F| = |E| \cdot |F|$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Si $E$ ou $F$ est vide, $E \times F$ est vide et le résultat est vrai. Sinon, on numérote les éléments $E = \{e_1, \dots, e_n\}$ et $F = \{f_1, \dots, f_m\}$ et on range les couples ligne par ligne :</p>
+<div>
+$$
+\begin{array}{rcl}
+h: E \times F & \rightarrow & \{1, \dots, n \cdot m\}\\
+(e_i, f_j) & \mapsto & (i - 1) \cdot m + j
+\end{array}
+$$
+</div>
+<p>Pour tout $k \in \{1, \dots, n \cdot m\}$, la division euclidienne de $k - 1$ par $m$ s'écrit de façon unique $k - 1 = q \cdot m + r$ avec $0 \leq q &lt; n$ et $0 \leq r &lt; m$. Le couple $(e_{q + 1}, f_{r + 1})$ est donc l'unique antécédent de $k$ par $h$ : $h$ est une bijection et $|E \times F| = n \cdot m$.</p>
+</div>
+</details>     
+</div>
+<p><span id="exercice-cardinal-mots"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Soit $\mathcal{A}$ un alphabet à $b$ lettres. Montrez que pour tout $n \geq 1$, l'ensemble $\mathcal{A}^n$ des mots de longueur $n$ sur $\mathcal{A}$ a $b^n$ éléments.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Par récurrence sur $n$. Pour $n = 1$, les mots de longueur $1$ sont les lettres : $|\mathcal{A}^1| = |\mathcal{A}| = b$.</p>
+<p>Si $|\mathcal{A}^n| = b^n$, la fonction $(a_1 \dots a_n, a) \mapsto a_1 \dots a_n a$, qui ajoute une lettre à la fin d'un mot, est une bijection de $\mathcal{A}^n \times \mathcal{A}$ dans $\mathcal{A}^{n+1}$ : sa réciproque retire la dernière lettre. Le cardinal du produit cartésien donne $|\mathcal{A}^{n+1}| = b^n \cdot b = b^{n+1}$.</p>
+</div>
+</details>     
+</div>
+<p><span id="exercice-babel"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Dans la nouvelle <a href="https://fr.wikipedia.org/wiki/La_Biblioth%C3%A8que_de_Babel">La Bibliothèque de Babel</a> (1941), Jorge Luis Borges imagine une bibliothèque qui contient tous les livres possibles : chaque livre a 410 pages de 40 lignes de 80 caractères, et chaque caractère est l'un des 25 symboles d'un alphabet $\mathcal{A}$ (22 lettres, l'espace, le point et la virgule).</p>
+<p>Combien la bibliothèque contient-elle de livres ? Est-elle finie ?</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Un livre contient $n \coloneqq 410 \cdot 40 \cdot 80 = 1\,312\,000$ caractères. C'est donc un mot de $\mathcal{A}^n$, et la bibliothèque contient $|\mathcal{A}^n| = 25^{1\,312\,000}$ livres d'après l'<a href="#exercice-cardinal-mots">exercice précédent</a>. Ce nombre, qui s'écrit avec $1\,834\,098$ chiffres, est gigantesque, mais la bibliothèque est finie.</p>
+</div>
+</details>     
+</div>
+<p><span id="mot-caractéristique"></span>On peut alors trouver le nombre d'éléments d'un ensemble fini en le mettant en bijection avec un ensemble dont on connaît déjà le nombre d'éléments. Un exemple important est le codage des <a href="../ensembles/#parties">parties</a> d'un ensemble fini par des mots binaires :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Mot caractéristique)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Soit $E = \{e_1, \dots, e_n\}$ un ensemble fini dont on a numéroté les éléments. Le <strong><em>mot caractéristique</em></strong> $\varphi(A)$ d'une partie $A \subseteq E$ est la suite des valeurs de sa <a href="../fonctions/#fonction-caract%C3%A9ristique">fonction caractéristique</a> $\chi_A$ sur les éléments de $E$ pris dans l'ordre :</p>
+<div>
+$$
+\begin{array}{rcl}
+\varphi: \mathcal{P}(E) & \rightarrow & \{0, 1\}^n\\
+A & \mapsto & \chi_A(e_1) \chi_A(e_2) \dots \chi_A(e_n)
+\end{array}
+$$
+</div>
+<p>La $i$ème lettre de $\varphi(A)$ vaut $1$ si $e_i \in A$ et $0$ sinon.</p>
+</div>
+</div>
+<p>Par exemple, pour $E = \{a, b, c\}$ numéroté dans cet ordre :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">partie</th>
+<th style="text-align:center">$\varnothing$</th>
+<th style="text-align:center">$\{a\}$</th>
+<th style="text-align:center">$\{b\}$</th>
+<th style="text-align:center">$\{c\}$</th>
+<th style="text-align:center">$\{a, b\}$</th>
+<th style="text-align:center">$\{a, c\}$</th>
+<th style="text-align:center">$\{b, c\}$</th>
+<th style="text-align:center">$\{a, b, c\}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">mot</td>
+<td style="text-align:center">$000$</td>
+<td style="text-align:center">$100$</td>
+<td style="text-align:center">$010$</td>
+<td style="text-align:center">$001$</td>
+<td style="text-align:center">$110$</td>
+<td style="text-align:center">$101$</td>
+<td style="text-align:center">$011$</td>
+<td style="text-align:center">$111$</td>
+</tr>
+</tbody>
+</table>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Soit $E = \{e_1, \dots, e_n\}$ un ensemble fini à $n$ éléments. La fonction $\varphi$ qui associe à toute partie son mot caractéristique est une bijection, de réciproque :</p>
+<div>
+$$
+\begin{array}{rcl}
+\varphi^{-1}: \{0, 1\}^n & \rightarrow & \mathcal{P}(E)\\
+b_1 \dots b_n & \mapsto & \{e_i \mid b_i = 1\}
+\end{array}
+$$
+</div>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Notons $\psi$ la fonction $b_1 \dots b_n \mapsto \{e_i \mid b_i = 1\}$. Pour toute partie $A$, la partie $\psi(\varphi(A))$ contient exactement les $e_i$ tels que $e_i \in A$ : $\psi \circ \varphi = \text{id}_{\mathcal{P}(E)}$. Pour tout mot $b_1 \dots b_n$, le $i$ème bit du mot caractéristique de $\psi(b_1 \dots b_n)$ vaut $1$ si et seulement si $b_i = 1$ : $\varphi \circ \psi = \text{id}_{\{0, 1\}^n}$. La <a href="../fonctions/#bijection">caractérisation des bijections</a> montre que $\varphi$ est une bijection de réciproque $\psi$.</p>
+</div>
+</details>     
+</div>
+<p>Les ensembles $\mathcal{P}(E)$ et $\{0, 1\}^n$ sont donc équipotents, ce qui permet de compter les parties d'un ensemble fini :</p>
+<p><span id="cardinal-parties"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Si $E$ est un ensemble fini, alors $|\mathcal{P}(E)| = 2^{|E|}$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Si $E$ est vide, $\mathcal{P}(E) = \{\varnothing\}$ a bien $1 = 2^0$ élément. Sinon, notons $n \coloneqq |E| \geq 1$. D'après la proposition précédente, $|\mathcal{P}(E)| = |\{0, 1\}^n|$. On montre par récurrence sur $n$ que $|\{0, 1\}^n| = 2^n$.</p>
+<p>Pour $n = 1$, il y a deux mots, $0$ et $1$. Si $|\{0, 1\}^n| = 2^n$, la fonction $(b_1 \dots b_n, b) \mapsto b_1 \dots b_n b$ est une bijection de $\{0, 1\}^n \times \{0, 1\}$ dans $\{0, 1\}^{n + 1}$ (on ajoute une lettre à la fin d'un mot, ou on l'enlève). Le cardinal du produit cartésien donne $|\{0, 1\}^{n + 1}| = 2^n \cdot 2 = 2^{n + 1}$.</p>
+</div>
+</details>     
+</div>
+<p>On retrouve ainsi qu'un ensemble à $n$ éléments a <a href="../ensembles/#nombre-parties">$2^n$ parties</a>.</p>
+<p><span id="exercice-collectionneurs"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Dans la <a href="#exercice-babel">Bibliothèque de Babel</a>, dont on a compté le nombre $N$ de livres dans la partie précédente, les livres sont rangés par <strong>collection</strong>, c'est-à-dire un ensemble de livres de la bibliothèque (éventuellement vide).</p>
+<ol>
+<li>Combien de collections différentes peut-on constituer ?</li>
+<li>On fixe un livre $x$ de la bibliothèque. Combien de collections contiennent $x$ ?</li>
+<li>Montrez qu'il y a autant de collections contenant un nombre pair de livres que de collections contenant un nombre impair de livres.</li>
+</ol>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On note $\mathcal{B}$ l'ensemble des livres de la bibliothèque. Une collection est une partie de $\mathcal{B}$.</p>
+<ol>
+<li>
+<p>Il y a $|\mathcal{P}(\mathcal{B})| = 2^N = 2^{25^{1\,312\,000}}$ collections, d'après le cardinal de l'ensemble des parties. Ce nombre est encore plus vertigineux que celui des livres, mais il est fini.</p>
+</li>
+<li>
+<p>La fonction $A \mapsto A \backslash \{x\}$ est une bijection entre les collections qui contiennent $x$ et les parties de $\mathcal{B} \backslash \{x\}$ : sa réciproque est $A' \mapsto A' \cup \{x\}$. Comme $\mathcal{B} \backslash \{x\}$ a $N - 1$ éléments, il y a $2^{N-1}$ collections qui contiennent $x$.</p>
+</li>
+<li>
+<p>On fixe un livre $x$ et on considère la fonction $\sigma$ qui ajoute $x$ à une collection s'il n'y est pas, et l'enlève s'il y est :</p>
+ <div>
+ $$
+ \sigma(A) \coloneqq \begin{cases}
+ A \cup \{x\} & \text{si } x \notin A\\
+ A \backslash \{x\} & \text{si } x \in A
+ \end{cases}
+ $$
+ </div>
+<p>Appliquer $\sigma$ deux fois redonne la collection de départ : $\sigma \circ \sigma = \text{id}$, donc $\sigma$ est une <a href="../fonctions/#bijection">bijection</a>, qui est sa propre réciproque. Comme $\sigma$ ajoute ou retire exactement un livre, elle envoie les collections de taille paire sur celles de taille impaire, et réciproquement : elle est donc une bijection entre ces deux ensembles de collections. Il y en a autant de chaque sorte, c'est-à-dire $2^{N-1}$.</p>
+</li>
+</ol>
+</div>
+</details>     
+</div>
+<h3 id="ordre-total">Ordre total</h3>
+<p>On peut ranger les ensembles finis par cardinal croissant : $|v_0| &lt; |v_1| &lt; |v_2| &lt; \dots$ D'après le principe des tiroirs, $|v_m| \leq |v_n|$ si et seulement si $m \leq n$ : cet ordre est celui des entiers, il est donc <strong>total</strong>. Deux ensembles finis sont toujours comparables. On va montrer ici qu'il n'y a pas d'autre cardinal parmi eux : un ensemble dont le cardinal est coincé entre ceux de deux entiers consécutifs est fini, et son cardinal est l'un de ces deux entiers.</p>
+<p>On commence par remarquer qu'une partie d'un ensemble fini est elle-même finie, et a moins d'éléments que lui :</p>
+<p><span id="parties-ensemble-fini"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Si $F$ est un ensemble fini à $k \geq 1$ éléments, toute partie $A \subseteq F$ est finie et a $m \leq k$ éléments.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Par récurrence sur $k$, en numérotant $F = \{e_1, \dots, e_k\}$.</p>
+<p>Pour $k = 1$, on a $A = \varnothing$, qui a $0$ élément, ou $A = \{e_1\}$, qui en a $1$.</p>
+<p>Supposons la propriété vraie pour $k$ et soit $A \subseteq \{e_1, \dots, e_{k+1}\}$. La partie $A' \coloneqq A \backslash \{e_{k+1}\}$ est incluse dans $\{e_1, \dots, e_k\}$ : par hypothèse de récurrence, elle est finie et a $m' \leq k$ éléments, numérotés par une bijection $\alpha: \{1, \dots, m'\} \rightarrow A'$.</p>
+<ul>
+<li>Si $e_{k+1} \notin A$, alors $A = A'$ a $m' \leq k + 1$ éléments.</li>
+<li>Sinon, $A = A' \cup \{e_{k+1}\}$, et on prolonge la numérotation en associant $m' + 1$ à $e_{k+1}$ : on obtient une bijection de $\{1, \dots, m' + 1\}$ dans $A$, qui a donc $m' + 1 \leq k + 1$ éléments.</li>
+</ul>
+</div>
+</details>     
+</div>
+<p><span id="pas-entre-entiers"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Il n'y a pas de cardinal strictement compris entre $|v_n|$ et $|v_{n+1}|$ : si $E$ est un ensemble tel que $|v_n| \leq |E| \leq |v_{n+1}|$, alors $|E| = |v_n|$ ou $|E| = |v_{n+1}|$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Comme $|E| \leq |v_{n+1}|$, il existe une injection $f$ de $E$ dans $v_{n+1}$. L'ensemble $E$ est alors en bijection avec son image $f(E)$, qui est une partie de $v_{n+1}$ : d'après la <a href="#parties-ensemble-fini">proposition précédente</a>, $E$ est fini et a $m \leq n + 1$ éléments.</p>
+<p>Comme $|v_n| \leq |E|$, il existe une injection de $v_n$ dans $E$, donc une injection de $\{1, \dots, n\}$ dans $\{1, \dots, m\}$ en composant avec les numérotations. Le principe des tiroirs donne $n \leq m$. Il est énoncé pour $m, n \geq 1$, et les cas restants sont immédiats :</p>
+<ul>
+<li>si $n = 0$, on a bien $n \leq m$,</li>
+<li>si $m = 0$ et $n \geq 1$, il faudrait une fonction de $\{1, \dots, n\}$ dans $\varnothing$, ce qui est impossible puisque $1$ n'aurait pas d'image : ce cas ne se produit pas.</li>
+</ul>
+<p>On a donc $n \leq m \leq n + 1$, c'est-à-dire $m = n$ ou $m = n + 1$.</p>
+<p>Entre deux entiers consécutifs, il n'y a donc pas de cardinal intermédiaire. C'est exactement la question que l'on ne sait pas trancher entre $\mathbb{N}$ et $\mathbb{R}$ : c'est l'hypothèse du continu.</p>
+</div>
+</details>     
+</div>
+<p>On peut donc ordonner tous ensembles selon qu'ils sont plus grand ou plus petit qu'un entier donné et tout ensemble est plus grand que 0. De plus tous les ensembles finis s'ordonnent totalement.</p>
+<h2 id="ensembles-denombrables"><span id="dénombrable"></span>Ensembles dénombrables</h2>
+<p>Les choses se corsent pour les ensembles infinis : on ne peut plus les numéroter de $1$ à $n$, et l'intuition acquise sur les ensembles finis devient trompeuse. Ajouter ou retirer un élément ne change pas le cardinal d'un ensemble infini : la fonction $n \mapsto n + 1$ est une bijection de $\mathbb{N}$ dans $\mathbb{N} \backslash \{0\}$. On peut même retirer une infinité d'éléments puisque l'ensemble des entiers pairs est équipotent à $\mathbb{N}$ (via la fonction la bijection $n \mapsto \frac{n}{2}$) !</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Un ensemble infini peut être équipotent à une de ses parties strictes : $n \mapsto 2n$ est une bijection de $\mathbb{N}$ dans l'ensemble des entiers pairs, il y a donc « autant » d'entiers pairs que d'entiers.</p>
+<p>C'est même une caractérisation : un ensemble est infini si et seulement s'il est en bijection avec une de ses parties strictes.</p>
+</div>
+</div>
+<p>On va maintenant caractériser le cardinal de $\mathbb{N}$. On commence par vérifier qu'il est strictement plus grand que tous les cardinaux finis :</p>
+<p><span id="entiers-infini"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Pour tout entier $n$, on a $|v_n| &lt; |\mathbb{N}|$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Si $n = 0$, c'est la proposition sur le cardinal de l'ensemble vide, puisque $\mathbb{N}$ n'est pas vide.</p>
+<p>Si $n \geq 1$, la fonction $i \mapsto i$ est une injection de $\{1, \dots, n\}$ dans $\mathbb{N}$, donc $|v_n| \leq |\mathbb{N}|$. S'il existait une bijection $f$ de $\mathbb{N}$ dans $\{1, \dots, n\}$, sa restriction à $\{1, \dots, n + 1\} \subseteq \mathbb{N}$ serait une injection de $\{1, \dots, n + 1\}$ dans $\{1, \dots, n\}$, ce qui est impossible d'après le principe des tiroirs. On a donc $|v_n| &lt; |\mathbb{N}|$.</p>
+</div>
+</details>     
+</div>
+<p>L'ensemble $\mathbb{N}$ n'est donc équipotent à aucun $v_n$ : il est infini, et son cardinal est au-dessus de tous les cardinaux finis. Il n'y a de plus pas d'infini « entre » les cardinaux finis et celui de $\mathbb{N}$ :</p>
+<p><span id="plus-petit-que-N"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Si $|E| &lt; |\mathbb{N}|$, alors $E$ est fini.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Comme $|E| \leq |\mathbb{N}|$, il existe une injection $f$ de $E$ dans $\mathbb{N}$, et $E$ est en bijection avec son image $A \coloneqq f(E)$, qui est une partie de $\mathbb{N}$. Il suffit de montrer que si $A$ est infinie, elle est en bijection avec $\mathbb{N}$ : par composition $E$ le serait aussi, ce qui contredit $|E| &lt; |\mathbb{N}|$.</p>
+<p>On suppose donc $A$ infinie et on numérote ses éléments dans l'ordre croissant : $a_0$ est le plus petit élément de $A$, puis, pour tout $n$, $a_{n+1}$ est le plus petit élément de $A \backslash \{a_0, \dots, a_n\}$, qui existe car cet ensemble est une partie non vide de $\mathbb{N}$ (puisque $A$ est infinie).</p>
+<p>La fonction $n \mapsto a_n$ est injective puisque $a_0 &lt; a_1 &lt; \dots$. Elle est surjective : si $x \in A$, il n'y a qu'un nombre fini d'éléments de $A$ plus petits que $x$, disons $k$, et on montre par récurrence que $a_k = x$.</p>
+</div>
+</details>     
+</div>
+<p>Les cardinaux plus petits que $|\mathbb{N}|$ sont donc exactement les cardinaux finis $|v_0| &lt; |v_1| &lt; |v_2| &lt; \dots$, totalement ordonnés : tout ensemble $E$ tel que $|E| \leq |\mathbb{N}|$ est fini ou équipotent à $\mathbb{N}$, et deux tels ensembles sont toujours comparables. Le plus petit des infinis est ainsi celui des entiers :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Ensemble dénombrable)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Un ensemble est <strong><em>dénombrable</em></strong> s'il est en bijection avec $\mathbb{N}$. On note $\aleph_0 \coloneqq |\mathbb{N}|$ son cardinal.</p>
+<p>Un ensemble est <strong><em>au plus dénombrable</em></strong> s'il est fini ou dénombrable, c'est-à-dire s'il existe une injection de cet ensemble dans $\mathbb{N}$.</p>
+</div>
+</div>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<p>L'utilité d'un ensemble dénombrable est son <strong>ordre</strong>. Comme pour les ensembles finis, une bijection $n \mapsto e_n$ de $\mathbb{N}$ dans $E$ permet d'ordonner ses éléments : $E = \{e_0, e_1, \dots, e_n, \dots\}$, chaque élément ayant un unique numéro. On peut ainsi parcourir tous ses éléments un à un, chacun étant atteint après un nombre fini d'étapes.</p>
+<p>C'est ce qui permet d'utiliser la <a href="../../r%C3%A9currence/">récurrence</a> : pour montrer qu'une propriété est vraie pour tous les éléments de $E$, il suffit de montrer par récurrence sur $n$ qu'elle est vraie pour $e_n$.</p>
+</div>
+</div>
+<p>On n'a donc souvent pas besoin que nos ensembles soient finis, juste dénombrables :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Toute partie $A$ de $\mathbb{N}$ est au plus dénombrable : elle est finie, ou dénombrable si elle est infinie.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Si $A$ est finie, elle est au plus dénombrable par définition. Si elle est infinie, la preuve de la <a href="#plus-petit-que-N">proposition précédente</a> montre qu'elle est en bijection avec $\mathbb{N}$ : elle est dénombrable.</p>
+</div>
+</details>     
+</div>
+<p>Des ensembles qui semblent beaucoup plus gros que $\mathbb{N}$ lui sont en fait équipotents. Par exemple $\mathbb{Z}$ :</p>
+<p><span id="exercice-relatifs"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Donnez une bijection explicite de $\mathbb{N}$ dans $\mathbb{Z}$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On numérote les entiers relatifs dans l'ordre $0, 1, -1, 2, -2, 3, -3, \dots$, ce qui correspond à la fonction :</p>
+<div>
+$$
+f(n) \coloneqq
+\begin{cases}
+n / 2 & \text{si } n \text{ est pair}\\
+-(n + 1) / 2 & \text{si } n \text{ est impair}
+\end{cases}
+$$
+</div>
+<p>Les entiers pairs sont envoyés de façon bijective sur $\mathbb{N}$ et les entiers impairs de façon bijective sur les entiers strictement négatifs : $f$ est une bijection.</p>
+</div>
+</details>     
+</div>
+<p>Le produit cartésien $\mathbb{N} \times \mathbb{N}$ et par extension tout produit cartésien fini :</p>
+<p><span id="exercice-couples"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez que la fonction :</p>
+<div>
+$$
+\begin{array}{rcl}
+c: \mathbb{N} \times \mathbb{N} & \rightarrow & \mathbb{N}\\
+(a, b) & \mapsto & 2^a \cdot (2b + 1) - 1
+\end{array}
+$$
+</div>
+<p>est une bijection. On peut donc encoder deux entiers en un seul entier et les retrouver ensuite.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Tout entier $n \geq 1$ s'écrit de façon unique sous la forme $n = 2^a \cdot m$ avec $m$ impair : $a$ est le nombre de fois que l'on peut diviser $n$ par $2$ et $m = 2b + 1$ le quotient obtenu. Ceci montre que $(a, b) \mapsto 2^a \cdot (2b + 1)$ est une bijection de $\mathbb{N} \times \mathbb{N}$ dans $\mathbb{N} \backslash \{0\}$, et donc que $c$ est une bijection de $\mathbb{N} \times \mathbb{N}$ dans $\mathbb{N}$ (composée avec la bijection $n \mapsto n - 1$ de $\mathbb{N} \backslash \{0\}$ dans $\mathbb{N}$).</p>
+</div>
+</details>     
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Déduire de l'exercice précédent que tout produit cartésien fini est dénombrable.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On montre d'abord par récurrence sur $k \geq 1$ que $\mathbb{N}^k$ est dénombrable. Pour $k = 1$, l'identité convient. Si $h: \mathbb{N}^k \rightarrow \mathbb{N}$ est une bijection, la fonction :</p>
+<div>
+$$
+\begin{array}{rcl}
+\mathbb{N}^{k+1} & \rightarrow & \mathbb{N}\\
+(x_1, \dots, x_k, x_{k+1}) & \mapsto & c(h(x_1, \dots, x_k), x_{k+1})
+\end{array}
+$$
+</div>
+<p>est une bijection : on retrouve $h(x_1, \dots, x_k)$ et $x_{k+1}$ à partir de leur image puisque $c$ est une bijection, puis $(x_1, \dots, x_k)$ puisque $h$ est une bijection.</p>
+<p>Si maintenant $E_1, \dots, E_k$ sont dénombrables, de bijections $f_i: E_i \rightarrow \mathbb{N}$, la fonction $(x_1, \dots, x_k) \mapsto (f_1(x_1), \dots, f_k(x_k))$ est une bijection de $E_1 \times \dots \times E_k$ dans $\mathbb{N}^k$, de réciproque $(n_1, \dots, n_k) \mapsto (f_1^{-1}(n_1), \dots, f_k^{-1}(n_k))$. Le produit est donc dénombrable.</p>
+</div>
+</details>     
+</div>
+<p>Ce qui amène (trivialement) la dénombrabilité de $\mathbb{Q}$ :</p>
+<p><span id="exercice-rationnels"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Déduire des exercices précédents que $\mathbb{Q}$ est dénombrable.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Tout rationnel $x$ s'écrit $x = \frac{p}{q}$ avec $p \in \mathbb{Z}$ et $q \in \mathbb{N} \backslash \{0\}$, de plusieurs façons. On en choisit une en prenant pour $q$ le plus petit entier strictement positif tel que $q \cdot x \in \mathbb{Z}$, et $p \coloneqq q \cdot x$. La fonction $x \mapsto (p, q)$ est alors une injection de $\mathbb{Q}$ dans $\mathbb{Z} \times (\mathbb{N} \backslash \{0\})$, puisque l'on retrouve $x = \frac{p}{q}$ à partir de son image.</p>
+<p>Or $\mathbb{Z}$ et $\mathbb{N} \backslash \{0\}$ sont dénombrables, donc leur produit cartésien l'est aussi d'après l'exercice précédent. On a ainsi $|\mathbb{Q}| \leq |\mathbb{N}|$.</p>
+<p>Enfin $\mathbb{N} \subseteq \mathbb{Q}$, donc $n \mapsto n$ est une injection de $\mathbb{N}$ dans $\mathbb{Q}$ et $|\mathbb{N}| \leq |\mathbb{Q}|$. Le théorème de Cantor-Bernstein permet de conclure que $|\mathbb{Q}| = |\mathbb{N}|$.</p>
+</div>
+</details>     
+</div>
+<p>L'intérêt de la dénombrabilité est que l'on peut ordonner les éléments de l'ensemble : une bijection $n \mapsto e_n$ de $\mathbb{N}$ dans $E$ définit l'ordre $e_0 \prec e_1 \prec e_2 \prec \dots$ On ne peut pas y descendre indéfiniment :</p>
+<p><span id="ordre-bien-fondé"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Ordre bien fondé)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Un ordre strict $\prec$ sur un ensemble $E$ est <strong><em>bien fondé</em></strong> s'il n'existe pas de suite infinie strictement décroissante $x_0 \succ x_1 \succ x_2 \succ \dots$ d'éléments de $E$.</p>
+</div>
+</div>
+<p>L'ordre $e_0 \prec e_1 \prec \dots$ d'un ensemble dénombrable est bien fondé, puisque chaque élément n'a qu'un nombre fini d'éléments plus petits que lui. C'est cette propriété qui sera cruciale pour le <a href="../../r%C3%A9currence/#r%C3%A9currence-bien-fond%C3%A9e">raisonnement par récurrence</a>.</p>
+<p>Cet ordre n'est cependant pas donné avec l'ensemble : savoir qu'une bijection existe (par exemple grâce au théorème de Cantor-Bernstein, comme pour $\mathbb{Q}$) ne dit pas comment ranger ses éléments. Il faut le trouver. Par exemple l'ordre usuel entre entiers $&lt;$ est bien fondé sur $\mathbb{N}$ mais pas sur $\mathbb{Z}$ (la suite $0 &gt; -1 &gt; -2 &gt; \dots$ est infinie) ni sur les rationnels positifs (la suite $1 &gt; \frac{1}{2} &gt; \frac{1}{4} &gt; \dots$ est infinie). Il est parfois cependant simple d'en expliciter un :</p>
+<p><span id="ordre-relatifs"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>L'ordre usuel $&lt;$ n'est pas bien fondé sur $\mathbb{Z}$. Donnez un ordre bien fondé $\prec$ sur $\mathbb{Z}$.</p>
+</div>
+</div>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Vous pourrez Utiliser la <a href="#exercice-relatifs">bijection de $\mathbb{N}$ dans $\mathbb{Z}$</a> trouvée précédemment.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>La bijection $f$ range les entiers relatifs dans l'ordre :</p>
+<div>
+$$
+0 \prec 1 \prec -1 \prec 2 \prec -2 \prec 3 \prec -3 \prec \dots
+$$
+</div>
+<p>c'est-à-dire $x \prec y$ si $|x| &lt; |y|$, ou si $|x| = |y|$ avec $x &gt; 0 &gt; y$.</p>
+<p>Cet ordre est bien fondé : un entier relatif $x$ n'a avant lui que les entiers $y$ tels que $|y| &lt; |x|$, plus éventuellement $-x$ si $x &lt; 0$. Il y en a au plus $2|x|$, donc une suite strictement décroissante partant de $x$ ne peut pas avoir plus de $2|x| + 1$ termes.</p>
+</div>
+</details>     
+</div>
+<p>Pour les rationnels, on peut généraliser cette idée en deux dimensions :</p>
+<p><span id="exercice-ordre-rationnels"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Tout rationnel s'écrit $\frac{p}{q}$ avec $p \in \mathbb{Z}$ et $q \geq 1$, c'est-à-dire comme un point $(p, q)$ de $\mathbb{Z} \times \mathbb{Z}$, mais de plusieurs façons : $\frac{1}{2} = \frac{2}{4}$.</p>
+<ol>
+<li>Généralisez la preuve de l'<a href="#ordre-relatifs">exercice précédent</a> pour obtenir un ordre bien fondé sur $\mathbb{Z} \times \mathbb{Z}$ provenant d'une bijection avec $\mathbb{N}$. On pourra remplacer la valeur absolue $|x|$ par $\max(|p|, |q|)$.</li>
+<li>En déduire une bijection explicite entre $\mathbb{N}$ et $\mathbb{Q}$ en faisant attention aux rationnels représentés par plusieurs points, et donnez les $10$ premiers rationnels dans votre ordre.</li>
+</ol>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<ol>
+<li>
+<p>L'ordre sur $\mathbb{Z}$ range les entiers par valeur absolue croissante, en alternant de part et d'autre de $0$. En deux dimensions, on range les points $(p, q)$ par $k \coloneqq \max(|p|, |q|)$ croissant : les points tels que $\max(|p|, |q|) = k$ forment le bord du carré de côté $2k$ centré en l'origine, qui contient $8k$ points si $k \geq 1$. On parcourt chacun de ces carrés à la suite en tournant en colimaçon :</p>
+<p><img src="colima%C3%A7on-rationnels.svg" alt="parcours en colimaçon des couples (p, q)"></p>
+<p>Cet ordre est bien fondé : un point $(p, q)$ avec $\max(|p|, |q|) = k$ n'a avant lui que des points de carrés de côté au plus $2k$, il y en a au plus $(2k + 1)^2$. En associant à tout $n \in \mathbb{N}$ le point placé en position $n$, on obtient une bijection de $\mathbb{N}$ dans $\mathbb{Z} \times \mathbb{Z}$.</p>
+</li>
+<li>
+<p>On parcourt le colimaçon en ne regardant que les points $(p, q)$ avec $q \geq 1$, et on saute un point si le rationnel $\frac{p}{q}$ a déjà été rencontré : chaque rationnel est ainsi placé à sa <strong>première</strong> apparition (les points pleins du dessin). Par exemple $(2, 2)$ est sauté, car $\frac{2}{2} = 1$ a été rencontré en $(1, 1)$. Chaque rationnel apparaît en un point du colimaçon, donc n'a qu'un nombre fini de rationnels avant lui : en associant à tout $n \in \mathbb{N}$ le rationnel placé en position $n$, on obtient une bijection de $\mathbb{N}$ dans $\mathbb{Q}$, sans passer par le théorème de Cantor-Bernstein. Les $10$ premiers rationnels sont :</p>
+<div>
+$$
+1, 0, -1, 2, \frac{1}{2}, -\frac{1}{2}, -2, 3, \frac{3}{2}, \frac{2}{3}
+$$
+</div>
+</li>
+</ol>
+<p>Cantor parcourait le tableau des fractions diagonale par diagonale plutôt qu'en colimaçon : le principe est le même, chaque diagonale étant finie.</p>
+</div>
+</details>     
+</div>
+<p>Enfin, pour ranger des mots, on utilise l'ordre du dictionnaire, qui généralise l'<a href="../../r%C3%A9currence/#ordre-lexicographique">ordre lexicographique</a> sur les couples d'entiers :</p>
+<p><span id="ordre-lexicographique"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Ordre lexicographique)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Soit $\mathcal{A}$ un alphabet dont les lettres sont ordonnées : $\mathcal{A} = \{a_1, \dots, a_b\}$ avec $a_1 &lt; a_2 &lt; \dots &lt; a_b$. Pour deux mots différents $u = u_1 \dots u_n$ et $v = v_1 \dots v_n$ de même longueur, on a $u \prec v$ pour l'<strong><em>ordre lexicographique</em></strong> si, à la première position $i$ où ils diffèrent, $u_i &lt; v_i$.</p>
+</div>
+</div>
+<p>Comme un mot de longueur $n$ n'est rien d'autre qu'un <a href="../ensembles/#mots">$n$-uplet de $\mathcal{A}^n$</a>, cet ordre est aussi celui du produit cartésien $\mathcal{A}^n$. Il se généralise directement à un produit cartésien $E_1 \times \dots \times E_n$ d'ensembles ordonnés : $(x_1, \dots, x_n) \prec (y_1, \dots, y_n)$ si, à la première coordonnée $i$ où ils diffèrent, $x_i &lt; y_i$ dans $E_i$.</p>
+<p>Par exemple, avec $\mathcal{A} = \{0, 1\}$ et $0 &lt; 1$, les mots de longueur $3$ sont rangés dans l'ordre $000 \prec 001 \prec 010 \prec 011 \prec 100 \prec 101 \prec 110 \prec 111$ : c'est l'ordre des entiers de $0$ à $7$ écrits en base $2$.</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Soit $\mathcal{A}$ un alphabet ordonné à $b$ lettres et $n \geq 1$. On numérote exceptionnellement ses lettres à partir de $0$, $\mathcal{A} = \{a_0, \dots, a_{b-1}\}$ avec $a_0 &lt; \dots &lt; a_{b-1}$, pour que leurs indices soient exactement les chiffres de la base $b$. On associe à tout mot $u = a_{i_1} a_{i_2} \dots a_{i_n}$ de $\mathcal{A}^n$ l'entier :</p>
+<div>
+$$
+r(u) \coloneqq i_1 \cdot b^{n-1} + i_2 \cdot b^{n-2} + \dots + i_n \cdot b^0
+$$
+</div>
+<p>dont l'écriture en base $b$ est $i_1 i_2 \dots i_n$. Montrez que $r$ est une bijection de $\mathcal{A}^n$ dans $\{0, \dots, b^n - 1\}$, et que $u \prec v$ si et seulement si $r(u) &lt; r(v)$ : $r(u)$ est la position de $u$ quand on range les mots de $\mathcal{A}^n$ dans l'ordre lexicographique.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Chaque $i_k$ est compris entre $0$ et $b - 1$, donc $0 \leq r(u) \leq (b - 1) \cdot (b^{n-1} + \dots + b^0) = b^n - 1$. Tout entier de $\{0, \dots, b^n - 1\}$ s'écrit de façon unique en base $b$ avec exactement $n$ chiffres (en complétant à gauche par des $0$) : il a donc un unique antécédent par $r$, et $r$ est une bijection.</p>
+<p>Si $u \prec v$, soit $i$ la première position où ils diffèrent. Les termes d'indice $k &lt; i$ sont égaux dans $r(u)$ et $r(v)$, et $v_i$ a un indice au moins égal à celui de $u_i$ plus $1$. Les termes d'indice $k &gt; i$ valent au plus $(b - 1) \cdot (b^{n-i-1} + \dots + b^0) = b^{n-i} - 1$ dans $r(u)$ et au moins $0$ dans $r(v)$. On a donc :</p>
+<div>
+$$
+r(v) - r(u) \geq b^{n-i} - (b^{n-i} - 1) = 1 > 0
+$$
+</div>
+<p>Réciproquement, si $u \neq v$ et $r(u) &lt; r(v)$, on ne peut pas avoir $v \prec u$ d'après ce qui précède : on a donc $u \prec v$.</p>
+</div>
+</details>     
+</div>
+<p>On peut alors ranger tous les mots, quelle que soit leur longueur :</p>
+<p><span id="exercice-mots-dénombrable"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez que l'ensemble $\mathcal{A}^\star$ des mots sur un alphabet $\mathcal{A}$ est dénombrable. Pourquoi ne peut-on pas simplement ranger tous les mots dans l'ordre lexicographique ?</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On note $b \coloneqq |\mathcal{A}|$ et on range les mots par longueur croissante puis, à longueur égale, dans l'ordre lexicographique. Avec $\mathcal{A} = \{0, 1\}$, on obtient $\varepsilon$, $0$, $1$, $00$, $01$, $10$, $11$, $000$, <em>etc</em>.</p>
+<p>Il y a $b^\ell$ mots de longueur $\ell$, donc $S_n \coloneqq b^0 + b^1 + \dots + b^{n-1}$ mots de longueur strictement inférieure à $n$. Un mot $u$ de longueur $n$ est donc à la position $p(u) \coloneqq S_n + r(u)$, où $r$ est la bijection de l'exercice précédent. Les mots de longueur $n$ occupent exactement les positions $S_n, \dots, S_{n+1} - 1$ puisque $S_{n+1} = S_n + b^n$, et ces intervalles recouvrent $\mathbb{N}$ sans se chevaucher : $p$ est une bijection de $\mathcal{A}^\star$ dans $\mathbb{N}$.</p>
+<p>On ne peut pas ranger tous les mots dans l'ordre lexicographique (en plaçant un mot avant ceux qui le prolongent, comme dans un dictionnaire). Avec $\mathcal{A} = \{0, 1\}$, les mots $0$, $00$, $000$, … passeraient tous avant le mot $1$, qui n'aurait pas de position finie.</p>
+</div>
+</details>     
+</div>
+<p>En déduire que l'on peut améliorer la <a href="#exercice-babel">Bibliothèque de Babel</a> :</p>
+<p><span id="exercice-babel-infinie"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>On suppose que l'on possède une bibliothèque contenant tous les livres d'un alphabet $\mathcal{A}$ (chaque livre doit pouvoir être lu, il sont donc tous de longueur finie).</p>
+<p>Montrez que l'on peut tout de même écrire une table des matières ordonnée de la bibliothèque, où chaque livre apparaît à une position finie : on peut toujours trouver un livre, même si la bibliothèque est infinie. Qu'en déduit-on sur l'ensemble des livres ?</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>La bibliothèque est l'ensemble $\mathcal{A}^\star$ des mots sur $\mathcal{A}$. On range les livres comme dans l'<a href="#exercice-mots-d%C3%A9nombrable">exercice précédent</a> : par longueur croissante puis, à longueur égale, dans l'ordre lexicographique. Chaque livre apparaît à une position finie de cette table : pour trouver un livre, il suffit de parcourir la table jusqu'à lui. La table des matières est une bijection entre $\mathbb{N}$ et la bibliothèque, qui est donc dénombrable.</p>
+</div>
+</details>     
+</div>
+<h2 id="au-dela-du-denombrable"><span id="non-dénombrable"></span>Au-delà du dénombrable</h2>
+<p>Le cardinal de $\mathbb{N}$ est la limite des ensembles finis : tout ensemble $E$ tel que $|E| &lt; |\mathbb{N}|$ est fini, comme on l'a démontré. Au-delà de $\mathbb{N}$, c'est le far-west : on va voir que les ensembles infinis peuvent être de tailles très différentes, et que l'intuition ne nous aide plus beaucoup.</p>
+<p>Commençons par montrer que $|\mathbb{N}| &lt; |\mathbb{R}|$ en utilisant le (ou plutôt un des) célébrissime théorème de Cantor :</p>
+<p><span id="diagonale-réels"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Théorème</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Il existe strictement plus de réels dans l'intervalle $]0, 1[$ que d'entiers.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Comme $\mathbb{N}$ est infini et que $n \mapsto \frac{1}{n + 2}$ est une injection de $\mathbb{N}$ dans $]0, 1[$, il suffit de montrer qu'il n'existe pas de bijection entre les deux ensembles.</p>
+<p>On utilise le développement décimal des réels. Un réel de $]0, 1[$ peut en avoir deux, comme $0.1000\dots = 0.0999\dots$, mais il en a toujours exactement un qui ne se termine pas par une infinité de $9$ : son <a href="https://fr.wikipedia.org/wiki/D%C3%A9veloppement_d%C3%A9cimal#Cas_des_nombres_r%C3%A9els"><strong><em>développement propre</em></strong></a>. Ceci nous donne une bijection entre les réels et leurs développements propres.</p>
+<p>Supposons qu'il existe une bijection entre $\mathbb{N}$ et $]0, 1[$ : on peut alors numéroter tous les réels de $]0, 1[$, $r_0, r_1, r_2, \dots$, et écrire le développement propre de chacun d'eux :</p>
+<div>
+$$
+\begin{array}{ccl}
+r_0 & = & 0.\mathbf{r_{0,1}} r_{0,2} r_{0,3} \dots\\
+r_1 & = & 0.r_{1,1} \mathbf{r_{1,2}} r_{1,3} \dots\\
+r_2 & = & 0.r_{2,1} r_{2,2} \mathbf{r_{2,3}} \dots\\
+    & \vdots &
+\end{array}
+$$
+</div>
+<p>On construit le réel $r \coloneqq 0.c_1 c_2 c_3 \dots$ dont la $i$ème décimale vaut $c_i \coloneqq 1$ si $r_{i-1, i} \neq 1$ et $c_i \coloneqq 2$ sinon. Le réel $r$ est dans $]0, 1[$ et son développement ne se termine pas par une infinité de $9$ : c'est son développement propre et doit donc se trouver dans notre liste. Ceci est cependant impossible puisque pour tout $i \geq 1$, les développements propres de $r$ et de $r_{i-1}$ diffèrent à la $i$ème décimale, donc $r \neq r_{i-1}$ par unicité du développement propre.</p>
+<p>C'est une contradiction : $r$ devrait apparaître dans la numérotation.</p>
+</div>
+</details>     
+</div>
+<p>Comme $]0, 1[ \subseteq \mathbb{R}$, l'ensemble $\mathbb{R}$ n'est pas dénombrable non plus : on a bien $|\mathbb{N}| &lt; |\mathbb{R}|$. Comme il n'y pas plus de réels dans $]0, 1[$ que dans $\mathbb{R}$ (la fonction $x \mapsto \frac{1}{2} \cdot (1 + \frac{x}{1 + |x|})$ étant une bijection de $\mathbb{R}$ dans $]0, 1[$) on a au final :</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<div>
+$$
+|\mathbb{N}| < |]0, 1[| = |\mathbb{R}|
+$$
+</div>
+La droite réelle n'a pas plus d'éléments que l'intervalle $]0, 1[$, mais strictement plus que $\mathbb{N}$.
+</div>
+</div>
+<p><span id="hypothèse-continu"></span>
+On a noté $\aleph_0 \coloneqq |\mathbb{N}|$ le cardinal des ensembles dénombrables. On note $\aleph_1$ le cardinal qui vient juste après : le plus petit cardinal strictement plus grand que $\aleph_0$. Il serait naturel de penser que $|\mathbb{R}| = \aleph_1$, c'est-à-dire qu'il n'y a « personne » entre $\mathbb{N}$ et $\mathbb{R}$, mais on ne le sait pas.  Savoir s'il existe un ensemble de cardinal strictement compris entre $|\mathbb{N}|$ et $|\mathbb{R}|$ est l'<a href="https://fr.wikipedia.org/wiki/Hypoth%C3%A8se_du_continu">hypothèse du continu</a> : Gödel (1938) puis Cohen (1963) ont montré qu'elle ne pouvait être ni démontrée ni réfutée avec les axiomes usuels des mathématiques.</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p><a href="https://fr.wikipedia.org/wiki/Aleph_%28nombre%29">Aleph (nombre)</a></p>
+</div>
+</div>
+<p>Continuons cette partie en montrant quelques passages de $|\mathbb{N}|$ à $|\mathbb{R}|$. On commence par les suites infinies de lettres d'un alphabet :</p>
+<p><span id="cardinal-suites"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Soit $\mathcal{A}$ un alphabet fini ayant au moins deux lettres. L'ensemble $\mathcal{A}^\mathbb{N}$ des suites infinies de lettres de $\mathcal{A}$ a même cardinal que $\mathbb{R}$ :</p>
+<div>
+$$
+|\mathcal{A}^\mathbb{N}| = |\mathbb{R}|
+$$
+</div>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Comme $|\mathbb{R}| = |]0, 1[|$, il suffit de montrer que $|\mathcal{A}^\mathbb{N}| = |]0, 1|$, ce que l'on fait avec le [théorème de Cantor-Bernstein en construisant une injection dans chaque sens. On note $b \geq 2$ le nombre de lettres de $\mathcal{A}$, que l'on numérote $\mathcal{A} = \{a_1, \dots, a_b\}$. On code chaque lettre $a_i$ par le <a href="#mot-caract%C3%A9ristique">mot caractéristique</a> $\varphi(\{a_i\})$ de la partie $\{a_i\}$ de $\mathcal{A}$ : c'est le mot binaire de longueur $b$ dont seule la $i$ème lettre vaut $1$. De même, on code chaque chiffre $d$ par le mot caractéristique de la partie $\{d\}$ de $\{0, \dots, 9\}$, mot binaire de longueur $10$ dont seule la $(d + 1)$ème lettre vaut $1$. Comme $\varphi$ est une bijection, deux lettres (ou deux chiffres) différentes ont des codes différents.</p>
+<ul>
+<li><strong>De $\mathcal{A}^\mathbb{N}$ dans $]0, 1[$.</strong> On remplace chaque lettre de la suite par son mot caractéristique, dans lequel on remplace chaque bit $0$ par le chiffre $1$ et chaque bit $1$ par le chiffre $2$. En mettant bout à bout ces blocs de $b$ chiffres, on obtient le développement décimal d'un réel. Ce réel est dans $]0, 1[$ puisqu'il est compris entre $0.111\dots$ et $0.222\dots$, et ce développement est son développement propre puisqu'il ne se termine pas par une infinité de $9$. Deux suites différentes donnent deux développements propres différents (on retrouve les lettres en découpant en blocs de $b$ chiffres), donc deux réels différents par unicité du développement propre : la fonction est injective.</li>
+<li><strong>De $]0, 1[$ dans $\mathcal{A}^\mathbb{N}$.</strong> On associe au réel $x$ de développement propre $0.d_1 d_2 d_3 \dots$ la suite obtenue en mettant bout à bout les mots caractéristiques de $d_1$, $d_2$, $d_3$, <em>etc</em>, puis en remplaçant chaque bit $0$ par la lettre $a_1$ et chaque bit $1$ par la lettre $a_2$. On retrouve les $d_i$ en découpant la suite en blocs de $10$ lettres, puis $x$ grâce à l'unicité du développement propre : la fonction est injective.</li>
+</ul>
+</div>
+</details>     
+</div>
+<p>Ce résultat montre bien le passage de fini vers dénombrable vers continu :</p>
+<ul>
+<li>un alphabet fini,</li>
+<li>l'ensemble de ses mots est dénombrable,</li>
+<li>l'ensemble de ses suites a la puissance du continu.</li>
+</ul>
+<p><span id="exercice-babel-livres-infinis"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>On reprend la <a href="#exercice-babel-infinie">bibliothèque infinie</a>, dont on a pu écrire une table des matières. Peut-on encore écrire une telle table des matières si l'on autorise les livres infinis ?</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Non. Un livre infini est une suite $(a_n)_{n \in \mathbb{N}}$ de caractères, c'est-à-dire un élément de $\mathcal{A}^\mathbb{N}$. D'après la proposition précédente, cet ensemble a le même cardinal que $\mathbb{R}$ : il n'est pas dénombrable. Une table des matières, qui serait une bijection avec $\mathbb{N}$, ne peut donc pas exister.</p>
+</div>
+</details>     
+</div>
+<p>On peut maintenant passer aux entiers :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>On a :</p>
+<div>
+$$
+|\mathcal{P}(\mathbb{N})| = |\mathbb{R}|
+$$
+</div>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>La fonction $A \mapsto \chi_A$ qui associe à une partie de $\mathbb{N}$ sa <a href="../fonctions/#fonction-caract%C3%A9ristique">fonction caractéristique</a> est une <a href="../fonctions/#exercice-caract%C3%A9ristique-bijection">bijection</a> de $\mathcal{P}(\mathbb{N})$ dans $\{0, 1\}^\mathbb{N}$. D'après la <a href="#cardinal-suites">proposition précédente</a> appliquée à l'alphabet $\{0, 1\}$, on a donc $|\mathcal{P}(\mathbb{N})| = |\{0, 1\}^\mathbb{N}| = |\mathbb{R}|$.</p>
+</div>
+</details>     
+</div>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>On a :</p>
+<div>
+$$
+|\mathbb{N}^\mathbb{N}| = |\mathbb{R}|
+$$
+</div>
+($\mathbb{N}^\mathbb{N}$ est l'ensemble des fonctions de $\mathbb{N}$ dans $\mathbb{N}$)
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On a vu que $|\{0, 1\}^\mathbb{N}| = |\mathbb{R}|$ <a href="#cardinal-suites">en appliquant</a> la proposition sur les suites à l'alphabet $\{0, 1\}$. On montre que $|\mathbb{N}^\mathbb{N}| = |\{0, 1\}^\mathbb{N}|$ avec le théorème de Cantor-Bernstein :</p>
+<ul>
+<li>
+<p><strong>De $\{0, 1\}^\mathbb{N}$ dans $\mathbb{N}^\mathbb{N}$.</strong> Une suite de bits est une fonction de $\mathbb{N}$ dans $\{0, 1\} \subseteq \mathbb{N}$ : l'identité est une injection.</p>
+</li>
+<li>
+<p><strong>De $\mathbb{N}^\mathbb{N}$ dans $\{0, 1\}^\mathbb{N}$.</strong> On écrit chaque valeur $f(i)$ « en bâtons », par $f(i)$ bits $1$, et on sépare les valeurs successives par un $0$ :</p>
+<div>
+$$
+f \mapsto \underbrace{1 \dots 1}_{f(0)} \, 0 \, \underbrace{1 \dots 1}_{f(1)} \, 0 \, \underbrace{1 \dots 1}_{f(2)} \, 0 \dots
+$$
+</div>
+<p>La suite obtenue est infinie puisqu'elle contient une infinité de $0$. On retrouve $f$ à partir d'elle : $f(i)$ est le nombre de $1$ entre le $i$ème et le $(i + 1)$ème $0$ (avant le premier $0$ pour $f(0)$). La fonction est donc injective.</p>
+</li>
+</ul>
+<p>On a donc $|\mathbb{N}^\mathbb{N}| = |\{0, 1\}^\mathbb{N}| = |\mathbb{R}|$.</p>
+</div>
+</details>     
+</div>
+<p><span id="exercice-babel-collections"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>On reprend la <a href="#exercice-babel-infinie">bibliothèque infinie</a>, qui contient tous les livres de longueur finie sur $\mathcal{A}$. Comme dans l'<a href="#exercice-collectionneurs">exercice des collectionneurs</a>, une collection est un ensemble de livres de la bibliothèque. Peut-on écrire une table des matières de toutes les collections possibles, où chaque collection apparaît à une position finie ?</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Non. L'ensemble des livres est $\mathcal{A}^\star$, qui est dénombrable, et l'ensemble des collections est $\mathcal{P}(\mathcal{A}^\star)$. Une telle table des matières serait une bijection entre $\mathbb{N}$ et $\mathcal{P}(\mathcal{A}^\star)$. Comme $\mathcal{A}^\star$ est en bijection avec $\mathbb{N}$, on aurait aussi une bijection entre $\mathcal{A}^\star$ et $\mathcal{P}(\mathcal{A}^\star)$, ce qui est impossible d'après le théorème de Cantor.</p>
+<p>On peut donc cataloguer tous les livres, mais pas toutes les collections de livres.</p>
+</div>
+</details>     
+</div>
+<p>Terminons cette partie par le soucis principal que l'on va avoir avec les réels : on ne peut pas directement bien les ordonner. Il faut rajouter un axiome qui dit qu'on peut le faire, c'est
+l'<a href="https://fr.wikipedia.org/wiki/Axiome_du_choix">axiome du choix</a>. À partir de lui on peut démontrer le <a href="https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Zermelo">théorème de Zermelo</a>, qui affirme que tout ensemble peut être muni d'un bon ordre. Cet axiome semble être parfait puisque grace à lui, il est aussi possible de démontrer que pour deux ensembles $E$ et $F$ quelconques, on a toujours $|E| \leq |F|$ ou $|F| \leq |E|$. On peut le comprendre avec le théorème de Zermelo : une fois $E$ et $F$ munis d'un bon ordre, on associe leurs éléments un à un dans l'ordre, du plus petit au plus grand, jusqu'à épuiser l'un des deux ensembles, ce qui donne une injection de l'un dans l'autre. Sans l'axiome du choix, on ne peut pas démontrer que deux cardinaux sont toujours comparables : c'est même équivalent à l'axiome du choix.</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>L'axiome du choix a cependant de grandes conséquences sur la théorie. Il permet par exemple de démontrer l'existence de parties de $\mathbb{R}$ auxquelles on ne peut pas attribuer de longueur (les ensembles de Vitali), ou rend possible l'existence du <a href="https://fr.wikipedia.org/wiki/Paradoxe_de_Banach-Tarski">paradoxe de Banach-Tarski</a> : on peut découper une boule en un nombre fini de morceaux et les réassembler en deux boules identiques à la première.</p>
+<p>Il est accepté par la plupart des mathématiciens, mais on signale en général les résultats qui l'utilisent.</p>
+</div>
+</div>
+
+
+</article>
+
+
+<script>
+  (function () {
+    const article = document.querySelector("main article");
+    if (!article) return;
+
+    const headings = Array.from(article.querySelectorAll("h2, h3"))
+      .filter((h) => !h.closest("details"));
+    if (headings.length < 2) return;
+
+    const used = new Set(Array.from(document.querySelectorAll("[id]"), (e) => e.id));
+    function slug(text) {
+      let base = text.normalize("NFD").replace(/[̀-ͯ]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+      let id = base, i = 2;
+      while (used.has(id)) id = base + "-" + i++;
+      used.add(id);
+      return id;
+    }
+
+    const nav = document.createElement("nav");
+    nav.id = "toc";
+    nav.setAttribute("aria-label", "Sommaire");
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = "toc-toggle";
+    button.title = "Sommaire";
+    button.setAttribute("aria-expanded", "false");
+    button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg><span>Sommaire</span>';
+
+    const list = document.createElement("ol");
+    list.id = "toc-list";
+
+    const links = [];
+    headings.forEach((h) => {
+      if (!h.id) h.id = slug(h.textContent);
+      const li = document.createElement("li");
+      li.className = "toc-" + h.tagName.toLowerCase();
+      const a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.className = "toc-link";
+      // copie du contenu du titre (formules comprises), sans liens imbriqués
+      const clone = h.cloneNode(true);
+      clone.querySelectorAll("a").forEach((inner) => inner.replaceWith(...inner.childNodes));
+      a.append(...clone.childNodes);
+      li.appendChild(a);
+      list.appendChild(li);
+      links.push(a);
+    });
+
+    // les flèches haut/bas de l'entête sont déplacées à droite du bouton du sommaire
+    const bar = document.createElement("div");
+    bar.id = "toc-bar";
+    bar.append(button);
+    document.querySelectorAll("header button[onclick]").forEach((b) => {
+      b.classList.add("toc-arrow");
+      bar.append(b);
+    });
+
+    nav.append(bar, list);
+    document.body.appendChild(nav);
+
+    const wide = window.matchMedia("(min-width: 1700px)");
+    function setOpen(open) {
+      nav.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+    }
+    setOpen(false);
+    button.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    list.addEventListener("click", (e) => {
+      if (e.target.closest("a") && !wide.matches) setOpen(false);
+    });
+
+    // mise en évidence de la section courante
+    function update() {
+      let current = 0;
+      headings.forEach((h, i) => {
+        if (h.getBoundingClientRect().top < 100) current = i;
+      });
+      links.forEach((a, i) => a.classList.toggle("active", i === current));
+    }
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => { update(); ticking = false; });
+      }
+    }, { passive: true });
+    update();
+  })();
+</script>
+
+    </main>
+
+    <footer class="min-h-[50px] border-t-2 border-gray-200 mt-4">
+      <div class="max-w-[1200px] mx-auto px-4 relative">
+        <div class="min-h-[50px] flex justify-center items-center">
+          <p>
+            Cours d'informatique de François Brucker
+          </p>
+        </div>
+        <div class="min-h-[50px] flex justify-center items-center absolute right-0 top-0">
+          <a class="mx-2" href="/cours_informatique/about">About</a>
+        </div>
+
+      </div>
+    </footer>
+
+    <script>
+      MathJax
+        .startup
+        .document
+        .getMathItemsWithin(document.body);
+    </script>
+
+  </body>
+</html>

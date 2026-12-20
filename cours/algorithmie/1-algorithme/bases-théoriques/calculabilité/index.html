@@ -107,7 +107,7 @@
       <ul>
               
               <li>
-                <a class="interne" href="/cours_informatique/cours/misc/fonctions-ensembles/">Fonctions et ensembles</a>
+                <a class="interne" href="/cours_informatique/cours/misc/ensembles-fonctions/">Ensembles et Fonctions</a>
               </li>
               
               <li>
@@ -235,7 +235,7 @@ Programme :
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Théorème</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Il existe strictement plus de nombres réels dans l'intervalle $[0, 1]$ que de nombres entiers strictement positifs.</p>
+<p>Il existe strictement plus de nombres réels dans l'intervalle $]0, 1[$ que de nombres entiers.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -255,23 +255,7 @@ Programme :
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>On doit cette preuve magnifique au mathématicien allemand <a href="https://fr.wikipedia.org/wiki/Georg_Cantor">Georg Cantor</a>. Elle est basée sur l'argument s'appelant <a href="https://fr.wikipedia.org/wiki/Argument_de_la_diagonale_de_Cantor#La_non-d%C3%A9nombrabilit%C3%A9_des_r%C3%A9els">diagonale de Cantor</a>.</p>
-<p>On commence en remarquant que l'on peut associer à tout entier $i &gt; 0$ le réel $1/i$ de $[0, 1]$, ce qui démontre qu'il y a au moins autant de réels dans $[0, 1]$ que de nombres entiers.</p>
-<p>On suppose ensuite qu'il existe une injection $f: [0, 1] \rightarrow \mathbb{N}$ entre les réels de l'intervalle $[0, 1]$ et les entiers. On peut alors classer tous les réels avec leurs valeurs selon $f$ :</p>
-<ul>
-<li>on appelle $r_1$ le 1er réel, c'est-à-dire celui tel que $f(r_1) \leq f(x)$, quel que soit $x \in [0, 1]$</li>
-<li>on appelle $r_2$ le second réel, c'est-à-dire celui tel que $f(r_2) \leq f(x)$ pour tout $x \in [0, 1] \backslash \{ r_1 \}$</li>
-<li>...</li>
-<li>on appelle $r_i$ le $i$ème réel : $f(r_i) \leq f(x)$ pour tout $x \in [0, 1] \backslash \{ r_1, \dots, r_{i-1} \}$</li>
-<li>...</li>
-</ul>
-<p>Chaque réel pouvant s'écrire sous sa représentation décimale (par exemple $0.1034842$), on construit le nombre réel $r$ de $[0, 1]$ tel que son $i$ème chiffre après la virgule soit :</p>
-<ul>
-<li>$1$ si le $i$ème chiffre après la virgule de $r_i$ est différent de $1$</li>
-<li>$2$ si le $i$ème chiffre après la virgule de $r_i$ est $1$</li>
-</ul>
-<p>Le nombre $r$ est bien dans $[0, 1]$ mais il ne peut pas être $r_i$ quel que soit $i$ ! Il y a une contradiction (comme notre nombre ne finit ni par 9 ni par 0 il a <a href="https://fr.wikipedia.org/wiki/D%C3%A9veloppement_d%C3%A9cimal#Cas_des_nombres_r%C3%A9els">un unique développement décimal</a> et apparaît donc forcément dans notre liste). Notre hypothèse est fausse : il ne peut exister d'injection entre les réels de l'intervalle $[0, 1]$ et les entiers.</p>
-<p>Il y a donc strictement plus de réels dans $[0, 1]$ que d'entiers.</p>
+<p>C'est le <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#diagonale-r%C3%A9els">théorème de Cantor sur les réels</a>, démontré avec l'argument de la diagonale.</p>
 </div>
 </details>     
 </div>
