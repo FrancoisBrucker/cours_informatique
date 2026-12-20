@@ -49,7 +49,7 @@ On a une majoration plus fine que la majoration simple de welch-Powell.
 
  Pour le démontrer on aura besoin de la proposition suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Un graphe 2-connexe et $k$-régulier avec $3\leq k < \vert V(G)\vert - 1$ admet trois sommets $u$ et $v$ et $w$  tels que :
 
@@ -57,7 +57,7 @@ Un graphe 2-connexe et $k$-régulier avec $3\leq k < \vert V(G)\vert - 1$ admet 
 - $uv$ et $uw$ sont deux arêtes de $G$,
 - supprimer $v$ et $w$ de $G$ ne le déconnecte pas.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 L'existence de ces trois sommets est garantie car :
 
@@ -80,7 +80,7 @@ Et on a prouvé un triplet de point qui correspond à ce que l'on cherche.
 
 On peut maintenant démontrer le théorème :
 
-{% note "**Théorème (Brooks, 1941)**" %}
+{% proposition "Brooks, 1941", "Théorème" %}
 Pour tout graphe $G$ qui n'est pas un graphe complets ni un cycle impair on a :
 
 <div>
@@ -90,7 +90,7 @@ $$
 </div>
 
 Et $\chi(G) = \Delta(G) + 1$ pour les graphes complets et les cycles impairs.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Il existe ne nombreuses preuves de cette proposition, nous en présentons une qui utilise un ordonnancement astucieux de l'algorithme glouton.

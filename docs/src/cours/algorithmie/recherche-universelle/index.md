@@ -89,9 +89,9 @@ algorithme exécution_fragmentée(A, E):
 
 On a la proposition suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité d'exécution de l'algorithme `exécution_fragmentée`{.language-} est en $\Theta(C(\vert E \vert ))$ où $C(n)$ est la complexité de l'algorithme `A`{.language-}
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Supposons que l'algorithme $A(E)$ s'arrête au bout de $K$ instructions. Le nombre maximum d'itération de l'algorithme est alors donné pour `exécution_fragmentée(K, A, E)`{.language-}
 
@@ -155,9 +155,9 @@ algorithme exécution_fragmentée_universelle(A, E):
     I = 2 * I
 ```
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité d'exécution de l'algorithme `exécution_fragmentée_universelle`{.language-} est en $\Theta(C(\vert E \vert ))$ où $C(n)$ est la complexité de l'algorithme `A`{.language-}
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Supposons que l'algorithme $A(E)$ s'arrête au bout de $K$ instructions et que la chaîne de caractère qui correspond à son pseudo-code soit en position $L$ de la liste ordonnée de tous les textes.
 
@@ -221,13 +221,13 @@ algorithme recherche_universelle(v, E):
     I = 2 * I
 ```
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité d'exécution de l'algorithme `recherche_universelle`{.language-} est en $\Theta(C(\vert E \vert ) + \log_2(C(\vert E \vert )) \cdot D(\vert E \vert ))$ où :
 
 - $C(n)$ est la complexité minimale d'un algorithme résolvant $P$
 - $D(n)$ est la complexité du vérifieur $v$
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Idem que la preuve précédente. Il faut juste ajouter qu'il faut vérifier chaque pseudo-code (il y en a $L+ \log_2(C(\vert E \vert ) ))$ qui s'arrêtent une fois.
 {% enddetails %}

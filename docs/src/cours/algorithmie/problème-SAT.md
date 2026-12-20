@@ -90,7 +90,7 @@ $$
 
 De plus, les propriétés classique suivantes des fonctions logiques permettent d'assurer que l'on peut obtenir toutes les formules classiques avec notre définition.
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 On a les propriétés suivantes :
 
@@ -99,7 +99,7 @@ On a les propriétés suivantes :
 - commutativité
 - associativité
 
-{% endnote %}
+{% endproposition %}
 
 > TBD en particulier l'associativité permet de toujours séparer une formule en 2.
 > TBD longueur d'une formule = nb de signes logiques.
@@ -109,14 +109,14 @@ Enfin, en associant une valeur de vérité à chaque variable, une formule sera 
 
 > TBD on peut le faire en utilisant prop distributivité :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 On a les propriétés suivantes :
 
 - distributivité
 - loi de morgan
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 > TBD on utilise des tables de vérité.

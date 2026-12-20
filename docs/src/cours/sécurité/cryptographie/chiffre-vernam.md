@@ -58,11 +58,11 @@ Formalisons cette intuition.
 
 <span id="uniforme"></span>
 
-{% note "**Théorème**" %}
+{% proposition "", "Théorème" %}
 Soit $X$ une variable aléatoire uniforme sur $\\{0, 1\\}$ et $Y_i$ $L$ variables aléatoires ur $\\{0, 1\\}$. On suppose que $X$ est indépendant de $Y_i$ pour tout $i$.
 
 La variable aléatoire $C_1\dots C_L$ telle que $C_i = X \oplus Y_i$ pour tout $i$ est uniforme sur $\\{0, 1\\}^L$
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Plaçons nous à un index $i$ fixé. On a :
 
@@ -120,9 +120,9 @@ Un code assurant une confidentialité parfaite ne doit donner aucune information
 - tout message peut donner un chiffre donné si on choisit la bonne clé et avec la même probabilité
 - un chiffre donné peut être associé à n'importe quel message selon la clé choisie.
 
-{% note "**Théorème**" %}
+{% proposition "", "Théorème" %}
 Le code de Vernam assure une confidentialité parfaite.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 La variable aléatoire $(k \xleftarrow{U} \mathcal{K}) \oplus m$ est uniforme quelque soit $m$ : la probabilité d'obtenir n'importe quel chiffre est ainsi une constante et vaut $\frac{1}{\vert \mathcal{C}\vert}$ ce qui est indépendant de $m$.
@@ -135,9 +135,9 @@ Un attaquant n'a aucune idée de ce que peut être le message puisque tout messa
 
 La code de Vernam semble parfait il est à la fois rapide à faire et inviolable. Son seul défaut est la longueur de la clé qui doit être la même que celle du message. Ceci est cependant une condition nécessaire et suffisante pour tout code à confidentialité parfaite :
 
-{% note "**Théorème**" %}
+{% proposition "", "Théorème" %}
 Un code à confidentialité parfaite nécessite un nombre de clés différentes supérieur ou égal au nombre de messages à chiffrer.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Soit $k^{\star} \in \mathcal{K}$, $m^{\star} \in \mathcal{M}$ et notons $c^{\star} = E(k^{\star}, m^{\star})$. S'il existe un message $m'$ tel que $E(k, m') \neq c^\star$ quelque soit la clé $k$ alors $\Pr_{k \xleftarrow{U} \mathcal{K}}[E(k, m') = c^\star] = 0 < \Pr_{k \xleftarrow{U} \mathcal{K}}[E(k, m^\star) = c^\star]$ et le code ne peut être à confidentialité parfaite.

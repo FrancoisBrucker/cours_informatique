@@ -146,7 +146,7 @@ Comme une machine de Turing prend en entrée un mot de $\\{0, 1\\}^\star$, sa co
 
 On sait que la complexité spatiale d'une machine de Turing est forcément plus petite que sa complexité temporelle, mais la proposition suivante va plus loin et propose un encadrement :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour toute machine de Turing lisant toute son entrée, on a l'encadrement :
 
 <div>
@@ -156,7 +156,7 @@ $$
 </div>
 
 Avec $Q$ le nombre d'états.
-{% endnote%}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Si la machine lit toute ses donnée, il lui faudra se déplacer (une operation à chaque fois) sur chacune des cases du ruban où quelque chose est écrit, d'où : $S(n) \leq C(n)$.

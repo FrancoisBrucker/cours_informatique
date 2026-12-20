@@ -470,9 +470,9 @@ $$
 
 En combinant ces propriétés on a :
 
-{% note "**Proposition**" %}
+{% proposition %}
 L'algorithme glouton trouve au maximum 2 fois la solution optimale.
-{% endnote %}
+{% endproposition %}
 {% details "corrigé", "open" %}
 
 Si $m^\star$ est le nombre de boîte de la solution optimale et $m$ celui du glouton on a :

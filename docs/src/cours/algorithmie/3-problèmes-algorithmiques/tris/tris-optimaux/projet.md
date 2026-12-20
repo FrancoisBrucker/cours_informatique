@@ -488,9 +488,9 @@ Contrairement au tri par insertion, qui est linéaire pour les tableaux déjà t
 
 Terminons cette partie en examinant le nombre de piles créées pour un tableau donné. On va montrer la proposition suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Le nombre de piles créées par la distribution du tri par patience est égal à la longueur de [la plus longue sous-séquence strictement croissante](/cours/algorithmie/2-complexités/complexité-algorithmes/#plus-longue-sous-séquence) de $T$.
-{% endnote %}
+{% endproposition %}
 
 Elle va nous permettre de calculer cette longueur bien plus rapidement !
 

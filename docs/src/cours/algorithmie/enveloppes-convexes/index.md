@@ -92,9 +92,9 @@ Les ensembles non convexes vont avoir localement des creux : il va exister des p
 
 Les ensembles convexes ont de fortes propriétés de stabilité :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $\mathcal{C}$ est un ensemble d'ensembles convexes, alors leur intersection $\cap \mathcal{C}$ est un ensemble convexe.
-{% endnote %}
+{% endproposition %}
 {% details "Preuve", "open" %}
 
 Soient $x, y \in \cap \mathcal{C}$, alors $[x, y] \subseteq C$ quel que soit $C \in \mathcal{C}$. Donc $[x, y] \subseteq \mathcal{C}$
@@ -102,9 +102,9 @@ Soient $x, y \in \cap \mathcal{C}$, alors $[x, y] \subseteq C$ quel que soit $C 
 
 Comme l'ensemble $\mathbb{R}^2$ est convexe, on déduit de la proposition précédente que :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour tout ensemble $A \subseteq \mathbb{R}^2$, il existe $\text{Conv}(A) \subseteq \mathbb{R}^2$ le **_plus petit ensemble convexe contenant $A$_** (pour l'ordre d'inclusion $\subseteq$)
-{% endnote %}
+{% endproposition %}
 {% details "Preuve", "open" %}
 Comme $A \subseteq \mathbb{R}^2$ et que $\mathbb{R}^2$ est convexe, l'ensemble $\mathcal{A}$ de tous les convexes contenant $A$ est non vide donc :
 
@@ -151,9 +151,9 @@ Un polygone simple est convexe si et seulement si l'ensemble des points qui le c
 
 On a la propriété suivant qui le caractérise :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Un polygone simple $p_1 \dots p_h$ est convexe si et seulement les angles intérieurs du polygone sont tous inférieurs à 180°.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Si le polygone n'est pas convexe il existe deux point $x$ et $y$ de celui-ci ne contenant pas tout son segment. Il existe alors $1 \leq i < j \leq h$ tel que l'on se retrouve dans la figure suivante :
@@ -217,7 +217,7 @@ L'**_enveloppe convexe_** $\text{Conv}(P)$ d'un ensemble de points $P$ est le pl
 
 Lorsque l'on se place dans $\mathbb{R}^n$ (ou plus généralement dans un espace affine réel), la définition précédente est équivalente à la définition ci-dessous :
 
-{% note "**Proposition**" %}
+{% proposition %}
 L'**_enveloppe convexe_** d'un ensemble de points $P$ de $\mathbb{R}^n$ est l'ensemble de tous les points $x$ que l'on peut écrire :
 
 $$
@@ -231,7 +231,7 @@ Avec :
 - $\sum_{i=1}^m \lambda_i = 1$
 - $x_i \in P$ pour tout $1\leq i \leq m$
 
-{% endnote %}
+{% endproposition %}
 {% info %}
 Remarquez que $P$ n'est pas forcément fini, ni même dénombrable.
 {% endinfo %}
@@ -267,7 +267,7 @@ On a alors $x = \mu \cdot y + (1 - \mu) \cdot x_m$ avec $0 < \mu \leq 1$ : le po
 
 On peut même aller plus loin lorsque nos points sont dans $\mathbb{R}^2$ ([dans le cas général](<https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Carath%C3%A9odory_(g%C3%A9om%C3%A9trie)>), il suffit que l'espace soit de dimension fini) :
 
-{% note "**Proposition**" %}
+{% proposition %}
 L'**_enveloppe convexe_** d'un ensemble de points $P$ de $\mathbb{R}^2$ est l'ensemble de tous les points $x$ que l'on peut écrire :
 
 $$
@@ -280,7 +280,7 @@ Avec :
 - $\sum_{i=1}^{3} \lambda_i = 1$
 - $x_i \in P$ pour tout $1\leq i \leq 3$
 
-{% endnote %}
+{% endproposition %}
 {% details "Preuve", "open" %}
 
 La proposition précédente nous indique que les points de $\text{Conv}(P)$ s'écrivent $x = \sum_{i=1}^m \lambda_i x_i$ avec $\sum_{i=1}^{m} \lambda_i = 1$ et les $x_i$ dans $P$.
@@ -352,9 +352,9 @@ est l'union de ses triangles :
 
 On peut maintenant conclure :
 
-{% note "**Proposition**" %}
+{% proposition %}
 L'enveloppe convexe d'un ensemble fini $P$ de points de $\mathbb{R}^2$ est un polygone convexe formé de points de $P$
-{% endnote %}
+{% endproposition %}
 
 Pour l'exemple précédent :
 
@@ -393,14 +393,14 @@ En considérant le sens trigonométrique (anti-horaire) et des angles entre -180
 
 Le calcul du signe de l'angle est de plus très simple !
 
-{% note "**Proposition**" %}
+{% proposition %}
 Le signe de l'angle dans l'intervalle $[-180, 180]$ degrés entre deux vecteurs $\overrightarrow{v_1} = (x_1, y_1)$ et $\overrightarrow{v_2} = (x_2, y_2)$ est égal au signe de :
 
 $$
 x_1 \cdot y_2 - y_1 \cdot x_2
 $$
 
-{% endnote %}
+{% endproposition %}
 {% details "Preuve", "open", "open" %}
 
 On considère [le déterminant](<https://fr.wikipedia.org/wiki/D%C3%A9terminant_(math%C3%A9matiques)#D%C3%A9terminant_de_deux_vecteurs_dans_le_plan_euclidien>) entre $\overrightarrow{v_1}$ et $\overrightarrow{v_2}$ qui vaut :
@@ -506,10 +506,10 @@ La figure montre que si l'angle est supérieur à 180 alors le déterminant entr
 
 De la proposition précédente on peut déduire :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 On peut vérifier en $\mathcal{O}(h)$ si un polygone simple est convexe.
-{% endnote  %}
+{% endproposition %}
 {% details "Preuve", "open", "open" %}
 On vérifie la proposition précédente pour les segments consécutifs $(p_{i-1}, p_i, p_{(i+1) \\% h})$
 {% enddetails %}
@@ -652,9 +652,9 @@ savoir si un polygone convexe $P = [p_1, \dots, p_h]$ est l'enveloppe convexe de
 
 Le principe de la marche de Jarvis est simple : **construire l'enveloppe convexe de façon gloutonne**. Il utilise pour cela la proposition suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $P = [p_1, \dots, p_h]$ est l'enveloppe convexe de $\mathcal{P}$, alors pour tout $p_i$, les seuls points $x$ de $\mathcal{P}$ tels que la droite $(p_i, x)$ place tous les points de $\mathcal{P}$ dans le même demi plan sont $p_{i-1}$ et $p_{i+1}$.
-{% endnote %}
+{% endproposition %}
 
 #### Régime stable
 
@@ -932,9 +932,9 @@ Les boucles `tant que`{.language-} des lignes 7 et 18 peuvent dans le cas le pir
 
 De là :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité de l'algorithme est en $\mathcal{O}(n^2)$ où $n$ est le nombre de points.
-{% endnote %}
+{% endproposition %}
 {% details "Preuve", "open", "open" %}
 La complexité de la fonction `diviser`{.language-} est linéaire en la taille de la liste passée en paramètre.
 
@@ -959,9 +959,9 @@ Comme $\frac{1}{1-\alpha} > 1$, cette équation peut être résolue avec [le mas
 
 Il nous reste à montrer que c'est bien vrai :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité en moyenne des divisions de Préa est en $\mathcal{O}(n)$ pour des points répartis de façon uniforme.
-{% endnote %}
+{% endproposition %}
 {% details "**preuve**", "open" %}
 Considérons une étape de `diviser`{.language-} à droite. La figure ci-dessous représente le cas général, touts les autres cas se résolvent de la même manière :
 
@@ -1039,10 +1039,10 @@ Comment calculer l'enveloppe convexe de $\mathcal{P}_1 \cup \mathcal{P}_2$
 
 Nous allons montrer deux méthodes pour le faire. Mais avant de commencer, remarquez que :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si Soit $\mathcal{P} = \mathcal{P}_1 \cup \mathcal{P}_2$ un ensemble de points. L'enveloppe convexe de $\mathcal{P}$ est uniquement composée de points des enveloppes convexes de $\mathcal{P}_1$ $\mathcal{P}_2$
 
-{% endnote %}
+{% endproposition %}
 
 ### Enveloppes disjointes
 

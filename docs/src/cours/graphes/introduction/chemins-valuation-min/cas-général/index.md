@@ -37,12 +37,12 @@ Même s'il existe un chemin de poids minimum dans un graphe valué quelconque, s
 
 On peut déjà donner la proposition suivante, qui donne une condition nécessaire pour qu'il existe un pseudo-chemin de poids minimum entre deux sommets, et donc que le chemin de poids minimum soit bien le plus court :
 
-{% note "**Proposition**"%}
+{% proposition %}
 Soit $(G, f)$ un graphe orienté valué ; $a$ et $b$ deux sommets de $G$.
 
 S'**il existe** un pseudo-chemin $c=v_0\dots v_{k-1}$ entre $a$ et $b$ **tel que** : il existe $i < j$ tel que $v_i = v_j$ et $f(v_i\dots v_j) < 0$ (c'est un circuit absorbant),
 **Alors il n'existe pas** de pseudo-chemin de poids minimum entre $a$ et $b$ et le chemin de poids minimum n'est pas le plus court.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 la portion $v_i \dots v_j$ de $c$ est une boucle. On peut donc créer un chemin $c_l$ où l'on répète cette boucle $l$ fois :
@@ -69,7 +69,7 @@ La proposition précédente nous indique qu'il suffit d'atteindre un circuit abs
 
 C'est même une équivalence :
 
-{% note "**Proposition**"%}
+{% proposition %}
 Soit $(G, f)$ un graphe orienté valué **ne contenant pas** de circuit absorbant ; $a$ et $b$ deux sommets $G$ tels qu'il existe un chemin entre eux.
 
 Il existe un **chemin élémentaire** $c^\star$ entre $a$ et $b$ tel que pour tout pseudo-chemin $c$ entre $a$ et $b$ :
@@ -77,7 +77,7 @@ Il existe un **chemin élémentaire** $c^\star$ entre $a$ et $b$ tel que pour to
 - la longueur de $c^\star$ est plus petite ou égale à la longueur de $c$
 - le poids de $c^\star$ est plus petit ou égal au poids de $c$
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Soit $c = v_0\dots v_{k-1}$ un chemin entre $a$ et $b$. S'il existe $i < j$ tel que $v_i = v_j$ alors : $f(v_i \dots v_j) \geq 0$ puisqu'il n'existe pas de circuit absorbant par hypothèse et donc le chemin $c' = v_0 \dots v_i v_{j+1} \dots v_{k-1}$ est de poids inférieur. Un pseudo-chemin avec boucle est donc toujours de poids supérieur à un pseudo-chemin sans boucle (c'est à dire un chemin élémentaire).
 
@@ -86,7 +86,7 @@ Comme il existe un chemin, donc un chemin élémentaire entre $a$ et $b$, l'ense
 
 Pour un graphe orienté sans circuits absorbant, les notions de pseudo-chemins de poids minimum et de chemins de poids minimum coïncident donc ! On peut donc donner le théorème d'existence suivant :
 
-{% note "**Théorème**"%}
+{% proposition "", "Théorème" %}
 Soit $(G, f)$ un graphe orienté valué ; $a$ et $b$ deux sommets tel qu'il existe un chemin entre $a$ et $b$ dans $G$.
 
 **Il existe** un pseudo-chemin de poids minimum entre $a$ et $b$ si et seulement s'**il n'existe pas** de circuit absorbant $c=v_i\dots v_{j}$ (avec $v_i=v_j$) tel que :
@@ -96,7 +96,7 @@ Soit $(G, f)$ un graphe orienté valué ; $a$ et $b$ deux sommets tel qu'il exis
 
 De plus, s'il existe un pseudo-chemin $p$ entre $a$ et $b$, on peut en extraire un chemin élémentaire $p^\star$ entre $a$ et $b$ tel que $f(p^\star) \leq f(p)$.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Clair car tout circuit dans un pseudo chemin sera de poids positif ou nulle. On peut donc le supprimer du pseudo-chemin sans augmenter son poids.
 {% enddetails %}

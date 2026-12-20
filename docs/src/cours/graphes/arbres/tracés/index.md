@@ -66,9 +66,9 @@ Si le nombre de feuilles est connu, ce calcul peut se faire en deux passages de 
 
 On en déduit :
 
-{% note "**Proposition**" %}
+{% proposition %}
 On peut trouver les coordonnées axiales d'un arbre en $\mathcal{O}(n)$ opérations.
-{% endnote %}
+{% endproposition %}
 
 Le centre peut a priori être tout sommet qui n'est pas une feuille, mais il pourra à être intéressant de prendre un sommet répartissant au mieux les sommets.
 

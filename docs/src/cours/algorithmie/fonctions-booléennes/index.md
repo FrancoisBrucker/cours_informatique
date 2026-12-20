@@ -202,9 +202,9 @@ On peut utiliser l'exercice précédent pour montrer que l'on peut aussi écrire
 
 <span id="proposition-CNF-fonction"></span>
 
-{% note "**Proposition**" %}
+{% proposition %}
 Toute fonction booléenne $f$ de $\\{0, 1\\}^n$ dans $\\{0, 1\\}$ peut s'écrire sous [forme normale conjonctive](https://fr.wikipedia.org/wiki/Forme_normale_conjonctive) avec autant de clauses que de vecteurs $(x_1, \dots, x_n)$ tel que $f(x_1, \dots, x_n) = 0$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 On utilise le fait que $\overline{a\land b} = \overline{a}\lor \overline{b}$ et que $\overline{a\lor b} = \overline{a}\land \overline{b}$ et on reprenant la fonction $l^y(x)$ définie dans le corrigé de l'exercice précédent. On a :
@@ -221,9 +221,9 @@ Ce résultat s'étant aux fonctions booléennes vectorielles :
 
 <span id="proposition-CNF-fonction-vect"></span>
 
-{% note "**Proposition**" %}
+{% proposition %}
 Toute fonction booléenne vectorielle $f$ de $\\{0, 1\\}^n$ dans $\\{0, 1\\}^m$ peut s'écrire sous une forme normale conjonctive $f(x_1, \dots, x_n, y_1, \dots y_m)$ telle que $f(x_1, \dots, x_n, y_1, \dots y_m)$ est vraie si et seulement si $f(x_1, \dots, x_n) = (y_1, \dots y_m)$
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 La fonction booléenne vectorielle $f$ peut s'écrire comme $m$ fonction booléennes $f_i$ de de $\\{0, 1\\}^n$ dans $\\{0, 1\\}$ tel que $f(x) = (f_1(x), \dots, f_m(x))$. En utilisant le théorème précédent, on a que :
@@ -260,9 +260,9 @@ $$
 
 On peut conclure cette partie en montrant que toutes les fonctions booléennes vectorielles sont calculables :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Toute fonction booléenne est calculable en $\mathcal{O}(1)$ opérations avec un pseudo-code n'utilisant que la fonction $\text{NAND}$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 La taille de l'entrée d'une fonction booléenne est fixe. La taille de la forme normale disjonctive est de taille fixe et peut s'écrire uniquement avec la fonction $\text{NAND}$. Comme une forme normale disjonctive est clairement calculable, on en déduit bien que :
@@ -272,9 +272,9 @@ La taille de l'entrée d'une fonction booléenne est fixe. La taille de la forme
 - le nombre d'opérations est borné par le nombre d'opérations nécessaire pour calculer la forme normale disjonctive
 
 {% enddetails %}
-{% note "**Proposition**" %}
+{% proposition %}
 Toute fonction booléenne vectorielle est calculable en $\mathcal{O}(1)$ par un pseudo-code n'utilisant que la fonction $\text{NAND}$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 > TBD ici composition avec projection = fct booléenne, donc calculable puis on refabrique un vecteur. Donner l'algorithme
@@ -305,12 +305,12 @@ Cette notation nous permettra d'écrire facilement des fonctions :
 
 [On a vu](../1-algorithme/bases-théoriques/définition/#paramètres-binaires) qu'un algorithme pouvait ne manipuler que des bits. On peut donc redéfinir la notion de pseudo-code ainsi :
 
-{% note "**Proposition**" %}
+{% proposition %}
 On peut sans perte de généralité supposer qu'[un pseudo-code](../1-algorithme/pseudo-code/briques-de-base/){.language-} ne peut manipuler que :
 
 - des objets (uniquement) de type `bit`{.language-}
 - des tableaux de type `[]bit`{.language-}
-  {% endnote %}
+  {% endproposition %}
 
 Pour un tableau de bit $x$, on appelle $x[0]$ le **_bit de poids faible_** de $x$ et $x[-1]$ le **_bit de poids fort_**. Attention, l'ordre de représentation des listes fait croître les indices de gauche à droite, alors que [la représentation binaire](https://fr.wikipedia.org/wiki/Syst%C3%A8me_binaire) va **de droite à gauche**. Par exemple le tableau $x = [1, 1, 1, 0, 0, 1, 1, 0]$ sera représenté par le nombre binaire 01100111, correspondant aux indice allant de droite à gauche :
 
@@ -428,7 +428,7 @@ $$
 
 On choisit cette notion d'opposé à cause de la relation suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 pour tout tableau de bit $x$ de taille $n$ on a :
 
 <div>
@@ -437,7 +437,7 @@ u(-x) = 2^n -u(x)
 $$
 </div>
 
-{% endnote  %}
+{% endproposition %}
 {% details "preuve", "open"  %}
 On a $u(x) + u(\overline{x}) = u(\mathbb{1}_n) = 2^n-1$, donc $u(\overline{x}) + 1 = 2^n - u(x)$.
 
@@ -447,7 +447,7 @@ Or par définition de l'algorithme $\text{INC}$ on a également $(u(\overline{x}
 
 La proposition précédente montre facilement que la définition est cohérente :
 
-{% note "**Proposition**" %}
+{% proposition %}
 pour tout tableau de bit $x$ de taille $n$ on a :
 
 <div>
@@ -456,7 +456,7 @@ $$
 $$
 </div>
 
-{% endnote  %}
+{% endproposition %}
 {% details "preuve", "open"  %}
 
 On a $u(-(-x)) = 2^n -u(-x) = 2^n -(2^n -u(x)) = u(x)$. Comme $u$ est une bijection on a bien que $-(-x) = x$.
@@ -511,11 +511,11 @@ $$
 
 Il est clair que $i_n$ est une bijection puisque $u_{n-1}$ en est une de $\\{0, 1\\}^{n-1}$ dans $[0 \mathrel{\{.\}\\,\{.\}} 2^{n-1}-1]$. Le bit de poids fort des tableaux de bits est appelé **_bit de signe_** car $i_n(x) < 0$ s'il vaut 1. Elle est de plus compatible avec notre négation :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Pour tout tableau de bit $x$ de taille $n$ on a $i_n(-x) = -i_n(x)$.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open"  %}
 
 - si $x[-1] == 0$, $i_n(-x) = -u_{n-1}(-(-x)) = -u_{n-1}(x) = -i_n(x)$
@@ -1118,15 +1118,15 @@ algorithme NAND(x: [bit: n], y: [bit: n]) → [bit: n]
 
 La différence est que l'on utilise maintenant les opérations que l'on a défini pour les tableaux de bit ! Il n'y a plus d'entier, même dans les variables internes.
 
-{% note "**Proposition**" %}
+{% proposition %}
 Un pseudo-code utilisant uniquement des variables de type bit ou []bit a la même expressivité que le pseudo-code utilisant [les types basiques](../1-algorithme/pseudo-code/briques-de-base/#objets-basiquess).
-{% endnote %}
+{% endproposition %}
 
 ### Opérations autorisées
 
 On voit que [toutes les opérations autorisées pour un pseudo-code](../1-algorithme/pseudo-code/briques-de-base/#objets-basiquess) peuvent être créées uniquement avec des fonctions booléennes vectorielles et des instructions de contrôles (test et boucles). On peut même se restreindre à l'opération logique `NAND`{.language-} :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Un pseudo-code utilisant uniquement :
 
 - variables :
@@ -1137,6 +1137,6 @@ Un pseudo-code utilisant uniquement :
 - répétition : `tant que x: ...bloc...`{.language-} où `x` est une variable binaire. Le bloc n'est exécuté que tant que `x = 1`{.language-}.
 
 A la même expressivité que [le pseudo-code classique](../1-algorithme/pseudo-code/).
-{% endnote %}
+{% endproposition %}
 
 > TBD l'opération logique `NAND`{.language-} suffit.

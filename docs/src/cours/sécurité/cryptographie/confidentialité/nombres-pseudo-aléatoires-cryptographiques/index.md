@@ -99,9 +99,9 @@ Ceci disqualifie d'emblée tous les générateurs pseudo-aléatoire de type $x^k
 
 Commençons par montrer qu'un générateur de nombres pseudo-aléatoire sécurisé est non prédictible :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Un générateur de nombres pseudo-aléatoire sécurisé $G$ produit une suite $G(k)$ de $\\{0, 1\\}^t$ non prédictible.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Supposons qu'un générateur de nombres pseudo-aléatoire sécurisé $G$ soit prédictible. Il existe alors un algorithme efficace $A$ qui possède un avantage non négligeable pour déterminer le $m+1$ ème bit de la suite à partir des $m$ premiers.
@@ -114,9 +114,9 @@ La réciproque est plus compliquée, mais montre que les deux notions sont équi
 
 <span id="théorème-yao"></span>
 
-{% note "**Théorème (Yao, 1982)**" %}
+{% proposition "Yao, 1982", "Théorème" %}
 Une suite non prédictible est un générateur de nombres pseudo-aléatoire sécurisé.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Soit $(x^k)_{1\leq i \leq t}$ une suite non prédictible et $u \xleftarrow{U} \\{0, 1\\}^t$ une variable aléatoire uniforme sur $\\{0, 1\\}^t$.
@@ -160,7 +160,7 @@ Commençons par voir qu'il suffit d'avoir un générateur de nombres pseudo-alé
 
 <span id="chiffre-CPRNG-incrémental"></span>
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $G: \\{0, 1\\}^s \rightarrow \\{0, 1\\}^{s+1}$ est un générateur de nombres pseudo-aléatoire sécurisé, alors la fonction $G_m: \\{0, 1\\}^s \rightarrow \\{0, 1\\}^{m}$ suivante est également n générateur de nombres pseudo-aléatoire sécurisé pour tout $m = \mathcal{O}(s^d)$ et $d$ une constante.
 
 Avec $(x^i)\_{1\leq i \leq m}$ la suite finie définie telle que :
@@ -176,7 +176,7 @@ $$
 
 Et $G_m(k) = x^1[-1]\dots x^i[-1] \dots x^m[-1]$
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Tout d'abord il est clair que $G_m$ est efficace pour tout $m = \mathcal{O}(s^d)$ si $G$ l'est. Soit $A$ un algorithme efficace permettant de prédire $x^m[-1]$ à partir des $x^1[-1], \dots, x^{m-1}[-1]$ avec un avantage $\epsilon(A)$.
@@ -208,9 +208,9 @@ L'opérateur $\\;\\|\\;$  est la concaténation de chaîne.
 
 Le contraire est bien sur évident :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $G: \\{0, 1\\}^s \rightarrow \\{0, 1\\}^{t}$ est un générateur de nombres pseudo-aléatoire sécurisé avec $t > s$ alors $G(x)[-1]$ est également un un générateur de nombres pseudo-aléatoire sécurisé.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 S'il existait un algorithme avec un avantage non négligeable pour discriminer la restriction de la loi uniforme, il permettrait de discriminer $G$ avec le même avantage.
@@ -221,9 +221,9 @@ S'il existait un algorithme avec un avantage non négligeable pour discriminer l
 
 Terminons cette partie en montrant que l'existence de générateur de nombres pseudo-aléatoire sécurisé est lié à l'existence de fonctions à sens unique.
 
-{% note "**Proposition**" %}
+{% proposition %}
 S'il existe des générateurs de nombres pseudo-aléatoire sécurisés alors il existe des fonctions à sens unique
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Soit $G: \\{0, 1\\}^s \rightarrow \\{0, 1\\}^{2s}$, un générateur de nombres pseudo-aléatoire sécurisé. [La partie précédente](./#construction-incrémentale) montre que cela existe.
@@ -285,9 +285,9 @@ $F$ est dite être une **fonction pseudo-aléatoire sécurisée** (_secure pseud
 
 On peut utiliser une fonction pseudo-aléatoire sécurisée pour modéliser un générateur de nombres pseudo-aléatoire sécurisé :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $F: \\{0, 1\\}^s \times \\{0, 1\\}^n \rightarrow \\{0, 1\\}^n$ est une fonction pseudo-aléatoire sécurisée, alors $G(k) = F(k, \text{iv})$ est un générateur de nombres pseudo-aléatoire sécurisé pour tout $\text{iv} \in \\{0, 1\\}^t$ ($\text{iv}$ est appelé [vecteur d'initialisation](https://en.wikipedia.org/wiki/Initialization_vector)).
-{% endnote %}
+{% endproposition %}
 
 {% details "preuve", "open" %}
 Si $G(k)$ n'est pas une fonction pseudo-aléatoire sécurisée, il existe un algorithme efficace $A$ ayant un avantage non négligeable le distinguant de $u \xleftarrow{U} \\{0, 1\\}^t$.
@@ -338,10 +338,10 @@ $F$ est une **permutation pseudo-aléatoire sécurisée** (_secure **PRP**, pseu
 
 Une PRP est un cas particulier de PRF, mais si $n$ est grand, elle est indistinguable d'une fonction quelconque avec un avantage non négligeable :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Une **PRP** ne peut être distinguée d'une fonction **PRF** qu'avec un avantage non négligeable par un algorithme efficace.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 On considère le jeu de la reconnaissance où un algorithme efficace cherche à distinguer une permutation $F(k, \cdot)$ pour un $k$ uniformément choisi d'une fonction $f$ uniformément choisie parmi toutes les fonctions de $\\{0, 1\\}^t$ dans $\\{0, 1\\}^t$.

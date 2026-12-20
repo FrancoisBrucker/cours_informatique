@@ -166,9 +166,9 @@ Ajouter un élément à la fin de la structure peut très mal tomber : cela peut
 On a le résultat suivant :
 
 <div id="preuve-liste-ajout"></div>
-{% note "**Proposition**" %}
+{% proposition %}
 L'ajout de $N$ éléments à une liste initialement vide prend $\mathcal{O}(N)$ opérations au maximum
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Dans le cas le pire le dernier ajout entraîne un doublement de la taille de la structure.
@@ -245,9 +245,9 @@ Pour ne pas gâcher de la place, une amélioration courante des listes est de r�
 
 Même si l'ajout en fin de liste et la suppression en fin de liste ont des complexités variables, ceci ne change cependant pas la complexité amortie (même si la preuve est autrement plus difficile à démontrer) de l'utilisation d'une liste :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité amortie de l'ajout et de la suppression d'un élément en fin de liste est en $\mathcal{O}(1)$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve" %}
 Voir [exercice de la complexité amortie](../complexité-amortie/#exercice-liste-suppression-ajout).
 {% enddetails %}

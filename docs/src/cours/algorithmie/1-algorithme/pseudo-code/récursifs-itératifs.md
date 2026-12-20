@@ -145,9 +145,9 @@ Lorsque la dernière récursion s'arrête : `pgcd(1, 1)`{.language-} rend 1 sans
 
 Notez que nous n'avons pas prouvé que le programme trouve bien le plus grand diviseur commun de deux entiers, juste qu'il se termine quelles que soient ses entrées et donc que c'est un algorithme. Démontrons-le :
 
-{% note "**Proposition**" %}
+{% proposition %}
 L'algorithme binaire de Stein calcule bien le $\operatorname{pgcd}$ de deux entiers positifs donnés en paramètre.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 L'algorithme effectue plusieurs cas que nous allons examiner :

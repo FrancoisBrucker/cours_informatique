@@ -13,6 +13,8 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
+> TBD donner des retenir sur : remonter 1/2 du max si proba cte ou remonter O(1) si si proba multi
+
 Lorsque le nombre d'opérations d'un algorithme varie fortement selon ses entrées ou que l'on veut mesurer physiquement le temps mis par un code pour être exécuté, on a coutume d'utiliser la mesure de complexité en moyenne qui permet de connaître le nombre d'opérations espéré pour un tableau quelconque de taille donnée :
 
 {% definition "Complexité en moyenne" %}
@@ -203,9 +205,9 @@ C = \frac{n+2}{2}\Theta(1) = \Theta(n)
 $$
 </div>
 
-{% note "**Proposition**" %}
+{% proposition %}
 La **complexité en moyenne** de l'algorithme `recherche`{.language-} est la même que la complexité maximale.
-{% endnote %}
+{% endproposition %}
 
 On peut comprendre ce résultat ainsi : si notre modèle est équiprobable, `x`{.language-} va se trouver en moyenne au milieu de notre tableau, et donc il faut parcourir de l'ordre de $\frac{n}{2}$ éléments de `T`{.language-}, la complexité en moyenne est de $\mathcal{O}(n/2) = \mathcal{O}(n)$ qui est la même que la complexité maximale.
 
@@ -331,7 +333,7 @@ Dans un tableau aléatoire, toutes les valeurs sont différentes.
 
 Ce modèle possède de nombreuses propriétés :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $T$ est un tableau aléatoire de longueur $n$ alors :
 
 <div>
@@ -342,7 +344,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Parmi les $n!$ permutations de $[0 \\, ..\\, n-1]$ il y en a $(n-1)!$ telles que $\sigma(i) = k$ (on fixe une valeur parmi $n$, il en reste $n-1$ qui font ce qu'elles veulent). La probabilité d'obtenir une telle permutation est alors $\frac{(n-1)!}{n!} = \frac{1}{n}$.
@@ -365,17 +367,17 @@ Comme les valeurs d'un tableau aléatoire sont deux à deux différentes, la pro
 
 <div id="proba-k-tableau-aléatoire"></div>
 
-{% note "**Corollaire**" %}
+{% proposition "", "Corollaire" %}
 
 La probabilité que $T[i]$ soit le $k$-ème plus petit élément d'un tableau aléatoire de longueur $n$ vaut $\frac{1}{n}$, quel que soit $k$.
 
-{% endnote %}
+{% endproposition %}
 
 Enfin, l'ordre entre les valeurs est également équiprobable :
 
 <div id="ordre-tableau-aléatoire"></div>
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $T$ est un tableau aléatoire on a pour tout $u \neq v$ :
 
 <div>
@@ -383,7 +385,7 @@ $$
 {\Pr}[T[u] > T[v]] = {\Pr}[T[u] < T[v]] = \frac{1}{2}
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Puisque les valeurs de $T$ sont deux à deux différentes on a : ${\Pr}[T[u] > T[v]] + {\Pr}[T[u] < T[v]] = 1$ et comme il y a autant de tableaux pour lesquels $T[u] > T[v]$ que de tableaux pour lesquels $T[u] < T[v]$ (échanger les valeurs de $T[u]$ et $T[v]$ est une bijection entre les 2 ensembles de tableaux) on a ${\Pr}[T[u] > T[v]] = {\Pr}[T[u] < T[v]]$.
@@ -488,14 +490,14 @@ On peut maintenant utiliser le résultat classique suivant ([que l'on démontre 
 
 
 
-{% note "**Proposition**" %}
+{% proposition %}
 <div>
 $$
 \sum\limits_{i=1}^{n} \frac{1}{i} \underset{+\infty}{\sim} \ln(n)
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% retenir %}
 Retenez ce résultat, cela est souvent utile.
 {% endretenir %}

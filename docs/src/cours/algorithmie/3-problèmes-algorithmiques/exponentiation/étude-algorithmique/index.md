@@ -446,7 +446,7 @@ C'est vrai pour $i=0$ puisque $a_0 = x =x^{2^0}$. On suppose la propriété vrai
 
 Ceci permet de montrer que :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Toute suite multiplicative pour $x^n$ $(a_i)_{0\leq i \leq r}$ est telle que :
 
 <div>
@@ -454,7 +454,7 @@ $$
 \log_2(n) \leq r
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Comme $a_r = x^n$, on a $n \leq 2^r$ ce qui donne, en passant au log : $\log_2(n) \leq r$.
@@ -462,9 +462,9 @@ Comme $a_r = x^n$, on a $n \leq 2^r$ ce qui donne, en passant au log : $\log_2(n
 
 Ceci permet de dire que :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Tout algorithme calculant l'exponentielle $x^n$ est en $\Omega(\ln(n))$
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Il faut toujours au moins $\log_2(n)$ multiplications donc la complexité est forcément supérieure à ce nombre.
@@ -474,9 +474,9 @@ L'exponentiation indienne n'a donc certes pas le nombre minimum de multiplicatio
 
 Ceci nous permet d'écrire :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité du problème de l'exponentiation est en $\Theta(\ln(n))$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Comme la complexité de l'algorithme de l'exponentiation indienne est en $\mathcal{O}(\ln(n))$, la proposition précédente permet de conclure.
 {% enddetails %}

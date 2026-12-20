@@ -261,7 +261,7 @@ Comme $1 < 2 \cdot N^\alpha$ pour $\alpha \geq 0$ et $N> 1$, on a $N^p \leq N^p 
 
 Et pour les $\Theta$ :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 On a :
 
@@ -270,7 +270,7 @@ $$
 \sum_{i=0}^na_i x^i = \Theta(x^n) \mbox{ si } a_n \neq 0
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Comme $x^i = \mathcal{O}(x^{j})$ et $x^{j} = \Omega(x^i)$ pour tous $i \leq j$, on peut facilement montrer que $\Theta(x^i) + \Theta(x^{i + 1}) = \Theta((x^{i + 1}))$. En itérant l'égalité précédente on obtient $\sum_{i=0}^n\Theta(x^i) = \Theta(x^n)$ ce qui permet de conclure puisque $\sum_{i=0}^na_i x^i = \Theta(\sum_{i=0}^na_i x^i) = \sum_{i=0}^n\Theta(x^i)$.
@@ -383,9 +383,9 @@ Avant de conclure, démontrons une petite proposition qui sera utile tout au lon
 
 <div id="proposition-log"></div>
 
-{% note "**Proposition**" %}
+{% proposition %}
 Le plus grand entier $k$ tel que $\frac{n}{p^k} \geq 1$ pour deux entiers $n\geq p$ vaut $k = \lfloor\log_p(n)\rfloor$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Le nombre $k$ recherché est tel que $p^k \leq n < p^{k + 1}$. On a alors :

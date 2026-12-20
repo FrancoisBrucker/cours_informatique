@@ -61,7 +61,7 @@ Ainsi le graphe de gauche est un arbre, celui du milieu une arborescence avec le
 
 Nous allons montrer ici 5 propriétés équivalentes permettant de caractériser un arbre. Les propriétés sont intéressantes et la façon de les prouver également :
 
-{% note "**Théorème**" %}
+{% proposition "", "Théorème" %}
 Les cinq propositions suivantes sont équivalentes :
 
 1. $G=(V, E)$ est un arbre
@@ -70,7 +70,7 @@ Les cinq propositions suivantes sont équivalentes :
 4. $G=(V, E)$ est sans cycle et l'ajout d'une arête quelconque crée un cycle
 5. $G=(V, E)$ est connexe et la suppression d'une arête quelconque le déconnecte
 
-{% endnote %}
+{% endproposition %}
 
 {% details "preuve", "open" %}
 - $1 \Rightarrow 2$ : par définition
@@ -98,13 +98,13 @@ Le théorème précédent est important car il montre l'optimalité d'un arbre :
 
 De plus, cette optimalité minimale fait que nombre de problèmes compliqués (voir NP-complets) deviennent facile (polynomial et souvent linéaire) sur les arbres.
 
-{% note "**Théorème**" %}
+{% proposition "", "Théorème" %}
 Les trois propositions suivantes sont équivalentes :
 
 1. $G=(V, E)$ est une arborescence de racine $r$
 2. $G=(V, E)$ est sans circuit et il existe un sommet $r$ pour lequel $\delta^{-}(r) = 0$ et  $\delta^{-}(x) = 1$ pour tout autre sommet
 3. $G=(V, E)$ est connexe et il existe un sommet $r$ pour lequel $\delta^{-}(r) = 0$ et  $\delta^{-}(x) = 1$ pour tout autre sommet
-{% endnote %}
+{% endproposition %}
 
 {% details "preuve", "open" %}
 
@@ -129,13 +129,13 @@ Une **_feuille_** d'une arborescence $T = (V, E)$ est un sommet de degré sortan
 
 Commençons par une propriété sympathique des feuilles d'un arbre :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Tout arbre avec 3 sommets ou plus possède toujours :
 
 - au moins 2 feuilles
 - au moins un sommet interne.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Comme un arbre est connexe, tout sommet a un degré supérieur ou égal à 1.
 S'il y avait 1 feuille ou moins, on aurait $\sum\delta(x) \geq 2(n-1) + 1 = 2n-1$. Or $\sum\delta(x) = 2\vert E \vert = 2n-2$, ce qui est impossible.
@@ -226,22 +226,22 @@ On en déduit que :
 
 ## Chemins et arbres
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Un graphe est un arbre si et seulement si quels que soient deux sommets $x$ et $y$, il n'existe qu'un seul chemin entre $x$ et $y$.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Le graphe est connexe.
 
 S'il existait 2 chemins distincts pour aller de $x$ à $y$ on se placerait au premier élément distinct et au premier élément en commun après celui-ci et on aurait un cycle.
 {% enddetails %}
 
-{% note "**Corollaire**" %}
+{% proposition "", "Corollaire" %}
 
 Pour une arborescence de racine $r$, pour chaque sommet $x$ il existe un unique chemin allant $r$ à $x$.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 > TBD : clair car le graphe associé est un arbre.

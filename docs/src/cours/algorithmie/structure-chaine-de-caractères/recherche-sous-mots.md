@@ -848,11 +848,11 @@ On en déduit qu'il a donc également au plus $m$ étapes où $k$ diminue.
 
 Le nombre total d'étape est en $\mathcal{O(m)}$.
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité de la création de $T_b$ est en $\mathcal{O(m)}$.
 
 La complexité de l'algorithme de Knuth-Morris-Pratt est en $\mathcal{O}(n +n)$ opérations : elle est minimale.
-{% endnote %}
+{% endproposition %}
 
 ## Autres algorithmes
 

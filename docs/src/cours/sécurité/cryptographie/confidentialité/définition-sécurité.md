@@ -247,7 +247,7 @@ On est presque toujours assuré de gagner !
 
 Le corollaire ci-après montre que l'avantage est également la différence entre gagner ou perdre en choisissant tout le temps $D0$ ou $D1$. C'est cette définition que nous utiliserons dans tous les autres jeux que nous définirons :
 
-{% note "**Corollaire**" %}
+{% proposition "", "Corollaire" %}
 Si $D0$ est traité de façon équivalente à $D1$ dans l'algorithme $A$, on a :
 
 <div>
@@ -270,7 +270,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 <div>

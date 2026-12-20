@@ -1,6 +1,6 @@
 ---
 layout: layout/post.njk
-title: "Fonctions et ensembles"
+title: "Ensembles et Fonctions"
 
 eleventyComputed:
   eleventyNavigation:
@@ -19,13 +19,20 @@ Qu'est ce qu'un ensemble et de ce qu'on peut faire avec.
 [Ensembles](./ensembles/)
 {% endaller %}
 
-## Fonctions et cardinalité
+## Fonctions
 
-On définit les fonctions entre ensembles (image, composition, injection, surjection, bijection), puis on s'en sert pour comparer la taille de deux ensembles, finis ou infinis.
-
+On définit les fonctions entre ensembles (image, composition, injection, surjection, bijection) et l'équipotence de deux ensembles.
 
 {% aller %}
-[Fonctions et cardinalité](./fonctions-cardinalité/)
+[Fonctions](./fonctions/)
+{% endaller %}
+
+## Cardinaux
+
+On se sert des fonctions pour mesurer et comparer la taille de deux ensembles, finis ou infinis : ensembles finis, dénombrables, et au-delà.
+
+{% aller %}
+[Cardinaux](./cardinaux/)
 {% endaller %}
 
 ## L'ensemble $\\{0, 1\\}$ en informatique

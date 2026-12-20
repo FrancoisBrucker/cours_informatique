@@ -44,7 +44,7 @@ Une liste chaînée est un type récursif et n'a pas de notion de capacité ou d
 
 On peut faire grossir une liste en ajoutant un élément en tête de liste en temps constant, à condition de rendre une nouvelle liste :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Ajouter ou supprimer un élément en tête de liste se fait en $\mathcal{O}(1)$ opération avec les méthodes suivantes :
 
 ```pseudocode
@@ -58,9 +58,9 @@ méthode (l: ListeChaînée<T>) supprime() → ListeChaînée<T>:
     rendre l.queue
 ```
 
-{% endnote  %}
+{% endproposition %}
 
-{% note "**Proposition**" %}
+{% proposition %}
 Concaténer une liste à une autre est de complexité $\mathcal{O}(n)$ où $n$ est le nombre d'éléments dans la liste :
 
 ```pseudocode
@@ -73,14 +73,14 @@ méthode (l: ListeChaînée<T>) concatène(l2: ListeChaînée<T>):
 
 ```
 
-{% endnote  %}
+{% endproposition %}
 
 
 Les deux propositions précédentes montre que cette structure est très malléable. En revanche ceci à un coût :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Accéder au $i$ème élément d'une liste chaînée est de une complexité de $\mathcal{O}(i)$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Il faut parcourir tous les éléments de la liste un à un.
 {% enddetails %}

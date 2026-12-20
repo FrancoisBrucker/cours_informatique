@@ -25,9 +25,9 @@ La fonction du **castor affairé** $\Sigma : \mathbb{N} \rightarrow \mathbb{N}$ 
 
 La fonction est bien définie pour tout $n>0$ puisqu'il n'y a qu'un nombre fini de machine de Turing à $n$ états : la valeur $\beta(n)$ est un maximum d'un ensemble fini, ce nombre existe.
 
-{% note "**Proposition**" %}
+{% proposition %}
 $\beta(n) \geq n - 1$ pour tout $n >0$
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Considérons la machine $M_n$ à $n$ états $(q_0, \dots, q_{n-1})$ telle que :
@@ -39,9 +39,9 @@ Considérons la machine $M_n$ à $n$ états $(q_0, \dots, q_{n-1})$ telle que :
 On a $M_n() = \underbracket{1\cdots 1}_{n-1}{}$.
 {% enddetails %}
 
-{% note "**Proposition**" %}
+{% proposition %}
 $\beta(n)$ est strictement croissante
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Soit $B_n$ une machine à $n$ états telle que $\rho(B_n) = \beta(n)$. La machine obtenue en enchaînant $B_n$ et $M_1$ (voir preuve précédente) en associant l'état d'acceptation de $B_n$ à l'état initial de $M_1$ a $n+1$ états (les état de $B_n$ plus l'état d'acceptation de $M_1$) et sa sorite produit un 1 de plus que $\beta_n$ : $\beta(n+1) \geq \beta(n) + 1$.
 
@@ -49,9 +49,9 @@ Soit $B_n$ une machine à $n$ états telle que $\rho(B_n) = \beta(n)$. La machin
 
 Ce qui nous permet de prouver que :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La fonction $\beta$ est non calculable.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Supposons que $\beta$ soit calculable. Il existe alors une machine $F$ qui exécute le code suivant :

@@ -125,10 +125,10 @@ Donnez une réduction en temps constant du problème de recherche du maximum dan
 
 La réduction polynomiale permet de borner la complexité du problème $P_1$ si la complexité du problème $P_2$ est également polynomiale :
 
-{% note "**Proposition**" %}
+{% proposition %}
 S'il existe une réduction polynomiale entre $P_1$ et $P_2$ et que la complexité du problème $P_2$ est polynomiale, alors la complexité du problème $P_1$ est également polynomiale.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 En reprenant les notations précédentes :

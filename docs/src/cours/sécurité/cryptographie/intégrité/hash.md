@@ -185,10 +185,10 @@ m---|>  P  |   |
         --------
 ```
 
-{% note "**Théorème**" %}
+{% proposition "", "Théorème" %}
 
 Si le bloc est une PRP, alors la résistance à la collision est maximale.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Comme la permutation de $P(k, \cdot)$ est répartie uniformément selon $k$, la probabilité que deux messages différents aient le même hash $P(m, \text{iv}) \oplus \text{iv} = P(m', \text{iv}) \oplus \text{iv}$ est la même qu'avoir deux fonctions différentes $f$ et $f'$ de $\mathcal{F}(\\{0, 1\\}^t, \\{0, 1\\}^t)$ telle que $f(\text{iv}) = f'(\text{iv})$. Cela revient à la probabilité de choisir deux fois le même élément de $\\{0, 1\\}^t$, c'est à dire $1/2^t$.
@@ -236,9 +236,9 @@ Le message final doit bien faire une taille multiple de la taille du hash à tai
 
 Ce chaînage montre bien qu'il est indispensable que le message à hacher soit la clé sinon on répète la clé ce qui qui briserait la sécurité.
 
-{% note "**Théorème**" %}
+{% proposition "", "Théorème" %}
 Si un bloc est résistant à la collision, la construction entière l'est.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Supposons qu'il y ait une collision :
 

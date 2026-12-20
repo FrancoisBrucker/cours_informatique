@@ -96,9 +96,9 @@ On en déduit notre première caractérisation des arbres planaires :
 
 <span id="proposition-bijection-Dyck"></span>
 
-{% note "**Proposition**" %}
+{% proposition %}
 L'ensemble des chemins de Dyck est en bijection avec l'ensemble des arbres plantés
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Clair en remplaçant $+1$ par `E` et $-1$ par `P`.
 {% enddetails %}
@@ -159,15 +159,15 @@ Et on peut le transformer, en suivant la même procédure, en un chemin de taxi 
 
 On en conclut qu'il existe exactement $\binom{(p-1) + (p+1)}{p-1}$ chemin de taxi de $(p, p)$ qui ne sont pas de Dyck et comme il y a $\binom{(p) + (p)}{p}$ chemin de taxis de taille $(p, p)$ :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Il y a Exactement $\binom{2p}{p} - \binom{2p}{p-1}$ chemin de Dyck de taille $2p$
-{% endnote %}
+{% endproposition %}
 
 Et donc :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Il y a Exactement $\binom{2p}{p} - \binom{2p}{p-1}$ arbres planaires à $p + 1$ sommets
-{% endnote %}
+{% endproposition %}
 
 ### Calcul par bijections
 
@@ -203,12 +203,12 @@ Et il sera dans $C_{i-1}$ puisque le premier tronçon horizontal sous la diagona
 
 Cette procédure permet d'associer tout chemin de $C_i$ à un unique chemin de $C_{i-1}$ (et réciproquement) : il y a autant de chemin de $C_i$ que de chemin de $C_{i-1}$. Comme $0\leq i \leq p$, que leur somme fait l'ensemble des $\binom{2p}{p}$ chemins de taxi de $(p, p)$ et que $C_0$ est exactement l'ensemble des chemins de Dyck, on en conclut :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Il y a Exactement $\frac{1}{p+1}\binom{2p}{p}$ chemin de Dyck de taille $2p$
-{% endnote %}
+{% endproposition %}
 
 Et donc :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Il y a Exactement $\frac{1}{p+1}\binom{2p}{p}$ arbres planaires à $p + 1$ sommets
-{% endnote %}
+{% endproposition %}

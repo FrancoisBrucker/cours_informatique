@@ -99,9 +99,9 @@ On peut donc lui associer :
 - sa complexité $C_{cf}(n)$
 - son langage $L_f$
 
-{% note "**Proposition**" %}
+{% proposition %}
 On a : $C_{cf}(n) = \Omega(f(n))$
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Comme tout pseudo-code sera encodé par un entier, il existe $n_0$ l'entier correspondant au programme suivant :
 
@@ -126,9 +126,9 @@ La complexité théorique de $cf(n)$ est donc $C_{cf}(n) = \Theta(f(n) \cdot \ln
 
 Terminons en montrant que le langage de $cf$ est de complexité supérieure à $f(n)$ :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité de $L_f$ est en $\Omega(f(n))$
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Supposons qu'il existe un décideur $B(e)$ de complexité asymptotique $C_B(n)$ strictement inférieure à $f(n)$. Il existe alors $N_0$ tel que $C_B(n) < f(n)$ pour tout $n>N_0$.
 
@@ -146,9 +146,9 @@ Comme $n^{\star} > N_0$, on a que $C_B(n^{\star}) < f(n^{\star})$ et donc que $\
 La proposition précédente montre qu'il existe des langages de complexité aussi grande que l'on veut puisque $f(n)$ est une fonction calculable quelconque. On a donc le théorème suivant :
 
 <div id="hiérarchie-complexité"></div>
-{% note "**Théorème**" %}
+{% proposition "", "Théorème" %}
 Pour toute fonction calculable $f$, il existe des problèmes de décision de complexité $\Omega(f(n))$.
-{% endnote %}
+{% endproposition %}
 
 Comme $2^n$, $n!$ voir la [fonction d'Ackermann](https://fr.wikipedia.org/wiki/Fonction_d%27Ackermann) sont des fonctions calculables, il existe des problèmes de décision de très grande complexité !
 
@@ -158,9 +158,9 @@ Il existe des problèmes algorithmiques de complexités aussi grande ou aussi pe
 
 Ainsi on en conclut :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Il existe des problèmes de décision décidables qui ne sont pas dans $NP$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 La complexité d'un problème de décision est bornée par $\mathcal{O}(|e|^k\cdot 2^{|e|^k})$ où $\mathcal{O}(|e|^k)$ est la complexité de son vérifieur efficace. Or [le théorème de la hiérarchie des complexité](#hiérarchie-complexité) nous indique qu'il existe des problèmes de décision de complexité plus grande que toute fonction calculable, en particulier $f(n) = 2^{2^n}$ qui sera en $\Omega(n^k\cdot e^{n^k})$, quelque soit l'entier $k$.

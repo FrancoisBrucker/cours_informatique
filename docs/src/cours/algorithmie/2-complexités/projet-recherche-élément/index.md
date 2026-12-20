@@ -360,7 +360,7 @@ On peut maintenant utiliser le résultat suivant :
 
 <div id="série-géométrique"></div>
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Pour tout réel $\alpha \neq 1$ on a :
 
@@ -370,7 +370,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Par une récurrence triviale sur $k$. On a bien $\sum_{i=0}^{0}\alpha^i = 1 = \frac{1-\alpha^{0+1}}{1-\alpha}$ et si la proposition est vraie à $k$, on a pour $k+1$ :
 
@@ -384,7 +384,7 @@ $$
 
 <div id="série-géométrique-limite"></div>
 
-{% note "**Corollaire**" %}
+{% proposition "", "Corollaire" %}
 
 Si $0 \leq \alpha < 1$ alors pour tout $k$ :
 
@@ -394,7 +394,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 
 Pour démontrer le résultat principal de cette partie :
 
@@ -770,7 +770,7 @@ Comme $\lfloor \frac{n}{2} \rfloor \geq \frac{n-1}{2}$, $\lceil \frac{n}{2} \rce
 
 On a donc l'inéquation de récurrence suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour tout $n \geq 2$, on a l'inéquation :
 
 <div>
@@ -779,7 +779,7 @@ C(n) \leq \Theta(n) + C(\frac{3n}{4})
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Soit $k^\star$ tel que $C(n) = C(n, k^\star)$. Les deux exercices précédents donnent :

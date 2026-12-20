@@ -26,7 +26,7 @@ Si $G=(V, E)$ est un graphe, son **_line graph_** $L(G) = (V_L, E_L)$ est défin
 
 On a alors immédiatement la proposition suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Pour tout graphe $G=(V, E)$ on a :
 
@@ -36,13 +36,13 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 
 > TBD exemple.
 
 Cette relation permet d'utiliser les résultats de la coloration des sommets pour la colorations des arêtes, en particulier le théorème de Brook qui donne la borne :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Pour tout graphe $G=(V, E)$ on a :
 
@@ -52,7 +52,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 
 {% details "preuve", "open" %}
 
@@ -69,9 +69,9 @@ Déjà, on peut trouver de biens meilleurs borne !
 
 ## Exemple des graphes bipartis
 
-{% note "**Théorème (König)**" %}
+{% proposition "König", "Théorème" %}
 Si $G$ est un graphe biparti, alors  $\chi'(G) = \Delta(G)$
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 > TBD p119 diestel. ou preuve avec suite de kempe pour amener vizing ? <https://www.labri.fr/perso/mbonamy/917U/3-Edge-Colouring.pdf>
@@ -99,7 +99,7 @@ Si $G$ est un graphe biparti, alors  $\chi'(G) = \Delta(G)$
 
 Contrairement à la coloration des sommets, il y a tres peu de choix pour le nombre de couleurs possibles pour colorer des arêtes :
 
-{% note "**Proposition (Vizing, 1964)**" %}
+{% proposition "Vizing, 1964" %}
 Pour tout graphe $G$ on a :
 
 <div>
@@ -107,7 +107,7 @@ $$
 \Delta(G) \leq \chi'(G) \leq \Delta(G) +1
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Le théorème va se prouver en utilisant [des chaînes de Kempe](https://en.wikipedia.org/wiki/Kempe_chain) appliquées à la coloration d'arêtes.

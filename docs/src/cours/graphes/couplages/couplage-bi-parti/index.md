@@ -17,18 +17,18 @@ On verra qu'il est optimal pour [les graphes bi-partis](../../graphe-biparti/).
 
 On utilise l'algorithme de recherche de chemin augmentant précédent. On sait qu'il fonctionne s'il ne trouve pas de fleurs... qui n'existent pas dans les graphes bi-parti :
 
-{% note "**Proposition**" %}
+{% proposition %}
 S i l'algorithme de recherche d'un chemin augmentant trouve une fleur c'est qu'il existe un cycle de longueur impair.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Une fleur ne peut exister que s'il existe un cycle de longueur impair formant sa corolle.
 
 {% enddetails %}
 
-{% note "**Corollaire**" %}
+{% proposition "", "Corollaire" %}
 L'algorithme de recherche d'un chemin augmentant trouve un chemin augmentant s'il en existe un pour les graphes bi-partis.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Les graphes bi-partis sont exactement les graphes sans cycles de longueur impair.
@@ -44,9 +44,9 @@ Comme pour un graphe connexe on a $m \geq n-1$, pour un graphe connexe, trouver 
 
 La recherche de chemin augmentant fonctionnant pour les graphes bi-parti puisque ce sont exactement les graphes sans cycles de longueur impair.
 
-{% note "**Proposition**" %}
+{% proposition %}
 L'algorithme de recherche d'un chemin augmentant fonctionne pour les graphes bipartis.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Une corolle ne peut exister que s'il existe un cycle de longueur impair, ce qui n'existe pas pour les graphes biparti.
@@ -76,9 +76,9 @@ Ce qui donne le couplage optimal :
 
 ![etape 5](./couplage-max-5.png)
 
-{% note "**Proposition**" %}
+{% proposition %}
 Trouver un couplage maximum dans un graphe biparti peut se faire en $\mathcal{O}(e(G)\cdot v(G))$ opérations consistant
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Chaque étape d'augmentation du couplage se fait en $\mathcal{O}(e(G))$ opérations et il faut au maximum le faire $\mathcal{O}(v(G))$ fois.
 {% enddetails %}
@@ -93,11 +93,11 @@ Notez qu'il existe des algorithme meilleurs, comme [l'algorithme de Hopcroft-Kar
 
 Maintenant que l'on sait trouver un couplage optimal dans un graphe bi-parti, analysons en les propriétés et commençons par une constatation simple :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $G = (A\cup B, E)$ un graphe bi-parti admettant $A$ et $B$ comme stables. Le couplage maximum est de taille inférieure ou égale à $\min(\vert A \vert, \vert B \vert)$.
 
 Cette borne est atteinte, entre autre, pour les graphes biparti complet.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 C'est évident.
@@ -106,9 +106,9 @@ C'est évident.
 
 On en déduit une condition nécessaire pour avoir un couplage parfait :
 
-{% note "**corollaire**"  %}
+{% proposition "", "Corollaire" %}
 Un graphe biparti n'admet de couplage parfait que si toute bipartition en deux stables $A$ et $B$ est telle que $\vert A \vert = \vert B \vert$.
-{% endnote %}
+{% endproposition %}
 
 Ce n'est cependant pas une équivalence, comme le montre le graphe suivant :
 
@@ -118,7 +118,7 @@ La condition nécessaire et suffisante existe cependant mais elle est plus compl
 
 ### Taille des couplages
 
-{% note "**Théorème (Hall, 1935)**" %}
+{% proposition "Hall, 1935", "Théorème" %}
 Soit $G = (A\cup B, E)$ un graphe bi-parti admettant $A$ et $B$ comme stables.
 
 Il existe un couplage couvrant $A$ si et seulement si pour tout $S \subseteq A$ on a :
@@ -129,7 +129,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Si $\vert A \vert > \vert B \vert$, c'est impossible et en prenant $S = A$, on a $\vert \\{y | xy \in E, x \in S\\}\vert \leq \vert B \vert < \vert A \vert$. On peut donc considérer que $\vert A \vert \leq \vert B \vert$
@@ -147,7 +147,7 @@ Si $\vert T_1 \vert < \vert S_1 \vert$ la propriété est démontrée et sinon s
 
 On peut recommencer cette procédure par finitude du graphe, il va arriver un moment où $\vert T_i \vert < \vert S_i \vert$ ce qui conclue la preuve.
 {% enddetails %}
-{% note "**corollaire**" %}
+{% proposition "", "Corollaire" %}
 Soit $G = (A\cup B, E)$ un graphe biparti admettant $A$ et $B$ comme stables.  Il admet un couplage $\vert M \vert \geq k$ si et seulement si pour tout $S\subseteq A$ :
 
 <div>
@@ -156,7 +156,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve" %}
 Comme pour la démonstration du théorème, on peut supposer sans perte de généralité  avec $k < \vert A \vert \leq \vert B \vert$.
 
@@ -203,10 +203,10 @@ La proposition précédente, liée au fait qu'un stable dans un graphe bi-parti 
 
 <div id="König-Egerváry"></div>
 
-{% note "**Théorème (König-Egerváry, 1931)**" %}
+{% proposition "König-Egerváry, 1931", "Théorème" %}
 Pour tout graphe biparti, la cardinalité minimum de ses couvertures est égale à la cardinalité maximum de ses couplages.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Soit $G= (A\cup B, E)$ un graphe biparti admettant $A$ et $B$ comme stables. On suppose de plus que $\vert A \vert \leq \vert B \vert$.

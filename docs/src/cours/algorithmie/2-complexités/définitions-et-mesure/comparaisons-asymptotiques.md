@@ -40,12 +40,12 @@ Par abus de langage on associera $\mathcal{O}(f(N))$ à une fonction en $\mathca
 
 Ces trois fonctions partagent nombre de propriétés, ce qui les rend faciles à manipuler. Par exemple la transitivité :
 
-{% note "**Proposition**" %}
+{% proposition %}
 - Si $f(n) = \mathcal{O}(g(n))$ et $g(n) = \mathcal{O}(h(n))$ alors $f(n) = \mathcal{O}(h(n))$,
 - si $f(n) = \Omega(g(n))$ et $g(n) = \Omega(h(n))$ alors $f(n) = \Omega(h(n))$,
 - si $f(n) = \Theta(g(n))$ et $g(n) = \Theta(h(n))$ alors $f(n) = \Theta(h(n))$.
 
-{% endnote %}
+{% endproposition %}
 {% details  "preuve", "open" %}
 
 On ne va faire la preuve que pour les $\mathcal{O}$, la preuve étant identique pour les $\Omega$.
@@ -99,7 +99,7 @@ Il existe plusieurs comparateurs asymptotiques, celui qui est le plus utilisé e
 
 ### Nombres constants d'opérations
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour tous réels strictement positifs $\alpha$ et $\beta$ : 
 
 <div>
@@ -111,7 +111,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details  "preuve", "open" %}
 
 - Comme $\alpha = \alpha\cdot 1$ on a $\alpha = \mathcal{O}(1)$.
@@ -141,7 +141,7 @@ Le plus grand intérêt de l'utilisation de la fonction asymptotique $\mathcal{O
 
 <span id="OA-constantes-additives-multiplicatives"></span>
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour tous réels strictement positifs $\alpha$ et $\beta$ :
 
 <div>
@@ -150,7 +150,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details  "preuve", "open" %}
 Par hypothèse il existe $N_1$ tel que $g(n) \geq 1$ pour $n \geq N_1$.
 
@@ -158,7 +158,7 @@ Par hypothèse il existe $N_1$ tel que $g(n) \geq 1$ pour $n \geq N_1$.
 - Réciproquement, si $f(n) = \mathcal{O}(g(n))$ il existe $C_0$ et $N_0$ tels que pour tout $n\geq N_0$ on ait $f(n) \leq C_0\cdot g(n)$, donc $f(n) \leq \max(1, \frac{1}{\min(\alpha, \beta)}) \cdot C_0 (\alpha g(n) + \beta)$ pour $n \geq \max(N_0, N_1)$ : $f(n) = \mathcal{O}(\alpha \cdot g(n) + \beta)$.
 
 {% enddetails %}
-{% note "**Proposition**" %}
+{% proposition %}
 Pour tous réels strictement positifs $\alpha$ et $\beta$ :
 
 
@@ -166,7 +166,7 @@ Pour tous réels strictement positifs $\alpha$ et $\beta$ :
 - $\mathcal{O}(f(n)) \cdot \mathcal{O}(g(n)) = \mathcal{O}(f(n) \cdot g(n))$
 
 
-{% endnote %}
+{% endproposition %}
 {% details  "preuve", "open" %}
 
 
@@ -271,9 +271,9 @@ La complexité totale de l'algorithme est donc égale au nombre $k$ de fois où 
 De façon symétrique, les _grand Omega_, $\Omega()$, permettent de caractériser les fonctions qui en minorent une autre. La fonction $\Omega$ est le symétrique de la fonction $\mathcal{O}$ :
 
 <span id="omega-GO"></span>
-{% note "**Proposition**" %}
+{% proposition %}
 $f(N) = \mathcal{O}(g(N)) \Leftrightarrow g(N) = \Omega(f(N))$
-{% endnote %}
+{% endproposition %}
 {% details  "preuve", "open" %}
 Si $f(N) = \mathcal{O}(g(N))$, il existe $c_0$ et $N_0$ tels que $f(N) \leq c_0 \cdot g(N)$ pour $N > N_0$. Les fonctions étant positives, on a $c_0 > 0$ et donc $\frac{1}{c_0} \cdot f(N) \leq g(N)$ pour $N > N_0$ : $g(N) = \Omega(f(N))$
 
@@ -285,7 +285,7 @@ Les propositions précédentes démontrées pour les $\mathcal{O}$ fonctionnent 
 
 ### Linéarité de la comparaison
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour tous réels strictement positifs $\alpha$ et $\beta$ : 
 
 <div>
@@ -300,7 +300,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 
 ### <span id="complexité-min"></span>Calcul de complexité min
 
@@ -318,9 +318,9 @@ Cela ne veut pas (encore) dire qu'il existe des tableaux et des entiers pour les
 
 Enfin, la dernière comparaison asymptotique utilisée en algorithmie est _le grand theta_. Elle rend compte de fonctions aux allures similaires :
 
-{% note "**Proposition**" %}
+{% proposition %}
 $f(n) = \Theta(g(n)) \Rightarrow g(n) = \Theta(f(n))$
-{% endnote %}
+{% endproposition %}
 {% details  "preuve", "open" %}
 Si $f(n)$ est en $\Theta(g(n))$, alors :
 
@@ -331,7 +331,7 @@ Si $f(n)$ est en $\Theta(g(n))$, alors :
 
 Elle respecte bien sûr également les propriétés communes aux $\mathcal{O}$ et $\Omega$ :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour tous réels strictement positifs $\alpha$ et $\beta$ : 
 
 <div>
@@ -346,11 +346,11 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 
 Enfin, la proposition suivante (triviale) lie les 3 fonctions :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 <div>
 $$
@@ -361,7 +361,7 @@ f(n) = \Theta(g(n)) \Leftrightarrow f(n) = \mathcal{O}(g(n)) \text{ et } g(n) = 
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 
 Les $\Theta$ sont utilisés pour calculer la meilleure estimation possible (à un facteur multiplicatif et additif près) d'une complexité.
 

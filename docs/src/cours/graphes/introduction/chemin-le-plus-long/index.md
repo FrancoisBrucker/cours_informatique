@@ -117,9 +117,9 @@ Notez que pour un chemin hamiltonien, si $v^j_ic_i$ est un arc (_resp._ $f^j_ic_
 
 On en conclut :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Le problème de recherche d'un chemin hamiltonien dans un graphe dirigé est NP-complet.
-{% endnote %}
+{% endproposition %}
 
 ### Circuit hamiltonien ≤ cycle hamiltonien
 

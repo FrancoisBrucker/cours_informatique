@@ -33,9 +33,9 @@ Pour chaque appel récursif de la fonction d'Ackermann, soit $m$, soit $n$ est s
 
 Montrons le formellement :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La fonction d'Ackermann est bien définie (nécessite un nombre fini de recursion pour être calculée) pour tous $m$ et $n$ entiers positifs.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 On va montrer par récurrence sur $m$ que la fonction $A_m(n) = \text{Ack}(m, n)$ se calcule en un nombre fini de recursion pour tout $n$.
@@ -97,7 +97,7 @@ Au final on trouve $\text{Ack}(2, 1) = 5$. Toutes ces récursions pour ça. Atte
 
 Intuitivement, le nombre de récursions nécessaire pour effectuer le calcul de la valeur de la fonction d'Ackermann est de l'ordre de sa valeur puisque les appels récursif se font en décrémentant les valeurs des paramètres de 1. Formalisons ceci :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Le nombre de récursion nécessaire pour calculer la fonction d'Ackermann en utilisant la définition est définie telle que :
 
@@ -113,7 +113,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Clair en utilisant la définition de la fonction :
@@ -224,7 +224,7 @@ Montrez que pour tout $m\geq 0$ on a :
 
 On peut maintenant montrer la valeur (presque) explicite de la fonction d'Ackermann :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 <div>
 $$
@@ -238,7 +238,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Commençons par traiter les 2 premiers cas :
 

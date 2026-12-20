@@ -113,9 +113,9 @@ Commençons par une propriété intuitive (trier un tableau plus grand demande p
 
 <span id="croissance-rapide"></span>
 
-{% note "**Proposition**" %}
+{% proposition %}
 Les complexités minimale $C_{\min}(n)$ et maximale $C_{\max}(n)$ du tri rapide sont des fonctions croissantes de $n$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve intuitive", "open" %}
 Un découpage d'un tableau de taille $n+1$ contient un découpage d'un tableau de taille $n$ : il suffit d'enlever un élément d'un des deux côtés.
 
@@ -166,11 +166,11 @@ La preuve pour $C_{\min}$ est identique, en associant cette fois à chaque déco
 
 Le tri rapide est un algorithme de tri bien spécial puisqu'il ne fonctionne pas bien lorsque le tableau en entrée est déjà trié :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité (maximale) du tri rapide est en $\Theta(n^2)$ avec $n$ la taille du tableau à trier.
 
 Ce cas est atteint si le tableau est déjà trié (par ordre croissant ou décroissant).
-{% endnote %}
+{% endproposition %}
 {% details "preuve intuitive", "open" %}
 
 La complexité maximale va arriver si un des deux tableaux est toujours vide. Par exemple lorsque le tableau est déjà trié.
@@ -230,9 +230,9 @@ On a finalement $C_{\max}(n) = \Omega(n^2)$ et $C_{\max}(n) = \mathcal{O}(n^2)$,
 
 ### Complexité minimale du tri rapide
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité minimale du tri rapide est en $\Theta(n\ln(n))$ avec $n$ la taille du tableau à trier.
-{% endnote %}
+{% endproposition %}
 {% details "preuve intuitive", "open" %}
 
 Comme $C(n)$ est une [fonction croissante](#croissance-rapide) et que $C(n) = \Omega(n)$, la complexité de l'algorithme croît de façon linéaire ou plus. Si la forme de $C(n)$ est sans point d'inflexion, au moins asymptotiquement, la courbe de complexité sera au-dessus de sa tangente : c'est une fonction convexe.
@@ -315,9 +315,9 @@ On a utilisé le fait que $\sum_{1 \leq k \leq K}k\cdot 2^{k-1} = (K-1)2^{K} + 1
 
 ### <span id="tri-rapide-complexité-moyenne"></span>Complexité en moyenne du tri rapide
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité en moyenne du tri rapide est en $\Theta(n\ln(n))$ avec $n$ la taille du tableau à trier.
-{% endnote %}
+{% endproposition %}
 {% details "preuve intuitive", "open" %}
 
 Si le tableau suit [le modèle aléatoire](../../../../2-complexités/complexité-moyenne/#définition-modèle-tableau-aléatoire), chaque élément de `T[1:]`{.language-} a [autant de chances d'être plus grand que plus petit](../../../../2-complexités/complexité-moyenne/#ordre-tableau-aléatoire) que `T[0]`{.language-}. Par linéarité de l'espérance, la moitié de `T[1:]`{.language-} est en moyenne plus grande que `T[0]`{.language-}. De là, en moyenne, on va toujours couper le tableau en 2 parties (plus ou moins) égales.

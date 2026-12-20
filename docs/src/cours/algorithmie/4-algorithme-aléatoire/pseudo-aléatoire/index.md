@@ -73,9 +73,9 @@ $$
 </div>
 
 
-{% note "**Proposition**" %}
+{% proposition %}
 La suite $(x_i)$ telle que $x_{i+1} = a \cdot x_i + b \bmod m$ est périodique quelque soient $a$, $b$, $m$ et $x_0$. Sa période est au plus $m$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 La valeur $x_{i+1}$ ne dépend que de $x_i$ et comme il y a au plus $m$ valeurs différentes la suite est bien périodique de période au plus $m$.
 {% enddetails %}

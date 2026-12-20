@@ -67,23 +67,23 @@ Question : n est-il composé ?
 
 est dans NP. Son complémentaire, le langage composé des nombres premiers est dans co-NP. Comme le problème de décision [premier est dans $P$](https://annals.math.princeton.edu/wp-content/uploads/annals-v160-n2-p12.pdf) ceci est clair puisque l'on a clairement que :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 La classe $P$ est dans $NP$ et dans co-$NP$.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open"%}
 Si le langage associé à un problème de décision est dans $P$. alors son complémentaire l'est aussi.
 {% enddetails %}
 
 De là, si $P=NP$ alors $NP$=$co-NP$ mais cela a tout de même peut de chance d'être vrai. On ne sais pas grand chose de la relation entre NP et co-NP, à part la proposition suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 - $NP$ n'est pas strictement inclut dans co-$NP$.
 - co-$NP$ n'est pas strictement inclut dans $NP$.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open"%}
 Supposons que $NP$ est strictement inclut dans co-$NP$. Il existe alors un problème de décision $p$ qui est dans co-$NP$ et pas dans $NP$ et soit $L$ sont langage. Son complémentaire $\overline{L}$ est alors dans $NP$ qui est dans inclut dans co-$NP$ ce qui implique que le complémentaire de son complémentaire $\overline{\overline{L}}$, qui vaut $L$, est dans $NP$ ce qui est impossible.
 
@@ -102,14 +102,14 @@ On peut montrer exactement de la même manière que pour le théorème de cook q
 
 Si $NP \neq co-NP$ les problème NP-complets et co-NP complets sont disjoints :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Si $NP \neq co-NP$ alors :
 
 - les problèmes NP-complets ne sont pas dans co-$NP$
 - les problèmes co-NP-complets ne sont pas dans $NP$
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open"%}
 Soit $P$ un problème NP-complet qui est également dans co-NP et $p$ un problème de NP. On a alors $p \leq P$ et comme $P$ est également dans co-NP on a que $p$ est dans co-NP (la machine qui répond non pour $P$ répond aussi non pour $p$ en utilisant les algorithmes de la réduction).
 

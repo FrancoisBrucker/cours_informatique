@@ -81,7 +81,8 @@ All are paired shortcodes (content between open/close tags, rendered as markdown
 | `{% info %}...{% endinfo %}` | Informational callout (cyan) |
 | `{% attention %}...{% endattention %}` | Warning callout |
 | `{% note %}...{% endnote %}` | Note callout |
-| `{% definition "Titre" %}...{% enddefinition %}` | Definition callout, rendered "**Définition** (Titre)". Always give a plain title (the defined concept, no `**`, no backslash: Nunjucks strings eat them). Anything that is not a definition (abus de notation, problème, proposition, théorème…) uses `{% note "**…**" %}` instead |
+| `{% definition "Titre" %}...{% enddefinition %}` | Definition callout, rendered "**Définition** (Titre)". Always give a plain title (the defined concept, no `**`, no backslash: Nunjucks strings eat them). Propositions and theorems use `{% proposition %}` (below); anything else that is not a definition (abus de notation, problème…) uses `{% note "**…**" %}` |
+| `{% proposition %}`, `{% proposition "Nom" %}`, `{% proposition "Nom", "Théorème" %}` ...`{% endproposition %}` | Proposition callout, rendered "**Proposition**" or "**Proposition** (Nom)"; the 2nd arg replaces the word "Proposition" (`Théorème`, `Lemme`, `Corollaire`…). Use `""` as 1st arg for no name: `{% proposition "", "Théorème" %}` |
 | `{% retenir %}...{% endretenir %}` | "À retenir" callout |
 | `{% faire %}...{% endfaire %}` | Action/task callout |
 | `{% exercice %}...{% endexercice %}` | Exercise block |

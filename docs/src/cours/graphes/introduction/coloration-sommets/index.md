@@ -26,9 +26,9 @@ Le graphe discret par exemple admet une 1-coloration, 2-coloration, ..., jusqu'�
 
 On voit vite que ceci se généralise et que l'on a :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si un graphe $G$ admet une **_$k$-coloration_** de ses sommets, il admet également une coloration avec exactement $k \leq k' \leq v(G)$ couleurs.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Il suffit de remplacer une des couleurs par plusieurs autres.
 {% enddetails %}
@@ -90,7 +90,7 @@ On a déjà quelques $\chi$ pour des classes de graphes connus :
 
 Et une première borne évidente :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour tout graphe $G$ on a :
 
 <div>
@@ -98,7 +98,7 @@ $$
 \omega(G) \leq \chi(G) \leq v(G)
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% info %}
 Pour un graphe $G$, $\omega(G)$ est [la taille de sa plus grande clique](../cliques-stables/#définition-notation-clique-stable-maximum).
 {% endinfo %}
@@ -127,11 +127,11 @@ Sa version optimisation est celui-ci :
 On remarque que $k$ fait parti du problème, ce n'est pas une entrée. Il existe donc un problème de reconnaissance différent pour chaque $k$. Il est clair qu'ils sont tous dans NP :
 
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Le problème $k$-colorable est dans NP pour tout $k\geq 1$
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Si l'on se donne une solution possible sous la forme d'une partition en $k$ classes de l'ensemble des sommets, il est facile de vérifier si ce sont des stables.
@@ -185,11 +185,11 @@ C'est cette propriété que l'on va utiliser pur prouver la NP-complétude de la
 
 <span id="3-colorable-NPC"></span>
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Le problème de la reconnaissance d'un graphe $3$-colorable est NP-complet.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 On part de 3-SAT. Soient :
@@ -264,9 +264,9 @@ Par exemple le graphe suivant :
 
 ![exemple biparti](exemple-biparti.png)
 
-{% note "**Proposition**" %}
+{% proposition %}
 Un graphe est 2-colorable si et seulement si il est bi-parti.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Chaque couleur produit un stable et réciproquement, chaque stable produit une couleur.
 {% enddetails  %}
@@ -304,16 +304,16 @@ Boucle principale :
 
 L'algorithme fonctionne clairement si le graphe est bi-parti puisque par composante connexe il n'y a qu'une seule possibilité de bi-partition une fois 1 élément assigné :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si le graphe est bi-parti, alors l'algorithme s'arrête en donnant une bipartition du graphe
 
-{% endnote %}
+{% endproposition %}
 
 La réciproque est également vraie :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si l'algorithme donne une bipartition, le graphe est bi-parti.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Si le graphe est connexe, chaque sommet sera marqué et examiné. Comme les couleurs ne sont jamais remise en cause et que l'on vérifie tous les voisins d'un sommet examiné on explorera toutes les arêtes du graphes et les sommets chacune d'elles seront de couleurs différentes.
 {% enddetails %}
@@ -336,24 +336,24 @@ En remontant ces deux chemins jusqu'au premier élément en commun (il existe pu
 
 On en conclut :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si l'algorithme s'arrête en répondant NON, alors le graphe possède un cycle de longueur impair.
 
-{% endnote %}
-{% note "**Corollaire**" %}
+{% endproposition %}
+{% proposition "", "Corollaire" %}
 Si un graphe n'est pas bi-parti, alors il existe un cycle de longueur impair.
-{% endnote %}
+{% endproposition %}
 
 
 Cette alternance de couleur est appelé [chaîne de Kempe](https://en.wikipedia.org/wiki/Kempe_chain) et est un outil très puissant en coloration de graphe.
 
 Enfin l'algorithme nous donne une caractérisation des graphes bi-partis :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Un graphe est biparti si et seulement si il ne contient pas de cycle de longueur impaire.
 
-{% endnote  %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 - Si un graphe est biparti alors il ne contient pas de cycle de longueur impaire puisque les arêtes d'un cycle doivent passer d'un stable à l'autre un nombre pair de fois.
@@ -420,7 +420,7 @@ $$
 
 Cette propriété nous donne une borne de la colorabilité d'un graphe :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour tout graphe $G$ on a :
 
 <div>
@@ -428,7 +428,7 @@ $$
 \chi(G) \leq \Delta(G) +1
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 On a vu que chaque couleur associée dépendait du nombre de voisins déjà placés. On a alors pour un ordonnancement des sommets $v_1, \dots v_n$ :
@@ -500,9 +500,9 @@ Avec note exemple, l'ordre est encore différent :
 
 Quelque soit l'optimisation il n'est pas à performance garantie, on peut forger des exemples qui rendent une coloration non optimale. De là comme l'algorithme va vite utiliser plusieurs ordre aléatoire puis prendre le meillleur donne souvent de bon résultats.  Ceci est lié à un résultat curieux que nous ne démontrerons pas :
 
-{% note "**Proposition (Zaker, 2005)**" %}
+{% proposition "Zaker, 2005" %}
 Pour un graphe donné, trouver le pire nombre de couleur que va donner l'algorithme glouton est NP-difficile.
-{% endnote  %}
+{% endproposition %}
 {% info %}
 Les pires nombre de couleurs sont appelé  les ["_grundy numbers_"](https://en.wikipedia.org/wiki/Grundy_number).
 {% endinfo %}
@@ -511,9 +511,9 @@ Les pires nombre de couleurs sont appelé  les ["_grundy numbers_"](https://en.w
 
 La coloration des sommets d'un graphe étant lié aux arêtes voisines commençons par une proposition qui va nous permettre de ne considérer par la suite que des graphes connexes :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour tout graphe $G$, son nombre chromatique est égal au plus grand nombre chromatique maximum de ses parties connexes.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 En coloriant chaque partie connexe $G_i$ avec des entiers de 1 à $\chi(G_i)$, on a bien le résultat demandé.
@@ -544,9 +544,9 @@ La figure c-après montre les graphes $M_2$, $M_3$ et $M_4$ :
 
 Cette famille de graphe es sans triangle :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour tout $k$, $M_k$ est sans triangle.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Clair par récurrence sur $k$. On a bien que $M_2$ est sans triangle, puis :
@@ -559,9 +559,9 @@ Les seuls triangles possible de $M_k$ on donc 2 sommets de $V_k$ et 1 sommet de 
 
 On a donc $\omega(M_k) = 2$ pour tout $k$ mais :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour tout $k$, $\chi(M_k) = k$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Par récurrence. On a bien $\chi(M_2) = 2$. Si $\chi(M_k) = k$ alors comme $M_k$ est un sous graphe de $M_{k+1}$ on a clairement $\chi(M_{k+1}) \geq \chi(M_{k}) = k$. Comme il est facile de vérifier que donner la même couleur qu'une coloration de $M_k$ aux sommets  $V_k$ et $V_{k+1}$ et une nouvelle couleur à $x^\star$, on a $\chi(M_{k+1}) \leq k+1$.
@@ -605,7 +605,7 @@ Que vaut :
 ![g plus g solution](./g_plus_g_solution.png)
 {% enddetails %}
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour deux graphes $G_1=(V_1, E_1)$ et $G_2=(V_2, E_2)$ on a :
 
 <div>
@@ -614,7 +614,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Les graphes $G_1$ et $G_2$ étant dans des parties connexes différentes de $G_1 + G_2$ la proposition est évidente.
 
@@ -652,7 +652,7 @@ Que vaut :
 ![g V g solution](./g_V_g_solution.png)
 {% enddetails %}
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour deux graphes $G_1=(V_1, E_1)$ et $G_2=(V_2, E_2)$ on a :
 
 <div>
@@ -661,7 +661,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Comme tout sommet de $G_1$ est lié à tous les sommets de $G_2$ dans $G_1 \vee G_2$ il est clair que les couleurs des sommets $V(G_1)$ sont différents des couleurs des sommets de $G(V_2)$ dans $G_1 \vee G_2$.
@@ -706,7 +706,7 @@ Que vaut :
 {% enddetails %}
 
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour deux graphes $G_1=(V_1, E_1)$ et $G_2=(V_2, E_2)$ on a :
 
 <div>
@@ -714,7 +714,7 @@ $$
 \chi(G_1 \square G_2) = \max(\{\chi(G_1), \chi(G_2) \})
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Soient $c_1$ et $c_2$ des colorations de $G_1$ et $G_2$ respectivement et on pose $m = \max(\\{\chi(G_1), \chi(G_2) \\})$.
 

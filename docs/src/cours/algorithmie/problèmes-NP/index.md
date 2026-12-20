@@ -116,10 +116,10 @@ Les problème admettant un vérifieur ne sont pas forcément décidables. Consid
 
 Le fait que le problème admette un vérifieur dont la complexité ne dépend que du premier paramètre est donc cruciale. Si de plus sa complexité est polynomiale on a de plus :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si un problème admet un **_vérifieur efficace_** de complexité $\mathcal{O}(|e|^k)$, alors il est décidable et sa complexité est en $\mathcal{O}(|e|^k\cdot 2^{|e|^k})$ opérations.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Tout problème admettant un vérifieur efficace est décidable car il n'y a qu'un nombre fini de l'ordre de $\mathcal{O}(2^{|e|^k})$ solutions possible pour une entrée donnée. En effet, si le vérifieur est un pseudo-code de complexité $\mathcal{O}(|e|^k)$ (avec $k$ une constante), la taille de la solution est bornée par $\mathcal{O}(|e|^k)$ donc $\mathcal{O}(2^{|e|^k})$ possibilités (0 ou 1 par bit).
@@ -159,13 +159,13 @@ La seule façon d'obtenir une complexité spatiale supérieure à la complexité
 
 On peut cependant changer cde genre d'algorithme grâce à la proposition suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Tout algorithme de complexité temporelle polynomiale peut être écrit de telle sorte que :
 
 - sa complexité temporelle reste polynomiale
 - sa complexité spatiale soit inférieure à sa nouvelle complexité temporelle
-  {% endnote %}
+  {% endproposition %}
   {% details "preuve", "open"%}
 
 Il suffit pour cela de remplacer tous les tableaux utilisés par l'algorithme en dictionnaires. Ceci garantit que la complexité spatiale sera égale à la complexité du premier algo et que la complexité temporelle sera au pire au carré de la complexité initiale.
@@ -180,11 +180,11 @@ Regardons la structure de NP d'un peu plus prêt en utilisant notre comparateur 
 
 De façon extrêmement surprenante lorsqu'on y pense, il existe un problème de $NP$, SAT, qui majore tous les autres problèmes. Nous démontrerons ceci précisément plus tard, admettons donc (pour l'instant) le théorème suivant :
 
-{% note "**Théorème ([Cook & Levin en 1971](https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Cook))**" %}
+{% proposition "[Cook & Levin en 1971](https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Cook)", "Théorème" %}
 
 Pour tout problème $A$ de $NP$ il existe une **réduction polynomiale** de $A$ vers le problème SAT : $A \leq SAT$
 
-{% endnote %}
+{% endproposition %}
 
 C'est en effet surprenant qu'il n'y ait pas plusieurs élément maximaux de l'ordre induit par la réduction polynomiale.
 

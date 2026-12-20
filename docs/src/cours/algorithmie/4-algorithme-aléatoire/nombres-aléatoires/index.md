@@ -235,7 +235,7 @@ Il est clair que cet algorithme est borné puisque `uniforme_2p(p: int) → int`
 
 <div id="division-euclidienne"></div>
 
-{% note "**Proposition (Division Euclidienne)**" %}
+{% proposition "Division Euclidienne" %}
 Pour tout couple d'entiers positifs $(a, b)$, il existe un unique couple $(q, r)$ d'entiers positifs tels que :
 
 <div>
@@ -249,7 +249,7 @@ $$
 
 - Le **_reste_** $r$ de la division euclidienne est noté $a \bmod b$.
 - Le **_quotient_** $q$ de la division euclidienne est noté $a \operatorname{/\\!/} b$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Commençons par montrer l'existence de $q$ et $r$. On a deux cas :
@@ -299,9 +299,9 @@ algorithme uniforme_approché(n: int, p: int) → int:
 
 Cet algorithme est une variante binaire de [la méthode décimale](https://fr.wikipedia.org/wiki/Division_euclidienne#M%C3%A9thode_d%C3%A9cimale) qui calcule la division euclidienne :
 
-{% note "**Proposition**" %}
+{% proposition %}
 L'algorithme `modulo(a: []bit, b: int) → int`{.language-} calcule $\sum\limits_ia[i]2^i \bmod b$ en $\theta(a.\texttt{longueur})$ pour $\log_2(b) \leq a.\texttt{longueur}$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 La complexité est évidente. 
 

@@ -69,11 +69,11 @@ méthode (f: File<T>) défile() → T:
 
 On voit facilement que :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Les complexités de toutes les méthodes de la structure `File`{.language-} sont en $\mathcal{O}(1)$.
 
 Utiliser une file peut se voire comme une opération élémentaire.
-{% endnote %}
+{% endproposition %}
 
 Prenons un exemple de file d'entiers pour comprendre comment cette implémentation fonctionne :
 

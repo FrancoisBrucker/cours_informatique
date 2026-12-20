@@ -21,10 +21,10 @@ Nous mettrons ici divers sujets (essentiellement des rappels mathématiques, dé
 
 Propédeutique mathématiques pour un cours d'informatique. 
 
-### Fonctions et ensembles
+### Ensembles et fonctions
 
 {% aller %}
-[Fonctions et ensembles](./fonctions-ensembles)
+[Ensembles et fonctions](./ensembles-fonctions)
 {% endaller %}
 
 ### Raisonnement par récurrence

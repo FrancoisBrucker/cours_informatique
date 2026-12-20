@@ -88,7 +88,7 @@ Soit $\Omega$ un ensemble dénombrable. Un **_système complet d'évènements_**
 
 On a les propriétés suivantes dont les preuves sont triviales :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Pour tout espace probabilisé $(\Omega, \mathbb{P})$ on a :
 
@@ -97,7 +97,7 @@ Pour tout espace probabilisé $(\Omega, \mathbb{P})$ on a :
 - $\mathbb{P}(\Omega\backslash A) = 1 - \mathbb{P}(A)$
 - $\mathbb{P}(A \cup B) = \mathbb{P}(A) + \mathbb{P}(B) - \mathbb{P}(A \cap B)$
 
-{% endnote %}
+{% endproposition %}
 
 ### Indépendance
 
@@ -133,11 +133,11 @@ $$
 
 C'est bien une probabilité :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Si $(\Omega, \mathbb{P})$ est un espace probabilisé alors $\mathbb{P}_B$ est une probabilité sur $\Omega$ quel que soit $B \subseteq \Omega$ tel que $\mathbb{P}(B) > 0$.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 - $\mathbb{P}_B(\Omega) = \frac{\mathbb{P}(B\cap \Omega)}{\mathbb{P}(B)} = 1$.
@@ -147,7 +147,7 @@ Si $(\Omega, \mathbb{P})$ est un espace probabilisé alors $\mathbb{P}_B$ est un
 
 On a alors les deux propositions suivantes qui vont servir de cadre à l'utilisation du conditionnement :
 
-{% note "**Proposition (Formule des probabilités totales)**" %}
+{% proposition "Formule des probabilités totales" %}
 
 Si $(\Omega, \mathbb{P})$ est un espace probabilisé et $(B_n)$ un système complet d'évènements, on a pour tout évènement $A$ :
 
@@ -157,7 +157,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 <div>
@@ -168,7 +168,7 @@ $$
 
 {% enddetails %}
 
-{% note "**Proposition (Théorème de Bayes)**" %}
+{% proposition "Théorème de Bayes" %}
 
 Si $(\Omega, \mathbb{P})$ est un espace probabilisé, pour tous évènements $A$ et $B$ de probabilités non nulles on a :
 
@@ -178,7 +178,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Par définition :
@@ -254,7 +254,7 @@ $$
 </div>
 {% enddefinition %}
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $X$ une variable aléatoire discrète de valeurs $(x_i)$ ($i \in \mathbb{N}$). On peut l'écrire sous la forme :
 
 <div>
@@ -272,7 +272,7 @@ $$
 </div>
 
 est une variable aléatoire discrète.
-{% endnote %}
+{% endproposition %}
 
 Nos notations permettent d'étendre les définitions des évènements aux variables aléatoires.
 
@@ -304,7 +304,7 @@ Deux variables aléatoires $X : \Omega \rightarrow \mathcal{U}$ et $Y : \Omega \
 
 Comme on a rarement accès à l'espace probabilisé sous-jacent, ce qui va nous intéresser lorsque deux variables aléatoires sont indépendantes c'est la conséquence suivante (triviale) :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour deux variables aléatoires indépendantes $X$ et $Y$ prenant leurs valeurs dans $\mathcal{U}$ et $\mathcal{U}'$ respectivement, on a quels que soient $U \subseteq \mathcal{U}$ et $V \subseteq \mathcal{U}'$ :
 
 <div>
@@ -312,7 +312,7 @@ $$
 \Pr[X \in U, Y \in V] = \Pr[X \in U] \cdot \Pr[Y \in V]
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 
 ## <span id="espérance">Espérance
 
@@ -333,7 +333,7 @@ $$
 
 L'ensemble $\Omega$ étant (presque) tout le temps inconnu, on utilise plutôt la formule suivante, clairement équivalente à la définition, pour calculer l'espérance d'une variable aléatoire réelle simple :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Soit $X$ une variable aléatoire réelle simple de valeurs $x_i$ ($1\leq i \leq p$). Son espérance vaut :
 
@@ -343,7 +343,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 
 Cette proposition se généralise _mutatis mutandis_ aux variables aléatoires discrètes si la somme converge et permet de donner une définition de l'espérance pour celle ci :
 
@@ -357,9 +357,9 @@ Si $\sum\limits_{i=0}^{+\infty} x_i\cdot \Pr[X=x_i]$ est définie, on l'appelle 
 
 Une conséquence immédiate, qui généralise un résultat similaire pour la moyenne, mais que l'on utilise souvent lorsque l'on fait des preuves par la méthode probabiliste est :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour toute variable aléatoire $X$ (réelle et simple), si $\mathbb{E}[X] = M$, alors il existe une valeur de $X$ plus grande ou égale à $M$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Si toutes les valeurs de $X$ étaient strictement plus petites que $M$, on aurait :
 
@@ -377,7 +377,7 @@ ce qui est impossible.
 
 Les deux propositions suivantes sont très utilisées :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $X$ une variable aléatoire (discrète admettant une espérance) que l'on écrit sous la forme $X = \sum_i a_i\mathbb{1}_{A_i}$ (les $a_i$ ne sont pas forcément distincts) où $(A_i)$ est une partition (système complet d'évènements) de $\Omega$. Alors :
 
 <div>
@@ -387,7 +387,7 @@ $$
 </div>
 
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Si la partition $(A_i)$ est finie ou dénombrable on peut rassembler ceux qui ont même valeur pour former une partition $(A'_i)$ où toutes les valeurs sont distinctes.
 
@@ -397,7 +397,7 @@ Une variation de la proposition précédente pour des variables aléatoires pren
 
 <div id="espérance-N"></div>
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $X$ une variable aléatoire (discrète admettant une espérance) prenant ses valeurs dans $\mathbb{N}$. On a :
 
 <div>
@@ -406,7 +406,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 La première égalité est claire puisque les $X^{-1}(\\{ i \\})$ forment une partition de $\Omega$. Pour la seconde, on remarque que $i \cdot \Pr[X = i] = \sum_{1 \leq k \leq i} \Pr[X = i]$, et on échange les sommes : 
@@ -424,7 +424,7 @@ $$
 
 Sûrement la plus utilisée des propriétés de l'espérance. On ne démontrera ici que le cas qui nous est utile, à savoir pour les variables aléatoires simples, mais il se généralise au cas discret moyennant quelques résultats de convergence de séries infinies que nous ne verrons pas dans ce cours.
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soient $X$ et $Y$ deux variables aléatoires. On a :
 <div>
 $$
@@ -432,7 +432,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 On note $X$ et $Y$ avec leurs fonctions indicatrices :

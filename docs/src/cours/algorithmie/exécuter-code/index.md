@@ -22,9 +22,9 @@ Le [pseudo-code](../1-algorithme/pseudo-code/) permet d'écrire des programmes s
 
 Pour la plupart d'entre eux, il est facile de transcrire le pseudo-code en code pouvant être exécuté, on a alors l'implication suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Tout ce qui peut s'écrire en pseudo-code peut s'exécuter sur un ordinateur.
-{% endnote %}
+{% endproposition %}
 
 Mais se pose alors 2 questions :
 

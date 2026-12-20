@@ -117,9 +117,9 @@ On l'a vu, [un programme ne peut manipuler que des suites finies de `0` et de `1
 
 De plus, la finitude de la mémoire n'est pas un problème pour les algorithmes puisqu'ils finissent. On pourra donc toujours trouver une taille de mémoire permettant de l'exécuter. De là, si un programme en pseudo-assembleur atteint la limite de la mémoire, on peut toujours stopper son exécution et la recommencer avec une mémoire deux fois plus grande. L'algorithme en pseudo-assembleur finira toujours par s'arrêter. On a donc :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pseudo-assembleur et pseudo-code sont équivalent pour la gestion des objets.
-{% endnote %}
+{% endproposition %}
 
 ## Fonctions et appel de fonctions
 
@@ -206,9 +206,9 @@ De là `factorielle(4)` s'arrête en rendant `u(M[4:4+4]) * factorielle(8)` qui 
 
 L'utilisation de ce tableau de paramètres en mémoire permet d'avoir :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pseudo-assembleur et pseudo-code sont équivalent pour la gestion des fonctions.
-{% endnote %}
+{% endproposition %}
 
 ## Structures de contrôles
 
@@ -260,9 +260,9 @@ GOTO 3
 GOTO 11
 ```
 
-{% note "**Proposition**" %}
+{% proposition %}
 L'appel de fonction en pseudo-assembleur se fait avec des instructions de saut et une variable contenant la ligne de retour.
-{% endnote %}
+{% endproposition %}
 {% attention %}
 Dans ce cas là, le nombre de ligne de code est borné par l'adressage possible en mémoire. Ce n'est pas gênant en pratique, un adressage sur 64bit permet d'écrire $2^{64}$ lignes de code...
 {% endattention %}
@@ -301,9 +301,9 @@ Le pseudo-assembleur possède un drapeau `ZÉRO` qui vaut `1` si la dernière op
 
 Ce drapeau nous permet de faire tous les tests possibles en pseudo-code et donc :
 
-{% note "**Proposition**" %}
+{% proposition %}
 On peut créer les mêmes tests en pseudo-assembleur et en pseudo-code.
-{% endnote %}
+{% endproposition %}
 
 ### Saut conditionnel
 
@@ -344,9 +344,9 @@ affiche à l'écran u(M[0:S])
 
 Comme on le voit, il est facile de remplacer les structures de contrôles et les répétitions du pseudo-code par une utilisation combinée des labels et des sauts conditionnels :
 
-{% note "**Proposition**" %}
+{% proposition %}
 On peut créer les mêmes structure de contrôles et les boucles en pseudo-assembleur et en pseudo-code.
-{% endnote %}
+{% endproposition %}
 
 ## Opérations
 
@@ -414,7 +414,7 @@ Les opérations d'un pseudo-assembleur, comme pour un pseudo-code sont essentiel
 
 On en conclut donc qu'il suffit que le pseudo-assembleur ne doit posséder que la fonction $\text{NAND}(x, y)$ pour 1bit pour pouvoir effectuer toutes les opérations logiques. D'où la proposition suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Le pseudo-assembleur peut effectuer toutes les opérations logiques du pseudo-code s'il possède l'opération :
 
 ```python
@@ -422,7 +422,7 @@ NAND $1 $2 $3
 ```
 
 Qui effectue l'opération $\text{NAND}$ pour les 2 objets de longueur 1 des registres `$1` et `$2` et affecte le résultat dans le registre `$3`.
-{% endnote %}
+{% endproposition %}
 
 #### Arithmétiques
 
@@ -443,7 +443,7 @@ M[2] = OR(AND(M[2], M[0]), OR(AND(M[2], M[1]), AND(M[0], M[1])))
 
 En reprenant la sortie de l'algorithme précédent et en l'itérant autant de fois que nécessaire (les paramètres d'entrées seront les deux bit à additionner et la retenue précédente), on peut peut additionner des entiers de toute taille :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Le pseudo-assembleur peut effectuer toutes les opérations arithmétiques du pseudo-code s'il possède l'opération :
 
 ```python
@@ -451,11 +451,11 @@ ADD $1 $2 $3
 ```
 
 et le drapeau `RETENUE` telle que `ADD` additionne les valeurs des registres `$1` et `$2` en tenant compte du drapeau `RETENUE` et affecte le résultat dans le registre `$3` en mettant à jour la valeur du drapeau `RETENUE`.
-{% endnote %}
+{% endproposition %}
 
 Come l'addition bit à bit permet de créer l'addition sur un registre complet et que celle ci se fait uniquement avec des opérations logiques, on a de plus :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Le pseudo-assembleur peut effectuer toutes les opérations arithmétiques du pseudo-code s'il possède l'opération :
 
 ```python
@@ -463,7 +463,7 @@ NAND $1 $2 $3
 ```
 
 Qui effectue l'opération $\text{NAND}$ pour les 2 objets de longueur 1 des registres `$1` et `$2` et affecte le résultat dans le registre `$3`.
-{% endnote %}
+{% endproposition %}
 
 #### Autres opérations
 

@@ -25,9 +25,9 @@ Si $n$ est premier, $\mathbb{Z}/n\mathbb{Z}$ est même un corps :
 - tout élément $x$ a un inverse noté $x^{-1}$
 - il est intègre : $x\cdot y = 0$ implique que soit $x$ soit $y$ vaut $0$.
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $p$ est premier, $(\mathbb{Z}/p\mathbb{Z}, +, \cdot)$ est un corps commutatif.
-{% endnote %}
+{% endproposition %}
 {% details "preuve" %}
 > TBD
 {% enddetails %}
@@ -67,9 +67,9 @@ On peut même stocker les valeurs des exposants trouvés dans un dictionnaire po
 
 Lorsque les nombres sont stockés sur $k$ bits, [la complexité totale de cet algo est donc $\mathcal{O}(k^3)$](../nombres#exponentiation).
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $p$ est premier : $a^{p-1} = 1 \bmod p$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve" %}
 
 > TBD
@@ -103,9 +103,9 @@ Explicitons les termes :
 1. dans $(\mathbb{Z}/p\mathbb{Z}^\star, \cdot)$ est un groupe (abélien) si et seulement si $p$ est premier
 2. Le groupe $(\mathbb{Z}/p\mathbb{Z}^\star, \cdot)$ est cyclique, c'est à dire qu'il existe $g$ tel que $g^n = 1$ et $g^{n-1} \neq 1$.
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $p$ est premier, $(\mathbb{Z}/p\mathbb{Z}^\star, \cdot)$ est cyclique.
-{% endnote %}
+{% endproposition %}
 {% details "preuve" %}
 
 > TBD

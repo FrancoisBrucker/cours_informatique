@@ -179,9 +179,9 @@ Programme :
 
 On voit que la MTU va simuler toute machine de Turing encodée par T et si le tableau T n'est pas une machine elle s'arrête immédiatement. Enfin, la complexité d'exécution est identique à celle la machine originelle :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité de l'exécution de `MTU(T, E)`{.language-} est la même que celle de `T(E)`{.language-}
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 En effet, le seul changement est le parcours des différents états pour trouver la prochaine transition : chaque transition sera effectuée en un temps proportionnel qu nombre d'état de la machine.
 
@@ -284,10 +284,10 @@ On obtient alors l'algorithme ci-après qui est une écriture de l’algorithme 
 
 Nous venons de faire un ordinateur avec une machine de Turing ! La machine de Turing est tout à la fois un programme et une machine pour exécuter automatiquement des programmes.
 
-{% note "**Théorème fondamental de l'algorithmie**" %}
+{% proposition "", "Théorème fondamental de l'algorithmie" %}
 On peut encoder toute machine de Turing $M$ par une chaîne $\<M\>$ composée de `0` et de `1`, de telle sorte que l'exécution de la machine de Turing universelle $\text{MTU}(\<M\>, E)$ simule l'exécution de $M$ avec une entrée $E$ avec la même complexité.
 
-{% endnote %}
+{% endproposition %}
 
 La machine de Turing universelle est donc [la machine qui les gouverne toutes](https://fr.wikipedia.org/wiki/Anneau_unique) : une machine qui permet de simuler efficacement toutes les autres machine.
 

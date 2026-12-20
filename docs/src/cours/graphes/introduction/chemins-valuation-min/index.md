@@ -36,9 +36,9 @@ Il est clair qu'un chemin de longueur minimum d'un graphe est un chemin de poids
 
 Attention cependant :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Il peut exister **plusieurs chemins** de poids minimum entre $a$ et $b$ dans un graphe orienté valué $(G,f)$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Le graphe orienté $G = (\\{a, b, c, d\\}, \\{ab, bc, ad, dc\\})$ admet deux chemins de longueur minimum entre $a$ et $c$.
 {% enddetails %}

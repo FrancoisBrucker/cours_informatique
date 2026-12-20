@@ -12,10 +12,10 @@ eleventyComputed:
 
 [La formule de Cayley](https://fr.wikipedia.org/wiki/Formule_de_Cayley) donne le nombre d'arbre différents que l'on peut faire à partir d'un ensemble $n$ de sommets donné :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Le nombre d'arbre que l'opn peut former avec un ensemble $V$ de $n$ sommets donné est $n^{n-2}$
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Via le code de Prüfer que l'on verra juste après qui est une bijection.
 {% enddetails %}
@@ -63,9 +63,9 @@ Le code de Prüfer est : $[11, 11, 12, 12, 3, 4, 8, 8, 8, 4]$ et correspond à l
 
 Notez que par construction on clairement a la propriété suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Le code de Prüfer associé à un arbre donné est unique.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 On supprime à chaque fois une feuille d'un arbre, ce qui fait que :
 
@@ -75,18 +75,18 @@ On supprime à chaque fois une feuille d'un arbre, ce qui fait que :
 
 De plus :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $T = (V, E)$ un arbre dont les $n$ sommets peuvent être totalement ordonnés et $L$ son code de Prüfer associé. Si $x$ est la plus petite de ses feuilles, le code de Prüfer de $T\backslash \\{x \\}$ vaut $L$ privé de son premier élément.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Clair.
 {% enddetails %}
 
 Enfin :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Chaque sommet d'un arbre apparaît un nombre de fois égal à son degré moins 1.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Comme après chaque itération le graphe considéré est un arbre, on peut facilement prouver la propriété par récurrence. La propriété est évidemment vraie pour un arbre à 2 sommets, supposons la vraie pour un arbre à $n$ sommets.
 Soit $T = (V, E)$ un arbre à $n+1$ sommets et $x$ la plus petite de ses feuilles et $xy$ son unique arête :
@@ -131,9 +131,9 @@ Procédons au décodage de notre code précédent $L=[11, 11, 12, 12, 3, 4, 8, 8
 
 On retrouve bien l'arbre original ! Mais avant de montrer que ce code est bijectif, montrons déjà que l'on retrouve bien un arbre :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Le graphe associé au décodage de $L$ pour l'ensemble $V$ est un arbre
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 La propriété est clairement vraie si $V$ possède 2 éléments ($L$ est vide). On suppose la propriété vraie pour un ensemble à $V$ à $n$ éléments et on considère un code $L$ associé à un ensemble $V$ de $n+1$ éléments.
@@ -146,11 +146,11 @@ Après la première itération on est face à un un ensemble $V\backslash \\{x\\
 
 On peut maintenant terminer cette partie en montrant que codage puis décodage est l'identité.
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $T = (V, E)$ un arbre dont les $n$ sommets peuvent être totalement ordonnés, $L$ son code de Prüfer associé et $T' = (V, E')$ l'arbre recodé.
 
 On a $T = T'$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Il est facile de voir que la première arête recodée est la première arête supprimée en codant. Une récurrence immédiate permet alors de conclure que les deux arbres sont identiques.
@@ -173,9 +173,9 @@ $$
 $$
 </div>
 
-{% note "**Proposition**" %}
+{% proposition %}
 La fonction $\sigma$ respecte l'ordre lexicographique :  si $c_1\dots c_m < c'_1\dots c'_m$ pour l'ordre lexicographique, alors $\sigma(c_1\dots c_m) < \sigma(c'_1\dots c'_m)$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Si $c_1\dots c_m < c'_1\dots c'_m$ alors il existe $k < m$ tel que :
 
@@ -196,9 +196,9 @@ $$
 </div>
 
 {% enddetails %}
-{% note "**Corollaire**" %}
+{% proposition "", "Corollaire" %}
 La fonction $\sigma$ est une bijection des suites de longueur $m$ de $\\{0, \dots, n-1\\}$ dans $[0 .. n^m[$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Comme $\sigma$ est une suite strictement croissante pour l'ordre lexicographique, que $\sigma(0 .. 0) = 0$ et que $\sigma(n-1 .. n-1) = n^m-1$, c'est bien une bijection des suites de longueur $m$ de $\\{0, \dots, n-1\\}$ dans $[0 .. n^m[$.

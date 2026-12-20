@@ -45,9 +45,9 @@ La finitude de l'algorithme est claire puisqu'il n'y a qu'une boucle `pour chaqu
 
 La preuve de correction est tout aussi évidente. Si on arrive en ligne 5 c'est que $T[i-1] \leq T[i]$ pour tout $i \in [1, T.\texttt{\small longueur}[$, donc que le tableau est trié.
 
-{% note "**Proposition**" %}
+{% proposition %}
 L'algorithme `est_trie`{.language-} est une solution au problème _"est trié ?"_
-{% endnote %}
+{% endproposition %}
 
 ## Complexités de l'algorithme `est_trie`{.language-}
 
@@ -65,17 +65,17 @@ Que l'on sorte par le retour de la ligne 4 ou 5, la complexité est : $\mathcal{
 
 Dans le cas le pire, on parcourt tout le tableau, donc :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité de l'algorithme `est_trie`{.language-} est $\mathcal{O}(n)$ avec $n$ la taille du tableau en entrée.
-{% endnote %}
+{% endproposition %}
 
 ### Cas le meilleur
 
 Dans le cas le meilleur, on s'arrête dès la première itération :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité minimale de l'algorithme `est_trie`{.language-} est $\mathcal{O}(1)$ avec $n$ la taille du tableau en entrée.
-{% endnote %}
+{% endproposition %}
 
 ### Complexité en moyenne
 
@@ -127,9 +127,9 @@ $$
 
 On a donc la proposition surprenante suivante (mais qu'on a déjà rencontrée lors de la [recherche d'un sous-mot](../../../2-complexités/projet-recherche-élément/#sous-mot)) :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité en moyenne de l'algorithme `est_trie`{.language-} est en temps constant.
-{% endnote %}
+{% endproposition %}
 
 Ce résultat est remarquable :
 
@@ -191,7 +191,7 @@ Et il y en a très (très) peu : il n'y a que $i$ ordres des $i+1$ premiers él�
 
 Comme toute case du tableau peut rendre le tableau non trié, on utilise l'argument de [la complexité du problème de la _"recherche"_](../../définitions/#recherche), un algorithme résolvant ce problème doit considérer toutes les cases du tableau et donc une borne min du problème _"est trié ?"_ est $\Omega(n)$ où $n$ est la taille du tableau en entrée. Comme la complexité de `est_trie`{.language-} est en $\mathcal{O}(n)$, on en conclut :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité du problème _"est trié ?"_ est de $\Theta(n)$ où $n$ est la taille du tableau en entrée.
-{% endnote %}
+{% endproposition %}
 

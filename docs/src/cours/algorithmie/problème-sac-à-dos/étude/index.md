@@ -152,9 +152,9 @@ Remarquez que l'algorithme prendra toujours toute la poudre disponible à part p
 
 Cet algorithme glouton est même optimal !
 
-{% note "**Proposition**" %}
+{% proposition %}
 L'algorithme glouton précédent rend un sac à dos fractionnel optimal.
-{% endnote %}
+{% endproposition %}
 {% details "Preuve", "open" %}
 On peut remarquer que l'algorithme glouton prend toujours tout le produit disponible jusqu'au dernier choix où il ne prend qu'une fraction de celui-ci (la place restante) pour finir de remplir le sac à dos.
 
@@ -207,9 +207,9 @@ Ce problème se décline de plein de façons pratiques :
 
 Comme on ne peut pas découper les produits au contraire du sac à dos fractionnel, on a le résultat suivant :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La solution optimale d'un problème du sac à dos est inférieure à la solution optimale des mêmes données appliquée au problème du sac à dos fractionnel
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 La solution optimale du problème du sac à dos est une solution admissible au problème du sac à dos fractionnel, son optimum est donc nécessairement plus grand.
 {% enddetails %}

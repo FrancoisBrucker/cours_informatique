@@ -32,7 +32,7 @@ Une **_couverture valuée_** d'un graphe $G=(V, E)$ valué par $p$ est une fonct
 Le **_coût_** d'une couverture valué est $c(V) = \sum_{x\in V}c(x)$.
 {% enddefinition %}
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $G=(v, E)$ un graphe valué par $p$, $c$ une de ses couverture valuée et $M$ un de ses couplages. On a :
 
 <div>
@@ -41,7 +41,7 @@ c(V) \geq p(M)
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Pour toute arête $xy$ de $M$ on a $c(x)+c(y)\geq p(xy)$ et comme chaque sommet apparaît au plus une fois dans le couplage on a bien l'inégalité demandée.
 {% enddetails %}

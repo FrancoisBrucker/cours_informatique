@@ -60,10 +60,10 @@ Pour les $\overline{C_{2p+1}}$, il suffit de remarquer que :
 
 Les graphes parfait lient également les cliques et les stables :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Un graphe $G$est parfait si et seulement pour tout sous graphe $H$ de $G$ à $V(H)$ sommets, on a $\omega(H)\alpha(H)> V(H)$
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 > TBD thm 3.1 <https://ahmadabdi.com/ltcc/lecture_2.pdf>
@@ -72,9 +72,9 @@ Un graphe $G$est parfait si et seulement pour tout sous graphe $H$ de $G$ à $V(
 
 > [Weak Perfect Graph Theorem](https://www.youtube.com/watch?v=Koc63QhxPgk)
 
-{% note "**Théorème (Lovàsz, 1972)**" %}
+{% proposition "Lovàsz, 1972", "Théorème" %}
 Un graphe est parfait si et seulement si son complémentaire est parfait.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 > TBD

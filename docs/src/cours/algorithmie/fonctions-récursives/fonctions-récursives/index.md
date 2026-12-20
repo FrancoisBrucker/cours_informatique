@@ -44,10 +44,10 @@ Avant de nous attaquer à chaque type de bloc, commençons par résoudre le prem
 
 [La fonction de couplage de Cantor](https://fr.wikipedia.org/wiki/Fonction_de_couplage) est une bijection de $\mathbb{N}^2$ dans $\mathbb{N}$ :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La fonction $f: \mathbb{N}^2 \rightarrow\mathbb{N}$ telle que : $\pi(x, y) = (x + y + 1)(x+y)/2 + y$ est appelée **_fonction de couplage de Cantor_** et est une bijection de $\mathbb{N}^2$ dans $\mathbb{N}$.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 On a (clairement) que $\pi(x, y) = \sum_{i=0}^{x+y} i + y$. Donc s'il existe deux couples $(x, y)$ et $(x', y')$ tels que $\pi(x, y) = \pi(x', y')$ alors :
@@ -116,10 +116,10 @@ Programme :
 
 L'exercice précédant nous permet d'écrire la proposition suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La fonction de couplage de Cantor $\pi$, ainsi que les deux fonction ${\pi^{-1}_1}$ et ${\pi^{-1}_2}$ tels que $\pi^{-1}(n) = ({\pi^{-1}_1}(n), {\pi^{-1}_2}(n))$ (on a $\pi({\pi^{-1}_1}(n), {\pi^{-1}_2}(n)) = n$) sont primitives récursives.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 La fonction $\pi$ est clairement primitives récursive car on peut l'écrire  sous la forme $\pi(x, y) = \sum_{i=0}^{x+y} i + y$. Comme la somme des $n$ premiers entiers est récursive primitive :
@@ -176,9 +176,9 @@ Et d'obtenir les fonctions inverses $(\pi^{(n)})^{-1}_i$ :
 
 On a alors clairement :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La fonction de couplage de Cantor $\pi^{(n)}$ est une bijection de $\mathbb{N}^n$ dans $\mathbb{N}$. Cette fonction ainsi que ses inverses $\pi^{(n)}((\pi^{(n)})^{-1}_1(n), \dots, (\pi^{(n)})^{-1}_n(n)) = n$ sont primitives récursives.
-{% endnote %}
+{% endproposition %}
 
 Ces fonctions nous permettent d'associer un entier (le retour d'une fonction) à une suite finie de paramètres permettant de passer toutes les variables d'un pseudo-code sous la forme d'un seul entier.
 
@@ -232,9 +232,9 @@ g(f(x1, ..., xn))
 
 On en déduit :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si un algorithme est composé de deux blocs récursifs primitifs successifs et que chaque bloc modifie $n$ variables alors la succession de ces 2 blocs est primitif récursif.
-{% endnote %}
+{% endproposition %}
 
 ## Fonction `NAND`
 
@@ -248,9 +248,9 @@ $$
 
 Les blocs conditionnels sont très simplement récursifs primitifs :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $f$, $g$ et $h$ sont trois fonctions primitives récursives de $\mathbb{N}^p \rightarrow \mathbb{N}$ alors la fonction "$\text{si } (f(x) = 0) \text{ alors } g(x) \text{ sinon } h(x)$" l'est aussi.
-{% endnote %}
+{% endproposition %}
 {% details  "preuve", "open" %}
 
 C'est la fonction :
@@ -271,9 +271,9 @@ On doit ce résultat à [Meyer et Ritchie en 1966](https://people.csail.mit.edu/
 
 Nous allons montrer dans cette partie que toutes les fonctions récursives primitives sont exactement les fonctions calculables uniquement en utilisant des blocs de répétition `pour chaque`.
 
-{% note "**Proposition**" %}
+{% proposition %}
 Les fonctions récursives primitives peuvent s'écrire en pseudo-code uniquement en utilisant des blocs de répétition `pour chaque`.
-{% endnote %}
+{% endproposition %}
 {% details  "preuve", "open" %}
 
 Se fait selon une récurrence structurelle : on vérifie que les éléments de bases vérifient la propriété et que les opérations de transformation la conserve. Ceci est clair :
@@ -286,9 +286,9 @@ Se fait selon une récurrence structurelle : on vérifie que les éléments de b
 
 La réciproque est tout aussi simple :
 
-{% note "**Théorème**" %}
+{% proposition "", "Théorème" %}
 Tout pseudo-code qui s'écrit uniquement en utilisant des blocs de répétition `pour chaque` est une fonction récursive primitive
-{% endnote %}
+{% endproposition %}
 {% details  "preuve", "open" %}
 On a vu que tout pseudo-code est une fonction de $\mathbb{N}$ dans $\mathbb{N}$. C'est donc bien une fonction.
 
@@ -377,15 +377,15 @@ Contrairement aux fonction récursives primitives, les fonctions récursives ne 
 
 Le même raisonnement que pour les blocs `pour chaque` nous permet d'écrire :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Tout pseudo-code qui s'écrit en utilisant des blocs de répétition `tant que` est une fonction récursive.
-{% endnote %}
+{% endproposition %}
 
 Ce qui entraîne :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pseudo-code et fonctions récursives sont deux notions équivalentes.
-{% endnote %}
+{% endproposition %}
 
 > TBD à faire preuve 8.2.3 math de l'informatique pour une preuve directe p182.
 

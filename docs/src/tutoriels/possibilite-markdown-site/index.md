@@ -89,9 +89,9 @@ Une note à retenir.
 
 #### Note avec titre
 
-{% note "**Proposition**" %}
+{% proposition %}
 Un énoncé de proposition.
-{% endnote %}
+{% endproposition %}
 
 ### Une information
 

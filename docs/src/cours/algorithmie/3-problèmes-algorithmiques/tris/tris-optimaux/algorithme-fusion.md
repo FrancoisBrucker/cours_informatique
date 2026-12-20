@@ -87,9 +87,9 @@ Allons un peu plus vite :
 - on a une boucle `pour chaque`{.language-} de `T₁.longueur + T₂.longueur`{.language-} itérations
 - chaque ligne de l'algorithme est en $\mathcal{O}(1)$
 
-{% note "**Proposition**" %}
+{% proposition %}
 Les complexités max et min de `combiner`{.language-} sont en $\Theta(n_1 + n_2)$ avec $n_1$ et $n_2$ les tailles des tableaux `T₁`{.language-} et `T₂`{.language-} respectivement.
-{% endnote %}
+{% endproposition %}
 
 Faites très attention aux conditions lors de votre implémentation. C'est très souvent source d'erreurs quand on va trop vite :
 
@@ -211,9 +211,9 @@ $$
 
 Pour connaître la valeur de la complexité on peut utiliser [le master theorem](https://fr.wikipedia.org/wiki/Master_theorem) qui est **LE** théorème des complexités pour les algorithmes récursifs. Mais ici pas besoin d'invoquer l'artillerie lourde, puisqu'[on a déjà fait le calcul dans l'intermède I](../../../../intermède-1/équations-classiques/#équation-2C(n/2)+O(n)) :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité de l'algorithme `fusion`{.language-} est $\mathcal{O}(n\ln(n))$ où $n$ est la taille du tableau en entrée (et même $\Theta(n\ln(n))$ puisque `combiner`{.language-} est en $\Theta(n)$)
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 <div>
@@ -260,9 +260,9 @@ C'est une propriété souvent voulue mais que l'on n'a pas toujours. Le [tri par
 
 Le tri fusion est en revanche stable :
 
-{% note "**Proposition**" %}
+{% proposition %}
 L'algorithme `fusion`{.language-} est stable.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Commençons par montrer que si `T₁`{.language-} et `T₂`{.language-} sont triés, `combiner`{.language-} place, pour deux éléments égaux $x$ et $y$ :

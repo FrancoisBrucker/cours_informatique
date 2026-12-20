@@ -4,7 +4,7 @@ title: Calculabilité
 
 eleventyNavigation:
     prerequis:
-        - "/cours/misc/fonctions-ensembles/"
+        - "/cours/misc/ensembles-fonctions/"
         - "/cours/misc/récurrence/"
 
 eleventyComputed:
@@ -35,9 +35,9 @@ Un réel $x$ est **_calculable_** s'il existe un algorithme $A$ tel que :
 
 On a donc immédiatement :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Tous les entiers sont calculables.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 ```text
 Nom : Entier-e
@@ -59,9 +59,9 @@ C'est bien un algorithme puisque :
 
 Ce résultat s'étend trivialement :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Tous les rationnels sont calculables.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Il suffit d'utiliser [l'algorithme de la division de deux entiers décimaux](https://fr.wikipedia.org/wiki/Division#Algorithmes_de_la_division_de_nombres_d%C3%A9cimaux) appris en primaire.
@@ -75,40 +75,20 @@ En revanche, ça s'arrête là.
 Tous les réels ne sont pas calculables. Ceci est dû au résultat suivant :
 
 <span id="diagonale-cantor"></span>
-{% note "**Théorème**" %}
-Il existe strictement plus de nombres réels dans l'intervalle $[0, 1]$ que de nombres entiers strictement positifs.
-{% endnote %}
+{% proposition "", "Théorème" %}
+Il existe strictement plus de nombres réels dans l'intervalle $]0, 1[$ que de nombres entiers.
+{% endproposition %}
 {% details "preuve", "open" %}
-On doit cette preuve magnifique au mathématicien allemand [Georg Cantor](https://fr.wikipedia.org/wiki/Georg_Cantor). Elle est basée sur l'argument s'appelant [diagonale de Cantor](https://fr.wikipedia.org/wiki/Argument_de_la_diagonale_de_Cantor#La_non-d%C3%A9nombrabilit%C3%A9_des_r%C3%A9els).
-
-On commence en remarquant que l'on peut associer à tout entier $i > 0$ le réel $1/i$ de $[0, 1]$, ce qui démontre qu'il y a au moins autant de réels dans $[0, 1]$ que de nombres entiers.
-
-On suppose ensuite qu'il existe une injection $f: [0, 1] \rightarrow \mathbb{N}$ entre les réels de l'intervalle $[0, 1]$ et les entiers. On peut alors classer tous les réels avec leurs valeurs selon $f$ :
-
-- on appelle $r_1$ le 1er réel, c'est-à-dire celui tel que $f(r_1) \leq f(x)$, quel que soit $x \in [0, 1]$
-- on appelle $r_2$ le second réel, c'est-à-dire celui tel que $f(r_2) \leq f(x)$ pour tout $x \in [0, 1] \backslash \\{ r_1 \\}$
-- ...
-- on appelle $r_i$ le $i$ème réel : $f(r_i) \leq f(x)$ pour tout $x \in [0, 1] \backslash \\{ r_1, \dots, r_{i-1} \\}$
-- ...
-
-Chaque réel pouvant s'écrire sous sa représentation décimale (par exemple $0.1034842$), on construit le nombre réel $r$ de $[0, 1]$ tel que son $i$ème chiffre après la virgule soit :
-
-- $1$ si le $i$ème chiffre après la virgule de $r_i$ est différent de $1$
-- $2$ si le $i$ème chiffre après la virgule de $r_i$ est $1$
-
-Le nombre $r$ est bien dans $[0, 1]$ mais il ne peut pas être $r_i$ quel que soit $i$ ! Il y a une contradiction (comme notre nombre ne finit ni par 9 ni par 0 il a [un unique développement décimal](https://fr.wikipedia.org/wiki/D%C3%A9veloppement_d%C3%A9cimal#Cas_des_nombres_r%C3%A9els) et apparaît donc forcément dans notre liste). Notre hypothèse est fausse : il ne peut exister d'injection entre les réels de l'intervalle $[0, 1]$ et les entiers.
-
-Il y a donc strictement plus de réels dans $[0, 1]$ que d'entiers.
-
+C'est le [théorème de Cantor sur les réels](/cours/misc/ensembles-fonctions/cardinaux/#diagonale-réels), démontré avec l'argument de la diagonale.
 {% enddetails %}
 
 Qui permet de déduire immédiatement que :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Il existe des réels non calculables.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 On a vu [qu'il existait au plus un nombre dénombrable de programmes](../définition/#proposition-nb-dénombrable-algorithmes), donc au plus autant de programmes que de nombres entiers. Il ne peut y avoir d'injection associant à chaque réel son algorithme.
 {% enddetails %}
@@ -123,7 +103,7 @@ Pour une introduction en douceur sur ces sujets, consulter [cette émission d'Ar
 
 Trouver de tels nombres est compliqué, car pour y penser il faut le décrire et donc en proposer un algorithme... Mais... ils existent (nous en verrons un plus tard). Attention, ce n'est pas parce qu'un réel a un nombre infini de décimales qu'il n'est pas calculable. Par exemple tous les réels qui sont des limites de suites elles-mêmes calculables :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $(u_n)_{n \geq 1}$ une suite réelle.
 
 Si :
@@ -136,7 +116,7 @@ Si :
 
 Alors le réel $x$ est calculable.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Pour tout $i> 0$, l'algorithme $C$ nous donne $N_i$ tel que $\mid x - u_n\mid < 10^{-i}$ pour tout $n > N_i$. Si l'on veut calculer la $i$-ème décimale de $x$, il suffit de calculer $u_{\max(i, N_{i}) + 1}$ avec $A$ et $B$ et de prendre sa $i$-ème décimale (au cas près où les décimales suivantes de $u_n$ sont toutes des 9 ou des 0 : il faut alors aller un peu plus loin dans la suite pour lever l'ambiguïté).
@@ -172,7 +152,7 @@ On a vu qu'un algorithme et tout ce qu'il manipulait pouvait être considéré c
 
 <span id="algorithme-fonction"></span>
 
-{% note "**Proposition**" %}
+{% proposition %}
 Un algorithme est une fonction :
 
 <div>
@@ -182,12 +162,12 @@ $$
 </div>
 
 Où $\\{0, 1\\}^\star$ est l'ensemble des suites finies de $0$ et de $1$.
-{% endnote %}
+{% endproposition %}
 
 Comme une suite finie de 0 et de 1 est une écriture binaire d'un entier positif on a aussi :
 
 <span id="algorithme-fonction-N"></span>
-{% note "**Proposition**" %}
+{% proposition %}
 Un algorithme est une fonction :
 
 <div>
@@ -196,7 +176,7 @@ f: \mathbb{N} \rightarrow \mathbb{N}
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 
 Par exemple la fonction identité est un algorithme :
 
@@ -217,10 +197,10 @@ Une fonction $f: \mathbb{N} \rightarrow \mathbb{N}$ est **_calculable_** s'il ex
 
 Montrons tout de suite que cette notion a un sens, c'est-à-dire que l'ensemble des fonctions calculables est strictement inclus dans l'ensemble des fonctions de $\mathbb{N}$ dans $\mathbb{N}$ :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Il y a strictement plus de fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ que de nombres entiers.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 La preuve est identique à celle du [Théorème montrant qu'il y a strictement plus de réels que d'entiers](./#diagonale-cantor).
 
@@ -396,7 +376,7 @@ Pour prouver que cette fonction est calculable il faut montrer deux choses :
 
 La proposition suivante le montre. Sa démonstration n'est pas triviale mais est accessible si vous connaissez bien le principe de la [preuve par récurrence](/cours/misc/récurrence/). Outre la démonstration, elle montre que ses valeurs sont toutes évidentes, mais bien malin qui aurait pu le deviner !
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 La fonction $\tau(x, y, z)$ de Takeuchi est bien définie pour tous triplets d'entiers relatifs et sa valeur vaut :
 
@@ -411,7 +391,7 @@ $$
 \right.
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 On ne peut pas faire ici une simple récurrence sur $x+y+z$ : les trois appels internes $\tau(x-1, y, z)$, $\tau(y-1, z, x)$ et $\tau(z-1, x, y)$ ont bien une somme de paramètres plus petite, mais pas forcément l'appel externe. Par exemple le calcul de $\tau(5, 1, 0)$ nécessite celui de $\tau(4, 0, 5)$, dont la somme des paramètres est plus grande.
@@ -554,9 +534,9 @@ affiche à l'écran 1000 caractères "1" consécutifs
 
 Possède 49 caractères et permet d'écrire un nombre de 1000 chiffres ! La question du nombre minimal de caractères est donc une question pertinente, ou au moins légitime.
 
-{% note "**Proposition**" %}
+{% proposition %}
 La fonction $k(n)$ existe.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 En rangeant tous les textes possibles par ordre lexicographique : d'abord les textes à 1 caractère, puis les textes à 2 caractères, etc. on va forcément trouver l'algorithme trivial qui donne une réponse. Parmi tous les textes plus petits ou égaux à l'algorithme trivial (le nôtre possède, on l'a vu $\log_{10}(n) + 42 + 2$ caractères), il y en a un nombre fini, on peut en extraire tous les programmes (facile, ce sont les textes qui veulent dire quelque chose algorithmiquement) et notre algorithme minimum est dedans.
 
@@ -566,9 +546,9 @@ La difficulté réside bien sûr dans le fait de savoir si tel ou tel programme 
 
 On a maintenant assez de billes pour démontrer la non-calculabilité de la complexité de Kolmogorov :
 
-{% note "**Théorème**" %}
+{% proposition "", "Théorème" %}
 La complexité de Kolmogorov n'est pas calculable.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Supposons que la complexité de Kolmogorov soit calculable. Notons `Kolmogorov(n)`{.language-} un algorithme la calculant et $K$ le nombre de caractères de celui-ci.

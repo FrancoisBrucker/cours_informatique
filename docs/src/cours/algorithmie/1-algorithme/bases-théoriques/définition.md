@@ -4,7 +4,7 @@ title: Définitions d'un algorithme
 
 eleventyNavigation:
     prerequis:
-        - "/cours/misc/fonctions-ensembles/"
+        - "/cours/misc/ensembles-fonctions/"
 
 eleventyComputed:
   eleventyNavigation:
@@ -239,9 +239,9 @@ Même si le programme ne s'arrête pas, chaque étape est bien finie :
 
 La conséquence fondamentale de ceci est que :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Un programme ne peut manipuler que des données écrites sous forme d'une suite finie d'un ensemble fini.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Comme une donnée doit être lue en temps fini, elle doit être composée d'une liste finie d'éléments. Si le nombre d'éléments possibles était infini, il faudrait une description infinie de chaque instruction qui l'utiliserait.
@@ -273,11 +273,11 @@ Or :
 
 <span id="paramètres-binaires"></span>
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Il existe [une injection](https://fr.wikipedia.org/wiki/Injection_(math%C3%A9matiques)) entre $\mathcal{A}^\star$ et $\\{0, 1\\}^\star$ pour tout alphabet $\mathcal{A}$.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 On va le montrer avec les chaînes de caractères pour se fixer les idées mais la généralisation à tout alphabet $\mathcal{A}$ est triviale.
@@ -323,9 +323,9 @@ La proposition précédente montre que l'on peut représenter toute suite finie 
 Un caractère (`0` ou `1`) [est appelé **_bit_**](https://fr.wikipedia.org/wiki/Bit).
 {% enddefinition %}
 
-{% note "**Proposition**" %}
+{% proposition %}
 Un programme ne peut manipuler que des suites finies de bits.
-{% endnote %}
+{% endproposition %}
 
 Cependant n'utiliser que des suites finies de bits pour nos programmes les rendrait illisibles. On définit donc d'autres types qui représentent nos données. Une suite finie de bits pourra alors être interprétée selon les cas comme :
 
@@ -372,10 +372,10 @@ On vient de voir que tous les objets manipulables par des programmes peuvent êt
  
 <div id="proposition-cartésien"></div>
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Il existe une injection de $\\{0, 1\\}^\star \times \\{0, 1\\}^\star$ dans $\\{0, 1\\}^\star$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 On peut utiliser l'encodage suivant :
@@ -449,9 +449,9 @@ On se place ici dans le cadre précédent où un programme prend en paramètre u
 
 De la définition d'un algorithme on peut donc déjà conclure que :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Il existe une infinité d'algorithmes différents.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Le texte ci-dessous est un algorithme de deux instructions :
 
@@ -471,9 +471,9 @@ On y reviendra, mais savoir ce que fait un algorithme n'est pas un problème sim
 
 On peut cependant aussi démontrer que :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Il existe une infinité d'algorithmes faisant des choses deux à deux différentes.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Considérons la famille $A_k$ d'algorithmes ($k > 0$) définis tels que $A_k$ soit constitué d'une seule instruction :
@@ -492,14 +492,14 @@ Il y a donc **beaucoup** d'algorithmes possibles... mais en réalité pas tant q
 
 D'après ce qui précède, un algorithme est un texte. On peut alors considérer que les symboles formant la description de chaque instruction sont des caractères pris dans l'alphabet [Unicode](https://fr.wikipedia.org/wiki/Unicode). De là :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Un **_programme_** est une suite finie $c_1 \dots c_n$ où :
 
 - $c_i \in \mathcal{U}$ pour tout $1 \leq i \leq n$
 - avec $\mathcal{U}$ l'ensemble des caractères [Unicode](https://fr.wikipedia.org/wiki/Unicode), $\vert \mathcal{U} \vert = 159801$.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Un programme est composé d'une suite finie d'instructions. Comme chaque instruction peut être nommée par un texte et que chaque instruction est décrite par un texte en français, tout algorithme est une suite de caractères Unicode.
 {% enddetails %}
@@ -507,9 +507,9 @@ Un programme est composé d'une suite finie d'instructions. Comme chaque instruc
 Bref, les programmes correspondent à un sous-ensemble de l'ensemble des chaînes de caractères écrites en Unicode. On peut alors utiliser [la proposition sur les suites binaires](./#paramètres-binaires) pour avoir la proposition suivante :
 
 <div id="proposition-encodage-algorithme"></div>
-{% note "**Proposition**" %}
+{% proposition %}
 On peut associer à tout programme un entier unique. C'est-à-dire qu'il existe une injection $f$ de l'ensemble $\mathcal{P}$ de tous les programmes vers l'ensemble des entiers.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Comme tout programme est une suite finie $c_1 \dots c_n$ de caractères Unicode, on utilise la technique de [la proposition sur les suites binaires](./#paramètres-binaires) puis on lui associe un nombre unique écrit en base 2.
 
@@ -519,19 +519,19 @@ Comme tout programme est une suite finie $c_1 \dots c_n$ de caractères Unicode,
 On en déduit immédiatement la proposition suivante :
 
 <span id="proposition-nb-dénombrable-algorithmes"></span>
-{% note "**Proposition**" %}
-Il y a exactement autant de programmes différents que de nombres entiers : l'ensemble des programmes est [dénombrable](/cours/misc/fonctions-ensembles/fonctions-cardinalité/#dénombrable).
-{% endnote %}
+{% proposition %}
+Il y a exactement autant de programmes différents que de nombres entiers : l'ensemble des programmes est [dénombrable](/cours/misc/ensembles-fonctions/cardinaux/#dénombrable).
+{% endproposition %}
 {% details "preuve", "open" %}
 
-Soit $f: \mathcal{P} \rightarrow \mathbb{N}$ une injection associant un entier à chaque programme. Comme il y a une infinité de programmes différents, $f(\mathcal{P})$ est une partie infinie de $\mathbb{N}$ : elle est donc [dénombrable](/cours/misc/fonctions-ensembles/fonctions-cardinalité/#dénombrable). Enfin, $f$ est une bijection de $\mathcal{P}$ sur son image $f(\mathcal{P})$ : l'ensemble des programmes est en bijection avec $\mathbb{N}$.
+Soit $f: \mathcal{P} \rightarrow \mathbb{N}$ une injection associant un entier à chaque programme. Comme il y a une infinité de programmes différents, $f(\mathcal{P})$ est une partie infinie de $\mathbb{N}$ : elle est donc [dénombrable](/cours/misc/ensembles-fonctions/cardinaux/#dénombrable). Enfin, $f$ est une bijection de $\mathcal{P}$ sur son image $f(\mathcal{P})$ : l'ensemble des programmes est en bijection avec $\mathbb{N}$.
 
 {% enddetails %}
 
 La preuve ci-dessus repose sur le fait que deux ensembles ont même cardinal s'il existe une bijection entre eux. Évidente pour les ensembles finis, cette définition permet de comparer la taille des ensembles infinis et donne des résultats contre-intuitifs : il y a autant d'entiers pairs que d'entiers, autant de fractions que d'entiers, mais strictement plus de réels que d'entiers. Ces notions sont détaillées dans les rappels :
 
 {% aller %}
-[Cardinalité des ensembles](/cours/misc/fonctions-ensembles/fonctions-cardinalité/#cardinalité)
+[Cardinalité des ensembles](/cours/misc/ensembles-fonctions/cardinaux/)
 {% endaller %}
 
 D'un point de vue informatique, on conclut de cette partie que tout ce qu'on manipule en informatique sont des suites finies de `0` et de `1`, que ce soit les données ou les programmes eux-mêmes :

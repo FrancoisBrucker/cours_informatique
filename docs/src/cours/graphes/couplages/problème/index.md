@@ -71,9 +71,9 @@ algorithme couplage_glouton(G: Graphe<Sommet>) → { {Sommet} }
 
 Cet algorithme est très simple et il est clair qu'il peut trouver un couplage maximum s'il prend les arêtes dans un _bon_ ordre. Mais même si l'ordre est quelconque il ne peut pas être si mauvais que ça :
 
-{% note "**Proposition**" %}
+{% proposition %}
 L'algorithme précédent est à [performance garantie](/cours/algorithmie/design-algorithmes/algorithmes-gloutons/principe/#définition-performance-garantie) de $1/2$ (il a au pire 2 fois moins d'arêtes qu'un couplage maximum).
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Il est tout d'abord clair que le couplage $M$ obtenu par l'algorithme est maximal puisque toute arête rejetée possède une de ses extrémité couverte par $M$. De là, si $M^\star$ un couplage maximum alors chacune de ses arêtes a au moins 1 de ses sommets couvert par $M$ (soit l'arête est dans $M$ soit elle a été rejetée au cours de l'algorithme).
@@ -102,9 +102,9 @@ Cet algorithme glouton montre que si l'on cherche rapidement une solution (l'alg
 
 Couplage maximum et [couverture minimale](../../introduction/cliques-stables/#problème-graphe-couverture) sont deux problèmes intimement liés. En effet :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $M$ est un couplage et $K$ une couverture d'un graphe, on a évidemment $\vert M \vert \leq \vert K \vert$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 S'il existait une couverture à strictement moins de $\vert M \vert$ sommets, il existerait une arête $xy$ de $M$ dont aucun des sommets ne serait dans la couverture, ce qui est impossible (puisque $xy$ est ue arête du graphe).
 
@@ -112,10 +112,10 @@ S'il existait une couverture à strictement moins de $\vert M \vert$ sommets, il
 
 On a alors immédiatement la proposition suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $G=(V, E)$ un graphe. La cardinalité minimum de ses couvertures est plus grande la cardinalité maximum de ses couplages.
 
-{% endnote %}
+{% endproposition %}
 
 Attention, ce n'est pas forcément égal dans le cas général.
 
@@ -125,14 +125,14 @@ En reprenant notre exemple de départ, le graphe admet un couplage parfait à 5 
 
 Mais ce lien nous permet déjà de trouver une 2-approximation au problème de la couverture :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $G=(V, E)$ un graphe et $M=\\{x_1y_1, \dots, x_ky_k\\}$ un de ses couplages obtenu par l'algorithme glouton.
 
 Alors :
 
 - l'ensemble $K = \cup_{k} \\{ \\{x_i, y_i\\} \\}$ est une couverture de $G$
 - toute couverture de $G$ possède au moins $k$ sommets.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 1. S'il existait une arête $uv$ dans le graphe tels que $u$ et $v$ soient ouvert dans $M$, alors l'algorithme glouton l'aurait prise.

@@ -277,14 +277,14 @@ Si la série harmonique arrive dans le calcul des complexités c'est que l'on ch
 
 <div id="Hn-équivalent"></div>
 
-{% note "**Proposition**" %}
+{% proposition %}
 <div>
 $$
 \ln(n + 1) \leq H(n) \leq \ln(n) + 1
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open"%}
 
 Soit $f(x) = \ln(1+x) - x$ définie sur $]-1, +\infty[$. Comme $f'(x) = \frac{1}{1+x} -1 = \frac{-x}{1+x}$, on a que $f$ atteint son minimum en 0 : $f(x) \geq f(0) = 0$ pour tout $x$ de $]-1, +\infty[$ : $x \geq \ln(1+x)$ sur $]-1, +\infty[$.
@@ -335,19 +335,19 @@ $$
 
 Ce qui amène directement à :
 
-{% note "**Corollaire**" %}
+{% proposition "", "Corollaire" %}
 <div>
 $$
 \sum\limits_{i=1}^{n} \frac{1}{i} \underset{+\infty}{\sim} \ln(n)
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 
 Et à ça :
 
 
-{% note "**Corollaire**" %}
+{% proposition "", "Corollaire" %}
 
 <div>
 $$
@@ -355,13 +355,13 @@ H(n) = \Theta(\ln(n))
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 
 ## <span id="comparaison-intégrale"></span>Comparaison série-intégrale
 
 Lorsque le terme général d'une somme est une fonction monotone de l'indice, on peut encadrer la somme par des intégrales. C'est une technique très efficace pour obtenir rapidement des ordres de grandeur en $\Theta$.
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soient $m \leq n$ deux entiers et $f$ une fonction continue.
 
 Si $f$ est **croissante** sur $[m-1, n+1]$ :
@@ -380,7 +380,7 @@ $$
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Supposons $f$ croissante. Pour tout entier $i$ de $[m, n]$ :
@@ -565,7 +565,7 @@ La série est croissante et bornée, elle converge.
 
 On va donner la preuve du lien ci-dessus, que l'on doit à Papadimitriou (1973). Son intérêt est qu'elle n'a pas besoin d'intégrale ou de méthodes d'analyse, juste un petit polynôme et l'utilisation de fonctions trigonométriques simples.
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Pour tout $0 < x < \frac{\pi}{2}$ on a :
 <div>
@@ -573,7 +573,7 @@ $$
 \sin(x) < x < \tan(x)
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% details "preuve","open" %}
 
 Soient les deux fonctions définies sur $[0, \frac{\pi}{2}[$ :
@@ -627,14 +627,14 @@ $$
 
 On utilise alors le fait que :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 <div>
 $$
 \sum\limits_{k=1}^n\cot^2(\frac{k\pi}{2n+1}) = \frac{n(2n-1)}{3}
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% details "preuve","open" %}
 
 <div>
@@ -691,11 +691,11 @@ $$
 
 Comme : $\lim\limits_{n\to +\infty} \frac{2n(2n-1)}{(2n+1)^2} = 1$ et $\lim\limits_{n\to +\infty} \frac{n}{(2n+1)^2} = 0$ on a bien le résultat attendu :
 
-{% note "**Théorème**" %}
+{% proposition "", "Théorème" %}
 <div>
 $$
 \lim\limits_{n\to +\infty} \sum\limits_{k=1}^n\frac{1}{k^2} = \frac{\pi^2}{6}
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}

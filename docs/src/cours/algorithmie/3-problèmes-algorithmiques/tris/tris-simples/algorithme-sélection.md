@@ -98,11 +98,11 @@ $$
 
 Le nombre d'itérations est le même quel que soit le tableau, on a donc :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité de l'algorithme `sélection`{.language-} est ($n$ est la taille du tableau passé en entrée) :
 
 - la **complexité min** vaut $\Theta(n^2)$
 - la **complexité (max)** vaut $\Theta(n^2)$
 - la **complexité en moyenne** vaut également $\Theta(n^2)$ (car les complexités min et max sont égales)
 
-{% endnote %}
+{% endproposition %}

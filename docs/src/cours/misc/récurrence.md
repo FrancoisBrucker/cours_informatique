@@ -35,9 +35,9 @@ alors $P(n)$ est vraie pour tout $n \geq n_0$.
 
 Les entiers sont donnés, on peut donc démontrer que ce raisonnement permet bien de prouver que $P(n)$ est vraie :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Le raisonnement par récurrence simple est valide : si une propriété $P$ vérifie l'initialisation et l'hérédité, alors pour tout entier $n \geq n_0$ on peut démontrer que $P(n)$ est vraie.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Soit $P$ vérifiant l'initialisation et l'hérédité et soit $n \geq n_0$ un entier. L'initialisation donne $P(n_0)$, puis l'hérédité appliquée successivement à $n_0, n_0 + 1, \dots, n - 1$ donne la chaîne d'implications :
 
@@ -71,9 +71,9 @@ Il est fréquent que l'hérédité ne fonctionne qu'à partir d'un certain rang 
 
 Malgré son nom, la récurrence forte n'est pas plus puissante que la récurrence simple :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La récurrence forte se démontre à partir de la récurrence simple.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 On suppose que $P$ vérifie les hypothèses de la récurrence forte et on considère la propriété $Q(n)$ : « $P(m)$ est vraie pour tout $n_0 \leq m \leq n$ ». Montrons $Q$ par récurrence simple :
 
@@ -85,21 +85,17 @@ $Q(n)$ est donc vraie pour tout $n \geq n_0$, et $P(n)$ aussi puisque $Q(n)$ imp
 
 ## <span id="récurrence-bien-fondée"></span>Récurrence sur un ordre bien fondé
 
-La récurrence forte utilise uniquement le fait que l'on ne peut pas descendre indéfiniment dans les entiers. On peut alors généraliser le raisonnement par récurrence à tout ensemble muni d'un ordre ayant cette propriété.
-
-{% definition "Ordre bien fondé" %}
-Un ordre strict $\prec$ sur un ensemble $E$ est **_bien fondé_** s'il n'existe pas de suite infinie strictement décroissante $x_0 \succ x_1 \succ x_2 \succ \dots$ d'éléments de $E$.
-{% enddefinition %}
+La récurrence forte utilise uniquement le fait que l'on ne peut pas descendre indéfiniment dans les entiers. On peut alors généraliser le raisonnement par récurrence à tout ensemble muni d'un ordre ayant cette propriété, c'est-à-dire d'un [ordre bien fondé](/cours/misc/ensembles-fonctions/cardinaux/#ordre-bien-fondé) : un ordre strict $\prec$ sur un ensemble $E$ pour lequel il n'existe pas de suite infinie strictement décroissante $x\_0 \succ x\_1 \succ x\_2 \succ \dots$ d'éléments de $E$.
 
 L'ordre $<$ est bien fondé sur $\mathbb{N}$ mais pas sur $\mathbb{Z}$ (la suite $0 > -1 > -2 > \dots$ est infinie) ni sur les rationnels positifs (la suite $1 > \frac{1}{2} > \frac{1}{4} > \dots$ est infinie).
 
-{% note "**Proposition (récurrence bien fondée)**" %}
+{% proposition "récurrence bien fondée" %}
 Soit $\prec$ un ordre bien fondé sur $E$ et $P(x)$ une propriété dépendant d'un élément $x \in E$. Si :
 
 - **hérédité** : pour tout $x \in E$, si $P(y)$ est vraie pour tout $y \prec x$ alors $P(x)$ est vraie,
 
 alors $P(x)$ est vraie pour tout $x \in E$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Supposons qu'il existe $x_0 \in E$ tel que $P(x_0)$ soit fausse. Par hérédité, il existe forcément $x_1 \prec x_0$ tel que $P(x_1)$ soit fausse, puis $x_2 \prec x_1$ tel que $P(x_2)$ soit fausse, et ainsi de suite. On construit ainsi une suite infinie strictement décroissante, ce qui est impossible puisque l'ordre est bien fondé.
 {% enddetails %}
@@ -112,9 +108,9 @@ La récurrence forte est le cas particulier $E = \\{n \mid n \geq n_0\\}$ muni d
 
 On définit l'ordre lexicographique sur $\mathbb{N}^2$ par $(m', n') \prec (m, n)$ si $m' < m$, ou si $m' = m$ et $n' < n$. C'est l'ordre du dictionnaire : on compare la première coordonnée, puis la seconde en cas d'égalité.
 
-{% note "**Proposition**" %}
+{% proposition %}
 L'ordre lexicographique sur $\mathbb{N}^2$ est bien fondé.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Soit $(m_0, n_0) \succ (m_1, n_1) \succ \dots$ une suite strictement décroissante. La suite des $m_k$ est décroissante (au sens large) dans $\mathbb{N}$, elle est donc constante à partir d'un certain rang $K$. À partir de ce rang, la suite des $n_k$ est strictement décroissante dans $\mathbb{N}$ : elle ne peut pas être infinie.
 {% enddetails %}
@@ -217,6 +213,8 @@ On a finalement montré les deux sens :
 
 - **si on a les entiers, on a la récurrence** : c'est la [preuve de la récurrence simple](#fondement), qui construit pour chaque entier une chaîne finie d'implications,
 - **si on a la récurrence, on a les entiers** : ce sont les axiomes de Peano, où la récurrence suffit, avec $0$ et le successeur, à construire les entiers et leurs opérations.
+
+La théorie des ensembles fait le même lien : les axiomes de Peano supposent qu'il existe un ensemble $\mathbb{N}$, et c'est l'[axiome de l'infini](/cours/misc/ensembles-fonctions/ensembles/#ensembles-infinis) qui le fournit. On y définit $\mathbb{N}$ comme le plus petit ensemble contenant $0$ et stable par successeur, ce qui contient directement l'axiome de récurrence.
 
 {% retenir %}
 La récurrence et les entiers sont les deux faces d'une même notion : les entiers sont exactement ce que l'on atteint depuis $0$ en appliquant le successeur un nombre fini de fois, et la récurrence est exactement le moyen de démontrer une propriété pour tout ce que l'on atteint ainsi.

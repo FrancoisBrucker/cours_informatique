@@ -15,7 +15,7 @@ eleventyComputed:
 
 Dans le cas là où les valuation sont positives trouver un chemin de poids minimum ou un [chemin élémentaire](../../chemins-cycles-connexite#définition-élémentaire) de poids minimum sont deux problème équivalents :
 
-{% note "**Proposition**" %}
+{% proposition %}
 S'il existe un chemin entre $a$ et $b$ dans un graphe orienté $G$, alors **il existe** un pseudo-chemin de longueur minimum. De plus, un pseudo-chemin de longueur minimum est nécessairement **élémentaire**.
 
 Plus généralement, si le graphe $G$ est valué par une fonction $f$ positive ($f: E \rightarrow \mathbb{R}^+$) alors :
@@ -23,7 +23,7 @@ Plus généralement, si le graphe $G$ est valué par une fonction $f$ positive (
 - **il existe** un chemin de poids minimum
 - parmi tous les chemins de poids minimum, ceux de longueur minimum sont **élémentaire**
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Le problème de longueur minimum est un cas particulier de valuation positive (la valeur est toujours égale à 1), on considère donc :
 
@@ -45,10 +45,10 @@ On peut se restreindre à rechercher des **chemins élémentaires** de poids min
 
 Enfin, une propriété fondamentale des chemins de poids minimum pour des graphes valués positivement — et le moteur des algorithmes qui permettent de trouver des chemins de poids minimum — est qu'un chemin de poids minimum est lui-même composé de chemin de poids minimum :
 
-{% note "**Proposition : Programmation dynamique**" %}
+{% proposition "Programmation dynamique" %}
 Soit $c = v_0 \dots v_{k-1}$ un chemin de longueur minimum entre $v_0$ et $v_{k-1}$ pour un graphe orienté valué positivement $(G, f)$. Alors pour tout $0 \leq i < j < k$ : $c'= v_{i} \dots v_j$ est un chemin de longueur minimum entre $v_i$ et $v_j$
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve" %}
 S'il existait un chemin $c'' = w_0 \dots w_{k'-1}$ entre $v_i$ et $v_j$ de poids strictement plus petit que $c'$, alors le pseudo-chemin : $c^\star = v_0\dots v_{i-1} w_0 \dots w_{k'-1} v_{j+1} \dots v_{k-1}$ serait de poids strictement plus petit que $c$. Comme de tout pseudo-chemin on peut extraire un chemin élémentaire (en supprimant itérativement les boucles) on peut _raffiner_ $c^\star$ en un chemin élémentaire entre $v_0$ et $v_{k-1}$ de poids strictement plus petit que $c$, ce qui est impossible par hypothèse.
 

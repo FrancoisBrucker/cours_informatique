@@ -28,9 +28,9 @@ Si cela arrive, on peut contracter la corolle en un seul sommet, les arêtes par
 
 Aucune autre arête contracté ou partant de la corolle (les arêtes vertes) ne peut être dans le couplage. On a alors la propriété fondamentale suivante de l'algorithme :
 
-{% note "**Proposition**" %}
+{% proposition %}
 S'il existe un chemin augmentant dans le graphe contracté, il existe un chemin augmentant dans le graphe initial.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Plusieurs cas sont à envisager :
@@ -62,9 +62,9 @@ On peut transformer petit à petit notre graphe. Si on a pas de chance, on obtie
 
 Enfin, toute cette construction se fait de plus de façon polynomiale !
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité de recherche d'un chemin augmentant dans un graphe $G$ est en $mathcal{O}(e(G)\cdot v(G) + v(G)^2)$ opérations.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Si l'on trouve une fleur, il faut la contracter, ce qui prend $\mathcal{O}(n)$ opération puis relancer l'algorithme, ce que l'on peut être obligé de faire $\mathcal{O}(n)$ fois.
@@ -73,17 +73,17 @@ Si l'on trouve une fleur, il faut la contracter, ce qui prend $\mathcal{O}(n)$ o
 
 Comme pour les graphes connexes, $e(G) \geq v(G)-1$ on a :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité de recherche d'un chemin augmentant dans un graphe connexe est en  $\mathcal{O}(e(G)\cdot v(G))$ opérations.
-{% endnote %}
+{% endproposition %}
 
 ## Algorithme
 
 Identique que pour le graphe biparti, on cherche au pire $\mathcal{O}(v(G))$ fois à augmenter notre couplage. On en déduit que :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité de recherche d'un couplage maximum dans un graphe connexe est en  $\mathcal{O}(e(G)\cdot v(G)^2)$ opérations.
-{% endnote %}
+{% endproposition %}
 
 ## Propriétés des Couplage parfait et maximum dans un graphe quelconque
 

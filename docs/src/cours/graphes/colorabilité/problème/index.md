@@ -24,9 +24,9 @@ Soit $G=(V, E)$ un graphe. Une **_$k$-coloration des arêtes_** $G$ est une fonc
 
 On peut tout de suite appliquer à la coloration des arêtes la propriété évidente de la coloration des sommets :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si un graphe $G$ admet une **_$k$-coloration_** de ses arêtes, il admet également une coloration avec exactement $k \leq k' \leq v(G)$ couleurs.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Il suffit de remplacer une des couleurs par plusieurs autres.
 {% enddetails %}
@@ -85,7 +85,7 @@ $K_{2n-1}$ possède $m = (2n-1)\cdot (n-1)$ arêtes. Comme tout sommet est de de
 
 Le lecteur attentif aura remarqué que la notion de colorabilité des arêtes se rapproche de la notion [de couplage](../../couplages) : la $k$ colorabilité des arêtes correspond à une partition en couplages de $G$. Ce qui permet de borner notre problème :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour tout graphe $G$ on a :
 
 <div>
@@ -93,7 +93,7 @@ $$
 \Delta(G)\leq \chi'(G) \leq e(G)
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% info %}
 Pour un graphe $G$, $\Delta(G)$ est [la valeur du plus grand degré](../../introduction/structure/#degré-max-min-graphe).
 {% endinfo %}

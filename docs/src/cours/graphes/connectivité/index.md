@@ -87,9 +87,9 @@ On teste pour chaque paire. Donc $\vert V\vert^2$ flots max à trouver, ce qui d
 
 On peut aller plus rapidement en prouvant la proposition suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 En supposant une numérotation de $0$ à $n-1$ de $V$ ($V = \\{x_0, \dots, x_{n-1}\\}$), la forte arc-connectivité de $G = (V, E)$ est le minimum de $N(x_i, x_{i+1})$ lorsque $i$ varie de $0$ à $n-1$ et avec $x_n = x_0$.
-{% endnote %}
+{% endproposition %}
 
 {% exercice %}
 Démontrer par l'absurde la proposition précédente.

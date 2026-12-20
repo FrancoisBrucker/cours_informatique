@@ -179,11 +179,11 @@ On note $\delta_f(x, y)$ la longueur min d'un chemin entre $x$ et $y$ dans $G_f$
 
 La proposition suivante va être la pierre angulaire de la preuve de polynomialité :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Pour tous sommets $x$ de $G$ on a $\delta_f(s, x) \leq \delta_{f'}(s, x)$
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 On suppose par l'absurde qu'il existe une étape de l'algorithme tel que $\delta_f(s, y) > \delta_{f'}(s, y)$.
@@ -236,11 +236,11 @@ Ce qui est impossible, contredit notre hypothèse et termine la preuve par l'abs
 
 Cette augmentation des chemins de longueur minimum entre la source et tout autre sommet des graphes d'écart va borner le nombre de fois ou un arc peut apparaître et disparaître des graphes d'écart et par là borner le nombre d'étapes de l'algorithme.
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Le nombre de fois où un arc $xy$ peut disparaître d'un graphe d'écart est de l'ordre de $\mathcal{O}(v(G))$.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Si un arc $xy$ disparaît que graphe d'écart $G_f$ c'est qu'il était sur le chemin $c_f$ et donc que $\delta_f(s, y) = \delta_f(s, x) + 1$.
@@ -265,11 +265,11 @@ Comme la longueur d'un chemin minimum ne peut dépasser $v(G)$ l'arc $xy$ ne peu
 
 La preuve précédente nous borne le nombre d'étapes :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Le nombre maximum d'étape de l'algorithme de Edmonds-Karp est de l'ordre de $\mathcal{O}(v(G)\cdot e(g))$.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 A chaque étape au moins un arc va apparaître (et son opposé disparaître), comme le même arc ne peut apparaître qu'au pire $\mathcal{O}(v(G))$ et qu'il y a $e(G)$ arc, on en conclut que le nombre d'étape est borné par $\mathcal{O}(v(G)\cdot e(g))$ (à chaque itération un seul arc apparaît).
@@ -278,10 +278,10 @@ A chaque étape au moins un arc va apparaître (et son opposé disparaître), co
 
 En conclusion, comme chaque étape se fait en $\mathcal{O}(e(g))$ opérations, on en déduit :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Le complexité de l'algorithme de Edmonds-Karp est de l'ordre de $\mathcal{O}(v(G)\cdot e(g)^2)$.
 
-{% endnote %}
+{% endproposition %}
 
 Si l'on ne veut pas de surprise ou que la valeur max du flot est trop grande, on préférera donc cet algorithme plutôt que celui de Ford et Fulkerson.

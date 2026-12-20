@@ -109,11 +109,11 @@ On ne peut s'arrêter sur un 1 que si l'on choisit la transition `(UN, 0)`. On n
 
 La machine de Turing non déterministe est un outil théorique très puissant car il permet de démontrer simplement beaucoup de théorèmes d'informatique théorique. Cependant, **elle ne permet pas de faire plus de chose qu'une machine normale**.
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour toute machine de Turing non déterministe, on peut créer une machine de Turing _normale_ qui reconnaîtra les même entrées.
 
 De plus, si la machine de Turing non déterministe décide son langage. la machine de Turing associée également.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Soit $M$ une machine de Turing non déterministe à $Q$ états. On va construire une machine de Turing déterministe sous la forme d'un pseudo-code, qui simule $M$.
 
@@ -138,14 +138,14 @@ Notez que dans la preuve précédente on a bien besoin que la machine s'arrête 
 
 Comme la machine de Turing non déterministe est polynomiale on a de plus :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Une machine de Turing non déterministe polynomiale est équivalente à une machine de Turing de complexité exponentielle.
-{% endnote %}
+{% endproposition %}
 
 La machine de Turing non déterministe n'est qu'une façon plus simple de décrire les mêmes choses. Dans notre cas, cela va unifier la définition des classes $P$ et $NP$. En effet :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $M$ une machine de Turing non déterministe polynomiale. Le vérifieur $v(E, C)$ avec $v$ une entrée et $C$ une suite de transition possible qui consiste à exécuter $M$ en choisissant itérativement les les élément de $C$ est un vérifieur efficace du langage de $M$.
-{% endnote %}
+{% endproposition %}
 
 Si on rend déterministe la machine non déterministe exemple, on voit qu ele non déterministe permet de simuler une boucle tant que non `101` avancer de 1 case vers la droite : le non-déterminisme est une façon de condenser une énumération de choix.

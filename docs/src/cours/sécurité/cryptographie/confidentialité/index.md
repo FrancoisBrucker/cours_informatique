@@ -149,9 +149,9 @@ On voit bien l'intérêt pour le chiffrement de ce type de fonction : on cache d
 
 Ces deux problèmes sont (très fortement) soupçonnées de faire partie de ce type de fonctions. Seulement soupçonné car on a la proposition suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 S'il existe des fonctions à sens unique, alors $P \neq NP$
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Dérive directement de ce que l'[on a vu avec le problème SAT](/cours/algorithmie/problème-SAT/#algorithme-SAT) : il est équivalent pour SAT de trouver une entrée si on a la solution que de trouver la solution si on a une entrée. On a donc l'implication suivante : Si $P = NP$ alors il ne peut exister de fonction à sens unique.
 {% enddetails %}
@@ -207,14 +207,14 @@ Avoir un CPRNG suffit pour garantir un chiffrement de Vernam sémantiquement sé
 
 <span id="chiffre-CPRNG"></span>
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $G: \\{0, 1\\}^s \rightarrow \\{0, 1\\}^n$, avec $s <<n$ est un  CPRNG, alors :
 
 - $E(k, m) = G(k) \oplus m$
 - $D(k, m) = E(k, m)$
 
 est une méthode de chiffrement sécurisée.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Soit $A$ un algorithme efficace d'aun adversaire du jeu de la reconnaissance avec deux mots $m_0$ et $m_1$. Son avantage vaut :
@@ -354,7 +354,7 @@ On a alors le schéma de chiffrement suivant, qui modifie le vecteur d'initialis
 
 Ce schéma est bien sécurisé si $F$ l'est et que la place prise par le compteur n'est pas trop grande :
 
-{% note "**proposition**" %}
+{% proposition %}
 $F: \\{0, 1\\}^s \times \\{0, 1\\}^t \rightarrow \\{0, 1\\}^t$ est une fonction pseudo-aléatoire sécurisée et $m$ un message de taille $l\cdot t$ alors :
 
 <div>
@@ -364,7 +364,7 @@ $$
 </div>
 
 Est un chiffre sécurisé.
-{% endnote %}
+{% endproposition %}
 {% info %}
 L'opérateur $\\;\\|\\;$ est la concaténation.
 {% endinfo %}

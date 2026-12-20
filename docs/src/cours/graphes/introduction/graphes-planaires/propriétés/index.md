@@ -160,9 +160,9 @@ Cette formule est remarquable ! Elle a été utilisée pour la première fois en
 <div id="degré-5-6"></div>
 
 
-{% note "**Proposition (Wernicke, 1904)*" %}
+{% proposition "Wernicke, 1904" %}
 Toute triangulation d'un graphe planaire de degré minimal au moins 5 contient un sommet de degré 5 adjacent à un sommet de degré au plus 6.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 On va associer à chaque sommet $x$ du graphe une charge $c(x) = 6-\delta(x)$. Pour notre graphe, seul les sommets de degré 5 on une charge positive (valant 5). On va ensuite appliquer la règle suivante : "tout sommet de degré 5 va donner 1/5 de ses charges à chacun de ses voisins".

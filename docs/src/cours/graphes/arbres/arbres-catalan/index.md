@@ -131,7 +131,7 @@ On appelle cette bijection : fille aînée (enfant 0), sœur cadette (enfant 1).
 
 On en déduit qu'il y a autant d'arbres de catalan à $n$ sommets que d'arbres planaires à $n$ sommets :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Le nombre $C_n$ d'arbres de Catalan à $n$ sommets est égal au nombre [de chemins de Dyck](../arbres-planaires/#proposition-bijection-Dyck) de taille $2n$ :
 
 <div>
@@ -139,7 +139,7 @@ $$
 C_n = \frac{1}{n + 1}\binom{2n}{n}
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% definition "Nombres de Catalan" %}
 Les $C_n$ sont appelé [nombres de catalan](https://fr.wikipedia.org/wiki/Nombre_de_Catalan)
 {% enddefinition %}
@@ -212,10 +212,10 @@ Où :
 
 La beauté de la méthode symbolique est que cette équation de récurrence est aussi vraie pour les séries formelles représentant ces ensembles (on admettra cette proposition).
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $\mathcal{A}$ et $\mathcal{B}$ sont deux ensembles associées à leurs séries formelles $A(z)$ et $B(z)$, alors l'ensemble $\mathcal{A} + \mathcal{B}$ formé de l'union disjointe de $\mathcal{A}$ et $\mathcal{B}$ est associé à la série formelle $A(z) + B(z)$.
 
-{% endnote %}
+{% endproposition %}
 {% info %}
 On utilise la définition $\sum_{n\geq 0}A_nz^n + \sum_{n\geq 0}B_nz^n \coloneqq \sum_{n\geq 0}(A_n + B_n)z^n$
 {% endinfo %}
@@ -229,10 +229,10 @@ $$
 </div>
 {% enddetails %}
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $\mathcal{A}$ et $\mathcal{B}$ sont deux ensembles associées à leurs séries formelles $A(z)$ et $B(z)$, alors l'ensemble $\mathcal{A} \times \mathcal{B}$ formé du produit cartésien de $\mathcal{A}$ et $\mathcal{B}$ est associé à la série formelle $A(z) \cdot B(z)$.
 
-{% endnote %}
+{% endproposition %}
 {% info %}
 On utilise la définition $\sum_{n\geq 0}A_nz^n \times \sum_{n\geq 0}B_nz^n \coloneqq \sum_{n\geq 0}C_nz^n$ avec $C_n = \sum_{0\leq k \leq n}A_kB_{n-k}$.
 
@@ -329,7 +329,7 @@ Le 8ème arbre de Catalan à 4 sommets est donc l'arbre suivant :
 
 Enfin, l'ordonnancement utilisé nous donne encore une autre équation de récurrence permettant de compter les arbres de Catalan :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Le nombre $C_{n}$ d'arbres de Catalan à $n$ sommets satisfait l'équation de récursion suivante :
 
 <div>
@@ -340,7 +340,7 @@ C_{n+1} = \sum_{0\leq k \leq n}C_k \cdot C_{n-k}\\
 \end{cases}
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 
 ## Arbres binaires complet
 
@@ -364,9 +364,9 @@ On retrouve l'arbre de Catalan initial en supprimant toutes les feuilles :
 
 Comme un arbre de Catalan complet à $n$ nœud a $\lceil n/2 \rceil$ feuilles (cela vient du fait que tous les nœuds internes sont de degré 3 à par la racine et de [cet exercice](../définitions/#exercice-3-régulier)) on en déduit :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Le nombre d'arbre de Catalan complet à $n$ sommets est égal au nombre d'arbres de catalan à  $\lfloor n/2 \rfloor$ sommets.
-{% endnote %}
+{% endproposition %}
 
 Terminons cette partie en définissant la structure des arbres de Catalan complet en utilisant la méthode symbolique.
 

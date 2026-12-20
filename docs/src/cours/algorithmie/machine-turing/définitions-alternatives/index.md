@@ -63,11 +63,11 @@ En appliquant ce procédé à tous les état de la machine, on a maintenant une 
 
 La construction précédente permet d'écrire :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Toute machine de Turing à  accès aléatoire en mémoire peut être simulée par une machine de Turing simple.
 
 Les deux notions sont donc équivalentes.
-{% endnote %}
+{% endproposition %}
 
 ## <span id="plusieurs-curseurs"></span>Machine à plusieurs curseurs
 
@@ -232,11 +232,11 @@ Cela fait tout un tas de transitions, mais on arrive bien à simuler les $2$ cur
 
 ### <span id="curseurs-equivalence"></span>Equivalence avec la machine de Turing classique
 
-{% note "**Proposition**" %}
+{% proposition %}
 Toute machine de Turing à $k$ curseurs peut être simulée par une machine de Turing simple.
 
 Les deux notions sont donc équivalentes.
-{% endnote %}
+{% endproposition %}
 
 ## <span id="plusieurs-rubans"></span>Machine à plusieurs rubans
 
@@ -301,21 +301,21 @@ On modifie également la fonction de transition pour qu'elle se déplace de 2 ca
 
 La procédure précédente peut se généraliser à $k$ rubans et on peut alors simuler une machine à $k$ rubans par une machine à $k$ curseur elle-même simulation par une machine classique :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Toute machine de Turing à $k$ rubans peut être simulée par une machine de Turing simple.
 
 Les deux notions sont donc équivalentes.
-{% endnote %}
+{% endproposition %}
 
 ## Machines à plusieurs curseurs et rubans
 
 On peut bien sur combiner les deux approches et construire une machine de Turing à $k$ rubans et $k'$ curseurs répartis sur les rubans. Mais, comme vous devez vous en douter :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Toute machine de Turing à $k$ rubans et $k'$ curseurs peut être simulée par une machine de Turing simple.
 
 Les deux notions sont donc équivalentes.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 En utilisant les technique de preuve précédentes on arrive facilement à montrer que :
 
@@ -374,11 +374,11 @@ On construit la fonction de transition de la machine à $\mathcal{A}-1$ ruban te
 
 On a donc simulé une machine de Turing d'alphabet $\mathcal{A}$ par une machine de TUring à $k$ rubans et comme une machine de Turing à $k$ rubans peut être simulée par une machine de Turing, on en conclut :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Toute machine de Turing d'alphabet $\mathcal{A}$ peut être simulée par une machine de Turing simple.
 
 Les deux notions sont donc équivalentes.
-{% endnote %}
+{% endproposition %}
 
 ## <span id="MT-01#"></span>Machine de Turing `01#`
 
@@ -400,9 +400,9 @@ La fait d'accepter de ne pas se déplacer permet des transitions de type $\delta
 
 Mais, comme toujours, ce n'est qu'une facilité d'écriture, on ne peut faire plus qu'avec une machine de Tuning _simple_ :
 
-{% note "**Proposition**" %}
+{% proposition %}
 On peut simuler une machine de Turing `01#` à plusieurs rubans et plusieurs curseurs par une machine de Turing.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open"  %}
 Il nous faut juste montrer que l'ajout de transitions où le curseur d'un ruban ne bouge pas peut être simulé par une machine de Turing.
 

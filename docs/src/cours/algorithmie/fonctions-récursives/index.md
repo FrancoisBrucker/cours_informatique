@@ -31,9 +31,9 @@ Nous avons vu que les fonctions primitives récursives étaient des fonctions ca
 
 La fonction d'Ackermann n'est pas primitive récursive, on va le voir, mais si on fixe son premier paramètre fixé, elle l'est :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La fonction $A_m(n) = \text{Ack}(m, n)$ est primitive récursive pour tout $m$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Par récurrence sur $m$.
 
@@ -90,7 +90,7 @@ La somme de droite a $k$ termes : par hypothèse de récurrence, il existe $m$ t
 
 La preuve que la fonction d'Ackermann n'est pas récursive primitive est éclairante : on montre qu'elle croit trop vite pour être primitive récursive.
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour toute fonction récursive primitive $f(x_1, \dots, x_n)$ il existe $K_f$ tel que pour tous $(x_1, \dots, x_n) \in \mathbb{R}^n$ :
 
 <div>
@@ -99,7 +99,7 @@ f(x_1, \dots, x_n) \leq \text{Ack}(K_f, \sum_{1\leq i \leq n}x_i)
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Comme l'ensemble des fonctions récursives primitives est l'ensemble minimum des fonctions contenant les fonctions primitives de base et stable par composition et récursion, il suffit de montrer que :
@@ -161,9 +161,9 @@ $$
 
 La proposition précédente montre que toute fonction récursive primitive est majorée par une fonction d'Ackermann, ce qui va nous permettre de conclure la preuve :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La fonction d'Ackermann n'est pas récursive primitive.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Si la fonction d'Ackermann était primitive récursive, la fonction : $A(n) = \text{Ack}(n, n) = \text{Ack} \circ [\pi^1_1, \pi^1_1]$ l'est aussi.
 

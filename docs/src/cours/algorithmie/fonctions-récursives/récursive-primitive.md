@@ -284,9 +284,9 @@ $$
 
 Comme toute composition finie d'algorithme reste un algorithme, on a la proposition suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Les fonctions récursives primitives sont calculables.
-{% endnote %}
+{% endproposition %}
 
 Ca n'a pas l'air comme ça, mais les fonctions récursives primitives permettent de créer toutes les fonctions arithmétiques usuelles (voir [arithmétique de Peano](https://fr.wikipedia.org/wiki/Axiomes_de_Peano)) et ont été utilisées par Gödel pour montrer son [célèbre théorème d'incomplétude](https://perso.ens-lyon.fr/natacha.portier/enseign/logique/GoedelParAlex.pdf).
 

@@ -83,7 +83,7 @@ Il suffit de prendre un des deux sommets rouge à l'intersection de la clique de
 
 Terminons par une petite propriété :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour tout graphe $G$ on a :
 
 <div>
@@ -91,7 +91,7 @@ $$
 \alpha(G) + \omega(G) \leq v(G) + 1
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Une clique et un stable ne peuvent partager qu'au plus 1 sommet donc $v(G) - (\alpha(G) - 1) \geq \omega(G)$.
 {% enddetails %}
@@ -169,9 +169,9 @@ La solution du problème stable est aussi la solution de problème clique pour l
 L'exercice précédent nous permet de nous consacrer uniquement au problème clique, la NP-completude du problème stable en découlera immédiatement.
 Il est de plus NP-complet :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Le problème clique est NP-complet.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 On va le montrer par réduction depuis [le problème SAT](/cours/algorithmie/problème-SAT/#3-sat).
 
@@ -198,9 +198,9 @@ S'il existe une solution au problème SAT alors il existe un littéral $l_i^{u_i
 
 Réciproquement toute clique de $G$ ne peut contenir qu'au plus un littéral de chaque clause, donc une clique de taille $K$ contient un littéral par clause que l'on peut positionner à vrai.
 {% enddetails %}
-{% note "**Corollaire**" %}
+{% proposition "", "Corollaire" %}
 Le problème stable est NP-complet.
-{% endnote %}
+{% endproposition %}
 
 En reprenant [l'exemple du problème 3-SAT](/cours/algorithmie/problème-SAT/#3-sat-exemple) :
 
@@ -338,7 +338,7 @@ Cette combinaison de cliques et de stable a été étudiée par Ramsey au début
 
 Il existe plusieurs formulation de ce théorème et des problématiques qu'il traite. Nous allons ici le formuler avec des cliques et des stables :
 
-{% note "**Théorème (Ramsey, 1930)**" %}
+{% proposition "Ramsey, 1930", "Théorème" %}
 Pour tout couple d'entiers $p, q\geq 1$ il existe un entier $R(p, q)$ tel que tout graphe à plus de $R(p, q)$ sommets contienne soit (non exclusif) une clique à $p$ sommets soit un stable à $q$ sommets. De plus, pour $p, q\geq 2$ on a l'inégalité :
 
 <div>
@@ -346,7 +346,7 @@ $$
 R(p, q) \leq R(p-1, q) + R(p, q-1)
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 On prouve le résultat par récurrence sur $r = p + q \geq 2$.
 
@@ -367,7 +367,7 @@ De deux choses l'une :
 
 <div id="R_majoration"></div>
 
-{% note "**Corollaire**" %}
+{% proposition "", "Corollaire" %}
 Pour tout couple d'entiers $p, q\geq 4$ on a :
 
 <div>
@@ -375,7 +375,7 @@ $$
 R(p, q) \leq \binom{p+q-2}{p-1}
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Une récurrence triviale en utilisant la formule du [triangle de Pascal](https://fr.wikipedia.org/wiki/Triangle_de_Pascal).
 {% enddetails %}
@@ -452,7 +452,7 @@ Toutes les vidéos de cette chaîne Youtube sont très bonnes !
 
 Terminons cette partie en exprimant un encadrement de $R(n)$. On commence par adapter [la borne précédente](./#R_majoration) pour trouver une majoration :
 
-{% note "**Théorème (Szekeres, 1935)**" %}
+{% proposition "Szekeres, 1935", "Théorème" %}
 
 Pour tout $n\geq 1$, on a :
 
@@ -461,7 +461,7 @@ $$
 R(n) \leq (1 + o(1))\frac{4^{n-1}}{\sqrt{\pi \cdot n}}
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 On utilise [la formule de Stirling](https://fr.wikipedia.org/wiki/Formule_de_Stirling#%C3%89quivalent_du_coefficient_binomial_central) : $\binom{2p}{p} \sim \frac{4^{n}}{\sqrt{\pi \cdot n}}$.
@@ -524,7 +524,7 @@ $K = 2^{n/2}$, alors : $\binom{K}{n} < \frac{K^n}{n!} < \frac{2^{n^2/2}}{n!}$ et
 
 Maintenant qu'on est bien chaud on peut se concenter sur la proposition suivante, qui utilise une variation subtile de la méthode probabiliste pour améliorer la minoration précédente :
 
-{% note "**Théorème (Erdös, 1947)**" %}
+{% proposition "Erdös, 1947", "Théorème" %}
 Pour tout $k, n \geq 1$ on a :
 
 <div>
@@ -533,7 +533,7 @@ R(n) > k - \binom{k}{n} \cdot 2^{1-n(n-1)/2}
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 On va utiliser la méthode probabiliste mais de façon un peu plus subtile que dans l'exercice.
 
@@ -554,7 +554,7 @@ Si l'on supprime du graphe un sommet (on peut supprimer plusieurs fois le même 
 De là, l'espérance du nombre de sommets du nouveau graphe est plus grande que $\mathbb{E}[N - X] = N - \mathbb{E}[X] = k - \binom{k}{n} \cdot {2^{1-n(n-1)/2}}$. Comme c'est une espérance il existe des graphes ayant ce nombre de sommets ou plus après suppression et donc : $R(n) \geq k - \binom{k}{n} \cdot {2^{1-n(n-1)/2}}$ pour tout $k$.
 
 {% enddetails %}
-{% note "**Corollaire**" %}
+{% proposition "", "Corollaire" %}
 Pour tout $k, n \geq 1$ on a :
 
 <div>
@@ -563,7 +563,7 @@ R(n) > (\frac{1}{e} + o(1))\cdot n\cdot 2^{n/2}
 $$
 </div>
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 La proposition précédente étant vraie pour tout $k$. On peut alors prendre un $k$ qui nous arrange, par exemple : $k = \lfloor\frac{n}{e}\cdot 2^{n/2}\rfloor$. Ce $k$ est effectivement arrangeant car :

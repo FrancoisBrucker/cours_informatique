@@ -144,9 +144,9 @@ def chaîne_augmentante(s, p, marques):
 
 Si le puits n'est pas marqué, c'est qu'il n'existe pas de chaine augmentante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si le puits n'est pas marqué, il n'existe pas de chaîne augmentante.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Soit $S$ la coupe formée des sommets marqués. Si :
@@ -426,11 +426,11 @@ La complexité de l’algorithme de marquage est proportionnelle au nombre d'ar�
 
 En revanche, la complexité totale dépend du nombre de fois où l'on va trouver une chaîne augmentante. Si les capacités sont toutes entières, ce qui va être le cas en informatique (au pire les nombres sont des valeurs $k\cdot \epsilon$ avec $\epsilon >0$ et $k$ entier, ce qui revient au même que de manipuler des entiers) on peut borner la complexité de l'algorithme :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $G = (V, E)$ un graphe orienté et $c : E \rightarrow \mathbb{N}^{+\star}$ des capacités **entières**. Trouver le flot maximal entre deux sommets $s$ et $p$ de $G$ peut être effectué par l'algorithme de Ford et Fulkerson en :
 $\mathcal{O}(c(S, \overline{S}) \cdot \vert E\vert)$ opérations.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Trouver une chaîne augmentante se fait en $\mathcal{O}(\vert E\vert)$ opérations et comme le flot augmente au minimum de 1 à chaque fois, on obtient bien le résultat souhaité.

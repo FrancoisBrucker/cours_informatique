@@ -12,15 +12,15 @@ eleventyComputed:
 
 > TBD monter que c'est un autre mot pour coloration.
 
-{% note "**Proposition**" %}
+{% proposition %}
 Un graphe $G$ est $\chi(G)$-parti et n'est pas $(\chi(G)-1)$-parti.
-{% endnote %}
+{% endproposition %}
 
 On en déduit donc immédiatement :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Un graphe est $k$-colorable si et seulement si il est $k$-parti.
-{% endnote %}
+{% endproposition %}
 
 
 
@@ -40,11 +40,11 @@ C'est une classe de graphe importante à connaître car, parfois curieusement, i
 
 Les graphes bipartis sont une famille héréditaire, il est en effet clair que :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Tous [sous-graphe](../introduction/structure/#definition-sous-graphe) d'un graphe biparti est biparti.
 
-{% endnote  %}
+{% endproposition %}
 
 On a déjà vu ce genre de graphe sans le savoir lors de [l'étude du transport amoureux](../projet-flots-modélisation/#transport-amoureux) : le problème du mariage entre 2 populations distinctes se modélise comme un graphe bi-parti où chaque population est un stable.
 
@@ -214,11 +214,11 @@ Les seuls graphes tripartis complets admettant un chemin eulériens sont donc le
 > TBD voir avec coloration.
 Notre algorithme nous donne quasiment sans rien faire une caractérisation des graphes bi-parti :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Un graphe est biparti si et seulement si il ne contient pas de cycle de longueur impaire.
 
-{% endnote  %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 - Si un graphe est biparti alors il ne contient pas de cycle de longueur impaire puisque les arêtes d'un cycle doivent passer d'un stable à l'autre un nombre pair de fois.
@@ -290,11 +290,11 @@ Le partitionnement en étoile n'est pas unique, par exemple avec $K_6$ :
 
 En revanche, $n-1$ est bien le minimum :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 On ne peut décomposer $K_n$ en moins de $n-1$ graphes bipartis complets.
 
-{% endnote  %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 La preuve est atypique et ne parlera pas de graphes. De plus, on ne connaît pas de preuve combinatoire. J'ai repris la preuve de _Proofs from the book_ (chapitre 11, théorème 4 de la sixième édition) qui comme chacune des preuves du livre est extrêmement élégante.
@@ -354,9 +354,9 @@ Nous allons montrer des encadrements sur les graphe possédant, ou pas, des sous
 
 Le grand retour de la méthode probabiliste pour résoudre un problème à priori très compliqué.
 
-{% note "**Proposition**" %}
+{% proposition %}
 Dans tout graphe $G=(V, E)$ à $m$ arêtes, il existe un [sous-graphe](../introduction/structure/#definition-sous-graphe) bi-parti $G'$ à au moins $\frac{m}{2}$ arêtes.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 On va associer à chaque sommet du graphe $G$ une couleur parmi 2 choix possibles (disons rouge et noir) de façon **uniforme** et **indépendante**.
@@ -406,11 +406,11 @@ Une coupe dans un graphe est soit une bi-partition de ses sommets, soit l'ensemb
 
 Qui est NP-complet :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Le problème MAX-CUT est NP-complet.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 On montre que [STABLE](../introduction/cliques-stables/#problème-stable) ≤ MAX-cut
 
@@ -450,9 +450,9 @@ Notez cependant que notre problème initial n'est pas exactement le même puisqu
 
 On cherche des graphes à $n$ sommets ne possédant pas de sous-graphes bi-partis complets. On sait peut de choses sur ces graphes, mais on peut montrer que :
 
-{% note "**Théorème (Kővári, Sós, Turán)**" %}
+{% proposition "Kővári, Sós, Turán", "Théorème" %}
 Pour tout $s\leq t$, il existe ue constante $C$ telle que tout graphe à $n$ sommet ne possédant pas $K_{s, t}$ à moins de $C\cdot n^{2-{1}/{s}}$ arêtes.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 > TBD écrire la preuve.
@@ -509,18 +509,18 @@ plane(Spencer, Szemerédi et Trotter, 1984)](https://trotter.math.gatech.edu/pap
 
 Nous allons montrer maintenant une borne min pour des graphes sans sous-graphes bi-parti complets.
 
-{% note "**Théorème**" %}
+{% proposition "", "Théorème" %}
 Pour tout $s\leq t$, il existe des graphes à $n$ sommets ayant plus de $\frac{1}{16}\cdot n^{2-\frac{s + t -2}{s\cdot t -1}}$ arêtes n'admettant pas $K_{s, t}$ comme sous-graphe.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Conséquence directe du théorème suivant.
 {% enddetails %}
 
 La preuve du théorème suivant utilise la méthode probabiliste avec altération. Ce raffinement de la méthode probabiliste commence par construire un graphe aléatoire puis on le modifie pour qu'il satisfasse nos hypothèse. Encore une fois la preuve est (extrêmement) élégante mais non constructive :
 
-{% note "**Théorème**" %}
+{% proposition "", "Théorème" %}
 Soit $H$ un graphe à $v(H) \geq 2$ sommets et $e(H) \geq 3$ arêtes, il existe $s\leq t$, il existe des graphes à $n$ sommets ayant plus de $\frac{1}{16}\cdot n^{2-\frac{v(H) -2}{e(H) -1}}$ arêtes n'admettant pas $H$ comme sous-graphe.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 La preuve va consister à construire un graphe aléatoirement, puis à supprimer toutes les copies de $H$ qu'il contient.
 

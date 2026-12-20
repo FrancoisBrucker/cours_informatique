@@ -142,9 +142,9 @@ Au final on a :
 
 Donc :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité du problème max est en $\Theta(n)$ où $n$ est la longueur du tableau passé en entrée.
-{% endnote %}
+{% endproposition %}
 
 On peut en déduire une règle générale de la complexité d'un problème :
 
@@ -248,9 +248,9 @@ Commençons par remarquer que `x`{.language-} peut se trouver à chaque position
 En algorithmie, distinguer parmi plusieurs cas se fait par des tests (on utilise l'instruction `si <expression>: ...`{.language-}). De là :
 
 <span id="n-test-2n"></span>
-{% note "**Proposition**" %}
+{% proposition %}
 Si un algorithme doit distinguer parmi $n$ cas, il devra effectuer au moins $\log_2(n)$ tests dans le pire des cas. Sa complexité sera ainsi en $\Omega(\ln(n))$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 - s'il y a 0 test, un algorithme ne peut distinguer qu'un seul cas : il fait toujours la même chose.

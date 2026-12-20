@@ -13,9 +13,9 @@ eleventyComputed:
 
 La propriété se généralise même :
 
-{% note "**Proposition (Ore, 1960)**" %}
+{% proposition "Ore, 1960" %}
 Si $G=(V, E)$ avec $\vert V \vert = n \geq 3$ est un graphe tel que $\delta(x) + \delta(y) \geq \vert V \vert$ pour tous sommets non adjacents $x, y \in V$, alors $G$ admet un chemin Hamiltonien.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 On suppose que $G$ n'est pas hamiltonien. Comme le graphe complet est hamiltonien il va exister $G'=(V, E')$ tel que :

@@ -24,9 +24,9 @@ $$
 
 La graine est le nombre $x_0$.
 
-{% note "**proposition**" %}
+{% proposition %}
 Montrer que la suite $(x_i)_{i \geq 0}$ telle que $x_{i+1} = a \cdot x_i + c \mathbin{\small\\%}{m}$ est périodique quelque soient $a$, $c$, $m$ et $x_0$ et que sa période est au plus $m$
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 {% enddetails %}

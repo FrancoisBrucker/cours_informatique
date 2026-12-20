@@ -36,9 +36,9 @@ L'instruction précédente peut alors être associé à un quadruplet d'entiers 
 
 Si l'on à $S=64$, on peut avoir jusqu'à $2^{16} = 65536$ opérations et registres ! Habituellement, on stocke chaque instruction sur 32bits, ce qui permet d'avoir 256 registres (3 suffisent) et 256 opérations (une seule opération, NAND, est nécessaire) :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Il existe une injection permettant d'associer une suite de `0` et de `1` de taille $S$ à toute instruction de pseudo-assembleur.
-{% endnote %}
+{% endproposition %}
 
 Par exemple si l'on associe 42 à l'opération `NAND`, l'instruction `NAND $2 $1 $3` sera codée par le quadruplet : $(42, 2, 1, 3)$ ce qui sur 32bit donne le code (on a séparé les 32bits par paquet de 8 pour plus de clarté):
 
@@ -48,7 +48,7 @@ Par exemple si l'on associe 42 à l'opération `NAND`, l'instruction `NAND $2 $1
 
 Cette injection entre code et suite de `0` et de `1` permet de placer le code en mémoire :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Dans une architecture de Von Neumann, le code est placé en mémoire sous la forme d'une suite de `0` et de `1`. So exécution est contrôlée par un registre spécial, $I$ appelé pointeur d'instruction dont la valeur est l'adresse de la **prochaine** instruction à exécuter.
 
 Exécuter une instruction se fait alors de la façon suivante :
@@ -56,7 +56,7 @@ Exécuter une instruction se fait alors de la façon suivante :
 1. lire l'instruction à exécuter dont le code commence en $M[u(I)]$
 2. incrémenter la valeur de $I$ de la taille de l'instruction lue
 3. exécuter l'instruction lue
-{% endnote %}
+{% endproposition %}
 
 L'utilisation d'un pointeur d'instruction et le fait qu'il pointe sur l'instruction suivante permet de gérer simplement les sauts : il suffit de modifier sa valeur.
 

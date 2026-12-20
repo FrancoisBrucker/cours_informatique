@@ -118,12 +118,12 @@ Notez qu'un pseudo-chemin/pseudo-cycle/pseudo-circuit où chaque sommet n'appara
 
 Ces notions sont bien sûr liées comme le montre les deux propositions ci-dessous :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 - De tout pseudo-chemin, pseudo-chaîne, pseudo-cycle ou pseudo-circuit allant de $x$ à $y$ on peut extraire un chemin, chaîne, cycle ou circuit allant de $x$ à $y$.
 - De tout chemin, chaîne, cycle ou circuit allant de $x$ à $y$, on peut extraire un chemin, chaîne, cycle ou circuit élémentaire allant de $x$ à $y$.
 
-{% endnote %}
+{% endproposition %}
 {% details "**Preuve**", "open" %}
   Nous n'allons faire la preuve que pour les chemins. Les autres preuves sont équivalentes.
 
@@ -188,7 +188,7 @@ Soit $G=(V, E)$ un graphe orienté ou non.
 
 Les composantes connexes d'un graphe $G$ forment ainsi un Souvent (toujours) si un graphe n'est pas connexe on le partitionnera en ses **composantes connexes** qui peuvent être vues en vertu de la proposition suivante comme des graphes distincts que l'on peut analyser séparément.
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Si $G=(V, E)$ est un graphe, l'ensemble $\mathcal{C} = \{ V_1, \dots, V_p \}$ de ses composantes connexe est une partition :
 
@@ -198,7 +198,7 @@ Si $G=(V, E)$ est un graphe, l'ensemble $\mathcal{C} = \{ V_1, \dots, V_p \}$ de
 
 Si le le graphe est orienté, on a le même résultat en considérant l'ensemble de des composantes fortement connexes.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 L'union de deux ensemble fortement connexes non disjointes est encore un ensemble fortement connexe : deux composantes fortement connexes sont forcément disjointes.
 {% enddetails %}
@@ -238,13 +238,13 @@ On le verra plus précisément lorsque l'on parlera d'arbres, mais les notions d
 Commençons par donner des condition d'existence de chemins et cycles de longueur donnée :
 
 <span id="prop-cycles-graphe"></span>
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $G = (V, E)$ un graphe. S'il existe un entier $k > 1$ tel que $\delta(x) \geq k$ pour tout $x \in V$, alors :
 
 - pour tout $x \in V$ il existe un chemin élémentaire de longueur $k$ partant de $x$ ,
 - il existe un cycle élémentaire de longueur au moins $k+1$,
 
-{% endnote %}
+{% endproposition %}
 {% details "**Preuve**", "open" %}
 
 Soit $c = v_0\dots v_i$ un chemin de longueur $i < k$ partant de $x = v_0$ (pour $i = 0< k$, ce chemin est réduit au seul point $x$).
@@ -311,9 +311,9 @@ Les deux propositions suivantes lient connexité, cycles et nombre d'arêtes. Pr
 
 <div id="prop-connexe-min"></div>
 
-{% note "**Proposition**" %}
+{% proposition %}
 Tout graphe $G=(V, E)$ connexe contient au minimum $\vert V \vert - 1$ arêtes.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Par récurrence. La propriété est clairement vraie pour un graphe à 1 ou 2 sommets. On la suppose alors vraie jusqu'à $n$ sommets et on considère un graphe connexe à $n+1$ sommets.
@@ -330,9 +330,9 @@ Propriété pour les cycles :
 
 <div id="prop-connexe-cycles"></div>
 
-{% note "**Proposition**" %}
+{% proposition %}
 Tout graphe sans cycle contient au maximum $\vert V \vert - 1$ arêtes.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 On suppose qu'il existe un graphe $G= (V, E)$, tel que $\vert E \vert \geq \vert V \vert$ et qu'il n'y ait pas de cycles.
 
@@ -346,7 +346,7 @@ Donc tout sommet de $G$ a un degré d'au moins 2 et il existe un cycle ([c'est u
 Enfin, on peut garantir la connexité si le graphe a assez d'arêtes :
 
 <div id="prop-connexe"></div>
-{% note "**Proposition**" %}
+{% proposition %}
 
 Un graphe $G=(V, E)$ tel que (avec $\vert V \vert = n$ et $\vert E \vert = m$) :
 
@@ -355,7 +355,7 @@ m > \frac{(n-1)(n-2)}{2}
 $$
 
 est connexe.
-{% endnote %}
+{% endproposition %}
 {% details "**Preuve**", "open" %}
 On montre la preuve par récurrence. Si $n=2$, il faut évidemment avoir $m > 0$ pour que le graphe soit connexe. On suppose la propriété vraie pour $\vert V \vert = n-1$ et on se place à $\vert V \vert = n \geq 2$.
 
@@ -589,7 +589,7 @@ La encore, Une version optimisée de cet algorithme peut être faite avec le par
 
 Le preuve de l'algorithme repose sur la proposition suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $G = (V, E)$ un graphe connexe et $a, b\in V$.
 
 S'il existe un chemin allant de $a$ à $x$ :
@@ -598,7 +598,7 @@ S'il existe un chemin allant de $a$ à $x$ :
 - tel que tous les voisins de $x$ soient dans le chemin
 
 Alors il existe un chemin allant de $a$ à $b$ ne passant pas par $x$.
-{% endnote %}
+{% endproposition %}
 {% details "**Preuve**", "open" %}
 
 Soit $c= a\dots x = v_0\dots v_p$ le chemin allant de $a$ à $x$ et $c' = a \dots b = w_0\dots w_q$ un chemin allant de $a$ à $b$ passant par $x$.

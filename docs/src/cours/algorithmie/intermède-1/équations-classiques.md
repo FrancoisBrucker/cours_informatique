@@ -364,7 +364,7 @@ Si le second appel récursif se fait sur un problème légèrement plus petit, l
 
 <span id="équation-fibonacci"></span>
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soient $a$ et $b$ deux réels positifs tels que $a + b > 1$. Si :
 
 <div>
@@ -377,7 +377,7 @@ $$
 </div>
   
 Alors $C(n) = \Theta(\varphi^n)$ avec $\varphi$ la plus grande racine du polynôme $P(x) = x^2 - ax -b$
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Commençons par supprimer le $\mathcal{O}(1)$ de nos équations pour se ramener à un cas bien défini. Notons $c > 0$ la constante du $\mathcal{O}(1)$ de la formule de récurrence (_n.b._ si ce nombre varie entre un min $c_1$ et un max $c_2$ on peut faire un encadrement en prenant $c = c_1$ puis $c=c_2$ ce qui ne changera pas le résultat en $\Theta$). On a alors $C(n) = c + a\cdot C(n - 1) + b\cdot C(n - 2)$ pour $n > 2$. On pose alors $\gamma = \frac{c}{a + b - 1}$ ($\gamma > 0$ car $a + b > 1$) et $D(n) = C(n) + \gamma$, ce qui donne pour $n > 2$ :

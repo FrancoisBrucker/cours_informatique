@@ -49,7 +49,7 @@ Soit $G=(V, E)$ un graphe et $M$ un de ses couplages.
 
 Dans l'exemple précédent, `Cléopâtre - Achille - Iphigénie` est un chemin alternant mais pas augmentant, alors que `Juliette - Roméo` ou encore `César - Cléopâtre - Achille - Iphigénie` sont des chemins augmentant. On remarque que cette notion (de chemin augmentant) est similaire à celle de chaîne augmentante dans les flots :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $G=(V, E)$ un graphe et $M$ un de ses couplages.
 
 S'il existe un chemin augmentant $x_0\dots x_{2p+1}$ alors l'ensemble :
@@ -61,7 +61,7 @@ $$
 </div>
 
 Est un couplage tel que $\vert M' \vert = \vert M \vert +1$
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Clair puisque $x_0$ et $x_{2p+1}$ sont libres.
@@ -70,12 +70,12 @@ Clair puisque $x_0$ et $x_{2p+1}$ sont libres.
 
 Comme on s'y attend, la réciproque est également vraie :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $G=(V, E)$ un graphe et $M$ un de ses couplages.
 
 S'il existe n'existe pas de chemin augmentant alors $M$ est un coupage maximum.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Soit $M$ (en vert) un couplage et $M^\star$ (en rouge) un couplage optimal. Si $xy \in M$ et $xy' \in M^\star$ on est dans un des deux cas suivant :
@@ -103,12 +103,12 @@ La parité des cycles et des chemins montre que $\vert M^\star\vert = \vert M\ve
 
 On a alors l'équivalence suivante :
 
-{% note "**Proposition (Berge)**" %}
+{% proposition "Berge" %}
 Soit $G=(V, E)$ un graphe et $M$ un de ses couplages.
 
 $M$ est maximum si et seulement si il existe n'existe pas de chemin augmentant.
 
-{% endnote %}
+{% endproposition %}
 
 Les algorithmes permettant de trouver des couplages maximaux vont chercher à produire des chaines augmentantes. C'est parfois facile (pour les graphes biparti), parfois plus compliqué (pour les graphes ayant des cycles de longueurs impairs).
 
@@ -184,9 +184,9 @@ Le choix de l'arête $\\{8, 10\\}$ nous mène au cas 2.4 problématique : on bou
 ### Analyse
 
 Cet algorithme fonctionne, dans la mesure où il ne trouve pas de fleurs :
-{% note "**Proposition**" %}
+{% proposition %}
 Si l'algorithme de recherche d'un chemin augmentant s'arrête sans trouver de fleur ni de chemin augmentant, alors le couplage est maximum.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Supposons que l'algorithme s'arrête sans fleur et sans chemin augmentant, alors qu'il existe un chemin augmentant $x_0\dots x_{2p+1}$. Si les secondes marques des $x_{2k}$ sont toutes paires et les secondes marques des $x_{2k-1}$ sont toutes impaires, alors l'algorithme aurait du trouver un chemin augmentant passant par un sous-chemin de $x_0\dots x_{2p+1}$ puisqu'une marque $I$ ou P suppose qu'on peut prolonger le chemin en chemin augmentant.

@@ -53,14 +53,14 @@ $$
 
 En appliquant le successeur à partir de $\varepsilon$, on obtient $\varepsilon$, $1$, $10$, $11$, $100$, $101$, _etc_ : tous les mots ne commençant pas par $0$, chacun une seule fois. C'est exactement ce que demandent les [axiomes de Peano](/cours/misc/récurrence/#axiomes-peano) :
 
-{% note "**Proposition**" %}
+{% proposition %}
 L'ensemble $\mathbb{N}$ des mots binaires ne commençant pas par $0$, muni de $0 = \varepsilon$ et du successeur $s$, vérifie les axiomes de Peano :
 
 1. $s(n) \neq \varepsilon$ pour tout $n \in \mathbb{N}$,
 2. si $s(n) = s(m)$ alors $n = m$,
 3. si $A \subseteq \mathbb{N}$ contient $\varepsilon$ et contient $s(n)$ pour tout $n \in A$, alors $A = \mathbb{N}$.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve" %}
 On montre d'abord par récurrence structurelle que $s(n)$ est un mot non vide qui commence par $1$, donc un entier : c'est vrai pour $s(\varepsilon) = 1$, pour $s(u0) = u1$ puisque $u0$ ne commence pas par $0$ (donc $u \neq \varepsilon$ commence par $1$) et pour $s(u1) = s(u)0$ puisque $s(u)$ commence par $1$ par hypothèse de récurrence. Ceci montre aussi le premier axiome.
 
@@ -94,7 +94,7 @@ On a $(1\dots 1)\_2 = \sum\_{i=0}^{k-1} 2^i = 2^k - 1$ (somme géométrique). So
 
 ## <span id="réels"></span>Nombres réels
 
-Un réel possède en général une infinité de chiffres après la virgule : on ne peut plus se contenter de mots, il faut des suites **infinies** de bits. Une telle suite $(b\_i)\_{i \geq 1}$ associe un bit $b\_i \in \\{0, 1\\}$ à chaque entier $i \geq 1$ : c'est une [fonction](../fonctions-cardinalité/#fonction) de $\mathbb{N} \backslash \\{0\\}$ dans $\\{0, 1\\}$.
+Un réel possède en général une infinité de chiffres après la virgule : on ne peut plus se contenter de mots, il faut des suites **infinies** de bits. Une telle suite $(b\_i)\_{i \geq 1}$ associe un bit $b\_i \in \\{0, 1\\}$ à chaque entier $i \geq 1$ : c'est une [fonction](../fonctions/) de $\mathbb{N} \backslash \\{0\\}$ dans $\\{0, 1\\}$.
 
 On va construire les réels à partir de ces suites, **sans les supposer connus**. On ne peut donc pas définir un réel comme la limite de la somme $\sum\_i b\_i 2^{-i}$ : une limite est un réel, ce serait circulaire. On commence par les réels de l'intervalle $[0, 1[$.
 
@@ -120,12 +120,12 @@ Inversement, on identifie le dyadique $\frac{k}{2^n} \in [0, 1[$ au réel $(0.b\
 
 Les dyadiques permettent d'approcher n'importe quel réel :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 - pour tout $x \in \mathbb{I}$ et tout $n \geq 1$ : $d\_n(x) \leq x < d\_n(x) + \frac{1}{2^n}$,
 - entre deux réels $x < y$ de $\mathbb{I}$, il existe toujours un dyadique $d$ tel que $x < d \leq y$.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve" %}
 Le réel $d\_n(x)$ a les mêmes $n$ premiers bits que $x$, suivis de $0$ : il est inférieur ou égal à $x$. Le dyadique $d\_n(x) + \frac{1}{2^n} = \frac{k\_n + 1}{2^n}$ s'obtient en appliquant le successeur au préfixe $b\_1 \dots b\_n$. S'il vaut $1$, il est plus grand que tout élément de $\mathbb{I}$. Sinon, soit $j \leq n$ l'indice du dernier $0$ du préfixe : $d\_n(x) + \frac{1}{2^n}$ a les mêmes bits que $x$ avant $j$ et un $1$ en position $j$, où $x$ a un $0$ : il est strictement plus grand que $x$.
 
@@ -136,9 +136,9 @@ Si $x < y$ diffèrent pour la première fois à l'indice $k$, le dyadique $d \co
 
 La propriété fondamentale des réels, celle qui manque aux rationnels, est l'existence de bornes supérieures. On ajoute à $\mathbb{I}$ un élément noté $1$, plus grand que tous les autres.
 
-{% note "**Théorème**" %}
+{% proposition "", "Théorème" %}
 Toute partie non vide $A$ de $\mathbb{I}$ admet une **_borne supérieure_** dans $\mathbb{I} \cup \\{1\\}$ : un plus petit élément parmi ceux qui sont plus grands ou égaux à tous les éléments de $A$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve" %}
 On construit la borne supérieure bit par bit. On pose $A\_0 \coloneqq A$ puis, pour $i \geq 1$ :
 
@@ -164,9 +164,9 @@ L'ensemble des **_réels_** est $\mathbb{R} \coloneqq \mathbb{Z} \times \mathbb{
 
 Les opérations se définissent à partir des dyadiques, sur lesquels on sait calculer puisque ce sont des rationnels. Par exemple, pour deux réels $x$ et $y$ positifs, $x + y$ est la borne supérieure des sommes $d\_n(x) + d\_n(y)$ pour $n \geq 1$, et $x \cdot y$ celle des produits $d\_n(x) \cdot d\_n(y)$. On démontre alors, ce qui est long mais sans difficulté, que :
 
-{% note "**Théorème**" %}
+{% proposition "", "Théorème" %}
 L'ensemble $\mathbb{R}$ ainsi construit est un corps totalement ordonné qui contient $\mathbb{Q}$ et dans lequel toute partie non vide et majorée admet une borne supérieure.
-{% endnote %}
+{% endproposition %}
 
 Ce sont exactement les propriétés qui caractérisent les réels : tous les cours de mathématiques en découlent. On peut alors **démontrer** ce qui n'était qu'une notation : comme $0 \leq x - d\_n(x) < 2^{-n}$, les dyadiques $d\_n(x)$ tendent vers $x$ et :
 
@@ -190,7 +190,7 @@ On dit que la suite $(b\_i)\_{i \geq 1}$ est le **_développement binaire_** du 
 Même si un réel est une suite de bits, ses opérations ne se calculent pas bit à bit. Pour connaître le premier bit de $(0.0101\dots)\_2 + (0.1010\dots)\_2$, il faut savoir si une retenue finira par arriver de la droite : tant que les bits lus donnent une somme $(0.11\dots1)\_2$, on ne peut pas conclure. C'est une première indication que [calculer avec les réels](/cours/algorithmie/1-algorithme/bases-théoriques/calculabilité/) est délicat.
 {% endattention %}
 
-C'est cette construction qui permet de montrer qu'[il y a strictement plus de réels que d'entiers](../fonctions-cardinalité/#non-dénombrable) et c'est elle qu'utilise la définition des [réels calculables](/cours/algorithmie/1-algorithme/bases-théoriques/calculabilité/) : un réel est calculable s'il existe un algorithme qui, pour tout $i$, rend son $i$ème bit.
+C'est cette construction qui permet de montrer qu'[il y a strictement plus de réels que d'entiers](../cardinaux/#non-dénombrable) et c'est elle qu'utilise la définition des [réels calculables](/cours/algorithmie/1-algorithme/bases-théoriques/calculabilité/) : un réel est calculable s'il existe un algorithme qui, pour tout $i$, rend son $i$ème bit.
 
 ### <span id="réels-rationnels"></span>Réels et rationnels
 
@@ -212,9 +212,9 @@ $$
 $$
 </div>
 
-{% note "**Proposition**" %}
+{% proposition %}
 Un réel $x \in [0, 1[$ est rationnel si et seulement si son développement binaire est ultimement périodique.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Soit $x = \frac{p}{q}$ avec $0 \leq p < q$. L'encadrement s'écrit $k\_n q \leq 2^n p < (k\_n + 1) q$ avec $k\_n \coloneqq (b\_1 \dots b\_n)\_2$ : $k\_n$ est le quotient de la division euclidienne de $2^n p$ par $q$. Notons $r\_n \coloneqq 2^n p - k\_n q$ son reste. Comme $k\_n = 2k\_{n-1} + b\_n$, on a $r\_0 = p$ et, pour $i \geq 1$ :
 
@@ -258,7 +258,7 @@ print(bits(1, 3, 8))  # [0, 1, 0, 1, 0, 1, 0, 1]
 On peut en tirer deux conséquences :
 
 - **les rationnels approchent tous les réels** : les dyadiques $d\_n(x)$ sont des rationnels à distance au plus $2^{-n}$ de $x$, et entre deux réels distincts il y a toujours un dyadique, donc un rationnel ($\mathbb{Q}$ est **_dense_** dans $\mathbb{R}$),
-- **les rationnels sont rares** : les suites ultimement périodiques se décrivent par un nombre fini de bits (le début et le motif), elles forment donc un ensemble [dénombrable](../fonctions-cardinalité/#dénombrable), alors que les suites infinies de bits n'en forment [pas un](../fonctions-cardinalité/#non-dénombrable). Presque tous les réels sont irrationnels, et leurs bits ne se répètent jamais.
+- **les rationnels sont rares** : les suites ultimement périodiques se décrivent par un nombre fini de bits (le début et le motif), elles forment donc un ensemble [dénombrable](../cardinaux/#dénombrable), alors que les suites infinies de bits n'en forment [pas un](../cardinaux/#non-dénombrable). Presque tous les réels sont irrationnels, et leurs bits ne se répètent jamais.
 
 {% exercice %}
 Donnez le développement binaire de $\frac{1}{5}$ et de $\frac{2}{7}$.
@@ -283,7 +283,7 @@ Le type `float`{.language-} des langages de programmation n'est ni l'un ni l'aut
 
 ## misc a mettre a la place
 
-Les suites infinies de bits permettent de coder les parties de $\mathbb{N}$, comme les [mots caractéristiques](../fonctions-cardinalité/#mot-caractéristique) codent les parties d'un ensemble fini : on associe à $A \subseteq \mathbb{N}$ la suite $(b\_i)\_{i \in \mathbb{N}}$ telle que :
+Les suites infinies de bits permettent de coder les parties de $\mathbb{N}$, comme les [mots caractéristiques](../cardinaux/#mot-caractéristique) codent les parties d'un ensemble fini : on associe à $A \subseteq \mathbb{N}$ la suite $(b\_i)\_{i \in \mathbb{N}}$ telle que :
 
 <div>
 $$
@@ -301,4 +301,58 @@ Par exemple :
 
 Chaque partie de $\mathbb{N}$ correspond à une unique suite de bits et chaque suite de bits à une unique partie de $\mathbb{N}$. Les parties **finies** de $\mathbb{N}$ correspondent exactement aux suites ultimement constantes égales à $0$.
 
-On verra dans la [partie suivante](../fonctions-cardinalité/#ensemble-fonctions) qu'une suite d'éléments de $E$ n'est rien d'autre qu'une fonction de $\mathbb{N}$ dans $E$ : on note $E^\mathbb{N}$ l'ensemble des suites d'éléments de $E$. Par exemple $\\{0, 1\\}^\mathbb{N}$ est l'ensemble des suites infinies de bits.
+On verra dans la [partie suivante](../fonctions/#ensemble-fonctions) qu'une suite d'éléments de $E$ n'est rien d'autre qu'une fonction de $\mathbb{N}$ dans $E$ : on note $E^\mathbb{N}$ l'ensemble des suites d'éléments de $E$. Par exemple $\\{0, 1\\}^\mathbb{N}$ est l'ensemble des suites infinies de bits.
+
+
+
+
+
+## TBD
+
+
+
+
+
+
+Un exemple classique et important est la bijection entre l'ensemble $\mathcal{P}(E)$ des parties d'un ensemble $E$ et l'ensemble de ses fonctions $f: E \rightarrow\\{0, 1\\}$ (c'est l'[exercice](../fonctions/#exercice-caractéristique-bijection)) : 
+{% proposition %}
+Pour tout ensemble $E$, l'ensemble $\mathcal{P}(E)$ de ses parties est équipotent à l'[ensemble](../fonctions/#ensemble-fonctions) $\\{0, 1\\}^E$ des fonctions de $E$ dans $\\{0, 1\\}$.
+{% endproposition %}
+
+
+
+{% proposition "diagonale de Cantor", "Théorème" %}
+L'ensemble $\\{0, 1\\}^\mathbb{N}$ des suites infinies de bits n'est pas dénombrable.
+{% endproposition %}
+{% details "preuve", "open" %}
+Supposons qu'il existe une bijection entre $\mathbb{N}$ et $\\{0, 1\\}^\mathbb{N}$ : on peut alors numéroter toutes les suites de bits $u^0, u^1, u^2, \dots$, où $u^k = (u^k\_i)\_{i \in \mathbb{N}}$. On range ces suites dans un tableau infini, la ligne $k$ contenant les bits de $u^k$ :
+
+<div>
+$$
+\begin{array}{c|ccccc}
+       & i = 0 & i = 1 & i = 2 & i = 3 & \dots \\
+\hline
+u^0    & \mathbf{u^0_0} & u^0_1 & u^0_2 & u^0_3 & \dots \\
+u^1    & u^1_0 & \mathbf{u^1_1} & u^1_2 & u^1_3 & \dots \\
+u^2    & u^2_0 & u^2_1 & \mathbf{u^2_2} & u^2_3 & \dots \\
+u^3    & u^3_0 & u^3_1 & u^3_2 & \mathbf{u^3_3} & \dots \\
+\vdots & \vdots & \vdots & \vdots & \vdots & \ddots
+\end{array}
+$$
+</div>
+
+On construit la suite $v$ en changeant chaque bit de la diagonale : $v\_i \coloneqq 1 - u^i\_i$ pour tout $i \in \mathbb{N}$. Cette suite est une suite de bits, mais elle n'est égale à aucune suite $u^k$ puisqu'elle en diffère au moins à l'indice $k$ : $v\_k \neq u^k\_k$. C'est une contradiction : $v$ devrait apparaître dans la numérotation.
+{% enddetails %}
+
+Une suite finie $(u\_1, \dots, u\_n)$ est un $n$-uplet, c'est-à-dire un élément de $E^n$. Les mots sont donc les suites finies de lettres, et $\\{0, 1\\}^\star$ (suites finies de bits) est très différent de $\\{0, 1\\}^\mathbb{N}$ (suites infinies de bits) : lk'un dénombrable, l'autre non.
+
+
+
+{% exercice %}
+Montrez que l'ensemble $\\{0, 1\\}^\star$ des mots binaires est dénombrable.
+{% endexercice %}
+{% details "corrigé" %}
+On range les mots par longueur croissante puis, à longueur égale, dans l'ordre du dictionnaire : $\varepsilon$, $0$, $1$, $00$, $01$, $10$, $11$, $000$, _etc_. Comme il n'y a que $2^n$ mots de longueur $n$, chaque mot apparaît à une position finie et cette numérotation est une bijection entre $\mathbb{N}$ et $\\{0, 1\\}^\star$.
+
+On peut aussi remarquer que le mot $w$ est à la position $n$ si et seulement si l'écriture binaire de $n + 1$ est $1w$.
+{% enddetails %}

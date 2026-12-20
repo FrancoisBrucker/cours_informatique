@@ -54,9 +54,9 @@ Comme $\delta(C) = 3$ et est impair, il est impossible de trouver un cycle eulé
 
 La remarque précédente nous donne une implication importante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 **S'il existe** un cycle eulérien pour un multi-graphe non-orienté $G$, **alors** tout sommet de ce graphe est de degré pair.
-{% endnote %}
+{% endproposition %}
 
 ### La réciproque sur un exemple ?
 
@@ -80,9 +80,9 @@ Mais il y en a plein d'autres possibles !
 
 Ce qui est très beau c'est que la réciproque complète est vraie. On a le théorème suivant :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Un multi-graphe non orienté connexe admet un cycle eulérien si et seulement si le degré de tout ses sommets est pair.
-{% endnote %}
+{% endproposition %}
 {% details "démonstration ⇒", "open" %}
 On l'a déjà prouvé, mais refaisons le pour la complétion.
 
@@ -225,9 +225,9 @@ chemin(x, G):
 
 ```
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si G est eulérien l'algorithme chemin fonctionne.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Seuls c[0] et c[-1] sont de degrés impair dans le G courant. Comme initialement les sommets de G sont tous de degré pair : on retombera forcément sur c[0] à un moment.
@@ -275,12 +275,12 @@ Soit $G= (V, E)$ un multi-graphe non orienté. Un **chemin eulérien entre $x$ e
 
 Connaître les multigraphes qui possèdent un chemin eulérien est facile à partir de la caractérisation des graphes eulérien :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Un multi-graphe non orienté $G= (V, E)$ possède un chemin eulérien entre deux de ses sommets $x$ et $y$ si et seulement si :
 
 - les degrés des sommets $x$ et $y$ sont impair
 - les degrés des autres sommets sont tous pair.
-  {% endnote %}
+  {% endproposition %}
   {% details "preuve", "open" %}
   Un multigraphe possède un chemin eulérien si et seulement si $G'= (V, E \cup \\{xy\\})$ possède un cycle eulérien.
   {% enddetails %}
@@ -293,9 +293,9 @@ Soit $G= (V, E)$ un multi-graphe orienté. Un **circuit eulérien** de $G$ est u
 
 La encore les multi-graphes orientés qui possèdent un circuit eulérien est facile à partir de la caractérisation des graphes eulérien :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Un multi-graphe orienté $G= (V, E)$ possède un circuit eulérien si et seulement si on a $\delta^+(x) = \delta^-(x)$ pour tout sommet $x$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Tout circuit rentre et sort de chaque sommet du cycle, on a donc clairement que l'existence d'un circuit eulérien implique $\delta^+(x) = \delta^-(x)$ pour tout sommet $x$.
 
@@ -317,7 +317,7 @@ Ce qui est intéressant ici, c'est que la condition nécessaire et suffisante po
 
 Pour que cela fonctionne, on doit modifier la condition de parité pour prendre en compte les deux types d'arêtes et ajouter une condition dites d'équilibre :
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Un (multi-)graphe mixte $G$ possède un circuit eulérien si et seulement si :
 
@@ -328,7 +328,7 @@ $$
 \vert \\{ xy \in A \mid x \in S, y \in V \backslash S\\} \vert - \vert \\{ yx \in A \mid x \in S, y \in V \backslash S\\} \vert \leq \vert \\{ xy \in E \mid x \in S, y \in V \backslash S\\} \vert
 $$
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Tout d'abord, on peut toujours s'arranger pour que $

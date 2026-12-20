@@ -160,7 +160,7 @@ Sous ce modèle, l'intuition (forgée par tous les exemples que l'on a déjà vu
 
 Montrons-le précisément :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Le nombre moyen d'itérations $K_i$ de la boucle `tant que`{.language-} lors de la $i$ème itération de la boucle principale est égal à :
 
 <div>
@@ -168,7 +168,7 @@ $$
 \mathbb{E}[K_i] = \frac{i}{2}
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Comme $K_i$ prend ses valeurs dans $\mathbb{N}$, [on a](/cours/misc/probabilités/#espérance-N) :
@@ -215,9 +215,9 @@ C_\text{moyenne}(n) = \Theta(n) + \Theta\left(\frac{n(n-1)}{4}\right) = \Theta(n
 $$
 </div>
 
-{% note "**Proposition**" %}
+{% proposition %}
 La **complexité en moyenne** de l'algorithme `insertion`{.language-} est $\Theta(n^2)$ où $n$ est la taille du tableau passé en entrée.
-{% endnote %}
+{% endproposition %}
 
 La complexité en moyenne est égale à la complexité maximale : le cas le meilleur arrive très rarement par rapport au cas le pire (parmi les $n!$ ordres possibles, il y en a très peu qui sont presque triés).
 

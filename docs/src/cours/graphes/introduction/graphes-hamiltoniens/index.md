@@ -80,9 +80,9 @@ Le problème du cycle ou du chemin hamiltonien est un problème classique en th�
 
 Trouver un chemin ou un cycle hamiltonien sont deux problèmes similaires et que l'on peut résoudre l'un par l'autre. Montrons le en commençant par montrer que la recherche d'un chemin hamiltonien est quasi-identique à la recherche d'un cycle hamiltonien :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Trouver un chemin hamiltonien d'un graphe $G = (V, E)$ est équivalent à trouver un cycle hamiltonien du graphe $G' = (V \cup \\{\omega \\}, E \cup \\{ \omega x \mid x \in V\\})$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 - si $x_1 \dots x_n$ est un chemin hamiltonien de $G$ alors $\omega x_1 \dots x_n\omega$ est un cycle hamiltonien de $G'$
@@ -91,12 +91,12 @@ Trouver un chemin hamiltonien d'un graphe $G = (V, E)$ est équivalent à trouve
 
 La réciproque est également vrai :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Trouver un cycle hamiltonien d'un graphe $G = (V, E)$ est équivalent à trouver un chemin hamiltonien du graphe $G' = (V', E')$ avec :
 
 - $V' = (V \backslash \\{x^\star\\}) \cup \\{x_1, x_2, p_1, p_2\\}$ avec $x^\star$ un sommet quelconque de $V$,
 - $E' = (E \backslash \\{ x^\star y \mid x^\star y \in E \\}) \cup \\{ x_i y \mid 1\leq i \leq 2, x^\star y \in E \\} \cup \\{x_1p_1, x_2, p_2\\}$
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 - si $x^\star \dots x^\star$ est un cycle hamiltonien de $G$ alors $p_1 x_1 \dots x_2 p_2$ est un chemin hamiltonien de $G'$
@@ -145,9 +145,9 @@ Les problèmes de recherche d'un chemin ou d'un cycle hamiltonien dans des graph
 
 Lorsque le graphe a beaucoup d'arêtes, il va être facile de trouver des chemin ou cycles/circuit hamiltonien.
 
-{% note "**Théorème (Dirac, 1952)**" %}
+{% proposition "Dirac, 1952", "Théorème" %}
 Si $G=(V, E)$ est un graphe tel que $\delta(x) \geq \vert V \vert / 2$ pour tout sommet $x\in V$, alors $G$ est hamiltonien (_ie._ admet un cycle Hamiltonien).
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Le graphe $G$ est connexe car s'il ne l'était pas sa plus petite composante connexe serait de taille inférieure ou égale à $\vert V \vert / 2$ et donc les sommets de cette composante ont tous un un degré strictement plus petit que $\vert V \vert / 2$ (on pourrait aussi utiliser [cette propriété](../chemins-cycles-connexite/#prop-connexe) et le fait que $\vert E \vert = \frac{1}{2}\sum_x\delta(x) \geq \frac{1}{4}\vert V \vert^2>  \frac{1}{2}(\vert V \vert-1)(\vert V \vert-2)$ pour $\vert V \vert \geq 3$).
@@ -165,9 +165,9 @@ Il existe donc $x_i$ ($0 < i <k$) tel que $x_ix_k \in E$ et a $x_{i+1}x_0 \in E$
 
 Et le pendant dirigé :
 
-{% note "**Théorème (Ghouila-Houri, 1960)**" %}
+{% proposition "Ghouila-Houri, 1960", "Théorème" %}
 Si $G=(V, E)$ est un graphe orienté tel que $\delta^+(x) + \delta^-(x) \geq \vert V \vert$ pour tout sommet $x\in V$, alors $G$ est hamiltonien (_ie._ admet un circuit Hamiltonien).
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Soit $C$ un circuit de taille maximum de $G$. Commençons par montrer que $l = v(G) \geq n/2 + 1$ (avec $n = v(G)$), en considérant un chemin $x_1\dots x_p$ le plus long dans $G$. Tous les voisins sortants de $x_p$ sont forcément sur ce chemin sinon il ne serait pas de longueur maximum et il y en a au moins $n/2$. le cycle $x_i \dots x_p x_i$ avec $x_i$ le plus petit successeur de $x_p$ sur le chemin possède donc au moins $n/2 +1$ sommet.
@@ -226,9 +226,9 @@ On en conclut que le chemin $c'_0 \dots c'_l x c_0 \dots c_k$ est hamiltonien da
 Ce résultat ne se généralise pas aux circuits hamiltonien. Il suffit de considérer le tournoi $G = (\{x_1,\dots, x_n\}, E)$ avec $x_ix_j \in E$ si et seulement si $i< j$. Ce tournoi ne peut clairement posséder aucun circuit. On peut cependant caractériser les tournoi admettant un circuit hamiltonien :
 
 
-{% note "**Théorème (Camion, 1959)**" %}
+{% proposition "Camion, 1959", "Théorème" %}
 Un tournoi admet un circuit hamiltonien si et seulement si il est fortement connexe.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Il est clair que tout graphe orienté admettant un circuit hamiltonien est fortement connexe puisque qu'on peut faire le tour de ce circuit pour aller de $x$ à $y$ puis de $y$ à $x$ pour tous sommets $x$ et $y$.
 
@@ -248,7 +248,7 @@ Or le tournoi est fortement connexe il existe donc un chemin $L$ de sommets non 
 {% enddetails %}
 
 
-{% note "**Théorème (Moon-Moser, 1962)**" %}
+{% proposition "Moon-Moser, 1962", "Théorème" %}
 Le nombre $t_n$ de tournois fortement connexe est :
 
 <div>
@@ -256,7 +256,7 @@ $$
 t_n = 2^{\binom{n}{2}} - \sum_{k=1}^{n-1}t_k\binom{n}{k}2^{\binom{n-k}{2}}
 $$
 </div>
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Les composantes fortement connexes d'un graphe sont deux à deux disjointes. De plus pour un tournoi si $C_1$ et $C_2$ sont deux composantes connexes soit $xy \in E$ pour tout $x\in C_1$ et $y\in C_2$ soit $yx \in E$ pour tout $x\in C_1$ et $y\in C_2$ (sinon $C_1 \cup C_2$ formerait une composante connexe). De là, il existe forcément une composante connexe unique $C$ tel que pour toute autre composantes connexe $C'$, $xy \in E$ pour tout $x\in C$ et $y\in C'$.
 
@@ -266,9 +266,9 @@ La taille de cette composante fortement connexe peut aller de 1 à $n-1$ et pour
 {% info %}
 La suite $t_n$ est [la suite A054946](https://oeis.org/A054946).
 {% endinfo %}
-{% note "**Corollaire**" %}
+{% proposition "", "Corollaire" %}
 La probabilité qu'un tournoi aléatoire (chaque arc ($xy$ ou $yx$) est tiré avec une probabilité indépendante de 1/2) à $n$ sommets admette un circuit hamiltonien tend vers 1 lorsque $n$ tend vers l'infini.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 La preuve de la proposition précédente montre qu'un tournoi $T$ n'est pas fortement connexe si et seulement si il existe un ensemble de sommets $A \subsetneq V(T)$ tel que $xy \in E(T)$ quelque soient $x\in A$ et $y\notin A$. Comme il y a $k \cdot(n-k)$ arcs entre $A$ et $V(T)\backslash A$ la probabilité qu'il existe un tel ensemble vaut :
 
@@ -310,9 +310,9 @@ Si un tournoi est fortement connexe il admet au moins $n$ chemins hamiltonien. P
 
 Mais il peut en avoir bien plus (notre exemple n'en possède qu'un de plus, $43152$), comme le montre la proposition ci-après dont la démonstration est un premier exemple de [la méthode probabiliste](https://fr.wikipedia.org/wiki/M%C3%A9thode_probabiliste) développée par Erdös :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour tout $n$, il existe des tournois à $n$ sommets ayant plus de $\frac{n!}{2^{n-1}}$ chemins hamiltoniens.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 La probabilité d'existence d'un chemin hamiltonien donné $C = x_1\dots x_n$ pour un tournoi donné à $n$ sommets est $\mathbb{P}(T \text{ admette } C \text{ comme chemin hamiltonien }) = 1/2^{n-1}$ (probabilité de $1/2$ pour chaque arc $x_ix_{i+1}$, $1\leq i < n$).
 

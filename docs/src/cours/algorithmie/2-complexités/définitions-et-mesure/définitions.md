@@ -442,9 +442,9 @@ Ce n'est pas le cas ici mais souvent, lors du design de nos algorithmes, on aura
 
 Complexité et complexité spatiale sont liées :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si toutes les variables définies sont affectées (cela inclut toutes les cases des objets de type tableau), la complexité spatiale est toujours inférieure ou égale à la complexité.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Chaque affectation d'une variable prend une instruction.
@@ -453,7 +453,7 @@ Chaque affectation d'une variable prend une instruction.
 
 On peut même avoir un encadrement plus précis :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit `A(p: []bit) → []bit`{.language-} un algorithme ne manipulant en interne que des `[]bit`{.language-}. Si sa complexité est en $C(N)$ avec $N$ la longueur de son paramètre et $S(N)$ sa complexité spatiale, on a l'encadrement :
 
 <div>
@@ -463,7 +463,7 @@ $$
 </div>
 
 Avec $L$ le nombre de lignes de l'algorithme.
-{% endnote%}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 On sait déjà que $S(N) \leq C(N)$.

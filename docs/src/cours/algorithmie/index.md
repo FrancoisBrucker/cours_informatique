@@ -776,11 +776,11 @@ C'est ce que propose Turing avec sa célèbre Machine : une base théorique mini
 
 Nous allons agrandir dans cette partie les différents modèles de création de programmes qui produisent des résultats équivalents. On sait déjà que les programmes crées en pseudo-codes sont équivalents à ceux crées en pseudo-assembleur, eux même équivalents à ceux que l'on peut exécuter sur un processeur suivant l'architecture de Von Neumann (tous les processeurs la suive). C'est aussi le cas pour les machines de Turing :
 
-{% note "**Théorème**" %}
+{% proposition "", "Théorème" %}
 
 Pseudo-code et machine de Turing sont deux notions équivalentes.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 - **On peut simuler une Machines de Turing avec du pseudo-assembleur** :

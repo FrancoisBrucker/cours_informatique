@@ -119,9 +119,9 @@ Sortie :
 
 Notez que la solution consistant à exécuter le programme en entrée pour voir s'il s'arrête n'est pas une solution valide car si ce dernier ne s'arrête pas `stop`{.language-} ne s'arrêtera pas non plus, ce qui est impossible puisque c'est un algorithme. C'est [Alan Turing](https://fr.wikipedia.org/wiki/Alan_Turing) lui-même qui a montré qu'un tel algorithme ne peut exister dans le cadre de ses machines (c'est [le problème de l'arrêt de la machine de Turing](https://fr.wikipedia.org/wiki/Probl%C3%A8me_de_l%27arr%C3%AAt)) :
 
-{% note "**Théorème (Turing, 1936)**" %}
+{% proposition "Turing, 1936", "Théorème" %}
 L'algorithme `stop`{.language-} n'existe pas.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Supposons que `stop`{.language-} soit un algorithme et construisons le programme suivant :
 
@@ -185,7 +185,7 @@ La notion de propriété permet de rendre compte du sens des algorithmes, de ce 
 On va là aussi donner un résultat négatif : il n'existe pas d'algorithme permettant de savoir si un programme respecte une propriété donnée. Il faut faire la démonstration pour chaque programme **et** chaque propriété.
 
 <div id="théorème-rice"></div>
-{% note "**Théorème (Rice, 1953)**" %}
+{% proposition "Rice, 1953", "Théorème" %}
 Quelle que soit la propriété $P$, l'algorithme suivant n'existe pas :
 
 ```text
@@ -197,7 +197,7 @@ Sortie :
     0 sinon
 ```
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Soit $A_0 \in P$ et $A$ un programme. On peut alors construire le programme suivant :
 

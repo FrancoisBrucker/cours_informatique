@@ -34,7 +34,7 @@ La définition d'une arborescence garantit le fait que tout ses chemins sont de 
 
 Enfin, la proposition suivant montre que l'on peut faire _grossir_ les arborescences :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $G =(V, E)$ un graphe orienté valué par une fonction positive $f$. Et $T_x = (V', E')$ une de ses arborescence.
 
 Si :
@@ -54,7 +54,7 @@ T' = (V' \cup \\{v^\star\\}, E' \cup \\{ u^\star v^\star \\})
 $$
 
 est également une arborescence de $G$
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Comme on ne rajoute qu'un arc à $E'$ pour créer $E''$, il ne peut exister qu'un seul chemin pour aller de $x$ à un autre sommet $y$ de $G'' =(V'', E'')$.
@@ -264,9 +264,9 @@ Les différentes étapes de l'algorithme sont représentées dans les graphes ci
 
 ## <span id="preuve-Dijkstra"></span> Preuve
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour un graphe orienté valué positivement $(G, f)$ et deux sommet $a$ et $b$ de $G$, l'algorithme de Dijkstra rend un chemin élémentaire de longueur minimum entre $a$ et $b$ (s'il existe).
-{% endnote %}
+{% endproposition %}
 {% details "solution" %}
 On montre par récurrence qu'à chaque étape le chemin de `départ`{.language-} à `pivot`{.language-} constitué en remontant les prédécesseurs de `pivot`{.language-} jusqu'à arriver à `départ`{.language-} est de longueur minimale et de coût `coût_entrée[pivot]`{.language-}.
 
@@ -282,9 +282,9 @@ De là, le coût du chemin alternatif est plus grand également que `coût_entre
 
 ## Complexité
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité de l'algorithme de Dijkstra est en $\mathcal{O}(\vert E\vert + (\vert V \vert)^2)$
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 On ajoute à chaque étape un élément, donc il y a au pire $\vert V \vert$ étapes. A chaque choix on compare les voisins de `pivot`{.language-}. Ces comparaisons sont donc de l'ordre de $\mathcal{O}(\delta(\mbox{pivot}))$ opérations. Comme `pivot`{.language-} est différent à chaque étape, toutes ces comparaisons sont de l'ordre de $\mathcal{O}(\sum\delta(\mbox{pivot})) = \mathcal{O}(\vert E \vert)$ opérations.
 
@@ -299,9 +299,9 @@ La complexité totale est alors en :
 <\p>
 
 {% enddetails %}
-{% note "**Corollaire**" %}
+{% proposition "", "Corollaire" %}
 En déduire que la complexité de l'algorithme de Dijkstra est en $\mathcal{O}(\vert V \vert^2)$
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Clair puisque $\vert E \vert \leq \vert V \vert)^2$.
 {% enddetails %}

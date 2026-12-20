@@ -56,9 +56,9 @@ La notion de mineur rend  compte de l'intrication locale de chemins entre sommet
 En revanche, le théorème ne caractérise pas les algorithmes et ils ont une constante multiplicatives exponentielle en la taille du mineur à rechercher. Il n'est donc pas utilisé en pratique, mais la planarité fait partie de ces familles puisque :
 
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si est $G$ un graphe planaire alors tous ses mineurs le sont aussi.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Les trois opérations pour créer un mineur d'un graphe fonctionnent aussi sur son dessin :
 
@@ -70,9 +70,9 @@ Les trois opérations pour créer un mineur d'un graphe fonctionnent aussi sur s
 
 On a déjà établi la proposition suivante :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $G$ est planaire, il ne peut avoir ni $K_5$ ni $K_{3,3}$ comme mineur
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Clair puisque l'on a montré que :
 
@@ -119,9 +119,9 @@ S'il existait un sommet avec un degré strictement plus petit que $k$, supprimer
 
 <span id="2-connexité-cycle"></span>
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $G$ un graphe 2-connexe de strictement plus de 2 sommets. Quels que soient $u \neq v$ deux de ses sommets, il existe un cycle élémentaire dans $G$ passant par $u$ et $v$.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Le graphe étant connexe, il existe un chemin élémentaire entre $u$ et $v$. Notons le $u = x_1\dots x_p = v$.
@@ -152,13 +152,13 @@ Un ensemble de sommets d'un graphe est une composante 2-connexe si :
 
 {% enddefinition %}
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $A$ et $B$ sont deux composantes 2-connexes d'un graphe connexe $G$, on a soit :
 
 - $A \cap B = \emptyset$ et il existe au plus un unique couple $(x, y) \in A \times B$ tel que $xy \in E(G)$
 - $\vert A \cap B \vert = 1$ et $xy \notin E(G)$ quelque soient $x \in A \backslash B$ et $y \in B \backslash A$
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Comme $A$ et $B$ sont maximaux on peut supposer sans perte de généralité que $A \subsetneq A \cup B$. De là, si $\vert A \cap B \vert > 1$ alors $A \cup B$ serait connexe et supprimer n'importe quel élément de $A \cup B$ ne déconnecterait le graphe : $A$ n'est pas maximal ce qui est impossible.
@@ -171,10 +171,10 @@ Le même raisonnement s'applique ($A\cup B$ serait 2-connexe) :
 
 {% enddetails %}
 
-{% note "**Corollaire**" %}
+{% proposition "", "Corollaire" %}
 Pour toute arête $xy$ d'un graphe il existe une unique composante 2-connexe contenant à la fois $x$ et $y$.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Comme $\\{x, y\\}$ est 2-connexe si $xy \in E(G)$, il fait partie d'une composante 2-connexe et la proposition précédente permet de conclure.
@@ -186,11 +186,11 @@ On appelle **_nœud d'articulation_** d'un graphe les sommets à l'intersection 
 {% enddefinition %}
 
 
-{% note "**Proposition**" %}
+{% proposition %}
 Soit $G$ un graphe connexe et $\mathcal{C}$ l'ensemble de ses composantes 2-connexes.
 
 Le graphe $G' = (\mathcal{C}, E)$ tel que $xy$ est une arête si $x\cap y \neq \emptyset$ est un arbre.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Tout d'abord le graphe $G'$ est connexe. En effet si $A$ et $B$ sont deux composantes 2-connexe et $x \in A$, $y \in B$ alors il existe un chemin entre $x$ et $y$ dans $G$ et chaque arête est dans une composante connexe. cette succession de composantes connexe forme un chemin dans $G'$. 
@@ -257,12 +257,12 @@ Tout d'abord, il est clair que :
 
 Commençons par caractériser les valeurs du tableau `low`{.language-} :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Pour tout sommet $s$, `low[s]`{.language-} correspond à la plus petite valeur `pos[x]`{.language} pour toute arête retour $xy$ avec :
 
 - $x$ sur le chemin entre $s$ et $r$,
 - $y$ dans le sous-arbre planté en $s$
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 pour tout $u$ on modifie `low[u]`{.language-} soit :
@@ -280,9 +280,9 @@ La proposition précédente montre que le chemin allant de $x$ à l'élément $y
 
 Utilisons cette propriété pour caractériser les composantes 2-connexes vis à vis d'un arbre DFS :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Les composantes 2-connexes de $G$ sont des sous-arbres partiels de l'arbre de DFS
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 Toute arête de $G$ est dans une unique composante 2-connexe. Cette arête est soit une arête de l'arbre DFS soit un arc retour et dans ce cas il forme un cycle avec le chemin allant d'une extrémité à l'autre dans le chemin. Dans les 2 cas, ceci prouve que tout le chemin allant d'une extrémité à l'autre de l'arête est dans la composante 2-connexe contenant l'arête.
 
@@ -342,13 +342,13 @@ En prenant l'exemple suivant :
 - le chemin $be$ est une oreille du graphe restreint au cycle $\\{a, b, c, d, e\\}$,
 - le chemin $be$ n'est **pas** une oreille du graphe restreint à $\\{a, b, c, d, e\\}$.
 
-{% note "**Proposition (Whitney, 1932)**" %}
+{% proposition "Whitney, 1932" %}
 Un graphe est 2-connexe si et seulement si il est décomposable en oreilles, c'est à dire que $G = (V(C) \cup_i V(P_i), E(C) \cup_i E(P_i))$ avec:
 
 - $C$ un cycle élémentaire,
 - $P_i$ est une oreille de $G_i = (V(C) \cup_{j <i} V(P_j), E(C) \cup_{j <i} E(P_j))$
 
-{% endnote  %}
+{% endproposition %}
 {% details "preuve", "open"%}
 
 Soit $H$ un sous-graphe 2-connexe avec plus de 2 sommets d'un graphe 2-connexe $G$. On a deux cas :
@@ -385,9 +385,9 @@ On a commencé par le cycle noir, puis on a ajouté itérativement les chemins :
 
 Commençons par nous restreindre aux graphes 2-connexes :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Si $G$ est planaire si et seulement si ses composantes 2-connexes le sont.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Si le graphe est planaire toute restriction de celui-ci l'est : $G$ planaire implique que ses composantes 2-connexes le soient.

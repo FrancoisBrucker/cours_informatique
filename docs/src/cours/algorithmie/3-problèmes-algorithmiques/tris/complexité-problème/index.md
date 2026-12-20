@@ -28,11 +28,11 @@ Par exemple, pour un tableau à trois éléments :
 
 Quelle que soit la forme de l'entrée (de 1 à 6), l'algorithme de tri doit rendre la forme 1 : un algorithme de tri doit pouvoir distinguer parmi toutes les permutations d'un tableau où toutes ses valeurs sont deux à deux différentes.
 
-{% note "**Proposition**" %}
+{% proposition %}
 
 Tout algorithme de tri doit pouvoir distinguer parmi $n!$ choix.
 
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Il y a $n!$ permutations différentes pour un tableau de taille $n$ dont les éléments sont deux à deux différents et une seule de ces permutations est triée.
@@ -90,27 +90,27 @@ La complexité totale de l'algorithme `tri(T: []int) → []int`{.language-} vaut
 
 On a donc une complexité totale en $\Theta(n\cdot n!)$. Ce n'est pas terrible mais au moins on a un algorithme qui résout notre problème et donne une borne max :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Une borne maximum de la complexité du problème du tri d'un tableau à $n$ éléments est $\mathcal{O}(n\cdot n!)$.
-{% endnote %}
+{% endproposition %}
 
 ## Borne minimum
 
 En utilisant la propriété [du nombre de cas à distinguer](../../définitions/#n-test-2n), on en déduit que comme tout algorithme de tri d'un tableau à $n$ éléments doit distinguer parmi $n!$ cas :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Une borne minimum de la complexité du problème du tri d'un tableau à $n$ éléments est $\Omega(\ln(n!))$.
-{% endnote %}
+{% endproposition %}
 
 On utilise [le résultat de l'intermède I](../../../intermède-1/sommes-classiques/#fact-n-ln-n) pour en donner une écriture bien plus jolie :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Tout algorithme de tri d'un tableau à $n$ éléments est en $\Omega(n\ln(n))$ opérations.
-{% endnote %}
+{% endproposition %}
 
 Une borne min du problème du *"tri"* est donc $\Omega(n\ln(n))$ où $n$ est la taille du tableau en entrée. La partie suivante montrera qu'il existe des algorithmes de tri de complexité $\mathcal{O}(n\ln(n))$ ([le tri fusion par exemple](../tris-optimaux/algorithme-fusion/)), on en conclut donc un peu en avance que :
 
 <div id="complexité-problème"></div>
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité du problème du tri est en $\Theta(n\ln(n))$ opérations.
-{% endnote %}
+{% endproposition %}

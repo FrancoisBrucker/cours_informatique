@@ -58,11 +58,11 @@ méthode (p:Pile<T>) dépile() → T:
 
 On voit facilement que :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Les complexités de toutes les méthodes de la structure `Pile`{.language-} sont en $\mathcal{O}(1)$.
 
 Utiliser une pile peut se voire comme une opération élémentaire.
-{% endnote %}
+{% endproposition %}
 
 Prenons un exemple avec une pile d'entiers pour comprendre comment cette implémentation fonctionne.
 

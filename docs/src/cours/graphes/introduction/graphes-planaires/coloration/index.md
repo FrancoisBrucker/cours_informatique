@@ -53,9 +53,9 @@ algorithme coloration-6(G: Graphe) → [Sommet]Entier:
 ### Preuve par chaîne de Kempe
 
 La preuve de la proposition suivante va nous permettre de déduire un algorithme de 5-coloration.
-{% note "**Proposition (Kempe, 1879)**" %}
+{% proposition "Kempe, 1879" %}
 Tour graphe planaire est 5-colorable.
-{% endnote  %}
+{% endproposition %}
 {% details "preuve", "open" %}
 On va le montrer par récurrence sur $n$. Pour $n=1$, il est clair que le graphe est 5-colorable. On suppose la propriété vraie pour $n$ et on considère un graphe planaire à $n+1$ sommets.
 

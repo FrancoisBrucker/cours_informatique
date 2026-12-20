@@ -738,9 +738,9 @@ En utilisant la distance euclidienne, l'algorithme glouton ne trouvera jamais la
 
 La représentation graphique de la solution montre de nombreux croisements, ce qui prouve que notre solution est bien améliorable :
 
-{% note "**Proposition**" %}
+{% proposition %}
 Une solution du problème du voyageur de commerce n'a pas de croisements.
-{% endnote %}
+{% endproposition %}
 {% details "preuve", "open" %}
 
 Supposons qu'un cycle comporte un croisement. On peut alors sans perte de généralité considérer que l'on est dans le cas ci-après :

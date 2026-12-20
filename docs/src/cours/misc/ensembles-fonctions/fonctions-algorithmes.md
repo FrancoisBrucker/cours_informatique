@@ -12,7 +12,13 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-On utilise les définitions et notations des parties [ensembles](../ensembles/) et [fonctions et cardinalité](../fonctions-cardinalité/). On s'intéresse ici au lien entre une fonction et un algorithme qui la calcule.
+
+
+> TBD à remettre soit au départ dans les définitions des algorithmes
+> TBD soit lorsque l'on parlera (si on en parle) de lambda calcul.
+
+
+On utilise les définitions et notations des parties [ensembles](../ensembles/) et [fonctions](../fonctions/). On s'intéresse ici au lien entre une fonction et un algorithme qui la calcule.
 
 ## <span id="fonction-partielle"></span>Fonctions partielles
 
@@ -70,3 +76,9 @@ Expliquez pourquoi il existe une infinité d'algorithmes différents calculant l
 {% details "corrigé" %}
 On peut par exemple ajouter $k$ fois l'instruction inutile `r ← r`{.language-} juste avant le `rendre r`{.language-} de l'algorithme `double`{.language-}, pour tout $k \in \mathbb{N}$. Les algorithmes obtenus sont tous différents (ils n'ont pas le même nombre d'instructions) mais calculent tous la même fonction.
 {% enddetails %}
+
+
+## TBD
+
+La composition est l'opération mathématique qui correspond à l'enchaînement de deux algorithmes : on donne la sortie du premier en entrée du second.
+

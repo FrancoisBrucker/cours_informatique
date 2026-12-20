@@ -122,11 +122,11 @@ Pour gérer les collisions, on utilise [le théorème fondamental du développem
 
 <span id="théorème-fondamental-développement-logiciel"></span>
 
-{% note "**Théorème fondamental du développement logiciel (TFDL)**" %}
+{% proposition "", "Théorème fondamental du développement logiciel (TFDL)" %}
 Tout problème peut être résolu en ajoutant une couche d'indirection supplémentaire.
 
 _"We can solve any problem by introducing an extra level of indirection."_
-{% endnote  %}
+{% endproposition %}
 
 Dans notre cas, l'indirection consiste à stocker les couples (clé, valeur) possibles dans $T[f(i)]$ :
 
@@ -397,9 +397,9 @@ Cette complexité peut aller de :
 
 Comme $\frac{\texttt{longueur}}{T.\texttt{\small capacité}} \leq 1$ la complexité moyenne de recherche sera de $\mathcal{O}(1)$ et un raisonnement identique à la preuve des [$N$ ajouts successifs pour une liste](../../structure-liste/#preuve-liste-ajout) montre que la complexité amortie moyenne de l'ajout dun élément dans une liste vaut également $\mathcal{O}(1)$ (la complexité amortie valant $\mathcal{O}(\texttt{longueur})$ puisqu'on pourrait toujours se retrouver dans le cas le pire). On a donc :
 
-{% note "**Proposition**" %}
+{% proposition %}
 La complexité **en moyenne** d'ajout, de recherche et suppression d'un élément dans un dictionnaire est $\mathcal{O}(1)$
-{% endnote %}
+{% endproposition %}
 
 La structure de dictionnaire est donc une structure très efficace le cas le pire arrivant très rarement !
 
