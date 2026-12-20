@@ -172,7 +172,7 @@
 </ul>
 </div>
 </div>
-<p>Une description en extension est possible pour un ensemble fini et, avec des points de suspension, pour certains ensembles infinis comme $\{0, 1, 2, \dots\}$ (c'est ainsi que l'on a défini $\mathbb{N}$ plus haut, on verra <a href="#ensembles-infinis">plus loin</a> pourquoi cet ensemble existe). Dans une description en compréhension, la virgule se lit « et ». Par exemple, $\{ n \mid n \in \mathbb{N},\; n \text{ est pair} \}$ est l'ensemble des entiers pairs.</p>
+<p>Une description en extension est possible pour un ensemble fini et, avec des points de suspension, pour certains ensembles infinis comme $\{0, 1, 2, \dots\}$ (c'est ainsi que l'on a défini $\mathbb{N}$ plus haut). Dans une description en compréhension, la virgule se lit « et ». Par exemple, $\{ n \mid n \in \mathbb{N},\; n \text{ est pair} \}$ est l'ensemble des entiers pairs.</p>
 <p><span id="paradoxe-russell"></span></p>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -187,7 +187,7 @@ $$
 E \coloneqq \{x \mid x \notin x\}
 $$
 </div>
-<p>Si $E \in E$, alors $E \notin E$ par définition de $E$, et si $E \notin E$, alors $E \in E$. Les deux cas sont impossibles : $E$ ne peut pas être un ensemble. C'est le <a href="https://fr.wikipedia.org/wiki/Paradoxe_de_Russell">paradoxe de Russell</a> (1901). Notre définition, qui part d'un ensemble déjà connu (comme les ensembles d'entiers finis ou infinis), évite ce genre de soucis.</p>
+<p>Si $E \in E$, alors $E \notin E$ par définition de $E$, et si $E \notin E$, alors $E \in E$. Les deux cas sont impossibles : $E$ ne peut pas être un ensemble. C'est le <a href="https://fr.wikipedia.org/wiki/Paradoxe_de_Russell">paradoxe de Russell</a> (1901). Notre définition, qui sélectionne les éléments dans un ensemble déjà connu (comme $\mathbb{N}$), évite ce genre de soucis.</p>
 </div>
 </div>
 <h2 id="inclusions-et-egalite">Inclusions et égalité</h2>
@@ -269,7 +269,7 @@ $$
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Il ne faut pas confondre appartenance et inclusion : $1 \in \{1, 2\}$ mais $\{1\} \subseteq \{1, 2\}$. De même, $\varnothing \subseteq E$ est toujours vrai, alors que $\varnothing \in E$ n'est vrai que si l'ensemble vide est un élément de $E$, comme dans $E = \{\varnothing, 1\}$.</p>
+<p>Il ne faut pas confondre appartenance et inclusion : $1 \in \{1, 2\}$ et $\{1\} \subseteq \{1, 2\}$, mais $\{1\} \notin \{1, 2\}$. De même, $\varnothing \subseteq E$ est toujours vrai, alors que $\varnothing \in E$ n'est vrai que si l'ensemble vide est un élément de $E$, comme dans $E = \{\varnothing, 1\}$.</p>
 </div>
 </div>
 <h2 id="composition-d-ensembles">Composition d'ensembles</h2>
@@ -284,13 +284,13 @@ $$
 <div class="pl-8 mr-8">
 <p>Soient $A$ et $B$ deux parties d'un ensemble $E$. On définit :</p>
 <ul>
-<li>leur <strong><em>union</em></strong> $A \cup B \coloneqq \{x \mid x \in A \text{ ou } x \in B\}$,</li>
-<li>leur <strong><em>intersection</em></strong> $A \cap B \coloneqq \{x \mid x \in A, x \in B\}$. Si $A \cap B = \varnothing$, on dit que $A$ et $B$ sont <strong><em>disjoints</em></strong>,</li>
-<li>leur <strong><em>différence</em></strong> $A \backslash B \coloneqq \{x \mid x \in A, x \notin B\}$. La différence $E \backslash A$ est appelée <strong><em>complémentaire</em></strong> de $A$ dans $E$.</li>
+<li>leur <strong><em>union</em></strong> $A \cup B \coloneqq \{x \mid x \in E,\; x \in A \text{ ou } x \in B\}$,</li>
+<li>leur <strong><em>intersection</em></strong> $A \cap B \coloneqq \{x \mid x \in A,\; x \in B\}$. Si $A \cap B = \varnothing$, on dit que $A$ et $B$ sont <strong><em>disjoints</em></strong>,</li>
+<li>leur <strong><em>différence</em></strong> $A \backslash B \coloneqq \{x \mid x \in A,\; x \notin B\}$. La différence $E \backslash A$ est appelée <strong><em>complémentaire</em></strong> de $A$ dans $E$.</li>
 </ul>
 </div>
 </div>
-<p>Il existe de nombreuses façons de composer des ensembles à partir d'autres. On va en voir 3 canoniques, chacune correspondant à un usage : le produit cartésien, les mots et l'ensemble des parties.</p>
+<p>Il existe de nombreuses façons de composer des ensembles à partir d'autres. On va en voir trois canoniques, chacune correspondant à un usage : le produit cartésien, les mots et l'ensemble des parties.</p>
 <h3 id="produit-cartesien"><span id="produit-cartésien"></span>Produit cartésien</h3>
 <p>Le produit cartésien sert à regrouper un <strong>nombre fixé</strong> d'objets en tenant compte de leur ordre : les coordonnées d'un point, les paramètres d'une fonction ou d'un algorithme, <em>etc</em>.</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
@@ -304,7 +304,7 @@ $$
 <p>Le <strong><em>produit cartésien</em></strong> de deux ensembles $E$ et $F$ est l'ensemble des couples :</p>
 <div>
 $$
-E \times F \coloneqq \{ (x, y) \mid x \in E, y \in F \}
+E \times F \coloneqq \{ (x, y) \mid x \in E,\; y \in F \}
 $$
 </div>
 <p>Plus généralement, $E_1 \times \dots \times E_n$ est l'ensemble des $n$-uplets $(x_1, \dots, x_n)$ avec $x_i \in E_i$ pour tout $i$. On note $E^n \coloneqq E \times \dots \times E$ ($n$ fois).</p>
@@ -393,7 +393,7 @@ $$
 <p>Il ne faut pas confondre un élément et un ensemble : si $x \in E$, alors $\{x\} \in \mathcal{P}(E)$ et $\{x\} \subseteq E$, mais $x \notin \mathcal{P}(E)$ en général. De même, $\mathcal{P}(\varnothing) = \{\varnothing\}$ n'est pas vide : il contient un élément, l'ensemble vide.</p>
 </div>
 </div>
-<p>Les éléments de $\mathcal{P}(E)$ sont des ensembles. Il contient toujours $\varnothing$ et $E$. Par exemple :</p>
+<p>Les éléments de $\mathcal{P}(E)$ sont des ensembles, et $\mathcal{P}(E)$ contient toujours $\varnothing$ et $E$. Par exemple :</p>
 <div>
 $$
 \mathcal{P}(\{a, b, c\}) = \{\varnothing, \{a\}, \{b\}, \{c\}, \{a, b\}, \{a, c\}, \{b, c\}, \{a, b, c\}\}
@@ -592,15 +592,15 @@ $$
 <ul>
 <li><strong><em>constante</em></strong> si $u_i = u_0$ pour tout $i$,</li>
 <li><strong><em>ultimement constante</em></strong> s'il existe un indice $n_0$ à partir duquel elle est constante : $u_i = u_{n_0}$ pour tout $i \geq n_0$,</li>
-<li><strong><em>périodique</em></strong> de <strong><em>période</em></strong> $T \geq 1$ si $u_{i + T} = u_i$ pour tout $i \geq 0$ : le même motif de $T$ termes se répète indéfiniment,</li>
-<li><strong><em>ultimement périodique</em></strong> s'il existe deux entiers $n_0 \geq 0$ et $T \geq 1$ tels que $u_{i + T} = u_i$ pour tout $i \geq n_0$ : à partir de l'indice $n_0$, le même motif de $T$ termes se répète indéfiniment.</li>
+<li><strong><em>périodique</em></strong> de <strong><em>période</em></strong> $p \geq 1$ si $u_{i + p} = u_i$ pour tout $i \geq 0$ : le même motif de $p$ termes se répète indéfiniment,</li>
+<li><strong><em>ultimement périodique</em></strong> s'il existe deux entiers $n_0 \geq 0$ et $p \geq 1$ tels que $u_{i + p} = u_i$ pour tout $i \geq n_0$ : à partir de l'indice $n_0$, le même motif de $p$ termes se répète indéfiniment.</li>
 </ul>
 </div>
 </div>
 <p>Par exemple :</p>
 <ul>
-<li>la suite $0, 1, 0, 1, \dots$ est périodique de période $T = 2$,</li>
-<li>la suite $(b_i)_{i \geq 1}$ ci-dessus est périodique de période $T = 42$,</li>
+<li>la suite $0, 1, 0, 1, \dots$ est périodique de période $p = 2$,</li>
+<li>la suite $(b_i)_{i \geq 1}$ ci-dessus est périodique de période $p = 42$,</li>
 <li>la suite $1, 1, 0, 0, 0, \dots$ est ultimement constante.</li>
 </ul>
 <h2 id="retrouver-les-ensembles-connus"><span id="ensembles-connus"></span>Retrouver les ensembles connus</h2>
@@ -611,8 +611,7 @@ $$
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
 <div class="pl-8 mr-8">
-<p>On verra que l'on peut reconstruire tous les ensembles de nombres connus, donc toutes les mathématiques, uniquement à partir de l'ensemble vide et des quelques définitions du début. Bref que <em>tout</em> découle <em>du rien</em> : C'est <a href="https://essentiels.bnf.fr/fr/extrait/a7c7d69b-37ed-4c43-bca3-cd635df77500-vide-espace-creation-1">le principe même du Tao</a> !</p>
-<p>C'est aussi le programme suivi par le groupe <a href="https://fr.wikipedia.org/wiki/Nicolas_Bourbaki">Nicolas Bourbaki</a>, qui a entrepris à partir de 1935 de refonder l'ensemble des mathématiques sur la seule théorie des ensembles (nous verrons sa construction des entiers un peu plus tard).</p>
+<p>On peut reconstruire tous les ensembles de nombres connus, donc toutes les mathématiques, uniquement à partir de l'ensemble vide et des quelques définitions du début. Bref, <em>tout</em> découle <em>du rien</em> : c'est <a href="https://essentiels.bnf.fr/fr/extrait/a7c7d69b-37ed-4c43-bca3-cd635df77500-vide-espace-creation-1">le principe même du Tao</a> !</p>
 </div>
 </div>
 <h3 id="les-entiers-naturels-a-partir-de-varnothing"><span id="entiers-ensemble-vide"></span>Les entiers naturels à partir de $\varnothing$</h3>
@@ -702,7 +701,7 @@ $$
 <p>Un ensemble $E$ est <strong><em>transitif</em></strong> si tout élément de $E$ est aussi une partie de $E$ : pour tout $x \in E$, on a $x \subseteq E$.</p>
 </div>
 </div>
-<p>Par exemple $\{\varnothing, \{\varnothing\}\}$ est transitif : $\varnothing \subseteq E$ et $\{\varnothing\} \subseteq E$. En revanche $\{\{\varnothing\}\}$ ne l'est pas : son élément $\{\varnothing\}$ contient $\varnothing$, qui n'est pas un élément de $\{\{\varnothing\}\}$.</p>
+<p>Par exemple $E \coloneqq \{\varnothing, \{\varnothing\}\}$ est transitif : $\varnothing \subseteq E$ et $\{\varnothing\} \subseteq E$. En revanche $\{\{\varnothing\}\}$ ne l'est pas : son élément $\{\varnothing\}$ contient $\varnothing$, qui n'est pas un élément de $\{\{\varnothing\}\}$.</p>
 <p><span id="von-neumann-transitif"></span></p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -827,13 +826,13 @@ $$
 </summary>
 <div class="mx-8 pb-2">
 <p>Pour $x \in E$, dire que $x \subseteq E$ revient à dire que $x \in \mathcal{P}(E)$. Donc « tout élément de $E$ est une partie de $E$ » signifie exactement « tout élément de $E$ est un élément de $\mathcal{P}(E)$ », c'est-à-dire $E \subseteq \mathcal{P}(E)$.</p>
-<p>On conclut en remarquant qu'on a montré dans l'exercice sur les puissances itérées que $\mathcal{P}^i(\varnothing) \subseteq \mathcal{P}^{i+1}(\varnothing) = \mathcal{P}(\mathcal{P}^i(\varnothing))$.</p>
+<p>On conclut en remarquant qu'on a montré dans l'<a href="#puissances-it%C3%A9r%C3%A9es">exercice sur les puissances itérées</a> que $\mathcal{P}^i(\varnothing) \subseteq \mathcal{P}^{i+1}(\varnothing) = \mathcal{P}(\mathcal{P}^i(\varnothing))$.</p>
 </div>
 </details>     
 </div>
 <h3 id="l-ensemble-mathbb-n"><span id="ensembles-infinis"></span>L'ensemble $\mathbb{N}$</h3>
 <p>La construction de von Neumann donne chaque entier $v_n$, mais pas l'ensemble $\mathbb{N}$ de tous les entiers. Pourquoi cet ensemble existe-t-il ?</p>
-<p>Les règles de construction d'ensembles vues jusqu'ici (réunion, <a href="#parties">parties</a>, compréhension, …) ne produisent que des ensembles finis à partir d'ensembles finis : elles permettent de construire chaque $v_n$, mais jamais un ensemble qui les contienne tous. On ne peut pas non plus écrire $\{x \mid x \text{ est un entier}\}$ : la compréhension demande un ensemble de départ déjà connu. L'existence d'un ensemble infini doit donc être posée comme un axiome.</p>
+<p>Les ensembles infinis rencontrés jusqu'ici (<a href="#mots">mots</a>, <a href="#suites">suites</a>, …) ont été construits en supposant $\mathbb{N}$ connu. Si l'on veut reconstruire les ensembles infinis connus à partir du seul ensemble vide, on ne peut pas le faire directement : appliquées à des ensembles finis, les règles de construction d'ensembles (réunion, <a href="#parties">parties</a>, compréhension, …) ne produisent que des ensembles finis. Elles permettent de construire chaque $v_n$, mais jamais un ensemble qui les contienne tous. On ne peut pas non plus écrire $\{x \mid x \text{ est un entier}\}$ : la compréhension demande un ensemble de départ déjà connu. L'existence d'un ensemble infini doit donc être posée comme un axiome.</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -867,7 +866,7 @@ $$
 $$
 </div>
 <p>Cet ensemble ne dépend pas du choix de $I$ : c'est le plus petit ensemble inductif, et ses éléments sont exactement les entiers de von Neumann $v_n$.</p>
-<p>Cette définition contient le principe de récurrence : une partie de $\mathbb{N}$ qui contient $0 = \varnothing$ et qui est stable par successeur $x \mapsto x \cup \{x\}$ est inductive, elle contient donc $\mathbb{N}$. Les entiers et la récurrence sont les deux faces d'une même notion, ce que l'on retrouve avec les <a href="../../r%C3%A9currence/#axiomes-peano">axiomes de Peano</a>.</p>
+<p>Cette définition contient le principe de récurrence : une partie de $\mathbb{N}$ qui contient $0 = \varnothing$ et qui est stable par successeur $x \mapsto x \cup \{x\}$ est inductive, elle contient donc $\mathbb{N}$. Les entiers et la récurrence sont les deux faces d'une même notion.</p>
 <h3 id="l-ensemble-mathbb-z"><span id="relatifs-classes"></span>L'ensemble $\mathbb{Z}$</h3>
 <p>Au début de cette page, on a décrit $\mathbb{Z}$ comme $\{n \mid n \in \mathbb{N}\} \cup \{-n \mid n \in \mathbb{N}\}$, en supposant connu ce qu'est $-n$. Pour le construire à partir de $\mathbb{N}$ seul, l'idée est de représenter un entier relatif par une différence $a - b$ d'entiers naturels, c'est-à-dire par un couple $(a, b)$ de $\mathbb{N} \times \mathbb{N}$. Mais plusieurs couples représentent la même différence : $(0, 2)$, $(1, 3)$ et $(5, 7)$ représentent tous $-2$. Or $a - b = a' - b'$ si et seulement si $a + b' = a' + b$, égalité qui ne fait intervenir que des entiers naturels et des additions.</p>
 <p>Pour regrouper les couples qui représentent le même entier, on utilise la notion de relation d'équivalence :</p>
@@ -886,7 +885,7 @@ $$
 <li><strong><em>symétrique</em></strong> : si $x \sim y$ alors $y \sim x$,</li>
 <li><strong><em>transitive</em></strong> : si $x \sim y$ et $y \sim z$ alors $x \sim z$.</li>
 </ul>
-<p>La <strong><em>classe d'équivalence</em></strong> de $x \in E$ est l'ensemble $[x] \coloneqq \{y \mid y \in E,; x \sim y\}$ des éléments équivalents à $x$.</p>
+<p>La <strong><em>classe d'équivalence</em></strong> de $x \in E$ est l'ensemble $[x] \coloneqq \{y \mid y \in E,\; x \sim y\}$ des éléments équivalents à $x$.</p>
 </div>
 </div>
 <p>Les classes d'équivalence de deux éléments sont soit égales (si $x \sim y$), soit disjointes : elles découpent $E$ en morceaux disjoints, et chaque élément de $E$ est dans exactement une classe.</p>
@@ -962,7 +961,7 @@ $$
 </div>
 </div>
 <p>Au début de cette page, on a écrit $\mathbb{Q}$ comme l'ensemble des fractions $\frac{p}{q}$, en supposant connu ce qu'est une fraction. Une fraction n'est cependant pas simplement un couple $(p, q)$ : les couples $(1, 2)$ et $(2, 4)$ sont différents alors que les fractions $\frac{1}{2}$ et $\frac{2}{4}$ sont égales. L'idée est de regrouper tous les couples qui représentent la même fraction : $\frac{p}{q} = \frac{p'}{q'}$ si et seulement si $p \cdot q' = p' \cdot q$, égalité qui ne fait intervenir que des entiers.</p>
-<p>On procède donc comme pour $\mathbb{Z}$ : on considère des couples de $\mathbb{Z} \times \mathbb{N}^\star$, avec $\mathbb{N}^\star \coloneqq \mathbb{N} \backslash \{0\}$, et on regroupe ceux qui représentent la même fraction grâce à une <a href="#relation-%C3%A9quivalence">relation d'équivalence</a>.</p>
+<p>On procède donc comme pour $\mathbb{Z}$ : on considère des couples de $\mathbb{Z} \times (\mathbb{N} \backslash \{0\})$, et on regroupe ceux qui représentent la même fraction grâce à une <a href="#relation-%C3%A9quivalence">relation d'équivalence</a>.</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -970,7 +969,7 @@ $$
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>La relation définie sur $\mathbb{Z} \times \mathbb{N}^\star$ par $(p, q) \sim (p', q')$ si $p \cdot q' = p' \cdot q$ est une relation d'équivalence.</p>
+<p>La relation définie sur $\mathbb{Z} \times (\mathbb{N} \backslash \{0\})$ par $(p, q) \sim (p', q')$ si $p \cdot q' = p' \cdot q$ est une relation d'équivalence.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -1012,14 +1011,14 @@ $$
 <p>L'ensemble des <strong><em>rationnels</em></strong> est l'ensemble des classes d'équivalence de $\sim$ :</p>
 <div>
 $$
-\mathbb{Q} \coloneqq \{[(p, q)] \mid (p, q) \in \mathbb{Z} \times \mathbb{N}^\star\}
+\mathbb{Q} \coloneqq \{[(p, q)] \mid (p, q) \in \mathbb{Z} \times (\mathbb{N} \backslash \{0\})\}
 $$
 </div>
 <p>On note $\frac{p}{q} \coloneqq [(p, q)]$ la classe du couple $(p, q)$, et on munit $\mathbb{Q}$ de l'<strong><em>ordre total</em></strong> $\frac{p}{q} \leq \frac{p'}{q'}$ si $p \cdot q' \leq p' \cdot q$.</p>
 </div>
 </div>
 <p>Il faut vérifier que cette définition ne dépend pas du couple choisi dans chaque classe : si $(p, q) \sim (r, s)$, alors $p \cdot q' \leq p' \cdot q$ si et seulement si $p \cdot q' \cdot s \leq p' \cdot q \cdot s$ (on multiplie par $s &gt; 0$), c'est-à-dire $r \cdot q \cdot q' \leq p' \cdot q \cdot s$ puisque $p \cdot s = r \cdot q$, ou encore $r \cdot q' \leq p' \cdot s$ en simplifiant par $q &gt; 0$. Cet ordre est total puisque celui de $\mathbb{Z}$ l'est.</p>
-<p>Chaque classe est une partie de $\mathbb{Z} \times \mathbb{N}^\star$ : $\mathbb{Q}$ est donc une partie de $\mathcal{P}(\mathbb{Z} \times \mathbb{N}^\star)$, ce qui en fait une définition en compréhension valide. Par exemple :</p>
+<p>Chaque classe est une partie de $\mathbb{Z} \times (\mathbb{N} \backslash \{0\})$ : $\mathbb{Q}$ est donc une partie de $\mathcal{P}(\mathbb{Z} \times (\mathbb{N} \backslash \{0\}))$, ce qui en fait une définition en compréhension valide. Par exemple :</p>
 <div>
 $$
 \frac{1}{2} = [(1, 2)] = \{(1, 2), (2, 4), (3, 6), \dots\} = [(2, 4)] = \frac{2}{4}
@@ -1063,13 +1062,13 @@ $$
 </div>
 </div>
 <p>C'est une description en compréhension au sens strict : on sélectionne des éléments de l'ensemble déjà connu $\mathcal{P}(\mathbb{Q})$ par une propriété.</p>
-<p>On peut associer une coupure à tout réel $x$ en regardant son écriture décimale. Par exemple, si $x = 3.14159\dots$, ses troncatures $d_0(x) = 3$, $d_1(x) = 3.1$, $d_2(x) = 3.14$, <em>etc</em> sont des rationnels qui croissent vers $x$, avec $d_n(x) \leq x &lt; d_n(x) + 10^{-n}$. Un rationnel $q$ est strictement plus petit que $x$ si et seulement s'il est strictement plus petit que l'une de ses troncatures. La coupure associée à $x$ est alors :</p>
+<p>On peut associer une coupure à tout réel $x$ en regardant son écriture décimale. On le fait ici pour un réel $x$ positif, la construction étant identique pour les réels négatifs. Par exemple, si $x = 3.14159\dots$, ses troncatures $d_0(x) = 3$, $d_1(x) = 3.1$, $d_2(x) = 3.14$, <em>etc</em> sont des rationnels qui croissent vers $x$, avec $d_n(x) \leq x &lt; d_n(x) + 10^{-n}$. Un rationnel $q$ est strictement plus petit que $x$ si et seulement s'il est strictement plus petit que l'une de ses troncatures. La coupure associée à $x$ est alors :</p>
 <div>
 $$
 \hat{x} \coloneqq \{q \mid q \in \mathbb{Q},\; \text{il existe } n \in \mathbb{N} \text{ tel que } q < d_n(x)\}
 $$
 </div>
-<p>L'ordre sur les réels est l'inclusion des coupures, comme pour les <a href="#von-neumann-ordre">entiers de von Neumann</a> : $A \leq B$ si $A \subseteq B$ (et donc $A &lt; B$ si $A \subsetneq B$). On retrouve ainsi l'ordre usuel des réels, et c'est bien un ordre total :</p>
+<p>Comme pour les <a href="#von-neumann-ordre">entiers de von Neumann</a>, l'ordre est l'inclusion (et donc $A &lt; B$ si $A \subsetneq B$). On retrouve ainsi l'ordre usuel des réels, et c'est bien un ordre total :</p>
 <p><span id="coupures-ordre"></span></p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">

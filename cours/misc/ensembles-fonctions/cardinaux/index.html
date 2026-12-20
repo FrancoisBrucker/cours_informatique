@@ -110,7 +110,7 @@
 <p>Le <strong><em>cardinal</em></strong> d'un ensemble $E$, noté $|E|$, est sa classe d'équivalence pour l'équipotence. On a donc $|E| = |F|$ si et seulement si $E$ et $F$ sont équipotents.</p>
 </div>
 </div>
-<h2 id="taille-et-ordonnancements">Taille et ordonnancements</h2>
+<h2 id="taille-et-ordre">Taille et ordre</h2>
 <p>La notion de cardinal permet de comparer des ensembles quelconques, finis ou infinis :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -128,13 +128,13 @@
 </ul>
 </div>
 </div>
-<p>Les propriétés des fonctions montrent que ces notations se comportent comme on l'attend : la composée de deux bijections (resp. injections) étant une bijection (resp. une injection), si $|E| = |F|$ et $|F| = |G|$ alors $|E| = |G|$, et si $|E| \leq |F|$ et $|F| \leq |G|$ alors $|E| \leq |G|$. Il est en revanche beaucoup moins évident que $|E| \leq |F|$ et $|F| \leq |E|$ impliquent $|E| = |F|$ : on dispose de deux injections, mais pas d'une bijection. C'est pourtant vrai : c'est le <a href="https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Cantor-Bernstein">théorème de Cantor-Bernstein</a> :</p>
+<p>Les propriétés des fonctions montrent que ces notations se comportent comme on l'attend : la composée de deux bijections (resp. injections) étant une bijection (resp. une injection), si $|E| = |F|$ et $|F| = |G|$ alors $|E| = |G|$, et si $|E| \leq |F|$ et $|F| \leq |G|$ alors $|E| \leq |G|$. Il est en revanche beaucoup moins évident que $|E| \leq |F|$ et $|F| \leq |E|$ impliquent $|E| = |F|$ : on dispose de deux injections, mais pas d'une bijection. C'est pourtant vrai : c'est le <a href="https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Cantor-Bernstein">théorème de Cantor-Bernstein</a>, que l'on démontre à l'aide d'un lemme :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
 </svg>
 <div class="pl-8 mb-2 mr-8">
-<p><strong>Proposition</strong></p>
+<p><strong>Lemme</strong></p>
 </div><div class="pl-8 mr-8">
 <p>S'il y a une injection d'un ensemble $E$ dans une partie $F$ de celui-ci, alors $E$ et $F$ sont en bijection.</p>
 </div>
@@ -156,12 +156,12 @@
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>On suppose que $f$ est une injection de $E$ dans $F \subsetneq E$ et on note :</p>
+<p>Si $F = E$, l'identité convient. On suppose donc que $f$ est une injection de $E$ dans $F \subsetneq E$ et on note :</p>
 <div>
 $$
 G_i \coloneqq \begin{cases}
-        G_0 = E \backslash F & \text{si } i = 0\\
-        G_{i} = f(G_{i-1}) & \text{sinon }
+        E \backslash F & \text{si } i = 0\\
+        f(G_{i-1}) & \text{sinon}
     \end{cases}
 $$
 </div>
@@ -184,13 +184,13 @@ $$
 <ul>
 <li>$g$ est une injection car :
 <ul>
-<li>si $x \in G$, alors $g(x) = f(x) \in G$ et $g$ restreinte à $G$ est une injection de $G$ dans $G$ (car $f(G) \subseteq G$)</li>
-<li>si $x \notin G$, $g$ restreinte à $E\backslash G$ est l'identité de $E\backslash G$ dans $E\backslash G$</li>
-<li>les images de $G$ et de $E\backslash G$ par $g$ sont donc disjointes</li>
+<li>sa restriction à $G$ est $f$, injective et à valeurs dans $G$ puisque $f(G_i) = G_{i+1}$ pour tout $i$,</li>
+<li>sa restriction à $E \backslash G$ est l'identité de $E \backslash G$,</li>
+<li>les images de $G$ et de $E \backslash G$ par $g$ sont donc disjointes ;</li>
 </ul>
 </li>
-<li>$g$ est bien à valeurs dans $F$ : $f(E) \subseteq F$ et $E\backslash G \subseteq F$ puisque $G_0 = E \backslash F \subseteq G$</li>
-<li>$g$ est une surjection sur $F$ : soit $x \in F$. Si $x \notin G$ alors $g(x) = x$. Sinon il existe un entier $i$ tel que $x \in G_i$. Soit $i^\star$ le plus petit $i$ tel que $x \in G_{i^\star}$. On a $i^\star &gt; 0$ puisque $F \cap G_0 = \varnothing$ et donc il existe $y \in G_{i^\star -1} \subseteq G$ tel que $g(y) = f(y) = x$</li>
+<li>$g$ est bien à valeurs dans $F$ : $f(E) \subseteq F$ et $E \backslash G \subseteq F$ puisque $G_0 = E \backslash F \subseteq G$ ;</li>
+<li>$g$ est une surjection sur $F$ : soit $x \in F$. Si $x \notin G$ alors $g(x) = x$. Sinon il existe un entier $i$ tel que $x \in G_i$. Soit $i^\star$ le plus petit $i$ tel que $x \in G_{i^\star}$. On a $i^\star &gt; 0$ puisque $F \cap G_0 = \varnothing$, et donc il existe $y \in G_{i^\star -1} \subseteq G$ tel que $g(y) = f(y) = x$.</li>
 </ul>
 </div>
 </details>     
@@ -223,17 +223,12 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Soit :</p>
-<ul>
-<li>$f$ une injection de $A$ vers $B$</li>
-<li>$g$ une injection de $B$ vers $A$</li>
-</ul>
-<p>Donc $f \circ g$ est une injection de $B$ dans $f(A) \subseteq B$ : la proposition précédente montre qu'il existe une bijection $h$ de $B$ dans $f(A)$.</p>
-<p>Comme $f$ est une bijection de $A$ dans son image $f(A)$, $h^{-1} \circ f$ est une bijection de $A$ vers $B$ ce qui conclut la preuve.</p>
+<p>Soient $f$ une injection de $A$ vers $B$ et $g$ une injection de $B$ vers $A$. La composée $f \circ g$ est une injection de $B$ dans $f(A) \subseteq B$ : le lemme précédent montre qu'il existe une bijection $h$ de $B$ dans $f(A)$.</p>
+<p>Comme $f$ est une bijection de $A$ dans son image $f(A)$, $h^{-1} \circ f$ est une bijection de $A$ vers $B$, ce qui conclut la preuve.</p>
 </div>
 </details>     
 </div>
-<p>Ce théorème rend l'idée utilisable en pratique : pour montrer que deux ensembles ont même cardinal, il suffit de trouver une injection dans chaque sens et permet d'obtenir une relation d'ordre transitive.</p>
+<p>Ce théorème est très utile en pratique : pour montrer que deux ensembles ont même cardinal, il suffit de trouver une injection dans chaque sens. Il fait aussi de $\leq$ une relation d'ordre sur les cardinaux :</p>
 <p><span id="ordre-cardinaux"></span></p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -250,7 +245,7 @@ $$
 </ul>
 </div>
 </div>
-<p>Enfin finissons cette partie en montrant qu'il y a une infinité de cardinaux (quel'on peut de plus ordonner) puisque :</p>
+<p>Il n'y a pas de plus grand cardinal : partant de n'importe quel ensemble, on peut toujours en construire un strictement plus gros.</p>
 <p><span id="théorème-cantor"></span></p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -289,7 +284,7 @@ $$
 <p>Soit $f: E \rightarrow \mathcal{P}(E)$ une fonction quelconque. On considère la partie :</p>
 <div>
 $$
-D \coloneqq \{ x \in E \mid x \notin f(x) \}
+D \coloneqq \{ x \mid x \in E,\; x \notin f(x) \}
 $$
 </div>
 <p>Supposons qu'il existe $d \in E$ tel que $f(d) = D$. Alors :</p>
@@ -301,12 +296,8 @@ $$
 </div>
 </details>     
 </div>
-<p>La proposition précédente est très générale puisqu'elle ne présuppose rien sur les ensembles. Ils peuvent être infini. Si les classes d'équivalence d'ensembles s'appellent cardinal, c'est qu'il doit y avoir une relation avec des nombres ou au moins quelque chose qu'on appelle nombre. Ceci peut se faire en choisissant un représentant pour chaque classe d'équivalence :</p>
-<ul>
-<li>$\{1, \dots, n\}$ pour les ensembles finis à $n$ éléments,</li>
-<li>$\mathbb{N}$ pour les ensembles dénombrables,</li>
-<li>$\mathbb{R}$ pour le premier cardinal non dénombrable que l'on rencontre, celui du continu.</li>
-</ul>
+<p>Le théorème de Cantor ne suppose rien sur l'ensemble $E$, qui peut être infini. En l'appliquant aux <a href="../ensembles/#puissances-it%C3%A9r%C3%A9es">puissances itérées</a> de $E$, on obtient $|E| &lt; |\mathcal{P}(E)| &lt; |\mathcal{P}^2(E)| &lt; \dots$ : il y a une infinité de cardinaux différents, et même une infinité de cardinaux infinis.</p>
+<p>Le mot cardinal évoque un nombre. On peut associer un « nombre » à une classe d'équivalence en y choisissant un représentant : $\{1, \dots, n\}$ pour les ensembles à $n$ éléments, $\mathbb{N}$, $\mathbb{R}$, <em>etc</em>.</p>
 <p>Les cardinaux ont un plus petit élément, celui de l'ensemble vide, que l'on note $|\varnothing| = 0$ :</p>
 <p><span id="cardinal-vide"></span></p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
@@ -348,13 +339,15 @@ $$
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
 </svg>
-<div class="pl-8 mb-2 mr-8"><strong>Définition</strong></div>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Ensemble fini)</p>
+</div>
 <div class="pl-8 mr-8">
-<p>Un ensemble $E$ a $n$ éléments si $|E| = |v_n|$ (si $E$ est en bijection avec $v_n$).</p>
+<p>Un ensemble $E$ a $n$ éléments si $|E| = |v_n|$ (si $E$ est en bijection avec $v_n$). Un ensemble est <strong><em>fini</em></strong> s'il a $n$ éléments pour un certain $n \in \mathbb{N}$, et <strong><em>infini</em></strong> sinon.</p>
 </div>
 </div>
-<p>Cette correspondance est fondamentale, elle permet d'ordonner les éléments d'un ensemble fini et est à la base de tout ce qu'on peut faire avec des ensembles :
-<span id="ordonner-fini"></span></p>
+<p>Comme $v_n = \{v_0, \dots, v_{n-1}\}$, la fonction $v_i \mapsto i + 1$ est une bijection de $v_n$ dans $\{1, \dots, n\}$ : on retrouve la numérotation usuelle de $1$ à $n$. Cette correspondance est fondamentale, elle permet d'ordonner les éléments d'un ensemble fini et est à la base de tout ce qu'on peut faire avec des ensembles :</p>
+<p><span id="ordonner-fini"></span></p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
@@ -629,8 +622,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Si $E$ est vide, $\mathcal{P}(E) = \{\varnothing\}$ a bien $1 = 2^0$ élément. Sinon, notons $n \coloneqq |E| \geq 1$. D'après la proposition précédente, $|\mathcal{P}(E)| = |\{0, 1\}^n|$. On montre par récurrence sur $n$ que $|\{0, 1\}^n| = 2^n$.</p>
-<p>Pour $n = 1$, il y a deux mots, $0$ et $1$. Si $|\{0, 1\}^n| = 2^n$, la fonction $(b_1 \dots b_n, b) \mapsto b_1 \dots b_n b$ est une bijection de $\{0, 1\}^n \times \{0, 1\}$ dans $\{0, 1\}^{n + 1}$ (on ajoute une lettre à la fin d'un mot, ou on l'enlève). Le cardinal du produit cartésien donne $|\{0, 1\}^{n + 1}| = 2^n \cdot 2 = 2^{n + 1}$.</p>
+<p>Si $E$ est vide, $\mathcal{P}(E) = \{\varnothing\}$ a bien $1 = 2^0$ élément. Sinon, notons $n \coloneqq |E| \geq 1$. D'après la proposition précédente, $|\mathcal{P}(E)| = |\{0, 1\}^n|$, et l'<a href="#exercice-cardinal-mots">exercice sur le nombre de mots</a> appliqué à l'alphabet $\{0, 1\}$ donne $|\{0, 1\}^n| = 2^n$.</p>
 </div>
 </details>     
 </div>
@@ -639,7 +631,7 @@ $$
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Dans la <a href="#exercice-babel">Bibliothèque de Babel</a>, dont on a compté le nombre $N$ de livres dans la partie précédente, les livres sont rangés par <strong>collection</strong>, c'est-à-dire un ensemble de livres de la bibliothèque (éventuellement vide).</p>
+<p>Dans la <a href="#exercice-babel">Bibliothèque de Babel</a>, dont on a compté le nombre $N$ de livres, les livres sont rangés par <strong>collection</strong>, c'est-à-dire un ensemble de livres de la bibliothèque (éventuellement vide).</p>
 <ol>
 <li>Combien de collections différentes peut-on constituer ?</li>
 <li>On fixe un livre $x$ de la bibliothèque. Combien de collections contiennent $x$ ?</li>
@@ -764,20 +756,19 @@ $$
 <li>si $m = 0$ et $n \geq 1$, il faudrait une fonction de $\{1, \dots, n\}$ dans $\varnothing$, ce qui est impossible puisque $1$ n'aurait pas d'image : ce cas ne se produit pas.</li>
 </ul>
 <p>On a donc $n \leq m \leq n + 1$, c'est-à-dire $m = n$ ou $m = n + 1$.</p>
-<p>Entre deux entiers consécutifs, il n'y a donc pas de cardinal intermédiaire. C'est exactement la question que l'on ne sait pas trancher entre $\mathbb{N}$ et $\mathbb{R}$ : c'est l'hypothèse du continu.</p>
 </div>
 </details>     
 </div>
-<p>On peut donc ordonner tous ensembles selon qu'ils sont plus grand ou plus petit qu'un entier donné et tout ensemble est plus grand que 0. De plus tous les ensembles finis s'ordonnent totalement.</p>
+<p>Les cardinaux finis sont donc totalement ordonnés, comme les entiers, et sans trou : il n'y a pas de cardinal intermédiaire entre deux entiers consécutifs.</p>
 <h2 id="ensembles-denombrables"><span id="dénombrable"></span>Ensembles dénombrables</h2>
-<p>Les choses se corsent pour les ensembles infinis : on ne peut plus les numéroter de $1$ à $n$, et l'intuition acquise sur les ensembles finis devient trompeuse. Ajouter ou retirer un élément ne change pas le cardinal d'un ensemble infini : la fonction $n \mapsto n + 1$ est une bijection de $\mathbb{N}$ dans $\mathbb{N} \backslash \{0\}$. On peut même retirer une infinité d'éléments puisque l'ensemble des entiers pairs est équipotent à $\mathbb{N}$ (via la fonction la bijection $n \mapsto \frac{n}{2}$) !</p>
+<p>Les choses se corsent pour les ensembles infinis : on ne peut plus les numéroter de $1$ à $n$, et l'intuition acquise sur les ensembles finis devient trompeuse. Retirer un élément à $\mathbb{N}$ ne change pas son cardinal : la fonction $n \mapsto n + 1$ est une bijection de $\mathbb{N}$ dans $\mathbb{N} \backslash \{0\}$. On peut même lui retirer une infinité d'éléments :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
 </svg>
 <div class="pl-8 mr-8">
 <p>Un ensemble infini peut être équipotent à une de ses parties strictes : $n \mapsto 2n$ est une bijection de $\mathbb{N}$ dans l'ensemble des entiers pairs, il y a donc « autant » d'entiers pairs que d'entiers.</p>
-<p>C'est même une caractérisation : un ensemble est infini si et seulement s'il est en bijection avec une de ses parties strictes.</p>
+<p>C'est même une caractérisation (avec l'<a href="https://fr.wikipedia.org/wiki/Axiome_du_choix">axiome du choix</a>) : un ensemble est infini si et seulement s'il est en bijection avec une de ses parties strictes.</p>
 </div>
 </div>
 <p>On va maintenant caractériser le cardinal de $\mathbb{N}$. On commence par vérifier qu'il est strictement plus grand que tous les cardinaux finis :</p>
@@ -869,10 +860,10 @@ $$
 <div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
 <div class="pl-8 mr-8">
 <p>L'utilité d'un ensemble dénombrable est son <strong>ordre</strong>. Comme pour les ensembles finis, une bijection $n \mapsto e_n$ de $\mathbb{N}$ dans $E$ permet d'ordonner ses éléments : $E = \{e_0, e_1, \dots, e_n, \dots\}$, chaque élément ayant un unique numéro. On peut ainsi parcourir tous ses éléments un à un, chacun étant atteint après un nombre fini d'étapes.</p>
-<p>C'est ce qui permet d'utiliser la <a href="../../r%C3%A9currence/">récurrence</a> : pour montrer qu'une propriété est vraie pour tous les éléments de $E$, il suffit de montrer par récurrence sur $n$ qu'elle est vraie pour $e_n$.</p>
+<p>C'est ce qui permet d'utiliser la récurrence : pour montrer qu'une propriété est vraie pour tous les éléments de $E$, il suffit de montrer par récurrence sur $n$ qu'elle est vraie pour $e_n$.</p>
 </div>
 </div>
-<p>On n'a donc souvent pas besoin que nos ensembles soient finis, juste dénombrables :</p>
+<p>En particulier, les parties de $\mathbb{N}$ sont toutes au plus dénombrables :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -943,7 +934,7 @@ $$
 </div>
 </details>     
 </div>
-<p>Le produit cartésien $\mathbb{N} \times \mathbb{N}$ et par extension tout produit cartésien fini :</p>
+<p>Le produit cartésien $\mathbb{N} \times \mathbb{N}$ aussi, et par extension tout produit cartésien fini d'ensembles dénombrables :</p>
 <p><span id="exercice-couples"></span></p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -984,7 +975,7 @@ $$
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Déduire de l'exercice précédent que tout produit cartésien fini est dénombrable.</p>
+<p>Déduire de l'exercice précédent que tout produit cartésien fini d'ensembles dénombrables est dénombrable.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -1018,7 +1009,7 @@ $$
 </div>
 </details>     
 </div>
-<p>Ce qui amène (trivialement) la dénombrabilité de $\mathbb{Q}$ :</p>
+<p>On en déduit que $\mathbb{Q}$ est dénombrable :</p>
 <p><span id="exercice-rationnels"></span></p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -1062,8 +1053,8 @@ $$
 <p>Un ordre strict $\prec$ sur un ensemble $E$ est <strong><em>bien fondé</em></strong> s'il n'existe pas de suite infinie strictement décroissante $x_0 \succ x_1 \succ x_2 \succ \dots$ d'éléments de $E$.</p>
 </div>
 </div>
-<p>L'ordre $e_0 \prec e_1 \prec \dots$ d'un ensemble dénombrable est bien fondé, puisque chaque élément n'a qu'un nombre fini d'éléments plus petits que lui. C'est cette propriété qui sera cruciale pour le <a href="../../r%C3%A9currence/#r%C3%A9currence-bien-fond%C3%A9e">raisonnement par récurrence</a>.</p>
-<p>Cet ordre n'est cependant pas donné avec l'ensemble : savoir qu'une bijection existe (par exemple grâce au théorème de Cantor-Bernstein, comme pour $\mathbb{Q}$) ne dit pas comment ranger ses éléments. Il faut le trouver. Par exemple l'ordre usuel entre entiers $&lt;$ est bien fondé sur $\mathbb{N}$ mais pas sur $\mathbb{Z}$ (la suite $0 &gt; -1 &gt; -2 &gt; \dots$ est infinie) ni sur les rationnels positifs (la suite $1 &gt; \frac{1}{2} &gt; \frac{1}{4} &gt; \dots$ est infinie). Il est parfois cependant simple d'en expliciter un :</p>
+<p>L'ordre $e_0 \prec e_1 \prec \dots$ d'un ensemble dénombrable est bien fondé, puisque chaque élément n'a qu'un nombre fini d'éléments plus petits que lui. C'est cette propriété qui permet de raisonner par récurrence.</p>
+<p>Cet ordre n'est cependant pas donné avec l'ensemble : savoir qu'une bijection existe (par exemple grâce au théorème de Cantor-Bernstein, comme pour $\mathbb{Q}$) ne dit pas comment ranger ses éléments. Il faut le trouver. Par exemple l'ordre usuel entre entiers $&lt;$ est bien fondé sur $\mathbb{N}$ mais pas sur $\mathbb{Z}$ (la suite $0 &gt; -1 &gt; -2 &gt; \dots$ est infinie) ni sur les rationnels positifs (la suite $1 &gt; \frac{1}{2} &gt; \frac{1}{4} &gt; \dots$ est infinie). Il est cependant parfois simple d'en expliciter un :</p>
 <p><span id="ordre-relatifs"></span></p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -1076,7 +1067,7 @@ $$
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Vous pourrez Utiliser la <a href="#exercice-relatifs">bijection de $\mathbb{N}$ dans $\mathbb{Z}$</a> trouvée précédemment.</p>
+<p>Vous pourrez utiliser la <a href="#exercice-relatifs">bijection de $\mathbb{N}$ dans $\mathbb{Z}$</a> trouvée précédemment.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -1155,7 +1146,7 @@ $$
 </div>
 </details>     
 </div>
-<p>Enfin, pour ranger des mots, on utilise l'ordre du dictionnaire, qui généralise l'<a href="../../r%C3%A9currence/#ordre-lexicographique">ordre lexicographique</a> sur les couples d'entiers :</p>
+<p>Enfin, pour ranger des mots, on utilise l'ordre du dictionnaire :</p>
 <p><span id="ordre-lexicographique"></span></p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -1241,12 +1232,12 @@ $$
 </div>
 </details>     
 </div>
-<p>En déduire que l'on peut améliorer la <a href="#exercice-babel">Bibliothèque de Babel</a> :</p>
+<p>On peut alors améliorer la <a href="#exercice-babel">Bibliothèque de Babel</a> :</p>
 <p><span id="exercice-babel-infinie"></span></p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>On suppose que l'on possède une bibliothèque contenant tous les livres d'un alphabet $\mathcal{A}$ (chaque livre doit pouvoir être lu, il sont donc tous de longueur finie).</p>
+<p>On suppose que l'on possède une bibliothèque contenant tous les livres sur un alphabet $\mathcal{A}$ (chaque livre doit pouvoir être lu, ils sont donc tous de longueur finie).</p>
 <p>Montrez que l'on peut tout de même écrire une table des matières ordonnée de la bibliothèque, où chaque livre apparaît à une position finie : on peut toujours trouver un livre, même si la bibliothèque est infinie. Qu'en déduit-on sur l'ensemble des livres ?</p>
 </div>
 </div>
@@ -1273,14 +1264,14 @@ $$
 </div>
 <h2 id="au-dela-du-denombrable"><span id="non-dénombrable"></span>Au-delà du dénombrable</h2>
 <p>Le cardinal de $\mathbb{N}$ est la limite des ensembles finis : tout ensemble $E$ tel que $|E| &lt; |\mathbb{N}|$ est fini, comme on l'a démontré. Au-delà de $\mathbb{N}$, c'est le far-west : on va voir que les ensembles infinis peuvent être de tailles très différentes, et que l'intuition ne nous aide plus beaucoup.</p>
-<p>Commençons par montrer que $|\mathbb{N}| &lt; |\mathbb{R}|$ en utilisant le (ou plutôt un des) célébrissime théorème de Cantor :</p>
+<p>Commençons par montrer que $|\mathbb{N}| &lt; |\mathbb{R}|$ avec un autre célèbre théorème de Cantor, son argument diagonal :</p>
 <p><span id="diagonale-réels"></span></p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
 </svg>
 <div class="pl-8 mb-2 mr-8">
-<p><strong>Théorème</strong></p>
+<p><strong>Théorème</strong> (argument diagonal de Cantor)</p>
 </div><div class="pl-8 mr-8">
 <p>Il existe strictement plus de réels dans l'intervalle $]0, 1[$ que d'entiers.</p>
 </div>
@@ -1302,7 +1293,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Comme $\mathbb{N}$ est infini et que $n \mapsto \frac{1}{n + 2}$ est une injection de $\mathbb{N}$ dans $]0, 1[$, il suffit de montrer qu'il n'existe pas de bijection entre les deux ensembles.</p>
+<p>Comme $n \mapsto \frac{1}{n + 2}$ est une injection de $\mathbb{N}$ dans $]0, 1[$, il suffit de montrer qu'il n'existe pas de bijection entre les deux ensembles.</p>
 <p>On utilise le développement décimal des réels. Un réel de $]0, 1[$ peut en avoir deux, comme $0.1000\dots = 0.0999\dots$, mais il en a toujours exactement un qui ne se termine pas par une infinité de $9$ : son <a href="https://fr.wikipedia.org/wiki/D%C3%A9veloppement_d%C3%A9cimal#Cas_des_nombres_r%C3%A9els"><strong><em>développement propre</em></strong></a>. Ceci nous donne une bijection entre les réels et leurs développements propres.</p>
 <p>Supposons qu'il existe une bijection entre $\mathbb{N}$ et $]0, 1[$ : on peut alors numéroter tous les réels de $]0, 1[$, $r_0, r_1, r_2, \dots$, et écrire le développement propre de chacun d'eux :</p>
 <div>
@@ -1320,7 +1311,7 @@ $$
 </div>
 </details>     
 </div>
-<p>Comme $]0, 1[ \subseteq \mathbb{R}$, l'ensemble $\mathbb{R}$ n'est pas dénombrable non plus : on a bien $|\mathbb{N}| &lt; |\mathbb{R}|$. Comme il n'y pas plus de réels dans $]0, 1[$ que dans $\mathbb{R}$ (la fonction $x \mapsto \frac{1}{2} \cdot (1 + \frac{x}{1 + |x|})$ étant une bijection de $\mathbb{R}$ dans $]0, 1[$) on a au final :</p>
+<p>Comme $]0, 1[ \subseteq \mathbb{R}$, l'ensemble $\mathbb{R}$ n'est pas dénombrable non plus : on a bien $|\mathbb{N}| &lt; |\mathbb{R}|$. Comme il n'y a pas plus de réels dans $]0, 1[$ que dans $\mathbb{R}$ (la fonction $x \mapsto \frac{1}{2} \cdot (1 + \frac{x}{1 + |x|})$ étant une bijection de $\mathbb{R}$ dans $]0, 1[$) on a au final :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
@@ -1332,11 +1323,11 @@ $$
 |\mathbb{N}| < |]0, 1[| = |\mathbb{R}|
 $$
 </div>
-La droite réelle n'a pas plus d'éléments que l'intervalle $]0, 1[$, mais strictement plus que $\mathbb{N}$.
+<p>La droite réelle n'a pas plus d'éléments que l'intervalle $]0, 1[$, mais strictement plus que $\mathbb{N}$.</p>
 </div>
 </div>
 <p><span id="hypothèse-continu"></span>
-On a noté $\aleph_0 \coloneqq |\mathbb{N}|$ le cardinal des ensembles dénombrables. On note $\aleph_1$ le cardinal qui vient juste après : le plus petit cardinal strictement plus grand que $\aleph_0$. Il serait naturel de penser que $|\mathbb{R}| = \aleph_1$, c'est-à-dire qu'il n'y a « personne » entre $\mathbb{N}$ et $\mathbb{R}$, mais on ne le sait pas.  Savoir s'il existe un ensemble de cardinal strictement compris entre $|\mathbb{N}|$ et $|\mathbb{R}|$ est l'<a href="https://fr.wikipedia.org/wiki/Hypoth%C3%A8se_du_continu">hypothèse du continu</a> : Gödel (1938) puis Cohen (1963) ont montré qu'elle ne pouvait être ni démontrée ni réfutée avec les axiomes usuels des mathématiques.</p>
+On a noté $\aleph_0 \coloneqq |\mathbb{N}|$ le cardinal des ensembles dénombrables. On note $\aleph_1$ le cardinal qui vient juste après : le plus petit cardinal strictement plus grand que $\aleph_0$. Il serait naturel de penser que $|\mathbb{R}| = \aleph_1$, c'est-à-dire qu'il n'y a « personne » entre $\mathbb{N}$ et $\mathbb{R}$, mais on ne le sait pas. Pour les ensembles finis, on a montré qu'il n'y a <a href="#pas-entre-entiers">pas de cardinal entre deux entiers consécutifs</a>. Savoir s'il existe un ensemble de cardinal strictement compris entre $|\mathbb{N}|$ et $|\mathbb{R}|$ est l'<a href="https://fr.wikipedia.org/wiki/Hypoth%C3%A8se_du_continu">hypothèse du continu</a> : Gödel (1938) puis Cohen (1963) ont montré qu'elle ne pouvait être ni démontrée ni réfutée avec les axiomes usuels des mathématiques.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
@@ -1379,7 +1370,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Comme $|\mathbb{R}| = |]0, 1[|$, il suffit de montrer que $|\mathcal{A}^\mathbb{N}| = |]0, 1|$, ce que l'on fait avec le [théorème de Cantor-Bernstein en construisant une injection dans chaque sens. On note $b \geq 2$ le nombre de lettres de $\mathcal{A}$, que l'on numérote $\mathcal{A} = \{a_1, \dots, a_b\}$. On code chaque lettre $a_i$ par le <a href="#mot-caract%C3%A9ristique">mot caractéristique</a> $\varphi(\{a_i\})$ de la partie $\{a_i\}$ de $\mathcal{A}$ : c'est le mot binaire de longueur $b$ dont seule la $i$ème lettre vaut $1$. De même, on code chaque chiffre $d$ par le mot caractéristique de la partie $\{d\}$ de $\{0, \dots, 9\}$, mot binaire de longueur $10$ dont seule la $(d + 1)$ème lettre vaut $1$. Comme $\varphi$ est une bijection, deux lettres (ou deux chiffres) différentes ont des codes différents.</p>
+<p>Comme $|\mathbb{R}| = |]0, 1[|$, il suffit de montrer que $|\mathcal{A}^\mathbb{N}| = |]0, 1[|$, ce que l'on fait avec le <a href="#th%C3%A9or%C3%A8me-cantor-bernstein">théorème de Cantor-Bernstein</a> en construisant une injection dans chaque sens. On note $b \geq 2$ le nombre de lettres de $\mathcal{A}$, que l'on numérote $\mathcal{A} = \{a_1, \dots, a_b\}$. On code chaque lettre $a_i$ par le <a href="#mot-caract%C3%A9ristique">mot caractéristique</a> $\varphi(\{a_i\})$ de la partie $\{a_i\}$ de $\mathcal{A}$ : c'est le mot binaire de longueur $b$ dont seule la $i$ème lettre vaut $1$. De même, on code chaque chiffre $d$ par le mot caractéristique de la partie $\{d\}$ de $\{0, \dots, 9\}$, mot binaire de longueur $10$ dont seule la $(d + 1)$ème lettre vaut $1$. Comme $\varphi$ est une bijection, deux lettres (ou deux chiffres) différents ont des codes différents.</p>
 <ul>
 <li><strong>De $\mathcal{A}^\mathbb{N}$ dans $]0, 1[$.</strong> On remplace chaque lettre de la suite par son mot caractéristique, dans lequel on remplace chaque bit $0$ par le chiffre $1$ et chaque bit $1$ par le chiffre $2$. En mettant bout à bout ces blocs de $b$ chiffres, on obtient le développement décimal d'un réel. Ce réel est dans $]0, 1[$ puisqu'il est compris entre $0.111\dots$ et $0.222\dots$, et ce développement est son développement propre puisqu'il ne se termine pas par une infinité de $9$. Deux suites différentes donnent deux développements propres différents (on retrouve les lettres en découpant en blocs de $b$ chiffres), donc deux réels différents par unicité du développement propre : la fonction est injective.</li>
 <li><strong>De $]0, 1[$ dans $\mathcal{A}^\mathbb{N}$.</strong> On associe au réel $x$ de développement propre $0.d_1 d_2 d_3 \dots$ la suite obtenue en mettant bout à bout les mots caractéristiques de $d_1$, $d_2$, $d_3$, <em>etc</em>, puis en remplaçant chaque bit $0$ par la lettre $a_1$ et chaque bit $1$ par la lettre $a_2$. On retrouve les $d_i$ en découpant la suite en blocs de $10$ lettres, puis $x$ grâce à l'unicité du développement propre : la fonction est injective.</li>
@@ -1387,9 +1378,9 @@ $$
 </div>
 </details>     
 </div>
-<p>Ce résultat montre bien le passage de fini vers dénombrable vers continu :</p>
+<p>Ce résultat montre bien le passage du fini au dénombrable, puis au continu :</p>
 <ul>
-<li>un alphabet fini,</li>
+<li>un alphabet est fini,</li>
 <li>l'ensemble de ses mots est dénombrable,</li>
 <li>l'ensemble de ses suites a la puissance du continu.</li>
 </ul>
@@ -1421,7 +1412,7 @@ $$
 </div>
 </details>     
 </div>
-<p>On peut maintenant passer aux entiers :</p>
+<p>On en déduit le cardinal de deux ensembles construits à partir des entiers :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -1429,7 +1420,7 @@ $$
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>On a :</p>
+<p>L'ensemble $\mathcal{P}(\mathbb{N})$ des parties de $\mathbb{N}$ vérifie :</p>
 <div>
 $$
 |\mathcal{P}(\mathbb{N})| = |\mathbb{R}|
@@ -1465,13 +1456,12 @@ $$
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>On a :</p>
+<p>L'ensemble $\mathbb{N}^\mathbb{N}$ des fonctions de $\mathbb{N}$ dans $\mathbb{N}$ (c'est-à-dire des suites d'entiers) vérifie :</p>
 <div>
 $$
 |\mathbb{N}^\mathbb{N}| = |\mathbb{R}|
 $$
 </div>
-($\mathbb{N}^\mathbb{N}$ est l'ensemble des fonctions de $\mathbb{N}$ dans $\mathbb{N}$)
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -1539,8 +1529,7 @@ $$
 </div>
 </details>     
 </div>
-<p>Terminons cette partie par le soucis principal que l'on va avoir avec les réels : on ne peut pas directement bien les ordonner. Il faut rajouter un axiome qui dit qu'on peut le faire, c'est
-l'<a href="https://fr.wikipedia.org/wiki/Axiome_du_choix">axiome du choix</a>. À partir de lui on peut démontrer le <a href="https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Zermelo">théorème de Zermelo</a>, qui affirme que tout ensemble peut être muni d'un bon ordre. Cet axiome semble être parfait puisque grace à lui, il est aussi possible de démontrer que pour deux ensembles $E$ et $F$ quelconques, on a toujours $|E| \leq |F|$ ou $|F| \leq |E|$. On peut le comprendre avec le théorème de Zermelo : une fois $E$ et $F$ munis d'un bon ordre, on associe leurs éléments un à un dans l'ordre, du plus petit au plus grand, jusqu'à épuiser l'un des deux ensembles, ce qui donne une injection de l'un dans l'autre. Sans l'axiome du choix, on ne peut pas démontrer que deux cardinaux sont toujours comparables : c'est même équivalent à l'axiome du choix.</p>
+<p>Terminons cette partie par le souci principal que l'on va avoir avec les réels : on ne sait pas les ranger avec un ordre total et <a href="#ordre-bien-fond%C3%A9">bien fondé</a>, ce que l'on appelle un <strong><em>bon ordre</em></strong>. Il faut ajouter un axiome qui dit qu'on peut le faire, l'<a href="https://fr.wikipedia.org/wiki/Axiome_du_choix">axiome du choix</a>. À partir de lui, on peut démontrer le <a href="https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8me_de_Zermelo">théorème de Zermelo</a>, qui affirme que tout ensemble peut être muni d'un bon ordre. Cet axiome semble parfait puisque, grâce à lui, il est aussi possible de démontrer que pour deux ensembles $E$ et $F$ quelconques, on a toujours $|E| \leq |F|$ ou $|F| \leq |E|$. On peut le comprendre avec le théorème de Zermelo : une fois $E$ et $F$ munis d'un bon ordre, on associe leurs éléments un à un dans l'ordre, du plus petit au plus grand, jusqu'à épuiser l'un des deux ensembles, ce qui donne une injection de l'un dans l'autre. Sans l'axiome du choix, on ne peut pas démontrer que deux cardinaux sont toujours comparables : c'est même équivalent à l'axiome du choix.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
