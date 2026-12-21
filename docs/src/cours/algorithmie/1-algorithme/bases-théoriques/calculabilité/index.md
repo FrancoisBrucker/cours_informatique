@@ -24,12 +24,20 @@ On se place dans le cadre général où l'entrée et la sortie d'un algorithme s
 
 Dans tous les cas, être calculable signifie qu'**un seul** algorithme, donc un texte fini, suffit pour connaître un objet.
 
-On étudiera successivement les nombres, puis les fonctions que peut calculer un algorithme, avant de montrer des exemples d'objets qui ne sont pas calculables :
+Commençons par voir les nombres, et les fonctions que peut calculer un algorithme :
 
 {% aller %}
 
 1. [Nombres calculables](./nombres-calculables)
 2. [Fonctions calculables](./fonctions-calculables)
 3. [Non calculabilité](./non-calculabilité)
+
+{% endaller %}
+
+Avant de se pencher sur ce qu'on ne peut pas faire :
+
+{% aller %}
+
+[Non calculabilité](./non-calculabilité)
 
 {% endaller %}
