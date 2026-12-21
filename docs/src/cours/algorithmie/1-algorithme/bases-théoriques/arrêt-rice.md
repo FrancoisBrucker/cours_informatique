@@ -169,7 +169,7 @@ Une **_propriété_** $P$ est un sous-ensemble non trivial d'algorithmes, c'est-
 - il existe au moins un algorithme dans $P$
 - il existe au moins un algorithme qui n'est pas dans $P$
 
-Un algorithme $A$ **_satisfait la propriété_** $P$ s'il existe $A'\in P$ tel que $A(e) = A'(e)$ pour toute entrée $e$.
+Un algorithme $A$ **_satisfait la propriété_** $P$ s'il existe $A'\in P$ tel que $A(e) = A'(e)$ pour toute entrée $e$ (c'est-à-dire si $A$ et $A'$ calculent [la même fonction](/cours/misc/ensembles-fonctions/fonctions/#égalité-fonctions)).
 {% enddefinition %}
 
 La notion de propriété permet de rendre compte du sens des algorithmes, de ce qu'ils font : les programmes faisant la même chose font partie de la même propriété. Par exemple :

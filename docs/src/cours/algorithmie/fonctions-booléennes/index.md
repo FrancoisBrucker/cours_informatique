@@ -547,7 +547,7 @@ Le bit de poids fort d'un tableau signé est appelé **_bit de signe_** (il ne v
 
 ### Réels
 
-Les approximation de nombres réels sont encodées sur 64 bits.
+Les approximation de nombres réels sont encodées sur 64 bits. On a vu l'[écriture binaire des réels et leur troncature selon la norme IEEE 754](../1-algorithme/bases-théoriques/calculabilité/#réels-binaires) lors de l'étude des réels calculables.
 
 {% lien %}
 [Format IEEE 744 double précision](<https://fr.wikipedia.org/wiki/IEEE_754#Format_double_pr%C3%A9cision_(64_bits)>)

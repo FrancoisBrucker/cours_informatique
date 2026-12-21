@@ -422,6 +422,8 @@ C'est ce qui permet d'utiliser la récurrence : pour montrer qu'une propriété 
 
 En particulier, les parties de $\mathbb{N}$ sont toutes au plus dénombrables :
 
+<span id="parties-de-N"></span>
+
 {% proposition %}
 Toute partie $A$ de $\mathbb{N}$ est au plus dénombrable : elle est finie, ou dénombrable si elle est infinie.
 {% endproposition %}
@@ -748,6 +750,8 @@ $$
 {% details "preuve", "open" %}
 La fonction $A \mapsto \chi\_A$ qui associe à une partie de $\mathbb{N}$ sa [fonction caractéristique](../fonctions/#fonction-caractéristique) est une [bijection](../fonctions/#exercice-caractéristique-bijection) de $\mathcal{P}(\mathbb{N})$ dans $\\{0, 1\\}^\mathbb{N}$. D'après la [proposition précédente](#cardinal-suites) appliquée à l'alphabet $\\{0, 1\\}$, on a donc $|\mathcal{P}(\mathbb{N})| = |\\{0, 1\\}^\mathbb{N}| = |\mathbb{R}|$.
 {% enddetails %}
+
+<span id="cardinal-fonctions-N"></span>
 
 {% proposition %}
 L'ensemble $\mathbb{N}^\mathbb{N}$ des fonctions de $\mathbb{N}$ dans $\mathbb{N}$ (c'est-à-dire des suites d'entiers) vérifie :

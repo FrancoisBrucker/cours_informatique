@@ -23,13 +23,61 @@ Vous pouvez [consulter ce lien](https://perso.ens-lyon.fr/pierre.lescanne/PUBLIC
 
 ## Algorithmes et nombres
 
+### <span id="réels-binaires"></span>Écriture binaire des réels
+
+Pour savoir ce qu'un algorithme peut calculer d'un réel, il faut savoir l'écrire avec des bits. Si les entiers s'écrivent en base 2 avec des suites **finies** de bits, les réels nécessitent des suites **infinies** de bits : tout réel $x \in [0, 1[$ s'écrit en base 2 :
+
+<div>
+$$
+x = (0.b_1 b_2 b_3 \dots)_2 \coloneqq \sum_{i = 1}^{+\infty} \frac{b_i}{2^i}
+$$
+</div>
+
+où $(b\_i)\_{i \geq 1}$ est une [suite](/cours/misc/ensembles-fonctions/ensembles/#suites) de bits, appelée **_développement binaire_** de $x$. Comme en base 10 où $0.999\dots = 1$, certains réels ont deux développements : $(0.0111\dots)\_2 = (0.1000\dots)\_2 = \frac{1}{2}$. On choisit alors toujours celui qui ne finit pas par une infinité de $1$ : chaque réel de $[0, 1[$ correspond ainsi à une unique suite de bits ne finissant pas par une infinité de $1$, et réciproquement. Un réel quelconque est un entier relatif (sa **_partie entière_**) plus un réel de $[0, 1[$ (sa **_partie fractionnaire_**).
+
+Un programme ne pouvant manipuler qu'un nombre fini de bits, il doit **tronquer** ce développement. Si l'on ne garde que les $n$ premiers bits de $x$, on obtient le rationnel :
+
+<div>
+$$
+d_n(x) \coloneqq (0.b_1 \dots b_n)_2 = \frac{(b_1 \dots b_n)_2}{2^n}
+$$
+</div>
+
+Les rationnels de la forme $\frac{k}{2^n}$ sont appelés **_nombres dyadiques_** : ce sont exactement les réels dont le développement binaire finit par une infinité de $0$, par exemple $\frac{3}{8} = (0.011000\dots)\_2$. La troncature $d\_n(x)$ vérifie :
+
+<div>
+$$
+d_n(x) \leq x < d_n(x) + \frac{1}{2^n}
+$$
+</div>
+
+puisque les bits restants valent au plus $\sum\_{i > n} 2^{-i} = 2^{-n}$, l'égalité étant exclue car le développement ne finit pas par une infinité de $1$ : connaître les $n$ premiers bits d'un réel, c'est le connaître à $2^{-n}$ près.
+
+C'est ce que font les ordinateurs avec la norme [IEEE 754](https://fr.wikipedia.org/wiki/IEEE_754) des nombres flottants. Plutôt que de tronquer à un nombre fixe de bits après la virgule, elle conserve un nombre fixe de bits **significatifs** : un réel $x$ non nul s'écrit $x = \pm (1.b\_1 b\_2 \dots)\_2 \cdot 2^e$ avec $e \in \mathbb{Z}$, et un flottant sur 64 bits stocke le signe ($1$ bit), l'exposant $e$ ($11$ bits) et les $52$ premiers bits $b\_1 \dots b\_{52}$ (la **_mantisse_**). Le résultat est un nombre dyadique proche de $x$, à $2^{e - 52}$ près.
+
+{% info %}
+Le type `float`{.language-} des langages de programmation ne contient donc qu'un nombre fini de nombres dyadiques. Par exemple $0.1 = \frac{1}{10}$, dont le développement binaire $(0.000110011\dots)\_2$ est infini, n'est pas un `float`{.language-} : il est arrondi au `float`{.language-} le plus proche, ce qui explique que `0.1 + 0.2 == 0.3`{.language-python} vaut `False`{.language-python} en python.
+{% endinfo %}
+
+{% retenir %}
+
+- un **réel** de $[0, 1[$ s'écrit avec une suite **infinie** de bits ne finissant pas par une infinité de $1$,
+- un programme ne manipule que des **troncatures** de réels (les flottants de la norme IEEE 754) : connaître les $n$ premiers bits d'un réel, c'est le connaître à $2^{-n}$ près.
+
+{% endretenir %}
+
+Un programme ne connaîtra donc jamais qu'un nombre fini de bits d'un réel. On peut cependant se demander s'il est capable de calculer **n'importe lequel** de ses bits :
+
 {% definition "Réel calculable" %}
 Un réel $x$ est **_calculable_** s'il existe un algorithme $A$ tel que :
 
 - $A(0)$ rend la partie entière de $x$
-- $A(i)$ rend la $i$-ème décimale de $x$, pour tout $i > 0$
+- $A(i)$ rend le $i$-ème bit du [développement binaire](#réels-binaires) de la partie fractionnaire de $x$, pour tout $i > 0$
 
 {% enddefinition %}
+{% info %}
+On aurait pu utiliser les décimales de $x$ plutôt que ses bits : un réel est calculable en base 2 si et seulement s'il l'est en base 10 (ou dans n'importe quelle base). On utilise la base 2 car c'est celle des ordinateurs.
+{% endinfo %}
 
 ### Nombres entiers et rationnels
 
@@ -57,18 +105,72 @@ C'est bien un algorithme puisque :
 
 {% enddetails %}
 
-Ce résultat s'étend trivialement :
+Ce résultat s'étend aux rationnels :
+
+<span id="rationnels-calculables"></span>
 
 {% proposition %}
 Tous les rationnels sont calculables.
 {% endproposition %}
 {% details "preuve", "open" %}
 
-Il suffit d'utiliser [l'algorithme de la division de deux entiers décimaux](https://fr.wikipedia.org/wiki/Division#Algorithmes_de_la_division_de_nombres_d%C3%A9cimaux) appris en primaire.
+Soit $x = \frac{p}{q}$ avec $p \in \mathbb{Z}$ et $q > 0$. La division euclidienne de $p$ par $q$ s'écrit $p = k \cdot q + r_0$ avec $0 \leq r_0 < q$ : la partie entière de $x$ est $k$ et sa partie fractionnaire est $\frac{r_0}{q} \in [0, 1[$.
+
+Notons $(b\_i)\_{i \geq 1}$ le développement binaire de $\frac{r_0}{q}$ et $k\_n \coloneqq (b\_1 \dots b\_n)\_2$. L'[encadrement par les dyadiques](#réels-binaires) $\frac{k_n}{2^n} \leq \frac{r_0}{q} < \frac{k_n + 1}{2^n}$ s'écrit $k\_n q \leq 2^n r\_0 < (k\_n + 1) q$ : $k\_n$ est le quotient de la division euclidienne de $2^n r\_0$ par $q$. Notons $r\_n \coloneqq 2^n r\_0 - k\_n q$ son reste. Comme $k\_n = 2k\_{n-1} + b\_n$, on a pour $i \geq 1$ :
+
+- $b\_i$ est le quotient de la division euclidienne de $2 r\_{i-1}$ par $q$,
+- $r\_i$ est le reste de la division euclidienne de $2 r\_{i-1}$ par $q$.
+
+C'est la division posée apprise en primaire, mais en base 2. On en déduit l'algorithme :
+
+```text
+Nom : bits-rationnel
+Entrées :
+    p : un entier
+    q : un entier strictement positif
+    i : un entier
+Programme :
+    si i vaut 0:
+        rendre le quotient de la division euclidienne de p par q
+    r = le reste de la division euclidienne de p par q
+    répéter i fois :
+        b = le quotient de la division euclidienne de 2 * r par q
+        r = le reste de la division euclidienne de 2 * r par q
+    rendre b
+```
+
+Il s'arrête pour toute entrée puisque la boucle est exécutée $i$ fois.
 
 {% enddetails %}
 
-En revanche, ça s'arrête là. 
+Par exemple, pour $\frac{1}{3}$ les restes successifs valent $1, 2, 1, 2, \dots$ et les bits $0, 1, 0, 1, \dots$ : on a $\frac{1}{3} = (0.010101\dots)\_2$. Le développement se répète. On dit qu'une suite $(b\_i)\_{i \geq 1}$ est **_ultimement périodique_** s'il existe deux entiers $n\_0 \geq 0$ et $T \geq 1$ tels que $b\_{i + T} = b\_i$ pour tout $i > n\_0$ : après les $n\_0$ premiers bits, le même motif de $T$ bits se répète indéfiniment.
+
+{% proposition %}
+Un réel $x \in [0, 1[$ est rationnel si et seulement si son développement binaire est ultimement périodique.
+{% endproposition %}
+{% details "preuve", "open" %}
+Si $x = \frac{r_0}{q}$ avec $0 \leq r_0 < q$, la preuve précédente montre que chaque bit $b\_i$ et chaque reste $r\_i$ ne dépendent que du reste précédent $r\_{i-1}$, qui ne peut prendre que $q$ valeurs : il existe donc deux indices $n\_0 < n\_0 + T$ tels que $r\_{n\_0} = r\_{n\_0 + T}$ et, à partir de là, les bits et les restes se répètent avec une période $T$.
+
+Réciproquement, si $(b\_i)$ est ultimement périodique, on note $a \coloneqq (b\_1 \dots b\_{n\_0})\_2$ et $m \coloneqq (b\_{n\_0 + 1} \dots b\_{n\_0 + T})\_2$ les entiers écrits en base 2 par le début et par le motif. Alors $2^{n\_0} x = a + y$ avec $y = (0.b\_{n\_0+1} b\_{n\_0+2} \dots)\_2$, qui vérifie $2^T y = m + y$. On en déduit $y = \frac{m}{2^T - 1}$ puis $x = \frac{1}{2^{n\_0}}\left(a + \frac{m}{2^T - 1}\right)$, qui est rationnel.
+{% enddetails %}
+
+{% exercice %}
+Donnez le développement binaire de $\frac{1}{5}$ et de $\frac{2}{7}$.
+{% endexercice %}
+{% details "corrigé" %}
+Pour $\frac{1}{5}$, les restes successifs sont $1, 2, 4, 3, 1, \dots$ et les bits $0, 0, 1, 1$, d'où $\frac{1}{5} = (0.00110011\dots)\_2$, de période $T = 4$.
+
+Pour $\frac{2}{7}$, les restes successifs sont $2, 4, 1, 2, \dots$ et les bits $0, 1, 0$, d'où $\frac{2}{7} = (0.010010\dots)\_2$, de période $T = 3$.
+{% enddetails %}
+
+{% exercice %}
+Quel est le rationnel dont le développement binaire est $(0.1\\,011\\,011\\,011\dots)\_2$ ?
+{% endexercice %}
+{% details "corrigé" %}
+Avec les notations de la preuve, $n\_0 = 1$, $a = (1)\_2 = 1$, $T = 3$ et $m = (011)\_2 = 3$. On a donc $y = \frac{3}{7}$ et $x = \frac{1}{2}\left(1 + \frac{3}{7}\right) = \frac{5}{7}$.
+{% enddetails %}
+
+Une suite ultimement périodique se décrit par un nombre fini de bits (le début et le motif) : les rationnels forment un ensemble [dénombrable](/cours/misc/ensembles-fonctions/cardinaux/#exercice-rationnels). En revanche, ça s'arrête là.
 
 ### Nombres réels
 
@@ -90,12 +192,12 @@ Il existe des réels non calculables.
 
 {% endproposition %}
 {% details "preuve", "open" %}
-On a vu [qu'il existait au plus un nombre dénombrable de programmes](../définition/#proposition-nb-dénombrable-algorithmes), donc au plus autant de programmes que de nombres entiers. Il ne peut y avoir d'injection associant à chaque réel son algorithme.
+On a vu [qu'il existait au plus un nombre dénombrable de programmes](../définition/#proposition-nb-dénombrable-algorithmes), donc au plus autant de programmes que de nombres entiers. Il ne peut y avoir d'[injection](/cours/misc/ensembles-fonctions/fonctions/#injection) associant à chaque réel son algorithme.
 {% enddetails %}
 
 
 
-Le fait qu'il y ait des infinis plus ou moins gros est un résultat que l'on doit à Cantor et qui est très profond. On note communément $\aleph_0$ le nombre d'entiers qui est strictement plus petit que le nombre de réels, noté $2^{\aleph_0}$. Cantor s'est alors posé la question : y a-t-il un infini strictement entre $\aleph_0$ et $2^{\aleph_0}$ ? C'est l'[hypothèse du continu](https://fr.wikipedia.org/wiki/Hypoth%C3%A8se_du_continu) et la réponse est surprenante : Gödel (1938) puis Cohen (1963) ont montré qu'on ne peut ni la démontrer ni la réfuter avec les axiomes usuels des mathématiques.
+Le fait qu'il y ait des infinis plus ou moins gros est un résultat que l'on doit à Cantor et qui est très profond. On note communément $\aleph_0$ le nombre d'entiers qui est strictement plus petit que le nombre de réels, noté $2^{\aleph_0}$. Cantor s'est alors posé la question : y a-t-il un infini strictement entre $\aleph_0$ et $2^{\aleph_0}$ ? C'est l'[hypothèse du continu](/cours/misc/ensembles-fonctions/cardinaux/#hypothèse-continu) et la réponse est surprenante : Gödel (1938) puis Cohen (1963) ont montré qu'on ne peut ni la démontrer ni la réfuter avec les axiomes usuels des mathématiques.
 
 {% info %}
 Pour une introduction en douceur sur ces sujets, consulter [cette émission d'Arte](https://www.arte.tv/fr/videos/097454-005-A/voyages-au-pays-des-maths/), très bien faite.
@@ -111,15 +213,15 @@ Si :
 - $\lim_{n\rightarrow +\infty}u_n = x$
 - il existe deux algorithmes $A$ et $B$ tels que :
   - $A(n)$ rende la partie entière de $u_n$
-  - $B(n)$ rende les $n$ premières décimales de $u_n$
-- il existe un algorithme $C$ tel que $C(i)$ rende un entier $N_i$ pour lequel $\mid x - u_n\mid < 10^{-i}$ pour tout $n > N_i$ (on connaît algorithmiquement la vitesse de convergence)
+  - $B(n)$ rende les $n$ premiers bits de la partie fractionnaire de $u_n$
+- il existe un algorithme $C$ tel que $C(i)$ rende un entier $N_i$ pour lequel $\mid x - u_n\mid < 2^{-i}$ pour tout $n > N_i$ (on connaît algorithmiquement la vitesse de convergence)
 
 Alors le réel $x$ est calculable.
 
 {% endproposition %}
 {% details "preuve", "open" %}
 
-Pour tout $i> 0$, l'algorithme $C$ nous donne $N_i$ tel que $\mid x - u_n\mid < 10^{-i}$ pour tout $n > N_i$. Si l'on veut calculer la $i$-ème décimale de $x$, il suffit de calculer $u_{\max(i, N_{i}) + 1}$ avec $A$ et $B$ et de prendre sa $i$-ème décimale (au cas près où les décimales suivantes de $u_n$ sont toutes des 9 ou des 0 : il faut alors aller un peu plus loin dans la suite pour lever l'ambiguïté).
+Pour tout $i> 0$, l'algorithme $C$ nous donne $N_i$ tel que $\mid x - u_n\mid < 2^{-i}$ pour tout $n > N_i$. Si l'on veut calculer le $i$-ème bit de $x$, il suffit de calculer $u_{\max(i, N_{i}) + 1}$ avec $A$ et $B$ et de prendre son $i$-ème bit (au cas près où les bits suivants de $u_n$ sont tous des 1 ou des 0 : il faut alors aller un peu plus loin dans la suite pour lever l'ambiguïté).
 
 {% enddetails %}
 
@@ -140,15 +242,18 @@ On sait que $\pi$ est calculable depuis bien plus longtemps que ça. [Archimède
 En conclusion :
 
 {% retenir %}
-La quasi-totalité des nombres réels utilisés en mathématiques en tant que tels ($\pi$, $e$, etc.) ou comme résultat de fonctions sont calculables : il existe un algorithme prenant un entier $i$ en paramètre et qui rend sa $i$ème décimale.
+La quasi-totalité des nombres réels utilisés en mathématiques en tant que tels ($\pi$, $e$, etc.) ou comme résultat de fonctions sont calculables : il existe un algorithme prenant un entier $i$ en paramètre et qui rend son $i$ème bit.
 {% endretenir %}
 {% info %}
-Attention cependant à ne pas confondre le réel en tant que tel (non utilisable dans un algorithme puisqu'il possède une infinité de décimales), son symbole utilisé en calcul formel et son approximation que l'on peut utiliser dans les calculs.
+Attention cependant à ne pas confondre le réel en tant que tel (non utilisable dans un algorithme puisqu'il possède une infinité de bits), son symbole utilisé en calcul formel et son approximation que l'on peut utiliser dans les calculs.
 {% endinfo %}
+{% attention %}
+Même si deux réels sont calculables, leurs opérations ne se calculent pas bit à bit. Pour connaître le premier bit de $(0.0101\dots)\_2 + (0.1010\dots)\_2$, il faut savoir si une retenue finira par arriver de la droite : tant que les bits lus donnent une somme $(0.11\dots1)\_2$, on ne peut pas conclure. Calculer avec des réels, même calculables, est délicat.
+{% endattention %}
 
 ## Algorithmes et fonctions
 
-On a vu qu'un algorithme et tout ce qu'il manipulait pouvait être considéré comme une suite finie de 0 et de 1. On en déduit immédiatement la proposition suivante :
+On a vu qu'un algorithme et tout ce qu'il manipulait pouvait être considéré comme un mot binaire. On en déduit immédiatement la proposition suivante :
 
 <span id="algorithme-fonction"></span>
 
@@ -161,10 +266,10 @@ f: \{0, 1\}^\star \rightarrow \{0, 1\}^\star
 $$
 </div>
 
-Où $\\{0, 1\\}^\star$ est l'ensemble des suites finies de $0$ et de $1$.
+Où $\\{0, 1\\}^\star$ est l'ensemble des mots binaires.
 {% endproposition %}
 
-Comme une suite finie de 0 et de 1 est une écriture binaire d'un entier positif on a aussi :
+Comme un mot binaire est l'écriture en base 2 d'un entier positif on a aussi :
 
 <span id="algorithme-fonction-N"></span>
 {% proposition %}
@@ -198,24 +303,92 @@ Une fonction $f: \mathbb{N} \rightarrow \mathbb{N}$ est **_calculable_** s'il ex
 Montrons tout de suite que cette notion a un sens, c'est-à-dire que l'ensemble des fonctions calculables est strictement inclus dans l'ensemble des fonctions de $\mathbb{N}$ dans $\mathbb{N}$ :
 
 {% proposition %}
-Il y a strictement plus de fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ que de nombres entiers.
+Il y a strictement plus de fonctions $f: \mathbb{N} \rightarrow \\{0, 1\\}$ que de nombres entiers.
 
 {% endproposition %}
 {% details "preuve", "open" %}
-La preuve est identique à celle du [Théorème montrant qu'il y a strictement plus de réels que d'entiers](./#diagonale-cantor).
+La preuve utilise le même argument diagonal que celle du [théorème montrant qu'il y a strictement plus de réels que d'entiers](./#diagonale-cantor). Une fonction $u: \mathbb{N} \rightarrow \\{0, 1\\}$ est une suite infinie de bits $(u\_i)\_{i \in \mathbb{N}}$.
 
-Comme les fonctions $\widetilde{k}: \mathbb{N} \rightarrow \mathbb{N}$ définies telles que $\widetilde{k}(x) = k$ pour tout $x$ sont deux à deux différentes lorsque $k$ parcourt $\mathbb{N}$, on en déduit qu'il existe au moins autant de fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ que d'entiers.
-On suppose alors qu'il y en a autant, donc qu'il existe une bijection entre les fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ et les nombres entiers.
+Les fonctions $e^n$ valant $1$ en $n$ et $0$ ailleurs sont [deux à deux différentes](/cours/misc/ensembles-fonctions/fonctions/#égalité-fonctions) lorsque $n$ parcourt $\mathbb{N}$ : il existe au moins autant de fonctions $f: \mathbb{N} \rightarrow \\{0, 1\\}$ que d'entiers.
 
-On peut alors numéroter chaque fonction $f_0$, $f_1$, $\dots$, $f_n$, $\dots$ Cet ordre nous permet de construire la fonction $g: \mathbb{N} \rightarrow \mathbb{N}$ telle que $g(i) = f_i(i) + 1$ pour tout $i \in \mathbb{N}$. Mais ceci est impossible puisque $g \neq f_i$ pour tout $i$ ($g(i) \neq f_i(i)$ par définition de $g$) : il existe strictement plus de fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ que d'entiers.
+Supposons qu'il en existe autant : on peut alors numéroter toutes les suites de bits $u^0, u^1, u^2, \dots$, où $u^k = (u^k\_i)\_{i \in \mathbb{N}}$. On les range dans un tableau infini, la ligne $k$ contenant les bits de $u^k$ :
+
+<div>
+$$
+\begin{array}{c|ccccc}
+       & i = 0 & i = 1 & i = 2 & i = 3 & \dots \\
+\hline
+u^0    & \mathbf{u^0_0} & u^0_1 & u^0_2 & u^0_3 & \dots \\
+u^1    & u^1_0 & \mathbf{u^1_1} & u^1_2 & u^1_3 & \dots \\
+u^2    & u^2_0 & u^2_1 & \mathbf{u^2_2} & u^2_3 & \dots \\
+u^3    & u^3_0 & u^3_1 & u^3_2 & \mathbf{u^3_3} & \dots \\
+\vdots & \vdots & \vdots & \vdots & \vdots & \ddots
+\end{array}
+$$
+</div>
+
+On construit la suite $v$ en changeant chaque bit de la diagonale : $v\_i \coloneqq 1 - u^i\_i$ pour tout $i \in \mathbb{N}$. Cette suite de bits n'est égale à aucune suite $u^k$ puisqu'elle en diffère au moins à l'indice $k$ : $v\_k \neq u^k\_k$. C'est une contradiction : $v$ devrait apparaître dans la numérotation.
 
 {% enddetails %}
+
+Comme $\\{0, 1\\} \subseteq \mathbb{N}$, toute fonction de $\mathbb{N}$ dans $\\{0, 1\\}$ est aussi une fonction de $\mathbb{N}$ dans $\mathbb{N}$ : il y a donc aussi strictement plus de fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ que d'entiers.
+
+{% info %}
+Ce sont des cas particuliers de résultats généraux sur les cardinaux : les fonctions de $\mathbb{N}$ dans $\\{0, 1\\}$ sont en bijection avec les parties de $\mathbb{N}$, qui sont [strictement plus nombreuses que les entiers](/cours/misc/ensembles-fonctions/cardinaux/#théorème-cantor), et il y a [autant de fonctions de $\mathbb{N}$ dans $\mathbb{N}$ que de réels](/cours/misc/ensembles-fonctions/cardinaux/#cardinal-fonctions-N).
+{% endinfo %}
 
 Comme il existe [autant d'algorithmes que de nombres entiers](../définition/#proposition-nb-dénombrable-algorithmes) :
 
 {% retenir %}
 Il existe des fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ intraduisibles par un algorithme.
 {% endretenir %}
+
+### <span id="fonction-partielle"></span>Programmes et fonctions partielles
+
+Une fonction associe une image à **chaque** élément de son ensemble de départ. Un programme qui ne s'arrête pas pour certaines entrées ne calcule donc pas une fonction au sens usuel. On utilise pour cela la notion de fonction partielle :
+
+{% definition "Fonction partielle" %}
+Une **_fonction partielle_** $f$ de $E$ dans $F$ est une fonction $f: D \rightarrow F$ où $D \subseteq E$. L'ensemble $D$ est le **_domaine de définition_** de $f$. Pour $x \in E \backslash D$, on dit que $f(x)$ n'est **_pas définie_**.
+
+Une fonction partielle dont le domaine de définition est $E$ tout entier est dite **_totale_** : c'est une fonction au sens usuel.
+{% enddefinition %}
+
+Par exemple $x \mapsto 1/x$ est une fonction partielle de $\mathbb{R}$ dans $\mathbb{R}$, de domaine de définition $\mathbb{R} \backslash \\{0\\}$.
+
+Les fonctions partielles apparaissent naturellement avec les programmes. Considérons le programme suivant :
+
+```text
+Nom : moitié
+Entrée :
+    n : un entier
+Programme :
+    m = 0
+    tant que 2 * m est différent de n:
+        m = m + 1
+    rendre m
+```
+
+Pour un entier $n \in \mathbb{N}$ pair, il s'arrête et rend $n / 2$. Pour $n$ impair, la boucle ne s'arrête jamais et le programme ne rend rien. Ce programme calcule donc la fonction partielle de $\mathbb{N}$ dans $\mathbb{N}$ définie sur les entiers pairs par $n \mapsto n / 2$.
+
+{% retenir %}
+
+- un **programme** calcule une fonction **partielle** : elle n'est pas définie pour les entrées sur lesquelles il ne s'arrête pas,
+- un **algorithme** s'arrête pour toute entrée : il calcule une fonction **totale**.
+
+{% endretenir %}
+
+### <span id="fonctions-et-algorithmes"></span>Une fonction, une infinité d'algorithmes
+
+Le mot fonction a deux sens en informatique :
+
+- la **fonction mathématique**, qui associe une sortie à une entrée,
+- la **fonction informatique** (ou méthode, procédure, algorithme), qui est une suite d'instructions.
+
+Un algorithme **calcule** une fonction mathématique, mais ce ne sont pas les mêmes objets : deux algorithmes différents peuvent calculer la même fonction. Par exemple, l'addition peut se calculer en n'ajoutant que des $1$, en posant $a + 0 \coloneqq a$ et $a + (b + 1) \coloneqq (a + b) + 1$ : on ajoute $b$ fois $1$, ce qui fait un nombre d'opérations de l'ordre de $2^k$ pour des entiers de $k$ bits (puisque $b$ peut valoir jusqu'à $2^k - 1$). L'addition posée de l'école, bit à bit avec retenue, en fait de l'ordre de $k$. Ce sont deux algorithmes différents qui calculent la même fonction, l'un étant bien plus rapide que l'autre.
+
+On a même vu qu'il existait [une infinité d'algorithmes différents](../définition/#infinité-programmes) faisant la même chose : chaque fonction calculable est calculée par une infinité d'algorithmes différents.
+
+Enfin, enchaîner deux algorithmes, en donnant la sortie du premier en entrée du second, revient à calculer la [composée](/cours/misc/ensembles-fonctions/fonctions/#image-réciproque) des deux fonctions qu'ils calculent.
 
 ### Exemple de fonction calculable
 
@@ -492,12 +665,12 @@ Nous allons donner un exemple de chaque ci-après.
 
 Nous allons montrer un nombre non calculable, dérivé du célèbre [nombre oméga de Chaitin](https://fr.wikipedia.org/wiki/Om%C3%A9ga_de_Chaitin), lui aussi non calculable.
 
-Rangeons, comme on l'a fait pour montrer qu'il y a autant de programmes que d'entiers, tous les programmes sans paramètre par longueur croissante puis, à longueur égale, dans l'ordre lexicographique. Nommons les programmes selon cet ordre : $P_1$ le premier programme, $P_2$ le second, etc.
+Rangeons tous les programmes sans paramètre par longueur croissante puis, à longueur égale, dans l'ordre lexicographique (c'est la [numérotation des mots d'un alphabet](/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-dénombrable)). Nommons les programmes selon cet ordre : $P_1$ le premier programme, $P_2$ le second, etc.
 
-Le nombre $\Omega$ est un réel entre 0 et 1 tel que sa $i$-ème décimale soit :
+Le nombre $\Omega$ est un réel entre 0 et 1 tel que son $i$-ème bit soit :
 
-- égale à 1 si le programme $P_i$ s'arrête
-- égale à 0 si le programme $P_i$ ne s'arrête pas
+- égal à 1 si le programme $P_i$ s'arrête
+- égal à 0 si le programme $P_i$ ne s'arrête pas
 
 Ce nombre existe mais n'est évidemment pas calculable car si on pouvait le faire, [le problème de l'arrêt](../arrêt-rice) serait décidable.
 
@@ -538,7 +711,7 @@ Possède 49 caractères et permet d'écrire un nombre de 1000 chiffres ! La ques
 La fonction $k(n)$ existe.
 {% endproposition %}
 {% details "preuve", "open" %}
-En rangeant tous les textes possibles par ordre lexicographique : d'abord les textes à 1 caractère, puis les textes à 2 caractères, etc. on va forcément trouver l'algorithme trivial qui donne une réponse. Parmi tous les textes plus petits ou égaux à l'algorithme trivial (le nôtre possède, on l'a vu $\log_{10}(n) + 42 + 2$ caractères), il y en a un nombre fini, on peut en extraire tous les programmes (facile, ce sont les textes qui veulent dire quelque chose algorithmiquement) et notre algorithme minimum est dedans.
+En [rangeant tous les textes possibles](/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-dénombrable) par longueur puis par ordre lexicographique : d'abord les textes à 1 caractère, puis les textes à 2 caractères, etc. on va forcément trouver l'algorithme trivial qui donne une réponse. Parmi tous les textes plus petits ou égaux à l'algorithme trivial (le nôtre possède, on l'a vu $\log_{10}(n) + 42 + 2$ caractères), il y en a un nombre fini, on peut en extraire tous les programmes (facile, ce sont les textes qui veulent dire quelque chose algorithmiquement) et notre algorithme minimum est dedans.
 
 {% enddetails %}
 

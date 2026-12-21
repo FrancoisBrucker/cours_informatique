@@ -34,19 +34,3 @@ On se sert des fonctions pour mesurer et comparer la taille de deux ensembles, f
 {% aller %}
 [Cardinaux](./cardinaux/)
 {% endaller %}
-
-## L'ensemble $\\{0, 1\\}$ en informatique
-
-Un ordinateur ne manipule que des $0$ et des $1$. On montre que l'on peut construire à partir de $\\{0, 1\\}$ les ensembles de nombres supposés connus dans la première partie : les entiers comme suites finies de bits et les réels comme suites infinies de bits.
-
-{% aller %}
-[L'ensemble {0, 1} en informatique](./binaire/)
-{% endaller %}
-
-## Fonctions et algorithmes
-
-On fait le lien entre une fonction et un algorithme qui la calcule : fonctions partielles et totales, et différence entre une fonction et les algorithmes qui la calculent.
-
-{% aller %}
-[Fonctions et algorithmes](./fonctions-algorithmes/)
-{% endaller %}
