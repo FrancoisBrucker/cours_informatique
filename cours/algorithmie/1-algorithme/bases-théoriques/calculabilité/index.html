@@ -132,6 +132,49 @@
 </div>
 </div>
 <h2 id="algorithmes-et-nombres">Algorithmes et nombres</h2>
+<h3 id="ecriture-binaire-des-reels"><span id="réels-binaires"></span>Écriture binaire des réels</h3>
+<p>Pour savoir ce qu'un algorithme peut calculer d'un réel, il faut savoir l'écrire avec des bits. Si les entiers s'écrivent en base 2 avec des suites <strong>finies</strong> de bits, les réels nécessitent des suites <strong>infinies</strong> de bits : tout réel $x \in [0, 1[$ s'écrit en base 2 :</p>
+<div>
+$$
+x = (0.b_1 b_2 b_3 \dots)_2 \coloneqq \sum_{i = 1}^{+\infty} \frac{b_i}{2^i}
+$$
+</div>
+<p>où $(b_i)_{i \geq 1}$ est une <a href="/cours_informatique/cours/misc/ensembles-fonctions/ensembles/#suites">suite</a> de bits, appelée <strong><em>développement binaire</em></strong> de $x$. Comme en base 10 où $0.999\dots = 1$, certains réels ont deux développements : $(0.0111\dots)_2 = (0.1000\dots)_2 = \frac{1}{2}$. On choisit alors toujours celui qui ne finit pas par une infinité de $1$ : chaque réel de $[0, 1[$ correspond ainsi à une unique suite de bits ne finissant pas par une infinité de $1$, et réciproquement. Un réel quelconque est un entier relatif (sa <strong><em>partie entière</em></strong>) plus un réel de $[0, 1[$ (sa <strong><em>partie fractionnaire</em></strong>).</p>
+<p>Un programme ne pouvant manipuler qu'un nombre fini de bits, il doit <strong>tronquer</strong> ce développement. Si l'on ne garde que les $n$ premiers bits de $x$, on obtient le rationnel :</p>
+<div>
+$$
+d_n(x) \coloneqq (0.b_1 \dots b_n)_2 = \frac{(b_1 \dots b_n)_2}{2^n}
+$$
+</div>
+<p>Les rationnels de la forme $\frac{k}{2^n}$ sont appelés <strong><em>nombres dyadiques</em></strong> : ce sont exactement les réels dont le développement binaire finit par une infinité de $0$, par exemple $\frac{3}{8} = (0.011000\dots)_2$. La troncature $d_n(x)$ vérifie :</p>
+<div>
+$$
+d_n(x) \leq x < d_n(x) + \frac{1}{2^n}
+$$
+</div>
+<p>puisque les bits restants valent au plus $\sum_{i &gt; n} 2^{-i} = 2^{-n}$, l'égalité étant exclue car le développement ne finit pas par une infinité de $1$ : connaître les $n$ premiers bits d'un réel, c'est le connaître à $2^{-n}$ près.</p>
+<p>C'est ce que font les ordinateurs avec la norme <a href="https://fr.wikipedia.org/wiki/IEEE_754">IEEE 754</a> des nombres flottants. Plutôt que de tronquer à un nombre fixe de bits après la virgule, elle conserve un nombre fixe de bits <strong>significatifs</strong> : un réel $x$ non nul s'écrit $x = \pm (1.b_1 b_2 \dots)_2 \cdot 2^e$ avec $e \in \mathbb{Z}$, et un flottant sur 64 bits stocke le signe ($1$ bit), l'exposant $e$ ($11$ bits) et les $52$ premiers bits $b_1 \dots b_{52}$ (la <strong><em>mantisse</em></strong>). Le résultat est un nombre dyadique proche de $x$, à $2^{e - 52}$ près.</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Le type <code class="language-">float</code> des langages de programmation ne contient donc qu'un nombre fini de nombres dyadiques. Par exemple $0.1 = \frac{1}{10}$, dont le développement binaire $(0.000110011\dots)_2$ est infini, n'est pas un <code class="language-">float</code> : il est arrondi au <code class="language-">float</code> le plus proche, ce qui explique que <code class="language-python">0.1 + 0.2 == 0.3</code> vaut <code class="language-python">False</code> en python.</p>
+</div>
+</div>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<ul>
+<li>un <strong>réel</strong> de $[0, 1[$ s'écrit avec une suite <strong>infinie</strong> de bits ne finissant pas par une infinité de $1$,</li>
+<li>un programme ne manipule que des <strong>troncatures</strong> de réels (les flottants de la norme IEEE 754) : connaître les $n$ premiers bits d'un réel, c'est le connaître à $2^{-n}$ près.</li>
+</ul>
+</div>
+</div>
+<p>Un programme ne connaîtra donc jamais qu'un nombre fini de bits d'un réel. On peut cependant se demander s'il est capable de calculer <strong>n'importe lequel</strong> de ses bits :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -143,8 +186,16 @@
 <p>Un réel $x$ est <strong><em>calculable</em></strong> s'il existe un algorithme $A$ tel que :</p>
 <ul>
 <li>$A(0)$ rend la partie entière de $x$</li>
-<li>$A(i)$ rend la $i$-ème décimale de $x$, pour tout $i &gt; 0$</li>
+<li>$A(i)$ rend le $i$-ème bit du <a href="#r%C3%A9els-binaires">développement binaire</a> de la partie fractionnaire de $x$, pour tout $i &gt; 0$</li>
 </ul>
+</div>
+</div>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>On aurait pu utiliser les décimales de $x$ plutôt que ses bits : un réel est calculable en base 2 si et seulement s'il l'est en base 10 (ou dans n'importe quelle base). On utilise la base 2 car c'est celle des ordinateurs.</p>
 </div>
 </div>
 <h3 id="nombres-entiers-et-rationnels">Nombres entiers et rationnels</h3>
@@ -192,7 +243,8 @@ Programme :
 </div>
 </details>     
 </div>
-<p>Ce résultat s'étend trivialement :</p>
+<p>Ce résultat s'étend aux rationnels :</p>
+<p><span id="rationnels-calculables"></span></p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -220,11 +272,119 @@ Programme :
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Il suffit d'utiliser <a href="https://fr.wikipedia.org/wiki/Division#Algorithmes_de_la_division_de_nombres_d%C3%A9cimaux">l'algorithme de la division de deux entiers décimaux</a> appris en primaire.</p>
+<p>Soit $x = \frac{p}{q}$ avec $p \in \mathbb{Z}$ et $q &gt; 0$. La division euclidienne de $p$ par $q$ s'écrit $p = k \cdot q + r_0$ avec $0 \leq r_0 &lt; q$ : la partie entière de $x$ est $k$ et sa partie fractionnaire est $\frac{r_0}{q} \in [0, 1[$.</p>
+<p>Notons $(b_i)_{i \geq 1}$ le développement binaire de $\frac{r_0}{q}$ et $k_n \coloneqq (b_1 \dots b_n)_2$. L'<a href="#r%C3%A9els-binaires">encadrement par les dyadiques</a> $\frac{k_n}{2^n} \leq \frac{r_0}{q} &lt; \frac{k_n + 1}{2^n}$ s'écrit $k_n q \leq 2^n r_0 &lt; (k_n + 1) q$ : $k_n$ est le quotient de la division euclidienne de $2^n r_0$ par $q$. Notons $r_n \coloneqq 2^n r_0 - k_n q$ son reste. Comme $k_n = 2k_{n-1} + b_n$, on a pour $i \geq 1$ :</p>
+<ul>
+<li>$b_i$ est le quotient de la division euclidienne de $2 r_{i-1}$ par $q$,</li>
+<li>$r_i$ est le reste de la division euclidienne de $2 r_{i-1}$ par $q$.</li>
+</ul>
+<p>C'est la division posée apprise en primaire, mais en base 2. On en déduit l'algorithme :</p>
+<pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : bits-rationnel
+Entrées :
+    p : un entier
+    q : un entier strictement positif
+    i : un entier
+Programme :
+    si i vaut 0:
+        rendre le quotient de la division euclidienne de p par q
+    r = le reste de la division euclidienne de p par q
+    répéter i fois :
+        b = le quotient de la division euclidienne de 2 * r par q
+        r = le reste de la division euclidienne de 2 * r par q
+    rendre b</code></pre>
+<p>Il s'arrête pour toute entrée puisque la boucle est exécutée $i$ fois.</p>
 </div>
 </details>     
 </div>
-<p>En revanche, ça s'arrête là.</p>
+<p>Par exemple, pour $\frac{1}{3}$ les restes successifs valent $1, 2, 1, 2, \dots$ et les bits $0, 1, 0, 1, \dots$ : on a $\frac{1}{3} = (0.010101\dots)_2$. Le développement se répète. On dit qu'une suite $(b_i)_{i \geq 1}$ est <strong><em>ultimement périodique</em></strong> s'il existe deux entiers $n_0 \geq 0$ et $T \geq 1$ tels que $b_{i + T} = b_i$ pour tout $i &gt; n_0$ : après les $n_0$ premiers bits, le même motif de $T$ bits se répète indéfiniment.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Un réel $x \in [0, 1[$ est rationnel si et seulement si son développement binaire est ultimement périodique.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Si $x = \frac{r_0}{q}$ avec $0 \leq r_0 &lt; q$, la preuve précédente montre que chaque bit $b_i$ et chaque reste $r_i$ ne dépendent que du reste précédent $r_{i-1}$, qui ne peut prendre que $q$ valeurs : il existe donc deux indices $n_0 &lt; n_0 + T$ tels que $r_{n_0} = r_{n_0 + T}$ et, à partir de là, les bits et les restes se répètent avec une période $T$.</p>
+<p>Réciproquement, si $(b_i)$ est ultimement périodique, on note $a \coloneqq (b_1 \dots b_{n_0})_2$ et $m \coloneqq (b_{n_0 + 1} \dots b_{n_0 + T})_2$ les entiers écrits en base 2 par le début et par le motif. Alors $2^{n_0} x = a + y$ avec $y = (0.b_{n_0+1} b_{n_0+2} \dots)_2$, qui vérifie $2^T y = m + y$. On en déduit $y = \frac{m}{2^T - 1}$ puis $x = \frac{1}{2^{n_0}}\left(a + \frac{m}{2^T - 1}\right)$, qui est rationnel.</p>
+</div>
+</details>     
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Donnez le développement binaire de $\frac{1}{5}$ et de $\frac{2}{7}$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Pour $\frac{1}{5}$, les restes successifs sont $1, 2, 4, 3, 1, \dots$ et les bits $0, 0, 1, 1$, d'où $\frac{1}{5} = (0.00110011\dots)_2$, de période $T = 4$.</p>
+<p>Pour $\frac{2}{7}$, les restes successifs sont $2, 4, 1, 2, \dots$ et les bits $0, 1, 0$, d'où $\frac{2}{7} = (0.010010\dots)_2$, de période $T = 3$.</p>
+</div>
+</details>     
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Quel est le rationnel dont le développement binaire est $(0.1\,011\,011\,011\dots)_2$ ?</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Avec les notations de la preuve, $n_0 = 1$, $a = (1)_2 = 1$, $T = 3$ et $m = (011)_2 = 3$. On a donc $y = \frac{3}{7}$ et $x = \frac{1}{2}\left(1 + \frac{3}{7}\right) = \frac{5}{7}$.</p>
+</div>
+</details>     
+</div>
+<p>Une suite ultimement périodique se décrit par un nombre fini de bits (le début et le motif) : les rationnels forment un ensemble <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#exercice-rationnels">dénombrable</a>. En revanche, ça s'arrête là.</p>
 <h3 id="nombres-reels">Nombres réels</h3>
 <p>Tous les réels ne sont pas calculables. Ceci est dû au résultat suivant :</p>
 <p><span id="diagonale-cantor"></span></p>
@@ -287,11 +447,11 @@ Programme :
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>On a vu <a href="../d%C3%A9finition/#proposition-nb-d%C3%A9nombrable-algorithmes">qu'il existait au plus un nombre dénombrable de programmes</a>, donc au plus autant de programmes que de nombres entiers. Il ne peut y avoir d'injection associant à chaque réel son algorithme.</p>
+<p>On a vu <a href="../d%C3%A9finition/#proposition-nb-d%C3%A9nombrable-algorithmes">qu'il existait au plus un nombre dénombrable de programmes</a>, donc au plus autant de programmes que de nombres entiers. Il ne peut y avoir d'<a href="/cours_informatique/cours/misc/ensembles-fonctions/fonctions/#injection">injection</a> associant à chaque réel son algorithme.</p>
 </div>
 </details>     
 </div>
-<p>Le fait qu'il y ait des infinis plus ou moins gros est un résultat que l'on doit à Cantor et qui est très profond. On note communément $\aleph_0$ le nombre d'entiers qui est strictement plus petit que le nombre de réels, noté $2^{\aleph_0}$. Cantor s'est alors posé la question : y a-t-il un infini strictement entre $\aleph_0$ et $2^{\aleph_0}$ ? C'est l'<a href="https://fr.wikipedia.org/wiki/Hypoth%C3%A8se_du_continu">hypothèse du continu</a> et la réponse est surprenante : Gödel (1938) puis Cohen (1963) ont montré qu'on ne peut ni la démontrer ni la réfuter avec les axiomes usuels des mathématiques.</p>
+<p>Le fait qu'il y ait des infinis plus ou moins gros est un résultat que l'on doit à Cantor et qui est très profond. On note communément $\aleph_0$ le nombre d'entiers qui est strictement plus petit que le nombre de réels, noté $2^{\aleph_0}$. Cantor s'est alors posé la question : y a-t-il un infini strictement entre $\aleph_0$ et $2^{\aleph_0}$ ? C'est l'<a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#hypoth%C3%A8se-continu">hypothèse du continu</a> et la réponse est surprenante : Gödel (1938) puis Cohen (1963) ont montré qu'on ne peut ni la démontrer ni la réfuter avec les axiomes usuels des mathématiques.</p>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
@@ -315,10 +475,10 @@ Programme :
 <li>il existe deux algorithmes $A$ et $B$ tels que :
 <ul>
 <li>$A(n)$ rende la partie entière de $u_n$</li>
-<li>$B(n)$ rende les $n$ premières décimales de $u_n$</li>
+<li>$B(n)$ rende les $n$ premiers bits de la partie fractionnaire de $u_n$</li>
 </ul>
 </li>
-<li>il existe un algorithme $C$ tel que $C(i)$ rende un entier $N_i$ pour lequel $\mid x - u_n\mid &lt; 10^{-i}$ pour tout $n &gt; N_i$ (on connaît algorithmiquement la vitesse de convergence)</li>
+<li>il existe un algorithme $C$ tel que $C(i)$ rende un entier $N_i$ pour lequel $\mid x - u_n\mid &lt; 2^{-i}$ pour tout $n &gt; N_i$ (on connaît algorithmiquement la vitesse de convergence)</li>
 </ul>
 <p>Alors le réel $x$ est calculable.</p>
 </div>
@@ -340,7 +500,7 @@ Programme :
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Pour tout $i&gt; 0$, l'algorithme $C$ nous donne $N_i$ tel que $\mid x - u_n\mid &lt; 10^{-i}$ pour tout $n &gt; N_i$. Si l'on veut calculer la $i$-ème décimale de $x$, il suffit de calculer $u_{\max(i, N_{i}) + 1}$ avec $A$ et $B$ et de prendre sa $i$-ème décimale (au cas près où les décimales suivantes de $u_n$ sont toutes des 9 ou des 0 : il faut alors aller un peu plus loin dans la suite pour lever l'ambiguïté).</p>
+<p>Pour tout $i&gt; 0$, l'algorithme $C$ nous donne $N_i$ tel que $\mid x - u_n\mid &lt; 2^{-i}$ pour tout $n &gt; N_i$. Si l'on veut calculer le $i$-ème bit de $x$, il suffit de calculer $u_{\max(i, N_{i}) + 1}$ avec $A$ et $B$ et de prendre son $i$-ème bit (au cas près où les bits suivants de $u_n$ sont tous des 1 ou des 0 : il faut alors aller un peu plus loin dans la suite pour lever l'ambiguïté).</p>
 </div>
 </details>     
 </div>
@@ -369,7 +529,7 @@ Programme :
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
 <div class="pl-8 mr-8">
-<p>La quasi-totalité des nombres réels utilisés en mathématiques en tant que tels ($\pi$, $e$, etc.) ou comme résultat de fonctions sont calculables : il existe un algorithme prenant un entier $i$ en paramètre et qui rend sa $i$ème décimale.</p>
+<p>La quasi-totalité des nombres réels utilisés en mathématiques en tant que tels ($\pi$, $e$, etc.) ou comme résultat de fonctions sont calculables : il existe un algorithme prenant un entier $i$ en paramètre et qui rend son $i$ème bit.</p>
 </div>
 </div>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
@@ -377,11 +537,19 @@ Programme :
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Attention cependant à ne pas confondre le réel en tant que tel (non utilisable dans un algorithme puisqu'il possède une infinité de décimales), son symbole utilisé en calcul formel et son approximation que l'on peut utiliser dans les calculs.</p>
+<p>Attention cependant à ne pas confondre le réel en tant que tel (non utilisable dans un algorithme puisqu'il possède une infinité de bits), son symbole utilisé en calcul formel et son approximation que l'on peut utiliser dans les calculs.</p>
+</div>
+</div>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Même si deux réels sont calculables, leurs opérations ne se calculent pas bit à bit. Pour connaître le premier bit de $(0.0101\dots)_2 + (0.1010\dots)_2$, il faut savoir si une retenue finira par arriver de la droite : tant que les bits lus donnent une somme $(0.11\dots1)_2$, on ne peut pas conclure. Calculer avec des réels, même calculables, est délicat.</p>
 </div>
 </div>
 <h2 id="algorithmes-et-fonctions">Algorithmes et fonctions</h2>
-<p>On a vu qu'un algorithme et tout ce qu'il manipulait pouvait être considéré comme une suite finie de 0 et de 1. On en déduit immédiatement la proposition suivante :</p>
+<p>On a vu qu'un algorithme et tout ce qu'il manipulait pouvait être considéré comme un mot binaire. On en déduit immédiatement la proposition suivante :</p>
 <p><span id="algorithme-fonction"></span></p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -396,10 +564,10 @@ $$
 f: \{0, 1\}^\star \rightarrow \{0, 1\}^\star
 $$
 </div>
-<p>Où $\{0, 1\}^\star$ est l'ensemble des suites finies de $0$ et de $1$.</p>
+<p>Où $\{0, 1\}^\star$ est l'ensemble des mots binaires.</p>
 </div>
 </div>
-<p>Comme une suite finie de 0 et de 1 est une écriture binaire d'un entier positif on a aussi :</p>
+<p>Comme un mot binaire est l'écriture en base 2 d'un entier positif on a aussi :</p>
 <p><span id="algorithme-fonction-N"></span></p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -442,7 +610,7 @@ Programme :
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Il y a strictement plus de fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ que de nombres entiers.</p>
+<p>Il y a strictement plus de fonctions $f: \mathbb{N} \rightarrow \{0, 1\}$ que de nombres entiers.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -462,12 +630,34 @@ Programme :
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>La preuve est identique à celle du <a href="#diagonale-cantor">Théorème montrant qu'il y a strictement plus de réels que d'entiers</a>.</p>
-<p>Comme les fonctions $\widetilde{k}: \mathbb{N} \rightarrow \mathbb{N}$ définies telles que $\widetilde{k}(x) = k$ pour tout $x$ sont deux à deux différentes lorsque $k$ parcourt $\mathbb{N}$, on en déduit qu'il existe au moins autant de fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ que d'entiers.
-On suppose alors qu'il y en a autant, donc qu'il existe une bijection entre les fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ et les nombres entiers.</p>
-<p>On peut alors numéroter chaque fonction $f_0$, $f_1$, $\dots$, $f_n$, $\dots$ Cet ordre nous permet de construire la fonction $g: \mathbb{N} \rightarrow \mathbb{N}$ telle que $g(i) = f_i(i) + 1$ pour tout $i \in \mathbb{N}$. Mais ceci est impossible puisque $g \neq f_i$ pour tout $i$ ($g(i) \neq f_i(i)$ par définition de $g$) : il existe strictement plus de fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ que d'entiers.</p>
+<p>La preuve utilise le même argument diagonal que celle du <a href="#diagonale-cantor">théorème montrant qu'il y a strictement plus de réels que d'entiers</a>. Une fonction $u: \mathbb{N} \rightarrow \{0, 1\}$ est une suite infinie de bits $(u_i)_{i \in \mathbb{N}}$.</p>
+<p>Les fonctions $e^n$ valant $1$ en $n$ et $0$ ailleurs sont <a href="/cours_informatique/cours/misc/ensembles-fonctions/fonctions/#%C3%A9galit%C3%A9-fonctions">deux à deux différentes</a> lorsque $n$ parcourt $\mathbb{N}$ : il existe au moins autant de fonctions $f: \mathbb{N} \rightarrow \{0, 1\}$ que d'entiers.</p>
+<p>Supposons qu'il en existe autant : on peut alors numéroter toutes les suites de bits $u^0, u^1, u^2, \dots$, où $u^k = (u^k_i)_{i \in \mathbb{N}}$. On les range dans un tableau infini, la ligne $k$ contenant les bits de $u^k$ :</p>
+<div>
+$$
+\begin{array}{c|ccccc}
+       & i = 0 & i = 1 & i = 2 & i = 3 & \dots \\
+\hline
+u^0    & \mathbf{u^0_0} & u^0_1 & u^0_2 & u^0_3 & \dots \\
+u^1    & u^1_0 & \mathbf{u^1_1} & u^1_2 & u^1_3 & \dots \\
+u^2    & u^2_0 & u^2_1 & \mathbf{u^2_2} & u^2_3 & \dots \\
+u^3    & u^3_0 & u^3_1 & u^3_2 & \mathbf{u^3_3} & \dots \\
+\vdots & \vdots & \vdots & \vdots & \vdots & \ddots
+\end{array}
+$$
+</div>
+<p>On construit la suite $v$ en changeant chaque bit de la diagonale : $v_i \coloneqq 1 - u^i_i$ pour tout $i \in \mathbb{N}$. Cette suite de bits n'est égale à aucune suite $u^k$ puisqu'elle en diffère au moins à l'indice $k$ : $v_k \neq u^k_k$. C'est une contradiction : $v$ devrait apparaître dans la numérotation.</p>
 </div>
 </details>     
+</div>
+<p>Comme $\{0, 1\} \subseteq \mathbb{N}$, toute fonction de $\mathbb{N}$ dans $\{0, 1\}$ est aussi une fonction de $\mathbb{N}$ dans $\mathbb{N}$ : il y a donc aussi strictement plus de fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ que d'entiers.</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Ce sont des cas particuliers de résultats généraux sur les cardinaux : les fonctions de $\mathbb{N}$ dans $\{0, 1\}$ sont en bijection avec les parties de $\mathbb{N}$, qui sont <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#th%C3%A9or%C3%A8me-cantor">strictement plus nombreuses que les entiers</a>, et il y a <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#cardinal-fonctions-N">autant de fonctions de $\mathbb{N}$ dans $\mathbb{N}$ que de réels</a>.</p>
+</div>
 </div>
 <p>Comme il existe <a href="../d%C3%A9finition/#proposition-nb-d%C3%A9nombrable-algorithmes">autant d'algorithmes que de nombres entiers</a> :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
@@ -479,6 +669,52 @@ On suppose alors qu'il y en a autant, donc qu'il existe une bijection entre les 
 <p>Il existe des fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ intraduisibles par un algorithme.</p>
 </div>
 </div>
+<h3 id="programmes-et-fonctions-partielles"><span id="fonction-partielle"></span>Programmes et fonctions partielles</h3>
+<p>Une fonction associe une image à <strong>chaque</strong> élément de son ensemble de départ. Un programme qui ne s'arrête pas pour certaines entrées ne calcule donc pas une fonction au sens usuel. On utilise pour cela la notion de fonction partielle :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Fonction partielle)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Une <strong><em>fonction partielle</em></strong> $f$ de $E$ dans $F$ est une fonction $f: D \rightarrow F$ où $D \subseteq E$. L'ensemble $D$ est le <strong><em>domaine de définition</em></strong> de $f$. Pour $x \in E \backslash D$, on dit que $f(x)$ n'est <strong><em>pas définie</em></strong>.</p>
+<p>Une fonction partielle dont le domaine de définition est $E$ tout entier est dite <strong><em>totale</em></strong> : c'est une fonction au sens usuel.</p>
+</div>
+</div>
+<p>Par exemple $x \mapsto 1/x$ est une fonction partielle de $\mathbb{R}$ dans $\mathbb{R}$, de domaine de définition $\mathbb{R} \backslash \{0\}$.</p>
+<p>Les fonctions partielles apparaissent naturellement avec les programmes. Considérons le programme suivant :</p>
+<pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : moitié
+Entrée :
+    n : un entier
+Programme :
+    m = 0
+    tant que 2 * m est différent de n:
+        m = m + 1
+    rendre m</code></pre>
+<p>Pour un entier $n \in \mathbb{N}$ pair, il s'arrête et rend $n / 2$. Pour $n$ impair, la boucle ne s'arrête jamais et le programme ne rend rien. Ce programme calcule donc la fonction partielle de $\mathbb{N}$ dans $\mathbb{N}$ définie sur les entiers pairs par $n \mapsto n / 2$.</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<ul>
+<li>un <strong>programme</strong> calcule une fonction <strong>partielle</strong> : elle n'est pas définie pour les entrées sur lesquelles il ne s'arrête pas,</li>
+<li>un <strong>algorithme</strong> s'arrête pour toute entrée : il calcule une fonction <strong>totale</strong>.</li>
+</ul>
+</div>
+</div>
+<h3 id="une-fonction-une-infinite-d-algorithmes"><span id="fonctions-et-algorithmes"></span>Une fonction, une infinité d'algorithmes</h3>
+<p>Le mot fonction a deux sens en informatique :</p>
+<ul>
+<li>la <strong>fonction mathématique</strong>, qui associe une sortie à une entrée,</li>
+<li>la <strong>fonction informatique</strong> (ou méthode, procédure, algorithme), qui est une suite d'instructions.</li>
+</ul>
+<p>Un algorithme <strong>calcule</strong> une fonction mathématique, mais ce ne sont pas les mêmes objets : deux algorithmes différents peuvent calculer la même fonction. Par exemple, l'addition peut se calculer en n'ajoutant que des $1$, en posant $a + 0 \coloneqq a$ et $a + (b + 1) \coloneqq (a + b) + 1$ : on ajoute $b$ fois $1$, ce qui fait un nombre d'opérations de l'ordre de $2^k$ pour des entiers de $k$ bits (puisque $b$ peut valoir jusqu'à $2^k - 1$). L'addition posée de l'école, bit à bit avec retenue, en fait de l'ordre de $k$. Ce sont deux algorithmes différents qui calculent la même fonction, l'un étant bien plus rapide que l'autre.</p>
+<p>On a même vu qu'il existait <a href="../d%C3%A9finition/#infinit%C3%A9-programmes">une infinité d'algorithmes différents</a> faisant la même chose : chaque fonction calculable est calculée par une infinité d'algorithmes différents.</p>
+<p>Enfin, enchaîner deux algorithmes, en donnant la sortie du premier en entrée du second, revient à calculer la <a href="/cours_informatique/cours/misc/ensembles-fonctions/fonctions/#image-r%C3%A9ciproque">composée</a> des deux fonctions qu'ils calculent.</p>
 <h3 id="exemple-de-fonction-calculable">Exemple de fonction calculable</h3>
 <p>La plupart des fonctions connues sont calculables. Prenons la plus connue d'entre elles, la fonction $\operatorname{pgcd}(a, b)$ d'Euclide qui rend le plus grand commun diviseur de deux entiers positifs $a$ et $b$.</p>
 <p><span id="algorithme-euclide"></span></p>
@@ -781,11 +1017,11 @@ $$
 <p>Nous allons donner un exemple de chaque ci-après.</p>
 <h3 id="un-nombre-non-calculable-omega-de-chaitin">Un nombre non calculable : $\Omega$ de Chaitin</h3>
 <p>Nous allons montrer un nombre non calculable, dérivé du célèbre <a href="https://fr.wikipedia.org/wiki/Om%C3%A9ga_de_Chaitin">nombre oméga de Chaitin</a>, lui aussi non calculable.</p>
-<p>Rangeons, comme on l'a fait pour montrer qu'il y a autant de programmes que d'entiers, tous les programmes sans paramètre par longueur croissante puis, à longueur égale, dans l'ordre lexicographique. Nommons les programmes selon cet ordre : $P_1$ le premier programme, $P_2$ le second, etc.</p>
-<p>Le nombre $\Omega$ est un réel entre 0 et 1 tel que sa $i$-ème décimale soit :</p>
+<p>Rangeons tous les programmes sans paramètre par longueur croissante puis, à longueur égale, dans l'ordre lexicographique (c'est la <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-d%C3%A9nombrable">numérotation des mots d'un alphabet</a>). Nommons les programmes selon cet ordre : $P_1$ le premier programme, $P_2$ le second, etc.</p>
+<p>Le nombre $\Omega$ est un réel entre 0 et 1 tel que son $i$-ème bit soit :</p>
 <ul>
-<li>égale à 1 si le programme $P_i$ s'arrête</li>
-<li>égale à 0 si le programme $P_i$ ne s'arrête pas</li>
+<li>égal à 1 si le programme $P_i$ s'arrête</li>
+<li>égal à 0 si le programme $P_i$ ne s'arrête pas</li>
 </ul>
 <p>Ce nombre existe mais n'est évidemment pas calculable car si on pouvait le faire, <a href="../arr%C3%AAt-rice">le problème de l'arrêt</a> serait décidable.</p>
 <h3 id="une-fonction-non-calculable-la-complexite-de-kolmogorov"><span id="complexité-Kolmogorov"></span> Une fonction non calculable : la complexité de Kolmogorov</h3>
@@ -853,7 +1089,7 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>En rangeant tous les textes possibles par ordre lexicographique : d'abord les textes à 1 caractère, puis les textes à 2 caractères, etc. on va forcément trouver l'algorithme trivial qui donne une réponse. Parmi tous les textes plus petits ou égaux à l'algorithme trivial (le nôtre possède, on l'a vu $\log_{10}(n) + 42 + 2$ caractères), il y en a un nombre fini, on peut en extraire tous les programmes (facile, ce sont les textes qui veulent dire quelque chose algorithmiquement) et notre algorithme minimum est dedans.</p>
+<p>En <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-d%C3%A9nombrable">rangeant tous les textes possibles</a> par longueur puis par ordre lexicographique : d'abord les textes à 1 caractère, puis les textes à 2 caractères, etc. on va forcément trouver l'algorithme trivial qui donne une réponse. Parmi tous les textes plus petits ou égaux à l'algorithme trivial (le nôtre possède, on l'a vu $\log_{10}(n) + 42 + 2$ caractères), il y en a un nombre fini, on peut en extraire tous les programmes (facile, ce sont les textes qui veulent dire quelque chose algorithmiquement) et notre algorithme minimum est dedans.</p>
 </div>
 </details>     
 </div>

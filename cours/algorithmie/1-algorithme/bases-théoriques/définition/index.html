@@ -100,6 +100,20 @@
 
   <p>Le mot algorithme vient du nom latinisé (<em>Algoritmi</em>) d'un savant persan du IXe siècle (né vers 780 et mort en 850 à Bagdad) nommé <a href="https://fr.wikipedia.org/wiki/Al-Khw%C3%A2rizm%C3%AE">Al-Khwârizmî</a> qui a publié le premier manuel d'algèbre connu à ce jour. On doit le premier programme informatique publié à <a href="https://fr.wikipedia.org/wiki/Ada_Lovelace">Ada Lovelace</a> (1815-1852), qui est ainsi la première informaticienne de l'histoire.</p>
 <p>On va montrer quelques propriétés générales d'un programme et d'un algorithme.</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Comme ce n'est pas le sujet de ce cours, on va supposer que vous avez des connaissances intuitives sur les ensembles, les fonctions et que vous savez faire un raisonnement par récurrence. Cependant, lorsque l'on abordera ces notions pour la première fois, on vous renverra aux définitions formelles d'un de ces deux cours :</p>
+<ul>
+<li><a href="/cours_informatique/cours/misc/ensembles-fonctions/">cours sur les ensembles</a>,</li>
+<li><a href="/cours_informatique/cours/misc/r%C3%A9currence/">cours sur la notion de récurrence</a>.</li>
+</ul>
+<p>Ces cours techniques ne sont donc pas des pré-requis indispensables à la compréhension de cette partie relativement informelle sur ce qu'est un algorithme, mais on aura besoin ici et là d'un résultat que nous y piocherons.</p>
+<p>Enfin, pour les plus curieux d'entre vous, je ne peux que vous conseiller de les lire pour comprendre comment tout peut être déduit de rien.</p>
+</div>
+</div>
 <h2 id="algorithme"><span id="algorithme"></span> Algorithme ?</h2>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -164,7 +178,7 @@ Programme :
 <p>N'hésitez pas à regarder cette vidéo, <a href="https://www.youtube.com/watch?v=d2a4MpY7I2w">petite biographie de Donald Knuth</a>, grand informaticien.</p>
 </div>
 </div>
-<p>On peut en déduire la définition suivante : Un <strong><em>programme</em></strong> est une succession d'instructions simples et clairement définies. Ou, de façon équivalente :</p>
+<p>On peut en déduire la définition suivante : un <strong><em>programme</em></strong> est une succession d'instructions simples et clairement définies. Ou, de façon équivalente :</p>
 <div id="définition-règles-générales"></div>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -191,10 +205,10 @@ Programme :
 <p><strong>Définition</strong> (Algorithme)</p>
 </div>
 <div class="pl-8 mr-8">
-<p>Un <strong><em>algorithme</em></strong> est un programme qui s'arrête quelles que soient ses entrées après <strong>un nombre fini d'étapes</strong> (une étape étant l'application d'une instruction) successives.</p>
+<p>Un <strong><em>algorithme</em></strong> est un programme qui s'arrête quelles que soient ses entrées après <strong>un nombre fini d'étapes</strong> successives (une étape étant l'application d'une instruction).</p>
 </div>
 </div>
-<p>Une recette de cuisine est donc un algorithme, un trajet google maps, etc.</p>
+<p>Une recette de cuisine est donc un algorithme, un trajet Google Maps, etc.</p>
 <p>Prenons l'énoncé suivant qui décrit une procédure permettant de chercher un élément particulier dans une suite finie de nombres :</p>
 <pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Demander à l'utilisateur :
   - de donner un entier que l'on appellera x
@@ -265,55 +279,430 @@ Programme :
 <p>Afficher un résultat à l'écran est différent de rendre un résultat : le premier s'adresse à un utilisateur et est <em>perdu</em>, le second peut être à nouveau utilisé par un autre programme.</p>
 </div>
 </div>
-<p>La définition très générale d'un algorithme se décline usuellement sous deux formes concrètes :</p>
-<ol>
-<li>le pseudo-code : l'écriture (sans ordinateur) d'algorithmes en utilisant un nombre restreint d'instructions générales précisément définies. Un pseudo-code n'est pas directement fait pour être exécuté par un ordinateur, même si l'on peut utiliser la syntaxe d'un langage de programmation pour le décrire (le python, par exemple, est très utilisé pour décrire des algorithmes). Le but ici est de montrer que l'on peut résoudre un problème donné avec un algorithme.</li>
-<li>le code : l'écriture d'un programme pouvant s'exécuter sur un ordinateur. Le but sera ici de faire en sorte de vérifier que le code correspond bien au pseudo-code et — surtout — de maintenir son fonctionnement au cours du temps.</li>
-</ol>
-<p>Par exemple l'algorithme recherche s'écrirait en pseudo-code de cette façon :</p>
-<p><span id="algorithme-recherche"></span></p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">recherche</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span>
-    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">e</span> <span class="token mot-boucle keyword">de</span></span> <span class="token variable parameter">T</span><span class="token punctuation">:</span>
-        <span class="token keyword">si</span> <span class="token variable parameter">e</span> <span class="token operator">==</span> <span class="token variable parameter">x</span><span class="token punctuation">:</span>
-            <span class="token keyword">rendre</span> <span class="token boolean">Vrai</span>
-    <span class="token keyword">rendre</span> <span class="token boolean">Faux</span></code></pre>
-<p>Et en code python (qui est très similaire au pseudo-code) :</p>
-<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="highlight-line"><span class="token keyword">def</span> <span class="token function">recherche</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> x<span class="token punctuation">)</span><span class="token punctuation">:</span></span>
-<span class="highlight-line">    <span class="token keyword">for</span> e <span class="token keyword">in</span> T<span class="token punctuation">:</span></span>
-<span class="highlight-line">        <span class="token keyword">if</span> e <span class="token operator">==</span> x<span class="token punctuation">:</span></span>
-<span class="highlight-line">            <span class="token keyword">return</span> <span class="token boolean">True</span></span>
-<span class="highlight-line">    <span class="token keyword">return</span> <span class="token boolean">False</span></span></code></pre>
-<p>Ces deux formes ont des buts différents, mais on ne peut exceller dans l'une sans connaître l'autre. Tout <em>théoricien</em> doit avoir de bonnes connaissances pratiques sur ce que peut calculer un ordinateur et — tôt ou tard — il devra programmer ses algorithmes. Réciproquement, tout <em>développeur</em> doit avoir des connaissances fortes en algorithmie pour pouvoir écrire du code performant.</p>
-<p>Mais avant de n'utiliser plus que du pseudo-code, regardons ce que cela veut dire d'écrire un algorithme de façon générale et sans autres contraintes que celle de la définition.</p>
-<h2 id="objets-manipulables-par-un-programme">Objets manipulables par un programme</h2>
+<h2 id="anatomie-d-un-programme">Anatomie d'un programme</h2>
 <p>Le terme <strong>fini</strong> de la définition d'un programme/algorithme est crucial : pour qu'un humain comprenne, et surtout puisse agir, il faut que :</p>
 <ul>
 <li>chaque algorithme soit décrit par un texte <strong>fini</strong></li>
 <li>chaque instruction s'exécute en un temps <strong>fini</strong></li>
 <li>chaque donnée manipulée soit de taille <strong>finie</strong></li>
 </ul>
-<p>Donc la description du programme ainsi que les données doivent être décrites avec un <em>&quot;langage&quot;</em> formé avec des <a href="https://fr.wikipedia.org/wiki/Mot_(math%C3%A9matiques)">mots d'un alphabet fini</a>.</p>
-<div id="définition-mot"></div>
+<h3 id="des-textes-ecrits-en-unicode">Des textes écrits en Unicode</h3>
+<p>Un algorithme est un texte : une suite finie de symboles. Encore faut-il se mettre d'accord sur les symboles utilisables. Plutôt que de choisir un alphabet particulier, prenons-les tous ! L'ensemble <a href="https://fr.wikipedia.org/wiki/Unicode">des caractères Unicode</a>, que l'on notera $\mathcal{U}$, rassemble les caractères de toutes les langues écrites, actuelles ou passées. Il est fini : chaque caractère y est associé à un numéro (son <em>point de code</em>) compris entre 0 et 1114111. Par exemple le caractère <code>A</code> a le numéro 65 et le caractère <code>𑒣</code> le numéro 70819.</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Tous les numéros ne sont pas utilisés : Unicode ajoute des caractères de temps en temps, avec une nouvelle version à peu près chaque année. Un petit historique :</p>
+<ul>
+<li><strong>1991</strong> : Unicode 1.0 contient environ 7000 caractères, principalement les alphabets européens, arabe, hébreu et quelques écritures d'Asie.</li>
+<li><strong>1996</strong> : Unicode 2.0 fixe la limite actuelle des points de code à 1114111. On passe ainsi de 65536 numéros possibles à plus d'un million.</li>
+<li><strong>2001</strong> : premiers caractères au-delà du numéro 65535, avec plus de 40000 nouveaux idéogrammes chinois. La même année, la proposition d'ajouter le klingon est rejetée.</li>
+<li><strong>2006–2009</strong> : arrivée d'écritures anciennes comme le cunéiforme (2006) ou les hiéroglyphes égyptiens (2009).</li>
+<li><strong>2010</strong> : Unicode 6.0 ajoute plus de 700 <a href="https://fr.wikipedia.org/wiki/%C3%89moji">emojis</a>. Ils ont été inventés au Japon à la fin des années 1990 pour les téléphones portables, et chaque opérateur japonais avait les siens. Leur entrée dans Unicode, poussée par Google et Apple, permet de les échanger entre tous les téléphones et ordinateurs. Depuis, chaque version en ajoute de nouveaux, comme les couleurs de peau (2015).</li>
+<li><strong>2025</strong> : Unicode 17.0 compte 159801 caractères, soit environ 14 % des numéros possibles.</li>
+</ul>
+<p>Le caractère <code>𑒣</code> de l'exemple appartient à l'écriture tirhuta, utilisée pour le maïthili en Inde et au Népal, ajoutée en 2014.</p>
+</div>
+</div>
+<p>On peut ainsi décrire un algorithme en français, en chinois, en arabe, en hiéroglyphes égyptiens ou en cunéiforme… mais malheureusement ni en runes naines ni en klingon : ces écritures inventées ne font (pour l'instant ?) pas partie d'Unicode.</p>
+<p><span id="définition-mot"></span></p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
 </svg>
 <div class="pl-8 mb-2 mr-8">
-<p><strong>Définition</strong> (Alphabet, mot et langage)</p>
+<p><strong>Définition</strong> (Chaîne de caractères)</p>
 </div>
 <div class="pl-8 mr-8">
-<ul>
-<li>un <strong><em>alphabet</em></strong> est un ensemble fini non vide</li>
-<li>une <strong><em>lettre</em></strong> est un élément d'un alphabet</li>
-<li>un <strong><em>mot</em></strong> d'un alphabet $\mathcal{A}$ est une suite finie d'éléments de $\mathcal{A}$</li>
-<li>la <strong><em>longueur</em></strong> d'un mot est le nombre d'éléments de la suite le constituant</li>
-<li>le <strong><em>mot vide</em></strong>, de longueur 0, est noté $\epsilon$</li>
-<li>l'ensemble de tous les mots d'un alphabet $\mathcal{A}$ est noté $\mathcal{A}^\star$</li>
-<li>un <strong><em>langage</em></strong> est un sous-ensemble de $\mathcal{A}^\star$ (un ensemble, possiblement infini, de mots de $\mathcal{A}^\star$)</li>
-</ul>
+<p>Une <strong><em>chaîne de caractères</em></strong> est une suite finie de caractères Unicode. On note $\mathcal{U}^\star$ l'ensemble des chaînes de caractères, la chaîne vide (sans caractère) étant notée $\varepsilon$.</p>
 </div>
 </div>
-<p>Par exemple le programme suivant qui énumère tous les entiers :</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Plus généralement, une suite finie d'éléments d'un ensemble fini $\mathcal{A}$ (appelé <strong><em>alphabet</em></strong>) est un <strong><em>mot</em></strong> et on note $\mathcal{A}^\star$ l'ensemble des mots de $\mathcal{A}$ : les chaînes de caractères sont les mots de l'alphabet $\mathcal{U}$.</p>
+<p>Voir la partie <a href="/cours_informatique/cours/misc/ensembles-fonctions/ensembles/#mots">mots d'un ensemble</a> pour les définitions précises.</p>
+</div>
+</div>
+<h3 id="des-instructions-clairement-definies">Des instructions clairement définies</h3>
+<p>La définition d'un programme n'impose <strong>aucune règle</strong> sur la façon d'écrire ses instructions : on peut utiliser ce que l'on veut du moment que le lecteur les comprenne <strong>de façon univoque</strong>, c'est-à-dire sans ambiguïté possible. Deux personnes qui suivent le programme sur les mêmes entrées doivent faire exactement la même chose. Une description en français, un programme écrit dans un langage informatique, un dessin, … tout convient.</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Dans <a href="https://fr.wikisource.org/wiki/Histoires_ou_Contes_du_temps_pass%C3%A9_(1697)/Original/Le_petit_chaperon_rouge">le Petit Chaperon rouge</a> de Perrault (1697), la mère-grand indique au loup comment entrer : « <em>Tire la chevillette, la bobinette cherra</em> ». Pour un lecteur du XVIIe siècle, c'est une instruction parfaitement claire : la bobinette est le loquet en bois qui ferme la porte, la chevillette une petite cheville reliée à une ficelle qui permet de l'actionner depuis l'extérieur, et cherra est le futur du verbe choir (tomber). Pour la plupart des lecteurs actuels, cette instruction n'est plus univoque : ce n'est plus un algorithme mais du charabia.</p>
+</div>
+</div>
+<p>Illustrons la multiplicité des écritures possibles en reprenant l'algorithme <code class="language-">recherche</code> précédent décrit en français. On peut aussi l'écrire en <strong><em>pseudo-code</em></strong>, c'est-à-dire en utilisant un nombre restreint d'instructions générales précisément définies :</p>
+<p><span id="algorithme-recherche"></span></p>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">recherche</span><span class="token punctuation">(</span><span class="token parameter variable">T</span><span class="token punctuation">:</span> <span class="token type class-name">[]int</span><span class="token punctuation">,</span> <span class="token parameter variable">x</span><span class="token punctuation">:</span> <span class="token type class-name">int</span><span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name">bool</span></span><span class="token punctuation">:</span>
+    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">e</span> <span class="token mot-boucle keyword">de</span></span> <span class="token variable parameter">T</span><span class="token punctuation">:</span>
+        <span class="token keyword">si</span> <span class="token variable parameter">e</span> <span class="token operator">==</span> <span class="token variable parameter">x</span><span class="token punctuation">:</span>
+            <span class="token keyword">rendre</span> <span class="token boolean">Vrai</span>
+    <span class="token keyword">rendre</span> <span class="token boolean">Faux</span></code></pre>
+<p>Ou en code exécutable par un ordinateur. Par exemple en python, qui est très similaire au pseudo-code :</p>
+<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="highlight-line"><span class="token keyword">def</span> <span class="token function">recherche</span><span class="token punctuation">(</span>T<span class="token punctuation">,</span> x<span class="token punctuation">)</span><span class="token punctuation">:</span></span>
+<span class="highlight-line">    <span class="token keyword">for</span> e <span class="token keyword">in</span> T<span class="token punctuation">:</span></span>
+<span class="highlight-line">        <span class="token keyword">if</span> e <span class="token operator">==</span> x<span class="token punctuation">:</span></span>
+<span class="highlight-line">            <span class="token keyword">return</span> <span class="token boolean">True</span></span>
+<span class="highlight-line">    <span class="token keyword">return</span> <span class="token boolean">False</span></span></code></pre>
+<p>Ou encore en <a href="https://fr.wikipedia.org/wiki/Haskell">Haskell</a>, un langage <em>fonctionnel</em> :</p>
+<pre class="language-haskell" tabindex="0" data-language="haskell"><code class="language-haskell"><span class="token hvariable">recherche</span> <span class="token operator">::</span> <span class="token punctuation">[</span><span class="token constant">Int</span><span class="token punctuation">]</span> <span class="token operator">-></span> <span class="token constant">Int</span> <span class="token operator">-></span> <span class="token constant">Bool</span>
+<span class="token hvariable">recherche</span> <span class="token punctuation">[</span><span class="token punctuation">]</span> <span class="token hvariable">x</span> <span class="token operator">=</span> <span class="token constant">False</span>
+<span class="token hvariable">recherche</span> <span class="token punctuation">(</span><span class="token hvariable">e</span><span class="token operator">:</span><span class="token hvariable">t</span><span class="token punctuation">)</span> <span class="token hvariable">x</span> <span class="token operator">=</span> <span class="token punctuation">(</span><span class="token hvariable">e</span> <span class="token operator">==</span> <span class="token hvariable">x</span><span class="token punctuation">)</span> <span class="token operator">||</span> <span class="token hvariable">recherche</span> <span class="token hvariable">t</span> <span class="token hvariable">x</span></code></pre>
+<p>Ou même avec un dessin ! Si l'on se restreint à la recherche de <code>1</code> dans un tableau de <code>0</code> et de <code>1</code>, on peut utiliser <a href="https://fr.wikipedia.org/wiki/Automate_fini">un automate fini</a> :</p>
+<center><svg class="typst-doc" viewBox="0 0 317.4803149606299 209.17898314468502" width="317.4803149606299pt" height="209.17898314468502pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">
+    <g>
+        <g transform="translate(70.86614173228347 70.86614173228347)">
+            <g class="typst-group">
+                <g>
+                    <g transform="translate(28.346456692913385 33.43095164862204)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 17.007874 0 C 7.6232014 0 0 7.6232014 0 17.007874 C 0 26.392548 7.6232014 34.015747 17.007874 34.015747 C 26.392548 34.015747 34.015747 26.392548 34.015747 17.007874 C 34.015747 7.6232014 26.392548 0 17.007874 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(40.402680708661414 45.24682566437007)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 9.9033 0 L 9.9033 10.384 L 0 10.384 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(40.40268066141732 45.24682558562992)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.513000000000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gE26C6D482B3D72BA980ADB246EFA3E04" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                    <g transform="translate(4.906 10.23)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g8A812A0C42A3F7B4BA0FA46AB3A80240" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(141.73228346456693 33.43095164862204)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 17.007874 0 C 7.6232014 0 0 7.6232014 0 17.007874 C 0 26.392548 7.6232014 34.015747 17.007874 34.015747 C 26.392548 34.015747 34.015747 26.392548 34.015747 17.007874 C 34.015747 7.6232014 26.392548 0 17.007874 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(144.56692913385828 36.26559731791338)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 14.173228 0 C 6.352668 0 0 6.352668 0 14.173228 C 0 21.99379 6.352668 28.346457 14.173228 28.346457 C 21.99379 28.346457 28.346457 21.99379 28.346457 14.173228 C 28.346457 6.352668 21.99379 0 14.173228 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(153.788507480315 45.32382566437007)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 9.9033 0 L 9.9033 10.23 L 0 10.23 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(153.78850743307086 45.32382561712598)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.513000000000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gE26C6D482B3D72BA980ADB246EFA3E04" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                    <g transform="translate(4.906 10.23)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g1479AE83431BFA828FA716F32463DE95" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 50.43882566437007)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 22.670488 0 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(21.253164661417323 48.31284141240157)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="#000000" fill-rule="nonzero" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 5.6692915 2.1259842 L 0 0 L 1.4173229 2.1259842 L 0 4.2519684 L 5.6692915 2.1259842 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(62.36220472440946 50.43882566437007)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 73.69411 0 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(134.63899143307088 48.31284141240157)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="#000000" fill-rule="nonzero" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 5.6692915 2.1259842 L 0 0 L 1.4173229 2.1259842 L 0 4.2519684 L 5.6692915 2.1259842 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(99.3982206569882 40.91824249507873)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.6859374 L 0 6.6859374 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(99.39822051968504 40.91824245767716)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g3497C16B254DB11683F00059538233E8" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(32.433219257076274 8.627802042322829)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 2.9998517 27.637794 C -11.776246 -7.287527 33.28375 -9.112032 24.759348 22.16428 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(55.747436541732284 28.875606779330703)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="#000000" fill-rule="nonzero" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0.023070104 6.054762 L 3.9869018 1.4777856 L 1.5008557 2.0678601 L 0 0 L 0.023070104 6.054762 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(42.705307271161416 1.1085937499999898)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.810547 L 0 6.810547 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(42.70530713385827 1.1085937386810956)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gFDD2E10D5421FC0955BC43ECDD0AF37C" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(145.8190460287298 8.627802042322829)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 2.9998517 27.637794 C -11.776246 -7.287527 33.28375 -9.112032 24.759348 22.16428 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(169.1332633133858 28.875606779330703)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="#000000" fill-rule="nonzero" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0.023070104 6.054762 L 3.9869018 1.4777856 L 1.5008557 2.0678601 L 0 0 L 0.023070104 6.054762 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(148.14406373031497 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 21.192188 0 L 21.192188 7.919141 L 0 7.919141 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(148.1440636062992 -0.00000009694882083484719)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gFDD2E10D5421FC0955BC43ECDD0AF37C" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                            <use xlink:href="#g756F1C054AF33CD2D7DCC13103AFC63E" x="5.298046875000001" fill="#000000" fill-rule="nonzero"></use>
+                                                                            <use xlink:href="#g3497C16B254DB11683F00059538233E8" x="15.894140625000002" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+    <defs id="glyph">
+        <symbol id="gE26C6D482B3D72BA980ADB246EFA3E04" overflow="visible">
+            <path d="M 4.092 4.147 C 3.872 4.62 3.531 4.862 3.08 4.862 C 2.365 4.862 1.738 4.499 1.199 3.762 C 0.693 3.08 0.44 2.376 0.44 1.6389999 C 0.44 0.682 0.99 -0.143 1.903 -0.143 C 2.299 -0.143 2.695 0.044 3.102 0.41799998 L 2.651 -1.386 C 2.618 -1.551 2.519 -1.65 2.365 -1.683 C 2.31 -1.694 2.167 -1.705 1.914 -1.705 C 1.848 -1.716 1.804 -1.716 1.782 -1.716 C 1.683 -1.727 1.628 -1.8149999 1.628 -1.969 L 1.628 -2.013 C 1.661 -2.09 1.727 -2.134 1.8149999 -2.134 C 2.024 -2.134 2.684 -2.101 2.893 -2.101 C 3.102 -2.101 3.795 -2.134 4.004 -2.134 C 4.158 -2.134 4.235 -2.046 4.235 -1.87 C 4.235 -1.76 4.125 -1.705 3.916 -1.705 C 3.718 -1.705 3.443 -1.716 3.443 -1.584 C 3.443 -1.54 3.454 -1.4629999 3.487 -1.353 L 4.972 4.697 C 4.972 4.796 4.917 4.851 4.818 4.851 C 4.62 4.851 4.202 4.301 4.092 4.147 Z M 3.74 4.103 C 3.839 3.872 3.894 3.718 3.894 3.619 C 3.894 3.608 3.883 3.542 3.861 3.443 L 3.597 2.376 C 3.388 1.584 3.289 1.177 3.2779999 1.155 C 3.069 0.77 2.464 0.176 1.936 0.176 C 1.507 0.176 1.287 0.506 1.287 1.155 C 1.287 1.661 1.628 2.893 1.782 3.3 C 1.9909999 3.817 2.475 4.532 3.08 4.532 C 3.377 4.532 3.597 4.389 3.74 4.103 Z "></path>
+        </symbol>
+        <symbol id="g8A812A0C42A3F7B4BA0FA46AB3A80240" overflow="visible">
+            <path d="M 3.9732 2.4563 C 3.9732 3.3264 3.8192 3.9886 3.5189 4.4429 C 3.2725 4.8279 2.7797 5.1128 2.1868 5.1128 C 1.9404 5.1128 1.7171 5.0743 1.5246 4.9896 C 0.6776 4.6354 0.40039998 3.6498 0.40039998 2.4563 C 0.40039998 2.1945 0.4158 1.9481 0.4389 1.7093999 C 0.5698 0.7007 1.0395 -0.154 2.1868 -0.154 C 2.4332 -0.154 2.6565 -0.1155 2.849 -0.0308 C 3.696 0.3157 3.9732 1.2782 3.9732 2.4563 Z M 3.0954 4.1657 C 3.1801 3.8808 3.2263 3.3495 3.2263 2.5564 C 3.2263 1.8018 3.1955 1.2705 3.1262 0.9548 C 3.0338 0.5005 2.7104 0.1232 2.1868 0.1232 C 1.9943 0.1232 1.8018 0.1848 1.6247 0.3157 C 1.386 0.4928 1.2397 0.8393 1.1781 1.3706 C 1.155 1.5477 1.1473 1.9404 1.1473 2.5564 C 1.1473 3.3033 1.1858 3.8192 1.2628 4.0964 C 1.3937 4.5892 1.7017 4.8356 2.1868 4.8356 C 2.6488 4.8356 2.9876 4.5353 3.0954 4.1657 Z "></path>
+        </symbol>
+        <symbol id="g1479AE83431BFA828FA716F32463DE95" overflow="visible">
+            <path d="M 2.3331 5.1128 C 2.002 4.7894 1.5092 4.6277 0.8393 4.6277 L 0.8393 4.2889 C 1.2936 4.2889 1.6554999 4.3582 1.9327 4.4891 L 1.9327 0.6545 C 1.9327 0.55439997 1.925 0.4928 1.9018999 0.462 C 1.8634 0.3773 1.6324 0.3311 1.2089 0.3311 L 0.8932 0.3311 L 0.8932 0 L 2.2638 0.0308 L 3.6421 0 L 3.6421 0.3311 L 3.3264 0.3311 C 2.9029 0.3311 2.6719 0.3773 2.6257 0.462 C 2.6103 0.4928 2.6026 0.55439997 2.6026 0.6545 L 2.6026 4.8664 C 2.6026 5.0743 2.5718 5.1128 2.3331 5.1128 Z "></path>
+        </symbol>
+        <symbol id="g3497C16B254DB11683F00059538233E8" overflow="visible">
+            <path d="M 1.1601563 0.73046875 L 2.509375 0.73046875 L 2.509375 5.633203 L 1.0570313 5.3066406 L 1.0570313 6.0972657 L 2.5007813 6.4152346 L 3.36875 6.4152346 L 3.36875 0.73046875 L 4.7007813 0.73046875 L 4.7007813 0 L 1.1601563 0 L 1.1601563 0.73046875 Z "></path>
+        </symbol>
+        <symbol id="gFDD2E10D5421FC0955BC43ECDD0AF37C" overflow="visible">
+            <path d="M 2.0753906 3.2226563 Q 2.0753906 3.4589844 2.2408204 3.6308594 Q 2.40625 3.8027344 2.6382813 3.8027344 Q 2.8789063 3.8027344 3.0507813 3.6308594 Q 3.2226563 3.4589844 3.2226563 3.2226563 Q 3.2226563 2.9820313 3.0529296 2.8144531 Q 2.8832033 2.6468751 2.6382813 2.6468751 Q 2.3976562 2.6468751 2.2365234 2.8101563 Q 2.0753906 2.9734375 2.0753906 3.2226563 Z M 2.6468751 5.84375 Q 2.0410156 5.84375 1.7423829 5.190625 Q 1.44375 4.5375 1.44375 3.2011719 Q 1.44375 1.8691406 1.7423829 1.2160157 Q 2.0410156 0.56289065 2.6468751 0.56289065 Q 3.2570312 0.56289065 3.555664 1.2160157 Q 3.854297 1.8691406 3.854297 3.2011719 Q 3.854297 4.5375 3.555664 5.190625 Q 3.2570312 5.84375 2.6468751 5.84375 Z M 2.6468751 6.53125 Q 3.6738281 6.53125 4.2001953 5.6890626 Q 4.7265625 4.846875 4.7265625 3.2011719 Q 4.7265625 1.5597657 4.2001953 0.7175781 Q 3.6738281 -0.12460938 2.6468751 -0.12460938 Q 1.6199219 -0.12460938 1.0957031 0.7175781 Q 0.5714844 1.5597657 0.5714844 3.2011719 Q 0.5714844 4.846875 1.0957031 5.6890626 Q 1.6199219 6.53125 2.6468751 6.53125 Z "></path>
+        </symbol>
+        <symbol id="g756F1C054AF33CD2D7DCC13103AFC63E" overflow="visible">
+            <path d="M 2.1570313 1.3019532 L 3.2398438 1.3019532 L 3.2398438 0.41250002 L 2.3933594 -1.2332032 L 1.7316407 -1.2332032 L 2.1570313 0.41250002 L 2.1570313 1.3019532 Z "></path>
+        </symbol>
+    </defs>
+</svg>
+</center>
+<p>Toutes ces descriptions sont équivalentes. En pratique, la description très générale d'un algorithme se décline sous deux formes concrètes :</p>
+<ol>
+<li>le <strong><em>pseudo-code</em></strong> : l'écriture (sans ordinateur) d'algorithmes en utilisant un nombre restreint d'instructions générales précisément définies. Un pseudo-code n'est pas directement fait pour être exécuté par un ordinateur, même si l'on peut utiliser la syntaxe d'un langage de programmation pour le décrire (le python, par exemple, est très utilisé pour décrire des algorithmes). Le but ici est de montrer que l'on peut résoudre un problème donné avec un algorithme.</li>
+<li>le <strong><em>code</em></strong> : l'écriture d'un programme pouvant s'exécuter sur un ordinateur. Le but sera ici de faire en sorte de vérifier que le code correspond bien au pseudo-code et — surtout — de maintenir son fonctionnement au cours du temps.</li>
+</ol>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<p>Code et pseudo-code ont des buts différents, mais on ne peut exceller dans l'un sans connaître l'autre. Tout <em>théoricien</em> doit avoir de bonnes connaissances pratiques sur ce que peut calculer un ordinateur et — tôt ou tard — il devra programmer ses algorithmes. Réciproquement, tout <em>développeur</em> doit avoir des connaissances fortes en algorithmie pour pouvoir écrire du code performant.</p>
+</div>
+</div>
+<h3 id="donnees-manipulees">Données manipulées</h3>
+<p>Les données manipulées par un programme sont elles aussi écrites avec un nombre fini de symboles. Par exemple le programme suivant qui énumère tous les entiers :</p>
 <pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : énumère
 Programme :
     x = 0
@@ -322,9 +711,9 @@ Programme :
         x = x + 1</code></pre>
 <p>Même si le programme ne s'arrête pas, chaque étape est bien finie :</p>
 <ul>
-<li><code>x</code> est toujours un entier que l'on peut décrire comme un mot de l'alphabet $\{0, 1, 2, 3, 4, 5, 6, 7, 8, 9\}$</li>
+<li><code class="language-">x</code> est toujours un entier que l'on peut écrire comme une chaîne de chiffres <code class="language-">0</code>, <code class="language-">1</code>, …, <code class="language-">9</code></li>
 <li>écrire un nombre sur une feuille de papier est toujours possible et prendra un temps proportionnel au nombre de ses chiffres à écrire.</li>
-<li>ajouter 1 à <code>x</code> est possible en posant l'addition et cela prendra un temps proportionnel à son nombre de chiffres et l'<a href="https://fr.wikipedia.org/wiki/Addition#Proc%C3%A9d%C3%A9_de_calcul">on peut décrire le principe de l'addition en français</a>, donc avec un nombre fini de symboles (les lettres, les chiffres et quelques symboles de ponctuation)</li>
+<li>ajouter 1 à <code class="language-">x</code> est possible en posant l'addition et cela prendra un temps proportionnel à son nombre de chiffres et l'<a href="https://fr.wikipedia.org/wiki/Addition#Proc%C3%A9d%C3%A9_de_calcul">on peut décrire le principe de l'addition en français</a>, donc avec une chaîne de caractères</li>
 </ul>
 <p>La conséquence fondamentale de ceci est que :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
@@ -334,7 +723,7 @@ Programme :
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Un programme ne peut manipuler que des données écrites sous forme d'une suite finie d'un ensemble fini.</p>
+<p>Un programme ne peut manipuler que des données écrites sous la forme d'une chaîne de caractères.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -354,11 +743,11 @@ Programme :
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>Comme une donnée doit être lue en temps fini, elle doit être composée d'une liste finie d'éléments. Si le nombre d'éléments possibles était infini, il faudrait une description infinie de chaque instruction qui l'utiliserait.</p>
+<p>Comme une donnée doit être lue en temps fini, elle doit être composée d'une liste finie d'éléments. Si le nombre d'éléments possibles était infini, il faudrait une description infinie de chaque instruction qui l'utiliserait : les éléments sont donc pris dans un ensemble fini de symboles, que l'on peut toujours écrire avec des caractères Unicode.</p>
 </div>
 </details>     
 </div>
-<p>Une conséquence directe de la proposition précédente est qu'un programme ne peut pas manipuler de nombres réels.</p>
+<p>Un programme ne peut donc pas manipuler de nombres réels qui possèdent une infinité de décimales :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
@@ -392,7 +781,7 @@ Programme :
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Il existe <a href="https://fr.wikipedia.org/wiki/Injection_(math%C3%A9matiques)">une injection</a> entre $\mathcal{A}^\star$ et $\{0, 1\}^\star$ pour tout alphabet $\mathcal{A}$.</p>
+<p>Il existe <a href="/cours_informatique/cours/misc/ensembles-fonctions/fonctions/#injection">une injection</a> de $\mathcal{U}^\star$ dans $\{0, 1\}^\star$.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -412,9 +801,7 @@ Programme :
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>On va le montrer avec les chaînes de caractères pour se fixer les idées mais la généralisation à tout alphabet $\mathcal{A}$ est triviale.</p>
-<p>On considère l'ensemble $\mathcal{U}$ de tous les caractères de toutes les langues écrites actuelles ou passées. Cet ensemble est fini et existe ! C'est l'ensemble <a href="https://fr.wikipedia.org/wiki/Unicode">des caractères UNICODE</a>. Il est constitué de 159801 caractères (appelés glyphes) dont chacun est associé à un numéro (son <em>point de code</em>) compris entre 0 et 1114111. Par exemple le caractère 'A' est associé au numéro 65 et '𑒣' au numéro 70819.</p>
-<p>Un mot $(c_i)_{0\leq i &lt; n}$ de $\mathcal{U}$, on dit une chaîne de caractères, est alors une suite de $7n$ chiffres (chaque numéro étant écrit sur 7 chiffres, puisque $1114111 &lt; 10^7$). Par exemple : &quot;Coucou toi !&quot; correspond au nombre :</p>
+<p>En remplaçant chaque caractère par son point de code écrit sur 7 chiffres (c'est possible puisque $1114111 &lt; 10^7$), une chaîne de $n$ caractères devient une suite de $7n$ chiffres. Par exemple : &quot;Coucou toi !&quot; correspond au nombre :</p>
 <div>
 $$
 \underbracket{0000067}_{\text{C}}\underbracket{0000111}_{\text{o}}\underbracket{0000117}_{\text{u}}\underbracket{0000099}_{\text{c}}\underbracket{0000111}_{\text{o}}\underbracket{0000117}_{\text{u}}\underbracket{0000032}_{\text{ }}\underbracket{0000116}_{\text{t}}\underbracket{0000111}_{\text{o}}\underbracket{0000105}_{\text{i}}\underbracket{0000032}_{\text{ }}\underbracket{0000033}_{\text{!}}
@@ -426,7 +813,7 @@ $$
 1000006700001110000117000009900001110000117000003200001160000111000010500000320000033
 $$
 </div>
-<p>Qui en notation binaire devient la suite finie :</p>
+<p>Qui en notation binaire devient le mot :</p>
 <div>
 $$
 \begin{array}{l}
@@ -438,11 +825,19 @@ $$
 \end{array}
 $$
 </div>
-<p>On associe bien de façon unique à toute chaîne de caractères $(c_i)_{0\leq i &lt; n}$ un élément de l'ensemble $\{0, 1\}^\star$.</p>
+<p>On associe bien de façon unique à toute chaîne de caractères un élément de l'ensemble $\{0, 1\}^\star$.</p>
 </div>
 </details>     
 </div>
-<p>La proposition précédente montre que l'on peut représenter toute suite finie d'éléments d'un ensemble fini par une suite finie de <code>0</code> et de <code>1</code> de façon unique. On en déduit le résultat que tout le monde connaît :</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>La preuve fonctionne pour n'importe quel alphabet fini $\mathcal{A}$ : il suffit de numéroter ses lettres. Il existe donc une injection de $\mathcal{A}^\star$ dans $\{0, 1\}^\star$ pour tout alphabet $\mathcal{A}$.</p>
+</div>
+</div>
+<p>La proposition précédente montre que l'on peut représenter toute chaîne de caractères par un <strong><em>mot binaire</em></strong>, c'est-à-dire un mot de $\{0, 1\}^\star$, de façon unique. On en déduit le résultat que tout le monde connaît :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -461,10 +856,10 @@ $$
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Un programme ne peut manipuler que des suites finies de bits.</p>
+<p>Un programme ne peut manipuler que des mots binaires.</p>
 </div>
 </div>
-<p>Cependant n'utiliser que des suites finies de bits pour nos programmes les rendrait illisibles. On définit donc d'autres types qui représentent nos données. Une suite finie de bits pourra alors être interprétée selon les cas comme :</p>
+<p>Un mot binaire pourra alors être interprété selon les cas comme :</p>
 <ul>
 <li>un entier relatif :
 <ul>
@@ -473,15 +868,15 @@ $$
 </ul>
 </li>
 <li>une approximation finie d'un réel en utilisant la norme <a href="https://fr.wikipedia.org/wiki/IEEE_754">IEEE 754</a>. Par exemple 3.1415 en codage IEEE 754 sur 32 bits correspond à l'entier binaire : <code>01000000010010010000111001010110</code> (j'ai utilisé <a href="https://www.h-schmidt.net/FloatConverter/IEEE754.html">un convertisseur</a>)</li>
-<li>une chaîne de caractères en utilisant le code utf-8. Par exemple &quot;Yop !&quot; correspond au nombre hexadécimal 0x596F702021 (là aussi, j'ai utilisé <a href="http://hapax.qc.ca/conversion.fr.html">un convertisseur</a>) qui en binaire vaut : <code>0101100101101111011100000010000000100001</code></li>
+<li>une chaîne de caractères en utilisant le code utf-8 pour écrire les points de code Unicode. Par exemple &quot;Yop !&quot; correspond au nombre hexadécimal 0x596F702021 (là aussi, j'ai utilisé <a href="http://hapax.qc.ca/conversion.fr.html">un convertisseur</a>) qui en binaire vaut : <code>0101100101101111011100000010000000100001</code></li>
 <li>la vérité ou la fausseté</li>
 <li>...</li>
 </ul>
-<p>On pourrait se poser la question de pourquoi utiliser des bits alors que :</p>
+<p>On pourrait se demander pourquoi utiliser deux symboles alors que :</p>
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Montrez qu'il existe une injection entre $\mathcal{A}^\star$ et $\{ 1\}^\star$.</p>
+<p>Montrez qu'il existe une injection de $\mathcal{U}^\star$ dans $\{1\}^\star$.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -501,22 +896,103 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>On utilise l'injection précédente de $\mathcal{A}^\star$ dans $\{0, 1\}^\star$. Toute suite binaire précédée d'un <code>1</code> (pour ne pas perdre les <code>0</code> du début) est un nombre $n$ écrit en base 2. On peut donc représenter cette suite par $n$ <code>1</code> successifs.</p>
+<p>On utilise l'injection $f$ précédente de $\mathcal{U}^\star$ dans $\{0, 1\}^\star$.</p>
+<p>La fonction $g: w \mapsto 1w$ (on ajoute un <code>1</code> au début du mot $w$) de $\{0, 1\}^\star$ dans l'ensemble des mots binaires commençant par un <code>1</code> est clairement une injection. Un mot binaire commençant par un <code>1</code> est l'écriture en base 2 d'un unique entier strictement positif (le <code>1</code> ajouté permet de ne pas perdre les <code>0</code> du début de $w$) : $g \circ f$ est donc une injection de $\mathcal{U}^\star$ dans $\mathbb{N} \backslash \{0\}$ puisque la <a href="/cours_informatique/cours/misc/ensembles-fonctions/fonctions/#exercice-compos%C3%A9e-injections">composition d'injections reste une injection</a>.</p>
+<p>Enfin, la fonction $h$ qui à tout entier strictement positif $n$ associe le mot de $\{1\}^\star$ composé de $n$ <code>1</code> est une injection. Comme précédemment, la composée $h \circ g \circ f$ est une injection de $\mathcal{U}^\star$ dans $\{1\}^\star$.</p>
 </div>
 </details>     
 </div>
-<p>Le second symbole n'est pas là pour coder la donnée mais pour la terminer ! Si l'on n'avait qu'un seul symbole, comment savoir lorsque la séquence est finie ? Il faut explicitement déterminer la fin de ce qu'on écrit.</p>
+<p>Le second symbole (ici <code class="language-">0</code>) n'est pas là pour coder la donnée mais pour la terminer ! Si l'on n'avait qu'un seul symbole, comment savoir lorsque la séquence est finie ? Il faut explicitement déterminer la fin de ce qu'on écrit.</p>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Dans la première définition <a href="https://fr.wikipedia.org/wiki/Machine_de_Turing">des machines de Turing</a> qui représentent un ordinateur théorique minimal, les données de la machine sont décrites sur un ruban supposé infini dont les cases ne peuvent prendre que deux valeurs :</p>
+<p>Dans une version minimale <a href="https://fr.wikipedia.org/wiki/Machine_de_Turing">des machines de Turing</a>, qui représentent un ordinateur théorique, les données de la machine sont décrites sur un ruban supposé infini dont les cases ne peuvent prendre que deux valeurs :</p>
 <ul>
 <li><code>1</code> pour encoder les données,</li>
 <li><code> </code> (dit le symbole <em>blanc</em>) pour séparer les différentes entrées.</li>
 </ul>
 </div>
+</div>
+<p>Tout entier naturel s'écrit en base 2 comme un mot binaire, mais réciproquement <strong>tous</strong> les mots binaires peuvent être numérotés par les entiers :</p>
+<p><span id="bijection-mots-entiers"></span></p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<ol>
+<li>Montrez que la fonction qui associe à l'entier $m \geq 1$ le mot $w$ tel que l'écriture binaire de $m$ soit $1w$ est une bijection de $\mathbb{N} \backslash \{0\}$ dans $\{0, 1\}^\star$.</li>
+<li>En déduire une bijection de $\mathbb{N}$ dans $\{0, 1\}^\star$.</li>
+</ol>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<ol>
+<li>
+<p>L'écriture binaire d'un entier $m \geq 1$ commence toujours par $1$ : elle s'écrit de façon unique $1w$ avec $w \in \{0, 1\}^\star$, la fonction est donc bien définie. Réciproquement, pour tout mot $w$, le mot $1w$ ne commence pas par $0$ : c'est l'écriture binaire d'un unique entier $m \geq 1$, et $w$ est l'image de $m$ et de lui seul. La fonction est une bijection :</p>
+<table>
+<thead>
+<tr>
+<th>$m$</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>binaire</td>
+<td><code>1</code></td>
+<td><code>10</code></td>
+<td><code>11</code></td>
+<td><code>100</code></td>
+<td><code>101</code></td>
+<td><code>110</code></td>
+<td><code>111</code></td>
+<td><code>1000</code></td>
+</tr>
+<tr>
+<td>$w$</td>
+<td>$\varepsilon$</td>
+<td><code>0</code></td>
+<td><code>1</code></td>
+<td><code>00</code></td>
+<td><code>01</code></td>
+<td><code>10</code></td>
+<td><code>11</code></td>
+<td><code>000</code></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>La fonction $n \mapsto n + 1$ est une bijection de $\mathbb{N}$ dans $\mathbb{N} \backslash \{0\}$ : en la composant avec la bijection précédente, on associe à $n \in \mathbb{N}$ le mot $w$ tel que l'écriture binaire de $n + 1$ soit $1w$. C'est une bijection de $\mathbb{N}$ dans $\{0, 1\}^\star$, le mot vide ayant le numéro 0.</p>
+</li>
+</ol>
+<p>On obtient la numérotation $\varepsilon$, $0$, $1$, $00$, $01$, $10$, $11$, $000$, <em>etc</em> : les mots sont rangés par longueur croissante puis, à longueur égale, dans l'ordre du dictionnaire. C'est le cas particulier de l'alphabet $\{0, 1\}$ de la <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-d%C3%A9nombrable">numérotation des mots d'un alphabet quelconque</a>.</p>
+</div>
+</details>     
 </div>
 <p>Au final :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
@@ -525,12 +1001,15 @@ $$
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
 <div class="pl-8 mr-8">
-<p>On peut sans perte de généralité supposer que les seuls objets manipulables par un programme sont des suites finies de <code>0</code> et de <code>1</code>.</p>
-<p>Alternativement, on peut aussi supposer sans perte de généralité que les seuls objets manipulables par un programme sont des entiers positifs puisqu'une suite finie de <code>0</code> et de <code>1</code> est la représentation d'un entier en base 2.</p>
+<p>On peut sans perte de généralité supposer que les seuls objets manipulables par un programme sont soit :</p>
+<ul>
+<li>des mots binaires,</li>
+<li>des entiers positifs.</li>
+</ul>
 </div>
 </div>
-<h2 id="nombres-de-parametres-d-entree-d-un-programme">Nombres de paramètres d'entrée d'un programme</h2>
-<p>On vient de voir que tous les objets manipulables par des programmes peuvent être assimilés à des suites finies de <code>0</code> et de <code>1</code>, bref à des entiers représentés en base 2. On peut aller plus loin en représentant les tableaux de suites finies de <code>0</code> et de <code>1</code> par une unique suite finie de <code>0</code> et de <code>1</code>.</p>
+<h2 id="nombre-de-parametres-d-entree-d-un-programme">Nombre de paramètres d'entrée d'un programme</h2>
+<p>On vient de voir que tous les objets manipulables par des programmes peuvent être assimilés à des mots binaires, bref à des entiers représentés en base 2. On peut aller plus loin en représentant les tableaux de mots binaires par un unique mot binaire.</p>
 <div id="proposition-cartésien"></div>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -539,7 +1018,7 @@ $$
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Il existe une injection de $\{0, 1\}^\star \times \{0, 1\}^\star$ dans $\{0, 1\}^\star$.</p>
+<p>Il existe une injection du <a href="/cours_informatique/cours/misc/ensembles-fonctions/ensembles/#produit-cart%C3%A9sien">produit cartésien</a> $\{0, 1\}^\star \times \{0, 1\}^\star$ dans $\{0, 1\}^\star$.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -570,16 +1049,8 @@ $$
 </div>
 </details>     
 </div>
-<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-</svg>
-<div class="pl-8 mr-8">
-<p>Arrêtez-vous un instant sur les conséquences de ce que l'on vient de démontrer : il n'y a pas plus d'éléments dans $\{0, 1\}^\star \times \{0, 1\}^\star$ que dans $\{0, 1\}^\star$. Cela revient à dire, en utilisant l'écriture en base 2 des entiers, qu'il n'y a pas plus d'éléments dans $\mathbb{Q}$ (l'ensemble des fractions, que l'on peut injecter dans $\mathbb{Z} \times \mathbb{N}$ en associant à chaque fraction sa forme irréductible) que dans $\mathbb{N}$ (qui est en bijection avec $\{0, 1\}^\star$). Étonnant, non ?</p>
-</div>
-</div>
 <p>Cette proposition montre que l'on peut toujours représenter un algorithme à $p &gt; 1$ paramètres dans $\{0, 1\}^\star$ en un algorithme avec $p-1$ paramètres dans $\{0, 1\}^\star$ en fusionnant les deux premiers paramètres (en utilisant l'injection définie dans la proposition précédente). On pourra ensuite retrouver ces deux paramètres en utilisant la procédure inverse au début de l'algorithme.</p>
-<p>De là, tout programme peut être écrit avec un unique paramètre dans $\{0, 1\}^\star$, quitte à retrouver les paramètres initiaux en utilisant la réciproque de notre procédure de compactage des paramètres. Comme les suites finies de <code>0</code> et de <code>1</code> sont des entiers écrits en base 2, on obtient le résultat fondamental :</p>
+<p>De là, tout programme peut être écrit avec un unique paramètre dans $\{0, 1\}^\star$, quitte à retrouver les paramètres initiaux en utilisant la réciproque de notre procédure de compactage des paramètres. Comme les mots binaires sont des entiers écrits en base 2, on obtient le résultat fondamental :</p>
 <div id="manipuler-01"></div>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -603,7 +1074,7 @@ $$
 <div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
-<p>Donnez un encodage permettant d'écrire comme une suite de <code>0</code> et de <code>1</code> les listes imbriquées de tableaux de 0 et de 1, comme <code>[0, [1, [1]], 0]</code>.</p>
+<p>Donnez un encodage permettant d'écrire comme un mot binaire les listes imbriquées de tableaux de 0 et de 1, comme <code>[0, [1, [1]], 0]</code>.</p>
 </div>
 </div>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
@@ -643,234 +1114,46 @@ $$
 </div>
 </details>     
 </div>
-<h2 id="nombre-de-programmes">Nombre de programmes</h2>
-<p>La définition générale d'un programme stipule qu'il doit être constitué d'<strong>un nombre fini</strong> d'instructions, chaque instruction décrite par <strong>un nombre fini</strong> de symboles. De plus, c'est implicite, mais un programme doit être compris par un humain.</p>
-<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
-</svg>
-<div class="pl-8 mr-8">
-<p>On se place ici dans le cadre précédent où un programme prend en paramètre un entier et rend un entier.</p>
-</div>
-</div>
-<h3 id="une-infinite-de-programmes-differents">Une infinité de programmes différents</h3>
-<p>De la définition d'un algorithme on peut donc déjà conclure que :</p>
-<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-</svg>
-<div class="pl-8 mb-2 mr-8">
-<p><strong>Proposition</strong></p>
-</div><div class="pl-8 mr-8">
-<p>Il existe une infinité d'algorithmes différents.</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details open="">
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>preuve</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>Le texte ci-dessous est un algorithme de deux instructions :</p>
-<pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Ne fait rien
-rend 1</code></pre>
-<p>En notant alors $R_k$ ($k &gt;0$) l'algorithme de $k$ instructions <code class="language-">Ne fait rien</code> à la suite suivi de l'instruction <code>rend 1</code> (l'algorithme précédent est $R_1$), les algorithmes $R_k$ sont tous différents puisque leurs suites d'instructions sont différentes. Il existe donc une infinité d'algorithmes différents.</p>
-</div>
-</details>     
-</div>
-<p>La preuve de la proposition précédente montre qu'il existe une infinité d’algorithmes différents mais faisant la même chose : tous les algorithmes $R_k$ pour $k$ entier font la même chose, rien, puis rendent 1.</p>
-<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-</svg>
-<div class="pl-8 mr-8">
-<p>On y reviendra, mais savoir ce que fait un algorithme n'est pas un problème simple du tout dans le cas général.</p>
-</div>
-</div>
-<p>On peut cependant aussi démontrer que :</p>
-<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-</svg>
-<div class="pl-8 mb-2 mr-8">
-<p><strong>Proposition</strong></p>
-</div><div class="pl-8 mr-8">
-<p>Il existe une infinité d'algorithmes faisant des choses deux à deux différentes.</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details open="">
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>preuve</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>Considérons la famille $A_k$ d'algorithmes ($k &gt; 0$) définis tels que $A_k$ soit constitué d'une seule instruction :</p>
-<pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Rend l'entier k</code></pre>
-<p>Les $A_k$ sont bien des algorithmes puisque chaque entier $k$ se décrit avec un nombre fini de chiffres. De plus, les $A_k$ rendent tous des entiers différents.</p>
-</div>
-</details>     
-</div>
-<p>Il y a donc <strong>beaucoup</strong> d'algorithmes possibles... mais en réalité pas tant que ça.</p>
-<h3 id="mais-seulement-une-infinite-denombrable">Mais seulement une infinité dénombrable</h3>
-<p>D'après ce qui précède, un algorithme est un texte. On peut alors considérer que les symboles formant la description de chaque instruction sont des caractères pris dans l'alphabet <a href="https://fr.wikipedia.org/wiki/Unicode">Unicode</a>. De là :</p>
-<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-</svg>
-<div class="pl-8 mb-2 mr-8">
-<p><strong>Proposition</strong></p>
-</div><div class="pl-8 mr-8">
-<p>Un <strong><em>programme</em></strong> est une suite finie $c_1 \dots c_n$ où :</p>
+<h2 id="conclusion">Conclusion</h2>
+<p>On a vu que tout programme peut s'écrire avec <a href="#manipuler-01">une entrée et une sortie</a> qui sont des mots binaires ou, de façon équivalente, des entiers. Selon que l'on préfère les entiers ou les mots, on obtient deux points de vue sur ce qu'est un algorithme.</p>
+<p>Le <strong><em>point de vue du mathématicien</em></strong> qui privilégiera les entiers :</p>
 <ul>
-<li>$c_i \in \mathcal{U}$ pour tout $1 \leq i \leq n$</li>
-<li>avec $\mathcal{U}$ l'ensemble des caractères <a href="https://fr.wikipedia.org/wiki/Unicode">Unicode</a>, $\vert \mathcal{U} \vert = 159801$.</li>
+<li>un programme est une procédure prenant un entier en paramètre et dont le fonctionnement est décrit par un texte. S'il s'arrête, il rend un entier</li>
+<li>un algorithme est une <a href="/cours_informatique/cours/misc/ensembles-fonctions/fonctions/">fonction</a> de $\mathbb{N}$ dans $\mathbb{N}$, mais une fonction particulière : celle dont le calcul peut être décrit par un texte, c'est-à-dire par une suite d'instructions élémentaires</li>
 </ul>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details open="">
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>preuve</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>Un programme est composé d'une suite finie d'instructions. Comme chaque instruction peut être nommée par un texte et que chaque instruction est décrite par un texte en français, tout algorithme est une suite de caractères Unicode.</p>
-</div>
-</details>     
-</div>
-<p>Bref, les programmes correspondent à un sous-ensemble de l'ensemble des chaînes de caractères écrites en Unicode. On peut alors utiliser <a href="#param%C3%A8tres-binaires">la proposition sur les suites binaires</a> pour avoir la proposition suivante :</p>
-<div id="proposition-encodage-algorithme"></div>
-<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-</svg>
-<div class="pl-8 mb-2 mr-8">
-<p><strong>Proposition</strong></p>
-</div><div class="pl-8 mr-8">
-<p>On peut associer à tout programme un entier unique. C'est-à-dire qu'il existe une injection $f$ de l'ensemble $\mathcal{P}$ de tous les programmes vers l'ensemble des entiers.</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details open="">
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>preuve</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>Comme tout programme est une suite finie $c_1 \dots c_n$ de caractères Unicode, on utilise la technique de <a href="#param%C3%A8tres-binaires">la proposition sur les suites binaires</a> puis on lui associe un nombre unique écrit en base 2.</p>
-</div>
-</details>     
-</div>
-<p>On en déduit immédiatement la proposition suivante :</p>
-<p><span id="proposition-nb-dénombrable-algorithmes"></span></p>
-<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-</svg>
-<div class="pl-8 mb-2 mr-8">
-<p><strong>Proposition</strong></p>
-</div><div class="pl-8 mr-8">
-<p>Il y a exactement autant de programmes différents que de nombres entiers : l'ensemble des programmes est <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#d%C3%A9nombrable">dénombrable</a>.</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details open="">
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>preuve</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>Soit $f: \mathcal{P} \rightarrow \mathbb{N}$ une injection associant un entier à chaque programme. Comme il y a une infinité de programmes différents, $f(\mathcal{P})$ est une partie infinie de $\mathbb{N}$ : elle est donc <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#d%C3%A9nombrable">dénombrable</a>. Enfin, $f$ est une bijection de $\mathcal{P}$ sur son image $f(\mathcal{P})$ : l'ensemble des programmes est en bijection avec $\mathbb{N}$.</p>
-</div>
-</details>     
-</div>
-<p>La preuve ci-dessus repose sur le fait que deux ensembles ont même cardinal s'il existe une bijection entre eux. Évidente pour les ensembles finis, cette définition permet de comparer la taille des ensembles infinis et donne des résultats contre-intuitifs : il y a autant d'entiers pairs que d'entiers, autant de fractions que d'entiers, mais strictement plus de réels que d'entiers. Ces notions sont détaillées dans les rappels :</p>
-<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-fuchsia-500 bg-fuchsia-100">
-  <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-fuchsia-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
-    <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"></path>
-  </svg>
-<div class="pl-8 mr-8">
-<p><a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/">Cardinalité des ensembles</a></p>
-</div>
-</div>
-<p>D'un point de vue informatique, on conclut de cette partie que tout ce qu'on manipule en informatique sont des suites finies de <code>0</code> et de <code>1</code>, que ce soit les données ou les programmes eux-mêmes :</p>
+<p>Le <strong><em>point de vue de l'informaticien</em></strong> privilégiera les mots de $\{0, 1\}$ :</p>
+<ul>
+<li>un programme est une procédure prenant un mot binaire en paramètre et dont le fonctionnement est décrit par un texte. S'il s'arrête, il rend un mot binaire</li>
+<li>un algorithme est une fonction de $\{0, 1\}^\star$ dans $\{0, 1\}^\star$ dont le calcul peut être décrit par un texte, c'est-à-dire par une suite d'instructions élémentaires</li>
+</ul>
+<p>Les deux points de vue sont équivalents puisque $\mathbb{N}$ et $\{0, 1\}^\star$ sont <a href="#bijection-mots-entiers">en bijection</a> : on passe de l'un à l'autre sans rien perdre. Le mathématicien pourra ainsi utiliser tous les outils connus sur les fonctions et les entiers, alors que l'informaticien manipulera directement les objets.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
 </svg>
 <div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
 <div class="pl-8 mr-8">
-<p>On peut définir sans perte de généralité un algorithme comme étant une suite finie de <code>0</code> et de <code>1</code> qui prend en paramètre d'entrée une suite finie de <code>0</code> et de <code>1</code> et rend en sortie une suite finie de <code>0</code> et de <code>1</code>.</p>
-<p>Connaître les données ou les instructions &quot;réelles&quot; d'un algorithme se fait via des procédures qui transforment les suites finies de <code>0</code> et de <code>1</code> :</p>
+<p>Un algorithme est une fonction particulière, celle que l'on peut décrire par un texte, c'est-à-dire par une suite d'instructions élémentaires :</p>
 <ul>
-<li>en instructions</li>
-<li>en données</li>
+<li>de $\mathbb{N}$ dans $\mathbb{N}$ pour le mathématicien,</li>
+<li>de $\{0, 1\}^\star$ dans $\{0, 1\}^\star$ pour l'informaticien.</li>
 </ul>
 </div>
 </div>
-<h2 id="algorithmes-et-demonstrations-mathematiques">Algorithmes et démonstrations mathématiques</h2>
-<p>On n'en parlera pas trop dans ce cours (cela a plus sa place dans un cours de logique ou de calculabilité) mais, en gros, les mathématiques sont une partie de l'informatique (certains, des mathématiciens certainement, diraient même, et réciproquement...).</p>
+<p>Le lien entre ces deux points de vue va bien plus loin qu'une simple bijection entre $\mathbb{N}$ et $\{0, 1\}^\star$ : un algorithme est une démonstration mathématique, et réciproquement. On n'en parlera pas trop dans ce cours (cela a plus sa place dans un cours de logique ou de calculabilité) mais, en gros, les mathématiques sont une partie de l'informatique (certains, des mathématiciens certainement, diraient même, et réciproquement...).</p>
 <p>De façon plus précise on a la suite d'équivalences :</p>
 <ol>
 <li>faire une démonstration consiste — à partir d'une série finie d'axiomes — à effectuer une suite finie de déductions pour parvenir à un résultat. (<a href="https://fr.wikipedia.org/wiki/Aristote#Enqu%C3%AAte,_d%C3%A9monstration_et_syllogisme">Aristote</a>, en -350 environ)</li>
-<li>(1) est équivalent à démontrer à l'aide d'une suite finie de déductions qu'une proposition logique est vraie (<a href="https://fr.wikipedia.org/wiki/Syst%C3%A8me_%C3%A0_la_Hilbert">Hilbert</a>, début XXe siècle)</li>
+<li>(1) est équivalent à démontrer à l'aide d'une suite finie de déductions qu'une proposition logique est vraie (<a href="https://plato.stanford.edu/entries/hilbert-program/">Hilbert, années 1920</a>)</li>
 <li>(en passant, <a href="https://fr.wikipedia.org/wiki/Th%C3%A9or%C3%A8mes_d%27incompl%C3%A9tude_de_G%C3%B6del">Gödel</a>, en 1931, démontre qu'il existe des propositions logiques qui sont vraies mais qu'il est impossible de démontrer)</li>
-<li><a href="https://fr.wikipedia.org/wiki/Correspondance_de_Curry-Howard">Curry puis Howard qui généralise</a>, en 1950 et 1980, montrent que (2) est équivalent à écrire en termes de <a href="https://fr.wikipedia.org/wiki/Lambda-calcul">$\lambda$-calcul</a></li>
-<li><a href="https://fr.wikipedia.org/wiki/Alan_Turing">Turing</a> démontre en 1937 que (4) est équivalent à écrire une machine de Turing.</li>
-<li>(en passant, Turing démontre qu'il existe des machines de Turing qui ne s'arrêtent jamais et que savoir si une machine de Turing va s'arrêter est <a href="https://fr.wikipedia.org/wiki/Probl%C3%A8me_de_l%27arr%C3%AAt">indécidable</a>, ce qui est équivalent à (3))</li>
+<li><a href="https://fr.wikipedia.org/wiki/Alan_Turing">Turing</a> démontre en <a href="https://www.cambridge.org/core/journals/journal-of-symbolic-logic/article/computability-and-definability/FE8B4FC84276D7BACB8433BD578C6BFD">1936-1937</a> qu'écrire un programme en <a href="https://fr.wikipedia.org/wiki/Lambda-calcul">$\lambda$-calcul</a> (introduit par Church au début des années 1930) est équivalent à écrire une machine de Turing</li>
+<li>(en passant, Turing démontre en 1936 qu'il existe des machines de Turing qui ne s'arrêtent jamais et que savoir si une machine de Turing va s'arrêter est <a href="https://fr.wikipedia.org/wiki/Probl%C3%A8me_de_l%27arr%C3%AAt">indécidable</a>, ce qui est équivalent à (3))</li>
+<li><a href="https://fr.wikipedia.org/wiki/Correspondance_de_Curry-Howard">Curry puis Howard qui généralise</a>, de 1934 à 1969 (publié en 1980) montrent que (2) est équivalent à écrire un programme en $\lambda$-calcul typé, donc d'après (4) à écrire une machine de Turing</li>
 </ol>
+<p>La correspondance de Curry-Howard se comprend bien avec les types : <strong>un type est une proposition</strong> (ce qu'il faut prouver) et <strong>un algorithme de ce type en est une preuve</strong>. Une fonction de type <code class="language-">a -&gt; b</code> (qui prend comme paramètre un objet de type <code class="language-">a</code> et rend un objet de type <code class="language-">b</code>) est ainsi une preuve que « $A$ implique $B$ » : elle transforme toute preuve de $A$ en une preuve de $B$. Par exemple la fonction Haskell suivante, qui compose deux fonctions :</p>
+<pre class="language-haskell" tabindex="0" data-language="haskell"><code class="language-haskell"><span class="token hvariable">compose</span> <span class="token operator">::</span> <span class="token punctuation">(</span><span class="token hvariable">a</span> <span class="token operator">-></span> <span class="token hvariable">b</span><span class="token punctuation">)</span> <span class="token operator">-></span> <span class="token punctuation">(</span><span class="token hvariable">b</span> <span class="token operator">-></span> <span class="token hvariable">c</span><span class="token punctuation">)</span> <span class="token operator">-></span> <span class="token punctuation">(</span><span class="token hvariable">a</span> <span class="token operator">-></span> <span class="token hvariable">c</span><span class="token punctuation">)</span>
+<span class="token hvariable">compose</span> <span class="token hvariable">f</span> <span class="token hvariable">g</span> <span class="token operator">=</span> <span class="token operator">\</span><span class="token hvariable">x</span> <span class="token operator">-></span> <span class="token hvariable">g</span> <span class="token punctuation">(</span><span class="token hvariable">f</span> <span class="token hvariable">x</span><span class="token punctuation">)</span></code></pre>
+<p>est une preuve de la transitivité de l'implication : si $A$ implique $B$ et si $B$ implique $C$, alors $A$ implique $C$. Le simple fait que ce programme soit bien typé suffit à prouver la proposition.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
