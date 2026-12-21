@@ -119,7 +119,7 @@
 <p><strong>La différence entre les approches itératives et récursives est liée au traitement des deux points précédents.</strong></p>
 </div>
 </div>
-<p>Pour expliciter la différence entre les deux approches nous allons utiliser notre exemple fil rouge <a href="../../bases-th%C3%A9oriques/calculabilit%C3%A9/#algorithme-euclide">du calcul du $\operatorname{pgcd}$</a>.</p>
+<p>Pour expliciter la différence entre les deux approches nous allons utiliser notre exemple fil rouge <a href="../../bases-th%C3%A9oriques/calculabilit%C3%A9/fonctions-calculables/#algorithme-euclide">du calcul du $\operatorname{pgcd}$</a>.</p>
 <h2 id="algorithmes-iteratifs">Algorithmes itératifs</h2>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -284,7 +284,7 @@
 <li>si <code class="language-">min(a, b) &gt; 0</code> et <code class="language-">a == b</code> : le $\operatorname{pgcd}$ est clairement $a$,</li>
 <li>si <code class="language-">a</code> et <code class="language-">b</code> sont pairs, 2 est un diviseur commun et donc $\operatorname{pgcd}(a, b) = 2 \cdot \operatorname{pgcd}(a/2, b/2)$</li>
 <li>si seul <code class="language-">a</code> (respectivement <code class="language-">b</code>) est pair, 2 n'est pas un diviseur commun et donc $\operatorname{pgcd}(a, b) = \operatorname{pgcd}(a/2, b)$ (respectivement $\operatorname{pgcd}(a, b/2)$)</li>
-<li>sinon, on retrouve <a href="../../bases-th%C3%A9oriques/calculabilit%C3%A9/#algorithme-euclide">l'algorithme d'Euclide</a> que l'on a démontré correct.</li>
+<li>sinon, on retrouve <a href="../../bases-th%C3%A9oriques/calculabilit%C3%A9/fonctions-calculables/#algorithme-euclide">l'algorithme d'Euclide</a> que l'on a démontré correct.</li>
 </ul>
 </div>
 </details>     
@@ -328,7 +328,7 @@
         <span class="token variable parameter">n</span> <span class="token operator">←</span> h<span class="token punctuation">(</span><span class="token variable parameter">n</span><span class="token punctuation">)</span>
     <span class="token keyword">rendre</span> g<span class="token punctuation">(</span><span class="token variable parameter">n</span><span class="token punctuation">)</span></code></pre>
 <p>Ce qui permet une implémentation en machine efficace (c'est ce que font les compilateurs lorsqu'ils repèrent une telle forme).</p>
-<p>Illustrons ceci en utilisant directement <a href="../../bases-th%C3%A9oriques/calculabilit%C3%A9/#algorithme-euclide">l'algorithme d'Euclide</a> pour le calcul du $\operatorname{pgcd}$. On peut en effet écrire cet algorithme sous la forme d'une équation récurrente :</p>
+<p>Illustrons ceci en utilisant directement <a href="../../bases-th%C3%A9oriques/calculabilit%C3%A9/fonctions-calculables/#algorithme-euclide">l'algorithme d'Euclide</a> pour le calcul du $\operatorname{pgcd}$. On peut en effet écrire cet algorithme sous la forme d'une équation récurrente :</p>
 <div>
 $$
 \begin{equation}

@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Nombres calculables</title>
+
+    
+
+    <link href="https://prismjs.catppuccin.com/latte.css" rel="stylesheet">
+
+    <link href="/cours_informatique/assets/node_modules/prismjs/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet">
+    <script src="/cours_informatique/assets/node_modules/prismjs/plugins/line-numbers/prism-line-numbers.min.js"></script>
+    
+    <link href="/cours_informatique/assets/stylesheets/main.css" rel="stylesheet">
+
+  </head>
+  <body>
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [
+            [
+              '$', '$'
+            ],
+            [
+              '\\(', '\\)'
+            ]
+          ]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
+
+      function goTop() {
+        window.scrollTo({top: 0});
+      }
+      function goBottom() {
+        window.scrollTo({top: document.body.scrollHeight});
+      }
+    </script>
+    <script type="text/javascript" id="MathJax-script" src="/cours_informatique/assets/node_modules/mathjax/es5/tex-svg-full.js"></script>
+
+    <header class="border-b-2 border-gray-200 mb-4">
+      <div class="max-w-[1200px] mx-auto px-4 relative">
+        <div class="min-h-[50px] flex justify-between items-center">
+          <a class="mx-2 inline-flex items-center gap-1" href="/cours_informatique/"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path></svg>Home</a>
+        </div>
+
+        <div class="min-h-[50px] flex justify-center items-center absolute right-0 top-0">
+          <a class="mx-2 inline-flex items-center gap-1" href="/cours_informatique/recherche/" title="Rechercher dans le site"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"></path></svg>Recherche</a>
+          <button onclick="goTop()" id="myBtn" title="Go to top">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11.25l-3-3m0 0l-3 3m3-3v7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+
+          <button onclick="goBottom()" id="myBtn" title="Go to top">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l3 3m0 0l3-3m-3 3v-7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <main class="max-w-[1200px] mx-auto px-4">
+      
+<article data-pagefind-body="">
+
+  <h1>Nombres calculables</h1>
+  <div data-pagefind-ignore="">
+    
+
+    
+  </div>
+
+  
+  <div data-pagefind-ignore="">
+
+    
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-purple-500 bg-purple-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-purple-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z"></path>
+</svg>
+<div class="pl-8 mr-8">
+
+<a class="interne" href="/cours_informatique/cours/">Cours</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/">Algorithmie</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/1-algorithme/">Partie I : Écrire des algorithmes</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/1-algorithme/bases-théoriques/">Bases théoriques</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/1-algorithme/bases-théoriques/calculabilité/">Calculabilité</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/1-algorithme/bases-théoriques/calculabilité/nombres-calculables/">Nombres calculables</a>
+
+</div>
+</div>
+
+
+    
+  </div>
+  
+
+  <p>Un nombre peut avoir une infinité de chiffres après la virgule, ce qu'un algorithme ne pourra jamais rendre en une fois. On demande donc à l'algorithme de rendre la partie entière du nombre, puis <strong>n'importe lequel</strong> de ses chiffres après la virgule en base 2. Comme un algorithme prend un mot binaire en paramètre et rend un mot binaire, le paramètre est soit le mot $0$, soit l'écriture binaire $\operatorname{bin}(i)$ de l'indice $i$ du chiffre voulu :</p>
+<p><span id="nombre-calculable"></span>
+<span id="réel-calculable"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Nombre calculable)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Un réel $x \geq 0$ est <strong><em>calculable</em></strong> s'il existe un algorithme $A$ tel que :</p>
+<ul>
+<li>$A(0)$ rend $\operatorname{bin}(\lfloor x \rfloor)$, l'<a href="#bin">écriture binaire</a> de la partie entière de $x$,</li>
+<li>$A(\operatorname{bin}(i))$ rend le $i$-ème bit après la virgule de l'écriture binaire de $x$, pour tout $i &gt; 0$.</li>
+</ul>
+<p>Un réel $x &lt; 0$ est <strong><em>calculable</em></strong> si $-x$ est calculable.</p>
+</div>
+</div>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>On aurait pu utiliser les décimales de $x$ plutôt que ses bits : un réel est calculable en base 2 si et seulement s'il l'est en base 10 (ou dans n'importe quelle base). On utilise la base 2 car c'est celle des ordinateurs.</p>
+</div>
+</div>
+<p>Pour que cette définition ait un sens, il faut que l'écriture binaire d'un nombre existe et soit unique. C'est ce que démontre la partie suivante, qui définit aussi la fonction $\operatorname{bin}$.</p>
+<h2 id="ecriture-binaire">Écriture binaire</h2>
+<p>Un programme ne manipule que des <a href="../../d%C3%A9finition/#manipuler-01">mots binaires</a>. On va ici expliciter la bijection classique entre nombre et mots binaires.</p>
+<h3 id="entiers"><span id="entiers-binaires"></span> Entiers</h3>
+<p>Commençons par les entiers. On note $(b_k \dots b_1 b_0)_2$ l'entier écrit en base 2 avec les bits $b_k, \dots, b_0$ :</p>
+<div>
+$$
+(b_k \dots b_1 b_0)_2 \coloneqq \sum_{i = 0}^{k} b_i \cdot 2^i
+$$
+</div>
+<p>Par exemple $(101010)_2 = 32 + 8 + 2 = 42$.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<ul>
+<li>L'entier $0$ s'écrit $(0)_2$ de façon unique,</li>
+<li>tout entier $n \geq 1$ s'écrit de façon unique sous la forme $n = (b_k \dots b_0)_2$ avec $b_k = 1$.</li>
+</ul>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>L'existence et l'unicité de 0 est claire.</p>
+<p>Commençons par montrer l'unicité de l'écriture d'u entier $n\geq 1$. Soient $(b_k \dots b_0)_2$ et $(c_l \dots c_0)_2$ deux de ses écritures différentes avec $b_k = c_l = 1$. Quitte à compléter la plus courte par des $0$ en tête, on peut supposer qu'elles ont la même longueur. Notons $j$ le plus grand indice où elles diffèrent. ON peut supposer sans perte de généralité que $b_j = 1$ et $c_j = 0$. Les bits d'indice supérieur à $j$ étant égaux, il suffit de comparer les bits d'indice inférieur ou égal à $j$ :</p>
+<div>
+$$
+\sum_{i \leq j} c_i 2^i = \sum_{i < j} c_i 2^i \leq \sum_{i < j} 2^i = 2^j - 1 < 2^j \leq \sum_{i \leq j} b_i 2^i
+$$
+</div>
+<p>Les deux écritures représentent donc deux entiers différents : un entier a au plus une écriture binaire.</p>
+<p>L'existence se fait en remarquant qu'il y a, pour $k \geq 0$,  $2^k$ écriture différentes de $(1 b_{k-1} \dots b_0)_2$ puisque l'on choisit librement les $k$ bits $b_{k-1}, \dots, b_0$. La preuve précédente montre qu'elles représentent toutes des entiers de $I_k \coloneqq [2^k, 2^{k+1} - 1]$ différents. Comme  $I_k$  contient lui-même exactement $2^k$ entiers : ils sont tous atteints.</p>
+</div>
+</details>     
+</div>
+<p>Pour calculer l'écriture binaire d'un entier $n \geq 1$, on remarque que $n = 2 \cdot (b_k \dots b_1)_2 + b_0$ : son dernier bit $b_0$ est le reste de la <a href="#division-euclidienne">division euclidienne</a> de $n$ par 2 et les autres bits sont ceux du quotient, que l'on traite de la même façon.</p>
+<p><span id="bin"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Écriture binaire d'un entier)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Pour tout entier $n \geq 0$, on note $\operatorname{bin}(n)$ le mot binaire qui écrit $n$ en base 2 :</p>
+<ul>
+<li>$\operatorname{bin}(0) \coloneqq 0$</li>
+<li>$\operatorname{bin}(n) \coloneqq b_k \dots b_0$ pour $n \geq 1$, où $n = (b_k \dots b_0)_2$ avec $b_k = 1$.</li>
+</ul>
+</div>
+</div>
+<p>Par exemple $\operatorname{bin}(42) = 101010$. D'après la proposition précédente, $\operatorname{bin}$ est bien définie et deux entiers différents ont des écritures différentes.</p>
+<p>La remarque précédente sur la division par 2 donne un algorithme pour calculer $\operatorname{bin}(n)$ : on obtient les bits de droite à gauche comme restes de divisions successives par 2.</p>
+<pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : bin
+Entrée :
+    n : un entier positif (écrit par exemple en base 10)
+Programme :
+    si n vaut 0:
+        rendre le mot 0
+    m = le mot vide
+    tant que n > 0:
+        r = le reste de la division euclidienne de n par 2
+        n = le quotient de la division euclidienne de n par 2
+        ajouter le bit r au début de m
+    rendre m</code></pre>
+<p>Par exemple pour $n = 42$, les restes successifs valent $0, 1, 0, 1, 0, 1$ et les quotients $21, 10, 5, 2, 1, 0$ : l'algorithme rend $101010$. C'est bien un algorithme puisque le quotient de $n \geq 1$ par 2 est strictement plus petit que $n$ : la boucle s'arrête après au plus $n$ itérations (en fait $k + 1$ itérations si $n = (b_k \dots b_0)_2$ avec $b_k = 1$).</p>
+<h3 id="reels-de-0-1"><span id="réels-binaires"></span> Réels de $]0, 1[$</h3>
+<p>Si les entiers s'écrivent en base 2 avec des suites <strong>finies</strong> de bits, les réels nécessitent des suites <strong>infinies</strong> de bits. On note, pour une <a href="/cours_informatique/cours/misc/ensembles-fonctions/ensembles/#suites">suite</a> de bits $(b_i)_{i \geq 1}$ :</p>
+<div>
+$$
+(0.b_1 b_2 b_3 \dots)_2 \coloneqq \sum_{i = 1}^{+\infty} \frac{b_i}{2^i}
+$$
+</div>
+<p>Cette série converge puisque ses termes sont positifs et majorés par ceux de <a href="https://fr.wikipedia.org/wiki/1/2_+_1/4_+_1/8_+_1/16_+_%E2%8B%AF">la série géométrique convergente $\sum_{i \geq 1} 2^{-i} = 1$</a>. Comme en base 10 où $0.999\dots = 1$, certains réels ont deux écritures : $(0.0111\dots)_2 = (0.1000\dots)_2 = \frac{1}{2}$. On interdit donc les suites finissant par une infinité de $1$ :</p>
+<p><span id="développement-binaire"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Tout réel $x \in [0, 1[$ s'écrit de façon unique sous la forme $x = (0.b_1 b_2 \dots)_2$ où $(b_i)_{i \geq 1}$ est une suite de bits ne finissant pas par une infinité de $1$.</p>
+<p>Cette suite est appelée <strong><em>développement binaire</em></strong> de $x$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p><strong>Unicité.</strong> Soient $(b_i)_{i \geq 1}$ et $(c_i)_{i \geq 1}$ deux suites différentes ne finissant pas par une infinité de $1$. On procède comme pour <a href="#entiers-binaires">les entiers</a>, mais avec le plus <strong>petit</strong> indice où elles diffèrent : notons-le $k$ et supposons, quitte à les échanger, que $b_k = 0$ et $c_k = 1$. Comme $(b_i)$ ne finit pas par une infinité de $1$, il existe $i &gt; k$ tel que $b_i = 0$ et donc :</p>
+<div>
+$$
+\sum_{i > k} \frac{b_i}{2^i} < \sum_{i > k} \frac{1}{2^i} = \frac{1}{2^k} \leq \sum_{i \geq k} \frac{c_i}{2^i}
+$$
+</div>
+<p>Les deux suites ayant les mêmes bits avant $k$ et $b_k = 0$, on en déduit $(0.b_1 b_2 \dots)_2 &lt; (0.c_1 c_2 \dots)_2$ : deux suites différentes donnent deux réels différents.</p>
+<p><strong>Existence.</strong> On pose $x_0 \coloneqq x$ et, pour $i \geq 1$ :</p>
+<ul>
+<li>$b_i \coloneqq \lfloor 2 x_{i-1} \rfloor$, qui vaut $0$ ou $1$ puisque $2 x_{i-1} \in [0, 2[$,</li>
+<li>$x_i \coloneqq 2 x_{i-1} - b_i \in [0, 1[$.</li>
+</ul>
+<p>C'est la multiplication par 2 de la partie après la virgule : on multiplie par 2 et le bit est la partie entière du résultat. Une récurrence immédiate donne, pour tout $n \geq 0$ et tout $m \geq 0$ :</p>
+<div>
+$$
+x_m = \sum_{i = 1}^{n} \frac{b_{m+i}}{2^i} + \frac{x_{m+n}}{2^n}
+$$
+</div>
+<p>Comme $0 \leq x_{m+n} &lt; 1$, le dernier terme tend vers 0 quand $n$ tend vers l'infini et donc $x_m = (0.b_{m+1} b_{m+2} \dots)_2$ pour tout $m$. En particulier pour $m = 0$ on a $x = (0.b_1 b_2 \dots)_2$. Enfin, si on avait $b_i = 1$ pour tout $i &gt; m$, on aurait $x_m = \sum_{i \geq 1} 2^{-i} = 1$, ce qui est impossible puisque $x_m &lt; 1$ : la suite ne finit pas par une infinité de $1$.</p>
+</div>
+</details>     
+</div>
+<p>Un réel quelconque $x$ s'écrit de façon unique comme la somme d'un entier relatif $\lfloor x \rfloor$, sa <strong><em>partie entière</em></strong>, et d'un réel $x - \lfloor x \rfloor \in [0, 1[$, sa <strong><em>partie fractionnaire</em></strong> : il est entièrement décrit par l'écriture binaire de sa partie entière et le développement binaire de sa partie fractionnaire.</p>
+<h3 id="conclusion">Conclusion</h3>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<ul>
+<li>un <strong>entier</strong> s'écrit avec une suite <strong>finie</strong> de bits,</li>
+<li>un <strong>réel</strong> de $[0, 1[$ s'écrit avec une suite <strong>infinie</strong> de bits ne finissant pas par une infinité de $1$.</li>
+</ul>
+</div>
+</div>
+<p>La <a href="#nombre-calculable">définition d'un nombre calculable</a> a donc bien un sens : le $i$-ème bit après la virgule de $x$ est le $i$-ème bit du <a href="#d%C3%A9veloppement-binaire">développement binaire</a> de sa partie fractionnaire $x - \lfloor x \rfloor$.</p>
+<p>Pour alléger les notations, on identifiera cependant dans la suite un entier et son écriture binaire : on écrira $A(i)$ plutôt que $A(\operatorname{bin}(i))$, et on dira qu'un algorithme rend l'entier $n$ lorsqu'il rend $\operatorname{bin}(n)$.</p>
+<h2 id="entiers-1">Entiers</h2>
+<p>Pour un entier $e \geq 0$, la partie entière vaut $e$ et tous les bits après la virgule sont nuls : il est calculable s'il existe un algorithme $A$ tel que $A(0)$ rend $\operatorname{bin}(e)$ et $A(\operatorname{bin}(i))$ rend $0$ pour tout $i &gt; 0$. On a alors :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Tous les entiers sont calculables.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Soit $e \geq 0$ un entier. On considère l'algorithme :</p>
+<pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : Entier-e
+Entrée :
+    m : un mot binaire
+Programme :
+    si m vaut le mot 0:
+        rendre bin(e)
+    sinon:
+        rendre 0</code></pre>
+<p>Le mot $\operatorname{bin}(e)$ est fixé : il est écrit tel quel dans le programme. C'est bien un algorithme puisque :</p>
+<ul>
+<li>sa description est finie pour tout $e$, le mot $\operatorname{bin}(e)$ étant fini,</li>
+<li>son temps d'exécution est fini pour toute entrée $m$.</li>
+</ul>
+<p>Enfin, si $e &lt; 0$, l'entier $-e \geq 0$ est calculable et donc $e$ aussi.</p>
+</div>
+</details>     
+</div>
+<h2 id="rationnels">Rationnels</h2>
+<p>Un rationnel $\frac{p}{q}$ est entièrement décrit par deux entiers : un algorithme pourrait se contenter de rendre $p$ et $q$ <a href="../../d%C3%A9finition/#proposition-cart%C3%A9sien">concaténés en un seul mot</a>. Pour bien comprendre la différence avec les réels, on va cependant utiliser <a href="#r%C3%A9el-calculable">la définition des réels calculables</a> et calculer un à un les chiffres après la virgule de son développement binaire. Cela montrera aussi qu'un nombre peut être calculable même s'il a une infinité de chiffres après la virgule, comme $\frac{1}{3} = (0.010101\dots)_2$.</p>
+<h3 id="division-posee-en-base-2"><span id="division-posée"></span>Division posée en base 2</h3>
+<p>Pour calculer les chiffres après la virgule d'un rationnel, on utilise la <a href="https://fr.wikipedia.org/wiki/Division_pos%C3%A9e">division posée</a> apprise à l'école primaire, mais en base 2. À chaque étape, on « abaisse un 0 » à droite du reste, ce qui revient à le multiplier par 2, et on regarde combien de fois le diviseur tient dans ce nouveau nombre. Comme le reste est strictement plus petit que le diviseur, le nouveau nombre est strictement plus petit que deux fois le diviseur : le diviseur y tient $0$ ou $1$ fois. Il n'y a donc pas de table de multiplication à connaître, une simple comparaison suffit.</p>
+<p>Par exemple pour $\frac{3}{5} = \frac{(11)_2}{(101)_2}$, avec les 0 abaissés en rouge :</p>
+<center><svg class="typst-doc" viewBox="0 0 329.2002045398622 226.77165354330708" width="329.2002045398622pt" height="226.77165354330708pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">
+    <g>
+        <g transform="translate(70.86614173228347 70.86614173228347)">
+            <g class="typst-group">
+                <g>
+                    <g transform="translate(12.755905511811026 5.160968257874015)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.6859374 L 0 6.6859374 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(12.755905374507874 5.160968220472441)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g3497C16B254DB11683F00059538233E8" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(25.511811023622048 5.160968257874015)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.6859374 L 0.0000000000000031470889 6.6859374 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(25.511810886318898 5.160968220472441)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g3497C16B254DB11683F00059538233E8" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(38.267716535433074 5.098663570374015)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.810547 L 0 6.810547 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(38.26771639812992 5.098663559055118)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gFDD2E10D5421FC0955BC43ECDD0AF37C" x="0" fill="#ff4136" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 22.168842273622044)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.6859374 L 0.0000000000000031470889 6.6859374 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(-0.00000013730314774903941 22.168842236220467)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gBD7E950629E4B5FD19CC32D584D24745" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(12.755905511811026 22.168842273622044)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.6859374 L 0 6.6859374 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(12.755905374507874 22.168842236220467)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g3497C16B254DB11683F00059538233E8" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(25.511811023622048 22.106537586122048)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.810547 L 0.0000000000000031470889 6.810547 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(25.511810886318898 22.106537574803145)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gFDD2E10D5421FC0955BC43ECDD0AF37C" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(38.267716535433074 22.168842273622044)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.6859374 L 0 6.6859374 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(38.26771639812992 22.168842236220467)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g3497C16B254DB11683F00059538233E8" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(8.885243909940947 34.01574803149607)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 38.55118 0 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(38.267716535433074 39.17671628937008)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.6859374 L 0 6.6859374 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(38.26771639812992 39.1767162519685)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g3497C16B254DB11683F00059538233E8" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(51.023622047244096 39.11441160187008)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.810547 L 0.0000000000000062941777 6.810547 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(51.02362190994094 39.11441159055118)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gFDD2E10D5421FC0955BC43ECDD0AF37C" x="0" fill="#ff4136" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(63.77952755905512 39.11441160187008)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.810547 L 0 6.810547 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(63.77952742175198 39.11441159055118)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gFDD2E10D5421FC0955BC43ECDD0AF37C" x="0" fill="#ff4136" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(76.53543307086615 39.11441160187008)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.810547 L 0 6.810547 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(76.535432933563 39.11441159055118)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gFDD2E10D5421FC0955BC43ECDD0AF37C" x="0" fill="#ff4136" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(38.267716535433074 56.184590305118114)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.6859374 L 0 6.6859374 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(38.26771639812992 56.18459026771654)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gBD7E950629E4B5FD19CC32D584D24745" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(51.023622047244096 56.184590305118114)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.6859374 L 0.0000000000000062941777 6.6859374 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(51.02362190994094 56.18459026771654)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g3497C16B254DB11683F00059538233E8" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(63.77952755905512 56.12228561761811)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.810547 L 0 6.810547 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(63.77952742175198 56.122285606299215)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gFDD2E10D5421FC0955BC43ECDD0AF37C" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(76.53543307086615 56.184590305118114)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.6859374 L 0 6.6859374 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(76.535432933563 56.18459026771654)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g3497C16B254DB11683F00059538233E8" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(34.680519500492125 68.03149606299213)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="0.6" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 50.740158 0 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(63.77952755905512 73.19246432086614)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.6859374 L 0 6.6859374 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(63.77952742175198 73.19246428346455)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g3497C16B254DB11683F00059538233E8" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(76.53543307086615 73.19246432086614)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.6859374 L 0 6.6859374 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(76.535432933563 73.19246428346455)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g3497C16B254DB11683F00059538233E8" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(94.49154312253937 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 0 85.03937 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(102.04724409448819 5.160968257874015)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.6859374 L 0 6.6859374 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(102.04724395718506 5.160968220472441)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g3497C16B254DB11683F00059538233E8" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(114.80314960629921 5.098663570374015)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.810547 L 0 6.810547 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(114.80314946899608 5.098663559055118)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gFDD2E10D5421FC0955BC43ECDD0AF37C" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(127.55905511811024 5.160968257874015)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.6859374 L 0 6.6859374 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(127.55905498080712 5.160968220472441)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g3497C16B254DB11683F00059538233E8" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(94.49154312253937 17.007874015748033)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 92.97638 0 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(102.04724409448819 22.106537586122048)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.810547 L 0 6.810547 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(102.04724395718506 22.106537574803145)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gFDD2E10D5421FC0955BC43ECDD0AF37C" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(114.80314960629921 21.552240711122046)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 7.919141 L 0 7.919141 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(114.80314946899608 21.552240614173225)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g756F1C054AF33CD2D7DCC13103AFC63E" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(127.55905511811024 22.168842273622044)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.6859374 L 0 6.6859374 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(127.55905498080712 22.168842236220467)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g3497C16B254DB11683F00059538233E8" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(140.31496062992127 22.106537586122048)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.810547 L 0 6.810547 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(140.3149604926181 22.106537574803145)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gFDD2E10D5421FC0955BC43ECDD0AF37C" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(153.0708661417323 22.106537586122048)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.810547 L 0 6.810547 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(153.07086600442912 22.106537574803145)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gFDD2E10D5421FC0955BC43ECDD0AF37C" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(165.82677165354335 22.168842273622044)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.298047 0 L 5.298047 6.6859374 L 0 6.6859374 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(165.82677151624014 22.168842236220467)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 6.685937500000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g3497C16B254DB11683F00059538233E8" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(177.11220060285433 21.837811023622045)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 8.239 0 L 8.239 7.348 L 0 7.348 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(177.1122004768701 21.83781089763779)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.238)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gD2B411A3D5D9D68F1B2B65455226A1F7" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+    <defs id="glyph">
+        <symbol id="g3497C16B254DB11683F00059538233E8" overflow="visible">
+            <path d="M 1.1601563 0.73046875 L 2.509375 0.73046875 L 2.509375 5.633203 L 1.0570313 5.3066406 L 1.0570313 6.0972657 L 2.5007813 6.4152346 L 3.36875 6.4152346 L 3.36875 0.73046875 L 4.7007813 0.73046875 L 4.7007813 0 L 1.1601563 0 L 1.1601563 0.73046875 Z "></path>
+        </symbol>
+        <symbol id="gFDD2E10D5421FC0955BC43ECDD0AF37C" overflow="visible">
+            <path d="M 2.0753906 3.2226563 Q 2.0753906 3.4589844 2.2408204 3.6308594 Q 2.40625 3.8027344 2.6382813 3.8027344 Q 2.8789063 3.8027344 3.0507813 3.6308594 Q 3.2226563 3.4589844 3.2226563 3.2226563 Q 3.2226563 2.9820313 3.0529296 2.8144531 Q 2.8832033 2.6468751 2.6382813 2.6468751 Q 2.3976562 2.6468751 2.2365234 2.8101563 Q 2.0753906 2.9734375 2.0753906 3.2226563 Z M 2.6468751 5.84375 Q 2.0410156 5.84375 1.7423829 5.190625 Q 1.44375 4.5375 1.44375 3.2011719 Q 1.44375 1.8691406 1.7423829 1.2160157 Q 2.0410156 0.56289065 2.6468751 0.56289065 Q 3.2570312 0.56289065 3.555664 1.2160157 Q 3.854297 1.8691406 3.854297 3.2011719 Q 3.854297 4.5375 3.555664 5.190625 Q 3.2570312 5.84375 2.6468751 5.84375 Z M 2.6468751 6.53125 Q 3.6738281 6.53125 4.2001953 5.6890626 Q 4.7265625 4.846875 4.7265625 3.2011719 Q 4.7265625 1.5597657 4.2001953 0.7175781 Q 3.6738281 -0.12460938 2.6468751 -0.12460938 Q 1.6199219 -0.12460938 1.0957031 0.7175781 Q 0.5714844 1.5597657 0.5714844 3.2011719 Q 0.5714844 4.846875 1.0957031 5.6890626 Q 1.6199219 6.53125 2.6468751 6.53125 Z "></path>
+        </symbol>
+        <symbol id="gBD7E950629E4B5FD19CC32D584D24745" overflow="visible">
+            <path d="M 1.5296875 2.7628906 L 3.7683594 2.7628906 L 3.7683594 2.0582032 L 1.5296875 2.0582032 L 1.5296875 2.7628906 Z "></path>
+        </symbol>
+        <symbol id="g756F1C054AF33CD2D7DCC13103AFC63E" overflow="visible">
+            <path d="M 2.1570313 1.3019532 L 3.2398438 1.3019532 L 3.2398438 0.41250002 L 2.3933594 -1.2332032 L 1.7316407 -1.2332032 L 2.1570313 0.41250002 L 2.1570313 1.3019532 Z "></path>
+        </symbol>
+        <symbol id="gD2B411A3D5D9D68F1B2B65455226A1F7" overflow="visible">
+            <path d="M 0.627 0.473 C 0.627 0.154 0.891 -0.11 1.21 -0.11 C 1.529 -0.11 1.793 0.154 1.793 0.473 C 1.793 0.792 1.529 1.056 1.21 1.056 C 0.891 1.056 0.627 0.792 0.627 0.473 Z M 3.542 0.473 C 3.542 0.154 3.806 -0.11 4.125 -0.11 C 4.444 -0.11 4.708 0.154 4.708 0.473 C 4.708 0.792 4.444 1.056 4.125 1.056 C 3.806 1.056 3.542 0.792 3.542 0.473 Z M 6.446 0.473 C 6.446 0.154 6.71 -0.11 7.029 -0.11 C 7.348 -0.11 7.612 0.154 7.612 0.473 C 7.612 0.792 7.348 1.056 7.029 1.056 C 6.71 1.056 6.446 0.792 6.446 0.473 Z "></path>
+        </symbol>
+    </defs>
+</svg>
+</center>
+<ul>
+<li>$(110)_2 \geq (101)_2$ : le premier bit vaut $1$ et le reste vaut $(110)_2 - (101)_2 = (1)_2$,</li>
+<li>$(10)_2 &lt; (101)_2$ : le deuxième bit vaut $0$, on abaisse un nouveau 0,</li>
+<li>$(100)_2 &lt; (101)_2$ : le troisième bit vaut $0$, on abaisse un nouveau 0,</li>
+<li>$(1000)_2 \geq (101)_2$ : le quatrième bit vaut $1$ et le reste vaut $(11)_2$.</li>
+</ul>
+<p>On retombe sur le dividende de départ $(11)_2$ : les bits se répètent et $\frac{3}{5} = (0.10011001\dots)_2$.</p>
+<p>Cette méthode s'écrit sous la forme de l'algorithme suivant. On le restreint au cas $0 \leq p &lt; q$, c'est-à-dire à $\frac{p}{q} \in [0, 1[$ : la partie entière est nulle et l'algorithme rend uniquement le mot $m$ formé des $n$ premiers bits du développement binaire. Pour un rationnel quelconque, la partie entière et le reste $r_0 &lt; q$ s'obtiennent par une division euclidienne, et on applique l'algorithme à $\frac{r_0}{q}$.</p>
+<pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : division-posée-binaire
+Entrées :
+    p : un entier positif
+    q : un entier strictement plus grand que p
+    n : un entier positif
+Programme :
+    r = p
+    m = le mot vide
+    répéter n fois :
+        r = 2 * r
+        si r ≥ q :
+            ajouter le bit 1 à la fin de m
+            r = r - q
+        sinon :
+            ajouter le bit 0 à la fin de m
+    rendre m</code></pre>
+<p>La ligne <code class="language-">r = 2 * r</code> correspond au 0 que l'on abaisse et le test <code class="language-">r ≥ q</code> au nombre de fois où le diviseur tient dans le nouveau nombre. Le reste $r$ est toujours strictement plus petit que $q$ au début de chaque itération : il n'y a jamais besoin de soustraire $q$ plus d'une fois.</p>
+<h3 id="division-euclidienne">Division euclidienne</h3>
+<p>La division posée et le calcul de la partie entière de $\frac{p}{q}$ reposent sur la <span id="division-euclidienne"></span><strong><em>division euclidienne</em></strong>, souvent présentée comme le premier algorithme connu.</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>La division est une des plus anciennes opérations décrites par un procédé de calcul :</p>
+<ul>
+<li>le <a href="https://fr.wikipedia.org/wiki/Papyrus_Rhind">papyrus Rhind</a>, recopié par le scribe Ahmès vers 1650 avant notre ère, montre comment les Égyptiens divisaient par duplications successives du diviseur : pour diviser $1495$ par $65$ on calcule $65, 130, 260, 520, 1040$ ($65$ multiplié par $1, 2, 4, 8, 16$) et on cherche lesquels additionner. C'est, avant l'heure, une division en base 2 !</li>
+<li>vers 300 avant notre ère, <a href="https://fr.wikipedia.org/wiki/Euclide">Euclide</a> utilise dans le livre VII de ses <a href="https://fr.wikipedia.org/wiki/%C3%89l%C3%A9ments_d%27Euclide">Éléments</a> des <strong>soustractions successives</strong> pour calculer le plus grand diviseur commun de deux nombres : c'est exactement l'algorithme ci-dessus, et la raison pour laquelle on parle aujourd'hui de division <em>euclidienne</em>.</li>
+</ul>
+</div>
+</div>
+<p>Diviser un entier $a \geq 0$ par un entier $b &gt; 0$ consiste à trouver le <strong><em>quotient</em></strong> $q$ et le <strong><em>reste</em></strong> $r$ tels que $a = q \cdot b + r$ avec $0 \leq r &lt; b$. On peut le faire uniquement avec des soustractions, des additions et des comparaisons en un algorithme connu :</p>
+<pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : division-euclidienne
+Entrées :
+    a : un entier positif
+    b : un entier strictement positif
+Programme :
+    q = 0
+    r = a
+    tant que r ≥ b :
+        r = r - b
+        q = q + 1
+    rendre q et r</code></pre>
+<p>Ce programme s'arrête toujours puisque $r$ diminue strictement à chaque itération tout en restant positif. De plus, l'égalité $a = q \cdot b + r$ est vraie au départ et reste vraie après chaque itération : à la fin, on a donc bien $a = q \cdot b + r$ avec $0 \leq r &lt; b$. Le quotient et le reste sont donc calculables.</p>
+<h3 id="calculabilite-des-rationnels">Calculabilité des rationnels</h3>
+<p>On peut utiliser les deux algorithmes précédent pour montrer que tous les rationnels sont calculables :</p>
+<p><span id="rationnels-calculables"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Tous les rationnels sont calculables.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Il suffit de le montrer pour un rationnel positif, puisqu'un rationnel négatif $x$ est calculable si $-x$, qui est un rationnel positif, l'est. Soit donc $x = \frac{p}{q}$ avec $p \geq 0$ et $q &gt; 0$. La division euclidienne de $p$ par $q$ s'écrit $p = k \cdot q + r_0$ avec $0 \leq r_0 &lt; q$ : la partie entière de $x$ est $k$ et sa partie fractionnaire est $\frac{r_0}{q} \in [0, 1[$.</p>
+<p>Notons $(b_i)_{i \geq 1}$ le développement binaire de $\frac{r_0}{q}$ et $k_n \coloneqq (b_1 \dots b_n)_2$. Les bits d'indice supérieur à $n$ valent au total strictement moins que $2^{-n}$ puisque le développement ne finit pas par une infinité de $1$ (c'est l'argument de <a href="#d%C3%A9veloppement-binaire">la preuve d'unicité</a>). On a donc $\frac{k_n}{2^n} \leq \frac{r_0}{q} &lt; \frac{k_n + 1}{2^n}$, ce qui s'écrit $k_n q \leq 2^n r_0 &lt; (k_n + 1) q$ : $k_n$ est le quotient de la division euclidienne de $2^n r_0$ par $q$. Notons $r_n \coloneqq 2^n r_0 - k_n q$ son reste. Comme $k_n = 2k_{n-1} + b_n$, on a pour $i \geq 1$ :</p>
+<ul>
+<li>$b_i$ est le quotient de la division euclidienne de $2 r_{i-1}$ par $q$,</li>
+<li>$r_i$ est le reste de la division euclidienne de $2 r_{i-1}$ par $q$.</li>
+</ul>
+<p>Comme $0 \leq r_{i-1} &lt; q$, on a $2 r_{i-1} &lt; 2q$ : le quotient $b_i$ vaut $1$ si $2 r_{i-1} \geq q$ et $0$ sinon, et le reste vaut $2 r_{i-1} - q$ dans le premier cas et $2 r_{i-1}$ dans le second. C'est exactement ce que fait l'algorithme <a href="#division-pos%C3%A9e"><code>division-posée-binaire</code></a> appliqué à $r_0$ et $q$ : il rend les $n$ premiers bits $b_1 \dots b_n$ du développement binaire de $\frac{r_0}{q}$. On en déduit l'algorithme suivant, où $p$ et $q$ sont fixés :</p>
+<pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : rationnel-p-q
+Entrée :
+    m : un mot binaire
+Programme :
+    k = le quotient de la division euclidienne de p par q
+    r = le reste de la division euclidienne de p par q
+    si m vaut le mot 0:
+        rendre bin(k)
+    i = l'entier dont m est l'écriture binaire
+    w = division-posée-binaire(r, q, i)
+    rendre le dernier bit de w</code></pre>
+<p>Sa description est finie puisque $p$ et $q$ sont deux entiers fixés, et il s'arrête pour toute entrée puisque <a href="#division-euclidienne"><code>division-euclidienne</code></a> et <code class="language-">division-posée-binaire</code> s'arrêtent toujours. Il rend $\operatorname{bin}(k)$ pour l'entrée $0$ et le $i$-ème bit après la virgule de $x$ pour l'entrée $\operatorname{bin}(i)$ : $x$ est calculable.</p>
+</div>
+</details>     
+</div>
+<p>Par exemple, pour $\frac{1}{3}$ les restes successifs valent $1, 2, 1, 2, \dots$ et les bits $0, 1, 0, 1, \dots$ : on a $\frac{1}{3} = (0.010101\dots)_2$. Le développement se répète. On dit qu'une suite $(b_i)_{i \geq 1}$ est <strong><em>ultimement périodique</em></strong> s'il existe deux entiers $n_0 \geq 0$ et $T \geq 1$ tels que $b_{i + T} = b_i$ pour tout $i &gt; n_0$ : après les $n_0$ premiers bits, le même motif de $T$ bits se répète indéfiniment.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Un réel $x \in [0, 1[$ est rationnel si et seulement si son développement binaire est ultimement périodique.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Si $x = \frac{r_0}{q}$ avec $0 \leq r_0 &lt; q$, la preuve précédente montre que chaque bit $b_i$ et chaque reste $r_i$ ne dépendent que du reste précédent $r_{i-1}$, qui ne peut prendre que $q$ valeurs : il existe donc deux indices $n_0 &lt; n_0 + T$ tels que $r_{n_0} = r_{n_0 + T}$ et, à partir de là, les bits et les restes se répètent avec une période $T$.</p>
+<p>Réciproquement, si $(b_i)$ est ultimement périodique, on note $a \coloneqq (b_1 \dots b_{n_0})_2$ et $m \coloneqq (b_{n_0 + 1} \dots b_{n_0 + T})_2$ les entiers écrits en base 2 par le début et par le motif. Alors $2^{n_0} x = a + y$ avec $y = (0.b_{n_0+1} b_{n_0+2} \dots)_2$, qui vérifie $2^T y = m + y$. On en déduit $y = \frac{m}{2^T - 1}$ puis $x = \frac{1}{2^{n_0}}\left(a + \frac{m}{2^T - 1}\right)$, qui est rationnel.</p>
+</div>
+</details>     
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Donnez le développement binaire de $\frac{1}{5}$ et de $\frac{2}{7}$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Pour $\frac{1}{5}$, les restes successifs sont $1, 2, 4, 3, 1, \dots$ et les bits $0, 0, 1, 1$, d'où $\frac{1}{5} = (0.00110011\dots)_2$, de période 4.</p>
+<p>Pour $\frac{2}{7}$, les restes successifs sont $2, 4, 1, 2, \dots$ et les bits $0, 1, 0$, d'où $\frac{2}{7} = (0.010010\dots)_2$, de période 3.</p>
+</div>
+</details>     
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Quel est le rationnel dont le développement binaire est $(0.1\,011\,011\,011\dots)_2$ ?</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Avec les notations de la preuve, $n_0 = 1$, $a = (1)_2 = 1$, $T = 3$ et $m = (011)_2 = 3$. On a donc $y = \frac{3}{7}$ et $x = \frac{1}{2}\left(1 + \frac{3}{7}\right) = \frac{5}{7}$.</p>
+</div>
+</details>     
+</div>
+<p>On peut donc décrire un rationnel positif $x$ par un nombre fini de mots binaires plutôt que par sa fraction :</p>
+<ul>
+<li>l'écriture binaire $\operatorname{bin}(\lfloor x \rfloor)$ de sa <strong>partie entière</strong>,</li>
+<li>les $n_0$ premiers bits $b_1 \dots b_{n_0}$ de sa partie fractionnaire, qui forment le <strong>début</strong> du développement (ce mot peut être vide),</li>
+<li>le <strong>motif</strong> qui se répète ensuite indéfiniment.</li>
+</ul>
+<p>Par exemple $\frac{11}{6} = (1.11010101\dots)_2$ est décrit par la partie entière $1$, le début $1$ et le motif $10$ (de période 2). Le début est nécessaire : sans lui, on ne pourrait pas distinguer $\frac{11}{6}$ de $\frac{5}{3} = (1.101010\dots)_2$, qui a la même partie entière et le même motif.</p>
+<p>Deux rationnels différents ont des développements différents et donc des descriptions différentes : on obtient une injection des rationnels positifs dans l'ensemble des triplets de mots binaires. Comme <a href="../../d%C3%A9finition/#proposition-cart%C3%A9sien">un triplet de mots peut être encodé par un unique mot</a> et que <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-d%C3%A9nombrable">l'ensemble des mots binaires est dénombrable</a>, on retrouve le fait que les rationnels forment un ensemble <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#exercice-rationnels">dénombrable</a>.</p>
+<p>En revanche, ça s'arrête là : un réel quelconque a un développement binaire qui n'est pas forcément ultimement périodique, et ne peut pas toujours se décrire par un nombre fini de bits.</p>
+<h2 id="nombres-reels">Nombres réels</h2>
+<p>On a vu que le développement binaire d'un rationnel se résume à un nombre fini de mots binaires : sa partie entière, le début de son développement et son motif. Ce n'est plus le cas pour un réel <a href="https://fr.wikipedia.org/wiki/Nombre_irrationnel">irrationnel</a> : son développement binaire n'a pas de motif qui se répète et contient donc une infinité d'informations. Comme un algorithme est un texte fini, on pourrait avoir l'impression qu'aucun irrationnel n'est calculable.</p>
+<p>Ce n'est pas vrai : un algorithme n'a pas besoin de <strong>stocker</strong> le développement d'un réel, il lui suffit de savoir en <strong>calculer</strong> n'importe quel bit.</p>
+<h3 id="des-irrationnels-calculables">Des irrationnels calculables</h3>
+<p>C'est le cas de tous les réels limites de suites que l'on sait calculer, si l'on sait aussi calculer la vitesse de convergence :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Soit $(u_n)_{n \geq 1}$ une suite réelle.</p>
+<p>Si :</p>
+<ul>
+<li>$\lim_{n\rightarrow +\infty}u_n = x$</li>
+<li>il existe deux algorithmes $A$ et $B$ tels que :
+<ul>
+<li>$A(n)$ rende la partie entière de $u_n$</li>
+<li>$B(n)$ rende les $n$ premiers bits de la partie fractionnaire de $u_n$</li>
+</ul>
+</li>
+<li>il existe un algorithme $C$ tel que $C(i)$ rende un entier $N_i$ pour lequel $\mid x - u_n\mid &lt; 2^{-i}$ pour tout $n &gt; N_i$ (on connaît algorithmiquement la vitesse de convergence)</li>
+</ul>
+<p>Alors le réel $x$ est calculable.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Pour tout $i&gt; 0$, l'algorithme $C$ nous donne $N_i$ tel que $\mid x - u_n\mid &lt; 2^{-i}$ pour tout $n &gt; N_i$. Si l'on veut calculer le $i$-ème bit de $x$, il suffit de calculer $u_{\max(i, N_{i}) + 1}$ avec $A$ et $B$ et de prendre son $i$-ème bit (au cas près où les bits suivants de $u_n$ sont tous des 1 ou des 0 : il faut alors aller un peu plus loin dans la suite pour lever l'ambiguïté).</p>
+</div>
+</details>     
+</div>
+<p>Prenons l'exemple de $\pi$. Il est irrationnel, comme l'a démontré <a href="https://fr.wikipedia.org/wiki/Johann_Heinrich_Lambert">Lambert</a> en 1761 : son développement binaire $(11.001001000011111101101010100010\dots)_2$ n'a pas de motif. Il est pourtant calculable puisqu'il est la limite de <a href="https://fr.wikipedia.org/wiki/Formule_de_Leibniz#S%C3%A9rie_altern%C3%A9e">la série de Leibniz</a> (XVIIe siècle), dont on sait borner l'erreur : $\mid \pi - 4\sum_{k=0}^{n}\frac{(-1)^k}{2k+1} \mid \leq \frac{4}{2n+3}$.</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>On sait calculer $\pi$ depuis bien plus longtemps que ça : <a href="https://fr.wikipedia.org/wiki/Archim%C3%A8de">Archimède</a> en donnait une méthode d'approximation au IIIe siècle avant notre ère et le mathématicien chinois <a href="https://fr.wikipedia.org/wiki/Liu_Hui">刘徽</a> en <a href="https://fr.wikipedia.org/wiki/Algorithme_de_Liu_Hui_pour_%CF%80">proposait un algorithme</a> au IIIe siècle. Plus récemment, la <a href="https://fr.wikipedia.org/wiki/Formule_BBP">formule BBP</a>, découverte en 1995 par Bailey, Borwein et Plouffe, permet même de calculer directement le $i$-ème chiffre de $\pi$ en base 16, donc ses bits, sans calculer les précédents.</p>
+</div>
+</div>
+<p><strong>Attention cependant</strong>, il faut que <strong>le même algorithme</strong> soit utilisé pour chaque élément de la suite <strong>et</strong> que l'on sache calculer la vitesse de convergence (l'algorithme $C$). Sans cette dernière condition, le réel obtenu n'est pas forcément calculable, c'est le cas des <a href="https://fr.wikipedia.org/wiki/Suite_de_Specker">suites de Specker</a> par exemple : ce sont des suites croissantes et bornées de rationnels calculables dont la limite n'est pas calculable.</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p><a href="https://fr.wikipedia.org/wiki/Nombre_r%C3%A9el_calculable">Page Wikipédia sur les nombres réels calculables</a>.</p>
+</div>
+</div>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<p>Un texte fini peut décrire un objet contenant une infinité d'informations : la quasi-totalité des nombres réels utilisés en mathématiques en tant que tels ($\pi$, $e$, etc.) ou comme résultat de fonctions sont calculables. Il existe un algorithme prenant un entier $i$ en paramètre et qui rend son $i$-ème bit.</p>
+</div>
+</div>
+<h3 id="des-reels-non-calculables">Des réels non calculables</h3>
+<p>Tous les réels ne sont cependant pas calculables. Ceci est dû au résultat suivant :</p>
+<p><span id="diagonale-cantor"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Théorème</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Il existe strictement plus de nombres réels dans l'intervalle $]0, 1[$ que de nombres entiers.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>C'est le <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#diagonale-r%C3%A9els">théorème de Cantor sur les réels</a>, démontré avec l'argument de la diagonale.</p>
+</div>
+</details>     
+</div>
+<p>Qui permet de déduire immédiatement que :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Il existe des réels non calculables.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On a vu <a href="../../programmes-donn%C3%A9es/#proposition-nb-d%C3%A9nombrable-algorithmes">qu'il existait au plus un nombre dénombrable de programmes</a>, donc au plus autant de programmes que de nombres entiers. Il ne peut y avoir d'<a href="/cours_informatique/cours/misc/ensembles-fonctions/fonctions/#injection">injection</a> associant à chaque réel son algorithme.</p>
+</div>
+</details>     
+</div>
+<p>Le fait qu'il y ait des infinis plus ou moins gros est un résultat que l'on doit à Cantor et qui est très profond.</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Pour une introduction en douceur sur ces sujets, consulter <a href="https://www.arte.tv/fr/videos/097454-005-A/voyages-au-pays-des-maths/">cette émission d'Arte</a>, très bien faite. Et si vous en voulez plus, lisez <a href="/cours_informatique/cours/misc/ensembles-fonctions/">le cours sur les ensembles</a> dont ous avons déjà pioché quelques résultats.</p>
+</div>
+</div>
+<p>Trouver de tels nombres est compliqué, car pour y penser il faut le décrire et donc en proposer un algorithme... Mais ils existent : nous en verrons un exemple plus tard.</p>
+<h2 id="calculer-avec-des-nombres">Calculer avec des nombres</h2>
+<p>Un programme peut calculer de façon <strong>exacte</strong> avec des entiers et des rationnels puisqu'ils se décrivent avec un nombre fini de bits : son écriture binaire pour un entier, sa partie entière, le début de son développement et son motif pour un rationnel. C'est ce que font par exemple les entiers de python, dont la taille n'est pas limitée, ou le module <a href="https://docs.python.org/fr/3/library/fractions.html"><code>fractions</code></a>.</p>
+<p>Lorsque les nombres deviennent trop gros, ou que l'on veut calculer avec des réels dont on ne peut manipuler qu'un nombre fini de bits, on utilise des <strong>approximations</strong> écrites en <a href="https://fr.wikipedia.org/wiki/Notation_scientifique">notation scientifique</a> en base 2. C'est la norme <a href="https://fr.wikipedia.org/wiki/IEEE_754">IEEE 754</a> des nombres flottants : un réel $x$ non nul s'écrit $x = \pm (1.b_1 b_2 \dots)_2 \cdot 2^e$ avec $e \in \mathbb{Z}$, et un flottant sur 64 bits stocke le signe ($1$ bit), l'exposant $e$ ($11$ bits) et les $52$ premiers bits $b_1 \dots b_{52}$ (la <strong><em>mantisse</em></strong>).</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Par exemple $0.1 = \frac{1}{10}$, dont le développement binaire $(0.000110011\dots)_2$ est infini, n'est pas un <code class="language-">float</code> : il est arrondi au <code class="language-">float</code> le plus proche, ce qui explique que <code class="language-python">0.1 + 0.2 == 0.3</code> vaut <code class="language-python">False</code> en python.</p>
+</div>
+</div>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Il ne faut pas confondre un réel (non utilisable dans un algorithme puisqu'il possède une infinité de bits), son symbole utilisé en calcul formel et son approximation que l'on utilise dans les calculs. Même pour des réels calculables, les opérations ne se calculent pas bit à bit : pour connaître le premier bit de $(0.0101\dots)_2 + (0.1010\dots)_2$, il faut savoir si une retenue finira par arriver de la droite, et tant que les bits lus donnent une somme $(0.11\dots1)_2$ on ne peut pas conclure.</p>
+</div>
+</div>
+
+
+</article>
+
+
+<script>
+  (function () {
+    const article = document.querySelector("main article");
+    if (!article) return;
+
+    const headings = Array.from(article.querySelectorAll("h2, h3"))
+      .filter((h) => !h.closest("details"));
+    if (headings.length < 2) return;
+
+    const used = new Set(Array.from(document.querySelectorAll("[id]"), (e) => e.id));
+    function slug(text) {
+      let base = text.normalize("NFD").replace(/[̀-ͯ]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+      let id = base, i = 2;
+      while (used.has(id)) id = base + "-" + i++;
+      used.add(id);
+      return id;
+    }
+
+    const nav = document.createElement("nav");
+    nav.id = "toc";
+    nav.setAttribute("aria-label", "Sommaire");
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = "toc-toggle";
+    button.title = "Sommaire";
+    button.setAttribute("aria-expanded", "false");
+    button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg><span>Sommaire</span>';
+
+    const list = document.createElement("ol");
+    list.id = "toc-list";
+
+    const links = [];
+    headings.forEach((h) => {
+      if (!h.id) h.id = slug(h.textContent);
+      const li = document.createElement("li");
+      li.className = "toc-" + h.tagName.toLowerCase();
+      const a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.className = "toc-link";
+      // copie du contenu du titre (formules comprises), sans liens imbriqués
+      const clone = h.cloneNode(true);
+      clone.querySelectorAll("a").forEach((inner) => inner.replaceWith(...inner.childNodes));
+      a.append(...clone.childNodes);
+      li.appendChild(a);
+      list.appendChild(li);
+      links.push(a);
+    });
+
+    // les flèches haut/bas de l'entête sont déplacées à droite du bouton du sommaire
+    const bar = document.createElement("div");
+    bar.id = "toc-bar";
+    bar.append(button);
+    document.querySelectorAll("header button[onclick]").forEach((b) => {
+      b.classList.add("toc-arrow");
+      bar.append(b);
+    });
+
+    nav.append(bar, list);
+    document.body.appendChild(nav);
+
+    const wide = window.matchMedia("(min-width: 1700px)");
+    function setOpen(open) {
+      nav.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+    }
+    setOpen(false);
+    button.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    list.addEventListener("click", (e) => {
+      if (e.target.closest("a") && !wide.matches) setOpen(false);
+    });
+
+    // mise en évidence de la section courante
+    function update() {
+      let current = 0;
+      headings.forEach((h, i) => {
+        if (h.getBoundingClientRect().top < 100) current = i;
+      });
+      links.forEach((a, i) => a.classList.toggle("active", i === current));
+    }
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => { update(); ticking = false; });
+      }
+    }, { passive: true });
+    update();
+  })();
+</script>
+
+    </main>
+
+    <footer class="min-h-[50px] border-t-2 border-gray-200 mt-4">
+      <div class="max-w-[1200px] mx-auto px-4 relative">
+        <div class="min-h-[50px] flex justify-center items-center">
+          <p>
+            Cours d'informatique de François Brucker
+          </p>
+        </div>
+        <div class="min-h-[50px] flex justify-center items-center absolute right-0 top-0">
+          <a class="mx-2" href="/cours_informatique/about">About</a>
+        </div>
+
+      </div>
+    </footer>
+
+    <script>
+      MathJax
+        .startup
+        .document
+        .getMathItemsWithin(document.body);
+    </script>
+
+  </body>
+</html>
