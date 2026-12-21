@@ -27,11 +27,11 @@ Il existe une infinité d'algorithmes différents.
 Le texte ci-dessous est un algorithme de deux instructions :
 
 ```text
-Ne fait rien
-rend 1
+Ne rien faire
+rendre 1
 ```
 
-En notant alors $R_k$ ($k > 0$) l'algorithme de $k$ instructions `Ne fait rien`{.language-} à la suite suivi de l'instruction `rend 1` (l'algorithme précédent est $R_1$), les algorithmes $R_k$ sont tous différents puisque leurs suites d'instructions sont différentes. Il existe donc une infinité d'algorithmes différents.
+En notant alors $R_k$ ($k > 0$) l'algorithme de $k$ instructions `Ne rien faire`{.language-} à la suite suivi de l'instruction `rendre 1` (l'algorithme précédent est $R_1$), les algorithmes $R_k$ sont tous différents puisque leurs suites d'instructions sont différentes. Il existe donc une infinité d'algorithmes différents.
 {% enddetails %}
 
 La preuve de la proposition précédente montre qu'il existe une infinité d'algorithmes différents mais faisant la même chose : tous les algorithmes $R_k$ pour $k$ entier font la même chose, rien, puis rendent 1.

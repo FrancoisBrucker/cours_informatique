@@ -9,14 +9,22 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-La notion d'algorithme stipule qu'il doit, à partir d'une entrée, rendre un résultat en un temps fini.
+La définition d'un programme stipule que la description de chaque instruction et leurs enchaînements doit être clairement défini. Si c'est un code qui devra être exécuté par un ordinateur on dira  qu'il doit être **_syntaxiquement correct_**. Ceci est facile à vérifier :
 
-[La définition d'un programme](../définition/#définition-règles-générales) stipule qu'il doit respecter 3 propriétés faciles à vérifier, il suffit que :
+- chaque instruction utilisée doit être clairement définie,
+- chaque instruction utilisée doit être correctement utilisée dans le programme.
 
-- la description de chaque instruction et leurs enchaînements soient compréhensibles s'il doit être exécuté par un humain
-- le code soit syntaxiquement correct s'il est écrit sous la forme d'un programme.
+{% info %}
+Notez que l'on peut tout à fait automatiser cette étape en utilisant un algorithme prenant en paramètre un texte et qui vérifie ligne à ligne si c'est ok.
+{% endinfo %}
 
-Mais qu'en est-il de la condition de terminaison (le programme s'arrête après un temps fini quelle que soit son entrée) pour définir un algorithme ? Cette question est cruciale et... compliquée. 
+Si cette étape est correcte, on pourra l'exécuter. Il peut ensuite se passer plusieurs choses :
+
+- soit le programme se termine en rendant un entier,
+- soit le programme plante car on a effectué une instruction avec une donnée ne faisant pas partie de son domaine de définition (une division par 0 par exemple, indétectable dans par la vérification syntaxique)
+- soit le programme ne s'arrête pas.
+
+Comment savoir dans quel on sera en commençant l'exécution de notre programme est  cruciale et... compliquée. 
 
 {% attention %}
 On se place ici, sans perte de généralité, dans le cadre des programmes prenant un entier en paramètre et rendant un entier (par défaut `0`).
@@ -104,7 +112,7 @@ Le problème de l'arrêt d'un programme n'est donc pas simple. On ne peut pas le
 Si vous voulez voir en vrai un programme qui ne s'arrête pas, regardez cette [calculatrice ancienne tentant de diviser par zéro](https://www.youtube.com/watch?v=JU9ICaPZUCg)
 {% endlien %}
 
-Il n'y a pas de méthode générale pour le faire et c'est ce que nous allons démontrer. Supposons que l'on puisse automatiser le processus de vérification. Il existerait alors un algorithme permettant de le faire, nommons-le `stop`{.language-}. Il prendrait en paramètre un entier représentant un programme ([on sait qu'on peut le faire](../définition/#proposition-encodage-algorithme)) et rendrait 1 si le programme en paramètre est un algorithme et 0 sinon :
+Il n'y a pas de méthode générale pour le faire et c'est ce que nous allons démontrer. Supposons que l'on puisse automatiser le processus de vérification. Il existerait alors un algorithme permettant de le faire, nommons-le `stop`{.language-}. Il prendrait en paramètre un entier représentant un programme ([on sait qu'on peut le faire](../programmes-données/#programme-paramètre)) et rendrait 1 si le programme en paramètre est un algorithme et 0 sinon :
 
 <div id="algorithme-STOP"></div>
 
@@ -113,8 +121,8 @@ Nom : stop
 Entrée :
     n : un entier représentant un programme
 Sortie :
-    rend 1 si le programme en entrée est un algorithme
-    rend 0 sinon
+    rendre 1 si le programme en entrée est un algorithme
+    rendre 0 sinon
 ```
 
 Notez que la solution consistant à exécuter le programme en entrée pour voir s'il s'arrête n'est pas une solution valide car si ce dernier ne s'arrête pas `stop`{.language-} ne s'arrêtera pas non plus, ce qui est impossible puisque c'est un algorithme. C'est [Alan Turing](https://fr.wikipedia.org/wiki/Alan_Turing) lui-même qui a montré qu'un tel algorithme ne peut exister dans le cadre de ses machines (c'est [le problème de l'arrêt de la machine de Turing](https://fr.wikipedia.org/wiki/Probl%C3%A8me_de_l%27arr%C3%AAt)) :

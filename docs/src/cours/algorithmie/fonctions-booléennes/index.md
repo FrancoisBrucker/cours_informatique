@@ -15,7 +15,7 @@ eleventyComputed:
 > TBD  Équilibrage (théorème de Spira, 1971). Toute formule de taille $s$ est équivalente à une formule de profondeur $O(\ln s)$. On en déduit que taille de formule polynomiale et profondeur logarithmique sont équivalentes, donc $\mathrm{NC}^1$ est exactement la classe des familles de formules de taille polynomiale.
 > 
 
-[On a vu](../1-algorithme/bases-théoriques/calculabilité/#algorithme-fonction) qu'un algorithme était une fonction $f: \\{0, 1\\}^\star \rightarrow \\{0, 1\\}^\star$. Nous allons voir celles que l'on peut décrire par [un pseudo-code](../1-algorithme/pseudo-code/).
+[On a vu](../1-algorithme/bases-théoriques/calculabilité/fonctions-calculables/#algorithme-fonction) qu'un algorithme était une fonction $f: \\{0, 1\\}^\star \rightarrow \\{0, 1\\}^\star$. Nous allons voir celles que l'on peut décrire par [un pseudo-code](../1-algorithme/pseudo-code/).
 
 ## Fonctions booléennes vectorielles
 
@@ -547,7 +547,7 @@ Le bit de poids fort d'un tableau signé est appelé **_bit de signe_** (il ne v
 
 ### Réels
 
-Les approximation de nombres réels sont encodées sur 64 bits. On a vu l'[écriture binaire des réels et leur troncature selon la norme IEEE 754](../1-algorithme/bases-théoriques/calculabilité/#réels-binaires) lors de l'étude des réels calculables.
+Les approximation de nombres réels sont encodées sur 64 bits. On a vu l'[écriture binaire des réels et leur troncature selon la norme IEEE 754](../1-algorithme/bases-théoriques/calculabilité/nombres-calculables/#réels-binaires) lors de l'étude des réels calculables.
 
 {% lien %}
 [Format IEEE 744 double précision](<https://fr.wikipedia.org/wiki/IEEE_754#Format_double_pr%C3%A9cision_(64_bits)>)

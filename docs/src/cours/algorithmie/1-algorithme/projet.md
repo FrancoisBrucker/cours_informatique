@@ -1051,6 +1051,6 @@ algorithme M(n: int) → int:
         rendre 91
 ```
 
-Dans le même ordre d'idées que [la fonction de Takeuchi](../bases-théoriques/calculabilité/#fonction-Takeuchi), c'est un leurre.
+Dans le même ordre d'idées que [la fonction de Takeuchi](../bases-théoriques/calculabilité/fonctions-calculables/#fonction-Takeuchi), c'est un leurre.
 
 {% enddetails %}

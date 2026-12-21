@@ -30,7 +30,7 @@ Adaptation d'un algorithme aux données :
 
 {% endretenir %}
 
-Pour expliciter la différence entre les deux approches nous allons utiliser notre exemple fil rouge [du calcul du $\operatorname{pgcd}$](../../bases-théoriques/calculabilité/#algorithme-euclide).
+Pour expliciter la différence entre les deux approches nous allons utiliser notre exemple fil rouge [du calcul du $\operatorname{pgcd}$](../../bases-théoriques/calculabilité/fonctions-calculables/#algorithme-euclide).
 
 
 ## Algorithmes itératifs
@@ -156,7 +156,7 @@ L'algorithme effectue plusieurs cas que nous allons examiner :
 - si `min(a, b) > 0`{.language-} et `a == b`{.language-} : le $\operatorname{pgcd}$ est clairement $a$,
 - si `a`{.language-} et `b`{.language-} sont pairs, 2 est un diviseur commun et donc $\operatorname{pgcd}(a, b) = 2 \cdot \operatorname{pgcd}(a/2, b/2)$
 - si seul `a`{.language-} (respectivement `b`{.language-}) est pair, 2 n'est pas un diviseur commun et donc $\operatorname{pgcd}(a, b) = \operatorname{pgcd}(a/2, b)$ (respectivement $\operatorname{pgcd}(a, b/2)$)
-- sinon, on retrouve [l'algorithme d'Euclide](../../bases-théoriques/calculabilité/#algorithme-euclide) que l'on a démontré correct.
+- sinon, on retrouve [l'algorithme d'Euclide](../../bases-théoriques/calculabilité/fonctions-calculables/#algorithme-euclide) que l'on a démontré correct.
 {% enddetails %}
 
 ## <span id="récursion-terminale"></span>Récursion terminale
@@ -200,7 +200,7 @@ algorithme f(n: A) → B:
 
 Ce qui permet une implémentation en machine efficace (c'est ce que font les compilateurs lorsqu'ils repèrent une telle forme). 
 
-Illustrons ceci en utilisant directement [l'algorithme d'Euclide](../../bases-théoriques/calculabilité/#algorithme-euclide) pour le calcul du $\operatorname{pgcd}$. On peut en effet écrire cet algorithme sous la forme d'une équation récurrente :
+Illustrons ceci en utilisant directement [l'algorithme d'Euclide](../../bases-théoriques/calculabilité/fonctions-calculables/#algorithme-euclide) pour le calcul du $\operatorname{pgcd}$. On peut en effet écrire cet algorithme sous la forme d'une équation récurrente :
 
 <div>
 $$

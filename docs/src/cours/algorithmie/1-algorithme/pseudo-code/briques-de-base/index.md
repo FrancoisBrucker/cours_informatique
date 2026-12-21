@@ -686,7 +686,7 @@ Ces instructions sont utiles si elles permettent de rendre le pseudo-code plus l
 
 ##### `break`{.language-}
 
-Par exemple le code suivant qui trouve le pgcd (plus grand commun diviseur dont [on a déjà vu l'algorithme](../../bases-théoriques/calculabilité/#algorithme-euclide)) entre deux nombres :
+Par exemple le code suivant qui trouve le pgcd (plus grand commun diviseur dont [on a déjà vu l'algorithme](../../bases-théoriques/calculabilité/fonctions-calculables/#algorithme-euclide)) entre deux nombres :
 
 ```pseudocode
 ref x int

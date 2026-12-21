@@ -23,7 +23,7 @@ Nous allons dans cette partie redéfinir la notion de problème algorithmique vi
 
 ## Décision et algorithmes
 
-Rappelons qu'un algorithme est [dans toute sa généralité](../1-algorithme/bases-théoriques/calculabilité/#algorithme-fonction) une fonction qui prend et rend un mot de $\\{0, 1\\}$. On peut lui associer de façon équivalente la fonction $v_f : \\{0, 1\\}^\star \times \\{0, 1\\}^\star \rightarrow \\{0, 1\\}$ ci-dessous :
+Rappelons qu'un algorithme est [dans toute sa généralité](../1-algorithme/bases-théoriques/calculabilité/fonctions-calculables/#algorithme-fonction) une fonction qui prend et rend un mot de $\\{0, 1\\}$. On peut lui associer de façon équivalente la fonction $v_f : \\{0, 1\\}^\star \times \\{0, 1\\}^\star \rightarrow \\{0, 1\\}$ ci-dessous :
 
 $$
 v_f(n, m) = \left\\\{

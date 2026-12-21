@@ -354,7 +354,7 @@ Mais cette rapidité interne vient avec une complexité supplémentaire : la né
 
 On se focalise sur les problèmes algorithmes et les moyens, classiques, de les résoudre.
 
-On a vu au début de ce cours que certains problèmes [ne pouvaient pas être résolu par un algorithme](./1-algorithme/bases-théoriques/calculabilité) (certains réels ne sont pas calculables, le problème de l'arrêt, etc) : certaines questions resteront sans réponse. De plus, on a vu également que même s'il existe un algorithme pour résoudre un problème mais que si [sa complexité est exponentielle](./2-complexités/définitions-et-mesure/importance) le temps de calcul sera rédhibitoire : certaines questions resteront sans réponse en pratique.
+On a vu au début de ce cours que certains problèmes [ne pouvaient pas être résolu par un algorithme](./1-algorithme/bases-théoriques/calculabilité/non-calculabilité) (certains réels ne sont pas calculables, le problème de l'arrêt, etc) : certaines questions resteront sans réponse. De plus, on a vu également que même s'il existe un algorithme pour résoudre un problème mais que si [sa complexité est exponentielle](./2-complexités/définitions-et-mesure/importance) le temps de calcul sera rédhibitoire : certaines questions resteront sans réponse en pratique.
 
 ### Réductions : passer d'un problème à un autre
 

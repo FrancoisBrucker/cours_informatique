@@ -14,17 +14,12 @@ Le mot algorithme vient du nom latinisé (_Algoritmi_) d'un savant persan du IXe
 On va montrer quelques propriétés générales d'un programme et d'un algorithme.
 
 
-{% info %}
-Comme ce n'est pas le sujet de ce cours, on va supposer que vous avez des connaissances intuitives sur les ensembles, les fonctions et que vous savez faire un raisonnement par récurrence. Cependant, lorsque l'on abordera ces notions pour la première fois, on vous renverra aux définitions formelles d'un de ces deux cours :
+{% prerequis %}
+Comme ce n'est pas le sujet de ce cours, on va supposer que vous avez des connaissances intuitives sur les ensembles et les fonctions. Cependant, lorsque l'on abordera ces notions pour la première fois, on vous renverra aux définitions formelles du [cours sur les ensembles](/cours/misc/ensembles-fonctions/).
 
-- [cours sur les ensembles](/cours/misc/ensembles-fonctions/),
-- [cours sur la notion de récurrence](/cours/misc/récurrence/).
+Ce cour est technique et n'est pas un pré-requis indispensable à la compréhension de cette partie relativement informelle sur ce qu'est un algorithme, mais pour je ne peux que vous conseiller de le lire pour comprendre comment tout peut être déduit de rien.
 
-Ces cours techniques ne sont donc pas des pré-requis indispensables à la compréhension de cette partie relativement informelle sur ce qu'est un algorithme, mais on aura besoin ici et là d'un résultat que nous y piocherons. 
-
-Enfin, pour les plus curieux d'entre vous, je ne peux que vous conseiller de les lire pour comprendre comment tout peut être déduit de rien.
-
-{% endinfo %}
+{% endprerequis %}
 
 ## <span id="algorithme"></span> Algorithme ?
 
