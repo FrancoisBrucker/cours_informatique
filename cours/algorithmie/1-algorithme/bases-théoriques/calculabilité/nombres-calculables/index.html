@@ -127,7 +127,7 @@
 </div>
 <p>Pour que cette définition ait un sens, il faut que l'écriture binaire d'un nombre existe et soit unique. C'est ce que démontre la partie suivante, qui définit aussi la fonction $\operatorname{bin}$.</p>
 <h2 id="ecriture-binaire">Écriture binaire</h2>
-<p>Un programme ne manipule que des <a href="../../d%C3%A9finition/#manipuler-01">mots binaires</a>. On va ici expliciter la bijection classique entre nombre et mots binaires.</p>
+<p>Un programme ne manipule que des <a href="../../d%C3%A9finition/#manipuler-01">mots binaires</a>. On va ici expliciter la correspondance classique entre les nombres et les mots binaires.</p>
 <h3 id="entiers"><span id="entiers-binaires"></span> Entiers</h3>
 <p>Commençons par les entiers. On note $(b_k \dots b_1 b_0)_2$ l'entier écrit en base 2 avec les bits $b_k, \dots, b_0$ :</p>
 <div>
@@ -166,15 +166,15 @@ $$
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>L'existence et l'unicité de 0 est claire.</p>
-<p>Commençons par montrer l'unicité de l'écriture d'u entier $n\geq 1$. Soient $(b_k \dots b_0)_2$ et $(c_l \dots c_0)_2$ deux de ses écritures différentes avec $b_k = c_l = 1$. Quitte à compléter la plus courte par des $0$ en tête, on peut supposer qu'elles ont la même longueur. Notons $j$ le plus grand indice où elles diffèrent. ON peut supposer sans perte de généralité que $b_j = 1$ et $c_j = 0$. Les bits d'indice supérieur à $j$ étant égaux, il suffit de comparer les bits d'indice inférieur ou égal à $j$ :</p>
+<p>L'existence et l'unicité de l'écriture de $0$ sont claires.</p>
+<p>Commençons par montrer l'unicité de l'écriture d'un entier $n\geq 1$. Soient $(b_k \dots b_0)_2$ et $(c_l \dots c_0)_2$ deux de ses écritures différentes avec $b_k = c_l = 1$. Quitte à compléter la plus courte par des $0$ en tête, on peut supposer qu'elles ont la même longueur. Notons $j$ le plus grand indice où elles diffèrent. On peut supposer sans perte de généralité que $b_j = 1$ et $c_j = 0$. Les bits d'indice supérieur à $j$ étant égaux, il suffit de comparer les bits d'indice inférieur ou égal à $j$ :</p>
 <div>
 $$
 \sum_{i \leq j} c_i 2^i = \sum_{i < j} c_i 2^i \leq \sum_{i < j} 2^i = 2^j - 1 < 2^j \leq \sum_{i \leq j} b_i 2^i
 $$
 </div>
 <p>Les deux écritures représentent donc deux entiers différents : un entier a au plus une écriture binaire.</p>
-<p>L'existence se fait en remarquant qu'il y a, pour $k \geq 0$,  $2^k$ écriture différentes de $(1 b_{k-1} \dots b_0)_2$ puisque l'on choisit librement les $k$ bits $b_{k-1}, \dots, b_0$. La preuve précédente montre qu'elles représentent toutes des entiers de $I_k \coloneqq [2^k, 2^{k+1} - 1]$ différents. Comme  $I_k$  contient lui-même exactement $2^k$ entiers : ils sont tous atteints.</p>
+<p>L'existence se fait en remarquant qu'il y a, pour $k \geq 0$, $2^k$ écritures différentes de $(1 b_{k-1} \dots b_0)_2$ puisque l'on choisit librement les $k$ bits $b_{k-1}, \dots, b_0$. La preuve précédente montre qu'elles représentent toutes des entiers de $I_k \coloneqq [2^k, 2^{k+1} - 1]$ différents. Comme $I_k$ contient lui-même exactement $2^k$ entiers, ils sont tous atteints.</p>
 </div>
 </details>     
 </div>
@@ -210,7 +210,7 @@ Programme :
         ajouter le bit r au début de m
     rendre m</code></pre>
 <p>Par exemple pour $n = 42$, les restes successifs valent $0, 1, 0, 1, 0, 1$ et les quotients $21, 10, 5, 2, 1, 0$ : l'algorithme rend $101010$. C'est bien un algorithme puisque le quotient de $n \geq 1$ par 2 est strictement plus petit que $n$ : la boucle s'arrête après au plus $n$ itérations (en fait $k + 1$ itérations si $n = (b_k \dots b_0)_2$ avec $b_k = 1$).</p>
-<h3 id="reels-de-0-1"><span id="réels-binaires"></span> Réels de $]0, 1[$</h3>
+<h3 id="reels-de-0-1"><span id="réels-binaires"></span> Réels de $[0, 1[$</h3>
 <p>Si les entiers s'écrivent en base 2 avec des suites <strong>finies</strong> de bits, les réels nécessitent des suites <strong>infinies</strong> de bits. On note, pour une <a href="/cours_informatique/cours/misc/ensembles-fonctions/ensembles/#suites">suite</a> de bits $(b_i)_{i \geq 1}$ :</p>
 <div>
 $$
@@ -315,7 +315,7 @@ $$
 </summary>
 <div class="mx-8 pb-2">
 <p>Soit $e \geq 0$ un entier. On considère l'algorithme :</p>
-<pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : Entier-e
+<pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : entier-e
 Entrée :
     m : un mot binaire
 Programme :
@@ -334,6 +334,34 @@ Programme :
 </div>
 <h2 id="rationnels">Rationnels</h2>
 <p>Un rationnel $\frac{p}{q}$ est entièrement décrit par deux entiers : un algorithme pourrait se contenter de rendre $p$ et $q$ <a href="../../d%C3%A9finition/#proposition-cart%C3%A9sien">concaténés en un seul mot</a>. Pour bien comprendre la différence avec les réels, on va cependant utiliser <a href="#r%C3%A9el-calculable">la définition des réels calculables</a> et calculer un à un les chiffres après la virgule de son développement binaire. Cela montrera aussi qu'un nombre peut être calculable même s'il a une infinité de chiffres après la virgule, comme $\frac{1}{3} = (0.010101\dots)_2$.</p>
+<p>Pour calculer la partie entière de $\frac{p}{q}$, puis ses chiffres après la virgule, on s'appuie sur la <strong><em>division euclidienne</em></strong>, souvent présentée comme le premier algorithme connu.</p>
+<h3 id="division-euclidienne">Division euclidienne</h3>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>La division est une des plus anciennes opérations décrites par un procédé de calcul :</p>
+<ul>
+<li>le <a href="https://fr.wikipedia.org/wiki/Papyrus_Rhind">papyrus Rhind</a>, recopié par le scribe Ahmès vers 1650 avant notre ère, montre comment les Égyptiens divisaient par duplications successives du diviseur : pour diviser $1495$ par $65$ on calcule $65, 130, 260, 520, 1040$ ($65$ multiplié par $1, 2, 4, 8, 16$) et on cherche lesquels additionner. C'est, avant l'heure, une division en base 2 !</li>
+<li>vers 300 avant notre ère, <a href="https://fr.wikipedia.org/wiki/Euclide">Euclide</a> utilise dans le livre VII de ses <a href="https://fr.wikipedia.org/wiki/%C3%89l%C3%A9ments_d%27Euclide">Éléments</a> des <strong>soustractions successives</strong> pour calculer le plus grand diviseur commun de deux nombres : c'est exactement l'algorithme ci-dessous, et la raison pour laquelle on parle aujourd'hui de division <em>euclidienne</em>.</li>
+</ul>
+</div>
+</div>
+<p>Diviser un entier $a \geq 0$ par un entier $b &gt; 0$ consiste à trouver le <strong><em>quotient</em></strong> $q$ et le <strong><em>reste</em></strong> $r$ tels que $a = q \cdot b + r$ avec $0 \leq r &lt; b$. On peut le faire uniquement avec des soustractions, des additions et des comparaisons :</p>
+<pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : division-euclidienne
+Entrées :
+    a : un entier positif
+    b : un entier strictement positif
+Programme :
+    q = 0
+    r = a
+    tant que r ≥ b :
+        r = r - b
+        q = q + 1
+    rendre q et r</code></pre>
+<p>Ce programme s'arrête toujours puisque $r$ diminue strictement à chaque itération tout en restant positif. De plus, l'égalité $a = q \cdot b + r$ est vraie au départ et reste vraie après chaque itération : à la fin, on a donc bien $a = q \cdot b + r$ avec $0 \leq r &lt; b$. Le quotient et le reste sont donc calculables.</p>
+<p>La partie entière d'un rationnel $\frac{p}{q}$ positif est le quotient de la division euclidienne de $p$ par $q$. Pour sa partie fractionnaire, on va devoir poser la division. Mais pas de panique : en base 2, c'est tout simple.</p>
 <h3 id="division-posee-en-base-2"><span id="division-posée"></span>Division posée en base 2</h3>
 <p>Pour calculer les chiffres après la virgule d'un rationnel, on utilise la <a href="https://fr.wikipedia.org/wiki/Division_pos%C3%A9e">division posée</a> apprise à l'école primaire, mais en base 2. À chaque étape, on « abaisse un 0 » à droite du reste, ce qui revient à le multiplier par 2, et on regarde combien de fois le diviseur tient dans ce nouveau nombre. Comme le reste est strictement plus petit que le diviseur, le nouveau nombre est strictement plus petit que deux fois le diviseur : le diviseur y tient $0$ ou $1$ fois. Il n'y a donc pas de table de multiplication à connaître, une simple comparaison suffit.</p>
 <p>Par exemple pour $\frac{3}{5} = \frac{(11)_2}{(101)_2}$, avec les 0 abaissés en rouge :</p>
@@ -1434,7 +1462,7 @@ Programme :
 <li>$(1000)_2 \geq (101)_2$ : le quatrième bit vaut $1$ et le reste vaut $(11)_2$.</li>
 </ul>
 <p>On retombe sur le dividende de départ $(11)_2$ : les bits se répètent et $\frac{3}{5} = (0.10011001\dots)_2$.</p>
-<p>Cette méthode s'écrit sous la forme de l'algorithme suivant. On le restreint au cas $0 \leq p &lt; q$, c'est-à-dire à $\frac{p}{q} \in [0, 1[$ : la partie entière est nulle et l'algorithme rend uniquement le mot $m$ formé des $n$ premiers bits du développement binaire. Pour un rationnel quelconque, la partie entière et le reste $r_0 &lt; q$ s'obtiennent par une division euclidienne, et on applique l'algorithme à $\frac{r_0}{q}$.</p>
+<p>Cette méthode s'écrit sous la forme de l'algorithme suivant :</p>
 <pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : division-posée-binaire
 Entrées :
     p : un entier positif
@@ -1452,70 +1480,9 @@ Programme :
             ajouter le bit 0 à la fin de m
     rendre m</code></pre>
 <p>La ligne <code class="language-">r = 2 * r</code> correspond au 0 que l'on abaisse et le test <code class="language-">r ≥ q</code> au nombre de fois où le diviseur tient dans le nouveau nombre. Le reste $r$ est toujours strictement plus petit que $q$ au début de chaque itération : il n'y a jamais besoin de soustraire $q$ plus d'une fois.</p>
-<h3 id="division-euclidienne">Division euclidienne</h3>
-<p>La division posée et le calcul de la partie entière de $\frac{p}{q}$ reposent sur la <span id="division-euclidienne"></span><strong><em>division euclidienne</em></strong>, souvent présentée comme le premier algorithme connu.</p>
-<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-</svg>
-<div class="pl-8 mr-8">
-<p>La division est une des plus anciennes opérations décrites par un procédé de calcul :</p>
-<ul>
-<li>le <a href="https://fr.wikipedia.org/wiki/Papyrus_Rhind">papyrus Rhind</a>, recopié par le scribe Ahmès vers 1650 avant notre ère, montre comment les Égyptiens divisaient par duplications successives du diviseur : pour diviser $1495$ par $65$ on calcule $65, 130, 260, 520, 1040$ ($65$ multiplié par $1, 2, 4, 8, 16$) et on cherche lesquels additionner. C'est, avant l'heure, une division en base 2 !</li>
-<li>vers 300 avant notre ère, <a href="https://fr.wikipedia.org/wiki/Euclide">Euclide</a> utilise dans le livre VII de ses <a href="https://fr.wikipedia.org/wiki/%C3%89l%C3%A9ments_d%27Euclide">Éléments</a> des <strong>soustractions successives</strong> pour calculer le plus grand diviseur commun de deux nombres : c'est exactement l'algorithme ci-dessus, et la raison pour laquelle on parle aujourd'hui de division <em>euclidienne</em>.</li>
-</ul>
-</div>
-</div>
-<p>Diviser un entier $a \geq 0$ par un entier $b &gt; 0$ consiste à trouver le <strong><em>quotient</em></strong> $q$ et le <strong><em>reste</em></strong> $r$ tels que $a = q \cdot b + r$ avec $0 \leq r &lt; b$. On peut le faire uniquement avec des soustractions, des additions et des comparaisons en un algorithme connu :</p>
-<pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : division-euclidienne
-Entrées :
-    a : un entier positif
-    b : un entier strictement positif
-Programme :
-    q = 0
-    r = a
-    tant que r ≥ b :
-        r = r - b
-        q = q + 1
-    rendre q et r</code></pre>
-<p>Ce programme s'arrête toujours puisque $r$ diminue strictement à chaque itération tout en restant positif. De plus, l'égalité $a = q \cdot b + r$ est vraie au départ et reste vraie après chaque itération : à la fin, on a donc bien $a = q \cdot b + r$ avec $0 \leq r &lt; b$. Le quotient et le reste sont donc calculables.</p>
+<p>Par exemple, pour $\frac{1}{3}$ les restes successifs valent $1, 2, 1, 2, \dots$ et les bits $0, 1, 0, 1, \dots$ : on a $\frac{1}{3} = (0.010101\dots)_2$. Le développement se répète : la suite de ses bits est <a href="/cours_informatique/cours/misc/ensembles-fonctions/ensembles/#suites-p%C3%A9riodiques">ultimement périodique</a>, c'est-à-dire qu'à partir d'un certain rang, le même motif de bits se répète indéfiniment.</p>
 <h3 id="calculabilite-des-rationnels">Calculabilité des rationnels</h3>
-<p>On peut utiliser les deux algorithmes précédent pour montrer que tous les rationnels sont calculables :</p>
-<p><span id="rationnels-calculables"></span></p>
-<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-</svg>
-<div class="pl-8 mb-2 mr-8">
-<p><strong>Proposition</strong></p>
-</div><div class="pl-8 mr-8">
-<p>Tous les rationnels sont calculables.</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details open="">
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>preuve</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>Il suffit de le montrer pour un rationnel positif, puisqu'un rationnel négatif $x$ est calculable si $-x$, qui est un rationnel positif, l'est. Soit donc $x = \frac{p}{q}$ avec $p \geq 0$ et $q &gt; 0$. La division euclidienne de $p$ par $q$ s'écrit $p = k \cdot q + r_0$ avec $0 \leq r_0 &lt; q$ : la partie entière de $x$ est $k$ et sa partie fractionnaire est $\frac{r_0}{q} \in [0, 1[$.</p>
-<p>Notons $(b_i)_{i \geq 1}$ le développement binaire de $\frac{r_0}{q}$ et $k_n \coloneqq (b_1 \dots b_n)_2$. Les bits d'indice supérieur à $n$ valent au total strictement moins que $2^{-n}$ puisque le développement ne finit pas par une infinité de $1$ (c'est l'argument de <a href="#d%C3%A9veloppement-binaire">la preuve d'unicité</a>). On a donc $\frac{k_n}{2^n} \leq \frac{r_0}{q} &lt; \frac{k_n + 1}{2^n}$, ce qui s'écrit $k_n q \leq 2^n r_0 &lt; (k_n + 1) q$ : $k_n$ est le quotient de la division euclidienne de $2^n r_0$ par $q$. Notons $r_n \coloneqq 2^n r_0 - k_n q$ son reste. Comme $k_n = 2k_{n-1} + b_n$, on a pour $i \geq 1$ :</p>
-<ul>
-<li>$b_i$ est le quotient de la division euclidienne de $2 r_{i-1}$ par $q$,</li>
-<li>$r_i$ est le reste de la division euclidienne de $2 r_{i-1}$ par $q$.</li>
-</ul>
-<p>Comme $0 \leq r_{i-1} &lt; q$, on a $2 r_{i-1} &lt; 2q$ : le quotient $b_i$ vaut $1$ si $2 r_{i-1} \geq q$ et $0$ sinon, et le reste vaut $2 r_{i-1} - q$ dans le premier cas et $2 r_{i-1}$ dans le second. C'est exactement ce que fait l'algorithme <a href="#division-pos%C3%A9e"><code>division-posée-binaire</code></a> appliqué à $r_0$ et $q$ : il rend les $n$ premiers bits $b_1 \dots b_n$ du développement binaire de $\frac{r_0}{q}$. On en déduit l'algorithme suivant, où $p$ et $q$ sont fixés :</p>
+<p>On peut finalement utiliser les deux algorithmes précédents pour exhiber un algorithme qui calcule un rationnel $x = \frac{p}{q}$ donné, avec $p \geq 0$ et $q &gt; 0$ :</p>
 <pre class="language-text" tabindex="0" data-language="text"><code class="language-text">Nom : rationnel-p-q
 Entrée :
     m : un mot binaire
@@ -1527,11 +1494,8 @@ Programme :
     i = l'entier dont m est l'écriture binaire
     w = division-posée-binaire(r, q, i)
     rendre le dernier bit de w</code></pre>
-<p>Sa description est finie puisque $p$ et $q$ sont deux entiers fixés, et il s'arrête pour toute entrée puisque <a href="#division-euclidienne"><code>division-euclidienne</code></a> et <code class="language-">division-posée-binaire</code> s'arrêtent toujours. Il rend $\operatorname{bin}(k)$ pour l'entrée $0$ et le $i$-ème bit après la virgule de $x$ pour l'entrée $\operatorname{bin}(i)$ : $x$ est calculable.</p>
-</div>
-</details>     
-</div>
-<p>Par exemple, pour $\frac{1}{3}$ les restes successifs valent $1, 2, 1, 2, \dots$ et les bits $0, 1, 0, 1, \dots$ : on a $\frac{1}{3} = (0.010101\dots)_2$. Le développement se répète. On dit qu'une suite $(b_i)_{i \geq 1}$ est <strong><em>ultimement périodique</em></strong> s'il existe deux entiers $n_0 \geq 0$ et $T \geq 1$ tels que $b_{i + T} = b_i$ pour tout $i &gt; n_0$ : après les $n_0$ premiers bits, le même motif de $T$ bits se répète indéfiniment.</p>
+<p>Les entiers $p$ et $q$ étant fixés, ce programme a une description finie et il s'arrête pour toute entrée puisque <code class="language-">division-euclidienne</code> et <code class="language-">division-posée-binaire</code> s'arrêtent toujours. Il rend $\operatorname{bin}(\lfloor x \rfloor)$ pour l'entrée $0$ et le $i$-ème bit après la virgule de $x$ pour l'entrée $\operatorname{bin}(i)$ : $x$ est calculable. Un rationnel négatif $x$ est calculable puisque $-x$ l'est. On en conclut :</p>
+<p><span id="rationnels-calculables"></span></p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -1539,97 +1503,25 @@ Programme :
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>Un réel $x \in [0, 1[$ est rationnel si et seulement si son développement binaire est ultimement périodique.</p>
+<p>Tous les rationnels sont calculables.</p>
 </div>
 </div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details open="">
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>preuve</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>Si $x = \frac{r_0}{q}$ avec $0 \leq r_0 &lt; q$, la preuve précédente montre que chaque bit $b_i$ et chaque reste $r_i$ ne dépendent que du reste précédent $r_{i-1}$, qui ne peut prendre que $q$ valeurs : il existe donc deux indices $n_0 &lt; n_0 + T$ tels que $r_{n_0} = r_{n_0 + T}$ et, à partir de là, les bits et les restes se répètent avec une période $T$.</p>
-<p>Réciproquement, si $(b_i)$ est ultimement périodique, on note $a \coloneqq (b_1 \dots b_{n_0})_2$ et $m \coloneqq (b_{n_0 + 1} \dots b_{n_0 + T})_2$ les entiers écrits en base 2 par le début et par le motif. Alors $2^{n_0} x = a + y$ avec $y = (0.b_{n_0+1} b_{n_0+2} \dots)_2$, qui vérifie $2^T y = m + y$. On en déduit $y = \frac{m}{2^T - 1}$ puis $x = \frac{1}{2^{n_0}}\left(a + \frac{m}{2^T - 1}\right)$, qui est rationnel.</p>
-</div>
-</details>     
-</div>
-<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-<div class="pl-8 mr-8">
-<p>Donnez le développement binaire de $\frac{1}{5}$ et de $\frac{2}{7}$.</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details>
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>corrigé</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>Pour $\frac{1}{5}$, les restes successifs sont $1, 2, 4, 3, 1, \dots$ et les bits $0, 0, 1, 1$, d'où $\frac{1}{5} = (0.00110011\dots)_2$, de période 4.</p>
-<p>Pour $\frac{2}{7}$, les restes successifs sont $2, 4, 1, 2, \dots$ et les bits $0, 1, 0$, d'où $\frac{2}{7} = (0.010010\dots)_2$, de période 3.</p>
-</div>
-</details>     
-</div>
-<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-<div class="pl-8 mr-8">
-<p>Quel est le rationnel dont le développement binaire est $(0.1\,011\,011\,011\dots)_2$ ?</p>
-</div>
-</div>
-<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
-<details>
-<summary class="list-none py-0.5">
-<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
-</svg>
-<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
-</svg>
-<div class="pl-8 font-bold inline-block">
-<p>corrigé</p>
-</div>
-<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
-</svg>
-</summary>
-<div class="mx-8 pb-2">
-<p>Avec les notations de la preuve, $n_0 = 1$, $a = (1)_2 = 1$, $T = 3$ et $m = (011)_2 = 3$. On a donc $y = \frac{3}{7}$ et $x = \frac{1}{2}\left(1 + \frac{3}{7}\right) = \frac{5}{7}$.</p>
-</div>
-</details>     
-</div>
-<p>On peut donc décrire un rationnel positif $x$ par un nombre fini de mots binaires plutôt que par sa fraction :</p>
-<ul>
-<li>l'écriture binaire $\operatorname{bin}(\lfloor x \rfloor)$ de sa <strong>partie entière</strong>,</li>
-<li>les $n_0$ premiers bits $b_1 \dots b_{n_0}$ de sa partie fractionnaire, qui forment le <strong>début</strong> du développement (ce mot peut être vide),</li>
-<li>le <strong>motif</strong> qui se répète ensuite indéfiniment.</li>
-</ul>
-<p>Par exemple $\frac{11}{6} = (1.11010101\dots)_2$ est décrit par la partie entière $1$, le début $1$ et le motif $10$ (de période 2). Le début est nécessaire : sans lui, on ne pourrait pas distinguer $\frac{11}{6}$ de $\frac{5}{3} = (1.101010\dots)_2$, qui a la même partie entière et le même motif.</p>
-<p>Deux rationnels différents ont des développements différents et donc des descriptions différentes : on obtient une injection des rationnels positifs dans l'ensemble des triplets de mots binaires. Comme <a href="../../d%C3%A9finition/#proposition-cart%C3%A9sien">un triplet de mots peut être encodé par un unique mot</a> et que <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-d%C3%A9nombrable">l'ensemble des mots binaires est dénombrable</a>, on retrouve le fait que les rationnels forment un ensemble <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#exercice-rationnels">dénombrable</a>.</p>
-<p>En revanche, ça s'arrête là : un réel quelconque a un développement binaire qui n'est pas forcément ultimement périodique, et ne peut pas toujours se décrire par un nombre fini de bits.</p>
 <h2 id="nombres-reels">Nombres réels</h2>
-<p>On a vu que le développement binaire d'un rationnel se résume à un nombre fini de mots binaires : sa partie entière, le début de son développement et son motif. Ce n'est plus le cas pour un réel <a href="https://fr.wikipedia.org/wiki/Nombre_irrationnel">irrationnel</a> : son développement binaire n'a pas de motif qui se répète et contient donc une infinité d'informations. Comme un algorithme est un texte fini, on pourrait avoir l'impression qu'aucun irrationnel n'est calculable.</p>
+<p>On a vu avec $\frac{1}{3}$ que le développement binaire d'un rationnel peut se répéter : il est alors <a href="/cours_informatique/cours/misc/ensembles-fonctions/ensembles/#suites-p%C3%A9riodiques">ultimement périodique</a>. Les réels dont le développement ne se répète jamais sont dits irrationnels :</p>
+<p><span id="irrationnel"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Irrationnel)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Un réel est <strong><em>irrationnel</em></strong> si la partie fractionnaire de son développement binaire n'est pas ultimement périodique.</p>
+</div>
+</div>
+<p>On montrera plus loin que les irrationnels sont exactement les réels qui ne s'écrivent pas $\frac{p}{q}$ avec $p$ et $q$ entiers, ce qui est la définition <a href="https://fr.wikipedia.org/wiki/Nombre_irrationnel">usuelle</a>.</p>
+<p>Pour calculer un rationnel, il suffit de connaître les deux entiers $p$ et $q$. Ce n'est plus le cas pour un irrationnel : son développement binaire n'a pas de motif qui se répète et contient une infinité d'informations. Comme un algorithme est un texte fini, on pourrait avoir l'impression qu'aucun irrationnel n'est calculable.</p>
 <p>Ce n'est pas vrai : un algorithme n'a pas besoin de <strong>stocker</strong> le développement d'un réel, il lui suffit de savoir en <strong>calculer</strong> n'importe quel bit.</p>
 <h3 id="des-irrationnels-calculables">Des irrationnels calculables</h3>
 <p>C'est le cas de tous les réels limites de suites que l'on sait calculer, si l'on sait aussi calculer la vitesse de convergence :</p>
@@ -1737,7 +1629,7 @@ Programme :
 </div>
 </details>     
 </div>
-<p>Qui permet de déduire immédiatement que :</p>
+<p>On en déduit immédiatement :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -1775,13 +1667,189 @@ Programme :
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Pour une introduction en douceur sur ces sujets, consulter <a href="https://www.arte.tv/fr/videos/097454-005-A/voyages-au-pays-des-maths/">cette émission d'Arte</a>, très bien faite. Et si vous en voulez plus, lisez <a href="/cours_informatique/cours/misc/ensembles-fonctions/">le cours sur les ensembles</a> dont ous avons déjà pioché quelques résultats.</p>
+<p>Pour une introduction en douceur sur ces sujets, consulter <a href="https://www.arte.tv/fr/videos/097454-005-A/voyages-au-pays-des-maths/">cette émission d'Arte</a>, très bien faite. Et si vous en voulez plus, lisez <a href="/cours_informatique/cours/misc/ensembles-fonctions/">le cours sur les ensembles</a> dont nous avons déjà pioché quelques résultats.</p>
 </div>
 </div>
 <p>Trouver de tels nombres est compliqué, car pour y penser il faut le décrire et donc en proposer un algorithme... Mais ils existent : nous en verrons un exemple plus tard.</p>
 <h2 id="calculer-avec-des-nombres">Calculer avec des nombres</h2>
-<p>Un programme peut calculer de façon <strong>exacte</strong> avec des entiers et des rationnels puisqu'ils se décrivent avec un nombre fini de bits : son écriture binaire pour un entier, sa partie entière, le début de son développement et son motif pour un rationnel. C'est ce que font par exemple les entiers de python, dont la taille n'est pas limitée, ou le module <a href="https://docs.python.org/fr/3/library/fractions.html"><code>fractions</code></a>.</p>
-<p>Lorsque les nombres deviennent trop gros, ou que l'on veut calculer avec des réels dont on ne peut manipuler qu'un nombre fini de bits, on utilise des <strong>approximations</strong> écrites en <a href="https://fr.wikipedia.org/wiki/Notation_scientifique">notation scientifique</a> en base 2. C'est la norme <a href="https://fr.wikipedia.org/wiki/IEEE_754">IEEE 754</a> des nombres flottants : un réel $x$ non nul s'écrit $x = \pm (1.b_1 b_2 \dots)_2 \cdot 2^e$ avec $e \in \mathbb{Z}$, et un flottant sur 64 bits stocke le signe ($1$ bit), l'exposant $e$ ($11$ bits) et les $52$ premiers bits $b_1 \dots b_{52}$ (la <strong><em>mantisse</em></strong>).</p>
+<p>Un programme peut calculer de façon exacte avec des entiers et des rationnels sous la forme d'un couple $(p, q)$ puisqu'ils se décrivent avec un nombre fini de bits.</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>C'est ce que font par exemple les entiers de python, dont la taille n'est pas limitée, ou le module <a href="https://docs.python.org/fr/3/library/fractions.html"><code>fractions</code></a>.</p>
+</div>
+</div>
+<p>Si l'on veut traiter des nombres bit à bit, ce qui est le cas de presque tous les calculs, on devra cependant faire une approximation en ne gardant qu'un nombre fixe de bits du développement binaire. Pour un réel $x \geq 0$ de développement binaire $(b_i)_{i \geq 1}$, ne garder que les $n$ premiers bits revient à remplacer $x$ par :</p>
+<div>
+$$
+x_n \coloneqq \lfloor x \rfloor + (0.b_1 \dots b_n)_2 = \lfloor x \rfloor + \sum_{i = 1}^{n} \frac{b_i}{2^i}
+$$
+</div>
+<p>qui est un rationnel de dénominateur $2^n$. Les bits suivants valent au total au moins $0$ et strictement moins que $\sum_{i &gt; n} \frac{1}{2^i} = \frac{1}{2^{n}} \cdot \sum_{i &gt; 0} \frac{1}{2^i} = \frac{1}{2^{n}}$, puisque le développement ne finit pas par une infinité de $1$. On a donc l'<span id="encadrement-réels"></span>encadrement :</p>
+<div>
+$$
+x_n \leq x < x_n + \frac{1}{2^n}
+$$
+</div>
+<p>Connaître les $n$ premiers bits de $x$ revient à connaître $x$ à $2^{-n}$ près, par défaut.</p>
+<h3 id="approximation-rationnelle">Approximation rationnelle</h3>
+<p>Certains développements binaires infinis, ceux qui se répètent, s'écrivent exactement avec des rationnels.</p>
+<p><span id="suite-périodique"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Soit $(b_i)_{i \geq 1}$ une suite de bits <a href="/cours_informatique/cours/misc/ensembles-fonctions/ensembles/#suites-p%C3%A9riodiques">périodique</a> de période $p \geq 1$, c'est-à-dire telle que $b_{i + p} = b_i$ pour tout $i \geq 1$, et soit $m \coloneqq (b_1 \dots b_p)_2$ l'entier écrit par son <strong>motif</strong>. Alors :</p>
+<div>
+$$
+(0.b_1 b_2 b_3 \dots)_2 = \frac{m}{2^p - 1}
+$$
+</div>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On regroupe les bits par blocs de $p$ : la $j$-ème répétition du motif ($j \geq 0$) occupe les bits d'indices $jp + 1$ à $(j+1)p$ et vaut $\sum_{i = 1}^{p} \frac{b_i}{2^{jp + i}} = \frac{m}{2^{(j+1)p}}$. On a donc, en sommant la <a href="https://fr.wikipedia.org/wiki/S%C3%A9rie_g%C3%A9om%C3%A9trique">série géométrique</a> de raison $2^{-p} &lt; 1$ :</p>
+<div>
+$$
+(0.b_1 b_2 \dots)_2 = \sum_{j \geq 0} \sum_{i = 1}^{p} \frac{b_i}{2^{jp + i}} = \sum_{j \geq 0} \frac{m}{2^{(j+1)p}} = \frac{m}{2^p} \cdot \frac{1}{1 - 2^{-p}} = \frac{m}{2^p - 1}
+$$
+</div>
+</div>
+</details>     
+</div>
+<p>Par exemple $(0.010101\dots)_2 = \frac{(01)_2}{2^2 - 1} = \frac{1}{3}$ et $(0.011011\dots)_2 = \frac{(011)_2}{2^3 - 1} = \frac{3}{7}$.</p>
+<p>Si la suite ne se répète qu'à partir d'un certain rang, on note $b_1 \dots b_{n_0}$ son <strong>début</strong> et $b_{n_0 + 1} \dots b_{n_0 + p}$ son motif, $a \coloneqq (b_1 \dots b_{n_0})_2$ et $m \coloneqq (b_{n_0 + 1} \dots b_{n_0 + p})_2$ les entiers qu'ils écrivent en base 2. Le début vaut $\sum_{i = 1}^{n_0} \frac{b_i}{2^i} = \frac{a}{2^{n_0}}$ et la suite périodique qui le suit est décalée de $n_0$ bits, ce qui divise sa valeur par $2^{n_0}$. Un réel positif $x$ dont la partie fractionnaire a un tel développement s'écrit donc :</p>
+<div>
+$$
+x = \underbrace{\lfloor x \rfloor}_{\text{partie entière}} + \underbrace{\frac{a}{2^{n_0}}}_{\text{fraction qui s'arrête}} + \underbrace{\frac{m}{2^{n_0}(2^p - 1)}}_{\text{fraction périodique}}
+$$
+</div>
+<p>C'est un rationnel. La réciproque est également vraie, tout rationnel s'écrit de cette façon :</p>
+<p><span id="rationnel-périodique"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Un réel $x \in [0, 1[$ est rationnel si et seulement si son développement binaire est <a href="/cours_informatique/cours/misc/ensembles-fonctions/ensembles/#suites-p%C3%A9riodiques">ultimement périodique</a>.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On vient de voir qu'un développement ultimement périodique donne un rationnel.</p>
+<p>Réciproquement, si $x = \frac{r_0}{q}$ avec $0 \leq r_0 &lt; q$, notons $b_i$ le bit ajouté et $r_i$ la valeur de <code class="language-">r</code> à la fin de la $i$-ème itération de <a href="#division-pos%C3%A9e"><code>division-posée-binaire</code></a> appelé avec $r_0$ et $q$. Le bit $b_i$ et le reste $r_i$ ne dépendent que du reste précédent $r_{i-1}$, qui ne peut prendre que $q$ valeurs : il existe donc deux indices $n_0 &lt; n_0 + p$ tels que $r_{n_0} = r_{n_0 + p}$ et, à partir de là, les bits et les restes se répètent avec une période $p$.</p>
+</div>
+</details>     
+</div>
+<p>Tout rationnel positif $x$ est donc la somme de sa partie entière, d'une fraction qui s'arrête (de dénominateur une puissance de 2) et d'une fraction périodique. On peut ainsi le décrire par un nombre fini de mots binaires plutôt que par sa fraction :</p>
+<ul>
+<li>l'écriture binaire $\operatorname{bin}(\lfloor x \rfloor)$ de sa <strong>partie entière</strong>,</li>
+<li>les $n_0$ premiers bits $b_1 \dots b_{n_0}$ de sa partie fractionnaire, qui forment le <strong>début</strong> du développement (ce mot peut être vide),</li>
+<li>le <strong>motif</strong> qui se répète ensuite indéfiniment.</li>
+</ul>
+<p>Par exemple $\frac{11}{6} = (1.11010101\dots)_2$ est décrit par la partie entière $1$, le début $1$ et le motif $10$ (de période 2) : on a bien $1 + \frac{1}{2} + \frac{2}{2 \cdot 3} = \frac{11}{6}$.</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Donnez le développement binaire de $\frac{1}{5}$ et de $\frac{2}{7}$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Pour $\frac{1}{5}$, les restes successifs sont $1, 2, 4, 3, 1, \dots$ et les bits $0, 0, 1, 1$, d'où $\frac{1}{5} = (0.00110011\dots)_2$, de période 4.</p>
+<p>Pour $\frac{2}{7}$, les restes successifs sont $2, 4, 1, 2, \dots$ et les bits $0, 1, 0$, d'où $\frac{2}{7} = (0.010010\dots)_2$, de période 3.</p>
+</div>
+</details>     
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Quel est le rationnel dont le développement binaire est $(0.1\,011\,011\,011\dots)_2$ ?</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Le début est $1$ et le motif $011$ : $n_0 = 1$, $a = (1)_2 = 1$, $p = 3$ et $m = (011)_2 = 3$. On a donc $x = \frac{1}{2} + \frac{3}{2 \cdot 7} = \frac{5}{7}$.</p>
+</div>
+</details>     
+</div>
+<p>Deux rationnels différents ont des développements différents et donc des descriptions différentes : on obtient une injection des rationnels positifs dans l'ensemble des triplets de mots binaires. Comme <a href="../../d%C3%A9finition/#proposition-cart%C3%A9sien">un triplet de mots peut être encodé par un unique mot</a> et que <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-d%C3%A9nombrable">l'ensemble des mots binaires est dénombrable</a>, on retrouve le fait que les rationnels forment un ensemble <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#exercice-rationnels">dénombrable</a>.</p>
+<p>En revanche, ça s'arrête là : un réel quelconque a un développement binaire qui n'est pas forcément ultimement périodique, et ne peut pas toujours se décrire par un nombre fini de bits.</p>
+<h3 id="approximations-reelles">Approximations réelles</h3>
+<p>Ne garder que $n$ bits d'un réel $x$ revient à l'approximer par le rationnel $x_n$ de partie entière $\lfloor x \rfloor$, de début $b_1 \dots b_n$ et de motif $0$.</p>
+<p>On peut faire mieux en lui ajoutant un motif ! Si l'on prend pour motif les $p$ bits suivants $b_{n+1} \dots b_{n+p}$, le rationnel $x_{n, p} \coloneqq \lfloor x \rfloor + \frac{(b_1 \dots b_n)_2}{2^n} + \frac{(b_{n+1} \dots b_{n+p})_2}{2^n(2^p - 1)}$ a les mêmes $n + p$ premiers bits que $x$. D'après l'<a href="#encadrement-r%C3%A9els">encadrement</a>, $x$ et $x_{n, p}$ sont alors tous les deux dans l'intervalle $[x_{n+p}, x_{n+p} + 2^{-(n+p)}]$ et on a $|x - x_{n, p}| \leq 2^{-(n+p)}$ : l'erreur passe de $2^{-n}$ à $2^{-(n+p)}$, mais l'approximation n'est plus forcément par défaut.</p>
+<p>Cette méthode permet de traiter de la même façon les rationnels et les réels du point de vue du calcul, selon le nombre de bits que l'on veut garder.</p>
+<h3 id="notation-scientifique-et-norme-ieee-754">Notation scientifique et norme IEEE 754</h3>
+<p>Lorsque les nombres deviennent très grands ou très petits, garder un nombre fixe de bits après la virgule n'est plus adapté : il vaut mieux garder un nombre fixe de bits <strong>significatifs</strong>, ceux qui suivent le premier bit non nul. On utilise alors des approximations écrites en <a href="https://fr.wikipedia.org/wiki/Notation_scientifique">notation scientifique</a> en base 2. C'est la norme <a href="https://fr.wikipedia.org/wiki/IEEE_754">IEEE 754</a> des nombres flottants : un réel $x$ non nul s'écrit $x = \pm (1.b_1 b_2 \dots)_2 \cdot 2^e$ avec $e \in \mathbb{Z}$, et un flottant sur 64 bits stocke le signe ($1$ bit), l'exposant $e$ ($11$ bits) et les $52$ premiers bits $b_1 \dots b_{52}$ (la <strong><em>mantisse</em></strong>).</p>
+<p>L'<a href="#encadrement-r%C3%A9els">encadrement précédent</a> donne la précision de cette approximation. En ne gardant que les $52$ premiers bits de $(1.b_1 b_2 \dots)_2$, on obtient un rationnel $y$ tel que $y \leq (1.b_1 b_2 \dots)_2 &lt; y + 2^{-52}$. En multipliant par $2^e$, l'erreur commise sur $|x|$ est strictement inférieure à $2^{e - 52}$ et, comme $|x| \geq 2^e$, l'erreur <strong>relative</strong> est strictement inférieure à $2^{-52} \approx 2.2 \cdot 10^{-16}$ : un flottant donne environ $16$ chiffres significatifs en base 10, quelle que soit la taille du nombre. La norme arrondit en fait au flottant le plus proche plutôt que de tronquer, ce qui divise encore cette erreur par 2.</p>
 <div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
