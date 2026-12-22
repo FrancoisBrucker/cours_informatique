@@ -93,7 +93,7 @@ L'invariant étant vérifié à la fin de chaque itération, il est donc aussi v
 
 ## Trouver un invariant
 
-Vous trouverez ci-après une version itérative de l'algorithme de la division euclidienne que vous allez prouver par invariant de boucle.
+Nous avons déjà rencontré l'algorithme de la [division euclidienne](../bases-théoriques/calculabilité/nombres-calculables/#division-euclidienne) en étudiant les nombres calculables, où nous avons justifié en quelques lignes qu'il fonctionne. Nous allons maintenant en faire une preuve propre, par invariant de boucle, en utilisant la version itérative ci-après.
 
 <span id="algorithme-division-euclidienne"></span>
 

@@ -30,7 +30,6 @@ Commençons par voir les nombres, et les fonctions que peut calculer un algorith
 
 1. [Nombres calculables](./nombres-calculables)
 2. [Fonctions calculables](./fonctions-calculables)
-3. [Non calculabilité](./non-calculabilité)
 
 {% endaller %}
 

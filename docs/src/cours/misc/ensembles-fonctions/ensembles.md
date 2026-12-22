@@ -314,6 +314,8 @@ Une suite finie $(u\_1, \dots, u\_n)$ est un $n$-uplet, c'est-à-dire un éléme
 
 Par exemple $\\{0, 1\\}^\star$ est l'ensemble des suites finies de bits et $\\{0, 1\\}^\mathbb{N}$ celui des suites infinies de bits.
 
+<span id="suites-périodiques"></span>
+
 {% definition "Suites constantes et périodiques" %}
 Une suite $(u\_i)\_{i \in \mathbb{N}}$ est :
 
