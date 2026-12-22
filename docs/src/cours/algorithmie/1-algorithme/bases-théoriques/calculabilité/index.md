@@ -9,7 +9,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-On va s'intéresser ici à deux types de choses que peut (ou ne peut pas) calculer un algorithme : des fonctions et des nombres. Cette introduction à ce que l'on appelle [calculabilité](https://fr.wikipedia.org/wiki/Th%C3%A9orie_de_la_calculabilit%C3%A9) en informatique théorique doit vous permettre de comprendre qu'un algorithme ne peut pas tout faire.
+On va s'intéresser ici à deux types de choses que peut (ou ne peut pas) calculer un algorithme : des [fonctions](/cours/misc/ensembles-fonctions/fonctions/) et des nombres. Cette introduction à ce que l'on appelle [calculabilité](https://fr.wikipedia.org/wiki/Th%C3%A9orie_de_la_calculabilit%C3%A9) en informatique théorique doit vous permettre de comprendre qu'un algorithme ne peut pas tout faire.
 
 {% definition "Calculabilité" %}
 Un objet mathématique est **_calculable_** s'il existe un algorithme permettant de le calculer.
@@ -20,7 +20,7 @@ Vous pouvez [consulter ce lien](https://perso.ens-lyon.fr/pierre.lescanne/PUBLIC
 
 {% endlien %}
 
-On se place dans le cadre général où l'entrée et la sortie d'un algorithme sont deux mots binaire. On pourra alors interpréter le mot binaire en sortie comme un nombre, une chaîne de caractères, un booléen etc.
+On se place dans le cadre général où l'entrée et la sortie d'un algorithme sont deux mots binaires. On pourra alors interpréter le mot binaire en sortie comme un nombre, une chaîne de caractères, un booléen etc.
 
 Dans tous les cas, être calculable signifie qu'**un seul** algorithme, donc un texte fini, suffit pour connaître un objet.
 

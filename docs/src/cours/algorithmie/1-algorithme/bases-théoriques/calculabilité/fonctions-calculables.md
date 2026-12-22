@@ -12,7 +12,7 @@ eleventyComputed:
 
 {% prerequis %}
 
-On aura besoin ici de savoir ce qu'est un raisonnement par récurrence. Je sais que vous croyez savoir ce que c'est mais lisez tout de même [le cours sur la récurrence](/cours/misc/récurrence/), vous pourriez tout de même y apprendre deux ou trois trucs.
+On aura besoin ici de savoir ce qu'est un raisonnement par récurrence. Je sais que vous croyez savoir ce que c'est mais lisez tout de même [le cours sur la récurrence](/cours/misc/récurrence/), vous pourriez y apprendre deux ou trois trucs.
 
 {% endprerequis %}
 
@@ -21,7 +21,7 @@ On a vu qu'un algorithme et tout ce qu'il manipulait pouvait être considéré c
 <span id="algorithme-fonction"></span>
 
 {% proposition %}
-Un algorithme est une fonction :
+Un algorithme est une [fonction](/cours/misc/ensembles-fonctions/fonctions/) :
 
 <div>
 $$
@@ -32,80 +32,56 @@ $$
 Où $\\{0, 1\\}^\star$ est l'ensemble des mots binaires.
 {% endproposition %}
 
-Comme un mot binaire est l'écriture en base 2 d'un entier positif on a aussi :
-
-<span id="algorithme-fonction-N"></span>
-{% proposition %}
-Un algorithme est une fonction :
-
-<div>
-$$
-f: \mathbb{N} \rightarrow \mathbb{N}
-$$
-</div>
-
-{% endproposition %}
-
 Par exemple la fonction identité est un algorithme :
 
 ```text
 Nom : identité
 Entrées :
-    n : un entier
+    w : un mot binaire
 Programme :
-    rendre n
+    rendre w
 ```
 
-De même, je vous laisse reprendre vos cours de primaire pour le faire, les fonctions $f(n) = 42 \cdot n$ ou encore $f(n) = 2 \cdot n$ sont des algorithmes. On dit que ces fonctions sont **_calculables_** :
+De même la fonction $w \mapsto w0$ qui ajoute un `0` à la fin d'un mot ou encore celle qui retourne un mot (le mot `0111` devient `1110`) sont des algorithmes. On dit que ces fonctions sont **_calculables_** :
 
 <span id="fonction-calculable"></span>
 
 {% definition "Fonction calculable" %}
-Une fonction $f: \mathbb{N} \rightarrow \mathbb{N}$ est **_calculable_** s'il existe un algorithme qui permet de la calculer.
+Une fonction $f: \\{0, 1\\}^\star \rightarrow \\{0, 1\\}^\star$ est **_calculable_** s'il existe un algorithme qui permet de la calculer.
 
 {% enddefinition %}
 
-Montrons tout de suite que cette notion a un sens, c'est-à-dire que l'ensemble des fonctions calculables est strictement inclus dans l'ensemble des fonctions de $\mathbb{N}$ dans $\mathbb{N}$ :
+Cette définition couvre toutes les fonctions que l'on veut calculer, quels que soient leurs paramètres. Un entier, positif ou relatif, [s'encode par un mot binaire](../../définition/#paramètres-binaires) et [plusieurs paramètres peuvent être fusionnés en un seul mot](../../définition/#proposition-cartésien). Une fonction de plusieurs paramètres entiers, comme l'addition, est donc calculable si la fonction de $\\{0, 1\\}^\star$ dans $\\{0, 1\\}^\star$ obtenue en encodant ses paramètres et son résultat l'est.
+
+{% info %}
+On s'autorisera l'abus de notation consistant à définir des fonctions à plusieurs paramètres, voire utilisant des entiers, sans passer par un encodage de ceux-ci en mots binaires.
+{% endinfo %}
+
+L'inclusion est cependant stricte, tout comme il existe des réels non calculables il existe des fonctions non calculables :
 
 {% proposition %}
-Il y a strictement plus de fonctions $f: \mathbb{N} \rightarrow \\{0, 1\\}$ que de nombres entiers.
+Il y a strictement plus de fonctions $f: \\{0, 1\\}^\star \rightarrow \\{0, 1\\}$ que de nombres entiers.
 
 {% endproposition %}
 {% details "preuve", "open" %}
-La preuve utilise le même argument diagonal que celle du [théorème montrant qu'il y a strictement plus de réels que d'entiers](../nombres-calculables/#diagonale-cantor). Une fonction $u: \mathbb{N} \rightarrow \\{0, 1\\}$ est une suite infinie de bits $(u\_i)\_{i \in \mathbb{N}}$.
 
-Les fonctions $e^n$ valant $1$ en $n$ et $0$ ailleurs sont [deux à deux différentes](/cours/misc/ensembles-fonctions/fonctions/#égalité-fonctions) lorsque $n$ parcourt $\mathbb{N}$ : il existe au moins autant de fonctions $f: \mathbb{N} \rightarrow \\{0, 1\\}$ que d'entiers.
 
-Supposons qu'il en existe autant : on peut alors numéroter toutes les suites de bits $u^0, u^1, u^2, \dots$, où $u^k = (u^k\_i)\_{i \in \mathbb{N}}$. On les range dans un tableau infini, la ligne $k$ contenant les bits de $u^k$ :
+Le [théorème de Cantor](/cours/misc/ensembles-fonctions/cardinaux/#théorème-cantor) montre que $|\\{0, 1\\}^\star| < |\mathcal{P}(\\{0, 1\\}^\star)|$ et comme $|\mathbb{N}| = |\\{0, 1\\}^\star|$ : il y a strictement plus de [parties](/cours/misc/ensembles-fonctions/ensembles/#parties) de $\\{0, 1\\}^\star$ que d'entier. Pour conclure la preuve il nous reste à montrer qu'il y a autant de fonctions de $\\{0, 1\\}^\star$ dans $\\{0, 1\\}$ que de parties de $\\{0, 1\\}^\star$,  donc que son cardinal vaut $|\mathcal{P}(\\{0, 1\\}^\star)|$. 
 
-<div>
-$$
-\begin{array}{c|ccccc}
-       & i = 0 & i = 1 & i = 2 & i = 3 & \dots \\
-\hline
-u^0    & \mathbf{u^0_0} & u^0_1 & u^0_2 & u^0_3 & \dots \\
-u^1    & u^1_0 & \mathbf{u^1_1} & u^1_2 & u^1_3 & \dots \\
-u^2    & u^2_0 & u^2_1 & \mathbf{u^2_2} & u^2_3 & \dots \\
-u^3    & u^3_0 & u^3_1 & u^3_2 & \mathbf{u^3_3} & \dots \\
-\vdots & \vdots & \vdots & \vdots & \vdots & \ddots
-\end{array}
-$$
-</div>
-
-On construit la suite $v$ en changeant chaque bit de la diagonale : $v\_i \coloneqq 1 - u^i\_i$ pour tout $i \in \mathbb{N}$. Cette suite de bits n'est égale à aucune suite $u^k$ puisqu'elle en diffère au moins à l'indice $k$ : $v\_k \neq u^k\_k$. C'est une contradiction : $v$ devrait apparaître dans la numérotation.
+Ceci se fait en remarquant qu'à partie $A$ $\\{0, 1\\}^\star$ on peut lui associer une fonction $\chi\_A: \\{0, 1\\}^\star \rightarrow \\{0, 1\\}$ définie telle que $\chi\_A(w) \coloneqq 1$ si $w \in A$ et $\chi\_A(w) \coloneqq 0$ sinon (c'est sa [fonction caractéristique](/cours/misc/ensembles-fonctions/fonctions/#fonction-caractéristique)). [Cette association est bijective](/cours/misc/ensembles-fonctions/fonctions/#exercice-caractéristique-bijection) donc le cardinal de l'ensemble des parties des $\\{0, 1\\}^\star$ ($\mathcal{P}(\\{0, 1\\}^\star)$) est le même que celui de l'ensemble des fonctions de $\\{0, 1\\}^\star$ dans $\\{0, 1\\}$.
 
 {% enddetails %}
 
-Comme $\\{0, 1\\} \subseteq \mathbb{N}$, toute fonction de $\mathbb{N}$ dans $\\{0, 1\\}$ est aussi une fonction de $\mathbb{N}$ dans $\mathbb{N}$ : il y a donc aussi strictement plus de fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ que d'entiers.
+En voyant $0$ et $1$ comme des mots d'une lettre, on a $\\{0, 1\\} \subseteq \\{0, 1\\}^\star$ : toute fonction de $\\{0, 1\\}^\star$ dans $\\{0, 1\\}$ est aussi une fonction de $\\{0, 1\\}^\star$ dans $\\{0, 1\\}^\star$. Il y a donc aussi strictement plus de fonctions $f: \\{0, 1\\}^\star \rightarrow \\{0, 1\\}^\star$ que d'entiers.
 
 {% info %}
-Ce sont des cas particuliers de résultats généraux sur les cardinaux : les fonctions de $\mathbb{N}$ dans $\\{0, 1\\}$ sont en bijection avec les parties de $\mathbb{N}$, qui sont [strictement plus nombreuses que les entiers](/cours/misc/ensembles-fonctions/cardinaux/#théorème-cantor), et il y a [autant de fonctions de $\mathbb{N}$ dans $\mathbb{N}$ que de réels](/cours/misc/ensembles-fonctions/cardinaux/#cardinal-fonctions-N).
+On peut être plus précis : comme $\\{0, 1\\}^\star$ est en bijection avec $\mathbb{N}$, il y a [autant de fonctions de $\\{0, 1\\}^\star$ dans $\\{0, 1\\}^\star$ que de réels](/cours/misc/ensembles-fonctions/cardinaux/#cardinal-fonctions-N).
 {% endinfo %}
 
-Comme il existe [autant d'algorithmes que de nombres entiers](../../programmes-données/#proposition-nb-dénombrable-algorithmes) :
+Un algorithme étant lui-même un mot binaire, il existe [autant d'algorithmes que de nombres entiers](../../programmes-données/#proposition-nb-dénombrable-algorithmes) :
 
 {% retenir %}
-Il existe des fonctions $f: \mathbb{N} \rightarrow \mathbb{N}$ intraduisibles par un algorithme.
+Il existe des fonctions $f: \\{0, 1\\}^\star \rightarrow \\{0, 1\\}^\star$ intraduisibles par un algorithme.
 {% endretenir %}
 
 ## <span id="fonction-partielle"></span>Programmes et fonctions partielles
@@ -133,7 +109,7 @@ Programme :
     rendre m
 ```
 
-Pour un entier $n \in \mathbb{N}$ pair, il s'arrête et rend $n / 2$. Pour $n$ impair, la boucle ne s'arrête jamais et le programme ne rend rien. Ce programme calcule donc la fonction partielle de $\mathbb{N}$ dans $\mathbb{N}$ définie sur les entiers pairs par $n \mapsto n / 2$.
+Pour un entier $n \in \mathbb{N}$ pair, il s'arrête et rend $n / 2$. Pour $n$ impair, la boucle ne s'arrête jamais et le programme ne rend rien. En lisant les mots binaires comme des entiers écrits en base 2, ce programme calcule donc la fonction partielle de $\\{0, 1\\}^\star$ dans $\\{0, 1\\}^\star$ définie sur les mots se terminant par `0`, qui sont les entiers pairs, par $w0 \mapsto w$ (c'est $n \mapsto n / 2$).
 
 {% retenir %}
 
@@ -312,7 +288,7 @@ Pour prouver que cette fonction est calculable il faut montrer deux choses :
 1. la véracité de la définition
 2. que le nombre de récursions n'est pas infini
 
-La proposition suivante le montre. Sa démonstration n'est pas triviale mais est accessible si vous connaissez bien le principe de la [preuve par récurrence](/cours/misc/récurrence/). Outre la démonstration, elle montre que ses valeurs sont toutes évidentes, mais bien malin qui aurait pu le deviner !
+La proposition suivante le montre. Sa démonstration n'est pas triviale mais est accessible si vous connaissez bien le principe de la preuve par récurrence. Outre la démonstration, elle montre que ses valeurs sont toutes évidentes, mais bien malin qui aurait pu le deviner !
 
 {% proposition %}
 

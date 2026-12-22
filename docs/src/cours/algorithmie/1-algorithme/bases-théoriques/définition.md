@@ -17,7 +17,7 @@ On va montrer quelques propriétés générales d'un programme et d'un algorithm
 {% prerequis %}
 Comme ce n'est pas le sujet de ce cours, on va supposer que vous avez des connaissances intuitives sur les ensembles et les fonctions. Cependant, lorsque l'on abordera ces notions pour la première fois, on vous renverra aux définitions formelles du [cours sur les ensembles](/cours/misc/ensembles-fonctions/).
 
-Ce cour est technique et n'est pas un pré-requis indispensable à la compréhension de cette partie relativement informelle sur ce qu'est un algorithme, mais pour je ne peux que vous conseiller de le lire pour comprendre comment tout peut être déduit de rien.
+Ce cours est technique et n'est pas un pré-requis indispensable à la compréhension de cette partie relativement informelle sur ce qu'est un algorithme, mais je ne peux que vous conseiller de le lire pour comprendre comment tout peut être déduit de rien.
 
 {% endprerequis %}
 
@@ -110,7 +110,7 @@ Pour transformer cette description en programme/algorithme, il faut procéder à
 1. Un programme a un nom pour qu'on puisse le retrouver une fois décrit
 2. L'utilisateur n'existe pas : un programme doit exister en tant que tel. Les entrées (demander des choses à l'utilisateur) et les sorties (afficher des résultats) sont abstraites :
    - on parle de paramètres d'entrée du programme
-   - on parle de sortie du programme (le programme rend quelque chose, comme une fonction)
+   - on parle de sortie du programme (le programme rend quelque chose, comme une [fonction](/cours/misc/ensembles-fonctions/fonctions/))
 
 En appliquant ces règles, la description précédente devient :
 
@@ -425,7 +425,7 @@ Tout entier naturel s'écrit en base 2 comme un mot binaire, mais réciproquemen
 <span id="bijection-mots-entiers"></span>
 
 {% exercice %}
-1. Montrez que la fonction qui associe à l'entier $m \geq 1$ le mot $w$ tel que l'écriture binaire de $m$ soit $1w$ est une bijection de $\mathbb{N} \backslash \\{0\\}$ dans $\\{0, 1\\}^\star$.
+1. Montrez que la fonction qui associe à l'entier $m \geq 1$ le mot $w$ tel que l'écriture binaire de $m$ soit $1w$ est une [bijection](/cours/misc/ensembles-fonctions/fonctions/#bijection) de $\mathbb{N} \backslash \\{0\\}$ dans $\\{0, 1\\}^\star$.
 2. En déduire une bijection de $\mathbb{N}$ dans $\\{0, 1\\}^\star$.
 {% endexercice %}
 {% details "corrigé" %}
@@ -439,7 +439,7 @@ Tout entier naturel s'écrit en base 2 comme un mot binaire, mais réciproquemen
 
 2. La fonction $n \mapsto n + 1$ est une bijection de $\mathbb{N}$ dans $\mathbb{N} \backslash \\{0\\}$ : en la composant avec la bijection précédente, on associe à $n \in \mathbb{N}$ le mot $w$ tel que l'écriture binaire de $n + 1$ soit $1w$. C'est une bijection de $\mathbb{N}$ dans $\\{0, 1\\}^\star$, le mot vide ayant le numéro 0.
 
-On obtient la numérotation $\varepsilon$, $0$, $1$, $00$, $01$, $10$, $11$, $000$, _etc_ : les mots sont rangés par longueur croissante puis, à longueur égale, dans l'ordre du dictionnaire. C'est le cas particulier de l'alphabet $\\{0, 1\\}$ de la [numérotation des mots d'un alphabet quelconque](/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-dénombrable).
+On obtient la numérotation $\varepsilon$, $0$, $1$, $00$, $01$, $10$, $11$, $000$, _etc_ : les mots sont rangés par longueur croissante puis, à longueur égale, dans l'[ordre du dictionnaire](/cours/misc/ensembles-fonctions/cardinaux/#ordre-lexicographique). C'est le cas particulier de l'alphabet $\\{0, 1\\}$ de la [numérotation des mots d'un alphabet quelconque](/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-dénombrable).
 {% enddetails %}
 
 Au final :
@@ -527,7 +527,7 @@ On a vu que tout programme peut s'écrire avec [une entrée et une sortie](#mani
 Le **_point de vue du mathématicien_** qui privilégiera les entiers :
 
 - un programme est une procédure prenant un entier en paramètre et dont le fonctionnement est décrit par un texte. S'il s'arrête, il rend un entier
-- un algorithme est une [fonction](/cours/misc/ensembles-fonctions/fonctions/) de $\mathbb{N}$ dans $\mathbb{N}$, mais une fonction particulière : celle dont le calcul peut être décrit par un texte, c'est-à-dire par une suite d'instructions élémentaires
+- un algorithme est une fonction de $\mathbb{N}$ dans $\mathbb{N}$, mais une fonction particulière : celle dont le calcul peut être décrit par un texte, c'est-à-dire par une suite d'instructions élémentaires
 
 Le **_point de vue de l'informaticien_** privilégiera les mots de $\\{0, 1\\}$ :
 

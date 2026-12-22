@@ -65,11 +65,11 @@ D'après ce qui précède, un programme est un texte, c'est-à-dire une [chaîne
 
 <span id="proposition-nb-dénombrable-algorithmes"></span>
 {% proposition %}
-L'ensemble $\mathbb{P}$ de tous les programmes est dénombrable.
+L'ensemble $\mathbb{P}$ de tous les programmes est [dénombrable](/cours/misc/ensembles-fonctions/cardinaux/#dénombrable).
 {% endproposition %}
 {% details "preuve", "open" %}
 
-L'ensemble des programmes est une partie de l'ensemble $\mathcal{U}^\star$ des chaînes de caractères. Comme ce dernier est [dénombrable](/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-dénombrable) et que l'ensemble des programmes est [infini](#infinité-programmes), le résultat en découle puisqu'[une partie infinie d'un ensemble dénombrable est dénombrable](/cours/misc/ensembles-fonctions/cardinaux/#parties-de-N).
+L'ensemble des programmes est une [partie](/cours/misc/ensembles-fonctions/ensembles/#parties) de l'ensemble $\mathcal{U}^\star$ des chaînes de caractères. Comme ce dernier est [dénombrable](/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-dénombrable) et que l'ensemble des programmes est [infini](#infinité-programmes), le résultat en découle puisqu'[une partie infinie d'un ensemble dénombrable est dénombrable](/cours/misc/ensembles-fonctions/cardinaux/#parties-de-N).
 
 {% enddetails %}
 {% info %}
@@ -78,10 +78,10 @@ La preuve ci-dessus repose sur le fait que deux ensembles ont même cardinal s'i
 
 Comme il y a autant de programmes que d'entiers, on peut les numéroter : $P_1, P_2, P_3, \dots$ ! 
 
-Concrètement, on range les chaînes de caractères par longueur croissante puis, à longueur égale, dans l'ordre des points de code de leurs caractères (comme dans un dictionnaire). On parcourt ensuite cette liste en ne gardant que les chaînes qui sont des programmes : le premier rencontré est $P_1$, le suivant $P_2$, etc.
+Concrètement, on range les chaînes de caractères par longueur croissante puis, à longueur égale, dans l'ordre des points de code de leurs caractères (c'est l'[ordre lexicographique](/cours/misc/ensembles-fonctions/cardinaux/#ordre-lexicographique), comme dans un dictionnaire). On parcourt ensuite cette liste en ne gardant que les chaînes qui sont des programmes : le premier rencontré est $P_1$, le suivant $P_2$, etc.
 
 {% attention %}
-Il faut bien commencer par ranger les chaînes par longueur : si on les rangeait uniquement dans l'ordre du dictionnaire, on n'en finirait pas d'énumérer les chaînes `a`, `aa`, `aaa`, … et la chaîne `b` n'aurait pas de numéro. Voir la [numérotation des mots d'un alphabet fini](/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-dénombrable).
+Il faut bien commencer par ranger les chaînes par longueur : si on les rangeait uniquement dans l'ordre du dictionnaire, on n'en finirait pas d'énumérer les chaînes `a`, `aa`, `aaa`, … et la chaîne `b` n'aurait pas de numéro.
 {% endattention %}
 
 ## <span id="programme-paramètre"></span>Un programme comme paramètre

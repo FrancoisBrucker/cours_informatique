@@ -10,7 +10,7 @@ eleventyComputed:
 ---
 
 
-Trouver une fonction ou un nombre qu'on ne peut pas calculer est un exercice mental compliqué. En effet, si l'on pense à un nombre précis, on lui associe une définition et donc très souvent un moyen de le construire. Mais ces objets existent puisqu'il y a strictement plus de fonctions et de réels que d'algorithmes.
+Trouver une fonction ou un nombre qu'on ne peut pas calculer est un exercice mental compliqué. En effet, si l'on pense à un nombre précis, on lui associe une définition et donc très souvent un moyen de le construire. Mais ces objets existent puisqu'il y a [strictement plus](/cours/misc/ensembles-fonctions/cardinaux/#non-dénombrable) de [fonctions](/cours/misc/ensembles-fonctions/fonctions/) et de réels que d'algorithmes.
 
 Nous allons donner un exemple de chaque ci-après.
 
@@ -18,7 +18,7 @@ Nous allons donner un exemple de chaque ci-après.
 
 Nous allons montrer un nombre non calculable, dérivé du célèbre [nombre oméga de Chaitin](https://fr.wikipedia.org/wiki/Om%C3%A9ga_de_Chaitin), lui aussi non calculable.
 
-Rangeons tous les programmes sans paramètre par longueur croissante puis, à longueur égale, dans l'ordre lexicographique (c'est la [numérotation des mots d'un alphabet](/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-dénombrable)). Nommons les programmes selon cet ordre : $P_1$ le premier programme, $P_2$ le second, etc.
+Rangeons tous les programmes sans paramètre par longueur croissante puis, à longueur égale, dans l'[ordre lexicographique](/cours/misc/ensembles-fonctions/cardinaux/#ordre-lexicographique) (c'est la [numérotation des mots d'un alphabet](/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-dénombrable)). Nommons les programmes selon cet ordre : $P_1$ le premier programme, $P_2$ le second, etc.
 
 Le nombre $\Omega$ est un réel entre 0 et 1 tel que son $i$-ème bit soit :
 
@@ -64,7 +64,7 @@ Possède 49 caractères et permet d'écrire un nombre de 1000 chiffres ! La ques
 La fonction $k(n)$ existe.
 {% endproposition %}
 {% details "preuve", "open" %}
-En [rangeant tous les textes possibles](/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-dénombrable) par longueur puis par ordre lexicographique : d'abord les textes à 1 caractère, puis les textes à 2 caractères, etc. on va forcément trouver l'algorithme trivial qui donne une réponse. Parmi tous les textes plus petits ou égaux à l'algorithme trivial (le nôtre possède, on l'a vu $\log_{10}(n) + 42 + 2$ caractères), il y en a un nombre fini, on peut en extraire tous les programmes (facile, ce sont les textes qui veulent dire quelque chose algorithmiquement) et notre algorithme minimum est dedans.
+En rangeant tous les textes possibles par longueur puis par ordre lexicographique : d'abord les textes à 1 caractère, puis les textes à 2 caractères, etc. on va forcément trouver l'algorithme trivial qui donne une réponse. Parmi tous les textes plus petits ou égaux à l'algorithme trivial (le nôtre possède, on l'a vu $\log_{10}(n) + 42 + 2$ caractères), il y en a un nombre fini, on peut en extraire tous les programmes (facile, ce sont les textes qui veulent dire quelque chose algorithmiquement) et notre algorithme minimum est dedans.
 
 {% enddetails %}
 

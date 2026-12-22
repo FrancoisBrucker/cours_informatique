@@ -27,7 +27,7 @@ Un réel $x < 0$ est **_calculable_** si $-x$ est calculable.
 On aurait pu utiliser les décimales de $x$ plutôt que ses bits : un réel est calculable en base 2 si et seulement s'il l'est en base 10 (ou dans n'importe quelle base). On utilise la base 2 car c'est celle des ordinateurs.
 {% endinfo %}
 
-Pour que cette définition ait un sens, il faut que l'écriture binaire d'un nombre existe et soit unique. C'est ce que démontre la partie suivante, qui définit aussi la fonction $\operatorname{bin}$.
+Pour que cette définition ait un sens, il faut que l'écriture binaire d'un nombre existe et soit unique. C'est ce que démontre la partie suivante, qui définit aussi la [fonction](/cours/misc/ensembles-fonctions/fonctions/) $\operatorname{bin}$.
 
 ## Écriture binaire
 
@@ -99,6 +99,25 @@ Programme :
     rendre m
 ```
 
+{% code "python" %}
+
+```python
+def bin(n):
+    if n == 0:
+        return "0"
+    m = ""
+    while n > 0:
+        r = n % 2
+        n = n // 2
+        m = str(r) + m
+    return m
+
+
+print(bin(42))  # 101010
+```
+
+{% endcode %}
+
 Par exemple pour $n = 42$, les restes successifs valent $0, 1, 0, 1, 0, 1$ et les quotients $21, 10, 5, 2, 1, 0$ : l'algorithme rend $101010$. C'est bien un algorithme puisque le quotient de $n \geq 1$ par 2 est strictement plus petit que $n$ : la boucle s'arrête après au plus $n$ itérations (en fait $k + 1$ itérations si $n = (b_k \dots b_0)\_2$ avec $b\_k = 1$).
 
 ### <span id="réels-binaires"></span> Réels de $[0, 1[$
@@ -137,7 +156,7 @@ Les deux suites ayant les mêmes bits avant $k$ et $b\_k = 0$, on en déduit $(0
 - $b\_i \coloneqq \lfloor 2 x\_{i-1} \rfloor$, qui vaut $0$ ou $1$ puisque $2 x\_{i-1} \in [0, 2[$,
 - $x\_i \coloneqq 2 x\_{i-1} - b\_i \in [0, 1[$.
 
-C'est la multiplication par 2 de la partie après la virgule : on multiplie par 2 et le bit est la partie entière du résultat. Une récurrence immédiate donne, pour tout $n \geq 0$ et tout $m \geq 0$ :
+C'est la multiplication par 2 de la partie après la virgule : on multiplie par 2 et le bit est la partie entière du résultat. Une [récurrence](/cours/misc/récurrence/#récurrence-simple) immédiate donne, pour tout $n \geq 0$ et tout $m \geq 0$ :
 
 <div>
 $$
@@ -226,6 +245,23 @@ Programme :
     rendre q et r
 ```
 
+{% code "python" %}
+
+```python
+def division_euclidienne(a, b):
+    q = 0
+    r = a
+    while r >= b:
+        r = r - b
+        q = q + 1
+    return q, r
+
+
+print(division_euclidienne(1495, 65))  # (23, 0)
+```
+
+{% endcode %}
+
 Ce programme s'arrête toujours puisque $r$ diminue strictement à chaque itération tout en restant positif. De plus, l'égalité $a = q \cdot b + r$ est vraie au départ et reste vraie après chaque itération : à la fin, on a donc bien $a = q \cdot b + r$ avec $0 \leq r < b$. Le quotient et le reste sont donc calculables.
 
 La partie entière d'un rationnel $\frac{p}{q}$ positif est le quotient de la division euclidienne de $p$ par $q$. Pour sa partie fractionnaire, on va devoir poser la division. Mais pas de panique : en base 2, c'est tout simple.
@@ -302,6 +338,28 @@ Programme :
     rendre m
 ```
 
+{% code "python" %}
+
+```python
+def division_posée_binaire(p, q, n):
+    r = p
+    m = ""
+    for _ in range(n):
+        r = 2 * r
+        if r >= q:
+            m = m + "1"
+            r = r - q
+        else:
+            m = m + "0"
+    return m
+
+
+print(division_posée_binaire(3, 5, 8))  # 10011001
+print(division_posée_binaire(1, 3, 8))  # 01010101
+```
+
+{% endcode %}
+
 La ligne `r = 2 * r`{.language-} correspond au 0 que l'on abaisse et le test `r ≥ q`{.language-} au nombre de fois où le diviseur tient dans le nouveau nombre. Le reste $r$ est toujours strictement plus petit que $q$ au début de chaque itération : il n'y a jamais besoin de soustraire $q$ plus d'une fois.
 
 Par exemple, pour $\frac{1}{3}$ les restes successifs valent $1, 2, 1, 2, \dots$ et les bits $0, 1, 0, 1, \dots$ : on a $\frac{1}{3} = (0.010101\dots)\_2$. Le développement se répète : la suite de ses bits est [ultimement périodique](/cours/misc/ensembles-fonctions/ensembles/#suites-périodiques), c'est-à-dire qu'à partir d'un certain rang, le même motif de bits se répète indéfiniment.
@@ -324,6 +382,31 @@ Programme :
     rendre le dernier bit de w
 ```
 
+{% code "python" %}
+
+```python
+# utilise bin, division_euclidienne et division_posée_binaire
+P = 11  # p et q sont fixés : un rationnel, un algorithme
+Q = 6
+
+
+def rationnel_p_q(m):
+    k, r = division_euclidienne(P, Q)
+    if m == "0":
+        return bin(k)
+    i = 0
+    for bit in m:  # l'entier dont m est l'écriture binaire
+        i = 2 * i + int(bit)
+    w = division_posée_binaire(r, Q, i)
+    return w[-1]
+
+
+print(rationnel_p_q("0"))  # 1, la partie entière de 11/6
+print([rationnel_p_q(bin(i)) for i in range(1, 9)])  # ['1', '1', '0', '1', '0', '1', '0', '1']
+```
+
+{% endcode %}
+
 Les entiers $p$ et $q$ étant fixés, ce programme a une description finie et il s'arrête pour toute entrée puisque `division-euclidienne`{.language-} et `division-posée-binaire`{.language-} s'arrêtent toujours. Il rend $\operatorname{bin}(\lfloor x \rfloor)$ pour l'entrée $0$ et le $i$-ème bit après la virgule de $x$ pour l'entrée $\operatorname{bin}(i)$ : $x$ est calculable. Un rationnel négatif $x$ est calculable puisque $-x$ l'est. On en conclut :
 
 <span id="rationnels-calculables"></span>
@@ -334,7 +417,7 @@ Tous les rationnels sont calculables.
 
 ## Nombres réels
 
-On a vu avec $\frac{1}{3}$ que le développement binaire d'un rationnel peut se répéter : il est alors [ultimement périodique](/cours/misc/ensembles-fonctions/ensembles/#suites-périodiques). Les réels dont le développement ne se répète jamais sont dits irrationnels :
+On a vu avec $\frac{1}{3}$ que le développement binaire d'un rationnel peut se répéter : il est alors ultimement périodique. Les réels dont le développement ne se répète jamais sont dits irrationnels :
 
 <span id="irrationnel"></span>
 
@@ -409,7 +492,7 @@ Il existe des réels non calculables.
 
 {% endproposition %}
 {% details "preuve", "open" %}
-On a vu [qu'il existait au plus un nombre dénombrable de programmes](../../programmes-données/#proposition-nb-dénombrable-algorithmes), donc au plus autant de programmes que de nombres entiers. Il ne peut y avoir d'[injection](/cours/misc/ensembles-fonctions/fonctions/#injection) associant à chaque réel son algorithme.
+On a vu que [l'ensemble des programmes](../../programmes-données/#proposition-nb-dénombrable-algorithmes) est [dénombrable](/cours/misc/ensembles-fonctions/cardinaux/#dénombrable) : il y a au plus autant de programmes que de nombres entiers. Il ne peut y avoir d'[injection](/cours/misc/ensembles-fonctions/fonctions/#injection) associant à chaque réel son algorithme.
 {% enddetails %}
 
 Le fait qu'il y ait des infinis plus ou moins gros est un résultat que l'on doit à Cantor et qui est très profond.
@@ -453,7 +536,7 @@ Certains développements binaires infinis, ceux qui se répètent, s'écrivent e
 <span id="suite-périodique"></span>
 
 {% proposition %}
-Soit $(b\_i)\_{i \geq 1}$ une suite de bits [périodique](/cours/misc/ensembles-fonctions/ensembles/#suites-périodiques) de période $p \geq 1$, c'est-à-dire telle que $b\_{i + p} = b\_i$ pour tout $i \geq 1$, et soit $m \coloneqq (b\_1 \dots b\_p)\_2$ l'entier écrit par son **motif**. Alors :
+Soit $(b\_i)\_{i \geq 1}$ une suite de bits périodique de période $p \geq 1$, c'est-à-dire telle que $b\_{i + p} = b\_i$ pour tout $i \geq 1$, et soit $m \coloneqq (b\_1 \dots b\_p)\_2$ l'entier écrit par son **motif**. Alors :
 
 <div>
 $$
@@ -486,13 +569,16 @@ C'est un rationnel. La réciproque est également vraie, tout rationnel s'écrit
 <span id="rationnel-périodique"></span>
 
 {% proposition %}
-Un réel $x \in [0, 1[$ est rationnel si et seulement si son développement binaire est [ultimement périodique](/cours/misc/ensembles-fonctions/ensembles/#suites-périodiques).
+Un réel $x \in [0, 1[$ est rationnel si et seulement si son développement binaire est ultimement périodique.
 {% endproposition %}
 {% details "preuve", "open" %}
 On vient de voir qu'un développement ultimement périodique donne un rationnel.
 
-Réciproquement, si $x = \frac{r_0}{q}$ avec $0 \leq r_0 < q$, notons $b\_i$ le bit ajouté et $r\_i$ la valeur de `r`{.language-} à la fin de la $i$-ème itération de [`division-posée-binaire`](#division-posée) appelé avec $r\_0$ et $q$. Le bit $b\_i$ et le reste $r\_i$ ne dépendent que du reste précédent $r\_{i-1}$, qui ne peut prendre que $q$ valeurs : il existe donc deux indices $n\_0 < n\_0 + p$ tels que $r\_{n\_0} = r\_{n\_0 + p}$ et, à partir de là, les bits et les restes se répètent avec une période $p$.
+Réciproquement, si $x = \frac{r_0}{q}$ avec $0 \leq r_0 < q$, notons $b\_i$ le bit ajouté et $r\_i$ la valeur de `r`{.language-} à la fin de la $i$-ème itération de [`division-posée-binaire`](#division-posée) appelé avec $r\_0$ et $q$. Le bit $b\_i$ et le reste $r\_i$ ne dépendent que du reste précédent $r\_{i-1}$, qui ne peut prendre que $q$ valeurs : d'après le [principe des tiroirs](/cours/misc/ensembles-fonctions/cardinaux/#principe-tiroirs), il existe donc deux indices $n\_0 < n\_0 + p$ tels que $r\_{n\_0} = r\_{n\_0 + p}$ et, à partir de là, les bits et les restes se répètent avec une période $p$.
 {% enddetails %}
+{% retenir %}
+Les rationnels sont exactement les réels dont le développement binaire de la partie fractionnaire est ultimement périodique. Les irrationnels sont donc bien les réels qui ne s'écrivent pas $\frac{p}{q}$ avec $p$ et $q$ entiers.
+{% endretenir %}
 
 Tout rationnel positif $x$ est donc la somme de sa partie entière, d'une fraction qui s'arrête (de dénominateur une puissance de 2) et d'une fraction périodique. On peut ainsi le décrire par un nombre fini de mots binaires plutôt que par sa fraction :
 
