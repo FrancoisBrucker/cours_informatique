@@ -107,7 +107,7 @@
 <div class="pl-8 mb-2 mr-8"><strong>Prérequis</strong></div>
 <div class="pl-8 mr-8">
 <p>Comme ce n'est pas le sujet de ce cours, on va supposer que vous avez des connaissances intuitives sur les ensembles et les fonctions. Cependant, lorsque l'on abordera ces notions pour la première fois, on vous renverra aux définitions formelles du <a href="/cours_informatique/cours/misc/ensembles-fonctions/">cours sur les ensembles</a>.</p>
-<p>Ce cour est technique et n'est pas un pré-requis indispensable à la compréhension de cette partie relativement informelle sur ce qu'est un algorithme, mais pour je ne peux que vous conseiller de le lire pour comprendre comment tout peut être déduit de rien.</p>
+<p>Ce cours est technique et n'est pas un pré-requis indispensable à la compréhension de cette partie relativement informelle sur ce qu'est un algorithme, mais je ne peux que vous conseiller de le lire pour comprendre comment tout peut être déduit de rien.</p>
 </div>
 </div>
 <h2 id="algorithme"><span id="algorithme"></span> Algorithme ?</h2>
@@ -218,7 +218,7 @@ Si on trouve un tel élément, afficher "J'ai trouvé ton entier dans la liste !
 <li>L'utilisateur n'existe pas : un programme doit exister en tant que tel. Les entrées (demander des choses à l'utilisateur) et les sorties (afficher des résultats) sont abstraites :
 <ul>
 <li>on parle de paramètres d'entrée du programme</li>
-<li>on parle de sortie du programme (le programme rend quelque chose, comme une fonction)</li>
+<li>on parle de sortie du programme (le programme rend quelque chose, comme une <a href="/cours_informatique/cours/misc/ensembles-fonctions/fonctions/">fonction</a>)</li>
 </ul>
 </li>
 </ol>
@@ -917,7 +917,7 @@ $$
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
 <div class="pl-8 mr-8">
 <ol>
-<li>Montrez que la fonction qui associe à l'entier $m \geq 1$ le mot $w$ tel que l'écriture binaire de $m$ soit $1w$ est une bijection de $\mathbb{N} \backslash \{0\}$ dans $\{0, 1\}^\star$.</li>
+<li>Montrez que la fonction qui associe à l'entier $m \geq 1$ le mot $w$ tel que l'écriture binaire de $m$ soit $1w$ est une <a href="/cours_informatique/cours/misc/ensembles-fonctions/fonctions/#bijection">bijection</a> de $\mathbb{N} \backslash \{0\}$ dans $\{0, 1\}^\star$.</li>
 <li>En déduire une bijection de $\mathbb{N}$ dans $\{0, 1\}^\star$.</li>
 </ol>
 </div>
@@ -986,7 +986,7 @@ $$
 <p>La fonction $n \mapsto n + 1$ est une bijection de $\mathbb{N}$ dans $\mathbb{N} \backslash \{0\}$ : en la composant avec la bijection précédente, on associe à $n \in \mathbb{N}$ le mot $w$ tel que l'écriture binaire de $n + 1$ soit $1w$. C'est une bijection de $\mathbb{N}$ dans $\{0, 1\}^\star$, le mot vide ayant le numéro 0.</p>
 </li>
 </ol>
-<p>On obtient la numérotation $\varepsilon$, $0$, $1$, $00$, $01$, $10$, $11$, $000$, <em>etc</em> : les mots sont rangés par longueur croissante puis, à longueur égale, dans l'ordre du dictionnaire. C'est le cas particulier de l'alphabet $\{0, 1\}$ de la <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-d%C3%A9nombrable">numérotation des mots d'un alphabet quelconque</a>.</p>
+<p>On obtient la numérotation $\varepsilon$, $0$, $1$, $00$, $01$, $10$, $11$, $000$, <em>etc</em> : les mots sont rangés par longueur croissante puis, à longueur égale, dans l'<a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#ordre-lexicographique">ordre du dictionnaire</a>. C'est le cas particulier de l'alphabet $\{0, 1\}$ de la <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-d%C3%A9nombrable">numérotation des mots d'un alphabet quelconque</a>.</p>
 </div>
 </details>     
 </div>
@@ -1115,7 +1115,7 @@ $$
 <p>Le <strong><em>point de vue du mathématicien</em></strong> qui privilégiera les entiers :</p>
 <ul>
 <li>un programme est une procédure prenant un entier en paramètre et dont le fonctionnement est décrit par un texte. S'il s'arrête, il rend un entier</li>
-<li>un algorithme est une <a href="/cours_informatique/cours/misc/ensembles-fonctions/fonctions/">fonction</a> de $\mathbb{N}$ dans $\mathbb{N}$, mais une fonction particulière : celle dont le calcul peut être décrit par un texte, c'est-à-dire par une suite d'instructions élémentaires</li>
+<li>un algorithme est une fonction de $\mathbb{N}$ dans $\mathbb{N}$, mais une fonction particulière : celle dont le calcul peut être décrit par un texte, c'est-à-dire par une suite d'instructions élémentaires</li>
 </ul>
 <p>Le <strong><em>point de vue de l'informaticien</em></strong> privilégiera les mots de $\{0, 1\}$ :</p>
 <ul>

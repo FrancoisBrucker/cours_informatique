@@ -98,11 +98,11 @@
   </div>
   
 
-  <p>Trouver une fonction ou un nombre qu'on ne peut pas calculer est un exercice mental compliqué. En effet, si l'on pense à un nombre précis, on lui associe une définition et donc très souvent un moyen de le construire. Mais ces objets existent puisqu'il y a strictement plus de fonctions et de réels que d'algorithmes.</p>
+  <p>Trouver une fonction ou un nombre qu'on ne peut pas calculer est un exercice mental compliqué. En effet, si l'on pense à un nombre précis, on lui associe une définition et donc très souvent un moyen de le construire. Mais ces objets existent puisqu'il y a <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#non-d%C3%A9nombrable">strictement plus</a> de <a href="/cours_informatique/cours/misc/ensembles-fonctions/fonctions/">fonctions</a> et de réels que d'algorithmes.</p>
 <p>Nous allons donner un exemple de chaque ci-après.</p>
 <h2 id="un-nombre-non-calculable-omega-de-chaitin">Un nombre non calculable : $\Omega$ de Chaitin</h2>
 <p>Nous allons montrer un nombre non calculable, dérivé du célèbre <a href="https://fr.wikipedia.org/wiki/Om%C3%A9ga_de_Chaitin">nombre oméga de Chaitin</a>, lui aussi non calculable.</p>
-<p>Rangeons tous les programmes sans paramètre par longueur croissante puis, à longueur égale, dans l'ordre lexicographique (c'est la <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-d%C3%A9nombrable">numérotation des mots d'un alphabet</a>). Nommons les programmes selon cet ordre : $P_1$ le premier programme, $P_2$ le second, etc.</p>
+<p>Rangeons tous les programmes sans paramètre par longueur croissante puis, à longueur égale, dans l'<a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#ordre-lexicographique">ordre lexicographique</a> (c'est la <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-d%C3%A9nombrable">numérotation des mots d'un alphabet</a>). Nommons les programmes selon cet ordre : $P_1$ le premier programme, $P_2$ le second, etc.</p>
 <p>Le nombre $\Omega$ est un réel entre 0 et 1 tel que son $i$-ème bit soit :</p>
 <ul>
 <li>égal à 1 si le programme $P_i$ s'arrête</li>
@@ -174,7 +174,7 @@
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>En <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-d%C3%A9nombrable">rangeant tous les textes possibles</a> par longueur puis par ordre lexicographique : d'abord les textes à 1 caractère, puis les textes à 2 caractères, etc. on va forcément trouver l'algorithme trivial qui donne une réponse. Parmi tous les textes plus petits ou égaux à l'algorithme trivial (le nôtre possède, on l'a vu $\log_{10}(n) + 42 + 2$ caractères), il y en a un nombre fini, on peut en extraire tous les programmes (facile, ce sont les textes qui veulent dire quelque chose algorithmiquement) et notre algorithme minimum est dedans.</p>
+<p>En rangeant tous les textes possibles par longueur puis par ordre lexicographique : d'abord les textes à 1 caractère, puis les textes à 2 caractères, etc. on va forcément trouver l'algorithme trivial qui donne une réponse. Parmi tous les textes plus petits ou égaux à l'algorithme trivial (le nôtre possède, on l'a vu $\log_{10}(n) + 42 + 2$ caractères), il y en a un nombre fini, on peut en extraire tous les programmes (facile, ce sont les textes qui veulent dire quelque chose algorithmiquement) et notre algorithme minimum est dedans.</p>
 </div>
 </details>     
 </div>
