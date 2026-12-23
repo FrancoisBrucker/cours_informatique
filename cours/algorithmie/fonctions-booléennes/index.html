@@ -1494,7 +1494,7 @@ TBD voir ce qu'il faut modifier.</p>
                    AND<span class="token punctuation">(</span>OR<span class="token punctuation">(</span>r<span class="token punctuation">,</span> a<span class="token punctuation">)</span><span class="token punctuation">,</span>
                           z<span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
     <span class="token keyword">rendre</span> z</code></pre>
-<p>La complexité de l'algorithme est en $\mathcal(O)(n^2)$ et on a :</p>
+<p>La complexité de l'algorithme est en $\mathcal{O}(n^2)$ et on a :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
@@ -1509,52 +1509,109 @@ TBD voir ce qu'il faut modifier.</p>
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>Les meilleurs algorithmes connus pour effectuer la multiplication sont en $\mathcal(O)(n\ln(n))$ mais ne sont presque jamais implémenté car leurs valeurs ajoutées est asymptotique et est atteinte pour des nombres trop grand par rapport aux nombres utilisés.</p>
+<p>Les meilleurs algorithmes connus pour effectuer la multiplication sont en $\mathcal{O}(n\ln(n))$ mais ne sont presque jamais implémenté car leurs valeurs ajoutées est asymptotique et est atteinte pour des nombres trop grand par rapport aux nombres utilisés.</p>
 </div>
 </div>
 <h4 id="division-euclidienne">Division euclidienne</h4>
-<p>On utilise la <a href="https://fr.wikipedia.org/wiki/Division_pos%C3%A9e">division posée</a>. Les nombres binaires simplifient grandement le calcul car il suffit de faire des soustractions.</p>
-<p>La complexité de l'algorithme est en $\mathcal(O)(n^2)$.</p>
-<pre><code>  100101 | 001011
-  -------|-----
-         | 000011
-  1      | ^
-  10     |  ^
-  100    |   ^
-  1001   |    ^
-  10010  |
- - 1011  |     ^
- ------  |     |
-    111  |     |
-    1111 |     |
-  - 1011 |      ^
-  ------ |      |
-    0100 |      |
+<p>On utilise la <a href="../1-algorithme/bases-th%C3%A9oriques/calculabilit%C3%A9/nombres-calculables/#division-pos%C3%A9e">division posée en base 2</a> : on abaisse un à un les bits du dividende en partant du bit de poids fort et, comme en base 2 le diviseur tient au plus une fois dans le nouveau nombre, il suffit de faire des soustractions.</p>
+<pre><code>  100101 | 1011
+-  1011  |------
+  ------ | 11
+  001111 |
+-   1011 |
+    ---- |
+    0100 |
 </code></pre>
-<p>On trouve que : $0b100101 / 0b1011 = 0b11$ et $0b100101 \bmod 0b1011 = 100$</p>
-<p>$37 / 11 = 3$ et $37 \bmod 11 = 4$</p>
-<p>Ci après une version non signée :</p>
-<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode">
-<span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">FOIS</span><span class="token punctuation">(</span><span class="token parameter variable">x</span><span class="token punctuation">:</span> [<span class="token parameter variable">bit</span><span class="token punctuation">:</span> <span class="token type class-name">n</span>]<span class="token punctuation">,</span> <span class="token parameter variable">y</span><span class="token punctuation">:</span> [<span class="token parameter variable">bit</span><span class="token punctuation">:</span> <span class="token type class-name">n</span>]<span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name"><span class="token punctuation">(</span>[bit: n]<span class="token punctuation">,</span> [bit: n]<span class="token punctuation">)</span></span></span>
+<p>On trouve que : $0b100101 \operatorname{/\!/} 0b1011 = 0b11$ et $0b100101 \bmod 0b1011 = 0b100$, c'est-à-dire $37 \operatorname{/\!/} 11 = 3$ et $37 \bmod 11 = 4$.</p>
+<p>Ci-après une version non signée. On suppose $u(b) &gt; 0$ et, sans perte de généralité (il suffit d'ajouter un 0 aux tableaux), que le bit de poids fort de <code class="language-">b</code> est nul : on a alors $u(b) &lt; 2^{n-1}$ et le reste décalé d'un bit tient toujours sur $n$ bits.</p>
+<div id="algorithme-division-euclidienne-binaire"></div>
+<pre class="language-pseudocode" tabindex="0" data-language="pseudocode"><code class="language-pseudocode"><span class="token signature"><span class="token builtin">algorithme</span> <span class="token function">DIVISION</span><span class="token punctuation">(</span><span class="token parameter variable">a</span><span class="token punctuation">:</span> [<span class="token parameter variable">bit</span><span class="token punctuation">:</span> <span class="token type class-name">n</span>]<span class="token punctuation">,</span> <span class="token parameter variable">b</span><span class="token punctuation">:</span> [<span class="token parameter variable">bit</span><span class="token punctuation">:</span> <span class="token type class-name">n</span>]<span class="token punctuation">)</span> <span class="token operator">→</span> <span class="token type class-name"><span class="token punctuation">(</span>[bit: n]<span class="token punctuation">,</span> [bit: n]<span class="token punctuation">)</span></span></span>
 
-    q <span class="token operator">←</span> tableau de <span class="token builtin">bit</span> de taille <span class="token variable parameter">x</span><span class="token punctuation">.</span>longueur
+    q <span class="token operator">←</span> tableau de <span class="token builtin">bit</span> de taille n
     q<span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token number">0</span>
 
-    r <span class="token operator">←</span> tableau de <span class="token builtin">bit</span> de taille <span class="token variable parameter">x</span><span class="token punctuation">.</span>longueur
+    r <span class="token operator">←</span> tableau de <span class="token builtin">bit</span> de taille n
     r<span class="token punctuation">[</span><span class="token punctuation">:</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token number">0</span>
 
-    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">k</span> <span class="token mot-boucle keyword">de</span></span> <span class="token punctuation">[</span><span class="token number">1</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> <span class="token variable parameter">x</span><span class="token punctuation">.</span>longueur<span class="token punctuation">]</span><span class="token punctuation">:</span>
-            q <span class="token operator">←</span> q <span class="token operator">&lt;&lt;</span> <span class="token number">1</span>
-            q<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">x</span><span class="token punctuation">[</span><span class="token operator">-</span><span class="token variable parameter">k</span><span class="token punctuation">]</span>
-
-            r <span class="token operator">←</span> r <span class="token operator">&lt;&lt;</span> <span class="token number">1</span>
-            <span class="token keyword">si</span> u<span class="token punctuation">(</span>q<span class="token punctuation">)</span> <span class="token operator">≥</span> u<span class="token punctuation">(</span><span class="token variable parameter">y</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
-                q <span class="token operator">←</span> q <span class="token operator">-</span> <span class="token variable parameter">y</span>
-                r<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token number">1</span>
-            <span class="token keyword">sinon</span><span class="token punctuation">:</span>
-                r<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token number">0</span>
+    <span class="token boucle"><span class="token mot-boucle keyword">pour chaque</span> <span class="token variable parameter">i</span> <span class="token mot-boucle keyword">de</span></span> retournement de <span class="token punctuation">[</span><span class="token number">0</span> <span class="token punctuation">.</span><span class="token punctuation">.</span> n<span class="token punctuation">[</span><span class="token punctuation">:</span>
+        r <span class="token operator">←</span> r <span class="token operator">&lt;&lt;</span> <span class="token number">1</span>
+        r<span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token variable parameter">a</span><span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span>
+        <span class="token keyword">si</span> u<span class="token punctuation">(</span>r<span class="token punctuation">)</span> <span class="token operator">≥</span> u<span class="token punctuation">(</span><span class="token variable parameter">b</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            r <span class="token operator">←</span> r <span class="token operator">-</span> <span class="token variable parameter">b</span>
+            q<span class="token punctuation">[</span><span class="token variable parameter">i</span><span class="token punctuation">]</span> <span class="token operator">←</span> <span class="token number">1</span>
 
     <span class="token keyword">rendre</span> <span class="token punctuation">(</span>q<span class="token punctuation">,</span> r<span class="token punctuation">)</span></code></pre>
+<p>À chaque itération, on abaisse le bit <code class="language-">a[i]</code> à droite du reste (<code class="language-">r ← r &lt;&lt; 1</code> puis <code class="language-">r[0] ← a[i]</code>, ce qui donne $u(r) \leftarrow 2u(r) + a[i]$) et on soustrait le diviseur s'il tient dans le reste. Le bit d'indice <code class="language-">i</code> du quotient vaut 1 si l'on a soustrait <code class="language-">b</code> à cette itération et 0 sinon.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Si $u(b) &gt; 0$ et que le bit de poids fort de $b$ est nul, l'algorithme <code class="language-">DIVISION(a: [bit: n], b: [bit: n])</code> rend le couple $(q, r)$ tel que $u(q) = u(a) \operatorname{/\!/} u(b)$ et $u(r) = u(a) \bmod u(b)$, en $\mathcal{O}(n^2)$ opérations sur les bits.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>La boucle fait $n$ itérations, chacune avec un décalage, une comparaison et une soustraction sur des tableaux de $n$ bits, en $\mathcal{O}(n)$ opérations : la complexité est en $\mathcal{O}(n^2)$.</p>
+<p>Pour l'exactitude, notons $B \coloneqq u(b)$ et, pour $0 \leq k \leq n$, $A_k$ et $Q_k$ les entiers formés des bits de $a$ et de $q$ d'indices supérieurs ou égaux à $k$ :</p>
+<div>
+$$
+\begin{cases}
+A_k \coloneqq \sum_{j = k}^{n-1} a[j] \cdot 2^{j-k}\\
+Q_k \coloneqq \sum_{j = k}^{n-1} q[j] \cdot 2^{j-k}
+\end{cases}
+$$
+</div>
+<p>On a $A_n = Q_n = 0$, $A_0 = u(a)$, $Q_0 = u(q)$ en fin d'algorithme et, pour $0 \leq k &lt; n$ :</p>
+<div>
+$$
+\begin{cases}
+A_k = 2 \cdot A_{k+1} + a[k]\\
+Q_k = 2 \cdot Q_{k+1} + q[k]
+\end{cases}
+$$
+</div>
+<p>Montrons <a href="../1-algorithme/probl%C3%A8me-preuve/#invariant-boucle">l'invariant de boucle</a> suivant : à la fin de l'itération d'indice <code class="language-">i</code>, on a :</p>
+<div>
+$$
+\begin{cases}
+0 \leq u(r) < B\\
+A_i = B \cdot Q_i + u(r)
+\end{cases}
+$$
+</div>
+<p>Notons $R$ la valeur de $u(r)$ au début de l'itération d'indice $i$. On a $0 \leq R &lt; B$ et $A_{i+1} = B \cdot Q_{i+1} + R$ : pour la première itération ($i = n-1$) car $R = 0$ et $A_n = Q_n = 0$, et pour les suivantes car c'est l'invariant à la fin de l'itération précédente (d'indice $i+1$). On en déduit :</p>
+<div>
+$$
+A_i = 2 \cdot A_{i+1} + a[i] = B \cdot 2Q_{i+1} + (2R + a[i])
+$$
+</div>
+<p>avec $0 \leq 2R + a[i] \leq 2(B-1) + 1 &lt; 2B &lt; 2^n$ : le décalage ne fait pas perdre de bit et, après les deux premières lignes de la boucle, $u(r) = 2R + a[i]$. Deux cas sont possibles :</p>
+<ul>
+<li>si $2R + a[i] &lt; B$, on a $q[i] = 0$ et $R' = 2R + a[i]$ : $A_i = B \cdot Q_i + R'$ avec $0 \leq R' &lt; B$,</li>
+<li>si $2R + a[i] \geq B$, on a $q[i] = 1$ et $R' = 2R + a[i] - B$ : $A_i = B \cdot (2Q_{i+1} + 1) + R' = B \cdot Q_i + R'$ avec $0 \leq R' &lt; B$.</li>
+</ul>
+<p>où $R'$ est la valeur de $u(r)$ à la fin de l'itération. L'invariant est vérifié. À la fin de la dernière itération, d'indice $0$, on a donc $u(a) = B \cdot u(q) + u(r)$ avec $0 \leq u(r) &lt; B$ : par unicité de la <a href="../1-algorithme/bases-th%C3%A9oriques/calculabilit%C3%A9/nombres-calculables/#proposition-division-euclidienne">division euclidienne</a>, $u(q) = u(a) \operatorname{/\!/} B$ et $u(r) = u(a) \bmod B$.</p>
+</div>
+</details>     
+</div>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
   <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>

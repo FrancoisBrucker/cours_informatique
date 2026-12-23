@@ -144,6 +144,9 @@ should be used.</em>&quot; (Donald Knuth, 1969)</p>
 </div>
 </div>
 <h2 id="nombres-pseudo-aleatoires">Nombres pseudo-aléatoires</h2>
+<blockquote>
+<p>enfin, il n'existe pas d'algo qui marche avec une complexité sauf pour les puissance de 2. Si on veut ce genre de chose il faut soit tricher soit ruser. Commençons par tricher, ie. presque équiprobable.</p>
+</blockquote>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-fuchsia-500 bg-fuchsia-100">
   <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-fuchsia-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
     <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"></path>
@@ -170,22 +173,18 @@ should be used.</em>&quot; (Donald Knuth, 1969)</p>
 TBD si aléatoire pour les humains alors ce n'est pas uniforme qu'on cherche c'est même proportions.
 répartition non uniforme <a href="https://www.youtube.com/watch?v=XP-QED-VYp0">https://www.youtube.com/watch?v=XP-QED-VYp0</a> ou encore <a href="https://www.youtube.com/watch?v=xA2DkYIiLTM">https://www.youtube.com/watch?v=xA2DkYIiLTM</a> Permet de voir si les données sont générées aléatoirement ou pas <a href="https://fr.wikipedia.org/wiki/Loi_de_Benford">https://fr.wikipedia.org/wiki/Loi_de_Benford</a> <a href="https://www.youtube.com/watch?v=xA2DkYIiLTM">https://www.youtube.com/watch?v=xA2DkYIiLTM</a></p>
 </blockquote>
-<h2 id="complexite-et-aleatoire">Complexité et aléatoire</h2>
-<p>Terminons cette partie par un résultat qui démontre lorsqu'un algorithme utilisant l'aléatoire est borné.</p>
+<h2 id="projet-code">Projet code</h2>
 <blockquote>
-<p>TBD toute suite infinie fixée est de proba 0, mais toutes celles qui commencent par est &gt; 0 (c'est une partition de l'espace) donc s'il existe une suite qui ne fini jamais on peut grandir notre algo aussi longtemps que l'on veut.
-on est allé un peut vite
-Ici borne = s'arrête tout le temps
-différent de s'arrête pour toute suite infinie de random. Donner thm. a une complexité = borné &lt;=&gt; s'arrête sur toute suite infini.
-donc ici juste complexité en moyenne qui est utile + proba que ça prenne plus que K opérations.</p>
+<p>On vérifie tout ça expérimentalement.</p>
 </blockquote>
-<blockquote>
-<p>enfin, il n'existe pas d'algo qui marche avec une complexité sauf pour les puissance de 2. Si on veut ce genre de chose il faut soit tricher soit ruser. Commençons par tricher, ie. presque équiprobable.</p>
-</blockquote>
-<h2 id="randomized-algorithms">Randomized algorithms</h2>
-<blockquote>
-<p>TBD une intro introductive.</p>
-</blockquote>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-fuchsia-500 bg-fuchsia-100">
+  <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-fuchsia-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"></path>
+  </svg>
+<div class="pl-8 mr-8">
+<p><a href="projet-code/">projet (code)</a></p>
+</div>
+</div>
 
 
 </article>

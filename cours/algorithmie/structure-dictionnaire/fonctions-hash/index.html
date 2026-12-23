@@ -98,7 +98,10 @@
   </div>
   
 
-  <p>Le but d'une fonction de hachage est d'associer un entier borné à tout objet. Son utilité est de permettre de distinguer rapidement deux objets avec une forte probabilité. Les fonctions de hash sont utilisés tous les jours par des millions de personnes et encore plus d'ordinateurs. Une des fonctions de hash la plus utilisée est la famille de fonction <a href="https://fr.wikipedia.org/wiki/Secure_Hash_Algorithm">sha</a>.</p>
+  <blockquote>
+<p>TBD : <strong>table de hachage</strong> : on répartit $n$ éléments uniformément et indépendamment dans $m$ cases. Le nombre d'éléments dans une case donnée suit une loi $\mathcal{B}(n, \frac{1}{m})$, très proche d'une loi de Poisson de paramètre $\lambda = \frac{n}{m}$ lorsque $n$ et $m$ sont grands. Pour $n = m$ (donc $\lambda = 1$), une case est vide avec une probabilité d'environ $e^{-1} \simeq 0.37$ et contient au moins 3 éléments avec une probabilité d'environ $0.08$ : plus d'un tiers des cases sont inutilisées alors qu'il y a autant d'éléments que de cases.</p>
+</blockquote>
+<p>Le but d'une fonction de hachage est d'associer un entier borné à tout objet. Son utilité est de permettre de distinguer rapidement deux objets avec une forte probabilité. Les fonctions de hash sont utilisés tous les jours par des millions de personnes et encore plus d'ordinateurs. Une des fonctions de hash la plus utilisée est la famille de fonction <a href="https://fr.wikipedia.org/wiki/Secure_Hash_Algorithm">sha</a>.</p>
 <h2 id="definitions">Définitions</h2>
 <p>On peut définir <a href="https://fr.wikipedia.org/wiki/Fonction_de_hachage">une fonction de hachage</a> $f$ comme étant :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">

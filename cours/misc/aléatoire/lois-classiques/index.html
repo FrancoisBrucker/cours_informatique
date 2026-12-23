@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Lois de probabilités classiques</title>
+
+    
+
+    <link href="https://prismjs.catppuccin.com/latte.css" rel="stylesheet">
+
+    <link href="/cours_informatique/assets/node_modules/prismjs/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet">
+    <script src="/cours_informatique/assets/node_modules/prismjs/plugins/line-numbers/prism-line-numbers.min.js"></script>
+    
+    <link href="/cours_informatique/assets/stylesheets/main.css" rel="stylesheet">
+
+  </head>
+  <body>
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [
+            [
+              '$', '$'
+            ],
+            [
+              '\\(', '\\)'
+            ]
+          ]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
+
+      function goTop() {
+        window.scrollTo({top: 0});
+      }
+      function goBottom() {
+        window.scrollTo({top: document.body.scrollHeight});
+      }
+    </script>
+    <script type="text/javascript" id="MathJax-script" src="/cours_informatique/assets/node_modules/mathjax/es5/tex-svg-full.js"></script>
+
+    <header class="border-b-2 border-gray-200 mb-4">
+      <div class="max-w-[1200px] mx-auto px-4 relative">
+        <div class="min-h-[50px] flex justify-between items-center">
+          <a class="mx-2 inline-flex items-center gap-1" href="/cours_informatique/"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path></svg>Home</a>
+        </div>
+
+        <div class="min-h-[50px] flex justify-center items-center absolute right-0 top-0">
+          <a class="mx-2 inline-flex items-center gap-1" href="/cours_informatique/recherche/" title="Rechercher dans le site"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"></path></svg>Recherche</a>
+          <button onclick="goTop()" id="myBtn" title="Go to top">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11.25l-3-3m0 0l-3 3m3-3v7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+
+          <button onclick="goBottom()" id="myBtn" title="Go to top">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l3 3m0 0l3-3m-3 3v-7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <main class="max-w-[1200px] mx-auto px-4">
+      
+<article data-pagefind-body="">
+
+  <h1>Lois de probabilités classiques</h1>
+  <div data-pagefind-ignore="">
+    
+
+    
+  </div>
+
+  
+  <div data-pagefind-ignore="">
+
+    
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-purple-500 bg-purple-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-purple-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z"></path>
+</svg>
+<div class="pl-8 mr-8">
+
+<a class="interne" href="/cours_informatique/cours/">Cours</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/misc/">Misc</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/misc/aléatoire/">Aléatoire</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/misc/aléatoire/lois-classiques/">Lois de probabilités classiques</a>
+
+</div>
+</div>
+
+
+    
+  </div>
+  
+
+  <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-pink-500 bg-pink-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-pink-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>Prérequis</strong></div>
+<div class="pl-8 mr-8">
+<ul>
+<li><a href="../probabilit%C3%A9s/">Probabilités discrètes</a></li>
+</ul>
+</div>
+</div>
+<p>Certaines lois de probabilités reviennent sans cesse en informatique. Elles se construisent toutes à partir de la plus simple d'entre elles, la loi d'un bit aléatoire :</p>
+<ul>
+<li>la loi de <strong>Bernoulli</strong> décrit un bit aléatoire,</li>
+<li>la loi <strong>binomiale</strong> compte le nombre de 1 parmi $n$ bits aléatoires indépendants,</li>
+<li>la loi <strong>géométrique</strong> donne le rang du premier 1 d'une suite de bits aléatoires indépendants,</li>
+<li>la loi de <strong>Poisson</strong> est la limite de la loi binomiale lorsque l'on a beaucoup de bits, chacun valant 1 rarement.</li>
+</ul>
+<p>Comme l'univers $\Omega$ sous-jacent à une variable aléatoire est le plus souvent inconnu, on ne s'intéresse pas à la façon dont une variable aléatoire est construite mais uniquement à la répartition de ses valeurs :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Loi d'une variable aléatoire)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>La <strong><em>loi</em></strong> d'une variable aléatoire discrète $X$ est la fonction qui associe à chaque valeur $x$ de $X$ sa probabilité $\Pr[X = x]$.</p>
+<p>Si $\mathcal{L}$ est une loi, on dit que $X$ <strong><em>suit la loi</em></strong> $\mathcal{L}$, et on note $X \sim \mathcal{L}$, si la loi de $X$ est $\mathcal{L}$.</p>
+</div>
+</div>
+<p>Deux variables aléatoires peuvent avoir la même loi sans être égales. Par exemple si $X$ est un bit aléatoire uniforme, les variables aléatoires $X$ et $1 - X$ ont la même loi ($\Pr[X = 0] = \Pr[1 - X = 0] = \frac{1}{2}$ et $\Pr[X = 1] = \Pr[1 - X = 1] = \frac{1}{2}$) alors qu'elles ne sont jamais égales.</p>
+<p>Toutes les quantités que nous avons définies à partir des $\Pr[X = x]$, comme l'<a href="../probabilit%C3%A9s/#esp%C3%A9rance">espérance</a>, ne dépendent que de la loi de $X$ : deux variables aléatoires de même loi ont même espérance.</p>
+<h2 id="loi-de-bernoulli"><span id="bernoulli"></span>Loi de Bernoulli</h2>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Loi de Bernoulli)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Une variable aléatoire $X$ suit une <strong><em>loi de Bernoulli</em></strong> de paramètre $p \in [0, 1]$, notée $X \sim \mathcal{B}(p)$, si elle est à valeurs dans $\{0, 1\}$ avec :</p>
+<div>
+$$
+\begin{cases}
+\Pr[X = 1] = p\\
+\Pr[X = 0] = 1 - p
+\end{cases}
+$$
+</div>
+</div>
+</div>
+<p>On appelle souvent <strong><em>succès</em></strong> l'évènement $X = 1$ et <strong><em>échec</em></strong> l'évènement $X = 0$. Un générateur de bits aléatoires uniformes suit une loi $\mathcal{B}(\frac{1}{2})$ et, plus généralement, l'<a href="../probabilit%C3%A9s/#indicatrice">indicatrice</a> $\mathbb{1}_A$ d'un évènement $A$ de probabilité $p$ suit une loi $\mathcal{B}(p)$.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Si $X \sim \mathcal{B}(p)$, alors $\mathbb{E}[X] = p$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>$\mathbb{E}[X] = 0 \cdot (1 - p) + 1 \cdot p = p$.</p>
+</div>
+</details>     
+</div>
+<p>La loi de Bernoulli modélise toute expérience aléatoire n'ayant que deux issues, un succès ou un échec :</p>
+<ul>
+<li><strong>lancer de dé</strong> : on lance un dé équilibré et on regarde si l'on obtient un 6. L'indicatrice de l'évènement « obtenir un 6 » suit une loi $\mathcal{B}(\frac{1}{6})$,</li>
+<li><strong>transmission d'un bit</strong> : on envoie un bit sur un canal qui l'inverse avec une probabilité $p$. L'indicatrice de l'évènement « le bit reçu est erroné » suit une loi $\mathcal{B}(p)$,</li>
+<li><strong>algorithme probabiliste</strong> : on exécute un algorithme qui répond correctement avec une probabilité $p$. L'indicatrice de l'évènement « la réponse est correcte » suit une loi $\mathcal{B}(p)$.</li>
+</ul>
+<p>Les lois suivantes s'obtiennent en répétant de façon indépendante ces expériences.</p>
+<h2 id="loi-binomiale"><span id="binomiale"></span>Loi binomiale</h2>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Loi binomiale)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Une variable aléatoire $X$ suit une <strong><em>loi binomiale</em></strong> de paramètres $n \in \mathbb{N}$ et $p \in [0, 1]$, notée $X \sim \mathcal{B}(n, p)$, si elle a la même loi que le nombre de succès parmi $n$ variables de Bernoulli de paramètre $p$ mutuellement indépendantes, c'est-à-dire que $X$ a la même loi que $\sum_{i=1}^n X_i$ avec $X_1, \dots, X_n$ mutuellement indépendantes et $X_i \sim \mathcal{B}(p)$.</p>
+</div>
+</div>
+<p>Par exemple, le nombre de 1 parmi $n$ bits aléatoires uniformes suit une loi $\mathcal{B}(n, \frac{1}{2})$.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Si $X \sim \mathcal{B}(n, p)$, alors pour tout $0 \leq k \leq n$ :</p>
+<div>
+$$
+\Pr[X = k] = \binom{n}{k} \cdot p^k \cdot (1-p)^{n-k}
+$$
+</div>
+<p>et $\mathbb{E}[X] = n \cdot p$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Soit $X = \sum_i X_i$ avec $X_1, \dots, X_n$ mutuellement indépendantes de loi $\mathcal{B}(p)$. Pour une suite de bits $b_1 \dots b_n$ comportant exactement $k$ fois 1, l'indépendance donne :</p>
+<div>
+$$
+\Pr[X_1 = b_1, \dots, X_n = b_n] = \prod_{i=1}^n \Pr[X_i = b_i] = p^k \cdot (1-p)^{n-k}
+$$
+</div>
+<p>L'évènement $X = k$ est la réunion disjointe de ces évènements pour les $\binom{n}{k}$ suites de $n$ bits comportant exactement $k$ fois 1, ce qui donne la première égalité.</p>
+<p>Pour l'espérance, inutile d'utiliser la formule précédente : la <a href="../probabilit%C3%A9s/#lin%C3%A9arit%C3%A9-esp%C3%A9rance">linéarité de l'espérance</a> donne directement $\mathbb{E}[X] = \sum_{i=1}^n \mathbb{E}[X_i] = n \cdot p$.</p>
+</div>
+</details>     
+</div>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Le calcul de l'espérance montre toute la puissance de la linéarité de l'espérance : il n'est pas nécessaire de connaître la loi d'une variable aléatoire pour calculer son espérance si on peut l'écrire comme une somme de variables plus simples. Notez que la linéarité ne nécessite même pas l'indépendance des $X_i$.</p>
+</div>
+</div>
+<p>La loi binomiale apparaît dès que l'on compte les succès parmi un nombre fixé d'essais indépendants ayant tous la même probabilité de succès :</p>
+<ul>
+<li><strong>erreurs de transmission</strong> : on envoie un message de $n$ bits sur un canal qui inverse chaque bit indépendamment avec une probabilité $p$. Le nombre $X$ de bits erronés suit une loi $\mathcal{B}(n, p)$ et un code capable de corriger $t$ erreurs échoue avec probabilité $\Pr[X &gt; t]$,</li>
+<li><strong>algorithme probabiliste répété</strong> : on exécute $n$ fois, indépendamment, un algorithme qui répond correctement avec une probabilité $p &gt; \frac{1}{2}$. Le nombre de bonnes réponses suit une loi $\mathcal{B}(n, p)$ et on se trompe en prenant la réponse majoritaire si ce nombre est inférieur ou égal à $\frac{n}{2}$, ce qui arrive avec une probabilité exponentiellement petite en $n$ d'après l'<a href="../probabilit%C3%A9s/#chernoff">inégalité de Chernoff</a>,</li>
+<li><strong>QCM</strong> : on répond à un QCM de $n$ questions. Si chaque réponse est juste avec probabilité $p$, indépendamment des autres, le nombre de bonnes réponses suit une loi $\mathcal{B}(n, p)$. Avec $n = 20$ : on a la moyenne si l'on a au moins 10 bonnes réponses. Si $X \sim \mathcal{B}(20, p)$ est le nombre de bonnes réponses, la probabilité d'avoir la moyenne vaut : $\Pr[X \geq 10] = \sum_{k=10}^{20} \binom{20}{k} \cdot p^k \cdot (1-p)^{20-k}$. Si l'on n'a pas révisé, on répond au hasard et la probabilité $p$ vaut l'inverse du nombre de choix par question. Pour un QCM à 3 choix avec une seule réponse juste par question, la probabilité d'avoir au moins 10 réponses justes en répondant au hasard vaut ainsi $\Pr[X \geq 10] \simeq 0.092$. C'est pourquoi on met des points négatifs pour chaque réponse fausse, $-\frac{1}{2}$ ici, de sorte qu'un élève répondant au hasard ait une note nulle en moyenne.</li>
+</ul>
+<h2 id="loi-geometrique"><span id="géométrique"></span>Loi géométrique</h2>
+<p>On répète des épreuves de Bernoulli de paramètre $p &gt; 0$ mutuellement indépendantes jusqu'à obtenir un succès, et on s'intéresse au nombre d'épreuves effectuées.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Loi géométrique)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Une variable aléatoire $X$ suit une <strong><em>loi géométrique</em></strong> de paramètre $p \in ]0, 1]$, notée $X \sim \mathcal{G}(p)$, si elle a la même loi que le rang du premier succès dans une suite d'épreuves de Bernoulli de paramètre $p$ mutuellement indépendantes.</p>
+</div>
+</div>
+<p>C'est la loi du nombre d'itérations d'un algorithme qui recommence un tirage aléatoire jusqu'à obtenir un résultat valide, lorsque chaque tirage est valide avec probabilité $p$.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Si $X \sim \mathcal{G}(p)$, alors pour tout entier $k \geq 1$ :</p>
+<div>
+$$
+\begin{cases}
+\Pr[X > k] = (1-p)^k\\
+\Pr[X = k] = (1-p)^{k-1} \cdot p
+\end{cases}
+$$
+</div>
+<p>et $\mathbb{E}[X] = \frac{1}{p}$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>L'évènement $X &gt; k$ signifie que les $k$ premières épreuves sont des échecs, ce qui arrive avec probabilité $(1-p)^k$ par indépendance. L'évènement $X = k$ signifie que les $k-1$ premières épreuves sont des échecs et la $k$-ième un succès, ce qui arrive avec probabilité $(1-p)^{k-1} \cdot p$.</p>
+<p>Comme $X$ est à valeurs entières, on peut <a href="../probabilit%C3%A9s/#esp%C3%A9rance-N">calculer son espérance</a> avec les $\Pr[X \geq k] = \Pr[X &gt; k-1]$ :</p>
+<div>
+$$
+\mathbb{E}[X] = \sum_{k \geq 1} \Pr[X \geq k] = \sum_{k \geq 1} (1-p)^{k-1} = \sum_{k \geq 0} (1-p)^{k} = \frac{1}{1 - (1-p)} = \frac{1}{p}
+$$
+</div>
+</div>
+</details>     
+</div>
+<p>Un algorithme qui recommence jusqu'à obtenir un tirage valide effectue donc en moyenne $\frac{1}{p}$ tirages, et la probabilité qu'il en effectue plus de $k$ décroît exponentiellement vite avec $k$.</p>
+<p>La loi géométrique est <strong><em>sans mémoire</em></strong> : savoir que l'on a déjà subi $m$ échecs ne change rien à la suite.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Si $X \sim \mathcal{G}(p)$, alors pour tous entiers $k, m \geq 0$ :</p>
+<div>
+$$
+\Pr[X > m + k \,\vert\, X > m] = \Pr[X > k]
+$$
+</div>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Comme l'évènement $X &gt; m + k$ est inclus dans l'évènement $X &gt; m$ :</p>
+<div>
+$$
+\Pr[X > m + k \,\vert\, X > m] = \frac{\Pr[X > m + k]}{\Pr[X > m]} = \frac{(1-p)^{m+k}}{(1-p)^m} = (1-p)^k = \Pr[X > k]
+$$
+</div>
+</div>
+</details>     
+</div>
+<p>La loi géométrique apparaît dès que l'on répète une même expérience, de façon indépendante, jusqu'au premier succès :</p>
+<ul>
+<li><strong>lancer de dé</strong> : le nombre de lancers nécessaires pour obtenir un 6 suit une loi $\mathcal{G}(\frac{1}{6})$. Il faut en moyenne 6 lancers et la probabilité de ne pas avoir obtenu de 6 après 12 lancers vaut $(\frac{5}{6})^{12} \simeq 0.11$. La loi étant sans mémoire, un joueur qui n'a pas obtenu de 6 lors des 10 premiers lancers devra encore lancer le dé 6 fois en moyenne : le 6 n'est jamais « en retard »,</li>
+<li><strong>recherche au hasard</strong> : on cherche un mot de passe parmi $N$ possibles en essayant à chaque fois un mot de passe tiré uniformément (on peut donc essayer plusieurs fois le même). Le nombre d'essais suit une loi $\mathcal{G}(\frac{1}{N})$ et vaut $N$ en moyenne,</li>
+<li><strong>collectionneur de vignettes</strong> : un album contient $N$ vignettes différentes et chaque paquet acheté contient une vignette uniformément choisie. Lorsque l'on possède déjà $i$ vignettes différentes, le nombre de paquets à acheter pour en obtenir une nouvelle suit une loi $\mathcal{G}(\frac{N - i}{N})$, d'espérance $\frac{N}{N - i}$. Le nombre total de paquets à acheter pour compléter l'album est la somme de ces $N$ variables et, par <a href="../probabilit%C3%A9s/#lin%C3%A9arit%C3%A9-esp%C3%A9rance">linéarité de l'espérance</a>, vaut en moyenne : $\sum_{i=0}^{N-1} \frac{N}{N - i} = N \cdot \sum_{j=1}^{N} \frac{1}{j} \simeq N \cdot \ln(N)$. Pour un album de $N = 100$ vignettes, il faut donc acheter en moyenne environ 519 paquets.</li>
+</ul>
+<h2 id="loi-de-poisson"><span id="poisson"></span>Loi de Poisson</h2>
+<p>On considère un très grand nombre $n$ d'épreuves de Bernoulli indépendantes, chacune ayant une très faible probabilité de succès, de telle sorte que le nombre moyen de succès $\lambda \coloneqq n \cdot p$ reste constant. Le nombre de succès suit une loi $\mathcal{B}(n, \frac{\lambda}{n})$ qui tend vers la loi suivante lorsque $n$ tend vers l'infini :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Loi de Poisson)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Une variable aléatoire $X$ suit une <strong><em>loi de Poisson</em></strong> de paramètre $\lambda &gt; 0$, notée $X \sim \mathcal{P}(\lambda)$, si elle est à valeurs dans $\mathbb{N}$ avec, pour tout entier $k \geq 0$ :</p>
+<div>
+$$
+\Pr[X = k] = e^{-\lambda} \cdot \frac{\lambda^k}{k!}
+$$
+</div>
+</div>
+</div>
+<p>C'est bien une loi de probabilité puisque ces probabilités sont positives et que leur somme vaut $e^{-\lambda} \cdot \sum_{k \geq 0} \frac{\lambda^k}{k!} = e^{-\lambda} \cdot e^{\lambda} = 1$.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Soit $\lambda &gt; 0$ et, pour $n &gt; \lambda$, $X_n \sim \mathcal{B}(n, \frac{\lambda}{n})$. Pour tout entier $k \geq 0$ :</p>
+<div>
+$$
+\lim_{n \to +\infty} \Pr[X_n = k] = e^{-\lambda} \cdot \frac{\lambda^k}{k!}
+$$
+</div>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Pour $n \geq k$, on a :</p>
+<div>
+$$
+\Pr[X_n = k] = \binom{n}{k} \cdot \left(\frac{\lambda}{n}\right)^k \cdot \left(1 - \frac{\lambda}{n}\right)^{n-k} = \frac{n \cdot (n-1) \cdots (n-k+1)}{n^k} \cdot \frac{\lambda^k}{k!} \cdot \left(1 - \frac{\lambda}{n}\right)^{n} \cdot \left(1 - \frac{\lambda}{n}\right)^{-k}
+$$
+</div>
+<p>Lorsque $n$ tend vers l'infini, $k$ étant fixé :</p>
+<ul>
+<li>$\frac{n \cdot (n-1) \cdots (n-k+1)}{n^k} = \prod_{j=0}^{k-1}\left(1 - \frac{j}{n}\right)$ tend vers 1,</li>
+<li>$\left(1 - \frac{\lambda}{n}\right)^{-k}$ tend vers 1,</li>
+<li>$\left(1 - \frac{\lambda}{n}\right)^{n} = e^{n \ln(1 - \frac{\lambda}{n})}$ tend vers $e^{-\lambda}$ puisque $n \ln(1 - \frac{\lambda}{n}) \sim n \cdot (-\frac{\lambda}{n}) = -\lambda$.</li>
+</ul>
+</div>
+</details>     
+</div>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Si $X \sim \mathcal{P}(\lambda)$, alors $\mathbb{E}[X] = \lambda$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<div>
+$$
+\mathbb{E}[X] = \sum_{k \geq 0} k \cdot e^{-\lambda} \cdot \frac{\lambda^k}{k!} = \lambda \cdot e^{-\lambda} \cdot \sum_{k \geq 1} \frac{\lambda^{k-1}}{(k-1)!} = \lambda \cdot e^{-\lambda} \cdot e^{\lambda} = \lambda
+$$
+</div>
+</div>
+</details>     
+</div>
+<p>La loi de Poisson apparaît dès que l'on compte les occurrences d'un évènement rare parmi un très grand nombre de possibilités indépendantes. Elle sert en particulier à modéliser le <strong><em>nombre d'occurrences d'un évènement par unité de temps</em></strong>, lorsque ces occurrences sont indépendantes les unes des autres et arrivent en moyenne $\lambda$ fois par unité de temps : on découpe l'unité de temps en $n$ petits intervalles, pendant chacun d'eux l'évènement se produit (au plus une fois) avec la faible probabilité $\frac{\lambda}{n}$, et on retrouve la proposition précédente lorsque $n$ tend vers l'infini :</p>
+<ul>
+<li><strong>standard téléphonique</strong> : un standard reçoit en moyenne 10 appels par heure. Le nombre $X$ d'appels reçus en une heure suit une loi $\mathcal{P}(10)$ et la probabilité de recevoir au moins 15 appels en une heure vaut $\Pr[X \geq 15] = 1 - \sum_{k=0}^{14} e^{-10} \cdot \frac{10^k}{k!} \simeq 0.083$ : cela arrive environ une heure sur douze, ce qui permet de dimensionner le nombre d'opérateurs,</li>
+<li><strong>serveur web</strong> : un serveur reçoit en moyenne 100 requêtes par seconde et peut en traiter 120. Le nombre de requêtes reçues en une seconde suit une loi $\mathcal{P}(100)$ et le serveur est saturé avec une probabilité d'environ $0.023$, c'est-à-dire plus d'une seconde par minute,</li>
+<li><strong>radioactivité</strong> : le nombre de désintégrations d'un échantillon radioactif en une minute suit une loi de Poisson : l'échantillon contient un très grand nombre d'atomes et chacun a une très faible probabilité de se désintégrer pendant cette minute.</li>
+</ul>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Historique de la loi de Poisson :</p>
+<ul>
+<li><strong>1711</strong> : <a href="https://fr.wikipedia.org/wiki/Abraham_de_Moivre">Abraham de Moivre</a> l'obtient comme approximation de la loi binomiale pour des évènements rares, sans en faire une loi à part entière,</li>
+<li><strong>1837</strong> : <a href="https://fr.wikipedia.org/wiki/Sim%C3%A9on_Denis_Poisson">Siméon Denis Poisson</a> l'obtient comme limite de la loi binomiale $\mathcal{B}(n, \frac{\lambda}{n})$ (c'est la proposition de convergence ci-dessus) dans ses <em>Recherches sur la probabilité des jugements en matière criminelle et en matière civile</em>, où il l'applique au nombre de condamnations erronées, sans la confronter à des données,</li>
+<li><strong>1860</strong> : <a href="https://fr.wikipedia.org/wiki/Simon_Newcomb">Simon Newcomb</a> l'utilise pour le nombre d'étoiles dans une petite région du ciel,</li>
+<li><strong>1898</strong> : <a href="https://fr.wikipedia.org/wiki/Ladislaus_Bortkiewicz">Ladislaus Bortkiewicz</a> la popularise dans son livre <em>Das Gesetz der kleinen Zahlen</em> (« la loi des petits nombres ») avec son premier grand succès sur des données réelles : le nombre de soldats de l'armée prussienne tués par un coup de pied de cheval, pour 10 corps d'armée sur 20 ans (1875-1894). Chaque soldat a une très faible probabilité de mourir ainsi mais les soldats sont nombreux : le nombre de morts par corps et par an suit une loi de Poisson.</li>
+</ul>
+<p>La loi porte donc le nom de Poisson alors qu'elle a été découverte avant lui : c'est un exemple de <a href="https://fr.wikipedia.org/wiki/Loi_de_Stigler">loi de Stigler</a>, selon laquelle une découverte ne porte souvent pas le nom de son premier auteur. On dit aussi, en plaisantant, qu'une découverte porte le nom du dernier à l'avoir trouvée.</p>
+</div>
+</div>
+<h2 id="conclusion">Conclusion</h2>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<table>
+<thead>
+<tr>
+<th>Loi</th>
+<th>Valeurs</th>
+<th>$\Pr[X = k]$</th>
+<th>$\mathbb{E}[X]$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bernoulli $\mathcal{B}(p)$</td>
+<td>$\{0, 1\}$</td>
+<td>$p$ si $k = 1$, $1-p$ si $k = 0$</td>
+<td>$p$</td>
+</tr>
+<tr>
+<td>Binomiale $\mathcal{B}(n, p)$</td>
+<td>$[0 .. n]$</td>
+<td>$\binom{n}{k} p^k (1-p)^{n-k}$</td>
+<td>$np$</td>
+</tr>
+<tr>
+<td>Géométrique $\mathcal{G}(p)$</td>
+<td>$\mathbb{N} \setminus \{0\}$</td>
+<td>$(1-p)^{k-1}p$</td>
+<td>$\frac{1}{p}$</td>
+</tr>
+<tr>
+<td>Poisson $\mathcal{P}(\lambda)$</td>
+<td>$\mathbb{N}$</td>
+<td>$e^{-\lambda}\frac{\lambda^k}{k!}$</td>
+<td>$\lambda$</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+
+
+</article>
+
+
+<script>
+  (function () {
+    const article = document.querySelector("main article");
+    if (!article) return;
+
+    const headings = Array.from(article.querySelectorAll("h2, h3"))
+      .filter((h) => !h.closest("details"));
+    if (headings.length < 2) return;
+
+    const used = new Set(Array.from(document.querySelectorAll("[id]"), (e) => e.id));
+    function slug(text) {
+      let base = text.normalize("NFD").replace(/[̀-ͯ]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+      let id = base, i = 2;
+      while (used.has(id)) id = base + "-" + i++;
+      used.add(id);
+      return id;
+    }
+
+    const nav = document.createElement("nav");
+    nav.id = "toc";
+    nav.setAttribute("aria-label", "Sommaire");
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = "toc-toggle";
+    button.title = "Sommaire";
+    button.setAttribute("aria-expanded", "false");
+    button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg><span>Sommaire</span>';
+
+    const list = document.createElement("ol");
+    list.id = "toc-list";
+
+    const links = [];
+    headings.forEach((h) => {
+      if (!h.id) h.id = slug(h.textContent);
+      const li = document.createElement("li");
+      li.className = "toc-" + h.tagName.toLowerCase();
+      const a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.className = "toc-link";
+      // copie du contenu du titre (formules comprises), sans liens imbriqués
+      const clone = h.cloneNode(true);
+      clone.querySelectorAll("a").forEach((inner) => inner.replaceWith(...inner.childNodes));
+      a.append(...clone.childNodes);
+      li.appendChild(a);
+      list.appendChild(li);
+      links.push(a);
+    });
+
+    // les flèches haut/bas de l'entête sont déplacées à droite du bouton du sommaire
+    const bar = document.createElement("div");
+    bar.id = "toc-bar";
+    bar.append(button);
+    document.querySelectorAll("header button[onclick]").forEach((b) => {
+      b.classList.add("toc-arrow");
+      bar.append(b);
+    });
+
+    nav.append(bar, list);
+    document.body.appendChild(nav);
+
+    const wide = window.matchMedia("(min-width: 1700px)");
+    function setOpen(open) {
+      nav.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+    }
+    setOpen(false);
+    button.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    list.addEventListener("click", (e) => {
+      if (e.target.closest("a") && !wide.matches) setOpen(false);
+    });
+
+    // mise en évidence de la section courante
+    function update() {
+      let current = 0;
+      headings.forEach((h, i) => {
+        if (h.getBoundingClientRect().top < 100) current = i;
+      });
+      links.forEach((a, i) => a.classList.toggle("active", i === current));
+    }
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => { update(); ticking = false; });
+      }
+    }, { passive: true });
+    update();
+  })();
+</script>
+
+    </main>
+
+    <footer class="min-h-[50px] border-t-2 border-gray-200 mt-4">
+      <div class="max-w-[1200px] mx-auto px-4 relative">
+        <div class="min-h-[50px] flex justify-center items-center">
+          <p>
+            Cours d'informatique de François Brucker
+          </p>
+        </div>
+        <div class="min-h-[50px] flex justify-center items-center absolute right-0 top-0">
+          <a class="mx-2" href="/cours_informatique/about">About</a>
+        </div>
+
+      </div>
+    </footer>
+
+    <script>
+      MathJax
+        .startup
+        .document
+        .getMathItemsWithin(document.body);
+    </script>
+
+  </body>
+</html>
