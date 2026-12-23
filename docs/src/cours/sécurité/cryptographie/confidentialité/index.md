@@ -51,7 +51,7 @@ Nous ne rentrerons pas en détail ici sur les moyens de générer de tels nombre
 
 Pour en savoir plus :
 
-[_True Random Number Generator_](/cours/misc/aléatoire/nombres-aléatoires)
+[_True Random Number Generator_](/cours/misc/aléatoire-old/nombres-aléatoires/)
 
 {% endinfo %}
 

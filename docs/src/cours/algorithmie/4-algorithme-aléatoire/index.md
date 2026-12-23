@@ -43,6 +43,8 @@ Ne recodez pas vos propres algorithmes pour gérer l'aléatoire : utilisez des b
 
 ## Nombres pseudo-aléatoires
 
+> enfin, il n'existe pas d'algo qui marche avec une complexité sauf pour les puissance de 2. Si on veut ce genre de chose il faut soit tricher soit ruser. Commençons par tricher, ie. presque équiprobable.
+
 {% aller %}
 [Nombres pseudo-aléatoires](./pseudo-aléatoire)
 {% endaller %}
@@ -61,17 +63,11 @@ Ne recodez pas vos propres algorithmes pour gérer l'aléatoire : utilisez des b
 > TBD si aléatoire pour les humains alors ce n'est pas uniforme qu'on cherche c'est même proportions.
 > répartition non uniforme <https://www.youtube.com/watch?v=XP-QED-VYp0> ou encore <https://www.youtube.com/watch?v=xA2DkYIiLTM> Permet de voir si les données sont générées aléatoirement ou pas <https://fr.wikipedia.org/wiki/Loi_de_Benford> <https://www.youtube.com/watch?v=xA2DkYIiLTM>
 
-## Complexité et aléatoire
 
-Terminons cette partie par un résultat qui démontre lorsqu'un algorithme utilisant l'aléatoire est borné.
-> TBD toute suite infinie fixée est de proba 0, mais toutes celles qui commencent par est > 0 (c'est une partition de l'espace) donc s'il existe une suite qui ne fini jamais on peut grandir notre algo aussi longtemps que l'on veut.
-on est allé un peut vite
-> Ici borne = s'arrête tout le temps
-> différent de s'arrête pour toute suite infinie de random. Donner thm. a une complexité = borné <=> s'arrête sur toute suite infini.
-> donc ici juste complexité en moyenne qui est utile + proba que ça prenne plus que K opérations.
+## Projet code
 
-> enfin, il n'existe pas d'algo qui marche avec une complexité sauf pour les puissance de 2. Si on veut ce genre de chose il faut soit tricher soit ruser. Commençons par tricher, ie. presque équiprobable.
+> On vérifie tout ça expérimentalement.
 
-## Randomized algorithms
-
-> TBD une intro introductive.
+{% aller %}
+[projet (code)](./projet-code/)
+{% endaller %}

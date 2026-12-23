@@ -113,7 +113,21 @@ $$
 $$
 </div>
 
+Plus généralement, les ensembles $A_1, \dots, A_n$ sont dits **_mutuellement indépendants_** si pour toute partie non vide $I \subseteq \\{1, \dots, n\\}$ :
+
+<div>
+$$
+\mathbb{P}\left(\bigcap_{i \in I} A_i\right) = \prod_{i \in I} \mathbb{P}(A_i)
+$$
+</div>
+
 {% enddefinition %}
+
+Pour $n = 2$, on retrouve la définition de deux ensembles indépendants.
+
+{% attention %}
+Il ne suffit pas que les ensembles soient indépendants deux à deux pour qu'ils soient mutuellement indépendants. Si l'on tire deux bits uniformes et indépendants, les évènements « le premier bit vaut 1 », « le second bit vaut 1 » et « les deux bits sont égaux » sont indépendants deux à deux (chaque intersection de deux d'entre eux est de probabilité $\frac{1}{4}$), mais l'intersection des trois est de probabilité $\frac{1}{4} \neq \frac{1}{8}$.
+{% endattention %}
 
 ### Conditionnement
 
@@ -240,6 +254,8 @@ Lorsque l'on parlera de :
 Les variables aléatoires discrètes s'écrivent trivialement comme une somme d'[indicatrices](https://fr.wikipedia.org/wiki/Fonction_caract%C3%A9ristique_(th%C3%A9orie_des_ensembles)) :
 
 
+<span id="indicatrice"></span>
+
 {% definition "Fonction indicatrice" %}
 La fonction $\mathbb{1}_{A}$ est appelée **_indicatrice_**, **_fonction indicatrice_** ou encore **_fonction caractéristique_** et est définie telle que :
 
@@ -289,7 +305,7 @@ $$
 
 {% enddefinition %}
 
-### Uniformité et Indépendance
+### <span id="variables-indépendantes"></span>Uniformité et Indépendance
 
 {% definition "Variable aléatoire uniforme" %}
 
@@ -299,20 +315,62 @@ Une variable aléatoire est dite **_uniforme_** si $\Pr[X = x]$ est une constant
 
 {% definition "Variables aléatoires indépendantes" %}
 
-Deux variables aléatoires $X : \Omega \rightarrow \mathcal{U}$ et $Y : \Omega \rightarrow \mathcal{U}'$ sur le même espace probabilisé sont **_indépendantes_** si les évènements qui les dirigent sont eux-mêmes indépendants, c'est-à-dire que $\mathbb{P}(X^{-1}(U) \cap Y^{-1}(V)) = \mathbb{P}(X^{-1}(U)) \cdot \mathbb{P}(Y^{-1}(V))$ quels que soient $U \subseteq \mathcal{U}$ et $V \subseteq \mathcal{U}'$.
-{% enddefinition %}
+Des variables aléatoires $X_1, \dots, X_n$ sur le même espace probabilisé sont **_mutuellement indépendantes_** si les évènements qui les dirigent sont eux-mêmes mutuellement indépendants, c'est-à-dire que les ensembles $X_1^{-1}(U_1), \dots, X_n^{-1}(U_n)$ sont mutuellement indépendants quels que soient $U_1 \subseteq \mathcal{U}_1, \dots, U_n \subseteq \mathcal{U}_n$.
 
-Comme on a rarement accès à l'espace probabilisé sous-jacent, ce qui va nous intéresser lorsque deux variables aléatoires sont indépendantes c'est la conséquence suivante (triviale) :
+{% enddefinition %}
+{% info %}
+Pour $n = 2$, on dit simplement que $X_1$ et $X_2$ sont indépendantes.
+{% endinfo %}
+
+Par exemple, les bits rendus par $n$ appels successifs à un générateur de bits aléatoires sont mutuellement indépendants.
+
+Comme on a rarement accès à l'espace probabilisé sous-jacent, ce qui va nous intéresser lorsque des variables aléatoires sont indépendantes c'est la caractérisation suivante :
 
 {% proposition %}
-Pour deux variables aléatoires indépendantes $X$ et $Y$ prenant leurs valeurs dans $\mathcal{U}$ et $\mathcal{U}'$ respectivement, on a quels que soient $U \subseteq \mathcal{U}$ et $V \subseteq \mathcal{U}'$ :
+Des variables aléatoires $X_1, \dots, X_n$ prenant leurs valeurs dans $\mathcal{U}_1, \dots, \mathcal{U}_n$ sont mutuellement indépendantes si et seulement si, quels que soient $U_1 \subseteq \mathcal{U}_1, \dots, U_n \subseteq \mathcal{U}_n$ :
 
 <div>
 $$
-\Pr[X \in U, Y \in V] = \Pr[X \in U] \cdot \Pr[Y \in V]
+\Pr[X_1 \in U_1, \dots, X_n \in U_n] = \prod_{i=1}^n \Pr[X_i \in U_i]
 $$
 </div>
+
 {% endproposition %}
+{% details "preuve", "open" %}
+
+Si les variables sont mutuellement indépendantes, l'égalité est la définition appliquée à $I = \\{1, \dots, n\\}$.
+
+Réciproquement, soient $U_1, \dots, U_n$ et une partie non vide $I \subseteq \\{1, \dots, n\\}$. En posant $U'_i \coloneqq U_i$ si $i \in I$ et $U'_i \coloneqq \mathcal{U}_i$ sinon, on a $X_i^{-1}(U'_i) = \Omega$ pour $i \notin I$ et donc :
+
+<div>
+$$
+\mathbb{P}\left(\bigcap_{i \in I} X_i^{-1}(U_i)\right) = \Pr[X_1 \in U'_1, \dots, X_n \in U'_n] = \prod_{i=1}^n \Pr[X_i \in U'_i] = \prod_{i \in I} \Pr[X_i \in U_i]
+$$
+</div>
+
+{% enddetails %}
+
+On essaiera toujours de se ramener à des variables aléatoires indépendantes car tout se simplifient avec elles et l'indépendance se "_propage_" comme le montre la proposition suivante :
+
+<span id="fonctions-indépendantes"></span>
+
+{% proposition %}
+Si $X_1, \dots, X_n$ sont des variables aléatoires mutuellement indépendantes prenant leurs valeurs dans $\mathcal{U}_1, \dots, \mathcal{U}_n$ et $f_1, \dots, f_n$ des fonctions de domaines respectifs $\mathcal{U}_1, \dots, \mathcal{U}_n$, alors les variables aléatoires $f_1(X_1), \dots, f_n(X_n)$ sont mutuellement indépendantes.
+
+{% endproposition %}
+{% details "preuve", "open" %}
+
+Pour tout ensemble $V_i$ on a $f_i(X_i)^{-1}(V_i) = X_i^{-1}(f_i^{-1}(V_i))$, c'est-à-dire que $f_i(X_i) \in V_i$ si et seulement si $X_i \in f_i^{-1}(V_i)$. L'indépendance des $X_i$ appliquée aux ensembles $f_i^{-1}(V_i) \subseteq \mathcal{U}_i$ donne alors :
+
+<div>
+$$
+\Pr[f_1(X_1) \in V_1, \dots, f_n(X_n) \in V_n] = \Pr[X_1 \in f_1^{-1}(V_1), \dots, X_n \in f_n^{-1}(V_n)] = \prod_{i=1}^n \Pr[X_i \in f_i^{-1}(V_i)] = \prod_{i=1}^n \Pr[f_i(X_i) \in V_i]
+$$
+</div>
+
+et on conclut avec la caractérisation précédente.
+
+{% enddetails %}
 
 ## <span id="espérance">Espérance
 
@@ -420,7 +478,7 @@ $$
 {% enddetails %}
 
 
-### Linéarité de l'espérance
+### <span id="linéarité-espérance"></span>Linéarité de l'espérance
 
 Sûrement la plus utilisée des propriétés de l'espérance. On ne démontrera ici que le cas qui nous est utile, à savoir pour les variables aléatoires simples, mais il se généralise au cas discret moyennant quelques résultats de convergence de séries infinies que nous ne verrons pas dans ce cours.
 
@@ -480,62 +538,265 @@ $$
 </div>
 {% enddetails %}
 
-<!-- TBD à ajouter lorsque l'on en aura besoin
+### Espérance d'un produit
 
-## Fonction génératrice
+La linéarité de l'espérance s'étend au produit lorsque les variables aléatoires sont mutuellement indépendantes :
 
-> TBD utiliser les fct génératrice pour la combinatoire.
+<span id="espérance-produit"></span>
 
-## Méthode probabiliste
-
-- simple
-- avec altération
-- lemme local de Lovász
-
-> TBD trouver un exemple pas graphe.
- 
- 
-
-## Exemple : en sécurité
-
-> TBD utile ?  sûrement à étoffer.
-
-
-En sécurité on utilisera souvent la notation suivante pour expliciter les variables aléatoires :
-
-{% definition "Variable aléatoire de loi donnée" %}
-
-On définit $u \xleftarrow{\mathbb{P}} \mathcal{U}$ comme étant une variable aléatoire :
-
-- prenant ses valeurs dans $\mathcal{U}$
-- suivant la loi de probabilité $\mathbb{P}$
-
-{% enddefinition %}
-
-Les lois de probabilités pouvant changer on les précisera si nécessaires en utilisant la notation suivante :
-
-{% definition "Probabilité d'une variable aléatoire de loi donnée" %}
+{% proposition %}
+Si $X_1, \dots, X_n$ sont des variables aléatoires **mutuellement indépendantes**, alors :
 
 <div>
 $$
-{\Pr}_{u \xleftarrow{\mathbb{P}} \mathcal{U}}[u = x] \coloneqq \Pr[(u \xleftarrow{\mathbb{P}} \mathcal{U})^{-1} = x]
+\mathbb{E}\left[\prod_{i=1}^n X_i\right] = \prod_{i=1}^n \mathbb{E}[X_i]
 $$
 </div>
 
-{% enddefinition %}
+{% endproposition %}
+{% details "preuve", "open" %}
 
-On aura typiquement :
+Les évènements $\\{X_1 = x_1, \dots, X_n = x_n\\}$, où $x_i$ parcourt les valeurs de $X_i$, forment une partition de l'univers sur chaque élément de laquelle $\prod_i X_i$ vaut $\prod_i x_i$. La proposition sur le partitionnement de l'espace et l'indépendance donnent :
 
-- $\Omega = \\{0, 1\\}^n$ l'ensemble des clés
-- probabilité uniforme
-- la variable aléatoire associée est le chiffre : $E(k, m)$
+<div>
+$$
+\begin{array}{lcl}
+\mathbb{E}\left[\prod_{i=1}^n X_i\right] &=& \sum\limits_{x_1, \dots, x_n} \left(\prod_{i=1}^n x_i\right) \cdot \Pr[X_1 = x_1, \dots, X_n = x_n]\\
+&=& \sum\limits_{x_1, \dots, x_n} \prod_{i=1}^n \left(x_i \cdot \Pr[X_i = x_i]\right)\\
+&=& \prod_{i=1}^n \left(\sum\limits_{x_i} x_i \cdot \Pr[X_i = x_i]\right)\\
+&=& \prod_{i=1}^n \mathbb{E}[X_i]
+\end{array}
+$$
+</div>
 
-Ou, si l'on s'intéresse à un couple $(m_0, m_1)$ de deux mots de longueur $L$ :
+{% enddetails %}
 
-- l'univers est tout ce qui arrive : $\Omega = \\{0, 1\\}^L \times \\{0, 1\\}^L$ et correspond aux deux mots
-- probabilité uniforme
-- les variables aléatoires :
-  - $M_0 : \Omega \rightarrow \\{0, 1\\}^L$
-  - $M_1 : \Omega \rightarrow \\{0, 1\\}^L$
 
--->
+## Inégalités utiles
+
+Lorsque l'on étudie des variables aléatoires, connaître leur espérance ne suffit pas toujours : on aimerait aussi savoir avec quelle probabilité elles s'éloignent de leurs moyennes. Les inégalités qui suivent permettent de borner ces probabilités.
+
+Ces deux inégalités sont utilisées dans une vaste game d'applications en informatique, allant de la complexité d'algorithmes aléatoires à des preuves de sécurités d'algorithmes : Sachez qu'elles existent pour les mobiliser lorsque vous en aurez besoin :
+
+{% retenir %}
+
+- L'inégalité de Markov n'utilise que l'espérance : elle s'applique à toute variable aléatoire positive mais est grossière.
+- L'inégalité de Chernoff utilise l'indépendance : la probabilité qu'une somme de bits indépendants s'éloigne de sa moyenne décroît exponentiellement vite.
+
+{% endretenir %}
+
+
+### <span id="markov"></span>Inégalité de Markov
+
+La première inégalité n'utilise que l'espérance :
+
+{% proposition "Inégalité de Markov" %}
+Si $X$ est une variable aléatoire discrète positive admettant une espérance, alors pour tout réel $t > 0$ :
+
+<div>
+$$
+\Pr[X \geq t] \leq \frac{\mathbb{E}[X]}{t}
+$$
+</div>
+
+{% endproposition %}
+{% details "preuve", "open" %}
+
+En notant $(x_i)$ les valeurs de $X$, qui sont toutes positives :
+
+<div>
+$$
+\mathbb{E}[X] = \sum_{i} x_i \cdot \Pr[X = x_i] \geq \sum_{x_i \geq t} x_i \cdot \Pr[X = x_i] \geq t \cdot \sum_{x_i \geq t} \Pr[X = x_i] = t \cdot \Pr[X \geq t]
+$$
+</div>
+
+{% enddetails %}
+
+En prenant $t = \lambda \cdot \mathbb{E}[X]$, la probabilité qu'une variable aléatoire positive dépasse $\lambda$ fois sa moyenne est au plus $\frac{1}{\lambda}$.
+
+{% attention %}
+Cette borne étant valable pour toute variable aléatoire positive, elle est souvent très grossière.
+{% endattention %}
+
+### <span id="chernoff"></span>Inégalité de Chernoff
+
+Lorsque la variable aléatoire est une somme de variables aléatoires indépendantes, on peut faire beaucoup mieux que l'inégalité de Markov en l'appliquant non pas à la somme, mais à son exponentielle :
+
+{% proposition "Inégalité de Chernoff" %}
+Soient $X_1, \dots, X_n$ des variables aléatoires **mutuellement indépendantes** et $X \coloneqq \sum_i X_i$. Pour tout réel $t$ et tout réel $\lambda > 0$ :
+
+<div>
+$$
+\Pr[X \geq t] \leq e^{-\lambda t} \cdot \prod_{i=1}^n \mathbb{E}[e^{\lambda X_i}]
+$$
+</div>
+
+{% endproposition %}
+{% details "preuve", "open" %}
+
+La fonction exponentielle étant strictement croissante, l'inégalité de Markov appliquée à la variable aléatoire positive $e^{\lambda X}$ donne :
+
+<div>
+$$
+\Pr[X \geq t] = \Pr[e^{\lambda X} \geq e^{\lambda t}] \leq \frac{\mathbb{E}[e^{\lambda X}]}{e^{\lambda t}}
+$$
+</div>
+
+Comme $e^{\lambda X} = \prod_i e^{\lambda X_i}$ et que les $e^{\lambda X_i}$ sont mutuellement indépendantes puisque les $X_i$ le sont, l'espérance d'un produit donne $\mathbb{E}[e^{\lambda X}] = \prod_i \mathbb{E}[e^{\lambda X_i}]$.
+
+{% enddetails %}
+
+Pour l'utiliser, il reste à majorer les $\mathbb{E}[e^{\lambda X_i}]$ selon le type de variables considérées, puis à choisir au mieux $\lambda$. Nous allons le faire pour deux cas très fréquents en informatique.
+
+#### Variables d'espérance nulle
+
+{% proposition %}
+Soient $X_1, \dots, X_n$ des variables aléatoires **mutuellement indépendantes**, à valeurs dans $[-1, 1]$ et d'espérance nulle. On note $X \coloneqq \sum_i X_i$. Pour tout réel $t > 0$ :
+
+<div>
+$$
+\begin{cases}
+\Pr[X \geq t] \leq e^{-\frac{t^2}{2n}}\\
+\Pr[X \leq -t] \leq e^{-\frac{t^2}{2n}}
+\end{cases}
+$$
+</div>
+
+Et donc :
+
+<div>
+$$
+\Pr[\vert X \vert \geq t] \leq 2 e^{-\frac{t^2}{2n}}
+$$
+</div>
+
+
+
+{% endproposition %}
+{% details "preuve", "open" %}
+
+
+Soit $\lambda > 0$ et $Y$ une variable aléatoire à valeurs dans $[-1, 1]$ d'espérance nulle. Tout $y \in [-1, 1]$ s'écrit $y = \alpha \cdot 1 + (1 - \alpha) \cdot (-1)$ avec $\alpha \coloneqq \frac{1+y}{2} \in [0, 1]$ et $1 - \alpha = \frac{1-y}{2}$. La fonction $y \mapsto e^{\lambda y}$ étant [convexe](https://fr.wikipedia.org/wiki/Fonction_convexe), on a donc :
+
+<div>
+$$
+e^{\lambda y} \leq \frac{1+y}{2} \cdot e^{\lambda} + \frac{1-y}{2} \cdot e^{-\lambda} = \frac{e^{\lambda} + e^{-\lambda}}{2} + y \cdot \frac{e^{\lambda} - e^{-\lambda}}{2}
+$$
+</div>
+
+On termine en posant $g(\lambda) \coloneqq \frac{\lambda^2}{2} - \ln\left(\frac{e^{\lambda} + e^{-\lambda}}{2}\right)$ et en montrant qu'elle est positive :
+
+1. $g(0) = 0$ et $g'(\lambda) = \lambda - \frac{e^{\lambda} - e^{-\lambda}}{e^{\lambda} + e^{-\lambda}}$,
+2. la fonction $\lambda \mapsto \frac{e^{\lambda} - e^{-\lambda}}{e^{\lambda} + e^{-\lambda}}$ est nulle en 0 et a pour dérivée $1 - \left(\frac{e^{\lambda} - e^{-\lambda}}{e^{\lambda} + e^{-\lambda}}\right)^2 \leq 1$ : la fonction $g'$ est croissante et nulle en 0, donc $g' \geq 0$,
+3. $g$ est croissante et nulle en 0, donc positive.
+
+On a donc $\mathbb{E}[e^{\lambda Y}] \leq e^{\frac{\lambda^2}{2}}$ ce qui injecté dans l'inégalité de Chernoff donne la première inégalité.
+
+On procède de façon symétrique en utilisant les variables aléatoires $-X_1, \dots, -X_n$ qui sont également mutuellement indépendantes, à valeurs dans $[-1, 1]$ et d'espérance nulle ce qui donne la seconde inégalité. 
+
+Enfin, comme $\Pr[\vert X \vert \geq t] \leq \Pr[X \geq t] + \Pr[X \leq -t]$ on en déduit la dernière inégalité.
+
+{% enddetails %}
+
+Une somme de $n$ variables d'espérance nulle dépasse donc très rarement quelques $\sqrt{n}$ en valeur absolue : en prenant $t = c\sqrt{n}$, on a $\Pr[\vert X \vert \geq c\sqrt{n}] \leq 2e^{-c^2/2}$. Par exemple, pour une marche aléatoire de $n$ pas valant $+1$ ou $-1$ avec probabilité $\frac{1}{2}$, la probabilité de s'éloigner de plus de $10\sqrt{n}$ de son point de départ est inférieure à $2e^{-50} < 10^{-21}$.
+
+#### Bits
+
+On considère maintenant une somme de bits indépendants (on parle de [variables de Bernoulli](https://fr.wikipedia.org/wiki/Loi_de_Bernoulli)), pas forcément de même probabilité :
+
+{% proposition %}
+Soient $X_1, \dots, X_n$ des variables aléatoires mutuellement indépendantes à valeurs dans $\\{0, 1\\}$ avec $\Pr[X_i = 1] = p_i$. On note $X \coloneqq \sum_i X_i$ et $\mu \coloneqq \mathbb{E}[X]$. Pour tout réel $\delta > 0$ :
+
+<div>
+$$
+\Pr[X \geq (1+\delta)\mu] \leq \left(\frac{e^\delta}{(1+\delta)^{1+\delta}}\right)^\mu
+$$
+</div>
+
+Et pour $0 < \delta \leq 1$ :
+
+<div>
+$$
+\begin{cases}
+\Pr[X \geq (1+\delta)\mu] \leq e^{-\delta^2\mu/3}\\
+\Pr[X \leq (1-\delta)\mu] \leq e^{-\delta^2\mu/2}\\
+\end{cases}
+$$
+</div>
+
+{% endproposition %}
+{% details "preuve", "open" %}
+
+Par linéarité de l'espérance, $\mu = \sum_i \mathbb{E}[X_i] = \sum_i p_i$. Pour $\lambda > 0$, l'inégalité $1 + x \leq e^x$, vraie pour tout réel $x$, donne :
+
+<div>
+$$
+\mathbb{E}[e^{\lambda X_i}] = 1 - p_i + p_i e^\lambda = 1 + p_i(e^\lambda - 1) \leq e^{p_i(e^\lambda - 1)}
+$$
+</div>
+
+L'inégalité de Chernoff avec $t = (1 + \delta)\mu$ donne alors :
+
+<div>
+$$
+\Pr[X \geq (1+\delta)\mu] \leq e^{-\lambda(1+\delta)\mu} \cdot \prod_{i} e^{p_i(e^\lambda - 1)} = \frac{e^{\mu(e^\lambda - 1)}}{e^{\lambda(1+\delta)\mu}}
+$$
+</div>
+
+En choisissant $\lambda \coloneqq \ln(1+\delta) > 0$, on a $e^\lambda - 1 = \delta$ et $e^{\lambda(1+\delta)\mu} = (1+\delta)^{(1+\delta)\mu}$, ce qui donne la première inégalité.
+
+Pour la seconde, il suffit de montrer que $\frac{e^\delta}{(1+\delta)^{1+\delta}} \leq e^{-\delta^2/3}$, c'est-à-dire que la fonction $f(\delta) \coloneqq \delta - (1+\delta)\ln(1+\delta) + \frac{\delta^2}{3}$ est négative sur $[0, 1]$. On a :
+
+<div>
+$$
+\begin{cases}
+f'(\delta) = -\ln(1+\delta) + \frac{2\delta}{3}\\
+f''(\delta) = \frac{2}{3} - \frac{1}{1+\delta}
+\end{cases}
+$$
+</div>
+
+La dérivée $f'$ est décroissante sur $[0, \frac{1}{2}]$ et croissante sur $[\frac{1}{2}, 1]$. Comme $f'(0) = 0$ et $f'(1) = \frac{2}{3} - \ln(2) < 0$, on a $f' \leq 0$ sur $[0, 1]$ : $f$ est décroissante sur $[0, 1]$ et donc $f(\delta) \leq f(0) = 0$.
+
+Pour la troisième inégalité, commençons par le cas $\delta = 1$. Comme les $X_i$ sont mutuellement indépendantes et que $1 - p_i \leq e^{-p_i}$ :
+
+<div>
+$$
+\Pr[X \leq 0] = \Pr[X_1 = 0, \dots, X_n = 0] = \prod_i (1 - p_i) \leq \prod_i e^{-p_i} = e^{-\mu} \leq e^{-\mu/2}
+$$
+</div>
+
+Pour $0 < \delta < 1$, on applique l'inégalité de Chernoff aux variables $-X_1, \dots, -X_n$, [mutuellement indépendantes](#fonctions-indépendantes), avec $t = -(1-\delta)\mu$. Pour $\lambda > 0$, on a comme précédemment $\mathbb{E}[e^{-\lambda X_i}] = 1 + p_i(e^{-\lambda} - 1) \leq e^{p_i(e^{-\lambda} - 1)}$ et donc :
+
+<div>
+$$
+\Pr[X \leq (1-\delta)\mu] = \Pr[-X \geq -(1-\delta)\mu] \leq e^{\lambda(1-\delta)\mu} \cdot e^{\mu(e^{-\lambda} - 1)}
+$$
+</div>
+
+En choisissant $\lambda \coloneqq -\ln(1-\delta) > 0$, on a $e^{-\lambda} - 1 = -\delta$ et $e^{\lambda(1-\delta)\mu} = (1-\delta)^{-(1-\delta)\mu}$, ce qui donne :
+
+<div>
+$$
+\Pr[X \leq (1-\delta)\mu] \leq \left(\frac{e^{-\delta}}{(1-\delta)^{1-\delta}}\right)^\mu
+$$
+</div>
+
+Il suffit alors de montrer que $\frac{e^{-\delta}}{(1-\delta)^{1-\delta}} \leq e^{-\delta^2/2}$, c'est-à-dire que la fonction $k(\delta) \coloneqq -\delta - (1-\delta)\ln(1-\delta) + \frac{\delta^2}{2}$ est négative sur $[0, 1[$. On a $k(0) = 0$ et $k'(\delta) = \ln(1-\delta) + \delta \leq 0$ puisque $1 - \delta \leq e^{-\delta}$ : $k$ est décroissante sur $[0, 1[$ et donc $k(\delta) \leq k(0) = 0$.
+
+{% enddetails %}
+
+Lorsque les bits sont uniformes ($p_i = \frac{1}{2}$), on peut aussi se ramener au cas des variables d'espérance nulle : les variables $Y_i \coloneqq 2X_i - 1$ sont mutuellement indépendantes, valent $\pm 1$ et sont d'espérance nulle. Comme $\sum_i Y_i = 2X - n$, on obtient pour tout $s > 0$ :
+
+<div>
+$$
+\Pr\left[X \geq \frac{n}{2} + s\right] = \Pr\left[\sum_i Y_i \geq 2s\right] \leq e^{-\frac{2s^2}{n}}
+$$
+</div>
+
+Comparons ces inégalités sur un exemple. On génère $n$ bits aléatoires uniformes et indépendants et on note $X$ le nombre de 1 obtenus, d'espérance $\mu = \frac{n}{2}$. La probabilité d'obtenir au moins $\frac{3n}{4}$ fois 1 est majorée :
+
+- par $\frac{\mathbb{E}[X]}{3n/4} = \frac{2}{3}$ avec l'inégalité de Markov, quel que soit $n$,
+- par $e^{-\frac{1}{4}\cdot\frac{n}{2}\cdot\frac{1}{3}} = e^{-n/24}$ avec l'inégalité pour les bits ($\delta = \frac{1}{2}$),
+- par $e^{-\frac{2 (n/4)^2}{n}} = e^{-n/8}$ en se ramenant aux variables d'espérance nulle ($s = \frac{n}{4}$). Pour $n = 1000$, elle est inférieure à $10^{-54}$.
+

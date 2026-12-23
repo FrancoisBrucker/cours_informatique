@@ -51,7 +51,7 @@ On peut coder $2^p$ entiers sur un tableau $T$ de $p$ bits, de 0 (que des 0) à 
 ```pseudocode
 algorithme uniforme_2p(p: int) → int:
     ref x ← 0
-    pour chaque _ de [0 .. p]:   
+    pour chaque _ de [0 .. p[:   
         x ← 2 * x + random()               # random() → bit : générateur uniforme
     rendre x
 ```
@@ -88,9 +88,9 @@ L'algorithme précédent se généralise pour trouver un entier dans $[0 .. n[$.
 algorithme uniforme(n: int) → int:
     ref x ← n
     ref p ← ⌈log_2(n)⌉                         # partie entière supérieure 
-    tant que X ≥ n:
+    tant que x ≥ n:
         x ← 0
-        pour chaque _ de [0 .. p]:   
+        pour chaque _ de [0 .. p[:   
             x ← 2 * x + random()               # random() → bit : générateur uniforme
     rendre x
 ```
@@ -103,7 +103,7 @@ Prouver qu'il fonctionne, c'est à dire :
 va être un peu plus compliqué. Commençons par montrer que la probabilité que l'algorithme s'arrête est 1.
 
 {% note "Proposition" %}
-Soit $K_n$ la variable aléatoire qui associe à une exécution de l'algorithme `uniforme(n)`{.language-} le nombre d'entiers générés avant d'en générer un strictement inférieur à $n$. On a :
+Soit $K_n$ la variable aléatoire qui associe à une exécution de l'algorithme `uniforme(n)`{.language-} le nombre d'entiers générés jusqu'à en générer un strictement inférieur à $n$ (celui-ci compris). On a :
 
 <div>
 $$
@@ -113,23 +113,15 @@ $$
 {% endnote %}
 {% details "preuve", "open" %}
 
-À chaque boucle `tant que`{.language-} on génère un entier $x$ tiré uniformément entre $0$ et $2^p-1\geq n -1$. La probabilité qu'il soit inférieur strictement à $n$ est donc de $= \Pr[(X < x) = \frac{n}{2^p} = \alpha$. En notant $\beta = 1- \alpha = \Pr[(X ≥ x)$ on a que la probabilité que l'algorithme génère exactement $k\geq 1$ nombre avant de s'arrêter  vaut :
+À chaque itération de la boucle `tant que`{.language-} on génère, indépendamment des itérations précédentes, un entier $x$ tiré uniformément dans $[0 .. 2^p[$ avec $2^p \geq n$. Il est strictement inférieur à $n$ avec probabilité $\alpha \coloneqq \frac{n}{2^p}$ : $K_n$ est le rang du premier succès d'une suite d'épreuves de Bernoulli de paramètre $\alpha$ mutuellement indépendantes, il suit donc une [loi géométrique](/cours/misc/aléatoire/lois-classiques/#géométrique) $\mathcal{G}(\alpha)$ et :
 
 <div>
 $$
-\Pr[K_n = k] = \beta^{k-1}\cdot \alpha
+\Pr[K_n > k] = (1 - \alpha)^k
 $$
 </div>
 
-De la, la probabilité qu'il en génère au plus $k$ vaut :
-
-<div>
-$$
-\Pr[K_n ≤ k] = \sum\limits_{i=1}^{k}\beta^{i-1}\cdot \alpha =\alpha \cdot (\sum\limits_{i=0}^{k-1}\beta^{i}) = \alpha \cdot \frac{1-\beta^k}{1-\beta} = 1-\beta^k
-$$
-</div>
-
-Et donc : $\Pr[K_n > k] = \beta^k$. On conclut en remarquant que comme $p = \lceil \log_2(n) \rceil \leq \log_2(n) + 1$ on a $2^p \leq 2^{\log_2(n) + 1} = 2n$ et donc $1- \frac{n}{2^p} \leq \frac{1}{2}$.
+On conclut en remarquant que comme $p = \lceil \log_2(n) \rceil < \log_2(n) + 1$ on a $2^p < 2^{\log_2(n) + 1} = 2n$ et donc $1 - \alpha = 1 - \frac{n}{2^p} \leq \frac{1}{2}$.
 
 {% enddetails  %}
 
@@ -169,7 +161,7 @@ Mais s'arrêter tout le temps (en probabilité) ne veut pas dire borné. En effe
 En revanche on peut calculer sa complexité en moyenne et elle est faible :
 
 {% note "Proposition" %}
-Le nombre moyen d'itérations de  la boucle `tant que`{.language-} dans l'algorithme `random()`{.language-} vaut :
+Le nombre moyen d'itérations de la boucle `tant que`{.language-} dans l'algorithme `uniforme(n)`{.language-} vérifie :
 
 <div>
 $$
@@ -178,18 +170,7 @@ $$
 </div>
 {% endnote %}
 {% details "preuve", "open" %}
-Come $K_n$ est une variable aléatoire entière on a :
-<div>
-$$
-\begin{array}{lcl}
-\mathbb{E}[K_n] 
-&=& \sum\limits_{k\geq 1}\Pr[K_n \geq k]\\
-&=& \sum\limits_{k\geq 0}\Pr[K_n > k]\\
-&\leq& \sum\limits_{k\geq 0}\frac{1}{2^k}\\
-&\leq& 2\\
-\end{array}
-$$
-</div>
+L'espérance d'une [loi géométrique](/cours/misc/aléatoire/lois-classiques/#géométrique) $\mathcal{G}(\alpha)$ vaut $\frac{1}{\alpha}$, donc $\mathbb{E}[K_n] = \frac{2^p}{n} \leq 2$ puisque $2^p < 2n$.
 {% enddetails %}
 
 Ce qui donne :
@@ -209,17 +190,7 @@ On a $C(n) = \theta(\mathbb{E}[K_n] \log_2(n))$ et $\mathbb{E}[K_n] < 2$.
 
 {% enddetails  %}
 
-Avoir un algorithme de complexité non bornée peut sembler non optimal mais on ne peut pas faire mieux. Supposons en effet qu'il existe un algorithme borné, disons qu'il effectue au maximum $K$ instructions, permettant de rendre un entier de façon uniforme de $[0 .. n[$ pour un entier $n$. 
-
-Cet algorithme exécute donc également au pire $K$ appels à `random()`{.language-}, et on peut même supposer sans perte de généralité qu'il fait toujours $K$ appels quite à ne pas utiliser les derniers. Ces $K$ appels forment $2^K$ suites $\omega_1 \dots\omega_K$ de $K$ bits menant chacune à un entier entre $0$ et $n-1$. Comme l'algorithme est déterministe et les nombres uniformes, le nombre de suites $\omega_1 \dots\omega_K$ menant à un entier donné est la même quelque soit l'entier : il y en a donc exactement $\frac{2^K}{n}$. 
-
-Or $\frac{2^K}{n}$ ne peut être entier **que** si $n$ est une puissance de 2. La conclusion est inattendu mais implacable :
-
-{% retenir %}
-Un algorithme utilisant `random()`{.language-} générant des entiers de de $[0 .. n[$ de façon uniforme ne peut être de complexité bornée que si $n$ est une puissance de 2.
-{% endretenir %}
-
-Pour pallier ce problème on est donc obligé de se contenter d'une approximation (mais cela ne va pas aller sans mal).
+Pour obtenir un algorithme borné, on peut se contenter d'une approximation (mais cela ne va pas aller sans mal).
 
 ## Approximation bornée
 
@@ -231,38 +202,7 @@ algorithme uniforme_approché(n: int, p: int) → int:
     rendre x mod n
 ```
 
-Il est clair que cet algorithme est borné puisque `uniforme_2p(p: int) → int`{.language-} l'est et qu'il existe plusieurs algorithmes pour calculer le modulo, puisque c'est le reste de [la division euclidienne](https://fr.wikipedia.org/wiki/Division_euclidienne) de 2 nombres.
-
-<div id="division-euclidienne"></div>
-
-{% proposition "Division Euclidienne" %}
-Pour tout couple d'entiers positifs $(a, b)$, il existe un unique couple $(q, r)$ d'entiers positifs tels que :
-
-<div>
-$$
-\begin{cases}
-r < b\\
-a = q \cdot b + r
-\end{cases}
-$$
-</div>
-
-- Le **_reste_** $r$ de la division euclidienne est noté $a \bmod b$.
-- Le **_quotient_** $q$ de la division euclidienne est noté $a \operatorname{/\\!/} b$.
-{% endproposition %}
-{% details "preuve", "open" %}
-
-Commençons par montrer l'existence de $q$ et $r$. On a deux cas :
-- si $a < b$ alors $q, r = 0, a$,
-- si $a \geq b$,  l'ensemble des entiers $m$ tel que $a - m\cdot b \geq 0$ est non vide (il y a 0) et fini il contient un entier maximal que l'on nomme $q$. Comme $q$ est max on a $a - (q + 1)\cdot b < 0$ et donc $0 \leq r = a - q\cdot b < b$.
-
-S'il existait un autre couple $(q', r')$ on aurait forcément $q \neq q'$ et $r \neq r'$. On peut alors supposer que $q = q' + \alpha$, avec $\alpha> 0$, mais dans ce cas $a = (q +\alpha)\cdot b + r' = q\cdot b + (r'+\alpha \cdot b)$ et $r = r'+\alpha \cdot b \geq b$ ce qui est impossible.
-{% enddetails %}
-{% info %}
-La preuve de la division euclidienne nous donne un algorithme  pour calculer le reste et le quotient de la division euclidienne de tout couple d'entiers. Nous allons en montrer un bien plus efficace.
-{% endinfo %}
-
-Mais avant de calculer précisément la complexité, attardons nous sur son fonctionnement. L'algorithme `uniforme_approché(n: int, p: int) → int`{.language-} rend clairement des entiers $x$ avec comme probabilité :
+Il est clair que la complexité de l'algorithme `uniforme_2p(p: int) → int`{.language-} est $\Theta(p)$ et il rend clairement des entiers $x$ avec comme probabilité :
 
 - $\frac{(2^p \operatorname{/\\!/} n) + 1}{2^p}$ pour $x \leq 2^p \bmod n$
 - $\frac{2^p \operatorname{/\\!/} n}{2^p}$ pour $x > 2^p \bmod n$
@@ -277,103 +217,59 @@ $$
 
 {% endretenir %}
 
-Il est donc d'autant plus précis que $p$ est grand devant $\log_2(n)$. Pour des valeurs de $n$ et de $\log_2(n)$ proches, la différence entre les 2 probabilité va être grande en proportion jusqu'à un facteur 2. Par exemple si $p = \lceil \log_2(n)\rceil$ et $2^p \bmod n = n/2$, alors $\Pr[X \leq\frac{n}{2}] = \frac{2}{3}$ et $\Pr[X >\frac{n}{2}] = \frac{1}{3}$. Pour que notre algorithme soit utilisable il est ainsi important que $n$ soit petit devant $2^p$. Ce qui va d'autant augmenter la complexité de l'algorithme puisque celle-ci dépend entièrement du calcul du modulo qui, on va le voir, peut se calculer en $\Theta(p)$ :
+Il est donc d'autant plus précis que $p$ est grand devant $\log_2(n)$. Pour des valeurs de $n$ et de $\log_2(n)$ proches, la différence entre les 2 probabilité va être grande en proportion jusqu'à un facteur 2. Par exemple si $p = \lceil \log_2(n)\rceil$ et $2^p \bmod n = n/2$, alors $\Pr[X \leq\frac{n}{2}] = \frac{2}{3}$ et $\Pr[X >\frac{n}{2}] = \frac{1}{3}$. Pour que notre algorithme soit utilisable il est ainsi important que $n$ soit petit devant $2^p$, ce qui augmente d'autant sa complexité puisqu'il faut générer $p$ bits aléatoires.
 
-<div id="algorithme-division-euclidienne-binaire"></div>
-
-```pseudocode
-fonction modulo(a: []bit, b: int) → int:
-    ref r ← 0
-    # ref q ← [0 pour chaque _ de [0 .. p[ ]
-    pour chaque i du retournement de [0 .. a.longueur[:
-        r ← 2 * r + a[i]
-        si r ≥ b:
-            x ← x - b
-            # q[i] ← 1
-    rendre r
-
-algorithme uniforme_approché(n: int, p: int) → int:
-    ref x ← [random() pour chaque _ de [0 .. p[ ]
-    rendre modulo(x, n) → int:
-```
-
-Cet algorithme est une variante binaire de [la méthode décimale](https://fr.wikipedia.org/wiki/Division_euclidienne#M%C3%A9thode_d%C3%A9cimale) qui calcule la division euclidienne :
-
-{% proposition %}
-L'algorithme `modulo(a: []bit, b: int) → int`{.language-} calcule $\sum\limits_ia[i]2^i \bmod b$ en $\theta(a.\texttt{longueur})$ pour $\log_2(b) \leq a.\texttt{longueur}$.
-{% endproposition %}
-{% details "preuve", "open" %}
-La complexité est évidente. 
-
-Son exactitude vient de [l'invariant de boucle](../../1-algorithme/problème-preuve/#invariant-boucle) suivant, vérifié à la fin de chaque itération :
-
-<div>
-$$
-\begin{cases}
-r < b\\
-A_i = b \cdot Q_i + r\\
-\end{cases}
-$$
-</div>
-
-Avec :
-
-
-<div>
-$$
-\begin{cases}
-A_i = \frac{1}{2^i}\cdot \sum\limits_{j\geq i}a[j]\cdot 2^{j}\\
-Q_i = \frac{1}{2^i}\cdot \sum\limits_{j\geq i}q[j]\cdot 2^{j}\\
-\end{cases}
-$$
-</div>
-
-
-La première condition est vraie puisque si $r < b$ au début de la boucle on a $2\cdot r +1 < b + b-1 +1 = 2b$ et $b' < n$ à la fin de la boucle. 
-
-La seconde condition est trivialement vraie après la première itération et si à la fin d'une itération $i$ on a $A_i - b \cdot Q_i = r$ alors :
-
-<div>
-$$
-\begin{array}{c}
-2 \cdot (A_i - b \cdot Q_i) + a[i-1] = 2\cdot r + a[i-1]\\
-A_{i-1}  - 2b \cdot Q_i = 2r + a[i-1]\\
-A_{i-1}  - 2b \cdot Q_i = q[i-1] + r'\\
-A_{i-1} - b \cdot Q_{i-1} = r'
-\end{array}
-$$
-</div>
-
-L'invariant est vrai à la fin de de la boucle et à ce moment là :
-
-<div>
-$$
-\begin{cases}
-r < b\\
-A_0 = b \cdot Q_0 + r
-\end{cases}
-$$
-</div>
-
-Et comme $A_0 = \sum\limits_ia[i]2^i$, on a bien la division euclidienne attendue.
-{% enddetails %}
-
-La complexité de notre algorithme approché, $\Theta(p)$ est donc plus grande que la complexité en moyenne $\Theta(\ln(n))$ de l'algorithme exact... Cela ne vaut donc presque jamais le coup de l'utiliser puisque les cas où le nombre d'opération de l'algorithme exact va être supérieure à notre algorithme est de probabilité tres faible.
+Cette complexité en $\Theta(p)$ est donc plus grande que la complexité en moyenne $\Theta(\ln(n))$ de l'algorithme exact... Cela ne vaut donc presque jamais le coup de l'utiliser puisque les cas où le nombre d'opération de l'algorithme exact va être supérieure à notre algorithme est de probabilité tres faible.
 
 Enfin, ce qui prend du temps c'est la génération aléatoire des bits car elle dépend de phénomènes physique dont les constantes de temps sont souvent supérieures à l'horloge interne de l'ordinateur. Donc utiliser notre méthode, qu'elle soit exacte ou approchée à chaque fois que l'on veut un nombre aléatoire serait bien trop coûteuse, il faut ruser et ne générer que très peu d'entiers réellement aléatoires.
 
 ## Complexité et aléatoire
 
-Terminons cette partie par un résultat qui démontre lorsqu'un algorithme utilisant l'aléatoire est borné.
-> TBD toute suite infinie fixée est de proba 0, mais toutes celles qui commencent par est > 0 (c'est une partition de l'espace) donc s'il existe une suite qui ne fini jamais on peut grandir notre algo aussi longtemps que l'on veut.
-on est allé un peut vite
-> Ici borne = s'arrête tout le temps
-> différent de s'arrête pour toute suite infinie de random. Donner thm. a une complexité = borné <=> s'arrête sur toute suite infini.
-> donc ici juste complexité en moyenne qui est utile + proba que ça prenne plus que K opérations.
+Terminons cette partie en démontrant proprement ce que l'on a vu avec l'algorithme `uniforme(n: int) → int`{.language-} : un algorithme utilisant des bits aléatoires pour générer des entiers uniformément répartis ne peut être borné que dans le cas particulier des puissances de 2.
 
-> enfin, il n'existe pas d'algo qui marche avec une complexité sauf pour les puissance de 2. Si on veut ce genre de chose il faut soit tricher soit ruser. Commençons par tricher, ie. presque équiprobable.
+On considère dans toute cette partie un algorithme $A()$ sans paramètre dont la seule source d'aléatoire est `random() → bit`{.language-}. Son exécution ne dépend que de la suite des bits rendus par les appels successifs à `random()`{.language-}.
 
-## Humain et aléatoire
+{% proposition %}
+Si un algorithme $A()$ utilise toujours au plus $k$ fois `random() → bit`{.language-} et renvoie une valeur uniforme sur $[0 .. n[$ alors $n$ est une puissance de 2.
+{% endproposition %}
+{% details "preuve", "open" %}
 
-> TBD les home n'aiment pas l'aléatoire parfait (ex cartes) et si on leur demande de générer des nombre aléatoires ils ne le seront pas.
-> TBD si aléatoire pour les humains alors ce n'est pas uniforme qu'on cherche c'est même proportions.
+On peut toujours compléter jusqu'à exactement $k$ appels : les appels surnuméraires ne sont pas lus et ne changent pas la sortie. Tout se passe alors comme si on avait un algorithme $A'(x_1, \dots, x_k)$ déterministe prenant en paramètre les $k$ bits rendus par les appels successifs à `random()`{.language-}, et $A() = A'(X_1, \dots, X_k)$ avec $X_1, \dots, X_k$ des variables aléatoires indépendantes et uniformes sur $\\{0, 1\\}$. Chacune des $2^k$ suites de $k$ bits étant de probabilité $\frac{1}{2^k}$, on a pour tout $0 \leq x < n$ :
+
+<div>
+$$
+\frac{1}{n} = \Pr[A() = x] = \Pr[A'(X_1, \dots, X_k) = x] = \frac{|A'^{-1}(x)|}{2^k}
+$$
+</div>
+
+où $A'^{-1}(x)$ est l'ensemble des suites de $k$ bits pour lesquelles $A'$ rend $x$. On a donc $2^k = n \cdot |A'^{-1}(x)|$ : l'entier $n$ divise $2^k$, c'est une puissance de 2.
+
+{% enddetails %}
+
+Si $n$ n'est pas une puissance de 2, un algorithme rendant un entier uniforme de $[0 .. n[$ ne peut donc pas être borné : pour tout entier $k$, il existe des exécutions, de probabilité non nulle, qui appellent `random()`{.language-} plus de $k$ fois. Cela ne l'empêche pas de s'arrêter presque sûrement, comme `uniforme(n: int) → int`{.language-}. En revanche, il existe forcément une suite de bits pour laquelle il ne s'arrête jamais. Ceci se démontre :
+
+{% proposition %}
+Un algorithme $A()$ dont la seule source d'aléatoire est `random() → bit`{.language-} est de complexité bornée si et seulement s'il s'arrête pour toute suite infinie $(b\_i)\_{i \geq 1}$ de bits, le $i$-ème appel à `random()`{.language-} rendant $b\_i$.
+{% endproposition %}
+{% details "preuve", "open" %}
+
+Si $A()$ effectue toujours au plus $K$ instructions, il s'arrête pour toute suite de bits.
+
+Réciproquement, supposons que $A()$ s'arrête pour toute suite infinie de bits. Disons qu'une suite finie de bits $\omega_1 \dots \omega_m$ est **_ouverte_** si l'exécution de $A()$ dont les $m$ premiers appels à `random()`{.language-} rendent $\omega_1, \dots, \omega_m$ effectue au moins $m+1$ appels à `random()`{.language-}. Tout préfixe d'une suite ouverte est ouvert.
+
+Supposons par l'absurde qu'il existe des suites ouvertes de toutes les longueurs : il y en a alors une infinité. On construit par récurrence des bits $b\_1, b\_2, \dots$ tels que, pour tout $m \geq 0$, une infinité de suites ouvertes commencent par $b\_1 \dots b\_m$ :
+
+- c'est vrai pour $m = 0$,
+- si une infinité de suites ouvertes commencent par $b\_1 \dots b\_m$, toutes sauf peut-être $b\_1 \dots b\_m$ elle-même commencent par $b\_1 \dots b\_m 0$ ou par $b\_1 \dots b\_m 1$ : l'un des deux préfixes est commun à une infinité d'entre elles et on choisit $b\_{m+1}$ en conséquence.
+
+Chaque $b\_1 \dots b\_m$ est préfixe d'une suite ouverte, donc ouvert : pour la suite infinie $(b\_i)\_{i \geq 1}$, l'algorithme appelle `random()`{.language-} une infinité de fois et ne s'arrête pas, ce qui est impossible.
+
+Il existe donc une longueur $m$ sans suite ouverte : toutes les exécutions de $A()$ appellent au plus $m$ fois `random()`{.language-}. Une exécution ne dépend alors que des $m$ premiers bits et il y a au plus $2^m$ exécutions différentes, chacune finie puisque $A()$ s'arrête pour toute suite de bits : le nombre d'instructions effectuées est borné par le maximum de leurs longueurs.
+
+{% enddetails %}
+
+Par exemple si $n$ n'est pas une puissance de 2, l'algorithme `uniforme(n: int) → int`{.language-} ne s'arrête pas pour la suite ne contenant que des 1 : chaque entier généré vaut $2^p - 1 \geq n$. Cette suite est de probabilité nulle, ce qui ne contredit pas le fait qu'il s'arrête presque sûrement.
+
+{% retenir %}
+Si $n$ n'est pas une puissance de 2, tout algorithme rendant un entier uniforme de $[0 .. n[$ à partir de `random() → bit`{.language-} est de complexité non bornée : il existe des suites de bits aléatoires pour lesquelles il ne s'arrête pas.
+{% endretenir %}

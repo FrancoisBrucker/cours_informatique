@@ -860,9 +860,6 @@ Ce qu'il faut retenir de tout ça, c'est qu'il est très facile d'être Turing C
 > 
 > TBD méthode probabiliste. premier exemple : <https://www.youtube.com/watch?v=4weMmFZSBtI>
 
-{% aller %}
-[Mélanger un tableau](./projet-mélange)
-{% endaller %}
 
 > TBD vérification probabiliste de la multiplication de 2 matrices : <https://fr.wikipedia.org/wiki/Algorithme_de_Freivalds>
 > 

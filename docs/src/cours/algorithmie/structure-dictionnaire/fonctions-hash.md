@@ -9,6 +9,10 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
+
+> TBD : **table de hachage** : on répartit $n$ éléments uniformément et indépendamment dans $m$ cases. Le nombre d'éléments dans une case donnée suit une loi $\mathcal{B}(n, \frac{1}{m})$, très proche d'une loi de Poisson de paramètre $\lambda = \frac{n}{m}$ lorsque $n$ et $m$ sont grands. Pour $n = m$ (donc $\lambda = 1$), une case est vide avec une probabilité d'environ $e^{-1} \simeq 0.37$ et contient au moins 3 éléments avec une probabilité d'environ $0.08$ : plus d'un tiers des cases sont inutilisées alors qu'il y a autant d'éléments que de cases.
+
+
 Le but d'une fonction de hachage est d'associer un entier borné à tout objet. Son utilité est de permettre de distinguer rapidement deux objets avec une forte probabilité. Les fonctions de hash sont utilisés tous les jours par des millions de personnes et encore plus d'ordinateurs. Une des fonctions de hash la plus utilisée est la famille de fonction [sha](https://fr.wikipedia.org/wiki/Secure_Hash_Algorithm).
 
 ## Définitions

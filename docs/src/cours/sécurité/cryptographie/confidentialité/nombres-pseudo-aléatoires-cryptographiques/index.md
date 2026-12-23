@@ -46,7 +46,7 @@ Un **_générateur de nombres pseudo-aléatoire sécurisé_** (_cryptographic ps
 Le paramètre de $G$ est appelé _seed_
 {% endinfo %}
 
-Notez que cette condition est différente de celle des [PRNG](/cours/misc/aléatoire/nombres-pseudo-aléatoires/) qui ne supposent que l'uniformité statistique pour $k$ fixé (passent une batterie de tests statistiques).
+Notez que cette condition est différente de celle des [PRNG](/cours/misc/aléatoire-old/nombres-pseudo-aléatoires/) qui ne supposent que l'uniformité statistique pour $k$ fixé (passent une batterie de tests statistiques).
 
 Avec $G(k)$ une fonction permettant de générer $t$ bits à partir de $s$ bit (avec $s < t$, voir $s << t$).
 

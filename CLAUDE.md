@@ -126,7 +126,8 @@ The pseudocode syntax is defined by the course itself in `src/cours/algorithmie/
 - variables: `ref x int`, or `ref x ← 0` with initialization; multiple assignment `a, b ← b, a` is allowed;
 - arrays only, no tuples or other structures: type `[]int`; creation `[n]int` (cells are `∅` and must be initialized, e.g. `T[:] ← 0`); literals `[0, 0, 0]` or ranges `[a .. b[`; slices `T[i:j]`; length `T.longueur`;
 - comparisons `==`, `≠`, `<`, `>`, `≤`, `≥`; logic `et`, `ou`, `non`;
-- loops: `pour chaque x de T:`, `pour chaque i de [a .. b[:`, `tant que …:`; signatures `algorithme nom(T: []int, x: int) → bool:` with `rendre`.
+- loops: `pour chaque x de T:`, `pour chaque i de [a .. b[:`, `tant que …:`; signatures `algorithme nom(T: []int, x: int) → bool:` with `rendre`;
+- `algorithme` is reserved for the algorithm being presented; the support algorithms it calls are declared `fonction` (e.g. `fonction modulo(a: []bit, b: int) → int:` used by `algorithme uniforme_approché(…)`), and the text calls them "la fonction `…`". Never turn a `fonction` into an `algorithme`.
 
 ### Table of contents
 

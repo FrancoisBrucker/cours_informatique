@@ -484,7 +484,7 @@ Comme la complexité de l'algorithme de l'exponentiation indienne est en $\mathc
 Terminons cette partie en montrant que la longueur minimale d'une suite multiplicative pour $x^n$ est **toujours** en $\mathcal{O}(\ln(n))$.
 
 {% exercice %}
-En remarquant que si $b = b_0\dots b_k$ est la représentation binaire d'un nombre (avec $b_0$ le bit de poids faible) alors la représentation binaire de $b // 2$ est $b_1\dots b_k$, déduire que le nombre de fois où le compteur est impair dans l'algorithme de l'exponentiation indienne est égal au nombre de 1 de la représentation binaire de $n-1$, noté $b(n-1)$.
+En remarquant que si $b = b_0\dots b_k$ est la représentation binaire d'un nombre (avec $b_0$ le [bit de poids faible](../../../intermède-1/algorithmes-classiques/#bits-poids)) alors la représentation binaire de $b // 2$ est $b_1\dots b_k$, déduire que le nombre de fois où le compteur est impair dans l'algorithme de l'exponentiation indienne est égal au nombre de 1 de la représentation binaire de $n-1$, noté $b(n-1)$.
 {% endexercice %}
 {% details "solution" %}
 Un nombre est impair si le premier bit de sa représentation binaire vaut 1. Le nombre $b // 2^i$ est impair si $b_i = 1$.

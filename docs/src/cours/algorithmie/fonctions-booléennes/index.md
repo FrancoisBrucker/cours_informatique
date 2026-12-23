@@ -987,68 +987,110 @@ algorithme FOIS(x: [bit: n], y: [bit: n]) → [bit: n]
     rendre z
 ```
 
-La complexité de l'algorithme est en $\mathcal(O)(n^2)$ et on a :
+La complexité de l'algorithme est en $\mathcal{O}(n^2)$ et on a :
 
 {% retenir %}
 Calculer le produit de deux tableaux de bit se fait en temps quadratique uniquement avec deux boucles `pour chaque`{.language-} et la fonction booléenne sur 1 bit `NAND`.
 {% endretenir %}
 {% info %}
-Les meilleurs algorithmes connus pour effectuer la multiplication sont en $\mathcal(O)(n\ln(n))$ mais ne sont presque jamais implémenté car leurs valeurs ajoutées est asymptotique et est atteinte pour des nombres trop grand par rapport aux nombres utilisés.
+Les meilleurs algorithmes connus pour effectuer la multiplication sont en $\mathcal{O}(n\ln(n))$ mais ne sont presque jamais implémenté car leurs valeurs ajoutées est asymptotique et est atteinte pour des nombres trop grand par rapport aux nombres utilisés.
 {% endinfo %}
 
 #### Division euclidienne
 
-On utilise la [division posée](https://fr.wikipedia.org/wiki/Division_pos%C3%A9e). Les nombres binaires simplifient grandement le calcul car il suffit de faire des soustractions.
-
-La complexité de l'algorithme est en $\mathcal(O)(n^2)$.
+On utilise la [division posée en base 2](../1-algorithme/bases-théoriques/calculabilité/nombres-calculables/#division-posée) : on abaisse un à un les bits du dividende en partant du bit de poids fort et, comme en base 2 le diviseur tient au plus une fois dans le nouveau nombre, il suffit de faire des soustractions.
 
 ```
-  100101 | 001011
-  -------|-----
-         | 000011
-  1      | ^
-  10     |  ^
-  100    |   ^
-  1001   |    ^
-  10010  |
- - 1011  |     ^
- ------  |     |
-    111  |     |
-    1111 |     |
-  - 1011 |      ^
-  ------ |      |
-    0100 |      |
+  100101 | 1011
+-  1011  |------
+  ------ | 11
+  001111 |
+-   1011 |
+    ---- |
+    0100 |
 ```
 
-On trouve que : $0b100101 / 0b1011 = 0b11$ et $0b100101 \bmod 0b1011 = 100$
+On trouve que : $0b100101 \operatorname{/\\!/} 0b1011 = 0b11$ et $0b100101 \bmod 0b1011 = 0b100$, c'est-à-dire $37 \operatorname{/\\!/} 11 = 3$ et $37 \bmod 11 = 4$.
 
-$37 / 11 = 3$ et $37 \bmod 11 = 4$
+Ci-après une version non signée. On suppose $u(b) > 0$ et, sans perte de généralité (il suffit d'ajouter un 0 aux tableaux), que le bit de poids fort de `b`{.language-} est nul : on a alors $u(b) < 2^{n-1}$ et le reste décalé d'un bit tient toujours sur $n$ bits.
 
-Ci après une version non signée :
+<div id="algorithme-division-euclidienne-binaire"></div>
 
 ```pseudocode
+algorithme DIVISION(a: [bit: n], b: [bit: n]) → ([bit: n], [bit: n])
 
-algorithme FOIS(x: [bit: n], y: [bit: n]) → ([bit: n], [bit: n])
-
-    q ← tableau de bit de taille x.longueur
+    q ← tableau de bit de taille n
     q[:] ← 0
 
-    r ← tableau de bit de taille x.longueur
+    r ← tableau de bit de taille n
     r[:] ← 0
 
-    pour chaque k de [1 .. x.longueur]:
-            q ← q << 1
-            q[0] ← x[-k]
-
-            r ← r << 1
-            si u(q) ≥ u(y):
-                q ← q - y
-                r[0] ← 1
-            sinon:
-                r[0] ← 0
+    pour chaque i de retournement de [0 .. n[:
+        r ← r << 1
+        r[0] ← a[i]
+        si u(r) ≥ u(b):
+            r ← r - b
+            q[i] ← 1
 
     rendre (q, r)
 ```
+
+À chaque itération, on abaisse le bit `a[i]`{.language-} à droite du reste (`r ← r << 1`{.language-} puis `r[0] ← a[i]`{.language-}, ce qui donne $u(r) \leftarrow 2u(r) + a[i]$) et on soustrait le diviseur s'il tient dans le reste. Le bit d'indice `i`{.language-} du quotient vaut 1 si l'on a soustrait `b`{.language-} à cette itération et 0 sinon.
+
+{% proposition %}
+Si $u(b) > 0$ et que le bit de poids fort de $b$ est nul, l'algorithme `DIVISION(a: [bit: n], b: [bit: n])`{.language-} rend le couple $(q, r)$ tel que $u(q) = u(a) \operatorname{/\\!/} u(b)$ et $u(r) = u(a) \bmod u(b)$, en $\mathcal{O}(n^2)$ opérations sur les bits.
+{% endproposition %}
+{% details "preuve", "open" %}
+La boucle fait $n$ itérations, chacune avec un décalage, une comparaison et une soustraction sur des tableaux de $n$ bits, en $\mathcal{O}(n)$ opérations : la complexité est en $\mathcal{O}(n^2)$.
+
+Pour l'exactitude, notons $B \coloneqq u(b)$ et, pour $0 \leq k \leq n$, $A_k$ et $Q_k$ les entiers formés des bits de $a$ et de $q$ d'indices supérieurs ou égaux à $k$ :
+
+<div>
+$$
+\begin{cases}
+A_k \coloneqq \sum_{j = k}^{n-1} a[j] \cdot 2^{j-k}\\
+Q_k \coloneqq \sum_{j = k}^{n-1} q[j] \cdot 2^{j-k}
+\end{cases}
+$$
+</div>
+
+On a $A_n = Q_n = 0$, $A_0 = u(a)$, $Q_0 = u(q)$ en fin d'algorithme et, pour $0 \leq k < n$ :
+
+<div>
+$$
+\begin{cases}
+A_k = 2 \cdot A_{k+1} + a[k]\\
+Q_k = 2 \cdot Q_{k+1} + q[k]
+\end{cases}
+$$
+</div>
+
+Montrons [l'invariant de boucle](../1-algorithme/problème-preuve/#invariant-boucle) suivant : à la fin de l'itération d'indice `i`{.language-}, on a :
+
+<div>
+$$
+\begin{cases}
+0 \leq u(r) < B\\
+A_i = B \cdot Q_i + u(r)
+\end{cases}
+$$
+</div>
+
+Notons $R$ la valeur de $u(r)$ au début de l'itération d'indice $i$. On a $0 \leq R < B$ et $A\_{i+1} = B \cdot Q\_{i+1} + R$ : pour la première itération ($i = n-1$) car $R = 0$ et $A_n = Q_n = 0$, et pour les suivantes car c'est l'invariant à la fin de l'itération précédente (d'indice $i+1$). On en déduit :
+
+<div>
+$$
+A_i = 2 \cdot A_{i+1} + a[i] = B \cdot 2Q_{i+1} + (2R + a[i])
+$$
+</div>
+
+avec $0 \leq 2R + a[i] \leq 2(B-1) + 1 < 2B < 2^n$ : le décalage ne fait pas perdre de bit et, après les deux premières lignes de la boucle, $u(r) = 2R + a[i]$. Deux cas sont possibles :
+
+- si $2R + a[i] < B$, on a $q[i] = 0$ et $R' = 2R + a[i]$ : $A_i = B \cdot Q_i + R'$ avec $0 \leq R' < B$,
+- si $2R + a[i] \geq B$, on a $q[i] = 1$ et $R' = 2R + a[i] - B$ : $A_i = B \cdot (2Q\_{i+1} + 1) + R' = B \cdot Q_i + R'$ avec $0 \leq R' < B$.
+
+où $R'$ est la valeur de $u(r)$ à la fin de l'itération. L'invariant est vérifié. À la fin de la dernière itération, d'indice $0$, on a donc $u(a) = B \cdot u(q) + u(r)$ avec $0 \leq u(r) < B$ : par unicité de la [division euclidienne](../1-algorithme/bases-théoriques/calculabilité/nombres-calculables/#proposition-division-euclidienne), $u(q) = u(a) \operatorname{/\\!/} B$ et $u(r) = u(a) \bmod B$.
+{% enddetails %}
 
 {% retenir %}
 Calculer la division euclidienne de deux tableaux de bit se fait en temps quadratique uniquement avec deux boucles `pour chaque`{.language-} (il y a une soustraction et un test pour chaque itération de la boucle) et la fonction booléenne sur 1 bit `NAND`.

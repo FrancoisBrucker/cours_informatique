@@ -229,7 +229,34 @@ La division est une des plus anciennes opérations décrites par un procédé de
 
 {% endinfo %}
 
-Diviser un entier $a \geq 0$ par un entier $b > 0$ consiste à trouver le **_quotient_** $q$ et le **_reste_** $r$ tels que $a = q \cdot b + r$ avec $0 \leq r < b$. On peut le faire uniquement avec des soustractions, des additions et des comparaisons :
+<div id="proposition-division-euclidienne"></div>
+
+{% proposition "Division Euclidienne" %}
+Pour tout entier $a \geq 0$ et tout entier $b > 0$, il existe un unique couple $(q, r)$ d'entiers positifs tels que :
+
+<div>
+$$
+\begin{cases}
+r < b\\
+a = q \cdot b + r
+\end{cases}
+$$
+</div>
+
+- Le **_reste_** $r$ de la division euclidienne est noté $a \bmod b$.
+- Le **_quotient_** $q$ de la division euclidienne est noté $a \operatorname{/\\!/} b$.
+{% endproposition %}
+{% details "preuve", "open" %}
+
+Commençons par montrer l'existence de $q$ et $r$. On a deux cas :
+
+- si $a < b$ alors $q, r = 0, a$,
+- si $a \geq b$, l'ensemble des entiers $m \geq 0$ tels que $a - m\cdot b \geq 0$ est non vide (il contient 0) et fini : il contient un entier maximal que l'on nomme $q$. Comme $q$ est maximal on a $a - (q + 1)\cdot b < 0$ et donc $0 \leq r = a - q\cdot b < b$.
+
+S'il existait un autre couple $(q', r')$ on aurait forcément $q \neq q'$ (sinon $r = a - q \cdot b = r'$). On peut alors supposer sans perte de généralité que $q' = q + \alpha$, avec $\alpha> 0$, mais dans ce cas $a = (q +\alpha)\cdot b + r' = q\cdot b + (r'+\alpha \cdot b)$ et donc $r = r'+\alpha \cdot b \geq b$ ce qui est impossible.
+{% enddetails %}
+
+Diviser un entier $a \geq 0$ par un entier $b > 0$ consiste à trouver ce quotient $q$ et ce reste $r$. La preuve précédente ne dit pas comment les trouver, mais on peut le faire uniquement avec des soustractions, des additions et des comparaisons :
 
 ```text
 Nom : division-euclidienne

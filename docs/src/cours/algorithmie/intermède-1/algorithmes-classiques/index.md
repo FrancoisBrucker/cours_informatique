@@ -395,6 +395,18 @@ L'astuce de se déplacer par puissances de 2 permet de majorer la distance par u
 
 Un entier écrit sous forme binaire peut s'écrire comme un tableau $N$ composé de bits (entier valant 0 ou 1). Par exemple l'entier 19 s'écrira $N = [1, 1, 0, 0, 1]$ avec $19 = \sum_i N[i] \cdot 2^i$
 
+<span id="bits-poids"></span>
+
+{% definition "Bits de poids faible et de poids fort" %}
+Si le tableau de bits $N$ représente l'entier $\sum_i N[i] \cdot 2^i$, le bit $N[i]$ a pour **_poids_** $2^i$ :
+
+- $N[0]$, de poids $2^0 = 1$, est le **_bit de poids faible_** de $N$,
+- $N[N.\texttt{\small longueur} - 1]$, de poids le plus grand, est le **_bit de poids fort_** de $N$.
+
+{% enddefinition %}
+
+Attention, on écrit les tableaux de gauche à droite par indices croissants : le bit de poids faible est donc le plus à gauche, alors que dans l'écriture binaire usuelle d'un nombre ($19 = (10011)_2$) il est le plus à droite.
+
 L'algorithme `successeur(N: []bit) → ∅`{.language-} suivant prend en paramètre un entier écrit sous sa forme binaire et qui **le modifie** pour que sa valeur soit l'entier suivant. L'algorithme n'augmente pas la taille en bits de l'entier passé et donc `successeur([1, 1, 1, 1])`{.language-} change le tableau en entrée en `[0, 0, 0, 0]`{.language-}.
 
 Cette fonction permet d'écrire le code suivant :

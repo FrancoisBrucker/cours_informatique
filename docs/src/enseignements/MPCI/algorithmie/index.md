@@ -57,6 +57,13 @@ Programmer nécessite d'utiliser le web pour lire la doc, técharger des modules
 
 Le cours est disponible via le site d'AMeTICE et en suivant les liens de chaque partie ci-après. Cela ne vous dispense pas de prendre des notes, mais vous aide à la révision ou aux divers prérequis que vous aurez à préparer avant le cours.
 
+{% info %}
+L'ensemble de cet enseignement est une partie [du cours d'algorithmie](/cours//algorithmie/) qui rentre plus en détails et ajoute de nombreux exercices.
+
+Je ne saurais trop conseiller aux curieux ou à ceux qui veulent des exercices de le consulter.
+
+{% endinfo %}
+
 ## Plan
 
 Ce cours est composée de plusieurs parties :

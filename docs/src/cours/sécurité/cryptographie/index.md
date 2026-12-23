@@ -5,7 +5,7 @@ title: Cryptographie
 
 eleventyNavigation:
   prerequis:
-    - "/cours/misc/probabilités/"
+    - "/cours/misc/aléatoire/probabilités/"
 
 eleventyComputed:
   eleventyNavigation:

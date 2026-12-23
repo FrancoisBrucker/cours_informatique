@@ -2,9 +2,9 @@
 layout: layout/post.njk
 
 title: Misc
-tags: ["cours", "misc", "probabilités"]
+tags: ["cours", "bases mathématiques", "électronique", "..."]
 author: "François Brucker"
-resume: "Nous mettrons ici divers sujets dont nous aurons besoin aux cours des sujets traités. Ils sont assez généraux pour avoir leurs parties à eux mais pas assez informatique pour être traité de façon extensive."
+resume: "Sont regroupés ici divers sujets dont nous avons besoin. Ils sont assez généraux pour avoir leurs parties à eux mais pas assez informatique pour être traité de façon extensive."
 
 date: 2026-12-31
 
@@ -15,7 +15,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-Nous mettrons ici divers sujets (essentiellement des rappels mathématiques, définitions et quelques propriétés sur les probabilités, _etc_) dont nous aurons besoin aux cours des sujets traités. Ils sont assez généraux pour avoir leurs parties à eux mais pas assez _"informatique"_ pour être traité de façon extensive.
+Sont regroupés ici divers sujets (essentiellement des rappels mathématiques, base d'électronique, _etc_) dont nous avons besoin pour les différents cours. Ils sont assez généraux pour avoir leurs parties à eux mais pas assez _"informatique"_ pour être traité de façon extensive.
 
 ## Éléments de mathématique
 
@@ -36,7 +36,7 @@ Propédeutique mathématiques pour un cours d'informatique.
 ### Aléatoire
 
 {% aller %}
-[Probabilités (discrètes)](./probabilités)
+[Travailler avec l'aléatoire](./aléatoire)
 {% endaller %}
 
 ## Électronique
@@ -50,7 +50,7 @@ Propédeutique mathématiques pour un cours d'informatique.
 > TBD Ces parties vont être petit à petit déplacé vers leurs places définitives.
 
 {% aller %}
-[Aléatoire en informatique](./aléatoire)
+[Aléatoire en informatique](./aléatoire-old)
 {% endaller %}
 {% aller %}
 [Le langage Go](golang)
