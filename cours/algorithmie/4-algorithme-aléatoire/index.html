@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>Algorithmie et aléatoire</title>
+    <title>Partie IV : Algorithmie et aléatoire</title>
 
     
 
@@ -71,7 +71,7 @@
       
 <article data-pagefind-body="">
 
-  <h1>Algorithmie et aléatoire</h1>
+  <h1>Partie IV : Algorithmie et aléatoire</h1>
   <div data-pagefind-ignore="">
     
 
@@ -80,19 +80,6 @@
 
   
   <div data-pagefind-ignore="">
-
-    
-<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-purple-500 bg-purple-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-purple-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z"></path>
-</svg>
-<div class="pl-8 mr-8">
-
-<a class="interne" href="/cours_informatique/cours/">Cours</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/">Algorithmie</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/4-algorithme-aléatoire/">Algorithmie et aléatoire</a>
-
-</div>
-</div>
-
 
     
   </div>
@@ -144,9 +131,7 @@ should be used.</em>&quot; (Donald Knuth, 1969)</p>
 </div>
 </div>
 <h2 id="nombres-pseudo-aleatoires">Nombres pseudo-aléatoires</h2>
-<blockquote>
-<p>enfin, il n'existe pas d'algo qui marche avec une complexité sauf pour les puissance de 2. Si on veut ce genre de chose il faut soit tricher soit ruser. Commençons par tricher, ie. presque équiprobable.</p>
-</blockquote>
+<p>Générer des nombres aléatoire est un processus coûteux pour chaque bit généré et non borné dans le cas général. On préfère donc (presque) toujours simuler l'aléatoire :</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-fuchsia-500 bg-fuchsia-100">
   <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-fuchsia-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
     <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"></path>
@@ -173,6 +158,63 @@ should be used.</em>&quot; (Donald Knuth, 1969)</p>
 TBD si aléatoire pour les humains alors ce n'est pas uniforme qu'on cherche c'est même proportions.
 répartition non uniforme <a href="https://www.youtube.com/watch?v=XP-QED-VYp0">https://www.youtube.com/watch?v=XP-QED-VYp0</a> ou encore <a href="https://www.youtube.com/watch?v=xA2DkYIiLTM">https://www.youtube.com/watch?v=xA2DkYIiLTM</a> Permet de voir si les données sont générées aléatoirement ou pas <a href="https://fr.wikipedia.org/wiki/Loi_de_Benford">https://fr.wikipedia.org/wiki/Loi_de_Benford</a> <a href="https://www.youtube.com/watch?v=xA2DkYIiLTM">https://www.youtube.com/watch?v=xA2DkYIiLTM</a></p>
 </blockquote>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>C'est pourquoi les êtres humains ne sont pas bons pour générer des suites aléatoires : ils évitent les longues répétitions comme $000000$, qui leur paraissent peu aléatoires, et alternent trop souvent les 0 et les 1.</p>
+</div>
+</div>
+<p>En revanche, une suite d'un million de 0 a un nombre de 1 très éloigné de ce que l'on attend d'une suite aléatoire uniforme. On ne peut donc pas décider si une suite est aléatoire, mais on peut vérifier qu'elle possède les propriétés <em>typiques</em> d'une suite aléatoire : environ autant de 0 que de 1, autant de paires $00$, $01$, $10$ et $11$, pas de motif répété, etc. C'est le rôle des tests statistiques.</p>
+<p>Les êtres humains ont une idée très particulière de l'aléatoire. Laquelle de ces deux suites de 10 lancers de pièce vous paraît la plus aléatoire ?</p>
+<ul>
+<li>$0101101001$</li>
+<li>$0000011111$</li>
+</ul>
+<p>La plupart des gens choisissent la première, alors que les deux ont exactement la même probabilité $\frac{1}{2^{10}}$ d'apparaître. Nous jugeons une suite aléatoire lorsqu'elle est <strong><em>représentative</em></strong> : on s'attend à ce que chacun de ses morceaux, même petit, ait les proportions de la loi (autant de 0 que de 1) et à ce qu'elle ne présente aucun motif visible. Ce biais a été mis en évidence par Daniel Kahneman et Amos Tversky.</p>
+<h3 id="les-humains-ne-savent-pas-generer-de-l-aleatoire">Les humains ne savent pas générer de l'aléatoire</h3>
+<p>Lorsqu'on demande à des humains d'inventer une suite de bits (ou de pile ou face) aléatoire, les suites obtenues échouent de façon systématique à plusieurs <a href="/cours_informatique/cours/misc/math%C3%A9matiques/al%C3%A9atoire/tests-statistiques/">tests statistiques</a>, comme le montrent les expériences menées depuis les années 1950 :</p>
+<ul>
+<li>le <strong><em>test des séquences</em></strong> : les humains changent de valeur avec une probabilité d'environ $0.6$ au lieu de $\frac{1}{2}$, leurs suites contiennent donc trop de séquences,</li>
+<li>la <strong><em>plus longue séquence</em></strong> est trop courte : les humains évitent les répétitions comme $00000$ alors qu'une suite de 100 bits aléatoires contient presque toujours une séquence d'au moins 5 bits identiques,</li>
+<li>le <strong><em>test du $\chi^2$ sur les paires</em></strong> : les paires $01$ et $10$ sont trop fréquentes et les paires $00$ et $11$ trop rares, et ce biais est encore plus marqué pour les triplets $000$ et $111$,</li>
+<li>la <strong><em>fréquence</em></strong> est, paradoxalement, <em>trop</em> bonne : même sur de petits morceaux de la suite, les proportions de 0 et de 1 sont trop proches de $\frac{1}{2}$, ce qui donne des $\chi^2$ anormalement petits.</li>
+</ul>
+<p>Pour des chiffres de 0 à 9, on observe les mêmes biais : les humains répètent trop rarement un chiffre (le <a href="/cours_informatique/cours/misc/math%C3%A9matiques/al%C3%A9atoire/tests-statistiques/">test des écarts</a> échoue) et utilisent trop souvent des chiffres consécutifs comme $3, 4$ ou $7, 6$.</p>
+<p>Ces biais rendent les suites humaines <strong><em>prévisibles</em></strong> : un programme qui retient simplement quel bit a suivi chacune des suites de 5 bits déjà rencontrées devine correctement environ 60 à 70 % des bits tapés par un humain, au lieu des 50 % attendus pour une suite aléatoire.</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-yellow-500 bg-yellow-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-yellow-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Écrivez une suite de 100 bits « au hasard » sans réfléchir, puis comptez son nombre de séquences et la longueur de sa plus longue séquence. Comparez avec les valeurs attendues pour une suite aléatoire : environ 50 séquences, et une plus longue séquence d'au moins 5 bits avec une probabilité d'environ $0.97$.</p>
+</div>
+</div>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Il ne faut donc jamais demander à un humain de choisir « au hasard » : un mot de passe, une graine ou un échantillon choisis par un humain sont biaisés et prévisibles. Il faut utiliser un générateur aléatoire.</p>
+</div>
+</div>
+<h3 id="les-humains-n-aiment-pas-l-aleatoire-parfait">Les humains n'aiment pas l'aléatoire parfait</h3>
+<p>Réciproquement, l'aléatoire véritable paraît souvent suspect. Lorsque Spotify proposait une lecture réellement aléatoire des morceaux, des utilisateurs se plaignaient d'entendre plusieurs morceaux du même artiste à la suite et pensaient que la lecture n'était pas aléatoire. Spotify a donc remplacé en 2014 son mélange uniforme par un algorithme qui répartit volontairement les morceaux d'un même artiste dans la liste : la lecture est moins aléatoire, mais paraît plus aléatoire aux humains.</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
+</svg>
+<div class="pl-8 mr-8">
+<ul>
+<li>W. A. Wagenaar, <em>Generation of random sequences by human subjects: A critical survey of literature</em>, Psychological Bulletin, 77(1), 1972</li>
+<li>D. Kahneman et A. Tversky, <em>Subjective probability: A judgment of representativeness</em>, Cognitive Psychology, 3(3), 1972</li>
+<li>R. Falk et C. Konold, <em>Making sense of randomness: Implicit encoding as a basis for judgment</em>, Psychological Review, 104(2), 1997</li>
+<li>R. S. Nickerson, <em>The production and perception of randomness</em>, Psychological Review, 109(2), 2002</li>
+</ul>
+</div>
+</div>
 <h2 id="projet-code">Projet code</h2>
 <blockquote>
 <p>On vérifie tout ça expérimentalement.</p>
@@ -190,14 +232,25 @@ répartition non uniforme <a href="https://www.youtube.com/watch?v=XP-QED-VYp0">
 </article>
 
 
+<nav id="fil" aria-label="Chemin" data-pagefind-ignore="">
+  <ol><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/">Cours</a></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/algorithmie/">Algorithmie</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/algorithmie/" class="active">Algorithmie</a></li><li><a href="/cours_informatique/cours/analyse-données/">Analyse de données</a></li><li><a href="/cours_informatique/cours/coder-et-développer/">Coder et développer</a></li><li><a href="/cours_informatique/cours/gestion-des-sources/">Gestion du code source</a></li><li><a href="/cours_informatique/cours/misc/">Misc</a></li><li><a href="/cours_informatique/cours/réseau/">Réseau</a></li><li><a href="/cours_informatique/cours/sécurité/">Sécurité</a></li><li><a href="/cours_informatique/cours/système/">Système</a></li><li><a href="/cours_informatique/cours/graphes/">Théorie des graphes</a></li><li><a href="/cours_informatique/cours/web/">Web</a></li></ul></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/algorithmie/4-algorithme-aléatoire/" aria-current="page">Partie IV : Algorithmie et aléatoire</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/algorithmie/1-algorithme/">Partie I : Écrire des algorithmes</a></li><li><a href="/cours_informatique/cours/algorithmie/2-complexités/">Partie II : Mesures de complexités</a></li><li><a href="/cours_informatique/cours/algorithmie/intermède-1/">Intermède I</a></li><li><a href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/">Partie III : Complexité de problèmes algorithmiques</a></li><li><a href="/cours_informatique/cours/algorithmie/4-algorithme-aléatoire/" class="active" aria-current="page">Partie IV : Algorithmie et aléatoire</a></li><li><a href="/cours_informatique/cours/algorithmie/projet-complexité-problème/">Projets : complexités de problèmes algorithmiques</a></li><li><a href="/cours_informatique/cours/algorithmie/exercices-problème-doublons/">Exercices Problème du doublon</a></li><li><a href="/cours_informatique/cours/algorithmie/structure-matricielle/">Structures de données</a></li><li><a href="/cours_informatique/cours/algorithmie/structure-données/">Structures de données</a></li><li><a href="/cours_informatique/cours/algorithmie/structure-pile-file/">Structure de pile et file</a></li><li><a href="/cours_informatique/cours/algorithmie/structure-liste-chaînée/">Liste Chaînée</a></li><li><a href="/cours_informatique/cours/algorithmie/structure-liste/">La liste</a></li><li><a href="/cours_informatique/cours/algorithmie/complexité-amortie/">Analyse et complexité amortie</a></li><li><a href="/cours_informatique/cours/algorithmie/structure-dictionnaire/">Structures de dictionnaires</a></li><li><a href="/cours_informatique/cours/algorithmie/projet-liste-dictionnaire/">Projet : utilisation de listes et de dictionnaires</a></li><li><a href="/cours_informatique/cours/algorithmie/structures-complexité/">Mesures de complexités pour des structures et leurs méthodes</a></li><li><a href="/cours_informatique/cours/algorithmie/enveloppes-convexes/">Algorithmes de calcul d&#39;enveloppe convexe</a></li><li><a href="/cours_informatique/cours/algorithmie/problème-réduction/">Réduction de problèmes</a></li><li><a href="/cours_informatique/cours/algorithmie/problèmes-NP/">Problèmes NP</a></li><li><a href="/cours_informatique/cours/algorithmie/problème-SAT/">Problème SAT</a></li><li><a href="/cours_informatique/cours/algorithmie/problème-CE/">Problème CE</a></li><li><a href="/cours_informatique/cours/algorithmie/recherche-universelle/">Recherche universelle</a></li><li><a href="/cours_informatique/cours/algorithmie/design-algorithmes/">Design d&#39;algorithmes</a></li><li><a href="/cours_informatique/cours/algorithmie/problème-sac-à-dos/">Problème du sac à dos</a></li><li><a href="/cours_informatique/cours/algorithmie/structure-données-avancée/">Structures de données avancée</a></li><li><a href="/cours_informatique/cours/algorithmie/projet-problemes-classiques/">Problèmes algorithmiques</a></li><li><a href="/cours_informatique/cours/algorithmie/fonctions-booléennes/">Fonctions booléennes et pseudo-code</a></li><li><a href="/cours_informatique/cours/algorithmie/pseudocode-SAT/">SAT et pseudo-code</a></li><li><a href="/cours_informatique/cours/algorithmie/SAT-problème-NP/">SAT et les problèmes de NP</a></li><li><a href="/cours_informatique/cours/algorithmie/exécuter-code/">Exécuter du Code</a></li><li><a href="/cours_informatique/cours/algorithmie/fonctions-récursives/">Penser l&#39;algorithmie</a></li><li><a href="/cours_informatique/cours/algorithmie/décision-problèmes/">Problèmes et algorithmes de décision</a></li><li><a href="/cours_informatique/cours/algorithmie/exemples-problèmes-NPC/">Quelques exemples de problème NP complets</a></li><li><a href="/cours_informatique/cours/algorithmie/structure-chaine-de-caractères/">Structure chaine de caractères</a></li><li><a href="/cours_informatique/cours/algorithmie/machine-turing/">Machine de Turing</a></li><li><a href="/cours_informatique/cours/algorithmie/ackermann/">Fonction d&#39;Ackermann</a></li><li><a href="/cours_informatique/cours/algorithmie/intermède-2/">Intermède II</a></li><li><a href="/cours_informatique/cours/algorithmie/projet-suite-additive/">Projet Suite additive</a></li><li><a href="/cours_informatique/cours/algorithmie/structures-arborées/">Structures arborées</a></li></ul></li></ol>
+</nav>
+
+
+
 <script>
   (function () {
     const article = document.querySelector("main article");
-    if (!article) return;
+    const fil = document.getElementById("fil");
 
-    const headings = Array.from(article.querySelectorAll("h2, h3"))
-      .filter((h) => !h.closest("details"));
-    if (headings.length < 2) return;
+    const headings = article ? Array.from(article.querySelectorAll("h2, h3"))
+      .filter((h) => !h.closest("details")) : [];
+    const hasToc = headings.length >= 2;
+    if (!hasToc && !fil) return;
 
     const used = new Set(Array.from(document.querySelectorAll("[id]"), (e) => e.id));
     function slug(text) {
@@ -224,7 +277,7 @@ répartition non uniforme <a href="https://www.youtube.com/watch?v=XP-QED-VYp0">
     list.id = "toc-list";
 
     const links = [];
-    headings.forEach((h) => {
+    if (hasToc) headings.forEach((h) => {
       if (!h.id) h.id = slug(h.textContent);
       const li = document.createElement("li");
       li.className = "toc-" + h.tagName.toLowerCase();
@@ -243,14 +296,67 @@ répartition non uniforme <a href="https://www.youtube.com/watch?v=XP-QED-VYp0">
     // les flèches haut/bas de l'entête sont déplacées à droite du bouton du sommaire
     const bar = document.createElement("div");
     bar.id = "toc-bar";
-    bar.append(button);
+    if (hasToc) bar.append(button);
     document.querySelectorAll("header button[onclick]").forEach((b) => {
       b.classList.add("toc-arrow");
       bar.append(b);
     });
+    if (fil) {
+      // le lien Home de l'entête devient le premier élément du chemin
+      const home = document.querySelector("header a:not([href*='recherche'])");
+      const ol = fil.querySelector("ol");
+      if (home && ol) {
+        const li = document.createElement("li");
+        li.className = "fil-item";
+        home.className = "fil-link fil-home";
+        home.title = "Home";
+        home.setAttribute("aria-label", "Home");
+        // seule l'icône est gardée
+        Array.from(home.childNodes).forEach((n) => { if (n.nodeType === Node.TEXT_NODE) n.remove(); });
+        li.append(home);
+        ol.prepend(li);
+      }
+      bar.append(fil);
+    }
 
-    nav.append(bar, list);
+    nav.append(bar);
+    if (hasToc) nav.append(list);
     document.body.appendChild(nav);
+
+    // chemin : un menu des frères ouvert à la fois
+    function closeMenus(except) {
+      if (!fil) return;
+      fil.querySelectorAll(".fil-item.open").forEach((li) => {
+        if (li === except) return;
+        li.classList.remove("open");
+        li.querySelector(".fil-btn").setAttribute("aria-expanded", "false");
+      });
+    }
+    if (fil) {
+      fil.addEventListener("click", (e) => {
+        const btn = e.target.closest(".fil-btn");
+        if (!btn) return;
+        const li = btn.parentElement;
+        const open = !li.classList.contains("open");
+        closeMenus(li);
+        li.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        // le menu ne doit pas sortir de la fenêtre à droite
+        const menu = li.querySelector(".fil-menu");
+        menu.style.left = "";
+        if (open) {
+          const over = menu.getBoundingClientRect().right - (window.innerWidth - 8);
+          if (over > 0) menu.style.left = (parseFloat(getComputedStyle(menu).left) - over) + "px";
+        }
+        if (open && !wide.matches) setOpen(false);
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#fil")) closeMenus();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMenus();
+      });
+    }
 
     const wide = window.matchMedia("(min-width: 1700px)");
     function setOpen(open) {
@@ -258,7 +364,11 @@ répartition non uniforme <a href="https://www.youtube.com/watch?v=XP-QED-VYp0">
       button.setAttribute("aria-expanded", String(open));
     }
     setOpen(false);
-    button.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    if (!hasToc) return;
+    button.addEventListener("click", () => {
+      setOpen(!nav.classList.contains("open"));
+      closeMenus();
+    });
     list.addEventListener("click", (e) => {
       if (e.target.closest("a") && !wide.matches) setOpen(false);
     });

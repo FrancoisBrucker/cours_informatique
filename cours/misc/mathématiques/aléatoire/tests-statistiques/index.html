@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Tests statistiques</title>
+
+    
+
+    <link href="https://prismjs.catppuccin.com/latte.css" rel="stylesheet">
+
+    <link href="/cours_informatique/assets/node_modules/prismjs/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet">
+    <script src="/cours_informatique/assets/node_modules/prismjs/plugins/line-numbers/prism-line-numbers.min.js"></script>
+    
+    <link href="/cours_informatique/assets/stylesheets/main.css" rel="stylesheet">
+
+  </head>
+  <body>
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [
+            [
+              '$', '$'
+            ],
+            [
+              '\\(', '\\)'
+            ]
+          ]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
+
+      function goTop() {
+        window.scrollTo({top: 0});
+      }
+      function goBottom() {
+        window.scrollTo({top: document.body.scrollHeight});
+      }
+    </script>
+    <script type="text/javascript" id="MathJax-script" src="/cours_informatique/assets/node_modules/mathjax/es5/tex-svg-full.js"></script>
+
+    <header class="border-b-2 border-gray-200 mb-4">
+      <div class="max-w-[1200px] mx-auto px-4 relative">
+        <div class="min-h-[50px] flex justify-between items-center">
+          <a class="mx-2 inline-flex items-center gap-1" href="/cours_informatique/"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path></svg>Home</a>
+        </div>
+
+        <div class="min-h-[50px] flex justify-center items-center absolute right-0 top-0">
+          <a class="mx-2 inline-flex items-center gap-1" href="/cours_informatique/recherche/" title="Rechercher dans le site"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"></path></svg>Recherche</a>
+          <button onclick="goTop()" id="myBtn" title="Go to top">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11.25l-3-3m0 0l-3 3m3-3v7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+
+          <button onclick="goBottom()" id="myBtn" title="Go to top">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l3 3m0 0l3-3m-3 3v-7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <main class="max-w-[1200px] mx-auto px-4">
+      
+<article data-pagefind-body="">
+
+  <h1>Tests statistiques</h1>
+  <div data-pagefind-ignore="">
+    
+
+    
+  </div>
+
+  
+  <div data-pagefind-ignore="">
+
+    
+  </div>
+  
+
+  <p>Les tests statistiques permettent deux choses permettent de savoir si une suite de nombres peuvent avoir été générés par une variable aléatoire satisfaisant une propriété donnée.</p>
+<p>Lorsque l'on parle d'une suite aléatoire, on sous-entend que ses éléments sont indépendants et suivent tous la même loi :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Suite aléatoire)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Une suite $(X_i)_{i \geq 0}$ de variables aléatoires à valeurs dans $[0 .. m[$ est <strong><em>aléatoire</em></strong> de loi $\mathcal{L}$ si les variables $X_i$ sont <a href="../probabilit%C3%A9s/#variables-ind%C3%A9pendantes">mutuellement indépendantes</a> et suivent toutes la loi $\mathcal{L}$.</p>
+<p>Lorsque la loi n'est pas précisée, elle est <strong><em>uniforme</em></strong> : $\Pr[X_i = k] = \frac{1}{m}$ pour tout $0 \leq k &lt; m$.</p>
+</div>
+</div>
+<p>Une suite aléatoire est donc une propriété du <em>procédé</em> qui génère les nombres, pas d'une suite finie particulière. Savoir si une suite finie donnée est aléatoire n'a d'ailleurs pas de sens : pour des bits uniformes et indépendants, toutes les suites de $n$ bits ont la même probabilité $\frac{1}{2^n}$. Une suite d'un million de 0 a donc exactement la même probabilité d'apparaître que n'importe quelle autre suite d'un million de bits. La connaissance que l'on pourra obtenir se traduira ainsi par soit :</p>
+<ul>
+<li>une probabilité que notre suite soit issu d'une loi spécifique,</li>
+<li>des paramètres objectifs permettant de mesurer l'adéquation.</li>
+</ul>
+<h2 id="definitions">Définitions</h2>
+<p>Un <a href="https://fr.wikipedia.org/wiki/Test_statistique">test statistique</a> confronte une suite finie observée $x_0, \dots, x_{n-1}$ à une hypothèse, appelée <strong><em>hypothèse nulle</em></strong> et notée $H_0$, par exemple : « la suite est aléatoire uniforme ».</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Test statistique)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Un <strong><em>test statistique</em></strong> de l'hypothèse $H_0$ est constitué :</p>
+<ul>
+<li>d'une <strong><em>statistique</em></strong> $S$, c'est-à-dire une fonction qui associe un réel à chaque suite finie,</li>
+<li>d'une <strong><em>région de rejet</em></strong> $R \subseteq \mathbb{R}$.</li>
+</ul>
+<p>On <strong><em>rejette</em></strong> $H_0$ pour la suite $x_0, \dots, x_{n-1}$ si $S(x_0, \dots, x_{n-1}) \in R$, et on ne la rejette pas sinon.</p>
+</div>
+</div>
+<p>Une statistique n'est pas une loi de probabilité mais une fonction. Appliquée à une suite observée $x_0, \dots, x_{n-1}$, elle donne un nombre $S(x_0, \dots, x_{n-1})$. Appliquée à des variables aléatoires $X_0, \dots, X_{n-1}$, elle donne une <strong><em>variable aléatoire</em></strong> $S(X_0, \dots, X_{n-1})$, qui a une loi de probabilité. Un test compare la valeur observée à la loi de $S(X_0, \dots, X_{n-1})$ lorsque les $X_i$ satisfont $H_0$ : il faut donc que $H_0$ suffise à déterminer cette loi.</p>
+<p>La région de rejet contient les valeurs de la statistique qui sont peu probables si $H_0$ est vraie. C'est pourquoi la zone de rejet est souvent définie par <strong><em>un risque</em></strong>  :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Risques d'un test)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Le <strong><em>risque de première espèce</em></strong> $\alpha$ est la probabilité de rejeter $H_0$ alors qu'elle est vraie :</p>
+<div>
+$$
+\alpha = \Pr[S(X_0, \dots, X_{n-1}) \in R \mid (X_i) \text{ satisfait } H_0]
+$$
+</div>
+<p>Le <strong><em>risque de seconde espèce</em></strong> $\beta$ est la probabilité de ne pas rejeter $H_0$ alors qu'elle est fausse :</p>
+<div>
+$$
+\beta = \Pr[S(X_0, \dots, X_{n-1}) \notin R \mid (X_i) \text{ ne satisfait pas } H_0]
+$$
+</div>
+<p>La <strong><em>puissance</em></strong> du test est $1 - \beta$, c'est-à-dire la probabilité de rejeter $H_0$ lorsqu'elle est fausse.</p>
+</div>
+</div>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<p>Le risque de première espèce se calcule à partir de $H_0$ seule, alors que le risque de seconde espèce dépend de la façon dont $H_0$ est fausse et est en général difficile à déterminer.</p>
+</div>
+</div>
+<p>On construit donc les tests en fixant un risque de première espèce acceptable, souvent $\alpha = 5\%$, et on choisit la région de rejet en conséquence. On accepte alors notre test avec un risque de première espèce donné si sa $p$-valeur lui est inférieure :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (p-valeur)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Si les grandes valeurs de la statistique $S$ sont peu probables sous $H_0$ et que l'on observe $S(x_0, \dots, x_{n-1}) = v$, la <strong><em>p-valeur</em></strong> du test est la probabilité $\Pr[S(X_0, \dots, X_{n-1}) \geq v]$ lorsque la suite $(X_i)$ satisfait $H_0$.</p>
+</div>
+</div>
+<p>On utilise donc un test comme suit :</p>
+<ol>
+<li>on choisit l'hypothèse $H_0$ et le risque de première espèce acceptable $\alpha$,</li>
+<li>on choisit une statistique $S$ qui prend des valeurs inhabituelles lorsque $H_0$ est fausse,</li>
+<li>on calcule $S$ sur la suite observée, puis la p-valeur,</li>
+<li>on rejette $H_0$ si la p-valeur est inférieure ou égale à $\alpha$.</li>
+</ol>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Ne pas rejeter $H_0$ ne prouve pas que $H_0$ est vraie : cela signifie seulement que le test n'a pas trouvé d'anomalie. Une suite qui passe un test n'est pas « aléatoire », elle possède seulement la propriété vérifiée par le test.</p>
+<p>Réciproquement, un générateur parfait échoue à un test de risque $\alpha$ avec une probabilité $\alpha$ : avec $\alpha = 5\%$, une suite sur vingt réellement aléatoire est rejetée.</p>
+</div>
+</div>
+<p>Un test statistique permet de vérifier avec un risque calculé que nos données possède une propriété statistique vérifiée par le test, il existe une large variété de tests selon la propriété à tester.</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Dernière recommendation importante : un test va <strong>toujours</strong> donner un résultat. C'est à vous de le choisir avec soin car :</p>
+<ul>
+<li>ils ne testent qu'une seule propriété,</li>
+<li>ils ont (presque) toujours des prérequis sans lesquels ils ne peuvent être utilisés.</li>
+</ul>
+</div>
+</div>
+<h2 id="test-du-chi-2">Test du $\chi^2$</h2>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p><a href="https://fr.wikipedia.org/wiki/Test_du_%CF%87%C2%B2">Test du $\chi^2$</a></p>
+</div>
+</div>
+<p>Le test du $\chi^2$ (lettre grecque chi, qui se prononce « ki ») est un test <strong><em>général</em></strong> d'adéquation : il vérifie qu'une suite finie d'observations suit une loi donnée, quelle qu'elle soit, du moment qu'elle prend un nombre fini de valeurs. C'est le test statistique le plus utilisé. On considère une loi sur $m$ valeurs $e_0, \dots, e_{m-1}$ avec $\Pr[X = e_j] = p_j$, et une suite de $N$ observations $x_0, \dots, x_{N-1}$. On note pour tout $0 \leq j &lt; m$ :</p>
+<ul>
+<li>$O_j$ le nombre d'<strong><em>observations</em></strong> valant $e_j$,</li>
+<li>$E_j = N \cdot p_j$ le nombre d'observations <strong><em>espérées</em></strong> valant $e_j$ si les observations sont aléatoires de loi $\Pr[X = e_j] = p_j$.</li>
+</ul>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Statistique du khi-deux)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>La <strong><em>statistique du $\chi^2$</em></strong> des observations est :</p>
+<div>
+$$
+\chi^2 = \sum_{j=0}^{m-1} \frac{(O_j - E_j)^2}{E_j}
+$$
+</div>
+</div>
+</div>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Condition d'utilisation</strong></p>
+</div><div class="pl-8 mr-8">
+<ul>
+<li>les observations doivent être <strong>indépendantes</strong>,</li>
+<li>on considère en pratique que l'approximation est valable lorsque $E_j \geq 5$ pour tout $j$,</li>
+<li>le nombre total d'observations $N = \sum_j O_j$  doit aussi être supérieur à 100.</li>
+</ul>
+</div>
+</div>
+<p>Appliquée à des observations aléatoires, la statistique du $\chi^2$ est une variable aléatoire : sous $H_0$, chaque $O_j$ suit la loi binomiale $\mathcal{B}(N, p_j)$, et la loi du $\chi^2$ ne dépend que des $p_j$ et de $N$. C'est cette loi qui permet de dire si la valeur observée du $\chi^2$ est plausible ou non.</p>
+<p>Si les observations suivent la loi, chaque $O_j$ est proche de $E_j$ et le $\chi^2$ est petit ; on peut montrer qu'il vaut en moyenne $m - 1$. Un $\chi^2$ grand indique au contraire que les observations s'écartent de la loi. Le test du $\chi^2$ est donc le suivant :</p>
+<ul>
+<li>hypothèse $H_0$ : les observations sont aléatoires de loi $\Pr[X = e_j] = p_j$,</li>
+<li>statistique : le $\chi^2$, la p-valeur étant la probabilité d'obtenir un $\chi^2$ au moins aussi grand que celui observé.</li>
+</ul>
+<p>Calculer exactement la loi de la statistique du $\chi^2$, et donc la p-valeur, est difficile. Mais lorsque $N$ est grand, elle est très proche de la <a href="https://fr.wikipedia.org/wiki/Loi_du_%CF%87%C2%B2">loi du $\chi^2$ à $m-1$ degrés de liberté</a>. C'est une <a href="https://fr.wikipedia.org/wiki/Variable_al%C3%A9atoire_%C3%A0_densit%C3%A9">loi continue</a> décrite par une fonction continue $f$ (appelée <strong><em>densité</em></strong>)  telle que $\Pr[a \leq \chi^2 \leq b] = \int_a^b f(x)\,\mathrm{d}x$, La figure suivante montre la densité de la loi du $\chi^2$ à $k$ degrés de liberté pour $k = 2$, $4$ et $9$ :</p>
+<center><svg class="typst-doc" viewBox="0 0 504.1166692913386 360.4087473385827" width="504.1166692913386pt" height="360.4087473385827pt" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:h5="http://www.w3.org/1999/xhtml">
+    <g>
+        <g transform="translate(70.86614173228347 70.86614173228347)">
+            <g class="typst-group">
+                <g>
+                    <g transform="translate(234.89807086614172 198.5739892334433)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="#b3d5f4" fill-rule="nonzero" d="M 0 6.364215 L 0 0 L 0.5791819 0.08422332 L 1.1583638 0.16748741 L 1.7375457 0.24980003 L 2.3167276 0.33116892 L 2.8959095 0.41160184 L 3.4750915 0.4911066 L 4.054273 0.56969094 L 4.6334553 0.64736265 L 5.212637 0.7241295 L 5.791819 0.7999992 L 6.371001 0.8749795 L 6.950183 0.94907826 L 7.5293646 1.0223031 L 8.108546 1.0946618 L 8.687728 1.1661623 L 9.266911 1.2368118 L 9.846092 1.3066183 L 10.425274 1.3755896 L 11.004456 1.4437331 L 11.583638 1.5110565 L 12.16282 1.5775675 L 12.742002 1.6432736 L 13.321183 1.7081825 L 13.900366 1.7723014 L 14.4795475 1.8356383 L 15.058729 1.8982004 L 15.637911 1.9599952 L 16.217093 2.0210302 L 16.796274 2.0813127 L 17.375456 2.14085 L 17.95464 2.1996498 L 18.533821 2.257719 L 19.113003 2.3150651 L 19.692184 2.3716955 L 20.271366 2.427617 L 20.850548 2.4828372 L 21.42973 2.5373628 L 22.008911 2.5912013 L 22.588093 2.6443596 L 23.167276 2.6968446 L 23.746458 2.7486634 L 24.32564 2.7998228 L 24.904821 2.85033 L 25.484003 2.9001918 L 26.063185 2.9494147 L 26.642366 2.9980059 L 27.221548 3.0459719 L 27.800732 3.0933194 L 28.379913 3.140055 L 28.959095 3.1861856 L 29.538277 3.2317173 L 30.117458 3.276657 L 30.69664 3.321011 L 31.275822 3.3647861 L 31.855003 3.407988 L 32.434185 3.4506238 L 33.013367 3.492699 L 33.59255 3.5342205 L 34.17173 3.5751941 L 34.75091 3.615626 L 35.330093 3.6555226 L 35.90928 3.6948898 L 36.48846 3.7337337 L 37.067642 3.77206 L 37.646824 3.8098748 L 38.226006 3.8471837 L 38.805187 3.8839931 L 39.38437 3.9203084 L 39.96355 3.9561353 L 40.542732 3.9914796 L 41.121914 4.026347 L 41.701096 4.060743 L 42.280277 4.094673 L 42.85946 4.128143 L 43.43864 4.161157 L 44.017822 4.1937227 L 44.597004 4.2258434 L 45.176186 4.257526 L 45.75537 4.288774 L 46.334553 4.3195944 L 46.913734 4.3499913 L 47.492916 4.3799696 L 48.072098 4.4095354 L 48.65128 4.438693 L 49.23046 4.4674473 L 49.809643 4.4958034 L 50.388824 4.5237665 L 50.968006 4.551341 L 51.547188 4.5785317 L 52.12637 4.605344 L 52.70555 4.631781 L 53.284733 4.6578493 L 53.863914 4.6835523 L 54.443096 4.7088947 L 55.022278 4.7338815 L 55.601463 4.758517 L 56.180645 4.782805 L 56.759827 4.8067503 L 57.33901 4.8303576 L 57.91819 4.8536305 L 58.49737 4.8765736 L 59.076553 4.8991914 L 59.655735 4.921488 L 60.234917 4.9434667 L 60.8141 4.965132 L 61.39328 4.9864883 L 61.97246 5.0075393 L 62.551643 5.0282893 L 63.130825 5.0487413 L 63.710007 5.0689 L 64.28919 5.0887694 L 64.86837 5.108352 L 65.447556 5.127653 L 66.02673 5.146675 L 66.60592 5.1654224 L 67.1851 5.1838984 L 67.76428 5.202107 L 68.34346 5.220051 L 68.922646 5.2377343 L 69.50182 5.2551603 L 70.08101 5.2723327 L 70.66019 5.2892547 L 71.23937 5.3059297 L 71.81856 5.3223605 L 72.397736 5.338551 L 72.97692 5.354504 L 73.5561 5.370223 L 74.135284 5.3857107 L 74.71446 5.400971 L 75.29365 5.416006 L 75.872826 5.4308195 L 76.45201 5.4454145 L 77.03119 5.4597936 L 77.610374 5.4739594 L 78.18955 5.487916 L 78.76874 5.501665 L 79.347916 5.51521 L 79.9271 5.5285535 L 80.50628 5.5416985 L 81.085464 5.554647 L 81.66465 5.567403 L 82.24383 5.579968 L 82.82301 5.5923448 L 83.40219 5.6045365 L 83.98138 5.6165457 L 84.560555 5.6283746 L 85.13974 5.6400256 L 85.71892 5.651501 L 86.2981 5.662804 L 86.87728 5.673937 L 87.45647 5.6849017 L 88.035645 5.6957006 L 88.61483 5.7063365 L 89.19401 5.716811 L 89.77319 5.727127 L 90.35237 5.7372866 L 90.93156 5.7472916 L 91.51074 5.757145 L 92.08992 5.766848 L 92.669106 5.7764034 L 93.24828 5.785813 L 93.82747 5.7950788 L 94.40665 5.8042035 L 94.98583 5.813188 L 95.56501 5.822036 L 96.144196 5.830747 L 96.72337 5.8393254 L 97.30256 5.8477716 L 97.88174 5.856088 L 98.46092 5.864277 L 99.0401 5.8723392 L 99.619286 5.880277 L 100.19846 5.888093 L 100.77765 5.8957877 L 101.356834 5.9033637 L 101.93601 5.9108224 L 102.5152 5.9181657 L 103.094376 5.925395 L 103.67356 5.9325123 L 104.25274 5.939519 L 104.831924 5.9464164 L 105.4111 5.953207 L 105.99029 5.9598913 L 106.569466 5.9664717 L 107.14865 5.9729495 L 107.72783 5.9793262 L 108.307014 5.985603 L 108.88619 5.9917817 L 109.46538 5.9978633 L 110.044556 6.00385 L 110.62374 6.0097427 L 111.20293 6.015543 L 111.782104 6.021252 L 112.36129 6.026871 L 112.94047 6.032402 L 113.51965 6.0378456 L 114.09883 6.0432034 L 114.67802 6.0484767 L 115.257195 6.0536666 L 115.83638 6.058775 L 115.83638 6.364215 L 0 6.364215 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(19.080905511811025 204.93820403149607)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 333.06418 0 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(352.14509379527556 202.81221977952757)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 5.6692915 2.1259842 L 0 4.2519684 L 0 0 L 5.6692915 2.1259842 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(19.080905511811025 5.669291269888881)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 199.2689 L 0 0 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(16.95492125984252 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 2.1259842 0 L 4.2519684 5.6692915 L 0 5.6692915 L 2.1259842 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(19.080905511811025 204.93820403149607)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 0 2.8346457 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(16.523405511811024 211.18546387401577)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.115 0 L 5.115 7.348 L 0 7.348 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(16.523405417322838 211.1854637480315)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.238)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g6436A2BA071DDD4812CD5F175AC1BFF2" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(82.86043307086614 204.93820403149607)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 0 2.8346457 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(80.30293307086615 211.17996387401575)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 5.115 0 L 5.115 7.359 L 0 7.359 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(80.30293297637795 211.17996382677168)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.238)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gEDE140472C2870C1AD7A922B068A213D" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(146.63996062992123 204.93820403149607)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 0 2.8346457 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(141.52496062992125 211.18546387401577)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 10.23 0 L 10.23 7.348 L 0 7.348 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(141.52496058267712 211.1854637480315)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.238)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g56BB606E52033C118234015E76ED29E9" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                            <use xlink:href="#g6436A2BA071DDD4812CD5F175AC1BFF2" x="5.115" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(210.41948818897637 204.93820403149607)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 0 2.8346457 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(205.30448818897636 211.17996387401575)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 10.23 0 L 10.23 7.359 L 0 7.359 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(205.30448814173226 211.17996382677168)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.238)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g56BB606E52033C118234015E76ED29E9" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                            <use xlink:href="#gEDE140472C2870C1AD7A922B068A213D" x="5.115" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(274.1990157480315 204.93820403149607)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 0 2.8346457 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(269.0840157480315 211.18546387401577)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 10.23 0 L 10.23 7.348 L 0 7.348 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(269.0840157007874 211.1854637480315)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.238)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g5379993298FFBE3B99340AA8B0552BB9" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                            <use xlink:href="#g6436A2BA071DDD4812CD5F175AC1BFF2" x="5.115" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(337.9785433070866 204.93820403149607)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 0 2.8346457 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(332.8635433070866 211.17996387401575)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 10.23 0 L 10.23 7.359 L 0 7.359 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(332.8635432598426 211.17996382677168)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.238)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g5379993298FFBE3B99340AA8B0552BB9" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                            <use xlink:href="#gEDE140472C2870C1AD7A922B068A213D" x="5.115" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(16.246259842519684 165.25316466141734)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 2.8346457 0 L 0 0 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 161.57916466141734)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 12.65 0 L 12.65 7.348 L 0 7.348 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(-0.000000015748031456303034 161.57916453543308)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.238)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g6436A2BA071DDD4812CD5F175AC1BFF2" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                            <use xlink:href="#gA0A3FB5A9FF21210632BCE69D7EA654A" x="5.115" fill="#000000" fill-rule="nonzero"></use>
+                                                                            <use xlink:href="#g56BB606E52033C118234015E76ED29E9" x="7.535" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(16.246259842519684 125.56812529133857)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 2.8346457 0 L 0 0 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 121.8941252913386)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 12.65 0 L 12.65 7.348 L 0 7.348 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(-0.000000015748031456303034 121.89412516535432)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.238)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g6436A2BA071DDD4812CD5F175AC1BFF2" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                            <use xlink:href="#gA0A3FB5A9FF21210632BCE69D7EA654A" x="5.115" fill="#000000" fill-rule="nonzero"></use>
+                                                                            <use xlink:href="#g5379993298FFBE3B99340AA8B0552BB9" x="7.535" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(16.246259842519684 85.88308592125985)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 2.8346457 0 L 0 0 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 82.20908592125984)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 12.65 0 L 12.65 7.348 L 0 7.348 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(-0.000000015748031456303034 82.2090857952756)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.238)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g6436A2BA071DDD4812CD5F175AC1BFF2" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                            <use xlink:href="#gA0A3FB5A9FF21210632BCE69D7EA654A" x="5.115" fill="#000000" fill-rule="nonzero"></use>
+                                                                            <use xlink:href="#g3F0B61512F1B8E140EB8C24441173B54" x="7.535" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(16.246259842519684 46.1980465511811)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 2.8346457 0 L 0 0 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 42.524046551181094)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 12.65 0 L 12.65 7.348 L 0 7.348 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(-0.000000015748031456303034 42.52404642519684)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.238)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g6436A2BA071DDD4812CD5F175AC1BFF2" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                            <use xlink:href="#gA0A3FB5A9FF21210632BCE69D7EA654A" x="5.115" fill="#000000" fill-rule="nonzero"></use>
+                                                                            <use xlink:href="#g54B9003AC4B0499E2295698A9AFB28D" x="7.535" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(16.246259842519684 6.513007181102374)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 2.8346457 0 L 0 0 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 2.8335071811023647)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 12.65 0 L 12.65 7.359 L 0 7.359 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(-0.000000015748031456303034 2.8335071338582796)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.238)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g6436A2BA071DDD4812CD5F175AC1BFF2" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                            <use xlink:href="#gA0A3FB5A9FF21210632BCE69D7EA654A" x="5.115" fill="#000000" fill-rule="nonzero"></use>
+                                                                            <use xlink:href="#gEDE140472C2870C1AD7A922B068A213D" x="7.535" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(234.89807086614172 175.89682387911265)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#000000" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" stroke-dashoffset="0" stroke-dasharray="3 3" d="M 0 29.04138 L 0 0 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(219.61907086614173 163.5153868712386)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 30.558 0 L 30.558 7.755 L 0 7.755 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(219.61907077165353 163.51538682399453)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 0)">
+                                                                        <g class="typst-group">
+                                                                            <g>
+                                                                                <g transform="translate(0 7.513000000000001)">
+                                                                                    <g class="typst-text" transform="scale(1, -1)">
+                                                                                        <use xlink:href="#g333BC4567EE1D8A4D95FCC2DCD83B453" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                                    </g>
+                                                                                </g>
+                                                                                <g transform="translate(5.5 7.513000000000001)">
+                                                                                    <g class="typst-text" transform="scale(1, -1)">
+                                                                                        <use xlink:href="#g726E75EE5F89453A6566891DA5EF467B" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                                    </g>
+                                                                                </g>
+                                                                                <g transform="translate(11 7.513000000000001)">
+                                                                                    <g class="typst-text" transform="scale(1, -1)">
+                                                                                        <use xlink:href="#g2A55CED98984DF3292660A16CF1A4E43" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                                    </g>
+                                                                                </g>
+                                                                                <g transform="translate(14.058 7.513000000000001)">
+                                                                                    <g class="typst-text" transform="scale(1, -1)">
+                                                                                        <use xlink:href="#g2CCCBA7DCD201628F59803D48AA8AA9C" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                                    </g>
+                                                                                </g>
+                                                                                <g transform="translate(19.558 7.513000000000001)">
+                                                                                    <g class="typst-text" transform="scale(1, -1)">
+                                                                                        <use xlink:href="#g333BC4567EE1D8A4D95FCC2DCD83B453" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                                    </g>
+                                                                                </g>
+                                                                                <g transform="translate(25.058 7.513000000000001)">
+                                                                                    <g class="typst-text" transform="scale(1, -1)">
+                                                                                        <use xlink:href="#g2CCCBA7DCD201628F59803D48AA8AA9C" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                                    </g>
+                                                                                </g>
+                                                                            </g>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(249.63500743657042 188.5713418267717)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 36.372112 0 L 36.372112 8.129 L 0 8.129 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(249.63500733858268 188.57134176377951)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.513000000000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gA59FCAC860FF67E1F694EB7E9228A6A8" x="0" fill="#005198" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                    <g transform="translate(10.095555555555556 7.513000000000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gCDE3A9E37056FAA322949A14C2253816" x="0" fill="#005198" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                    <g transform="translate(21.709111111111113 7.513000000000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g9654AC56F10F93CC2D1EBF3A62E41F7" x="0" fill="#005198" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                    <g transform="translate(27.209111111111113 7.513000000000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g24CA2ADA1D10CBA8B0D96492AE782D27" x="0" fill="#005198" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(19.080905511811025 6.513007181102374)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#888888" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 0 L 1.6582677 12.487401 L 3.3165355 24.188938 L 4.974803 35.154068 L 6.633071 45.429134 L 8.291339 55.057564 L 9.949606 64.080055 L 11.607874 72.53474 L 13.266142 80.45734 L 14.92441 87.881355 L 16.582678 94.83816 L 18.240946 101.357155 L 19.899212 107.4659 L 21.55748 113.19019 L 23.215748 118.554245 L 24.874016 123.58073 L 26.532284 128.29088 L 28.190552 132.7046 L 29.84882 136.84058 L 31.507086 140.71625 L 33.165356 144.34802 L 34.823624 147.75124 L 36.48189 150.94028 L 38.140156 153.92862 L 39.798424 156.72891 L 41.45669 159.35297 L 43.11496 161.81187 L 44.773228 164.11604 L 46.431496 166.2752 L 48.089764 168.2985 L 49.74803 170.19444 L 51.4063 171.97107 L 53.064568 173.6359 L 54.722836 175.19595 L 56.381104 176.65782 L 58.03937 178.0277 L 59.69764 179.31137 L 61.355904 180.51425 L 63.01417 181.64143 L 64.67244 182.69768 L 66.33071 183.68745 L 67.988976 184.61493 L 69.64725 185.48404 L 71.30551 186.29846 L 72.96378 187.06163 L 74.62205 187.77676 L 76.28031 188.4469 L 77.93858 189.07486 L 79.59685 189.6633 L 81.25512 190.2147 L 82.91338 190.73141 L 84.571655 191.2156 L 86.22992 191.66933 L 87.88819 192.09448 L 89.546455 192.49289 L 91.20473 192.86623 L 92.86299 193.21606 L 94.52126 193.5439 L 96.17953 193.85109 L 97.8378 194.13895 L 99.49606 194.40869 L 101.15433 194.66145 L 102.8126 194.89832 L 104.47086 195.12027 L 106.129135 195.32826 L 107.7874 195.52316 L 109.44567 195.7058 L 111.103935 195.87694 L 112.76221 196.03731 L 114.42047 196.18758 L 116.07874 196.3284 L 117.73701 196.46036 L 119.39528 196.584 L 121.05354 196.69987 L 122.71181 196.80846 L 124.37008 196.9102 L 126.02834 197.00554 L 127.686615 197.09488 L 129.34488 197.1786 L 131.00314 197.25706 L 132.66142 197.33057 L 134.31969 197.39946 L 135.97795 197.464 L 137.63622 197.5245 L 139.2945 197.58118 L 140.95276 197.6343 L 142.61102 197.68407 L 144.26929 197.73071 L 145.92757 197.77441 L 147.58583 197.81537 L 149.2441 197.85376 L 150.90236 197.88971 L 152.56062 197.92342 L 154.2189 197.95499 L 155.87717 197.98459 L 157.53543 198.01231 L 159.1937 198.0383 L 160.85197 198.06265 L 162.51024 198.08546 L 164.1685 198.10684 L 165.82677 198.12688 L 167.48505 198.14565 L 169.14331 198.16324 L 170.80157 198.17973 L 172.45984 198.19518 L 174.1181 198.20966 L 175.77638 198.22322 L 177.43465 198.23593 L 179.09291 198.24783 L 180.75117 198.259 L 182.40945 198.26945 L 184.06772 198.27927 L 185.72598 198.28845 L 187.38425 198.29706 L 189.04253 198.30511 L 190.70079 198.31267 L 192.35905 198.31975 L 194.01732 198.32639 L 195.6756 198.33261 L 197.33386 198.33844 L 198.99213 198.3439 L 200.65039 198.34901 L 202.30865 198.3538 L 203.96693 198.35829 L 205.6252 198.3625 L 207.28346 198.36646 L 208.94173 198.37015 L 210.6 198.37361 L 212.25827 198.37686 L 213.91653 198.3799 L 215.5748 198.38275 L 217.23308 198.38542 L 218.89134 198.38792 L 220.5496 198.39027 L 222.20787 198.39247 L 223.86613 198.39453 L 225.52441 198.39645 L 227.18268 198.39827 L 228.84094 198.39996 L 230.4992 198.40155 L 232.15749 198.40305 L 233.81575 198.40443 L 235.47401 198.40575 L 237.13228 198.40697 L 238.79056 198.40811 L 240.44882 198.4092 L 242.10709 198.4102 L 243.76535 198.41113 L 245.42361 198.41202 L 247.0819 198.41286 L 248.74016 198.41364 L 250.39842 198.41435 L 252.05669 198.41504 L 253.71497 198.41568 L 255.37323 198.41628 L 257.0315 198.41684 L 258.68976 198.41736 L 260.34802 198.41786 L 262.0063 198.41832 L 263.66458 198.41875 L 265.32285 198.41916 L 266.9811 198.41954 L 268.63937 198.41989 L 270.29764 198.42023 L 271.9559 198.42055 L 273.61417 198.42084 L 275.27243 198.42111 L 276.9307 198.42137 L 278.589 198.4216 L 280.24725 198.42183 L 281.90552 198.42204 L 283.56378 198.42224 L 285.22205 198.42242 L 286.8803 198.4226 L 288.53857 198.42276 L 290.19684 198.42291 L 291.85513 198.42307 L 293.5134 198.4232 L 295.17166 198.42332 L 296.82993 198.42345 L 298.4882 198.42355 L 300.14645 198.42366 L 301.80472 198.42375 L 303.46298 198.42384 L 305.12125 198.42393 L 306.77954 198.42401 L 308.4378 198.42409 L 310.09607 198.42415 L 311.75433 198.42422 L 313.4126 198.42429 L 315.07086 198.42433 L 316.72913 198.4244 L 318.3874 198.42444 L 320.04565 198.42448 L 321.70395 198.42453 L 323.3622 198.42458 L 325.02048 198.42462 L 326.67874 198.42465 L 328.337 198.42468 L 329.99527 198.42471 L 331.65353 198.42474 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(47.14389763779528 54.438062299212596)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 26.065111 0 L 26.065111 7.634 L 0 7.634 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(47.14389760279965 54.438062236220475)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.513000000000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g1C34FD6FC6AA4C89EA3E3FAAF09B127F" x="0" fill="#888888" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                    <g transform="translate(8.951555555555556 7.513000000000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gCDE3A9E37056FAA322949A14C2253816" x="0" fill="#888888" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                    <g transform="translate(20.56511111111111 7.513000000000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gD964BE9868C0D2D18EF652DDF912346D" x="0" fill="#888888" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(19.080905511811025 131.9648487004192)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#208f2d" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 72.97336 L 1.6582677 60.887398 L 3.3165355 50.322643 L 4.974803 41.135487 L 6.633071 33.194378 L 8.291339 26.378876 L 9.949606 20.578749 L 11.607874 15.693194 L 13.266142 11.63007 L 14.92441 8.305209 L 16.582678 5.641782 L 18.240946 3.569706 L 19.899212 2.025099 L 21.55748 0.9497775 L 23.215748 0.2907923 L 24.874016 0 L 26.532284 0.033667892 L 28.190552 0.35210946 L 29.84882 0.9193483 L 31.507086 1.7028083 L 33.165356 2.6730282 L 34.823624 3.8033986 L 36.48189 5.0699196 L 38.140156 6.450978 L 39.798424 7.9271407 L 41.45669 9.480968 L 43.11496 11.09684 L 44.773228 12.760791 L 46.431496 14.460371 L 48.089764 16.184505 L 49.74803 17.923372 L 51.4063 19.66829 L 53.064568 21.411608 L 54.722836 23.146618 L 56.381104 24.867462 L 58.03937 26.56905 L 59.69764 28.246992 L 61.355904 29.897524 L 63.01417 31.51745 L 64.67244 33.104088 L 66.33071 34.65521 L 67.988976 36.169 L 69.64725 37.644016 L 71.30551 39.079144 L 72.96378 40.47356 L 74.62205 41.826706 L 76.28031 43.138256 L 77.93858 44.40808 L 79.59685 45.636242 L 81.25512 46.822956 L 82.91338 47.96857 L 84.571655 49.073563 L 86.22992 50.138504 L 87.88819 51.164063 L 89.546455 52.150978 L 91.20473 53.10005 L 92.86299 54.012135 L 94.52126 54.888126 L 96.17953 55.72896 L 97.8378 56.535587 L 99.49606 57.308987 L 101.15433 58.05014 L 102.8126 58.760048 L 104.47086 59.43971 L 106.129135 60.090115 L 107.7874 60.712257 L 109.44567 61.307117 L 111.103935 61.875668 L 112.76221 62.41886 L 114.42047 62.937637 L 116.07874 63.43292 L 117.73701 63.905605 L 119.39528 64.35658 L 121.05354 64.78671 L 122.71181 65.19683 L 124.37008 65.58775 L 126.02834 65.96027 L 127.686615 66.315155 L 129.34488 66.653145 L 131.00314 66.97496 L 132.66142 67.2813 L 134.31969 67.572845 L 135.97795 67.850235 L 137.63622 68.114105 L 139.2945 68.36504 L 140.95276 68.60365 L 142.61102 68.830475 L 144.26929 69.04605 L 145.92757 69.25091 L 147.58583 69.44553 L 149.2441 69.6304 L 150.90236 69.80598 L 152.56062 69.972694 L 154.2189 70.13097 L 155.87717 70.28121 L 157.53543 70.4238 L 159.1937 70.5591 L 160.85197 70.68747 L 162.51024 70.80924 L 164.1685 70.92474 L 165.82677 71.03427 L 167.48505 71.13814 L 169.14331 71.2366 L 170.80157 71.32995 L 172.45984 71.41842 L 174.1181 71.502266 L 175.77638 71.58172 L 177.43465 71.65699 L 179.09291 71.7283 L 180.75117 71.79586 L 182.40945 71.85984 L 184.06772 71.920425 L 185.72598 71.977806 L 187.38425 72.03213 L 189.04253 72.08356 L 190.70079 72.13224 L 192.35905 72.178314 L 194.01732 72.22193 L 195.6756 72.2632 L 197.33386 72.30225 L 198.99213 72.3392 L 200.65039 72.37416 L 202.30865 72.40723 L 203.96693 72.43851 L 205.6252 72.468094 L 207.28346 72.49607 L 208.94173 72.52253 L 210.6 72.54755 L 212.25827 72.571205 L 213.91653 72.59357 L 215.5748 72.61471 L 217.23308 72.6347 L 218.89134 72.65359 L 220.5496 72.67144 L 222.20787 72.68832 L 223.86613 72.704254 L 225.52441 72.71932 L 227.18268 72.73356 L 228.84094 72.74701 L 230.4992 72.75972 L 232.15749 72.77172 L 233.81575 72.783066 L 235.47401 72.79378 L 237.13228 72.803894 L 238.79056 72.813446 L 240.44882 72.82247 L 242.10709 72.830986 L 243.76535 72.839035 L 245.42361 72.846634 L 247.0819 72.853806 L 248.74016 72.86057 L 250.39842 72.86697 L 252.05669 72.873 L 253.71497 72.8787 L 255.37323 72.88408 L 257.0315 72.88915 L 258.68976 72.89394 L 260.34802 72.89846 L 262.0063 72.90273 L 263.66458 72.90675 L 265.32285 72.91055 L 266.9811 72.91414 L 268.63937 72.91752 L 270.29764 72.92071 L 271.9559 72.92372 L 273.61417 72.92656 L 275.27243 72.92924 L 276.9307 72.93177 L 278.589 72.93415 L 280.24725 72.9364 L 281.90552 72.93852 L 283.56378 72.94052 L 285.22205 72.942406 L 286.8803 72.94418 L 288.53857 72.94586 L 290.19684 72.94745 L 291.85513 72.94894 L 293.5134 72.95035 L 295.17166 72.95167 L 296.82993 72.95292 L 298.4882 72.9541 L 300.14645 72.955215 L 301.80472 72.95626 L 303.46298 72.957245 L 305.12125 72.958176 L 306.77954 72.95905 L 308.4378 72.959885 L 310.09607 72.96066 L 311.75433 72.9614 L 313.4126 72.96209 L 315.07086 72.962746 L 316.72913 72.96336 L 318.3874 72.96394 L 320.04565 72.964485 L 321.70395 72.965004 L 323.3622 72.965485 L 325.02048 72.96594 L 326.67874 72.96638 L 328.337 72.96678 L 329.99527 72.96716 L 331.65353 72.96752 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(77.75807086614174 117.9341252913386)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 26.065111 0 L 26.065111 7.634 L 0 7.634 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(77.7580708311461 117.93412522834647)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.513000000000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g1C34FD6FC6AA4C89EA3E3FAAF09B127F" x="0" fill="#208f2d" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                    <g transform="translate(8.951555555555556 7.513000000000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gCDE3A9E37056FAA322949A14C2253816" x="0" fill="#208f2d" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                    <g transform="translate(20.56511111111111 7.513000000000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gBCCBA0C9028799713F3DAE38FF0AAC3A" x="0" fill="#208f2d" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(19.080905511811025 163.61881956602372)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" stroke="#0074d9" stroke-width="1.2" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" d="M 0 41.319386 L 1.6582677 41.318264 L 3.3165355 41.307518 L 4.974803 41.273422 L 6.633071 41.201504 L 8.291339 41.07817 L 9.949606 40.89152 L 11.607874 40.631702 L 13.266142 40.291058 L 14.92441 39.86414 L 16.582678 39.347607 L 18.240946 38.740078 L 19.899212 38.04195 L 21.55748 37.25521 L 23.215748 36.38322 L 24.874016 35.43052 L 26.532284 34.40262 L 28.190552 33.305832 L 29.84882 32.14708 L 31.507086 30.933744 L 33.165356 29.673527 L 34.823624 28.3743 L 36.48189 27.044008 L 38.140156 25.690554 L 39.798424 24.32172 L 41.45669 22.945084 L 43.11496 21.567963 L 44.773228 20.197353 L 46.431496 18.839893 L 48.089764 17.501827 L 49.74803 16.18898 L 51.4063 14.906741 L 53.064568 13.66005 L 54.722836 12.453396 L 56.381104 11.29081 L 58.03937 10.175877 L 59.69764 9.111739 L 61.355904 8.101106 L 63.01417 7.146272 L 64.67244 6.2491293 L 66.33071 5.411185 L 67.988976 4.633582 L 69.64725 3.91712 L 71.30551 3.2622721 L 72.96378 2.6692095 L 74.62205 2.1378217 L 76.28031 1.667738 L 77.93858 1.2583485 L 79.59685 0.90882504 L 81.25512 0.61814165 L 82.91338 0.38509426 L 84.571655 0.20831978 L 86.22992 0.08631466 L 87.88819 0.01745233 L 89.546455 0 L 91.20473 0.032134585 L 92.86299 0.11195768 L 94.52126 0.23750967 L 96.17953 0.40678295 L 97.8378 0.61773425 L 99.49606 0.86829597 L 101.15433 1.1563871 L 102.8126 1.4799223 L 104.47086 1.8368217 L 106.129135 2.225018 L 107.7874 2.6424649 L 109.44567 3.087143 L 111.103935 3.5570655 L 112.76221 4.050285 L 114.42047 4.564896 L 116.07874 5.099041 L 117.73701 5.650913 L 119.39528 6.218757 L 121.05354 6.800877 L 122.71181 7.3956327 L 124.37008 8.001445 L 126.02834 8.616795 L 127.686615 9.240226 L 129.34488 9.870344 L 131.00314 10.505817 L 132.66142 11.145379 L 134.31969 11.787822 L 135.97795 12.432001 L 137.63622 13.076835 L 139.2945 13.721299 L 140.95276 14.364433 L 142.61102 15.005332 L 144.26929 15.643146 L 145.92757 16.277084 L 147.58583 16.906406 L 149.2441 17.530428 L 150.90236 18.148516 L 152.56062 18.76008 L 154.2189 19.364584 L 155.87717 19.961535 L 157.53543 20.550484 L 159.1937 21.131023 L 160.85197 21.702787 L 162.51024 22.265448 L 164.1685 22.818712 L 165.82677 23.362326 L 167.48505 23.896067 L 169.14331 24.419743 L 170.80157 24.933191 L 172.45984 25.436283 L 174.1181 25.92891 L 175.77638 26.41099 L 177.43465 26.88247 L 179.09291 27.34331 L 180.75117 27.7935 L 182.40945 28.233046 L 184.06772 28.661968 L 185.72598 29.08031 L 187.38425 29.488127 L 189.04253 29.88549 L 190.70079 30.272482 L 192.35905 30.6492 L 194.01732 31.015753 L 195.6756 31.372257 L 197.33386 31.71884 L 198.99213 32.055637 L 200.65039 32.38279 L 202.30865 32.70045 L 203.96693 33.008778 L 205.6252 33.307922 L 207.28346 33.59806 L 208.94173 33.87936 L 210.6 34.15199 L 212.25827 34.416126 L 213.91653 34.67195 L 215.5748 34.91964 L 217.23308 35.159374 L 218.89134 35.391342 L 220.5496 35.615715 L 222.20787 35.832684 L 223.86613 36.04243 L 225.52441 36.24513 L 227.18268 36.440968 L 228.84094 36.63012 L 230.4992 36.81277 L 232.15749 36.989086 L 233.81575 37.159252 L 235.47401 37.32343 L 237.13228 37.481796 L 238.79056 37.634518 L 240.44882 37.781757 L 242.10709 37.923683 L 243.76535 38.060444 L 245.42361 38.192207 L 247.0819 38.319122 L 248.74016 38.44134 L 250.39842 38.55901 L 252.05669 38.67227 L 253.71497 38.781273 L 255.37323 38.88615 L 257.0315 38.987038 L 258.68976 39.084064 L 260.34802 39.17737 L 262.0063 39.267067 L 263.66458 39.353283 L 265.32285 39.436142 L 266.9811 39.51575 L 268.63937 39.59223 L 270.29764 39.665688 L 271.9559 39.73623 L 273.61417 39.80396 L 275.27243 39.868977 L 276.9307 39.93138 L 278.589 39.99127 L 280.24725 40.04873 L 281.90552 40.10385 L 283.56378 40.156727 L 285.22205 40.20743 L 286.8803 40.25605 L 288.53857 40.302666 L 290.19684 40.347347 L 291.85513 40.39017 L 293.5134 40.43121 L 295.17166 40.47053 L 296.82993 40.5082 L 298.4882 40.544285 L 300.14645 40.578842 L 301.80472 40.611935 L 303.46298 40.64362 L 305.12125 40.673954 L 306.77954 40.702988 L 308.4378 40.730778 L 310.09607 40.757374 L 311.75433 40.782818 L 313.4126 40.807163 L 315.07086 40.830452 L 316.72913 40.852726 L 318.3874 40.874027 L 320.04565 40.894398 L 321.70395 40.913876 L 323.3622 40.932495 L 325.02048 40.950294 L 326.67874 40.967304 L 328.337 40.983562 L 329.99527 40.9991 L 331.65353 41.013943 "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(140.26200787401575 149.5611567874016)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 26.065111 0 L 26.065111 7.755 L 0 7.755 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(140.26200783902013 149.5611567401575)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.513000000000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g1C34FD6FC6AA4C89EA3E3FAAF09B127F" x="0" fill="#0074d9" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                    <g transform="translate(8.951555555555556 7.513000000000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#gCDE3A9E37056FAA322949A14C2253816" x="0" fill="#0074d9" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                    <g transform="translate(20.56511111111111 7.513000000000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g2CCCBA7DCD201628F59803D48AA8AA9C" x="0" fill="#0074d9" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(356.0923858267717 211.04246387401577)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(0 0)">
+                                    <path class="typst-shape" fill="none" d="M 0 0 L 6.292 0 L 6.292 7.634 L 0 7.634 L 0 0 Z "></path>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                    <g transform="translate(0 0)">
+                        <g class="typst-group">
+                            <g>
+                                <g transform="translate(356.0923857952756 211.04246381102362)">
+                                    <g class="typst-group">
+                                        <g>
+                                            <g transform="translate(0 0)">
+                                                <g class="typst-group">
+                                                    <g>
+                                                        <g transform="translate(0 0)">
+                                                            <g class="typst-group">
+                                                                <g>
+                                                                    <g transform="translate(0 7.513000000000001)">
+                                                                        <g class="typst-text" transform="scale(1, -1)">
+                                                                            <use xlink:href="#g47630FAC89AC9C4746AF706CD55969B6" x="0" fill="#000000" fill-rule="nonzero"></use>
+                                                                        </g>
+                                                                    </g>
+                                                                </g>
+                                                            </g>
+                                                        </g>
+                                                    </g>
+                                                </g>
+                                            </g>
+                                        </g>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+    <defs id="glyph">
+        <symbol id="g6436A2BA071DDD4812CD5F175AC1BFF2" overflow="visible">
+            <path d="M 2.508 -0.11 C 3.355 -0.11 4.642 0.748 4.642 3.333 C 4.642 4.422 4.378 5.357 3.894 5.995 C 3.608 6.38 3.146 6.71 2.552 6.71 C 1.4629999 6.71 0.429 5.412 0.429 3.234 C 0.429 2.057 0.792 0.957 1.397 0.352 C 1.705 0.044 2.079 -0.11 2.508 -0.11 Z M 2.552 6.325 C 2.739 6.325 2.915 6.259 3.047 6.138 C 3.388 5.8519998 3.685 5.016 3.685 3.542 C 3.685 2.53 3.652 1.837 3.498 1.276 C 3.256 0.374 2.717 0.275 2.519 0.275 C 1.496 0.275 1.386 2.156 1.386 3.113 C 1.386 5.819 2.057 6.325 2.552 6.325 Z "></path>
+        </symbol>
+        <symbol id="gEDE140472C2870C1AD7A922B068A213D" overflow="visible">
+            <path d="M 3.509 2.079 C 3.509 1.034 2.9589999 0.264 2.299 0.264 C 1.881 0.264 1.738 0.539 1.573 0.759 C 1.43 0.946 1.243 1.111 1.012 1.111 C 0.803 1.111 0.594 0.924 0.594 0.704 C 0.594 0.253 1.529 -0.121 2.156 -0.121 C 3.52 -0.121 4.488 0.891 4.488 2.277 C 4.488 3.3439999 3.751 4.301 2.519 4.301 C 2.046 4.301 1.6389999 4.202 1.441 4.125 L 1.661 5.962 C 2.068 5.9179997 2.42 5.863 2.948 5.863 C 3.2779999 5.863 3.652 5.8849998 4.103 5.929 L 4.279 6.677 L 4.202 6.721 C 3.575 6.6549997 2.981 6.6 2.398 6.6 C 1.9909999 6.6 1.595 6.6219997 1.21 6.6549997 L 0.83599997 3.487 C 1.419 3.707 1.837 3.751 2.233 3.751 C 2.948 3.751 3.509 3.2779999 3.509 2.079 Z "></path>
+        </symbol>
+        <symbol id="g56BB606E52033C118234015E76ED29E9" overflow="visible">
+            <path d="M 3.168 1.342 L 3.168 5.159 C 3.168 5.819 3.179 6.49 3.201 6.633 C 3.201 6.6879997 3.179 6.6879997 3.135 6.6879997 C 2.53 6.314 1.947 6.039 0.979 5.588 C 1.001 5.467 1.045 5.357 1.144 5.291 C 1.65 5.5 1.892 5.566 2.101 5.566 C 2.288 5.566 2.321 5.302 2.321 4.928 L 2.321 1.342 C 2.321 0.429 2.024 0.374 1.254 0.341 C 1.188 0.275 1.188 0.044 1.254 -0.022 C 1.793 -0.011 2.189 0 2.783 0 C 3.3109999 0 3.575 -0.011 4.125 -0.022 C 4.191 0.044 4.191 0.275 4.125 0.341 C 3.355 0.374 3.168 0.429 3.168 1.342 Z "></path>
+        </symbol>
+        <symbol id="g5379993298FFBE3B99340AA8B0552BB9" overflow="visible">
+            <path d="M 0.671 5.148 C 0.671 4.917 0.88 4.719 1.111 4.719 C 1.298 4.719 1.628 4.917 1.628 5.159 C 1.628 5.2469997 1.606 5.313 1.584 5.39 C 1.562 5.467 1.496 5.566 1.496 5.654 C 1.496 5.929 1.782 6.325 2.585 6.325 C 2.981 6.325 3.542 6.05 3.542 4.994 C 3.542 4.29 3.289 3.718 2.6399999 3.058 L 1.826 2.2549999 C 0.748 1.155 0.572 0.627 0.572 -0.022 C 0.572 -0.022 1.133 0 1.485 0 L 3.41 0 C 3.762 0 4.268 -0.022 4.268 -0.022 C 4.411 0.561 4.521 1.386 4.532 1.716 C 4.466 1.771 4.323 1.793 4.213 1.771 C 4.026 0.99 3.839 0.715 3.443 0.715 L 1.485 0.715 C 1.485 1.243 2.244 1.9909999 2.299 2.046 L 3.41 3.113 C 4.037 3.718 4.5099998 4.202 4.5099998 5.038 C 4.5099998 6.226 3.542 6.71 2.651 6.71 C 1.43 6.71 0.671 5.808 0.671 5.148 Z "></path>
+        </symbol>
+        <symbol id="gA0A3FB5A9FF21210632BCE69D7EA654A" overflow="visible">
+            <path d="M 0.627 0.473 C 0.627 0.154 0.891 -0.11 1.21 -0.11 C 1.529 -0.11 1.793 0.154 1.793 0.473 C 1.793 0.792 1.529 1.056 1.21 1.056 C 0.891 1.056 0.627 0.792 0.627 0.473 Z "></path>
+        </symbol>
+        <symbol id="g3F0B61512F1B8E140EB8C24441173B54" overflow="visible">
+            <path d="M 2.365 6.325 C 2.838 6.325 3.2779999 6.039 3.2779999 5.335 C 3.2779999 4.785 2.6399999 3.938 1.551 3.784 L 1.606 3.432 C 1.793 3.454 1.9909999 3.454 2.134 3.454 C 2.761 3.454 3.575 3.2779999 3.575 2.035 C 3.575 0.572 2.596 0.275 2.211 0.275 C 1.65 0.275 1.551 0.528 1.419 0.726 C 1.309 0.88 1.166 1.012 0.946 1.012 C 0.715 1.012 0.484 0.803 0.484 0.627 C 0.484 0.187 1.408 -0.11 2.068 -0.11 C 3.377 -0.11 4.5429997 0.737 4.5429997 2.189 C 4.5429997 3.388 3.641 3.817 2.992 3.927 L 2.981 3.949 C 3.883 4.378 4.136 4.829 4.136 5.412 C 4.136 5.742 4.059 6.006 3.795 6.281 C 3.553 6.523 3.168 6.71 2.596 6.71 C 0.979 6.71 0.517 5.654 0.517 5.291 C 0.517 5.137 0.627 4.917 0.891 4.917 C 1.276 4.917 1.3199999 5.2799997 1.3199999 5.489 C 1.3199999 6.193 2.079 6.325 2.365 6.325 Z "></path>
+        </symbol>
+        <symbol id="g54B9003AC4B0499E2295698A9AFB28D" overflow="visible">
+            <path d="M 4.73 2.409 L 3.817 2.409 L 3.817 5.621 C 3.817 6.171 3.817 6.6 3.839 6.6879997 L 3.817 6.71 L 3.465 6.71 C 3.388 6.71 3.333 6.644 3.289 6.5889997 C 2.596 5.742 1.3199999 3.927 0.308 2.354 C 0.341 2.189 0.407 1.892 0.737 1.892 L 2.981 1.892 L 2.981 0.88 C 2.981 0.374 2.563 0.374 2.09 0.341 C 2.024 0.275 2.024 0.044 2.09 -0.022 C 2.442 -0.011 2.882 0 3.388 0 C 3.817 0 4.235 -0.011 4.587 -0.022 C 4.653 0.044 4.653 0.275 4.587 0.341 C 4.048 0.385 3.817 0.363 3.817 0.88 L 3.817 1.892 L 4.576 1.892 C 4.73 1.892 4.895 2.101 4.895 2.233 C 4.895 2.343 4.851 2.409 4.73 2.409 Z M 2.981 5.577 L 2.981 2.409 L 0.88 2.409 C 1.441 3.3109999 2.222 4.5429997 2.981 5.577 Z "></path>
+        </symbol>
+        <symbol id="g333BC4567EE1D8A4D95FCC2DCD83B453" overflow="visible">
+            <path d="M 2.9589999 7.3259997 C 2.508 6.864 1.848 6.633 0.979 6.633 L 0.979 6.204 C 1.551 6.204 2.024 6.292 2.387 6.468 L 2.387 0.902 C 2.387 0.704 2.343 0.572 2.244 0.517 C 2.145 0.462 1.87 0.429 1.43 0.429 L 1.045 0.429 L 1.045 0 C 1.3199999 0.022 1.914 0.033 2.827 0.033 C 3.74 0.033 4.334 0.022 4.609 0 L 4.609 0.429 L 4.224 0.429 C 3.773 0.429 3.498 0.462 3.41 0.517 C 3.322 0.572 3.267 0.704 3.267 0.902 L 3.267 6.996 C 3.267 7.2599998 3.245 7.3259997 2.9589999 7.3259997 Z "></path>
+        </symbol>
+        <symbol id="g726E75EE5F89453A6566891DA5EF467B" overflow="visible">
+            <path d="M 4.213 5.544 C 4.576 5.544 4.752 5.731 4.752 6.105 C 4.752 6.897 4.158 7.3259997 3.3439999 7.3259997 C 2.431 7.3259997 1.705 6.897 1.166 6.028 C 0.693 5.2799997 0.462 4.433 0.462 3.476 C 0.462 2.079 0.715 1.1 1.232 0.517 C 1.6719999 0.011 2.178 -0.242 2.761 -0.242 C 3.432 -0.242 3.9819999 0.011 4.411 0.517 C 4.818 1.001 5.027 1.584 5.027 2.2549999 C 5.027 2.9259999 4.829 3.498 4.433 3.971 C 4.015 4.4769998 3.476 4.741 2.827 4.741 C 2.2549999 4.741 1.8149999 4.422 1.518 3.806 L 1.518 3.872 C 1.518 5.115 1.826 6.171 2.486 6.6549997 C 2.772 6.864 3.069 6.963 3.366 6.963 C 3.762 6.963 4.048 6.853 4.235 6.6219997 C 3.861 6.6219997 3.674 6.413 3.674 6.083 C 3.674 5.775 3.905 5.544 4.213 5.544 Z M 3.784 3.74 C 3.905 3.487 3.971 2.992 3.971 2.266 C 3.971 1.551 3.916 1.078 3.795 0.83599997 C 3.575 0.385 3.234 0.154 2.761 0.154 C 2.442 0.154 2.2 0.264 2.024 0.484 C 1.881 0.65999997 1.782 0.814 1.738 0.935 C 1.606 1.276 1.54 1.793 1.54 2.497 C 1.54 2.805 1.584 3.102 1.661 3.388 C 1.804 3.905 2.211 4.389 2.816 4.389 C 3.245 4.389 3.575 4.169 3.784 3.74 Z "></path>
+        </symbol>
+        <symbol id="g2A55CED98984DF3292660A16CF1A4E43" overflow="visible">
+            <path d="M 2.112 0.583 C 2.112 0.902 1.848 1.166 1.529 1.166 C 1.21 1.166 0.946 0.902 0.946 0.583 C 0.946 0.264 1.21 0 1.529 0 C 1.848 0 2.112 0.264 2.112 0.583 Z "></path>
+        </symbol>
+        <symbol id="g2CCCBA7DCD201628F59803D48AA8AA9C" overflow="visible">
+            <path d="M 1.276 1.54 C 0.913 1.54 0.737 1.353 0.737 0.979 C 0.737 0.154 1.408 -0.242 2.277 -0.242 C 3.157 -0.242 3.861 0.198 4.378 1.089 C 4.807 1.826 5.027 2.673 5.027 3.619 C 5.027 5.016 4.774 6.006 4.268 6.5889997 C 3.839 7.084 3.3439999 7.3259997 2.783 7.3259997 C 2.134 7.3259997 1.595 7.095 1.166 6.6219997 C 0.693 6.127 0.462 5.533 0.462 4.84 C 0.462 4.169 0.65999997 3.597 1.056 3.124 C 1.474 2.618 2.013 2.365 2.662 2.365 C 3.234 2.365 3.674 2.673 3.971 3.289 L 3.971 3.146 C 3.971 1.947 3.762 1.133 3.333 0.693 C 2.992 0.32999998 2.629 0.154 2.266 0.154 C 1.826 0.154 1.507 0.253 1.298 0.462 C 1.6389999 0.462 1.8149999 0.65999997 1.8149999 1.001 C 1.8149999 1.309 1.584 1.54 1.276 1.54 Z M 2.673 2.706 C 2.244 2.706 1.925 2.9259999 1.705 3.366 C 1.584 3.619 1.518 4.114 1.518 4.829 C 1.518 5.544 1.595 6.028 1.738 6.303 C 1.98 6.743 2.332 6.963 2.783 6.963 C 3.234 6.963 3.564 6.6879997 3.773 6.138 C 3.894 5.841 3.971 5.335 3.971 4.62 C 3.971 3.6629999 3.542 2.706 2.673 2.706 Z "></path>
+        </symbol>
+        <symbol id="gA59FCAC860FF67E1F694EB7E9228A6A8" overflow="visible">
+            <path d="M 3.41 4.862 C 2.651 4.862 1.969 4.532 1.364 3.883 C 0.759 3.234 0.451 2.519 0.451 1.749 C 0.451 0.671 1.177 -0.121 2.2549999 -0.121 C 3.014 -0.121 3.762 0.176 4.5099998 0.759 C 4.675 0.176 5.016 -0.121 5.522 -0.121 C 5.9179997 -0.121 6.479 0.297 6.479 0.693 C 6.479 0.792 6.424 0.83599997 6.303 0.83599997 C 6.226 0.83599997 6.16 0.792 6.127 0.704 C 6.039 0.473 5.808 0.198 5.555 0.198 C 5.368 0.198 5.269 0.55 5.269 1.265 C 5.269 1.419 5.302 1.54 5.368 1.617 C 5.665 1.98 5.929 2.398 6.138 2.86 C 6.413 3.454 6.578 3.894 6.6219997 4.18 L 6.6219997 4.224 C 6.5889997 4.301 6.523 4.334 6.446 4.334 C 6.391 4.323 6.325 4.235 6.248 4.081 C 6.017 3.289 5.698 2.6069999 5.269 2.046 L 5.269 2.596 C 5.269 3.872 4.631 4.862 3.41 4.862 Z M 4.433 2.321 C 4.433 1.6719999 4.444 1.276 4.455 1.133 C 3.74 0.506 3.014 0.198 2.277 0.198 C 1.65 0.198 1.342 0.583 1.342 1.342 C 1.342 1.98 1.705 3.168 1.958 3.564 C 2.376 4.213 2.86 4.5429997 3.399 4.5429997 C 3.74 4.5429997 3.971 4.411 4.114 4.147 C 4.191 4.015 4.246 3.883 4.301 3.762 C 4.389 3.509 4.433 2.838 4.433 2.321 Z "></path>
+        </symbol>
+        <symbol id="gCDE3A9E37056FAA322949A14C2253816" overflow="visible">
+            <path d="M 7.678 4.037 L 0.88 4.037 C 0.704 4.037 0.616 3.949 0.616 3.784 C 0.616 3.619 0.704 3.531 0.88 3.531 L 7.678 3.531 C 7.854 3.531 7.942 3.619 7.942 3.784 C 7.942 3.916 7.821 4.037 7.678 4.037 Z M 7.678 1.969 L 0.88 1.969 C 0.704 1.969 0.616 1.881 0.616 1.716 C 0.616 1.551 0.704 1.4629999 0.88 1.4629999 L 7.678 1.4629999 C 7.854 1.4629999 7.942 1.551 7.942 1.716 C 7.942 1.859 7.821 1.969 7.678 1.969 Z "></path>
+        </symbol>
+        <symbol id="g9654AC56F10F93CC2D1EBF3A62E41F7" overflow="visible">
+            <path d="M 1.298 3.465 C 1.353 3.465 1.419 3.509 1.474 3.586 C 1.804 4.081 2.2549999 4.323 2.827 4.323 C 3.212 4.323 3.509 4.103 3.707 3.652 C 3.828 3.355 3.894 2.904 3.894 2.299 C 3.894 1.606 3.806 1.122 3.641 0.83599997 C 3.366 0.385 2.992 0.154 2.519 0.154 C 1.782 0.154 1.199 0.682 1.001 1.254 C 1.034 1.243 1.056 1.254 1.1 1.254 C 1.43 1.254 1.705 1.507 1.705 1.837 C 1.705 2.178 1.43 2.409 1.1 2.409 C 0.715 2.409 0.55 2.2 0.55 1.793 C 0.55 0.693 1.441 -0.242 2.541 -0.242 C 3.212 -0.242 3.784 0 4.246 0.484 C 4.708 0.968 4.939 1.551 4.939 2.222 C 4.939 2.86 4.752 3.41 4.378 3.883 C 3.971 4.4 3.465 4.653 2.849 4.653 C 2.332 4.653 1.881 4.488 1.518 4.158 L 1.518 6.116 C 1.8149999 6.028 2.101 5.984 2.398 5.984 C 2.904 5.984 3.3439999 6.105 3.718 6.358 C 4.059 6.567 4.29 6.776 4.422 6.974 C 4.488 7.062 4.521 7.128 4.521 7.161 C 4.521 7.271 4.466 7.3259997 4.356 7.3259997 C 3.751 7.095 3.234 6.974 2.816 6.974 C 2.321 6.974 1.848 7.073 1.397 7.282 C 1.342 7.304 1.298 7.315 1.254 7.315 C 1.155 7.315 1.1 7.216 1.1 7.007 L 1.1 3.795 C 1.1 3.564 1.1 3.465 1.298 3.465 Z "></path>
+        </symbol>
+        <symbol id="g24CA2ADA1D10CBA8B0D96492AE782D27" overflow="visible">
+            <path d="M 7.073 -0.616 C 7.557 -0.616 7.9309998 -0.352 8.206 0.187 C 8.426 0.616 8.536 1.089 8.536 1.617 C 8.536 2.134 8.426 2.618 8.206 3.058 C 7.9309998 3.597 7.546 3.861 7.073 3.861 C 6.567 3.861 6.16 3.608 5.841 3.102 C 5.566 2.662 5.434 2.167 5.434 1.628 C 5.434 1.078 5.566 0.583 5.83 0.154 C 6.149 -0.363 6.5559998 -0.616 7.073 -0.616 Z M 6.413 7.04 L 1.628 -0.11 C 1.551 -0.22 1.518 -0.297 1.518 -0.352 C 1.518 -0.528 1.606 -0.616 1.782 -0.616 C 1.87 -0.616 1.958 -0.55 2.035 -0.429 L 7.535 7.766 C 7.601 7.865 7.634 7.9309998 7.634 7.986 C 7.634 8.162 7.546 8.25 7.37 8.25 C 7.282 8.25 7.194 8.195 7.106 8.085 C 6.6 7.403 5.9179997 7.062 5.071 7.062 C 4.334 7.062 3.6629999 7.337 3.069 7.887 C 2.816 8.129 2.541 8.25 2.2549999 8.25 C 1.738 8.25 1.331 7.9969997 1.023 7.491 C 0.748 7.051 0.616 6.5559998 0.616 6.017 C 0.616 5.467 0.748 4.972 1.012 4.5429997 C 1.331 4.026 1.738 3.773 2.2549999 3.773 C 2.739 3.773 3.113 4.037 3.388 4.576 C 3.608 5.005 3.718 5.478 3.718 6.006 C 3.718 6.413 3.652 6.787 3.531 7.139 C 4.037 6.864 4.554 6.732 5.082 6.732 C 5.61 6.732 6.05 6.831 6.413 7.04 Z M 7.084 3.531 C 7.447 3.531 7.722 3.289 7.9309998 2.805 C 8.096 2.431 8.173 2.035 8.173 1.628 C 8.173 1.21 8.096 0.814 7.942 0.44 C 7.733 -0.044 7.447 -0.286 7.084 -0.286 C 6.809 -0.286 6.567 -0.055 6.457 0.16499999 C 6.281 0.473 6.193 0.957 6.193 1.617 C 6.193 2.354 6.336 3.091 6.6879997 3.377 C 6.82 3.476 6.952 3.531 7.084 3.531 Z M 2.266 7.92 C 2.629 7.92 2.904 7.678 3.113 7.194 C 3.2779999 6.82 3.355 6.424 3.355 6.017 C 3.355 5.599 3.2779999 5.203 3.124 4.829 C 2.915 4.345 2.629 4.103 2.266 4.103 C 2.145 4.103 2.013 4.158 1.881 4.257 C 1.474 4.565 1.375 5.148 1.375 6.006 C 1.375 6.743 1.518 7.48 1.87 7.766 C 2.002 7.865 2.134 7.92 2.266 7.92 Z "></path>
+        </symbol>
+        <symbol id="g1C34FD6FC6AA4C89EA3E3FAAF09B127F" overflow="visible">
+            <path d="M 4.499 3.883 C 4.499 3.597 4.653 3.454 4.95 3.454 C 5.335 3.454 5.588 3.795 5.588 4.169 C 5.588 4.598 5.236 4.895 4.807 4.895 C 4.312 4.895 3.784 4.565 3.201 3.916 C 2.75 3.421 2.387 3.102 2.09 2.9589999 L 3.201 7.469 C 3.179 7.568 3.157 7.634 3.014 7.634 C 2.662 7.634 1.826 7.535 1.694 7.524 C 1.529 7.502 1.452 7.425 1.452 7.2599998 C 1.452 7.15 1.551 7.095 1.749 7.095 C 1.958 7.095 2.244 7.106 2.244 6.952 L 0.649 0.473 C 0.616 0.352 0.605 0.275 0.605 0.231 C 0.605 0 0.726 -0.121 0.957 -0.121 C 1.144 -0.121 1.287 -0.033 1.364 0.132 C 1.419 0.231 1.617 1.012 1.969 2.486 C 2.541 2.431 3.146 2.156 3.146 1.606 C 3.146 1.441 3.069 1.111 3.069 1.001 C 3.069 0.374 3.476 -0.121 4.103 -0.121 C 4.741 -0.121 5.17 0.451 5.39 1.595 C 5.39 1.694 5.335 1.749 5.225 1.749 C 5.126 1.749 5.06 1.6719999 5.027 1.518 C 4.785 0.649 4.488 0.20899999 4.125 0.20899999 C 3.927 0.20899999 3.828 0.363 3.828 0.671 C 3.828 0.847 3.96 1.441 3.96 1.617 C 3.96 2.244 3.454 2.629 2.431 2.783 C 2.684 2.9589999 2.97 3.212 3.2779999 3.542 C 3.586 3.872 3.806 4.081 3.949 4.202 C 4.246 4.444 4.532 4.565 4.785 4.565 C 4.895 4.565 4.983 4.5429997 5.049 4.499 C 4.752 4.444 4.499 4.169 4.499 3.883 Z "></path>
+        </symbol>
+        <symbol id="gD964BE9868C0D2D18EF652DDF912346D" overflow="visible">
+            <path d="M 2.6069999 7.3259997 C 2.046 7.3259997 1.573 7.128 1.166 6.732 C 0.759 6.336 0.55 5.874 0.55 5.313 C 0.55 4.939 0.825 4.664 1.166 4.664 C 1.496 4.664 1.771 4.95 1.771 5.2799997 C 1.771 5.643 1.507 5.896 1.155 5.896 C 1.122 5.896 1.1 5.896 1.078 5.8849998 C 1.287 6.424 1.771 6.897 2.464 6.897 C 3.366 6.897 3.872 6.116 3.872 5.17 C 3.872 4.433 3.498 3.641 2.75 2.805 L 0.682 0.473 C 0.539 0.308 0.55 0.319 0.55 0 L 4.631 0 L 4.95 1.98 L 4.587 1.98 C 4.499 1.419 4.422 1.1 4.356 1.001 C 4.301 0.946 3.971 0.924 3.366 0.924 L 1.529 0.924 L 2.596 1.969 C 3.3439999 2.673 4.29 3.432 4.609 4.015 C 4.829 4.4 4.939 4.785 4.939 5.17 C 4.939 6.468 3.927 7.3259997 2.6069999 7.3259997 Z "></path>
+        </symbol>
+        <symbol id="gBCCBA0C9028799713F3DAE38FF0AAC3A" overflow="visible">
+            <path d="M 3.883 7.447 C 3.784 7.447 3.696 7.392 3.6299999 7.2929997 L 0.308 2.189 L 0.308 1.793 L 3.179 1.793 L 3.179 0.891 C 3.179 0.693 3.135 0.561 3.058 0.506 C 2.981 0.451 2.772 0.429 2.409 0.429 L 2.134 0.429 L 2.134 0 C 2.453 0.022 2.9589999 0.033 3.641 0.033 C 4.323 0.033 4.829 0.022 5.148 0 L 5.148 0.429 L 4.873 0.429 C 4.5099998 0.429 4.301 0.451 4.224 0.506 C 4.147 0.561 4.103 0.693 4.103 0.891 L 4.103 1.793 L 5.1809998 1.793 L 5.1809998 2.222 L 4.103 2.222 L 4.103 7.2599998 C 4.103 7.37 4.026 7.447 3.883 7.447 Z M 3.245 6.083 L 3.245 2.222 L 0.737 2.222 Z "></path>
+        </symbol>
+        <symbol id="g47630FAC89AC9C4746AF706CD55969B6" overflow="visible">
+            <path d="M 5.797 4.103 C 5.797 4.609 5.302 4.862 4.752 4.862 C 4.279 4.862 3.905 4.609 3.619 4.103 C 3.388 4.609 3.003 4.862 2.442 4.862 C 1.903 4.862 1.4629999 4.609 1.111 4.114 C 0.814 3.685 0.65999997 3.366 0.65999997 3.157 C 0.65999997 3.058 0.715 3.003 0.825 3.003 C 0.924 3.003 0.99 3.058 1.012 3.157 C 1.221 3.795 1.683 4.5429997 2.42 4.5429997 C 2.783 4.5429997 2.9589999 4.312 2.9589999 3.861 C 2.9589999 3.6299999 2.761 2.772 2.376 1.298 C 2.189 0.561 1.859 0.198 1.386 0.198 C 1.232 0.198 1.089 0.231 0.968 0.286 C 1.254 0.396 1.397 0.594 1.397 0.88 C 1.397 1.166 1.254 1.309 0.957 1.309 C 0.594 1.309 0.319 1.001 0.319 0.638 C 0.319 0.132 0.83599997 -0.121 1.375 -0.121 C 1.837 -0.121 2.211 0.132 2.508 0.638 C 2.717 0.132 3.113 -0.121 3.685 -0.121 C 4.213 -0.121 4.653 0.132 5.005 0.627 C 5.302 1.056 5.456 1.375 5.456 1.584 C 5.456 1.683 5.401 1.738 5.291 1.738 C 5.192 1.738 5.137 1.683 5.104 1.584 C 4.917 0.957 4.422 0.198 3.707 0.198 C 3.3439999 0.198 3.157 0.41799998 3.157 0.869 C 3.157 1.012 3.212 1.3199999 3.333 1.8149999 L 3.707 3.3 C 3.916 4.125 4.257 4.5429997 4.741 4.5429997 C 4.895 4.5429997 5.038 4.5099998 5.159 4.455 C 4.862 4.356 4.719 4.158 4.719 3.861 C 4.719 3.575 4.873 3.432 5.17 3.432 C 5.522 3.432 5.797 3.751 5.797 4.103 Z "></path>
+        </symbol>
+    </defs>
+</svg>
+</center>
+<p>La p-valeur est donc l'aire sous la courbe à droite du $\chi^2$ observé. Au risque $\alpha$, on rejette $H_0$ lorsque le $\chi^2$ dépasse la valeur dont l'aire à droite vaut $\alpha$ : pour $k = 9$ degrés de liberté et $\alpha = 5\%$, cette valeur est $16.919$ (aire colorée sur la figure).</p>
+<p>La valeur de ces intégrales est connue et donnée par des tables, par exemple celle ci :</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p><a href="https://who.rocq.inria.fr/Jean-Marc.Lasgouttes/ana-donnees/chi-deux.pdf">table du $\chi^2$</a></p>
+</div>
+</div>
+<p>On la lit comme suit. On choisit :</p>
+<ul>
+<li>la ligne donne le nombre $n$ de degrés de liberté,</li>
+<li>la colonne est une probabilité $p$.</li>
+</ul>
+<p>La case de la matrice correspond à $v$ tel que $\int_0^v f(x)\,\mathrm{d}x = 1-p$, c'est à dire $\Pr[\chi^2 \geq v] = p$.</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<p>Pour un test du $\chi^2$ à $n = m-1$ degré de liberté en ligne et le risque de première espèce $p = \alpha$ en colonne. On obtient la valeur  au-delà de laquelle on rejette $H_0$ au risque $\alpha$.</p>
+</div>
+</div>
+<p>Par exemple avec 1 degré de liberté (2 choix) et $\alpha = 5\%$, on rejette $H_0$ si $\chi^2 \geq 3.841$.</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>On a obtenu 42 fois 0 et 58 fois 1 en tirant 100 fois une variable aléatoire de <a href="../lois-classiques/#bernoulli">loi de Bernoulli</a> de paramètre $p$ inconnu. Peut-on avoir $p = \frac{1}{2}$ ? Utilisez le test du $\chi^2$ et la table.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>solution</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On teste l'hypothèse $H_0$ : « les observations sont aléatoires de loi de Bernoulli de paramètre $\frac{1}{2}$ ». Il y a $m = 2$ valeurs et $N = 100$ observations, donc $E_0 = E_1 = 50$ : les conditions d'utilisation du test sont satisfaites. On a $O_0 = 42$ et $O_1 = 58$, d'où :</p>
+<div>
+$$
+\chi^2 = \frac{(42 - 50)^2}{50} + \frac{(58 - 50)^2}{50} = 1.28 + 1.28 = 2.56
+$$
+</div>
+<p>Le test a $m - 1 = 1$ degré de liberté. Sur la première ligne de la table, $2.56$ est compris entre $1.642$ (colonne $p = 0.20$) et $2.706$ (colonne $p = 0.10$) : la p-valeur est comprise entre $0.10$ et $0.20$. On ne rejette donc pas $p = \frac{1}{2}$, ni au risque $5\%$, ni même au risque $10\%$.</p>
+</div>
+</details>     
+</div>
+<p>On peut utiliser la bibliothèque <a href="https://scipy.org/">scipy</a> et sa fonction <a href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.chisquare.html"><code class="language-">scipy.stats.chisquare</code></a> qui calcule le $\chi^2$ et la p-valeur. Elle prend deux listes de même longueur $m$ :</p>
+<ul>
+<li>la liste $O = [O_0, \dots, O_{m-1}]$ des nombres d'observations de chaque valeur,</li>
+<li>la liste $E = [E_0, \dots, E_{m-1}]$ des nombres d'observations espérés, dans le même ordre,</li>
+</ul>
+<p>et rend la statistique du $\chi^2$ (<code class="language-">statistic</code>) et la p-valeur (<code class="language-">pvalue</code>) calculée avec la loi du $\chi^2$ à $m - 1$ degrés de liberté.</p>
+<p>Pour l'exercice précédent, on a obtenu 42 fois 0 et 58 fois 1 sur 100 tirages, et on en espère 50 de chaque si $p = \frac{1}{2}$ :</p>
+<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token keyword">import</span> scipy<span class="token punctuation">.</span>stats
+
+O <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">42</span><span class="token punctuation">,</span> <span class="token number">58</span><span class="token punctuation">]</span>
+E <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">50</span><span class="token punctuation">,</span> <span class="token number">50</span><span class="token punctuation">]</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>scipy<span class="token punctuation">.</span>stats<span class="token punctuation">.</span>chisquare<span class="token punctuation">(</span>O<span class="token punctuation">,</span> E<span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
+<p>On retrouve $\chi^2 = 2.56$, et la p-valeur vaut environ $0.11$ : elle est bien comprise entre $0.10$ et $0.20$, comme on l'avait lu dans la table.</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Vérifiez avec le test du $\chi^2$ que la fonction <code class="language-">random.randint</code> de python génère des entiers uniformes :</p>
+<ol>
+<li>tirez 1000 entiers entre 0 et 9 (inclus) avec <code class="language-">random.randint(0, 9)</code>,</li>
+<li>comptez le nombre d'apparitions de chaque valeur,</li>
+<li>calculez le $\chi^2$ et la p-valeur avec <code class="language-">scipy.stats.chisquare</code>,</li>
+<li>retrouvez l'encadrement de la p-valeur avec la <a href="https://who.rocq.inria.fr/Jean-Marc.Lasgouttes/ana-donnees/chi-deux.pdf">table du $\chi^2$</a>.</li>
+</ol>
+<p>Rejetez-vous l'uniformité au risque $5\%$ ?</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>solution</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Si la loi est uniforme, on devrait obtenir $1000 / 10 = 100$ fois chaque valeur :</p>
+<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token keyword">import</span> random
+<span class="token keyword">import</span> scipy<span class="token punctuation">.</span>stats
+
+X <span class="token operator">=</span> <span class="token punctuation">[</span>random<span class="token punctuation">.</span>randint<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">9</span><span class="token punctuation">)</span> <span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token number">1000</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+
+E <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">100</span><span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token number">10</span>
+
+O <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token number">10</span>
+<span class="token keyword">for</span> x <span class="token keyword">in</span> X<span class="token punctuation">:</span>
+    O<span class="token punctuation">[</span>x<span class="token punctuation">]</span> <span class="token operator">+=</span> <span class="token number">1</span>
+
+<span class="token keyword">print</span><span class="token punctuation">(</span>O<span class="token punctuation">)</span>  <span class="token comment"># [111, 103, 103, 101, 87, 77, 110, 97, 115, 96]</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>scipy<span class="token punctuation">.</span>stats<span class="token punctuation">.</span>chisquare<span class="token punctuation">(</span>O<span class="token punctuation">,</span> E<span class="token punctuation">)</span><span class="token punctuation">)</span>  <span class="token comment"># statistic=11.88, pvalue=0.22015919911793527</span></code></pre>
+<p>On obtient ici (vous obtiendrez des valeurs un peu différentes puisque les nombres sont tirés aléatoirement) un $\chi^2$ de $11.88$, proche de sa moyenne $m - 1 = 9$, et une p-valeur de $0.22$. Celle-ci est supérieure à $5\%$ : on ne rejette donc pas l'hypothèse que <code class="language-">random.randint</code> génère des entiers uniformes.</p>
+<p>Avec la table, à la ligne $m - 1 = 9$, la valeur $11.88$ est comprise entre $10.656$ (colonne $p = 0.30$) et $12.242$ (colonne $p = 0.20$) : la p-valeur est comprise entre $0.20$ et $0.30$, et $11.88$ est bien inférieur au seuil $16.919$ de la colonne $p = 0.05$.</p>
+</div>
+</details>     
+</div>
+<h2 id="teste-d-independance">Teste d'indépendance</h2>
+<blockquote>
+<p>TBD intro.</p>
+</blockquote>
+<p>Le test du $\chi^2$ permet aussi de tester l'indépendance des éléments successifs d'une suite. Pour une suite de bits, on la découpe en $\frac{n}{2}$ paires disjointes de bits consécutifs. Si les bits sont aléatoires uniformes, chacune des 4 paires $00$, $01$, $10$ et $11$ apparaît avec probabilité $\frac{1}{4}$, et on effectue un test du $\chi^2$ sur ces 4 valeurs. Plus généralement, on peut découper la suite en blocs de $k$ bits et tester l'uniformité des $2^k$ blocs possibles.</p>
+<p>La suite $0101 \dots 01$, qui contient autant de 0 que de 1 et passe donc parfaitement le test du $\chi^2$ sur les bits, échoue de façon spectaculaire à ce test : toutes ses paires valent $01$, d'où $O = (0, \frac{n}{2}, 0, 0)$ et un $\chi^2$ égal à $\frac{3n}{2}$, très loin de sa moyenne de 3.</p>
+<blockquote>
+<p>TBD ajouter <a href="https://fr.wikipedia.org/wiki/Test_du_%CF%87%C2%B2#Test_du_%CF%872_de_Pearson">https://fr.wikipedia.org/wiki/Test_du_χ²#Test_du_χ2_de_Pearson</a> coefficient V de cramer</p>
+</blockquote>
+<h2 id="test-des-ecarts">Test des écarts</h2>
+<p>Le test des écarts (<em>gap test</em> en anglais) vérifie que les apparitions d'une valeur sont bien réparties dans la suite, et pas seulement en nombre.</p>
+<p>On considère une suite d'entiers de $[0 .. m[$ et un ensemble $A \subseteq [0 .. m[$ de valeurs, de probabilité $p \coloneqq \frac{|A|}{m}$ pour des entiers uniformes. L'<strong><em>écart</em></strong> entre deux apparitions consécutives de valeurs de $A$ est le nombre de valeurs hors de $A$ qui les séparent. Par exemple, pour $A = \{0\}$, la suite $0, 3, 5, 0, 0, 7, 0$ a pour écarts $2$, $0$ et $1$.</p>
+<p>Sous l'hypothèse $H_0$ que la suite est aléatoire uniforme, chaque valeur est dans $A$ avec probabilité $p$, indépendamment des autres. Après une apparition d'une valeur de $A$, le rang de la prochaine apparition suit donc une <a href="../lois-classiques/#g%C3%A9om%C3%A9trique">loi géométrique</a> $\mathcal{G}(p)$ et l'écart, qui vaut ce rang moins 1, vérifie pour tout entier $r \geq 0$ :</p>
+<div>
+$$
+\Pr[\text{écart} = r] = (1-p)^r \cdot p \quad \text{et} \quad \Pr[\text{écart} \geq r] = (1-p)^r
+$$
+</div>
+<p>La loi géométrique étant sans mémoire, les écarts successifs sont de plus indépendants. On choisit alors un entier $t$, on compte les écarts valant $0, 1, \dots, t-1$ et ceux valant au moins $t$, et on effectue un test du $\chi^2$ sur ces $t + 1$ classes, de probabilités respectives $p, (1-p) p, \dots, (1-p)^{t-1} p$ et $(1-p)^t$.</p>
+<p>Par exemple, la suite $0, 1, 2, \dots, 9, 0, 1, 2, \dots, 9, \dots$ passe parfaitement le test du $\chi^2$ sur les fréquences des chiffres, puisque chaque chiffre apparaît exactement le même nombre de fois. Mais pour $A = \{0\}$, tous ses écarts valent 9 alors qu'un écart vaut 9 avec une probabilité $0.9^9 \cdot 0.1 \simeq 0.039$ : le test des écarts la rejette nettement.</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Écrivez une fonction python <code class="language-">écarts(X, A)</code> qui rend la liste des écarts de la liste d'entiers <code class="language-">X</code> pour l'ensemble de valeurs <code class="language-">A</code>, puis effectuez le test des écarts sur 10000 chiffres générés avec <code class="language-">random.randint(0, 9)</code>, pour $A = \{0\}$ et $t = 20$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>solution</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token keyword">import</span> random
+<span class="token keyword">import</span> scipy<span class="token punctuation">.</span>stats
+
+
+<span class="token keyword">def</span> écarts<span class="token punctuation">(</span>X<span class="token punctuation">,</span> A<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    résultat <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span>
+    courant <span class="token operator">=</span> <span class="token boolean">None</span>  <span class="token comment"># pas encore vu de valeur de A</span>
+    <span class="token keyword">for</span> x <span class="token keyword">in</span> X<span class="token punctuation">:</span>
+        <span class="token keyword">if</span> x <span class="token keyword">in</span> A<span class="token punctuation">:</span>
+            <span class="token keyword">if</span> courant <span class="token keyword">is</span> <span class="token keyword">not</span> <span class="token boolean">None</span><span class="token punctuation">:</span>
+                résultat<span class="token punctuation">.</span>append<span class="token punctuation">(</span>courant<span class="token punctuation">)</span>
+            courant <span class="token operator">=</span> <span class="token number">0</span>
+        <span class="token keyword">elif</span> courant <span class="token keyword">is</span> <span class="token keyword">not</span> <span class="token boolean">None</span><span class="token punctuation">:</span>
+            courant <span class="token operator">+=</span> <span class="token number">1</span>
+    <span class="token keyword">return</span> résultat
+
+
+X <span class="token operator">=</span> <span class="token punctuation">[</span>random<span class="token punctuation">.</span>randint<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token number">9</span><span class="token punctuation">)</span> <span class="token keyword">for</span> i <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token number">10000</span><span class="token punctuation">)</span><span class="token punctuation">]</span>
+p <span class="token operator">=</span> <span class="token number">1</span> <span class="token operator">/</span> <span class="token number">10</span>
+t <span class="token operator">=</span> <span class="token number">20</span>
+
+E <span class="token operator">=</span> écarts<span class="token punctuation">(</span>X<span class="token punctuation">,</span> <span class="token punctuation">{</span><span class="token number">0</span><span class="token punctuation">}</span><span class="token punctuation">)</span>
+O <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token number">0</span><span class="token punctuation">]</span> <span class="token operator">*</span> <span class="token punctuation">(</span>t <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span>
+<span class="token keyword">for</span> e <span class="token keyword">in</span> E<span class="token punctuation">:</span>
+    O<span class="token punctuation">[</span><span class="token builtin">min</span><span class="token punctuation">(</span>e<span class="token punctuation">,</span> t<span class="token punctuation">)</span><span class="token punctuation">]</span> <span class="token operator">+=</span> <span class="token number">1</span>
+
+probas <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">-</span> p<span class="token punctuation">)</span> <span class="token operator">**</span> r <span class="token operator">*</span> p <span class="token keyword">for</span> r <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>t<span class="token punctuation">)</span><span class="token punctuation">]</span> <span class="token operator">+</span> <span class="token punctuation">[</span><span class="token punctuation">(</span><span class="token number">1</span> <span class="token operator">-</span> p<span class="token punctuation">)</span> <span class="token operator">**</span> t<span class="token punctuation">]</span>
+<span class="token keyword">print</span><span class="token punctuation">(</span>scipy<span class="token punctuation">.</span>stats<span class="token punctuation">.</span>chisquare<span class="token punctuation">(</span>O<span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token builtin">len</span><span class="token punctuation">(</span>E<span class="token punctuation">)</span> <span class="token operator">*</span> q <span class="token keyword">for</span> q <span class="token keyword">in</span> probas<span class="token punctuation">]</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
+</div>
+</details>     
+</div>
+<h2 id="tests-pour-des-donnees-binaires">Tests pour des données binaires</h2>
+<blockquote>
+<p>TBD données binaires</p>
+</blockquote>
+<p>Le test du $\chi^2$ est générique : il ne connaît de la loi que les probabilités $p_j$, et ne tient compte ni de la nature des valeurs ni de la façon dont $H_0$ pourrait être fausse. Lorsque l'on a une loi spécifique en vue, on peut souvent faire mieux :</p>
+<ul>
+<li>calculer la p-valeur <strong><em>exactement</em></strong>, au lieu d'utiliser une approximation valable seulement pour un grand nombre d'observations,</li>
+<li>obtenir des <strong><em>seuils explicites</em></strong> à l'aide d'inégalités de concentration,</li>
+<li>choisir une statistique adaptée à l'écart que l'on cherche à détecter, et augmenter ainsi la <strong><em>puissance</em></strong> du test.</li>
+</ul>
+<p>C'est le cas des suites de bits, pour lesquelles les statistiques naturelles suivent une loi binomiale.</p>
+<h3 id="test-de-frequence">Test de fréquence</h3>
+<p>Le test de fréquence vérifie qu'une suite de $n$ bits contient à peu près autant de 0 que de 1. Il est souvent appelé test <strong><em>monobit</em></strong>.</p>
+<p>On teste l'hypothèse $H_0$ : « les bits sont aléatoires uniformes ». Si $X$ est le nombre de 1 parmi les $n$ bits, alors $X \sim \mathcal{B}(n, \frac{1}{2})$ sous $H_0$ et la statistique est l'écart $|X - \frac{n}{2}|$ au nombre de 1 attendu. Si l'on observe $s$ comme écart, la p-valeur vaut :</p>
+<div>
+$$
+\Pr\left[\left|X - \frac{n}{2}\right| \geq s\right] = \frac{1}{2^n} \cdot \sum_{k \,:\, |k - \frac{n}{2}| \geq s} \binom{n}{k}
+$$
+</div>
+<p>Cette somme se calcule facilement par ordinateur. L'<a href="../probabilit%C3%A9s/#chernoff">inégalité de Chernoff</a> donne de plus un seuil explicite :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Si $X \sim \mathcal{B}(n, \frac{1}{2})$, alors pour tout $s &gt; 0$ :</p>
+<div>
+$$
+\Pr\left[\left|X - \frac{n}{2}\right| \geq s\right] \leq 2e^{-\frac{2s^2}{n}}
+$$
+</div>
+<p>Rejeter $H_0$ lorsque $|X - \frac{n}{2}| \geq \sqrt{\frac{n}{2} \ln\left(\frac{2}{\alpha}\right)}$ donne donc un test de risque de première espèce au plus $\alpha$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>L'inégalité de Chernoff pour des bits uniformes donne $\Pr[X \geq \frac{n}{2} + s] \leq e^{-\frac{2s^2}{n}}$. Comme $n - X$ compte le nombre de 0, il suit aussi une loi $\mathcal{B}(n, \frac{1}{2})$ et on a de même $\Pr[X \leq \frac{n}{2} - s] = \Pr[n - X \geq \frac{n}{2} + s] \leq e^{-\frac{2s^2}{n}}$. On conclut en sommant les deux probabilités.</p>
+<p>Enfin, $2e^{-\frac{2s^2}{n}} \leq \alpha$ si et seulement si $s^2 \geq \frac{n}{2}\ln\left(\frac{2}{\alpha}\right)$.</p>
+</div>
+</details>     
+</div>
+<p>Par exemple, pour $n = 1000$ bits et $\alpha = 5\%$, le seuil vaut $\sqrt{500 \ln(40)} \simeq 42.9$ : on rejette $H_0$ si l'on obtient au plus 457 ou au moins 543 fois 1. Si l'on obtient 550 fois 1, la p-valeur exacte vaut environ $0.0017$ (et la borne de Chernoff $2e^{-5} \simeq 0.013$) : on rejette l'hypothèse que les bits sont uniformes.</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>La borne de Chernoff est prudente : le seuil exact au risque $5\%$, calculé avec la loi binomiale, est un écart de 32 et non de 43. Un test construit avec Chernoff a donc un risque de première espèce plus petit que $\alpha$, mais un risque de seconde espèce plus grand.</p>
+</div>
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Écrivez une fonction python <code class="language-">monobit(bits)</code> qui rend la p-valeur exacte du test de fréquence pour une liste de bits, et testez-la sur des bits générés avec <code class="language-">random.randint(0, 1)</code>.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>solution</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<pre class="language-python" tabindex="0" data-language="python"><code class="language-python"><span class="token keyword">from</span> math <span class="token keyword">import</span> comb
+
+<span class="token keyword">def</span> <span class="token function">monobit</span><span class="token punctuation">(</span>bits<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    n <span class="token operator">=</span> <span class="token builtin">len</span><span class="token punctuation">(</span>bits<span class="token punctuation">)</span>
+    s <span class="token operator">=</span> <span class="token builtin">abs</span><span class="token punctuation">(</span><span class="token builtin">sum</span><span class="token punctuation">(</span>bits<span class="token punctuation">)</span> <span class="token operator">-</span> n <span class="token operator">/</span> <span class="token number">2</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> <span class="token builtin">sum</span><span class="token punctuation">(</span>comb<span class="token punctuation">(</span>n<span class="token punctuation">,</span> k<span class="token punctuation">)</span> <span class="token keyword">for</span> k <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span>n <span class="token operator">+</span> <span class="token number">1</span><span class="token punctuation">)</span> <span class="token keyword">if</span> <span class="token builtin">abs</span><span class="token punctuation">(</span>k <span class="token operator">-</span> n <span class="token operator">/</span> <span class="token number">2</span><span class="token punctuation">)</span> <span class="token operator">>=</span> s<span class="token punctuation">)</span> <span class="token operator">/</span> <span class="token number">2</span><span class="token operator">**</span>n</code></pre>
+</div>
+</details>     
+</div>
+<p>Le test de fréquence est un test du $\chi^2$ sur $m = 2$ valeurs. On a $O_1 = X$, $O_0 = n - X$ et $E_0 = E_1 = \frac{n}{2}$, donc :</p>
+<div>
+$$
+\chi^2 = \frac{(X - \frac{n}{2})^2}{\frac{n}{2}} + \frac{(n - X - \frac{n}{2})^2}{\frac{n}{2}} = \frac{4}{n} \cdot \left(X - \frac{n}{2}\right)^2
+$$
+</div>
+<p>Le $\chi^2$ est une fonction croissante de l'écart $|X - \frac{n}{2}|$ : les deux tests rejettent exactement les mêmes suites et ont donc la même puissance. Mais la loi binomiale donne la p-valeur exacte, alors que la loi du $\chi^2$ à 1 degré de liberté n'en donne qu'une approximation, mauvaise lorsque $n$ est petit :</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">$n$</th>
+<th style="text-align:center">nombre de 1</th>
+<th style="text-align:center">$\chi^2$</th>
+<th style="text-align:center">p-valeur exacte</th>
+<th style="text-align:center">p-valeur du $\chi^2$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">10</td>
+<td style="text-align:center">9</td>
+<td style="text-align:center">6.4</td>
+<td style="text-align:center">0.021</td>
+<td style="text-align:center">0.011</td>
+</tr>
+<tr>
+<td style="text-align:center">20</td>
+<td style="text-align:center">15</td>
+<td style="text-align:center">5</td>
+<td style="text-align:center">0.041</td>
+<td style="text-align:center">0.025</td>
+</tr>
+<tr>
+<td style="text-align:center">30</td>
+<td style="text-align:center">21</td>
+<td style="text-align:center">4.8</td>
+<td style="text-align:center">0.043</td>
+<td style="text-align:center">0.028</td>
+</tr>
+<tr>
+<td style="text-align:center">50</td>
+<td style="text-align:center">33</td>
+<td style="text-align:center">5.12</td>
+<td style="text-align:center">0.033</td>
+<td style="text-align:center">0.024</td>
+</tr>
+<tr>
+<td style="text-align:center">100</td>
+<td style="text-align:center">60</td>
+<td style="text-align:center">4</td>
+<td style="text-align:center">0.057</td>
+<td style="text-align:center">0.046</td>
+</tr>
+<tr>
+<td style="text-align:center">200</td>
+<td style="text-align:center">114</td>
+<td style="text-align:center">3.92</td>
+<td style="text-align:center">0.056</td>
+<td style="text-align:center">0.048</td>
+</tr>
+<tr>
+<td style="text-align:center">1000</td>
+<td style="text-align:center">532</td>
+<td style="text-align:center">4.1</td>
+<td style="text-align:center">0.046</td>
+<td style="text-align:center">0.043</td>
+</tr>
+<tr>
+<td style="text-align:center">1000</td>
+<td style="text-align:center">550</td>
+<td style="text-align:center">10</td>
+<td style="text-align:center">0.0017</td>
+<td style="text-align:center">0.0016</td>
+</tr>
+</tbody>
+</table>
+<p>Pour $n = 10$, on a pourtant $E_0 = E_1 = 5$ : la condition $E_j \geq 5$ ne suffit pas, et il faut de l'ordre de 100 bits pour que l'approximation devienne correcte.</p>
+<p>La loi binomiale permet aussi de gagner en puissance lorsque l'on sait comment $H_0$ peut être fausse. Si l'on cherche à détecter un générateur qui produit trop de 1, on ne rejette $H_0$ que pour les grandes valeurs de $X$ : pour $n = 1000$ et $\alpha = 5\%$, on rejette alors dès 527 fois 1, au lieu de 532 pour le test qui rejette aussi les petites valeurs. Ce test est plus puissant contre un excès de 1, ce que le $\chi^2$, qui élève l'écart au carré, ne permet pas.</p>
+<p>Le test de fréquence ne voit que le nombre de 1 : les suites $0101 \dots 01$ et $00 \dots 0 11 \dots 1$ le passent parfaitement alors qu'elles n'ont rien d'aléatoire. Il faut donc d'autres tests, qui regardent d'autres propriétés.</p>
+<h3 id="test-des-sequences">Test des séquences</h3>
+<p>Le test des séquences (<em>runs test</em> en anglais) regarde la façon dont les 0 et les 1 se succèdent.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Séquence)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Une <strong><em>séquence</em></strong> d'une suite de bits est un bloc maximal de bits consécutifs identiques.</p>
+</div>
+</div>
+<p>Par exemple, la suite $0011101$ contient 4 séquences : $00$, $111$, $0$ et $1$. Une suite de $n$ bits contient entre 1 séquence (si tous ses bits sont égaux) et $n$ séquences (si ses bits alternent). Le nombre de séquences augmente de 1 à chaque fois que deux bits consécutifs sont différents :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Si $b_0, \dots, b_{n-1}$ sont des bits aléatoires uniformes et $R$ leur nombre de séquences, alors $R - 1 \sim \mathcal{B}(n-1, \frac{1}{2})$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Pour $1 \leq i &lt; n$, notons $d_i \coloneqq b_i \oplus b_{i-1}$, qui vaut 1 si et seulement si les bits $b_{i-1}$ et $b_i$ sont différents. On a $R - 1 = \sum_{i=1}^{n-1} d_i$.</p>
+<p>L'application qui associe $(b_0, d_1, \dots, d_{n-1})$ à $(b_0, \dots, b_{n-1})$ est une bijection de $\{0, 1\}^n$ dans lui-même, de réciproque $b_i = b_0 \oplus d_1 \oplus \dots \oplus d_i$. Comme les $b_i$ sont aléatoires uniformes, chacune des $2^n$ suites $(b_0, \dots, b_{n-1})$ a la probabilité $\frac{1}{2^n}$, donc chacune des $2^n$ suites $(b_0, d_1, \dots, d_{n-1})$ aussi : les $d_i$ sont des bits mutuellement indépendants et uniformes, et $R - 1$ est la somme de $n - 1$ variables de Bernoulli de paramètre $\frac{1}{2}$ mutuellement indépendantes.</p>
+</div>
+</details>     
+</div>
+<p>Le test des séquences est donc un test de fréquence sur les $d_i$ : le nombre de séquences vaut en moyenne $\frac{n+1}{2}$ et la p-valeur se calcule exactement avec la loi binomiale. Les suites $0101 \dots 01$ et $00 \dots 0 11 \dots 1$ ont respectivement $n$ et $2$ séquences et sont nettement rejetées.</p>
+<p>Ce test détecte en particulier les suites générées par des humains, qui alternent trop souvent les 0 et les 1. Pour une suite de $n = 100$ bits ayant 70 séquences (au lieu de 50.5 en moyenne), la p-valeur vaut environ $0.0001$ : on rejette l'hypothèse que la suite est aléatoire.</p>
+<p>Une variante utilise la longueur de la plus longue séquence. Une séquence d'au moins $k$ bits identiques commençant à une position donnée apparaît avec probabilité $\frac{2}{2^k}$, donc la plus longue séquence d'une suite de $n$ bits aléatoires uniformes a une longueur au moins $k$ avec une probabilité au plus $\frac{n - k + 1}{2^{k-1}}$, et dépasse donc rarement $\log_2(n)$ de beaucoup. Mais elle en est proche : pour $n = 100$, il y a une séquence d'au moins 5 bits identiques avec une probabilité d'environ $0.97$, et d'au moins 7 bits identiques avec une probabilité d'environ $0.54$.</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>C'est une expérience classique : on demande à une moitié de la classe de lancer 100 fois une pièce et de noter les résultats, et à l'autre moitié d'inventer une suite de 100 lancers. Les suites inventées se reconnaissent presque toujours car elles ne contiennent pas de séquence d'au moins 6 résultats identiques.</p>
+<p>Cette expérience, due à Pál Révész, est décrite dans M. F. Schilling, <em>The longest run of heads</em>, The College Mathematics Journal, 21(3), 1990, qui étudie aussi la loi de la plus longue séquence.</p>
+</div>
+</div>
+<h2 id="batteries-de-tests">Batteries de tests</h2>
+<p>Chaque test ne vérifie qu'une propriété. Pour évaluer un générateur, on lui fait donc passer une <strong><em>batterie</em></strong> de nombreux tests différents :</p>
+<ul>
+<li><a href="https://en.wikipedia.org/wiki/Diehard_tests">Diehard</a> (George Marsaglia, 1995) et sa version étendue <a href="https://webhome.phy.duke.edu/~rgb/General/dieharder.php">Dieharder</a>,</li>
+<li><a href="https://en.wikipedia.org/wiki/TestU01">TestU01</a> (Pierre L'Écuyer et Richard Simard, 2007) et ses batteries <em>SmallCrush</em>, <em>Crush</em> et <em>BigCrush</em>, qui est la référence actuelle pour les générateurs destinés à la simulation,</li>
+<li>la suite de tests du <a href="https://csrc.nist.gov/pubs/sp/800/22/r1/upd1/final">NIST SP 800-22</a>, destinée aux générateurs utilisés en cryptographie, qui commence par le test de fréquence.</li>
+</ul>
+<p>Avec de nombreux tests, il faut interpréter les résultats avec soin. Avec 100 tests au risque $5\%$, un générateur parfait en échoue en moyenne 5 (par linéarité de l'espérance). On ne rejette donc pas un générateur pour un échec isolé, mais lorsqu'il échoue de façon répétée et nette aux mêmes tests, avec des p-valeurs extrêmement petites.</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Réussir tous les tests ne rend pas un générateur sûr pour la cryptographie. Le <a href="https://fr.wikipedia.org/wiki/Mersenne_Twister">Mersenne Twister</a>, utilisé par défaut par le module <code class="language-">random</code> de python, passe la grande majorité des tests statistiques, mais son état interne se reconstruit à partir de 624 valeurs consécutives : toutes les valeurs suivantes sont alors prévisibles. Les tests statistiques vérifient qu'une suite <em>ressemble</em> à une suite aléatoire, pas qu'elle est <em>imprévisible</em>.</p>
+</div>
+</div>
+
+
+</article>
+
+
+<nav id="fil" aria-label="Chemin" data-pagefind-ignore="">
+  <ol><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/">Cours</a></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/misc/">Misc</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/algorithmie/">Algorithmie</a></li><li><a href="/cours_informatique/cours/analyse-données/">Analyse de données</a></li><li><a href="/cours_informatique/cours/coder-et-développer/">Coder et développer</a></li><li><a href="/cours_informatique/cours/gestion-des-sources/">Gestion du code source</a></li><li><a href="/cours_informatique/cours/misc/" class="active">Misc</a></li><li><a href="/cours_informatique/cours/réseau/">Réseau</a></li><li><a href="/cours_informatique/cours/sécurité/">Sécurité</a></li><li><a href="/cours_informatique/cours/système/">Système</a></li><li><a href="/cours_informatique/cours/graphes/">Théorie des graphes</a></li><li><a href="/cours_informatique/cours/web/">Web</a></li></ul></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/misc/mathématiques/">Éléments de mathématiques</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/misc/mathématiques/" class="active">Éléments de mathématiques</a></li><li><a href="/cours_informatique/cours/misc/électronique/">Électronique</a></li><li><a href="/cours_informatique/cours/misc/aléatoire-old/">Aléatoire</a></li><li><a href="/cours_informatique/cours/misc/golang/">Golang</a></li><li><a href="/cours_informatique/cours/misc/unités-ordres-grandeur/">Unités et ordres de grandeur</a></li><li><a href="/cours_informatique/cours/misc/nombres/">Nombres entiers</a></li><li><a href="/cours_informatique/cours/misc/corps-ZpZ/">Corps Z/pZ</a></li><li><a href="/cours_informatique/cours/misc/courbes-elliptiques/">Courbes elliptiques</a></li><li><a href="/cours_informatique/cours/misc/GP/">Gestion de projet Informatique</a></li></ul></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/misc/mathématiques/aléatoire/">Aléatoire</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/misc/mathématiques/ensembles-fonctions/">Ensembles et Fonctions</a></li><li><a href="/cours_informatique/cours/misc/mathématiques/récurrence/">Raisonnement par récurrence</a></li><li><a href="/cours_informatique/cours/misc/mathématiques/aléatoire/" class="active">Aléatoire</a></li></ul></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/misc/mathématiques/aléatoire/tests-statistiques/" aria-current="page">Tests statistiques</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/misc/mathématiques/aléatoire/probabilités/">Probabilités discrètes</a></li><li><a href="/cours_informatique/cours/misc/mathématiques/aléatoire/lois-classiques/">Lois de probabilités classiques</a></li><li><a href="/cours_informatique/cours/misc/mathématiques/aléatoire/tests-statistiques/" class="active" aria-current="page">Tests statistiques</a></li></ul></li></ol>
+</nav>
+
+
+
+<script>
+  (function () {
+    const article = document.querySelector("main article");
+    const fil = document.getElementById("fil");
+
+    const headings = article ? Array.from(article.querySelectorAll("h2, h3"))
+      .filter((h) => !h.closest("details")) : [];
+    const hasToc = headings.length >= 2;
+    if (!hasToc && !fil) return;
+
+    const used = new Set(Array.from(document.querySelectorAll("[id]"), (e) => e.id));
+    function slug(text) {
+      let base = text.normalize("NFD").replace(/[̀-ͯ]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+      let id = base, i = 2;
+      while (used.has(id)) id = base + "-" + i++;
+      used.add(id);
+      return id;
+    }
+
+    const nav = document.createElement("nav");
+    nav.id = "toc";
+    nav.setAttribute("aria-label", "Sommaire");
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = "toc-toggle";
+    button.title = "Sommaire";
+    button.setAttribute("aria-expanded", "false");
+    button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg><span>Sommaire</span>';
+
+    const list = document.createElement("ol");
+    list.id = "toc-list";
+
+    const links = [];
+    if (hasToc) headings.forEach((h) => {
+      if (!h.id) h.id = slug(h.textContent);
+      const li = document.createElement("li");
+      li.className = "toc-" + h.tagName.toLowerCase();
+      const a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.className = "toc-link";
+      // copie du contenu du titre (formules comprises), sans liens imbriqués
+      const clone = h.cloneNode(true);
+      clone.querySelectorAll("a").forEach((inner) => inner.replaceWith(...inner.childNodes));
+      a.append(...clone.childNodes);
+      li.appendChild(a);
+      list.appendChild(li);
+      links.push(a);
+    });
+
+    // les flèches haut/bas de l'entête sont déplacées à droite du bouton du sommaire
+    const bar = document.createElement("div");
+    bar.id = "toc-bar";
+    if (hasToc) bar.append(button);
+    document.querySelectorAll("header button[onclick]").forEach((b) => {
+      b.classList.add("toc-arrow");
+      bar.append(b);
+    });
+    if (fil) {
+      // le lien Home de l'entête devient le premier élément du chemin
+      const home = document.querySelector("header a:not([href*='recherche'])");
+      const ol = fil.querySelector("ol");
+      if (home && ol) {
+        const li = document.createElement("li");
+        li.className = "fil-item";
+        home.className = "fil-link fil-home";
+        home.title = "Home";
+        home.setAttribute("aria-label", "Home");
+        // seule l'icône est gardée
+        Array.from(home.childNodes).forEach((n) => { if (n.nodeType === Node.TEXT_NODE) n.remove(); });
+        li.append(home);
+        ol.prepend(li);
+      }
+      bar.append(fil);
+    }
+
+    nav.append(bar);
+    if (hasToc) nav.append(list);
+    document.body.appendChild(nav);
+
+    // chemin : un menu des frères ouvert à la fois
+    function closeMenus(except) {
+      if (!fil) return;
+      fil.querySelectorAll(".fil-item.open").forEach((li) => {
+        if (li === except) return;
+        li.classList.remove("open");
+        li.querySelector(".fil-btn").setAttribute("aria-expanded", "false");
+      });
+    }
+    if (fil) {
+      fil.addEventListener("click", (e) => {
+        const btn = e.target.closest(".fil-btn");
+        if (!btn) return;
+        const li = btn.parentElement;
+        const open = !li.classList.contains("open");
+        closeMenus(li);
+        li.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        // le menu ne doit pas sortir de la fenêtre à droite
+        const menu = li.querySelector(".fil-menu");
+        menu.style.left = "";
+        if (open) {
+          const over = menu.getBoundingClientRect().right - (window.innerWidth - 8);
+          if (over > 0) menu.style.left = (parseFloat(getComputedStyle(menu).left) - over) + "px";
+        }
+        if (open && !wide.matches) setOpen(false);
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#fil")) closeMenus();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMenus();
+      });
+    }
+
+    const wide = window.matchMedia("(min-width: 1700px)");
+    function setOpen(open) {
+      nav.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+    }
+    setOpen(false);
+    if (!hasToc) return;
+    button.addEventListener("click", () => {
+      setOpen(!nav.classList.contains("open"));
+      closeMenus();
+    });
+    list.addEventListener("click", (e) => {
+      if (e.target.closest("a") && !wide.matches) setOpen(false);
+    });
+
+    // mise en évidence de la section courante
+    function update() {
+      let current = 0;
+      headings.forEach((h, i) => {
+        if (h.getBoundingClientRect().top < 100) current = i;
+      });
+      links.forEach((a, i) => a.classList.toggle("active", i === current));
+    }
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => { update(); ticking = false; });
+      }
+    }, { passive: true });
+    update();
+  })();
+</script>
+
+    </main>
+
+    <footer class="min-h-[50px] border-t-2 border-gray-200 mt-4">
+      <div class="max-w-[1200px] mx-auto px-4 relative">
+        <div class="min-h-[50px] flex justify-center items-center">
+          <p>
+            Cours d'informatique de François Brucker
+          </p>
+        </div>
+        <div class="min-h-[50px] flex justify-center items-center absolute right-0 top-0">
+          <a class="mx-2" href="/cours_informatique/about">About</a>
+        </div>
+
+      </div>
+    </footer>
+
+    <script>
+      MathJax
+        .startup
+        .document
+        .getMathItemsWithin(document.body);
+    </script>
+
+  </body>
+</html>

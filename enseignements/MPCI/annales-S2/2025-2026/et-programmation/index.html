@@ -96,14 +96,17 @@
 </article>
 
 
+
+
 <script>
   (function () {
     const article = document.querySelector("main article");
-    if (!article) return;
+    const fil = document.getElementById("fil");
 
-    const headings = Array.from(article.querySelectorAll("h2, h3"))
-      .filter((h) => !h.closest("details"));
-    if (headings.length < 2) return;
+    const headings = article ? Array.from(article.querySelectorAll("h2, h3"))
+      .filter((h) => !h.closest("details")) : [];
+    const hasToc = headings.length >= 2;
+    if (!hasToc && !fil) return;
 
     const used = new Set(Array.from(document.querySelectorAll("[id]"), (e) => e.id));
     function slug(text) {
@@ -130,7 +133,7 @@
     list.id = "toc-list";
 
     const links = [];
-    headings.forEach((h) => {
+    if (hasToc) headings.forEach((h) => {
       if (!h.id) h.id = slug(h.textContent);
       const li = document.createElement("li");
       li.className = "toc-" + h.tagName.toLowerCase();
@@ -149,14 +152,67 @@
     // les flèches haut/bas de l'entête sont déplacées à droite du bouton du sommaire
     const bar = document.createElement("div");
     bar.id = "toc-bar";
-    bar.append(button);
+    if (hasToc) bar.append(button);
     document.querySelectorAll("header button[onclick]").forEach((b) => {
       b.classList.add("toc-arrow");
       bar.append(b);
     });
+    if (fil) {
+      // le lien Home de l'entête devient le premier élément du chemin
+      const home = document.querySelector("header a:not([href*='recherche'])");
+      const ol = fil.querySelector("ol");
+      if (home && ol) {
+        const li = document.createElement("li");
+        li.className = "fil-item";
+        home.className = "fil-link fil-home";
+        home.title = "Home";
+        home.setAttribute("aria-label", "Home");
+        // seule l'icône est gardée
+        Array.from(home.childNodes).forEach((n) => { if (n.nodeType === Node.TEXT_NODE) n.remove(); });
+        li.append(home);
+        ol.prepend(li);
+      }
+      bar.append(fil);
+    }
 
-    nav.append(bar, list);
+    nav.append(bar);
+    if (hasToc) nav.append(list);
     document.body.appendChild(nav);
+
+    // chemin : un menu des frères ouvert à la fois
+    function closeMenus(except) {
+      if (!fil) return;
+      fil.querySelectorAll(".fil-item.open").forEach((li) => {
+        if (li === except) return;
+        li.classList.remove("open");
+        li.querySelector(".fil-btn").setAttribute("aria-expanded", "false");
+      });
+    }
+    if (fil) {
+      fil.addEventListener("click", (e) => {
+        const btn = e.target.closest(".fil-btn");
+        if (!btn) return;
+        const li = btn.parentElement;
+        const open = !li.classList.contains("open");
+        closeMenus(li);
+        li.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        // le menu ne doit pas sortir de la fenêtre à droite
+        const menu = li.querySelector(".fil-menu");
+        menu.style.left = "";
+        if (open) {
+          const over = menu.getBoundingClientRect().right - (window.innerWidth - 8);
+          if (over > 0) menu.style.left = (parseFloat(getComputedStyle(menu).left) - over) + "px";
+        }
+        if (open && !wide.matches) setOpen(false);
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#fil")) closeMenus();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMenus();
+      });
+    }
 
     const wide = window.matchMedia("(min-width: 1700px)");
     function setOpen(open) {
@@ -164,7 +220,11 @@
       button.setAttribute("aria-expanded", String(open));
     }
     setOpen(false);
-    button.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    if (!hasToc) return;
+    button.addEventListener("click", () => {
+      setOpen(!nav.classList.contains("open"));
+      closeMenus();
+    });
     list.addEventListener("click", (e) => {
       if (e.target.closest("a") && !wide.matches) setOpen(false);
     });

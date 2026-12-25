@@ -82,19 +82,6 @@
   <div data-pagefind-ignore="">
 
     
-<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-purple-500 bg-purple-100">
-<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-purple-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-  <path stroke-linecap="round" stroke-linejoin="round" d="M5 19a2 2 0 01-2-2V7a2 2 0 012-2h4l2 2h4a2 2 0 012 2v1M5 19h14a2 2 0 002-2v-5a2 2 0 00-2-2H9a2 2 0 00-2 2v5a2 2 0 01-2 2z"></path>
-</svg>
-<div class="pl-8 mr-8">
-
-<a class="interne" href="/cours_informatique/cours/">Cours</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/">Algorithmie</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/1-algorithme/">Partie I : Écrire des algorithmes</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/1-algorithme/bases-théoriques/">Bases théoriques</a><span class="px-1">/</span><a class="interne" href="/cours_informatique/cours/algorithmie/1-algorithme/bases-théoriques/programmes-données/">Programmes et données</a>
-
-</div>
-</div>
-
-
-    
   </div>
   
 
@@ -104,6 +91,16 @@
 <li>un programme peut être donné en paramètre à un autre programme, qui peut le lire ou l'exécuter.</li>
 </ol>
 <p>Ces deux résultats sont les outils qui vont nous permettre de comprendre les limites des algorithmes. Le premier montre qu'il y a « peu » de programmes : s'il y a plus de choses à calculer que d'entiers, certaines ne pourront pas l'être. Le second permet de faire travailler des programmes sur d'autres programmes et de leur poser des questions comme « ce programme donne-t-il la réponse à la grande question sur la vie, l'univers et le reste ? ».</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-pink-500 bg-pink-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-pink-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>Prérequis</strong></div>
+<div class="pl-8 mr-8">
+<p>Nous allons ici encore utiliser des notions du <a href="/cours_informatique/cours/misc/math%C3%A9matiques/ensembles-fonctions/">cours sur les ensembles</a> et plus précisément ceux de <a href="/cours_informatique/cours/misc/math%C3%A9matiques/ensembles-fonctions/cardinaux/">la partie  les cardinaux d'ensemble</a>.</p>
+<p>Vous pouvez prendre ces résultats comme acquis mais si cela vous titille, regardez le. Comment compter des ensembles infinis est quelque chose qui vaut le détour (mais nécessite d'avoir compris ce qu'est un ensemble et comment le manipuler avec des fonctions).</p>
+</div>
+</div>
 <h2 id="une-infinite-de-programmes-differents"><span id="infinité-programmes"></span>Une infinité de programmes différents</h2>
 <p>La définition générale d'un programme stipule qu'il doit être constitué d'<strong>un nombre fini</strong> d'instructions, chaque instruction décrite par <strong>un nombre fini</strong> de symboles. De plus, c'est implicite, mais un programme doit être compris par un humain. On peut donc déjà conclure que :</p>
 <div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
@@ -194,7 +191,7 @@ rendre 1</code></pre>
 <div class="pl-8 mb-2 mr-8">
 <p><strong>Proposition</strong></p>
 </div><div class="pl-8 mr-8">
-<p>L'ensemble $\mathbb{P}$ de tous les programmes est <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#d%C3%A9nombrable">dénombrable</a>.</p>
+<p>L'ensemble $\mathbb{P}$ de tous les programmes est <a href="/cours_informatique/cours/misc/math%C3%A9matiques/ensembles-fonctions/cardinaux/#d%C3%A9nombrable">dénombrable</a>.</p>
 </div>
 </div>
 <div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
@@ -214,7 +211,7 @@ rendre 1</code></pre>
 </svg>
 </summary>
 <div class="mx-8 pb-2">
-<p>L'ensemble des programmes est une <a href="/cours_informatique/cours/misc/ensembles-fonctions/ensembles/#parties">partie</a> de l'ensemble $\mathcal{U}^\star$ des chaînes de caractères. Comme ce dernier est <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-d%C3%A9nombrable">dénombrable</a> et que l'ensemble des programmes est <a href="#infinit%C3%A9-programmes">infini</a>, le résultat en découle puisqu'<a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#parties-de-N">une partie infinie d'un ensemble dénombrable est dénombrable</a>.</p>
+<p>L'ensemble des programmes est une <a href="/cours_informatique/cours/misc/math%C3%A9matiques/ensembles-fonctions/ensembles/#parties">partie</a> de l'ensemble $\mathcal{U}^\star$ des chaînes de caractères. Comme ce dernier est <a href="/cours_informatique/cours/misc/math%C3%A9matiques/ensembles-fonctions/cardinaux/#exercice-mots-d%C3%A9nombrable">dénombrable</a> et que l'ensemble des programmes est <a href="#infinit%C3%A9-programmes">infini</a>, le résultat en découle puisqu'<a href="/cours_informatique/cours/misc/math%C3%A9matiques/ensembles-fonctions/cardinaux/#parties-de-N">une partie infinie d'un ensemble dénombrable est dénombrable</a>.</p>
 </div>
 </details>     
 </div>
@@ -223,11 +220,11 @@ rendre 1</code></pre>
   <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
 </svg>
 <div class="pl-8 mr-8">
-<p>La preuve ci-dessus repose sur le fait que deux ensembles ont même cardinal s'il existe une <a href="/cours_informatique/cours/misc/ensembles-fonctions/fonctions/#bijection">bijection</a> entre eux. Évidente pour les ensembles finis, cette définition permet de comparer la taille des ensembles infinis et donne des résultats contre-intuitifs : il y a autant d'entiers pairs que d'entiers, autant de fractions que d'entiers, mais strictement plus de réels que d'entiers. Si cela vous intrigue, allez jeter un coup d'œil au cours sur la <a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/">cardinalité des ensembles</a>.</p>
+<p>La preuve ci-dessus repose sur le fait que deux ensembles ont même cardinal s'il existe une <a href="/cours_informatique/cours/misc/math%C3%A9matiques/ensembles-fonctions/fonctions/#bijection">bijection</a> entre eux. Évidente pour les ensembles finis, cette définition permet de comparer la taille des ensembles infinis et donne des résultats contre-intuitifs : il y a autant d'entiers pairs que d'entiers, autant de fractions que d'entiers, mais strictement plus de réels que d'entiers. Si cela vous intrigue, allez jeter un coup d'œil au cours sur la <a href="/cours_informatique/cours/misc/math%C3%A9matiques/ensembles-fonctions/cardinaux/">cardinalité des ensembles</a>.</p>
 </div>
 </div>
 <p>Comme il y a autant de programmes que d'entiers, on peut les numéroter : $P_1, P_2, P_3, \dots$ !</p>
-<p>Concrètement, on range les chaînes de caractères par longueur croissante puis, à longueur égale, dans l'ordre des points de code de leurs caractères (c'est l'<a href="/cours_informatique/cours/misc/ensembles-fonctions/cardinaux/#ordre-lexicographique">ordre lexicographique</a>, comme dans un dictionnaire). On parcourt ensuite cette liste en ne gardant que les chaînes qui sont des programmes : le premier rencontré est $P_1$, le suivant $P_2$, etc.</p>
+<p>Concrètement, on range les chaînes de caractères par longueur croissante puis, à longueur égale, dans l'ordre des points de code de leurs caractères (c'est l'<a href="/cours_informatique/cours/misc/math%C3%A9matiques/ensembles-fonctions/cardinaux/#ordre-lexicographique">ordre lexicographique</a>, comme dans un dictionnaire). On parcourt ensuite cette liste en ne gardant que les chaînes qui sont des programmes : le premier rencontré est $P_1$, le suivant $P_2$, etc.</p>
 <div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
 <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
   <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
@@ -267,14 +264,29 @@ Programme :
 </article>
 
 
+<nav id="fil" aria-label="Chemin" data-pagefind-ignore="">
+  <ol><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/">Cours</a></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/algorithmie/">Algorithmie</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/algorithmie/" class="active">Algorithmie</a></li><li><a href="/cours_informatique/cours/analyse-données/">Analyse de données</a></li><li><a href="/cours_informatique/cours/coder-et-développer/">Coder et développer</a></li><li><a href="/cours_informatique/cours/gestion-des-sources/">Gestion du code source</a></li><li><a href="/cours_informatique/cours/misc/">Misc</a></li><li><a href="/cours_informatique/cours/réseau/">Réseau</a></li><li><a href="/cours_informatique/cours/sécurité/">Sécurité</a></li><li><a href="/cours_informatique/cours/système/">Système</a></li><li><a href="/cours_informatique/cours/graphes/">Théorie des graphes</a></li><li><a href="/cours_informatique/cours/web/">Web</a></li></ul></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/algorithmie/1-algorithme/">Partie I : Écrire des algorithmes</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/algorithmie/1-algorithme/" class="active">Partie I : Écrire des algorithmes</a></li><li><a href="/cours_informatique/cours/algorithmie/2-complexités/">Partie II : Mesures de complexités</a></li><li><a href="/cours_informatique/cours/algorithmie/intermède-1/">Intermède I</a></li><li><a href="/cours_informatique/cours/algorithmie/3-problèmes-algorithmiques/">Partie III : Complexité de problèmes algorithmiques</a></li><li><a href="/cours_informatique/cours/algorithmie/4-algorithme-aléatoire/">Partie IV : Algorithmie et aléatoire</a></li><li><a href="/cours_informatique/cours/algorithmie/projet-complexité-problème/">Projets : complexités de problèmes algorithmiques</a></li><li><a href="/cours_informatique/cours/algorithmie/exercices-problème-doublons/">Exercices Problème du doublon</a></li><li><a href="/cours_informatique/cours/algorithmie/structure-matricielle/">Structures de données</a></li><li><a href="/cours_informatique/cours/algorithmie/structure-données/">Structures de données</a></li><li><a href="/cours_informatique/cours/algorithmie/structure-pile-file/">Structure de pile et file</a></li><li><a href="/cours_informatique/cours/algorithmie/structure-liste-chaînée/">Liste Chaînée</a></li><li><a href="/cours_informatique/cours/algorithmie/structure-liste/">La liste</a></li><li><a href="/cours_informatique/cours/algorithmie/complexité-amortie/">Analyse et complexité amortie</a></li><li><a href="/cours_informatique/cours/algorithmie/structure-dictionnaire/">Structures de dictionnaires</a></li><li><a href="/cours_informatique/cours/algorithmie/projet-liste-dictionnaire/">Projet : utilisation de listes et de dictionnaires</a></li><li><a href="/cours_informatique/cours/algorithmie/structures-complexité/">Mesures de complexités pour des structures et leurs méthodes</a></li><li><a href="/cours_informatique/cours/algorithmie/enveloppes-convexes/">Algorithmes de calcul d&#39;enveloppe convexe</a></li><li><a href="/cours_informatique/cours/algorithmie/problème-réduction/">Réduction de problèmes</a></li><li><a href="/cours_informatique/cours/algorithmie/problèmes-NP/">Problèmes NP</a></li><li><a href="/cours_informatique/cours/algorithmie/problème-SAT/">Problème SAT</a></li><li><a href="/cours_informatique/cours/algorithmie/problème-CE/">Problème CE</a></li><li><a href="/cours_informatique/cours/algorithmie/recherche-universelle/">Recherche universelle</a></li><li><a href="/cours_informatique/cours/algorithmie/design-algorithmes/">Design d&#39;algorithmes</a></li><li><a href="/cours_informatique/cours/algorithmie/problème-sac-à-dos/">Problème du sac à dos</a></li><li><a href="/cours_informatique/cours/algorithmie/structure-données-avancée/">Structures de données avancée</a></li><li><a href="/cours_informatique/cours/algorithmie/projet-problemes-classiques/">Problèmes algorithmiques</a></li><li><a href="/cours_informatique/cours/algorithmie/fonctions-booléennes/">Fonctions booléennes et pseudo-code</a></li><li><a href="/cours_informatique/cours/algorithmie/pseudocode-SAT/">SAT et pseudo-code</a></li><li><a href="/cours_informatique/cours/algorithmie/SAT-problème-NP/">SAT et les problèmes de NP</a></li><li><a href="/cours_informatique/cours/algorithmie/exécuter-code/">Exécuter du Code</a></li><li><a href="/cours_informatique/cours/algorithmie/fonctions-récursives/">Penser l&#39;algorithmie</a></li><li><a href="/cours_informatique/cours/algorithmie/décision-problèmes/">Problèmes et algorithmes de décision</a></li><li><a href="/cours_informatique/cours/algorithmie/exemples-problèmes-NPC/">Quelques exemples de problème NP complets</a></li><li><a href="/cours_informatique/cours/algorithmie/structure-chaine-de-caractères/">Structure chaine de caractères</a></li><li><a href="/cours_informatique/cours/algorithmie/machine-turing/">Machine de Turing</a></li><li><a href="/cours_informatique/cours/algorithmie/ackermann/">Fonction d&#39;Ackermann</a></li><li><a href="/cours_informatique/cours/algorithmie/intermède-2/">Intermède II</a></li><li><a href="/cours_informatique/cours/algorithmie/projet-suite-additive/">Projet Suite additive</a></li><li><a href="/cours_informatique/cours/algorithmie/structures-arborées/">Structures arborées</a></li></ul></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/algorithmie/1-algorithme/bases-théoriques/">Bases théoriques</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/algorithmie/1-algorithme/bases-théoriques/" class="active">Bases théoriques</a></li><li><a href="/cours_informatique/cours/algorithmie/1-algorithme/pseudo-code/">Pseudo-code</a></li><li><a href="/cours_informatique/cours/algorithmie/1-algorithme/thèse-church-turing/">Thèse de Church-Turing</a></li><li><a href="/cours_informatique/cours/algorithmie/1-algorithme/problème-preuve/">Problème algorithmique et preuve d&#39;algorithme</a></li><li><a href="/cours_informatique/cours/algorithmie/1-algorithme/projet/">Projet : Écrire et prouver des algorithmes itératifs et récursifs</a></li><li><a href="/cours_informatique/cours/algorithmie/1-algorithme/exercices-non-corrigés/">Exercices : Écrire et prouver des algorithmes itératifs et récursifs</a></li></ul></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/algorithmie/1-algorithme/bases-théoriques/programmes-données/" aria-current="page">Programmes et données</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/algorithmie/1-algorithme/bases-théoriques/définition/">Définitions d&#39;un algorithme</a></li><li><a href="/cours_informatique/cours/algorithmie/1-algorithme/bases-théoriques/programmes-données/" class="active" aria-current="page">Programmes et données</a></li><li><a href="/cours_informatique/cours/algorithmie/1-algorithme/bases-théoriques/arrêt-rice/">Problème de l&#39;arrêt d&#39;un programme</a></li><li><a href="/cours_informatique/cours/algorithmie/1-algorithme/bases-théoriques/calculabilité/">Calculabilité</a></li></ul></li></ol>
+</nav>
+
+
+
 <script>
   (function () {
     const article = document.querySelector("main article");
-    if (!article) return;
+    const fil = document.getElementById("fil");
 
-    const headings = Array.from(article.querySelectorAll("h2, h3"))
-      .filter((h) => !h.closest("details"));
-    if (headings.length < 2) return;
+    const headings = article ? Array.from(article.querySelectorAll("h2, h3"))
+      .filter((h) => !h.closest("details")) : [];
+    const hasToc = headings.length >= 2;
+    if (!hasToc && !fil) return;
 
     const used = new Set(Array.from(document.querySelectorAll("[id]"), (e) => e.id));
     function slug(text) {
@@ -301,7 +313,7 @@ Programme :
     list.id = "toc-list";
 
     const links = [];
-    headings.forEach((h) => {
+    if (hasToc) headings.forEach((h) => {
       if (!h.id) h.id = slug(h.textContent);
       const li = document.createElement("li");
       li.className = "toc-" + h.tagName.toLowerCase();
@@ -320,14 +332,67 @@ Programme :
     // les flèches haut/bas de l'entête sont déplacées à droite du bouton du sommaire
     const bar = document.createElement("div");
     bar.id = "toc-bar";
-    bar.append(button);
+    if (hasToc) bar.append(button);
     document.querySelectorAll("header button[onclick]").forEach((b) => {
       b.classList.add("toc-arrow");
       bar.append(b);
     });
+    if (fil) {
+      // le lien Home de l'entête devient le premier élément du chemin
+      const home = document.querySelector("header a:not([href*='recherche'])");
+      const ol = fil.querySelector("ol");
+      if (home && ol) {
+        const li = document.createElement("li");
+        li.className = "fil-item";
+        home.className = "fil-link fil-home";
+        home.title = "Home";
+        home.setAttribute("aria-label", "Home");
+        // seule l'icône est gardée
+        Array.from(home.childNodes).forEach((n) => { if (n.nodeType === Node.TEXT_NODE) n.remove(); });
+        li.append(home);
+        ol.prepend(li);
+      }
+      bar.append(fil);
+    }
 
-    nav.append(bar, list);
+    nav.append(bar);
+    if (hasToc) nav.append(list);
     document.body.appendChild(nav);
+
+    // chemin : un menu des frères ouvert à la fois
+    function closeMenus(except) {
+      if (!fil) return;
+      fil.querySelectorAll(".fil-item.open").forEach((li) => {
+        if (li === except) return;
+        li.classList.remove("open");
+        li.querySelector(".fil-btn").setAttribute("aria-expanded", "false");
+      });
+    }
+    if (fil) {
+      fil.addEventListener("click", (e) => {
+        const btn = e.target.closest(".fil-btn");
+        if (!btn) return;
+        const li = btn.parentElement;
+        const open = !li.classList.contains("open");
+        closeMenus(li);
+        li.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        // le menu ne doit pas sortir de la fenêtre à droite
+        const menu = li.querySelector(".fil-menu");
+        menu.style.left = "";
+        if (open) {
+          const over = menu.getBoundingClientRect().right - (window.innerWidth - 8);
+          if (over > 0) menu.style.left = (parseFloat(getComputedStyle(menu).left) - over) + "px";
+        }
+        if (open && !wide.matches) setOpen(false);
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#fil")) closeMenus();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMenus();
+      });
+    }
 
     const wide = window.matchMedia("(min-width: 1700px)");
     function setOpen(open) {
@@ -335,7 +400,11 @@ Programme :
       button.setAttribute("aria-expanded", String(open));
     }
     setOpen(false);
-    button.addEventListener("click", () => setOpen(!nav.classList.contains("open")));
+    if (!hasToc) return;
+    button.addEventListener("click", () => {
+      setOpen(!nav.classList.contains("open"));
+      closeMenus();
+    });
     list.addEventListener("click", (e) => {
       if (e.target.closest("a") && !wide.matches) setOpen(false);
     });

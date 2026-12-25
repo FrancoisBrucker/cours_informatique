@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Aléatoire</title>
+
+    
+
+    <link href="https://prismjs.catppuccin.com/latte.css" rel="stylesheet">
+
+    <link href="/cours_informatique/assets/node_modules/prismjs/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet">
+    <script src="/cours_informatique/assets/node_modules/prismjs/plugins/line-numbers/prism-line-numbers.min.js"></script>
+    
+    <link href="/cours_informatique/assets/stylesheets/main.css" rel="stylesheet">
+
+  </head>
+  <body>
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [
+            [
+              '$', '$'
+            ],
+            [
+              '\\(', '\\)'
+            ]
+          ]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
+
+      function goTop() {
+        window.scrollTo({top: 0});
+      }
+      function goBottom() {
+        window.scrollTo({top: document.body.scrollHeight});
+      }
+    </script>
+    <script type="text/javascript" id="MathJax-script" src="/cours_informatique/assets/node_modules/mathjax/es5/tex-svg-full.js"></script>
+
+    <header class="border-b-2 border-gray-200 mb-4">
+      <div class="max-w-[1200px] mx-auto px-4 relative">
+        <div class="min-h-[50px] flex justify-between items-center">
+          <a class="mx-2 inline-flex items-center gap-1" href="/cours_informatique/"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path></svg>Home</a>
+        </div>
+
+        <div class="min-h-[50px] flex justify-center items-center absolute right-0 top-0">
+          <a class="mx-2 inline-flex items-center gap-1" href="/cours_informatique/recherche/" title="Rechercher dans le site"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"></path></svg>Recherche</a>
+          <button onclick="goTop()" id="myBtn" title="Go to top">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11.25l-3-3m0 0l-3 3m3-3v7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+
+          <button onclick="goBottom()" id="myBtn" title="Go to top">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l3 3m0 0l3-3m-3 3v-7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <main class="max-w-[1200px] mx-auto px-4">
+      
+<article data-pagefind-body="">
+
+  <h1>Aléatoire</h1>
+  <div data-pagefind-ignore="">
+    
+
+    
+  </div>
+
+  
+  <div data-pagefind-ignore="">
+
+    
+  </div>
+  
+
+  <h2 id="probabilites">Probabilités</h2>
+<p>Petit précis de probabilité discrète qui devrait rassembler en un tout concis toutes les définitions et propriétés utiles en informatique :</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-fuchsia-500 bg-fuchsia-100">
+  <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-fuchsia-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"></path>
+  </svg>
+<div class="pl-8 mr-8">
+<p><a href="probabilit%C3%A9s">Probabilités (discrètes)</a></p>
+</div>
+</div>
+<h2 id="lois-classiques">Lois classiques</h2>
+<p>Lois Utilisés en informatique (mais vraiment pas que) :</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-fuchsia-500 bg-fuchsia-100">
+  <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-fuchsia-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"></path>
+  </svg>
+<div class="pl-8 mr-8">
+<p><a href="lois-classiques">Lois de probabilités classiques</a></p>
+</div>
+</div>
+<h2 id="tests-statistiques">Tests statistiques</h2>
+<p>Vérifier qu'une suite de nombres ressemble à une suite aléatoire, et évaluer les générateurs pseudo-aléatoires :</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-fuchsia-500 bg-fuchsia-100">
+  <svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-fuchsia-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M5.25 5.653c0-.856.917-1.398 1.667-.986l11.54 6.348a1.125 1.125 0 010 1.971l-11.54 6.347a1.125 1.125 0 01-1.667-.985V5.653z"></path>
+  </svg>
+<div class="pl-8 mr-8">
+<p><a href="tests-statistiques">Tests statistiques</a></p>
+</div>
+</div>
+<!-- TBD à ajouter lorsque l'on en aura besoin
+
+## Fonction génératrice
+
+> TBD utiliser les fct génératrice pour la combinatoire.
+
+## Méthode probabiliste
+
+- simple
+- avec altération
+- lemme local de Lovász
+
+> TBD trouver un exemple pas graphe.
+ 
+ 
+
+## Exemple : en sécurité
+
+> TBD utile ?  sûrement à étoffer.
+
+
+En sécurité on utilisera souvent la notation suivante pour expliciter les variables aléatoires :
+
+
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+</svg>
+<div class="pl-8 mb-2 mr-8">
+
+**Définition** (Variable aléatoire de loi donnée)
+
+</div>
+<div class="pl-8 mr-8">
+
+
+
+On définit $u \xleftarrow{\mathbb{P}} \mathcal{U}$ comme étant une variable aléatoire :
+
+- prenant ses valeurs dans $\mathcal{U}$
+- suivant la loi de probabilité $\mathbb{P}$
+
+
+
+</div>
+</div>
+
+
+Les lois de probabilités pouvant changer on les précisera si nécessaires en utilisant la notation suivante :
+
+
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+</svg>
+<div class="pl-8 mb-2 mr-8">
+
+**Définition** (Probabilité d'une variable aléatoire de loi donnée)
+
+</div>
+<div class="pl-8 mr-8">
+
+
+
+<div>
+$$
+{\Pr}_{u \xleftarrow{\mathbb{P}} \mathcal{U}}[u = x] \coloneqq \Pr[(u \xleftarrow{\mathbb{P}} \mathcal{U})^{-1} = x]
+$$
+</div>
+
+
+
+</div>
+</div>
+
+
+On aura typiquement :
+
+- $\Omega = \\{0, 1\\}^n$ l'ensemble des clés
+- probabilité uniforme
+- la variable aléatoire associée est le chiffre : $E(k, m)$
+
+Ou, si l'on s'intéresse à un couple $(m_0, m_1)$ de deux mots de longueur $L$ :
+
+- l'univers est tout ce qui arrive : $\Omega = \\{0, 1\\}^L \times \\{0, 1\\}^L$ et correspond aux deux mots
+- probabilité uniforme
+- les variables aléatoires :
+  - $M_0 : \Omega \rightarrow \\{0, 1\\}^L$
+  - $M_1 : \Omega \rightarrow \\{0, 1\\}^L$
+
+-->
+
+
+</article>
+
+
+<nav id="fil" aria-label="Chemin" data-pagefind-ignore="">
+  <ol><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/">Cours</a></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/misc/">Misc</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/algorithmie/">Algorithmie</a></li><li><a href="/cours_informatique/cours/analyse-données/">Analyse de données</a></li><li><a href="/cours_informatique/cours/coder-et-développer/">Coder et développer</a></li><li><a href="/cours_informatique/cours/gestion-des-sources/">Gestion du code source</a></li><li><a href="/cours_informatique/cours/misc/" class="active">Misc</a></li><li><a href="/cours_informatique/cours/réseau/">Réseau</a></li><li><a href="/cours_informatique/cours/sécurité/">Sécurité</a></li><li><a href="/cours_informatique/cours/système/">Système</a></li><li><a href="/cours_informatique/cours/graphes/">Théorie des graphes</a></li><li><a href="/cours_informatique/cours/web/">Web</a></li></ul></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/misc/mathématiques/">Éléments de mathématiques</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/misc/mathématiques/" class="active">Éléments de mathématiques</a></li><li><a href="/cours_informatique/cours/misc/électronique/">Électronique</a></li><li><a href="/cours_informatique/cours/misc/aléatoire-old/">Aléatoire</a></li><li><a href="/cours_informatique/cours/misc/golang/">Golang</a></li><li><a href="/cours_informatique/cours/misc/unités-ordres-grandeur/">Unités et ordres de grandeur</a></li><li><a href="/cours_informatique/cours/misc/nombres/">Nombres entiers</a></li><li><a href="/cours_informatique/cours/misc/corps-ZpZ/">Corps Z/pZ</a></li><li><a href="/cours_informatique/cours/misc/courbes-elliptiques/">Courbes elliptiques</a></li><li><a href="/cours_informatique/cours/misc/GP/">Gestion de projet Informatique</a></li></ul></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/misc/mathématiques/aléatoire/" aria-current="page">Aléatoire</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/misc/mathématiques/ensembles-fonctions/">Ensembles et Fonctions</a></li><li><a href="/cours_informatique/cours/misc/mathématiques/récurrence/">Raisonnement par récurrence</a></li><li><a href="/cours_informatique/cours/misc/mathématiques/aléatoire/" class="active" aria-current="page">Aléatoire</a></li></ul></li></ol>
+</nav>
+
+
+
+<script>
+  (function () {
+    const article = document.querySelector("main article");
+    const fil = document.getElementById("fil");
+
+    const headings = article ? Array.from(article.querySelectorAll("h2, h3"))
+      .filter((h) => !h.closest("details")) : [];
+    const hasToc = headings.length >= 2;
+    if (!hasToc && !fil) return;
+
+    const used = new Set(Array.from(document.querySelectorAll("[id]"), (e) => e.id));
+    function slug(text) {
+      let base = text.normalize("NFD").replace(/[̀-ͯ]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+      let id = base, i = 2;
+      while (used.has(id)) id = base + "-" + i++;
+      used.add(id);
+      return id;
+    }
+
+    const nav = document.createElement("nav");
+    nav.id = "toc";
+    nav.setAttribute("aria-label", "Sommaire");
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = "toc-toggle";
+    button.title = "Sommaire";
+    button.setAttribute("aria-expanded", "false");
+    button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg><span>Sommaire</span>';
+
+    const list = document.createElement("ol");
+    list.id = "toc-list";
+
+    const links = [];
+    if (hasToc) headings.forEach((h) => {
+      if (!h.id) h.id = slug(h.textContent);
+      const li = document.createElement("li");
+      li.className = "toc-" + h.tagName.toLowerCase();
+      const a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.className = "toc-link";
+      // copie du contenu du titre (formules comprises), sans liens imbriqués
+      const clone = h.cloneNode(true);
+      clone.querySelectorAll("a").forEach((inner) => inner.replaceWith(...inner.childNodes));
+      a.append(...clone.childNodes);
+      li.appendChild(a);
+      list.appendChild(li);
+      links.push(a);
+    });
+
+    // les flèches haut/bas de l'entête sont déplacées à droite du bouton du sommaire
+    const bar = document.createElement("div");
+    bar.id = "toc-bar";
+    if (hasToc) bar.append(button);
+    document.querySelectorAll("header button[onclick]").forEach((b) => {
+      b.classList.add("toc-arrow");
+      bar.append(b);
+    });
+    if (fil) {
+      // le lien Home de l'entête devient le premier élément du chemin
+      const home = document.querySelector("header a:not([href*='recherche'])");
+      const ol = fil.querySelector("ol");
+      if (home && ol) {
+        const li = document.createElement("li");
+        li.className = "fil-item";
+        home.className = "fil-link fil-home";
+        home.title = "Home";
+        home.setAttribute("aria-label", "Home");
+        // seule l'icône est gardée
+        Array.from(home.childNodes).forEach((n) => { if (n.nodeType === Node.TEXT_NODE) n.remove(); });
+        li.append(home);
+        ol.prepend(li);
+      }
+      bar.append(fil);
+    }
+
+    nav.append(bar);
+    if (hasToc) nav.append(list);
+    document.body.appendChild(nav);
+
+    // chemin : un menu des frères ouvert à la fois
+    function closeMenus(except) {
+      if (!fil) return;
+      fil.querySelectorAll(".fil-item.open").forEach((li) => {
+        if (li === except) return;
+        li.classList.remove("open");
+        li.querySelector(".fil-btn").setAttribute("aria-expanded", "false");
+      });
+    }
+    if (fil) {
+      fil.addEventListener("click", (e) => {
+        const btn = e.target.closest(".fil-btn");
+        if (!btn) return;
+        const li = btn.parentElement;
+        const open = !li.classList.contains("open");
+        closeMenus(li);
+        li.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        // le menu ne doit pas sortir de la fenêtre à droite
+        const menu = li.querySelector(".fil-menu");
+        menu.style.left = "";
+        if (open) {
+          const over = menu.getBoundingClientRect().right - (window.innerWidth - 8);
+          if (over > 0) menu.style.left = (parseFloat(getComputedStyle(menu).left) - over) + "px";
+        }
+        if (open && !wide.matches) setOpen(false);
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#fil")) closeMenus();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMenus();
+      });
+    }
+
+    const wide = window.matchMedia("(min-width: 1700px)");
+    function setOpen(open) {
+      nav.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+    }
+    setOpen(false);
+    if (!hasToc) return;
+    button.addEventListener("click", () => {
+      setOpen(!nav.classList.contains("open"));
+      closeMenus();
+    });
+    list.addEventListener("click", (e) => {
+      if (e.target.closest("a") && !wide.matches) setOpen(false);
+    });
+
+    // mise en évidence de la section courante
+    function update() {
+      let current = 0;
+      headings.forEach((h, i) => {
+        if (h.getBoundingClientRect().top < 100) current = i;
+      });
+      links.forEach((a, i) => a.classList.toggle("active", i === current));
+    }
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => { update(); ticking = false; });
+      }
+    }, { passive: true });
+    update();
+  })();
+</script>
+
+    </main>
+
+    <footer class="min-h-[50px] border-t-2 border-gray-200 mt-4">
+      <div class="max-w-[1200px] mx-auto px-4 relative">
+        <div class="min-h-[50px] flex justify-center items-center">
+          <p>
+            Cours d'informatique de François Brucker
+          </p>
+        </div>
+        <div class="min-h-[50px] flex justify-center items-center absolute right-0 top-0">
+          <a class="mx-2" href="/cours_informatique/about">About</a>
+        </div>
+
+      </div>
+    </footer>
+
+    <script>
+      MathJax
+        .startup
+        .document
+        .getMathItemsWithin(document.body);
+    </script>
+
+  </body>
+</html>

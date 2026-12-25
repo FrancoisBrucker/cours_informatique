@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Ensembles</title>
+
+    
+
+    <link href="https://prismjs.catppuccin.com/latte.css" rel="stylesheet">
+
+    <link href="/cours_informatique/assets/node_modules/prismjs/plugins/line-numbers/prism-line-numbers.min.css" rel="stylesheet">
+    <script src="/cours_informatique/assets/node_modules/prismjs/plugins/line-numbers/prism-line-numbers.min.js"></script>
+    
+    <link href="/cours_informatique/assets/stylesheets/main.css" rel="stylesheet">
+
+  </head>
+  <body>
+    <script>
+      window.MathJax = {
+        tex: {
+          inlineMath: [
+            [
+              '$', '$'
+            ],
+            [
+              '\\(', '\\)'
+            ]
+          ]
+        },
+        svg: {
+          fontCache: 'global'
+        }
+      };
+
+      function goTop() {
+        window.scrollTo({top: 0});
+      }
+      function goBottom() {
+        window.scrollTo({top: document.body.scrollHeight});
+      }
+    </script>
+    <script type="text/javascript" id="MathJax-script" src="/cours_informatique/assets/node_modules/mathjax/es5/tex-svg-full.js"></script>
+
+    <header class="border-b-2 border-gray-200 mb-4">
+      <div class="max-w-[1200px] mx-auto px-4 relative">
+        <div class="min-h-[50px] flex justify-between items-center">
+          <a class="mx-2 inline-flex items-center gap-1" href="/cours_informatique/"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m2.25 12 8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"></path></svg>Home</a>
+        </div>
+
+        <div class="min-h-[50px] flex justify-center items-center absolute right-0 top-0">
+          <a class="mx-2 inline-flex items-center gap-1" href="/cours_informatique/recherche/" title="Rechercher dans le site"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z"></path></svg>Recherche</a>
+          <button onclick="goTop()" id="myBtn" title="Go to top">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11.25l-3-3m0 0l-3 3m3-3v7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+
+          <button onclick="goBottom()" id="myBtn" title="Go to top">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-6 h-6">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75l3 3m0 0l3-3m-3 3v-7.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </button>
+        </div>
+
+      </div>
+    </header>
+
+    <main class="max-w-[1200px] mx-auto px-4">
+      
+<article data-pagefind-body="">
+
+  <h1 class="mb-1">Ensembles</h1>
+  <div data-pagefind-ignore="" class="mb-4">
+    
+
+    
+      <div class=" px-4 flex items-center">
+        
+          <div class="font-bold">Auteur : </div>
+        
+        <ul class="flex not-prose list-none my-0 last:after:content-['•'] last:after:px-1 mx-0 px-1">
+          
+            <li class="before:content-['•'] before:px-1">François Brucker</li>
+          
+        </ul>
+      </div>
+    
+  </div>
+
+  
+  <div data-pagefind-ignore="">
+
+    
+  </div>
+  
+
+  <p>Un ensemble est une collection d'objets, appelés ses <strong><em>éléments</em></strong>. Cantor (1895) le définissait ainsi :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Ensemble)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Un <strong><em>ensemble</em></strong> est un groupement en un tout d'objets bien distincts de notre intuition ou de notre pensée.</p>
+</div>
+</div>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p><a href="https://fr.wikipedia.org/wiki/Ensemble">Ensemble</a></p>
+</div>
+</div>
+<p><span id="ensembles-usuels"></span>On suppose connus, au moins intuitivement, les ensembles de nombres usuels :</p>
+<ul>
+<li>$\mathbb{N} \coloneqq \{0, 1, 2, \dots \}$ l'ensemble des entiers positifs (qui contient $0$),</li>
+<li>$\mathbb{Z} \coloneqq \{n \mid n \in \mathbb{N}\} \cup \{-n \mid n \in \mathbb{N}\}$ l'ensemble des entiers relatifs,</li>
+<li>$\mathbb{Q} \coloneqq \{\frac{p}{q} \mid p \in \mathbb{Z},\; q \in \mathbb{N},\; q \neq 0\}$ l'ensemble des fractions (rationnels),</li>
+<li>$\mathbb{R}$ l'ensemble des réels, et $[a, b]$ l'intervalle des réels $x$ tels que $a \leq x \leq b$ ($[a, b[$ si l'on exclut $b$, <em>etc</em>).</li>
+</ul>
+<p>On ne définira pas plus précisément ici ce qu'est un ensemble : on partira uniquement de la notion d'appartenance pour définir tout le reste.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Appartenance)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>On note $x \in E$ le fait que $x$ est un <strong><em>élément</em></strong> de l'ensemble $E$ (on dit que $x$ <strong><em>appartient</em></strong> à $E$), et $x \notin E$ sinon.</p>
+</div>
+</div>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Les éléments d'un ensemble peuvent eux-mêmes être des ensembles : $\{1\} \in \{\{1\}, 2\}$.</p>
+</div>
+</div>
+<p>Notre définition nous permet de décrire un ensemble de deux façons :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Extension et compréhension)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Un ensemble peut être décrit :</p>
+<ul>
+<li><strong><em>en extension</em></strong>, en donnant la liste de ses éléments : $\{a, b, c\}$,</li>
+<li><strong><em>en compréhension</em></strong>, en donnant une propriété $P$ caractérisant ses éléments parmi ceux d'un ensemble $E$ <strong>déjà connu</strong> : $\{x \mid x \in E,\; P(x)\}$ est l'ensemble des éléments $x$ de $E$ pour lesquels la propriété $P(x)$ est vraie.</li>
+</ul>
+</div>
+</div>
+<p>Une description en extension est possible pour un ensemble fini et, avec des points de suspension, pour certains ensembles infinis comme $\{0, 1, 2, \dots\}$ (c'est ainsi que l'on a défini $\mathbb{N}$ plus haut). Dans une description en compréhension, la virgule se lit « et ». Par exemple, $\{ n \mid n \in \mathbb{N},\; n \text{ est pair} \}$ est l'ensemble des entiers pairs.</p>
+<p><span id="paradoxe-russell"></span></p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Paradoxe de Russell</strong></p>
+</div><div class="pl-8 mr-8">
+<p>La définition intuitive des ensembles mène à des contradictions si l'on autorise n'importe quelle propriété en compréhension, sans partir d'un ensemble déjà connu. Considérons « l'ensemble » des ensembles qui ne sont pas éléments d'eux-mêmes :</p>
+<div>
+$$
+E \coloneqq \{x \mid x \notin x\}
+$$
+</div>
+<p>Si $E \in E$, alors $E \notin E$ par définition de $E$, et si $E \notin E$, alors $E \in E$. Les deux cas sont impossibles : $E$ ne peut pas être un ensemble. C'est le <a href="https://fr.wikipedia.org/wiki/Paradoxe_de_Russell">paradoxe de Russell</a> (1901). Notre définition, qui sélectionne les éléments dans un ensemble déjà connu (comme $\mathbb{N}$), évite ce genre de soucis.</p>
+</div>
+</div>
+<h2 id="inclusions-et-egalite">Inclusions et égalité</h2>
+<p>Un ensemble est entièrement déterminé par ses éléments :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Égalité)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Deux ensembles sont <strong><em>égaux</em></strong> s'ils ont les mêmes éléments.</p>
+</div>
+</div>
+<p>En conséquence :</p>
+<ul>
+<li>l'ordre ne compte pas : $\{1, 2\} = \{2, 1\}$,</li>
+<li>les répétitions ne comptent pas : $\{1, 1, 2\} = \{1, 2\}$, un objet ne peut pas appartenir « deux fois » à un ensemble,</li>
+<li>il n'existe qu'un seul ensemble sans élément, l'<strong><em>ensemble vide</em></strong>, noté $\varnothing$.</li>
+</ul>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Inclusion)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Un ensemble $A$ est <strong><em>inclus</em></strong> dans un ensemble $B$, noté $A \subseteq B$, si tout élément de $A$ est un élément de $B$ :</p>
+<div>
+$$
+A \subseteq B \quad \text{si} \quad \forall x \in A, \; x \in B
+$$
+</div>
+<p>On dit aussi que $A$ est une <strong><em>partie</em></strong> ou un <strong><em>sous-ensemble</em></strong> de $B$. Si $A \subseteq B$ et $A \neq B$ on dira que l'inclusion est <strong><em>stricte</em></strong> et on la note $A \subsetneq B$.</p>
+</div>
+</div>
+<p>On a toujours $A \subseteq A$ et $\varnothing \subseteq A$ puisque l'ensemble vide n'a aucun élément qui pourrait ne pas être dans $A$. Comme un ensemble est déterminé par ses éléments, on obtient :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong> (double inclusion)</p>
+</div><div class="pl-8 mr-8">
+<p>Deux ensembles $A$ et $B$ sont égaux si et seulement si $A \subseteq B$ et $B \subseteq A$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Si $A = B$, alors tout élément de $A$ est un élément de $B$ et réciproquement : on a $A \subseteq B$ et $B \subseteq A$.</p>
+<p>Réciproquement, supposons $A \subseteq B$ et $B \subseteq A$. Soit $x$ un objet quelconque :</p>
+<ul>
+<li>si $x \in A$, alors $x \in B$ puisque $A \subseteq B$,</li>
+<li>si $x \in B$, alors $x \in A$ puisque $B \subseteq A$.</li>
+</ul>
+<p>On a donc $x \in A$ si et seulement si $x \in B$ : les ensembles $A$ et $B$ ont les mêmes éléments. Comme un ensemble est entièrement déterminé par ses éléments, $A = B$.</p>
+</div>
+</details>     
+</div>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Il ne faut pas confondre appartenance et inclusion : $1 \in \{1, 2\}$ et $\{1\} \subseteq \{1, 2\}$, mais $\{1\} \notin \{1, 2\}$. De même, $\varnothing \subseteq E$ est toujours vrai, alors que $\varnothing \in E$ n'est vrai que si l'ensemble vide est un élément de $E$, comme dans $E = \{\varnothing, 1\}$.</p>
+</div>
+</div>
+<h2 id="composition-d-ensembles">Composition d'ensembles</h2>
+<p>La compréhension permet de construire de nouveaux ensembles à partir de deux ensembles donnés :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Union, intersection et différence)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Soient $A$ et $B$ deux parties d'un ensemble $E$. On définit :</p>
+<ul>
+<li>leur <strong><em>union</em></strong> $A \cup B \coloneqq \{x \mid x \in E,\; x \in A \text{ ou } x \in B\}$,</li>
+<li>leur <strong><em>intersection</em></strong> $A \cap B \coloneqq \{x \mid x \in A,\; x \in B\}$. Si $A \cap B = \varnothing$, on dit que $A$ et $B$ sont <strong><em>disjoints</em></strong>,</li>
+<li>leur <strong><em>différence</em></strong> $A \backslash B \coloneqq \{x \mid x \in A,\; x \notin B\}$. La différence $E \backslash A$ est appelée <strong><em>complémentaire</em></strong> de $A$ dans $E$.</li>
+</ul>
+</div>
+</div>
+<p>Il existe de nombreuses façons de composer des ensembles à partir d'autres. On va en voir trois canoniques, chacune correspondant à un usage : le produit cartésien, les mots et l'ensemble des parties.</p>
+<h3 id="produit-cartesien"><span id="produit-cartésien"></span>Produit cartésien</h3>
+<p>Le produit cartésien sert à regrouper un <strong>nombre fixé</strong> d'objets en tenant compte de leur ordre : les coordonnées d'un point, les paramètres d'une fonction ou d'un algorithme, <em>etc</em>.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Produit cartésien)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Le <strong><em>produit cartésien</em></strong> de deux ensembles $E$ et $F$ est l'ensemble des couples :</p>
+<div>
+$$
+E \times F \coloneqq \{ (x, y) \mid x \in E,\; y \in F \}
+$$
+</div>
+<p>Plus généralement, $E_1 \times \dots \times E_n$ est l'ensemble des $n$-uplets $(x_1, \dots, x_n)$ avec $x_i \in E_i$ pour tout $i$. On note $E^n \coloneqq E \times \dots \times E$ ($n$ fois).</p>
+</div>
+</div>
+<p>L'ordre compte : $(1, 2) \neq (2, 1)$. Deux $n$-uplets sont égaux si et seulement s'ils sont égaux coordonnée par coordonnée.</p>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Lorsque les ensembles sont finis, le nombre d'éléments de $E \times F$ est le produit du nombre d'éléments de $E$ et de celui de $F$, d'où le nom de <em>produit</em>.</p>
+</div>
+</div>
+<h3 id="mots-d-un-ensemble"><span id="mots"></span>Mots d'un ensemble</h3>
+<p>Les mots servent à représenter des suites finies d'objets <strong>de longueur quelconque</strong>, pris dans un même ensemble : un texte, un nombre écrit en base 2, les données d'un programme, <em>etc</em>. Ce sont des suites finies de symboles :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Mots)</p>
+</div>
+<div class="pl-8 mr-8">
+<ul>
+<li>un <strong><em>alphabet</em></strong> $\mathcal{A}$ est un ensemble fini non vide dont les éléments sont appelés <strong><em>lettres</em></strong>,</li>
+<li>un <strong><em>mot</em></strong> de longueur $n \in \mathbb{N}$ sur l'alphabet $\mathcal{A}$ est un élément $(a_1, \dots, a_n)$ de $\mathcal{A}^n$, que l'on note simplement $a_1 a_2 \dots a_n$. Le mot de longueur $0$ est le <strong><em>mot vide</em></strong>, noté $\varepsilon$,</li>
+<li>on note $\mathcal{A}^\star$ l'ensemble de tous les mots de $\mathcal{A}$ :</li>
+</ul>
+<div>
+$$
+\mathcal{A}^\star \coloneqq \bigcup_{n \in \mathbb{N}} \mathcal{A}^n
+$$
+</div>
+</div>
+</div>
+<p>Par exemple $\{0, 1\}^\star$ est l'ensemble des suites finies de $0$ et de $1$ : $\varepsilon$, $0$, $1$, $00$, $01$, $10$, $11$, $000$, <em>etc</em>.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Longueur et concaténation)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Soient $u = u_1 \dots u_n$ et $v = v_1 \dots v_m$ deux mots de $\mathcal{A}^\star$ :</p>
+<ul>
+<li>la <strong><em>longueur</em></strong> de $u$, notée $|u|$, est son nombre de lettres : $|u| \coloneqq n$,</li>
+<li>la <strong><em>concaténation</em></strong> de $u$ et $v$ est le mot $uv \coloneqq u_1 \dots u_n v_1 \dots v_m$, formé des lettres de $u$ suivies de celles de $v$.</li>
+</ul>
+</div>
+</div>
+<p>On a $|uv| = |u| + |v|$ et $u\varepsilon = \varepsilon u = u$ pour tous mots $u$ et $v$. Par exemple, la concaténation de $01$ et $110$ est $01110$, de longueur $5 = 2 + 3$.</p>
+<p>Un mot de longueur $n$ n'est rien d'autre qu'un <strong>$n$-uplet</strong> : tout élément $(a_1, \dots, a_n)$ du produit cartésien $\mathcal{A}^n$ est un mot, que l'on écrit sans parenthèses ni virgules. Plus généralement, si $E_1, \dots, E_n$ sont des ensembles finis, un élément $(x_1, \dots, x_n)$ de $E_1 \times \dots \times E_n$ est un mot de longueur $n$ sur l'alphabet $E_1 \cup \dots \cup E_n$ : sa $i$ème lettre est $x_i$.</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>L'ensemble $\mathcal{A}^\star$ est infini mais chacun de ses éléments est de longueur <strong>finie</strong>. Une suite infinie de $0$ et de $1$ n'est pas un mot.</p>
+</div>
+</div>
+<h3 id="ensemble-des-parties-d-un-ensemble"><span id="parties"></span>Ensemble des parties d'un ensemble</h3>
+<p>L'ensemble des parties sert lorsque l'on <strong>choisit des éléments</strong> d'un ensemble, sans ordre ni répétition : un sous-ensemble de sommets d'un graphe, l'ensemble des solutions d'un problème, <em>etc</em>. Les sous-ensembles d'un ensemble forment eux-mêmes un ensemble :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Ensemble des parties)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>L'<strong><em>ensemble des parties</em></strong> d'un ensemble $E$ est l'ensemble de tous ses sous-ensembles :</p>
+<div>
+$$
+\mathcal{P}(E) \coloneqq \{ A \mid A \subseteq E \}
+$$
+</div>
+</div>
+</div>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-500 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Il ne faut pas confondre un élément et un ensemble : si $x \in E$, alors $\{x\} \in \mathcal{P}(E)$ et $\{x\} \subseteq E$, mais $x \notin \mathcal{P}(E)$ en général. De même, $\mathcal{P}(\varnothing) = \{\varnothing\}$ n'est pas vide : il contient un élément, l'ensemble vide.</p>
+</div>
+</div>
+<p>Les éléments de $\mathcal{P}(E)$ sont des ensembles, et $\mathcal{P}(E)$ contient toujours $\varnothing$ et $E$. Par exemple :</p>
+<div>
+$$
+\mathcal{P}(\{a, b, c\}) = \{\varnothing, \{a\}, \{b\}, \{c\}, \{a, b\}, \{a, c\}, \{b, c\}, \{a, b, c\}\}
+$$
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez que si $A \subseteq B$, alors $\mathcal{P}(A) \subseteq \mathcal{P}(B)$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Soit $C \in \mathcal{P}(A)$, c'est-à-dire $C \subseteq A$. Comme $A \subseteq B$, on a $C \subseteq B$ et donc $C \in \mathcal{P}(B)$.</p>
+</div>
+</details>     
+</div>
+<p><span id="nombre-parties"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Si $E$ est un ensemble fini à $n$ éléments, $\mathcal{P}(E)$ a $2^n$ éléments.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On procède par récurrence sur $n$.</p>
+<ul>
+<li>
+<p><strong>Initialisation</strong> : si $n = 0$, alors $E = \varnothing$ et $\mathcal{P}(\varnothing) = \{\varnothing\}$ a $1 = 2^0$ élément.</p>
+</li>
+<li>
+<p><strong>Hérédité</strong> : supposons la propriété vraie pour les ensembles à $n$ éléments et soit $E$ un ensemble à $n + 1$ éléments. On choisit un élément $x \in E$ et on note $E' \coloneqq E \backslash \{x\}$, qui a $n$ éléments. Les parties de $E$ se répartissent en deux groupes disjoints :</p>
+<ul>
+<li>celles qui ne contiennent pas $x$ : ce sont exactement les parties de $E'$, il y en a $2^n$ par hypothèse de récurrence,</li>
+<li>celles qui contiennent $x$ : elles s'écrivent de façon unique $A \cup \{x\}$ avec $A$ une partie de $E'$ (on retrouve $A$ en retirant $x$), il y en a donc aussi $2^n$.</li>
+</ul>
+<p>$E$ a donc $2^n + 2^n = 2^{n+1}$ parties.</p>
+</li>
+</ul>
+</div>
+</details>     
+</div>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>C'est pourquoi l'ensemble des parties de $E$ est parfois noté $2^E$.</p>
+</div>
+</div>
+<p><span id="puissances-itérées"></span></p>
+<p>Comme $\mathcal{P}(E)$ est un ensemble, on peut à nouveau prendre l'ensemble de ses parties, et ainsi de suite. On définit les <strong><em>puissances itérées</em></strong> de $E$ par récurrence :</p>
+<div>
+$$
+\mathcal{P}^0(E) \coloneqq E \qquad \text{et} \qquad \mathcal{P}^{i+1}(E) \coloneqq \mathcal{P}(\mathcal{P}^i(E)) \text{ pour tout } i \in \mathbb{N}
+$$
+</div>
+<p>D'après la proposition précédente, si $E$ a $n$ éléments, $\mathcal{P}^2(E)$ en a $2^{2^n}$, $\mathcal{P}^3(E)$ en a $2^{2^{2^n}}$, <em>etc</em> : leur nombre d'éléments croît extrêmement vite.</p>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>On part de l'ensemble vide :</p>
+<ol>
+<li>donnez $\mathcal{P}^i(\varnothing)$ pour $0 \leq i \leq 3$,</li>
+<li>donnez le nombre d'éléments de $\mathcal{P}^i(\varnothing)$ pour $0 \leq i \leq 5$,</li>
+<li>montrez que $\mathcal{P}^i(\varnothing) \subsetneq \mathcal{P}^{i+1}(\varnothing)$ pour tout $i \in \mathbb{N}$.</li>
+</ol>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<ol>
+<li>
+<p>On obtient :</p>
+<div>
+$$
+\begin{array}{rcl}
+\mathcal{P}^0(\varnothing) & = & \varnothing\\
+\mathcal{P}^1(\varnothing) & = & \{\varnothing\}\\
+\mathcal{P}^2(\varnothing) & = & \{\varnothing, \{\varnothing\}\}\\
+\mathcal{P}^3(\varnothing) & = & \{\varnothing, \{\varnothing\}, \{\{\varnothing\}\}, \{\varnothing, \{\varnothing\}\}\}
+\end{array}
+$$
+</div>
+</li>
+<li>
+<p>Si $\mathcal{P}^i(\varnothing)$ a $t_i$ éléments, $\mathcal{P}^{i+1}(\varnothing)$ en a $t_{i+1} = 2^{t_i}$. Comme $t_0 = 0$, on obtient successivement $0$, $1$, $2$, $4$, $16$ et $2^{16} = 65536$ éléments.</p>
+</li>
+<li>
+<p>Par récurrence sur $i$. Pour $i = 0$, on a bien $\varnothing \subseteq \mathcal{P}^1(\varnothing)$. Si $\mathcal{P}^i(\varnothing) \subseteq \mathcal{P}^{i+1}(\varnothing)$, l'exercice précédent donne $\mathcal{P}(\mathcal{P}^i(\varnothing)) \subseteq \mathcal{P}(\mathcal{P}^{i+1}(\varnothing))$, c'est-à-dire $\mathcal{P}^{i+1}(\varnothing) \subseteq \mathcal{P}^{i+2}(\varnothing)$. L'inclusion est stricte puisque, d'après la question précédente, $\mathcal{P}^i(\varnothing)$ a $t_i$ éléments et $\mathcal{P}^{i+1}(\varnothing)$ en a $2^{t_i}$, et que $k &lt; 2^k$ pour tout entier $k$.</p>
+</li>
+</ol>
+</div>
+</details>     
+</div>
+<h2 id="suites"><span id="suites"></span>Suites</h2>
+<p>Un mot est une suite <strong>finie</strong> de lettres d'un ensemble. Une suite est son pendant infini :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Suite)</p>
+</div>
+<div class="pl-8 mr-8">
+<ul>
+<li>Une <strong><em>suite</em></strong> d'éléments d'un ensemble $E$ associe à chaque entier $i \in \mathbb{N}$ un élément $u_i \in E$, appelé <strong><em>terme</em></strong> d'indice $i$. On la note $(u_i)_{i \in \mathbb{N}}$, ou $(u_i)_{i \geq 0}$.</li>
+<li>On note $E^\mathbb{N}$ l'ensemble des suites d'éléments de $E$.</li>
+<li>Deux suites sont égales si elles ont les mêmes termes à chaque indice : $(u_i)_{i \in \mathbb{N}} = (v_i)_{i \in \mathbb{N}}$ si $u_i = v_i$ pour tout $i$.</li>
+</ul>
+</div>
+</div>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Une suite peut aussi commencer à un autre indice, par exemple $(u_i)_{i \geq 1}$.</p>
+</div>
+</div>
+<p>Par exemple, la suite $(b_i)_{i \geq 1}$ définie par :</p>
+<div>
+$$
+b_i \coloneqq \begin{cases}
+1 & \text{si } i \text{ est multiple de }42\\
+0 & \text{sinon}
+\end{cases}
+$$
+</div>
+<p>vaut $1$ aux indices multiples de $42$ et $0$ ailleurs.</p>
+<p>Une suite finie $(u_1, \dots, u_n)$ est un $n$-uplet, c'est-à-dire un élément de $E^n$ : les <a href="#mots">mots</a> sur $E$ sont les suites finies d'éléments de $E$. Il ne faut donc pas confondre :</p>
+<ul>
+<li>$E^\star$, l'ensemble des suites <strong>finies</strong> d'éléments de $E$,</li>
+<li>$E^\mathbb{N}$, l'ensemble des suites <strong>infinies</strong> d'éléments de $E$.</li>
+</ul>
+<p>Par exemple $\{0, 1\}^\star$ est l'ensemble des suites finies de bits et $\{0, 1\}^\mathbb{N}$ celui des suites infinies de bits.</p>
+<p><span id="suites-périodiques"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Suites constantes et périodiques)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Une suite $(u_i)_{i \in \mathbb{N}}$ est :</p>
+<ul>
+<li><strong><em>constante</em></strong> si $u_i = u_0$ pour tout $i$,</li>
+<li><strong><em>ultimement constante</em></strong> s'il existe un indice $n_0$ à partir duquel elle est constante : $u_i = u_{n_0}$ pour tout $i \geq n_0$,</li>
+<li><strong><em>périodique</em></strong> de <strong><em>période</em></strong> $p \geq 1$ si $u_{i + p} = u_i$ pour tout $i \geq 0$ : le même motif de $p$ termes se répète indéfiniment,</li>
+<li><strong><em>ultimement périodique</em></strong> s'il existe deux entiers $n_0 \geq 0$ et $p \geq 1$ tels que $u_{i + p} = u_i$ pour tout $i \geq n_0$ : à partir de l'indice $n_0$, le même motif de $p$ termes se répète indéfiniment.</li>
+</ul>
+</div>
+</div>
+<p>Par exemple :</p>
+<ul>
+<li>la suite $0, 1, 0, 1, \dots$ est périodique de période $p = 2$,</li>
+<li>la suite $(b_i)_{i \geq 1}$ ci-dessus est périodique de période $p = 42$,</li>
+<li>la suite $1, 1, 0, 0, 0, \dots$ est ultimement constante.</li>
+</ul>
+<h2 id="retrouver-les-ensembles-connus"><span id="ensembles-connus"></span>Retrouver les ensembles connus</h2>
+<p>On a supposé connus $\mathbb{N}$ et $\mathbb{R}$, et décrit $\mathbb{Z}$ et $\mathbb{Q}$ à partir de $\mathbb{N}$. On montre ici que l'on peut aussi construire $\mathbb{N}$ à partir du seul ensemble vide, $\mathbb{Z}$ à partir de $\mathbb{N}$, $\mathbb{Q}$ à partir de $\mathbb{Z}$, puis $\mathbb{R}$ à partir de $\mathbb{Q}$ : tous les ensembles de nombres usuels s'obtiennent alors avec les seuls outils de cette partie.</p>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<p>On peut reconstruire tous les ensembles de nombres connus, donc toutes les mathématiques, uniquement à partir de l'ensemble vide et des quelques définitions du début. Bref, <em>tout</em> découle <em>du rien</em> : c'est <a href="https://essentiels.bnf.fr/fr/extrait/a7c7d69b-37ed-4c43-bca3-cd635df77500-vide-espace-creation-1">le principe même du Tao</a> !</p>
+</div>
+</div>
+<h3 id="les-entiers-naturels-a-partir-de-varnothing"><span id="entiers-ensemble-vide"></span>Les entiers naturels à partir de $\varnothing$</h3>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p><a href="https://fr.wikipedia.org/wiki/Construction_des_entiers_naturels">Construction des entiers naturels</a></p>
+</div>
+</div>
+<p>On a supposé les entiers connus, mais on peut les représenter par des ensembles construits à partir du seul ensemble vide, comme on l'a esquissé avec les <a href="#puissances-it%C3%A9r%C3%A9es">puissances itérées</a> de $\varnothing$. Il suffit de choisir un ensemble pour représenter $0$ et une façon de construire, à partir de l'ensemble représentant un entier, celui qui représente l'entier suivant : on obtient une suite d'ensembles définie par récurrence.</p>
+<p><span id="entiers-von-neumann"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Entiers de von Neumann)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Les <strong><em>entiers de von Neumann</em></strong> sont les ensembles $v_n$ définis par récurrence :</p>
+<div>
+$$
+v_n \coloneqq \begin{cases}
+\varnothing & \text{si } n = 0\\
+v_{n-1} \cup \{v_{n-1}\} & \text{sinon}
+\end{cases}
+$$
+</div>
+</div>
+</div>
+<p>On obtient :</p>
+<div>
+$$
+\begin{array}{rcl}
+v_0 & = & \varnothing\\
+v_1 & = & \{\varnothing\}\\
+v_2 & = & \{\varnothing, \{\varnothing\}\}\\
+v_3 & = & \{\varnothing, \{\varnothing\}, \{\varnothing, \{\varnothing\}\}\}
+\end{array}
+$$
+</div>
+<p>Chaque entier est l'ensemble des entiers qui le précèdent : $v_3 = \{v_0, v_1, v_2\}$. C'est l'analogue ensembliste de l'intervalle d'indices $[0 .. n[$ d'un tableau de longueur $n$.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Pour tout $n \in \mathbb{N}$, $v_n = \{v_0, \dots, v_{n-1}\}$ et $v_n$ a exactement $n$ éléments. En particulier, les ensembles $v_n$ sont deux à deux distincts.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On procède par récurrence sur $n$. Pour $n = 0$, $v_0 = \varnothing$ n'a aucun élément.</p>
+<p>Supposons que $v_n = \{v_0, \dots, v_{n-1}\}$ ait $n$ éléments et que, pour tout $k &lt; n$, $v_k$ ait $k$ éléments. Alors $v_{n+1} = v_n \cup \{v_n\} = \{v_0, \dots, v_{n-1}, v_n\}$. De plus, $v_n \notin v_n$ : les éléments de $v_n$ sont les $v_k$ avec $k &lt; n$, qui ont $k \neq n$ éléments et sont donc différents de $v_n$. L'ensemble $v_{n+1}$ a donc $n + 1$ éléments.</p>
+<p>Enfin, si $n \neq m$, les ensembles $v_n$ et $v_m$ n'ont pas le même nombre d'éléments : ils sont différents.</p>
+</div>
+</details>     
+</div>
+<p>Les entiers de von Neumann ont une propriété particulière : leurs éléments sont aussi des parties. Cette propriété, la transitivité, est importante : c'est elle qui permet de définir l'ordre sur $\mathbb{N}$ à partir des seuls ensembles, et cet ordre est à la base de tout ce que l'on fait avec les entiers (comparer, compter, raisonner par récurrence, <em>etc</em>).</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Ensemble transitif)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Un ensemble $E$ est <strong><em>transitif</em></strong> si tout élément de $E$ est aussi une partie de $E$ : pour tout $x \in E$, on a $x \subseteq E$.</p>
+</div>
+</div>
+<p>Par exemple $E \coloneqq \{\varnothing, \{\varnothing\}\}$ est transitif : $\varnothing \subseteq E$ et $\{\varnothing\} \subseteq E$. En revanche $\{\{\varnothing\}\}$ ne l'est pas : son élément $\{\varnothing\}$ contient $\varnothing$, qui n'est pas un élément de $\{\{\varnothing\}\}$.</p>
+<p><span id="von-neumann-transitif"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Pour tout $n \in \mathbb{N}$, l'ensemble $v_n$ est transitif. En particulier, si $v_m \in v_n$ alors $v_m \subseteq v_n$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Par récurrence sur $n$. L'ensemble $v_0 = \varnothing$ est transitif puisqu'il n'a pas d'élément.</p>
+<p>Supposons $v_n$ transitif et soit $x \in v_{n+1} = v_n \cup \{v_n\}$ :</p>
+<ul>
+<li>si $x \in v_n$, alors $x \subseteq v_n$ car $v_n$ est transitif, et donc $x \subseteq v_{n+1}$ puisque $v_n \subseteq v_{n+1}$,</li>
+<li>sinon $x = v_n$, et $v_n \subseteq v_{n+1}$ par définition de $v_{n+1}$.</li>
+</ul>
+<p>Dans les deux cas $x \subseteq v_{n+1}$ : $v_{n+1}$ est transitif.</p>
+</div>
+</details>     
+</div>
+<p>La transitivité permet de lire l'ordre des entiers sur les ensembles :</p>
+<p><span id="von-neumann-ordre"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Pour tous $m, n \in \mathbb{N}$, on a : $m \leq n \iff v_m \subseteq v_n$. De plus, $m &lt; n \iff v_m \in v_n \iff v_m \subsetneq v_n$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>On utilise que $v_n = \{v_k \mid k \in \mathbb{N},\; k &lt; n\}$ et que les $v_k$ sont deux à deux distincts.</p>
+<ul>
+<li>$m &lt; n \iff v_m \in v_n$ : $v_m$ est un élément de $v_n$ si et seulement s'il est égal à l'un des $v_k$ avec $k &lt; n$. Comme les $v_k$ sont deux à deux distincts, cela revient à $m = k$ pour un certain $k &lt; n$, c'est-à-dire $m &lt; n$.</li>
+<li>$m &lt; n \Rightarrow v_m \subsetneq v_n$ : si $m &lt; n$, alors $v_m \in v_n$ d'après le point précédent, donc $v_m \subseteq v_n$ par transitivité de $v_n$. L'inclusion est stricte car $v_m \in v_n$ alors que $v_m \notin v_m$ (on n'a pas $m &lt; m$).</li>
+<li>$v_m \subsetneq v_n \Rightarrow m &lt; n$ : si on n'avait pas $m &lt; n$, on aurait soit $m = n$ et alors $v_m = v_n$, soit $n &lt; m$ et alors $v_n \subsetneq v_m$ d'après le point précédent. Les deux cas contredisent $v_m \subsetneq v_n$.</li>
+</ul>
+<p>On en déduit $m \leq n \iff v_m \subseteq v_n$ en ajoutant le cas $m = n$, pour lequel $v_m = v_n$.</p>
+</div>
+</details>     
+</div>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<p>Grâce à la transitivité, l'ordre des entiers se lit sur les ensembles de von Neumann :</p>
+<div>
+$$
+m \leq n \iff v_m \subseteq v_n
+$$
+</div>
+<p>Les inégalités strictes correspondent à l'appartenance, $m &lt; n \iff v_m \in v_n$, et l'ensemble $v_n$ a exactement $n$ éléments.</p>
+</div>
+</div>
+<div class="exercice quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-orange-500 bg-orange-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-orange-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+<div class="pl-8 mr-8">
+<p>Montrez que les <a href="#puissances-it%C3%A9r%C3%A9es">puissances itérées</a> $\mathcal{P}^i(\varnothing)$ de l'ensemble vide sont toutes transitives.</p>
+</div>
+</div>
+<div class="quote relative  py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-cyan-500 bg-cyan-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-cyan-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p>Vous pourrez montrer qu'un ensemble $E$ est transitif si et seulement si $E \subseteq \mathcal{P}(E)$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details>
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>corrigé</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Pour $x \in E$, dire que $x \subseteq E$ revient à dire que $x \in \mathcal{P}(E)$. Donc « tout élément de $E$ est une partie de $E$ » signifie exactement « tout élément de $E$ est un élément de $\mathcal{P}(E)$ », c'est-à-dire $E \subseteq \mathcal{P}(E)$.</p>
+<p>On conclut en remarquant qu'on a montré dans l'<a href="#puissances-it%C3%A9r%C3%A9es">exercice sur les puissances itérées</a> que $\mathcal{P}^i(\varnothing) \subseteq \mathcal{P}^{i+1}(\varnothing) = \mathcal{P}(\mathcal{P}^i(\varnothing))$.</p>
+</div>
+</details>     
+</div>
+<h3 id="l-ensemble-mathbb-n"><span id="ensembles-infinis"></span>L'ensemble $\mathbb{N}$</h3>
+<p>La construction de von Neumann donne chaque entier $v_n$, mais pas l'ensemble $\mathbb{N}$ de tous les entiers. Pourquoi cet ensemble existe-t-il ?</p>
+<p>Les ensembles infinis rencontrés jusqu'ici (<a href="#mots">mots</a>, <a href="#suites">suites</a>, …) ont été construits en supposant $\mathbb{N}$ connu. Si l'on veut reconstruire les ensembles infinis connus à partir du seul ensemble vide, on ne peut pas le faire directement : appliquées à des ensembles finis, les règles de construction d'ensembles (réunion, <a href="#parties">parties</a>, compréhension, …) ne produisent que des ensembles finis. Elles permettent de construire chaque $v_n$, mais jamais un ensemble qui les contienne tous. On ne peut pas non plus écrire $\{x \mid x \text{ est un entier}\}$ : la compréhension demande un ensemble de départ déjà connu. L'existence d'un ensemble infini doit donc être posée comme un axiome.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Ensemble inductif)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Un ensemble $I$ est <strong><em>inductif</em></strong> si :</p>
+<ul>
+<li>$\varnothing \in I$,</li>
+<li>pour tout $x \in I$, on a $x \cup \{x\} \in I$.</li>
+</ul>
+</div>
+</div>
+<p>Un ensemble inductif contient $v_0 = \varnothing$, puis $v_1$, $v_2$, et tous les $v_n$. Il peut aussi contenir d'autres éléments.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Axiome de l'infini</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Il existe un ensemble inductif.</p>
+</div>
+</div>
+<p>On peut alors définir $\mathbb{N}$ en compréhension, en sélectionnant des éléments d'un ensemble inductif $I$ donné par l'axiome :</p>
+<div>
+$$
+\mathbb{N} \coloneqq \{x \mid x \in I,\; x \text{ appartient à tout ensemble inductif}\}
+$$
+</div>
+<p>Cet ensemble ne dépend pas du choix de $I$ : c'est le plus petit ensemble inductif, et ses éléments sont exactement les entiers de von Neumann $v_n$.</p>
+<p>Cette définition contient le principe de récurrence : une partie de $\mathbb{N}$ qui contient $0 = \varnothing$ et qui est stable par successeur $x \mapsto x \cup \{x\}$ est inductive, elle contient donc $\mathbb{N}$. Les entiers et la récurrence sont les deux faces d'une même notion.</p>
+<h3 id="l-ensemble-mathbb-z"><span id="relatifs-classes"></span>L'ensemble $\mathbb{Z}$</h3>
+<p>Au début de cette page, on a décrit $\mathbb{Z}$ comme $\{n \mid n \in \mathbb{N}\} \cup \{-n \mid n \in \mathbb{N}\}$, en supposant connu ce qu'est $-n$. Pour le construire à partir de $\mathbb{N}$ seul, l'idée est de représenter un entier relatif par une différence $a - b$ d'entiers naturels, c'est-à-dire par un couple $(a, b)$ de $\mathbb{N} \times \mathbb{N}$. Mais plusieurs couples représentent la même différence : $(0, 2)$, $(1, 3)$ et $(5, 7)$ représentent tous $-2$. Or $a - b = a' - b'$ si et seulement si $a + b' = a' + b$, égalité qui ne fait intervenir que des entiers naturels et des additions.</p>
+<p>Pour regrouper les couples qui représentent le même entier, on utilise la notion de relation d'équivalence :</p>
+<p><span id="relation-équivalence"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Relation d'équivalence)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Une <strong><em>relation</em></strong> $\sim$ sur un ensemble $E$ associe à chaque couple $(x, y)$ de $E \times E$ une valeur vraie ou fausse, notée $x \sim y$ lorsqu'elle est vraie. C'est une <strong><em>relation d'équivalence</em></strong> si elle est :</p>
+<ul>
+<li><strong><em>réflexive</em></strong> : $x \sim x$ pour tout $x \in E$,</li>
+<li><strong><em>symétrique</em></strong> : si $x \sim y$ alors $y \sim x$,</li>
+<li><strong><em>transitive</em></strong> : si $x \sim y$ et $y \sim z$ alors $x \sim z$.</li>
+</ul>
+<p>La <strong><em>classe d'équivalence</em></strong> de $x \in E$ est l'ensemble $[x] \coloneqq \{y \mid y \in E,\; x \sim y\}$ des éléments équivalents à $x$.</p>
+</div>
+</div>
+<p>Les classes d'équivalence de deux éléments sont soit égales (si $x \sim y$), soit disjointes : elles découpent $E$ en morceaux disjoints, et chaque élément de $E$ est dans exactement une classe.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>La relation définie sur $\mathbb{N} \times \mathbb{N}$ par $(a, b) \sim (a', b')$ si $a + b' = a' + b$ est une relation d'équivalence.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Elle est réflexive car $a + b = a + b$ et symétrique car l'égalité $a + b' = a' + b$ est symétrique.</p>
+<p>Pour la transitivité, supposons $a + b' = a' + b$ et $a' + b'' = a'' + b'$. En additionnant les deux égalités :</p>
+<div>
+$$
+a + b'' + (a' + b') = a'' + b + (a' + b')
+$$
+</div>
+<p>et en simplifiant par $a' + b'$ : $a + b'' = a'' + b$, c'est-à-dire $(a, b) \sim (a'', b'')$.</p>
+</div>
+</details>     
+</div>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Entiers relatifs)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>L'ensemble des <strong><em>entiers relatifs</em></strong> est l'ensemble des classes d'équivalence de $\sim$ :</p>
+<div>
+$$
+\mathbb{Z} \coloneqq \{[(a, b)] \mid (a, b) \in \mathbb{N} \times \mathbb{N}\}
+$$
+</div>
+<p>On le munit de l'<strong><em>ordre</em></strong> $[(a, b)] \leq [(c, d)]$ si $a + d \leq c + b$, ce qui correspond à $a - b \leq c - d$. C'est un <strong><em>ordre total</em></strong> : deux entiers relatifs sont toujours comparables.</p>
+</div>
+</div>
+<p>Il faut vérifier que cette définition ne dépend pas du couple choisi dans chaque classe : si $(a, b) \sim (a', b')$, alors $a + d \leq c + b$ si et seulement si $a + d + b' \leq c + b + b'$, c'est-à-dire $a' + b + d \leq c + b + b'$ puisque $a + b' = a' + b$, ou encore $a' + d \leq c + b'$ en retirant $b$. Cet ordre est total puisque l'ordre sur $\mathbb{N}$ l'est : on a toujours $a + d \leq c + b$ ou $c + b \leq a + d$.</p>
+<p>Toute classe contient un unique couple de la forme $(n, 0)$ ou $(0, n)$ : si $a \geq b$ alors $(a, b) \sim (a - b, 0)$, et sinon $(a, b) \sim (0, b - a)$. On note donc $n \coloneqq [(n, 0)]$ et $-n \coloneqq [(0, n)]$, ce qui redonne la description du début de la page : $\mathbb{Z} = \{n \mid n \in \mathbb{N}\} \cup \{-n \mid n \in \mathbb{N}\}$, avec $0 = -0 = [(0, 0)]$. Par exemple :</p>
+<div>
+$$
+-2 = [(0, 2)] = \{(0, 2), (1, 3), (2, 4), \dots\}
+$$
+</div>
+<h3 id="l-ensemble-mathbb-q"><span id="rationnels-classes"></span>L'ensemble $\mathbb{Q}$</h3>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
+</svg>
+<div class="pl-8 mr-8">
+<p><a href="https://fr.wikipedia.org/wiki/Nombre_rationnel">Nombre rationnel</a></p>
+</div>
+</div>
+<p>Au début de cette page, on a écrit $\mathbb{Q}$ comme l'ensemble des fractions $\frac{p}{q}$, en supposant connu ce qu'est une fraction. Une fraction n'est cependant pas simplement un couple $(p, q)$ : les couples $(1, 2)$ et $(2, 4)$ sont différents alors que les fractions $\frac{1}{2}$ et $\frac{2}{4}$ sont égales. L'idée est de regrouper tous les couples qui représentent la même fraction : $\frac{p}{q} = \frac{p'}{q'}$ si et seulement si $p \cdot q' = p' \cdot q$, égalité qui ne fait intervenir que des entiers.</p>
+<p>On procède donc comme pour $\mathbb{Z}$ : on considère des couples de $\mathbb{Z} \times (\mathbb{N} \backslash \{0\})$, et on regroupe ceux qui représentent la même fraction grâce à une <a href="#relation-%C3%A9quivalence">relation d'équivalence</a>.</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>La relation définie sur $\mathbb{Z} \times (\mathbb{N} \backslash \{0\})$ par $(p, q) \sim (p', q')$ si $p \cdot q' = p' \cdot q$ est une relation d'équivalence.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Elle est réflexive car $p \cdot q = p \cdot q$ et symétrique car l'égalité $p \cdot q' = p' \cdot q$ est symétrique.</p>
+<p>Pour la transitivité, supposons $p \cdot q' = p' \cdot q$ et $p' \cdot q'' = p'' \cdot q'$. En multipliant la première égalité par $q''$ et en utilisant la seconde :</p>
+<div>
+$$
+p \cdot q'' \cdot q' = p' \cdot q'' \cdot q = p'' \cdot q' \cdot q
+$$
+</div>
+<p>Comme $q' \neq 0$, on peut simplifier par $q'$ : $p \cdot q'' = p'' \cdot q$, c'est-à-dire $(p, q) \sim (p'', q'')$.</p>
+</div>
+</details>     
+</div>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Rationnels)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>L'ensemble des <strong><em>rationnels</em></strong> est l'ensemble des classes d'équivalence de $\sim$ :</p>
+<div>
+$$
+\mathbb{Q} \coloneqq \{[(p, q)] \mid (p, q) \in \mathbb{Z} \times (\mathbb{N} \backslash \{0\})\}
+$$
+</div>
+<p>On note $\frac{p}{q} \coloneqq [(p, q)]$ la classe du couple $(p, q)$, et on munit $\mathbb{Q}$ de l'<strong><em>ordre total</em></strong> $\frac{p}{q} \leq \frac{p'}{q'}$ si $p \cdot q' \leq p' \cdot q$.</p>
+</div>
+</div>
+<p>Il faut vérifier que cette définition ne dépend pas du couple choisi dans chaque classe : si $(p, q) \sim (r, s)$, alors $p \cdot q' \leq p' \cdot q$ si et seulement si $p \cdot q' \cdot s \leq p' \cdot q \cdot s$ (on multiplie par $s &gt; 0$), c'est-à-dire $r \cdot q \cdot q' \leq p' \cdot q \cdot s$ puisque $p \cdot s = r \cdot q$, ou encore $r \cdot q' \leq p' \cdot s$ en simplifiant par $q &gt; 0$. Cet ordre est total puisque celui de $\mathbb{Z}$ l'est.</p>
+<p>Chaque classe est une partie de $\mathbb{Z} \times (\mathbb{N} \backslash \{0\})$ : $\mathbb{Q}$ est donc une partie de $\mathcal{P}(\mathbb{Z} \times (\mathbb{N} \backslash \{0\}))$, ce qui en fait une définition en compréhension valide. Par exemple :</p>
+<div>
+$$
+\frac{1}{2} = [(1, 2)] = \{(1, 2), (2, 4), (3, 6), \dots\} = [(2, 4)] = \frac{2}{4}
+$$
+</div>
+<p>L'égalité $\frac{1}{2} = \frac{2}{4}$ n'est plus une convention : c'est l'égalité de deux ensembles.</p>
+<h3 id="l-ensemble-mathbb-r"><span id="réels-coupures"></span>L'ensemble $\mathbb{R}$</h3>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-emerald-500 bg-emerald-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-emerald-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"></path>
+</svg>
+<div class="pl-8 mr-8">
+<ul>
+<li><a href="https://fr.wikipedia.org/wiki/Coupure_de_Dedekind">Coupure de Dedekind</a></li>
+<li><a href="https://fr.wikipedia.org/wiki/Construction_des_nombres_r%C3%A9els">Construction des nombres réels</a></li>
+</ul>
+</div>
+</div>
+<p>Les rationnels ont été <a href="#rationnels-classes">construits à partir des entiers relatifs</a>. Pour les réels, l'idée de Dedekind (1872) est qu'un réel $x$ est entièrement déterminé par l'ensemble des rationnels qui lui sont strictement inférieurs : $\{q \mid q \in \mathbb{Q},\; q &lt; x\}$. On ne peut pas utiliser cette écriture comme définition, puisque $x$ n'existe pas encore, mais on peut caractériser les parties de $\mathbb{Q}$ qui ont cette forme :</p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-600 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M8.625 12a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H8.25m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0H12m4.125 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Zm0 0h-.375M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Définition</strong> (Coupure)</p>
+</div>
+<div class="pl-8 mr-8">
+<p>Une <strong><em>coupure</em></strong> est une partie $A$ de $\mathbb{Q}$ telle que :</p>
+<ul>
+<li>$A \neq \varnothing$ et $A \neq \mathbb{Q}$,</li>
+<li>$A$ est <strong><em>stable vers le bas</em></strong> : si $a \in A$ et $q \in \mathbb{Q}$ avec $q &lt; a$, alors $q \in A$,</li>
+<li>$A$ n'a pas de plus grand élément : pour tout $a \in A$, il existe $a' \in A$ avec $a &lt; a'$.</li>
+</ul>
+<p>On définit alors l'ensemble des réels comme l'ensemble des coupures :</p>
+<div>
+$$
+\mathbb{R} \coloneqq \{A \mid A \in \mathcal{P}(\mathbb{Q}),\; A \text{ est une coupure}\}
+$$
+</div>
+<p>muni de l'<strong><em>ordre total</em></strong> donné par l'inclusion : $A \leq B$ si $A \subseteq B$.</p>
+</div>
+</div>
+<p>C'est une description en compréhension au sens strict : on sélectionne des éléments de l'ensemble déjà connu $\mathcal{P}(\mathbb{Q})$ par une propriété.</p>
+<p>On peut associer une coupure à tout réel $x$ en regardant son écriture décimale. On le fait ici pour un réel $x$ positif, la construction étant identique pour les réels négatifs. Par exemple, si $x = 3.14159\dots$, ses troncatures $d_0(x) = 3$, $d_1(x) = 3.1$, $d_2(x) = 3.14$, <em>etc</em> sont des rationnels qui croissent vers $x$, avec $d_n(x) \leq x &lt; d_n(x) + 10^{-n}$. Un rationnel $q$ est strictement plus petit que $x$ si et seulement s'il est strictement plus petit que l'une de ses troncatures. La coupure associée à $x$ est alors :</p>
+<div>
+$$
+\hat{x} \coloneqq \{q \mid q \in \mathbb{Q},\; \text{il existe } n \in \mathbb{N} \text{ tel que } q < d_n(x)\}
+$$
+</div>
+<p>Comme pour les <a href="#von-neumann-ordre">entiers de von Neumann</a>, l'ordre est l'inclusion (et donc $A &lt; B$ si $A \subsetneq B$). On retrouve ainsi l'ordre usuel des réels, et c'est bien un ordre total :</p>
+<p><span id="coupures-ordre"></span></p>
+<div class="quote relative drop-shadow  py-2 pr-2 rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-amber-800 bg-amber-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-amber-800" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8">
+<p><strong>Proposition</strong></p>
+</div><div class="pl-8 mr-8">
+<p>Si $A$ et $B$ sont deux coupures, alors $A \subseteq B$ ou $B \subseteq A$.</p>
+</div>
+</div>
+<div class="relative drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-indigo-500 bg-indigo-100">
+<details open="">
+<summary class="list-none py-0.5">
+<svg class="details-closed absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path>
+</svg>
+<svg class="details-open absolute w-7 h-7 pl-1 pt-0.5 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+</svg>
+<div class="pl-8 font-bold inline-block">
+<p>preuve</p>
+</div>
+<svg class="details-closed inline-block pl-3 w-10 text-indigo-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01M6 12a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0zm7 0a1 1 0 11-2 0 1 1 0 012 0z"></path>
+</svg>
+</summary>
+<div class="mx-8 pb-2">
+<p>Supposons que $A \not\subseteq B$ : il existe $a \in A$ avec $a \notin B$. Soit $b \in B$. Si on avait $a \leq b$, alors $a \in B$ (c'est $b$ lui-même si $a = b$, et par stabilité vers le bas sinon), ce qui est exclu. On a donc $b &lt; a$, et $b \in A$ par stabilité vers le bas de $A$. Ceci étant vrai pour tout $b \in B$, on a $B \subseteq A$.</p>
+</div>
+</details>     
+</div>
+<div class="quote relative py-2 drop-shadow rounded rounded-tl-none rounded-bl-none border-solid border-l-8 border-red-700 bg-red-100">
+<svg class="absolute w-7 h-7 pl-1 pt-0.5 pb-0.5 text-red-700" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="m18.375 12.739-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"></path>
+</svg>
+<div class="pl-8 mb-2 mr-8"><strong>À retenir</strong></div>
+<div class="pl-8 mr-8">
+<p>L'ordre des réels se lit sur les coupures. Pour deux réels $x$ et $y$, de coupures respectives $\hat{x}$ et $\hat{y}$ :</p>
+<div>
+$$
+x \leq y \iff \hat{x} \subseteq \hat{y}
+$$
+</div>
+</div>
+</div>
+
+
+</article>
+
+
+<nav id="fil" aria-label="Chemin" data-pagefind-ignore="">
+  <ol><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/">Cours</a></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/misc/">Misc</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/algorithmie/">Algorithmie</a></li><li><a href="/cours_informatique/cours/analyse-données/">Analyse de données</a></li><li><a href="/cours_informatique/cours/coder-et-développer/">Coder et développer</a></li><li><a href="/cours_informatique/cours/gestion-des-sources/">Gestion du code source</a></li><li><a href="/cours_informatique/cours/misc/" class="active">Misc</a></li><li><a href="/cours_informatique/cours/réseau/">Réseau</a></li><li><a href="/cours_informatique/cours/sécurité/">Sécurité</a></li><li><a href="/cours_informatique/cours/système/">Système</a></li><li><a href="/cours_informatique/cours/graphes/">Théorie des graphes</a></li><li><a href="/cours_informatique/cours/web/">Web</a></li></ul></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/misc/mathématiques/">Éléments de mathématiques</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/misc/mathématiques/" class="active">Éléments de mathématiques</a></li><li><a href="/cours_informatique/cours/misc/électronique/">Électronique</a></li><li><a href="/cours_informatique/cours/misc/aléatoire-old/">Aléatoire</a></li><li><a href="/cours_informatique/cours/misc/golang/">Golang</a></li><li><a href="/cours_informatique/cours/misc/unités-ordres-grandeur/">Unités et ordres de grandeur</a></li><li><a href="/cours_informatique/cours/misc/nombres/">Nombres entiers</a></li><li><a href="/cours_informatique/cours/misc/corps-ZpZ/">Corps Z/pZ</a></li><li><a href="/cours_informatique/cours/misc/courbes-elliptiques/">Courbes elliptiques</a></li><li><a href="/cours_informatique/cours/misc/GP/">Gestion de projet Informatique</a></li></ul></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/misc/mathématiques/ensembles-fonctions/">Ensembles et Fonctions</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/misc/mathématiques/ensembles-fonctions/" class="active">Ensembles et Fonctions</a></li><li><a href="/cours_informatique/cours/misc/mathématiques/récurrence/">Raisonnement par récurrence</a></li><li><a href="/cours_informatique/cours/misc/mathématiques/aléatoire/">Aléatoire</a></li></ul></li><li class="fil-item"><a class="fil-link" href="/cours_informatique/cours/misc/mathématiques/ensembles-fonctions/ensembles/" aria-current="page">1 - Ensembles</a>
+      <button type="button" class="fil-btn" aria-expanded="false" aria-label="Pages de même niveau" title="Pages de même niveau"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" width="18" height="18" aria-hidden="true"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"></path></svg></button>
+      <ul class="fil-menu"><li><a href="/cours_informatique/cours/misc/mathématiques/ensembles-fonctions/ensembles/" class="active" aria-current="page">1 - Ensembles</a></li><li><a href="/cours_informatique/cours/misc/mathématiques/ensembles-fonctions/fonctions/">2 - Fonctions</a></li><li><a href="/cours_informatique/cours/misc/mathématiques/ensembles-fonctions/cardinaux/">3 - Cardinaux</a></li></ul></li></ol>
+</nav>
+
+
+
+<script>
+  (function () {
+    const article = document.querySelector("main article");
+    const fil = document.getElementById("fil");
+
+    const headings = article ? Array.from(article.querySelectorAll("h2, h3"))
+      .filter((h) => !h.closest("details")) : [];
+    const hasToc = headings.length >= 2;
+    if (!hasToc && !fil) return;
+
+    const used = new Set(Array.from(document.querySelectorAll("[id]"), (e) => e.id));
+    function slug(text) {
+      let base = text.normalize("NFD").replace(/[̀-ͯ]/g, "")
+        .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "section";
+      let id = base, i = 2;
+      while (used.has(id)) id = base + "-" + i++;
+      used.add(id);
+      return id;
+    }
+
+    const nav = document.createElement("nav");
+    nav.id = "toc";
+    nav.setAttribute("aria-label", "Sommaire");
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = "toc-toggle";
+    button.title = "Sommaire";
+    button.setAttribute("aria-expanded", "false");
+    button.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="20" height="20"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 6.75h12M8.25 12h12m-12 5.25h12M3.75 6.75h.007v.008H3.75V6.75zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zM3.75 12h.007v.008H3.75V12zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0zm-.375 5.25h.007v.008H3.75v-.008zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg><span>Sommaire</span>';
+
+    const list = document.createElement("ol");
+    list.id = "toc-list";
+
+    const links = [];
+    if (hasToc) headings.forEach((h) => {
+      if (!h.id) h.id = slug(h.textContent);
+      const li = document.createElement("li");
+      li.className = "toc-" + h.tagName.toLowerCase();
+      const a = document.createElement("a");
+      a.href = "#" + h.id;
+      a.className = "toc-link";
+      // copie du contenu du titre (formules comprises), sans liens imbriqués
+      const clone = h.cloneNode(true);
+      clone.querySelectorAll("a").forEach((inner) => inner.replaceWith(...inner.childNodes));
+      a.append(...clone.childNodes);
+      li.appendChild(a);
+      list.appendChild(li);
+      links.push(a);
+    });
+
+    // les flèches haut/bas de l'entête sont déplacées à droite du bouton du sommaire
+    const bar = document.createElement("div");
+    bar.id = "toc-bar";
+    if (hasToc) bar.append(button);
+    document.querySelectorAll("header button[onclick]").forEach((b) => {
+      b.classList.add("toc-arrow");
+      bar.append(b);
+    });
+    if (fil) {
+      // le lien Home de l'entête devient le premier élément du chemin
+      const home = document.querySelector("header a:not([href*='recherche'])");
+      const ol = fil.querySelector("ol");
+      if (home && ol) {
+        const li = document.createElement("li");
+        li.className = "fil-item";
+        home.className = "fil-link fil-home";
+        home.title = "Home";
+        home.setAttribute("aria-label", "Home");
+        // seule l'icône est gardée
+        Array.from(home.childNodes).forEach((n) => { if (n.nodeType === Node.TEXT_NODE) n.remove(); });
+        li.append(home);
+        ol.prepend(li);
+      }
+      bar.append(fil);
+    }
+
+    nav.append(bar);
+    if (hasToc) nav.append(list);
+    document.body.appendChild(nav);
+
+    // chemin : un menu des frères ouvert à la fois
+    function closeMenus(except) {
+      if (!fil) return;
+      fil.querySelectorAll(".fil-item.open").forEach((li) => {
+        if (li === except) return;
+        li.classList.remove("open");
+        li.querySelector(".fil-btn").setAttribute("aria-expanded", "false");
+      });
+    }
+    if (fil) {
+      fil.addEventListener("click", (e) => {
+        const btn = e.target.closest(".fil-btn");
+        if (!btn) return;
+        const li = btn.parentElement;
+        const open = !li.classList.contains("open");
+        closeMenus(li);
+        li.classList.toggle("open", open);
+        btn.setAttribute("aria-expanded", String(open));
+        // le menu ne doit pas sortir de la fenêtre à droite
+        const menu = li.querySelector(".fil-menu");
+        menu.style.left = "";
+        if (open) {
+          const over = menu.getBoundingClientRect().right - (window.innerWidth - 8);
+          if (over > 0) menu.style.left = (parseFloat(getComputedStyle(menu).left) - over) + "px";
+        }
+        if (open && !wide.matches) setOpen(false);
+      });
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest("#fil")) closeMenus();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeMenus();
+      });
+    }
+
+    const wide = window.matchMedia("(min-width: 1700px)");
+    function setOpen(open) {
+      nav.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", String(open));
+    }
+    setOpen(false);
+    if (!hasToc) return;
+    button.addEventListener("click", () => {
+      setOpen(!nav.classList.contains("open"));
+      closeMenus();
+    });
+    list.addEventListener("click", (e) => {
+      if (e.target.closest("a") && !wide.matches) setOpen(false);
+    });
+
+    // mise en évidence de la section courante
+    function update() {
+      let current = 0;
+      headings.forEach((h, i) => {
+        if (h.getBoundingClientRect().top < 100) current = i;
+      });
+      links.forEach((a, i) => a.classList.toggle("active", i === current));
+    }
+    let ticking = false;
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => { update(); ticking = false; });
+      }
+    }, { passive: true });
+    update();
+  })();
+</script>
+
+    </main>
+
+    <footer class="min-h-[50px] border-t-2 border-gray-200 mt-4">
+      <div class="max-w-[1200px] mx-auto px-4 relative">
+        <div class="min-h-[50px] flex justify-center items-center">
+          <p>
+            Cours d'informatique de François Brucker
+          </p>
+        </div>
+        <div class="min-h-[50px] flex justify-center items-center absolute right-0 top-0">
+          <a class="mx-2" href="/cours_informatique/about">About</a>
+        </div>
+
+      </div>
+    </footer>
+
+    <script>
+      MathJax
+        .startup
+        .document
+        .getMathItemsWithin(document.body);
+    </script>
+
+  </body>
+</html>
