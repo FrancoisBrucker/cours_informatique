@@ -12,7 +12,7 @@ eleventyComputed:
 
 {% prerequis %}
 
-On aura besoin ici de savoir ce qu'est un raisonnement par récurrence. Je sais que vous croyez savoir ce que c'est mais lisez tout de même [le cours sur la récurrence](/cours/misc/récurrence/), vous pourriez y apprendre deux ou trois trucs.
+On aura besoin ici de savoir ce qu'est un raisonnement par récurrence. Je sais que vous croyez savoir ce que c'est mais lisez tout de même [le cours sur la récurrence](/cours/misc/mathématiques/récurrence/), vous pourriez y apprendre deux ou trois trucs.
 
 {% endprerequis %}
 
@@ -21,7 +21,7 @@ On a vu qu'un algorithme et tout ce qu'il manipulait pouvait être considéré c
 <span id="algorithme-fonction"></span>
 
 {% proposition %}
-Un algorithme est une [fonction](/cours/misc/ensembles-fonctions/fonctions/) :
+Un algorithme est une [fonction](/cours/misc/mathématiques/ensembles-fonctions/fonctions/) :
 
 <div>
 $$
@@ -66,16 +66,16 @@ Il y a strictement plus de fonctions $f: \\{0, 1\\}^\star \rightarrow \\{0, 1\\}
 {% details "preuve", "open" %}
 
 
-Le [théorème de Cantor](/cours/misc/ensembles-fonctions/cardinaux/#théorème-cantor) montre que $|\\{0, 1\\}^\star| < |\mathcal{P}(\\{0, 1\\}^\star)|$ et comme $|\mathbb{N}| = |\\{0, 1\\}^\star|$ : il y a strictement plus de [parties](/cours/misc/ensembles-fonctions/ensembles/#parties) de $\\{0, 1\\}^\star$ que d'entier. Pour conclure la preuve il nous reste à montrer qu'il y a autant de fonctions de $\\{0, 1\\}^\star$ dans $\\{0, 1\\}$ que de parties de $\\{0, 1\\}^\star$,  donc que son cardinal vaut $|\mathcal{P}(\\{0, 1\\}^\star)|$. 
+Le [théorème de Cantor](/cours/misc/mathématiques/ensembles-fonctions/cardinaux/#théorème-cantor) montre que $|\\{0, 1\\}^\star| < |\mathcal{P}(\\{0, 1\\}^\star)|$ et comme $|\mathbb{N}| = |\\{0, 1\\}^\star|$ : il y a strictement plus de [parties](/cours/misc/mathématiques/ensembles-fonctions/ensembles/#parties) de $\\{0, 1\\}^\star$ que d'entier. Pour conclure la preuve il nous reste à montrer qu'il y a autant de fonctions de $\\{0, 1\\}^\star$ dans $\\{0, 1\\}$ que de parties de $\\{0, 1\\}^\star$,  donc que son cardinal vaut $|\mathcal{P}(\\{0, 1\\}^\star)|$. 
 
-Ceci se fait en remarquant qu'à partie $A$ $\\{0, 1\\}^\star$ on peut lui associer une fonction $\chi\_A: \\{0, 1\\}^\star \rightarrow \\{0, 1\\}$ définie telle que $\chi\_A(w) \coloneqq 1$ si $w \in A$ et $\chi\_A(w) \coloneqq 0$ sinon (c'est sa [fonction caractéristique](/cours/misc/ensembles-fonctions/fonctions/#fonction-caractéristique)). [Cette association est bijective](/cours/misc/ensembles-fonctions/fonctions/#exercice-caractéristique-bijection) donc le cardinal de l'ensemble des parties des $\\{0, 1\\}^\star$ ($\mathcal{P}(\\{0, 1\\}^\star)$) est le même que celui de l'ensemble des fonctions de $\\{0, 1\\}^\star$ dans $\\{0, 1\\}$.
+Ceci se fait en remarquant qu'à partie $A$ $\\{0, 1\\}^\star$ on peut lui associer une fonction $\chi\_A: \\{0, 1\\}^\star \rightarrow \\{0, 1\\}$ définie telle que $\chi\_A(w) \coloneqq 1$ si $w \in A$ et $\chi\_A(w) \coloneqq 0$ sinon (c'est sa [fonction caractéristique](/cours/misc/mathématiques/ensembles-fonctions/fonctions/#fonction-caractéristique)). [Cette association est bijective](/cours/misc/mathématiques/ensembles-fonctions/fonctions/#exercice-caractéristique-bijection) donc le cardinal de l'ensemble des parties des $\\{0, 1\\}^\star$ ($\mathcal{P}(\\{0, 1\\}^\star)$) est le même que celui de l'ensemble des fonctions de $\\{0, 1\\}^\star$ dans $\\{0, 1\\}$.
 
 {% enddetails %}
 
 En voyant $0$ et $1$ comme des mots d'une lettre, on a $\\{0, 1\\} \subseteq \\{0, 1\\}^\star$ : toute fonction de $\\{0, 1\\}^\star$ dans $\\{0, 1\\}$ est aussi une fonction de $\\{0, 1\\}^\star$ dans $\\{0, 1\\}^\star$. Il y a donc aussi strictement plus de fonctions $f: \\{0, 1\\}^\star \rightarrow \\{0, 1\\}^\star$ que d'entiers.
 
 {% info %}
-On peut être plus précis : comme $\\{0, 1\\}^\star$ est en bijection avec $\mathbb{N}$, il y a [autant de fonctions de $\\{0, 1\\}^\star$ dans $\\{0, 1\\}^\star$ que de réels](/cours/misc/ensembles-fonctions/cardinaux/#cardinal-fonctions-N).
+On peut être plus précis : comme $\\{0, 1\\}^\star$ est en bijection avec $\mathbb{N}$, il y a [autant de fonctions de $\\{0, 1\\}^\star$ dans $\\{0, 1\\}^\star$ que de réels](/cours/misc/mathématiques/ensembles-fonctions/cardinaux/#cardinal-fonctions-N).
 {% endinfo %}
 
 Un algorithme étant lui-même un mot binaire, il existe [autant d'algorithmes que de nombres entiers](../../programmes-données/#proposition-nb-dénombrable-algorithmes) :
@@ -129,7 +129,7 @@ Un algorithme **calcule** une fonction mathématique, mais ce ne sont pas les m�
 
 On a même vu qu'il existait [une infinité d'algorithmes différents](../../programmes-données/#infinité-programmes) faisant la même chose : chaque fonction calculable est calculée par une infinité d'algorithmes différents.
 
-Enfin, enchaîner deux algorithmes, en donnant la sortie du premier en entrée du second, revient à calculer la [composée](/cours/misc/ensembles-fonctions/fonctions/#image-réciproque) des deux fonctions qu'ils calculent.
+Enfin, enchaîner deux algorithmes, en donnant la sortie du premier en entrée du second, revient à calculer la [composée](/cours/misc/mathématiques/ensembles-fonctions/fonctions/#image-réciproque) des deux fonctions qu'ils calculent.
 
 ## Exemple de fonction calculable
 
@@ -322,9 +322,9 @@ $$
 $$
 </div>
 
-Que l'on peut ranger par [ordre lexicographique](/cours/misc/récurrence/#ordre-lexicographique). En effet, il n'existe qu'un nombre fini de triplets $\mu(x, y, z)$ ayant comme premier nombre $k$ puisque $t\in \\{0, 1\\}$ et $-k\leq x-y \leq k$ (il y a en revanche un nombre infini de triplets $(x, y, z)$ tels que $\mu(x, y, z)[0] = k$ mais ça on s'en fiche).
+Que l'on peut ranger par [ordre lexicographique](/cours/misc/mathématiques/récurrence/#ordre-lexicographique). En effet, il n'existe qu'un nombre fini de triplets $\mu(x, y, z)$ ayant comme premier nombre $k$ puisque $t\in \\{0, 1\\}$ et $-k\leq x-y \leq k$ (il y a en revanche un nombre infini de triplets $(x, y, z)$ tels que $\mu(x, y, z)[0] = k$ mais ça on s'en fiche).
 
-On montre alors par [récurrence sur l'ordre lexicographique](/cours/misc/récurrence/#récurrence-bien-fondée) des $\mu(x, y, z)$ que la fonction $\tau(x, y, z)$ a un nombre fini de récursions et vaut les valeurs annoncées.
+On montre alors par [récurrence sur l'ordre lexicographique](/cours/misc/mathématiques/récurrence/#récurrence-bien-fondée) des $\mu(x, y, z)$ que la fonction $\tau(x, y, z)$ a un nombre fini de récursions et vaut les valeurs annoncées.
 
 Pour $\mu(x, y, z) = (0, 0, 0)$ on a $x = y$ et dans ce cas $\tau(x, y, z) = y$ sans récursion.
 

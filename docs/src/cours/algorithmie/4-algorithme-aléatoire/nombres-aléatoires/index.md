@@ -113,7 +113,7 @@ $$
 {% endnote %}
 {% details "preuve", "open" %}
 
-À chaque itération de la boucle `tant que`{.language-} on génère, indépendamment des itérations précédentes, un entier $x$ tiré uniformément dans $[0 .. 2^p[$ avec $2^p \geq n$. Il est strictement inférieur à $n$ avec probabilité $\alpha \coloneqq \frac{n}{2^p}$ : $K_n$ est le rang du premier succès d'une suite d'épreuves de Bernoulli de paramètre $\alpha$ mutuellement indépendantes, il suit donc une [loi géométrique](/cours/misc/aléatoire/lois-classiques/#géométrique) $\mathcal{G}(\alpha)$ et :
+À chaque itération de la boucle `tant que`{.language-} on génère, indépendamment des itérations précédentes, un entier $x$ tiré uniformément dans $[0 .. 2^p[$ avec $2^p \geq n$. Il est strictement inférieur à $n$ avec probabilité $\alpha \coloneqq \frac{n}{2^p}$ : $K_n$ est le rang du premier succès d'une suite d'épreuves de Bernoulli de paramètre $\alpha$ mutuellement indépendantes, il suit donc une [loi géométrique](/cours/misc/mathématiques/aléatoire/lois-classiques/#géométrique) $\mathcal{G}(\alpha)$ et :
 
 <div>
 $$
@@ -170,7 +170,7 @@ $$
 </div>
 {% endnote %}
 {% details "preuve", "open" %}
-L'espérance d'une [loi géométrique](/cours/misc/aléatoire/lois-classiques/#géométrique) $\mathcal{G}(\alpha)$ vaut $\frac{1}{\alpha}$, donc $\mathbb{E}[K_n] = \frac{2^p}{n} \leq 2$ puisque $2^p < 2n$.
+L'espérance d'une [loi géométrique](/cours/misc/mathématiques/aléatoire/lois-classiques/#géométrique) $\mathcal{G}(\alpha)$ vaut $\frac{1}{\alpha}$, donc $\mathbb{E}[K_n] = \frac{2^p}{n} \leq 2$ puisque $2^p < 2n$.
 {% enddetails %}
 
 Ce qui donne :

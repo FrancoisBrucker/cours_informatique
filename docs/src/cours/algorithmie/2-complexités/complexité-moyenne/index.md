@@ -4,7 +4,7 @@ title: Complexité en moyenne
 
 eleventyNavigation:
   prerequis: 
-    - "/cours/misc/aléatoire/probabilités/"
+    - "/cours/misc/mathématiques/aléatoire/probabilités/"
 
 eleventyComputed:
   eleventyNavigation:
@@ -31,7 +31,7 @@ Soit $A$ un algorithme dont on veut calculer la complexité par rapport au param
 - la complexité $C_\max(n)$ de l'algorithme vaut $C_\max(n) = \max \\{N(e) \mid e \in \mathcal{E}_n\\}$
 - la complexité minimum $C_\min(n)$ de l'algorithme vaut $C_\min(n) = \min \\{N(e) \mid e \in \mathcal{E}_n\\}$
 
-[L'espérance](/cours/misc/aléatoire/probabilités/#espérance) de la complexité, c'est-à-dire la complexité _attendue_ ou _normale_ si l'algorithme est exécuté pour une entrée au hasard, est appelée **complexité en moyenne**.
+[L'espérance](/cours/misc/mathématiques/aléatoire/probabilités/#espérance) de la complexité, c'est-à-dire la complexité _attendue_ ou _normale_ si l'algorithme est exécuté pour une entrée au hasard, est appelée **complexité en moyenne**.
 
 Fixons-nous les idées en supposant que l'on possède un algorithme $A(e)$ dont on connaît la complexité $C(n)$. Ceci signifie que : $C(n) = \max_{\mathcal{E}_n}(N(e))$ avec :
 

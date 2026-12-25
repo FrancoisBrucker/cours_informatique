@@ -1,7 +1,7 @@
 ---
 layout: layout/post.njk
 
-title: "Complexité de problèmes algorithmiques"
+title: "Partie III : Complexité de problèmes algorithmiques"
 
 eleventyComputed:
   eleventyNavigation:

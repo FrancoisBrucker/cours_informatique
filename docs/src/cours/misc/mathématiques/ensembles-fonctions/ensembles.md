@@ -10,6 +10,7 @@ eleventyComputed:
     key: "{{ page.url }}"
     title: "{{ title | safe }}"
     parent: "{{ '../' | siteUrl(page.url) }}"
+    partie: 1
 ---
 
 Un ensemble est une collection d'objets, appelés ses **_éléments_**. Cantor (1895) le définissait ainsi :

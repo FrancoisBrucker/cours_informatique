@@ -9,12 +9,20 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
+
 On a vu qu'un programme manipule des données : des chaînes de caractères, ou de façon équivalente des entiers. Mais un programme est lui-même un texte, donc une chaîne de caractères : **un programme est aussi une donnée**. Cette partie tire les conséquences de cette remarque :
 
 1. il existe une infinité de programmes différents, mais il y en a exactement autant que d'entiers : on peut les numéroter ;
 2. un programme peut être donné en paramètre à un autre programme, qui peut le lire ou l'exécuter.
 
 Ces deux résultats sont les outils qui vont nous permettre de comprendre les limites des algorithmes. Le premier montre qu'il y a « peu » de programmes : s'il y a plus de choses à calculer que d'entiers, certaines ne pourront pas l'être. Le second permet de faire travailler des programmes sur d'autres programmes et de leur poser des questions comme « ce programme donne-t-il la réponse à la grande question sur la vie, l'univers et le reste ? ».
+
+{% prerequis %}
+Nous allons ici encore utiliser des notions du [cours sur les ensembles](/cours/misc/mathématiques/ensembles-fonctions/) et plus précisément ceux de [la partie  les cardinaux d'ensemble](/cours/misc/mathématiques/ensembles-fonctions/cardinaux/). 
+
+Vous pouvez prendre ces résultats comme acquis mais si cela vous titille, regardez le. Comment compter des ensembles infinis est quelque chose qui vaut le détour (mais nécessite d'avoir compris ce qu'est un ensemble et comment le manipuler avec des fonctions).
+
+{% endprerequis %}
 
 ## <span id="infinité-programmes"></span>Une infinité de programmes différents
 
@@ -65,20 +73,20 @@ D'après ce qui précède, un programme est un texte, c'est-à-dire une [chaîne
 
 <span id="proposition-nb-dénombrable-algorithmes"></span>
 {% proposition %}
-L'ensemble $\mathbb{P}$ de tous les programmes est [dénombrable](/cours/misc/ensembles-fonctions/cardinaux/#dénombrable).
+L'ensemble $\mathbb{P}$ de tous les programmes est [dénombrable](/cours/misc/mathématiques/ensembles-fonctions/cardinaux/#dénombrable).
 {% endproposition %}
 {% details "preuve", "open" %}
 
-L'ensemble des programmes est une [partie](/cours/misc/ensembles-fonctions/ensembles/#parties) de l'ensemble $\mathcal{U}^\star$ des chaînes de caractères. Comme ce dernier est [dénombrable](/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-dénombrable) et que l'ensemble des programmes est [infini](#infinité-programmes), le résultat en découle puisqu'[une partie infinie d'un ensemble dénombrable est dénombrable](/cours/misc/ensembles-fonctions/cardinaux/#parties-de-N).
+L'ensemble des programmes est une [partie](/cours/misc/mathématiques/ensembles-fonctions/ensembles/#parties) de l'ensemble $\mathcal{U}^\star$ des chaînes de caractères. Comme ce dernier est [dénombrable](/cours/misc/mathématiques/ensembles-fonctions/cardinaux/#exercice-mots-dénombrable) et que l'ensemble des programmes est [infini](#infinité-programmes), le résultat en découle puisqu'[une partie infinie d'un ensemble dénombrable est dénombrable](/cours/misc/mathématiques/ensembles-fonctions/cardinaux/#parties-de-N).
 
 {% enddetails %}
 {% info %}
-La preuve ci-dessus repose sur le fait que deux ensembles ont même cardinal s'il existe une [bijection](/cours/misc/ensembles-fonctions/fonctions/#bijection) entre eux. Évidente pour les ensembles finis, cette définition permet de comparer la taille des ensembles infinis et donne des résultats contre-intuitifs : il y a autant d'entiers pairs que d'entiers, autant de fractions que d'entiers, mais strictement plus de réels que d'entiers. Si cela vous intrigue, allez jeter un coup d'œil au cours sur la [cardinalité des ensembles](/cours/misc/ensembles-fonctions/cardinaux/).
+La preuve ci-dessus repose sur le fait que deux ensembles ont même cardinal s'il existe une [bijection](/cours/misc/mathématiques/ensembles-fonctions/fonctions/#bijection) entre eux. Évidente pour les ensembles finis, cette définition permet de comparer la taille des ensembles infinis et donne des résultats contre-intuitifs : il y a autant d'entiers pairs que d'entiers, autant de fractions que d'entiers, mais strictement plus de réels que d'entiers. Si cela vous intrigue, allez jeter un coup d'œil au cours sur la [cardinalité des ensembles](/cours/misc/mathématiques/ensembles-fonctions/cardinaux/).
 {% endinfo %}
 
 Comme il y a autant de programmes que d'entiers, on peut les numéroter : $P_1, P_2, P_3, \dots$ ! 
 
-Concrètement, on range les chaînes de caractères par longueur croissante puis, à longueur égale, dans l'ordre des points de code de leurs caractères (c'est l'[ordre lexicographique](/cours/misc/ensembles-fonctions/cardinaux/#ordre-lexicographique), comme dans un dictionnaire). On parcourt ensuite cette liste en ne gardant que les chaînes qui sont des programmes : le premier rencontré est $P_1$, le suivant $P_2$, etc.
+Concrètement, on range les chaînes de caractères par longueur croissante puis, à longueur égale, dans l'ordre des points de code de leurs caractères (c'est l'[ordre lexicographique](/cours/misc/mathématiques/ensembles-fonctions/cardinaux/#ordre-lexicographique), comme dans un dictionnaire). On parcourt ensuite cette liste en ne gardant que les chaînes qui sont des programmes : le premier rencontré est $P_1$, le suivant $P_2$, etc.
 
 {% attention %}
 Il faut bien commencer par ranger les chaînes par longueur : si on les rangeait uniquement dans l'ordre du dictionnaire, on n'en finirait pas d'énumérer les chaînes `a`, `aa`, `aaa`, … et la chaîne `b` n'aurait pas de numéro.

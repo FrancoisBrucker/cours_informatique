@@ -1,7 +1,7 @@
 ---
 layout: layout/post.njk
 
-title: Mesures de complexités
+title: "Partie II : Mesures de complexités"
 
 eleventyNavigation:
   prerequis: 

@@ -15,7 +15,7 @@ On va montrer quelques propriétés générales d'un programme et d'un algorithm
 
 
 {% prerequis %}
-Comme ce n'est pas le sujet de ce cours, on va supposer que vous avez des connaissances intuitives sur les ensembles et les fonctions. Cependant, lorsque l'on abordera ces notions pour la première fois, on vous renverra aux définitions formelles du [cours sur les ensembles](/cours/misc/ensembles-fonctions/).
+Comme ce n'est pas le sujet de ce cours, on va supposer que vous avez des connaissances intuitives sur les ensembles et les fonctions. Cependant, lorsque l'on abordera ces notions pour la première fois, on vous renverra aux définitions formelles du [cours sur les ensembles](/cours/misc/mathématiques/ensembles-fonctions/).
 
 Ce cours est technique et n'est pas un pré-requis indispensable à la compréhension de cette partie relativement informelle sur ce qu'est un algorithme, mais je ne peux que vous conseiller de le lire pour comprendre comment tout peut être déduit de rien.
 
@@ -110,7 +110,7 @@ Pour transformer cette description en programme/algorithme, il faut procéder à
 1. Un programme a un nom pour qu'on puisse le retrouver une fois décrit
 2. L'utilisateur n'existe pas : un programme doit exister en tant que tel. Les entrées (demander des choses à l'utilisateur) et les sorties (afficher des résultats) sont abstraites :
    - on parle de paramètres d'entrée du programme
-   - on parle de sortie du programme (le programme rend quelque chose, comme une [fonction](/cours/misc/ensembles-fonctions/fonctions/))
+   - on parle de sortie du programme (le programme rend quelque chose, comme une [fonction](/cours/misc/mathématiques/ensembles-fonctions/fonctions/))
 
 En appliquant ces règles, la description précédente devient :
 
@@ -203,7 +203,7 @@ Une **_chaîne de caractères_** est une suite finie de caractères Unicode. On 
 {% info %}
 Plus généralement, une suite finie d'éléments d'un ensemble fini $\mathcal{A}$ (appelé **_alphabet_**) est un **_mot_** et on note $\mathcal{A}^\star$ l'ensemble des mots de $\mathcal{A}$ : les chaînes de caractères sont les mots de l'alphabet $\mathcal{U}$.
 
-Voir la partie [mots d'un ensemble](/cours/misc/ensembles-fonctions/ensembles/#mots) pour les définitions précises.
+Voir la partie [mots d'un ensemble](/cours/misc/mathématiques/ensembles-fonctions/ensembles/#mots) pour les définitions précises.
 {% endinfo %}
 
 ### Des instructions clairement définies
@@ -334,7 +334,7 @@ Or :
 
 {% proposition %}
 
-Il existe [une injection](/cours/misc/ensembles-fonctions/fonctions/#injection) de $\mathcal{U}^\star$ dans $\\{0, 1\\}^\star$.
+Il existe [une injection](/cours/misc/mathématiques/ensembles-fonctions/fonctions/#injection) de $\mathcal{U}^\star$ dans $\\{0, 1\\}^\star$.
 
 {% endproposition %}
 {% details "preuve", "open" %}
@@ -404,7 +404,7 @@ Montrez qu'il existe une injection de $\mathcal{U}^\star$ dans $\\{1\\}^\star$.
 {% details "corrigé" %}
 On utilise l'injection $f$ précédente de $\mathcal{U}^\star$ dans $\\{0, 1\\}^\star$.
 
-La fonction $g: w \mapsto 1w$ (on ajoute un `1` au début du mot $w$) de $\\{0, 1\\}^\star$ dans l'ensemble des mots binaires commençant par un `1` est clairement une injection. Un mot binaire commençant par un `1` est l'écriture en base 2 d'un unique entier strictement positif (le `1` ajouté permet de ne pas perdre les `0` du début de $w$) : $g \circ f$ est donc une injection de $\mathcal{U}^\star$ dans $\mathbb{N} \backslash \\{0\\}$ puisque la [composition d'injections reste une injection](/cours/misc/ensembles-fonctions/fonctions/#exercice-composée-injections).
+La fonction $g: w \mapsto 1w$ (on ajoute un `1` au début du mot $w$) de $\\{0, 1\\}^\star$ dans l'ensemble des mots binaires commençant par un `1` est clairement une injection. Un mot binaire commençant par un `1` est l'écriture en base 2 d'un unique entier strictement positif (le `1` ajouté permet de ne pas perdre les `0` du début de $w$) : $g \circ f$ est donc une injection de $\mathcal{U}^\star$ dans $\mathbb{N} \backslash \\{0\\}$ puisque la [composition d'injections reste une injection](/cours/misc/mathématiques/ensembles-fonctions/fonctions/#exercice-composée-injections).
 
 Enfin, la fonction $h$ qui à tout entier strictement positif $n$ associe le mot de $\\{1\\}^\star$ composé de $n$ `1` est une injection. Comme précédemment, la composée $h \circ g \circ f$ est une injection de $\mathcal{U}^\star$ dans $\\{1\\}^\star$.
 
@@ -425,7 +425,7 @@ Tout entier naturel s'écrit en base 2 comme un mot binaire, mais réciproquemen
 <span id="bijection-mots-entiers"></span>
 
 {% exercice %}
-1. Montrez que la fonction qui associe à l'entier $m \geq 1$ le mot $w$ tel que l'écriture binaire de $m$ soit $1w$ est une [bijection](/cours/misc/ensembles-fonctions/fonctions/#bijection) de $\mathbb{N} \backslash \\{0\\}$ dans $\\{0, 1\\}^\star$.
+1. Montrez que la fonction qui associe à l'entier $m \geq 1$ le mot $w$ tel que l'écriture binaire de $m$ soit $1w$ est une [bijection](/cours/misc/mathématiques/ensembles-fonctions/fonctions/#bijection) de $\mathbb{N} \backslash \\{0\\}$ dans $\\{0, 1\\}^\star$.
 2. En déduire une bijection de $\mathbb{N}$ dans $\\{0, 1\\}^\star$.
 {% endexercice %}
 {% details "corrigé" %}
@@ -439,7 +439,7 @@ Tout entier naturel s'écrit en base 2 comme un mot binaire, mais réciproquemen
 
 2. La fonction $n \mapsto n + 1$ est une bijection de $\mathbb{N}$ dans $\mathbb{N} \backslash \\{0\\}$ : en la composant avec la bijection précédente, on associe à $n \in \mathbb{N}$ le mot $w$ tel que l'écriture binaire de $n + 1$ soit $1w$. C'est une bijection de $\mathbb{N}$ dans $\\{0, 1\\}^\star$, le mot vide ayant le numéro 0.
 
-On obtient la numérotation $\varepsilon$, $0$, $1$, $00$, $01$, $10$, $11$, $000$, _etc_ : les mots sont rangés par longueur croissante puis, à longueur égale, dans l'[ordre du dictionnaire](/cours/misc/ensembles-fonctions/cardinaux/#ordre-lexicographique). C'est le cas particulier de l'alphabet $\\{0, 1\\}$ de la [numérotation des mots d'un alphabet quelconque](/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-dénombrable).
+On obtient la numérotation $\varepsilon$, $0$, $1$, $00$, $01$, $10$, $11$, $000$, _etc_ : les mots sont rangés par longueur croissante puis, à longueur égale, dans l'[ordre du dictionnaire](/cours/misc/mathématiques/ensembles-fonctions/cardinaux/#ordre-lexicographique). C'est le cas particulier de l'alphabet $\\{0, 1\\}$ de la [numérotation des mots d'un alphabet quelconque](/cours/misc/mathématiques/ensembles-fonctions/cardinaux/#exercice-mots-dénombrable).
 {% enddetails %}
 
 Au final :
@@ -459,7 +459,7 @@ On vient de voir que tous les objets manipulables par des programmes peuvent êt
 
 {% proposition %}
 
-Il existe une injection du [produit cartésien](/cours/misc/ensembles-fonctions/ensembles/#produit-cartésien) $\\{0, 1\\}^\star \times \\{0, 1\\}^\star$ dans $\\{0, 1\\}^\star$.
+Il existe une injection du [produit cartésien](/cours/misc/mathématiques/ensembles-fonctions/ensembles/#produit-cartésien) $\\{0, 1\\}^\star \times \\{0, 1\\}^\star$ dans $\\{0, 1\\}^\star$.
 {% endproposition %}
 {% details "preuve", "open" %}
 

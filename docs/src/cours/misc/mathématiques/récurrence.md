@@ -85,7 +85,7 @@ $Q(n)$ est donc vraie pour tout $n \geq n_0$, et $P(n)$ aussi puisque $Q(n)$ imp
 
 ## <span id="récurrence-bien-fondée"></span>Récurrence sur un ordre bien fondé
 
-La récurrence forte utilise uniquement le fait que l'on ne peut pas descendre indéfiniment dans les entiers. On peut alors généraliser le raisonnement par récurrence à tout ensemble muni d'un ordre ayant cette propriété, c'est-à-dire d'un [ordre bien fondé](/cours/misc/ensembles-fonctions/cardinaux/#ordre-bien-fondé) : un ordre strict $\prec$ sur un ensemble $E$ pour lequel il n'existe pas de suite infinie strictement décroissante $x\_0 \succ x\_1 \succ x\_2 \succ \dots$ d'éléments de $E$.
+La récurrence forte utilise uniquement le fait que l'on ne peut pas descendre indéfiniment dans les entiers. On peut alors généraliser le raisonnement par récurrence à tout ensemble muni d'un ordre ayant cette propriété, c'est-à-dire d'un [ordre bien fondé](/cours/misc/mathématiques/ensembles-fonctions/cardinaux/#ordre-bien-fondé) : un ordre strict $\prec$ sur un ensemble $E$ pour lequel il n'existe pas de suite infinie strictement décroissante $x\_0 \succ x\_1 \succ x\_2 \succ \dots$ d'éléments de $E$.
 
 L'ordre $<$ est bien fondé sur $\mathbb{N}$ mais pas sur $\mathbb{Z}$ (la suite $0 > -1 > -2 > \dots$ est infinie) ni sur les rationnels positifs (la suite $1 > \frac{1}{2} > \frac{1}{4} > \dots$ est infinie).
 
@@ -214,7 +214,7 @@ On a finalement montré les deux sens :
 - **si on a les entiers, on a la récurrence** : c'est la [preuve de la récurrence simple](#fondement), qui construit pour chaque entier une chaîne finie d'implications,
 - **si on a la récurrence, on a les entiers** : ce sont les axiomes de Peano, où la récurrence suffit, avec $0$ et le successeur, à construire les entiers et leurs opérations.
 
-La théorie des ensembles fait le même lien : les axiomes de Peano supposent qu'il existe un ensemble $\mathbb{N}$, et c'est l'[axiome de l'infini](/cours/misc/ensembles-fonctions/ensembles/#ensembles-infinis) qui le fournit. On y définit $\mathbb{N}$ comme le plus petit ensemble contenant $0$ et stable par successeur, ce qui contient directement l'axiome de récurrence.
+La théorie des ensembles fait le même lien : les axiomes de Peano supposent qu'il existe un ensemble $\mathbb{N}$, et c'est l'[axiome de l'infini](/cours/misc/mathématiques/ensembles-fonctions/ensembles/#ensembles-infinis) qui le fournit. On y définit $\mathbb{N}$ comme le plus petit ensemble contenant $0$ et stable par successeur, ce qui contient directement l'axiome de récurrence.
 
 {% retenir %}
 La récurrence et les entiers sont les deux faces d'une même notion : les entiers sont exactement ce que l'on atteint depuis $0$ en appliquant le successeur un nombre fini de fois, et la récurrence est exactement le moyen de démontrer une propriété pour tout ce que l'on atteint ainsi.

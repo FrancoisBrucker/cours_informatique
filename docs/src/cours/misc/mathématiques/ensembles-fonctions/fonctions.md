@@ -7,6 +7,7 @@ eleventyComputed:
     key: "{{ page.url }}"
     title: "{{ title | safe }}"
     parent: "{{ '../' | siteUrl(page.url) }}"
+    partie: 2
 ---
 
 La plupart des notions de cette partie devraient être connues : on rappelle celles qui nous seront utiles dans les différents cours.

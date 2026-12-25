@@ -26,6 +26,14 @@ Lois Utilisés en informatique (mais vraiment pas que) :
 [Lois de probabilités classiques](./lois-classiques)
 {% endaller %}
 
+## Tests statistiques
+
+Vérifier qu'une suite de nombres ressemble à une suite aléatoire, et évaluer les générateurs pseudo-aléatoires :
+
+{% aller %}
+[Tests statistiques](./tests-statistiques)
+{% endaller %}
+
 <!-- TBD à ajouter lorsque l'on en aura besoin
 
 ## Fonction génératrice

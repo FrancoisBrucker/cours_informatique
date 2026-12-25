@@ -17,26 +17,12 @@ eleventyComputed:
 
 Sont regroupés ici divers sujets (essentiellement des rappels mathématiques, base d'électronique, _etc_) dont nous avons besoin pour les différents cours. Ils sont assez généraux pour avoir leurs parties à eux mais pas assez _"informatique"_ pour être traité de façon extensive.
 
-## Éléments de mathématique
+## Éléments de mathématiques
 
-Propédeutique mathématiques pour un cours d'informatique. 
-
-### Ensembles et fonctions
+Propédeutique mathématique pour un cours d'informatique : ensembles et fonctions, raisonnement par récurrence, aléatoire.
 
 {% aller %}
-[Ensembles et fonctions](./ensembles-fonctions)
-{% endaller %}
-
-### Raisonnement par récurrence
-
-{% aller %}
-[Raisonnement par récurrence](./récurrence)
-{% endaller %}
-
-### Aléatoire
-
-{% aller %}
-[Travailler avec l'aléatoire](./aléatoire)
+[Éléments de mathématiques](./mathématiques/)
 {% endaller %}
 
 ## Électronique

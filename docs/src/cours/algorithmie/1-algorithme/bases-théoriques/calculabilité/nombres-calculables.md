@@ -27,7 +27,7 @@ Un réel $x < 0$ est **_calculable_** si $-x$ est calculable.
 On aurait pu utiliser les décimales de $x$ plutôt que ses bits : un réel est calculable en base 2 si et seulement s'il l'est en base 10 (ou dans n'importe quelle base). On utilise la base 2 car c'est celle des ordinateurs.
 {% endinfo %}
 
-Pour que cette définition ait un sens, il faut que l'écriture binaire d'un nombre existe et soit unique. C'est ce que démontre la partie suivante, qui définit aussi la [fonction](/cours/misc/ensembles-fonctions/fonctions/) $\operatorname{bin}$.
+Pour que cette définition ait un sens, il faut que l'écriture binaire d'un nombre existe et soit unique. C'est ce que démontre la partie suivante, qui définit aussi la [fonction](/cours/misc/mathématiques/ensembles-fonctions/fonctions/) $\operatorname{bin}$.
 
 ## Écriture binaire
 
@@ -122,7 +122,7 @@ Par exemple pour $n = 42$, les restes successifs valent $0, 1, 0, 1, 0, 1$ et le
 
 ### <span id="réels-binaires"></span> Réels de $[0, 1[$
 
-Si les entiers s'écrivent en base 2 avec des suites **finies** de bits, les réels nécessitent des suites **infinies** de bits. On note, pour une [suite](/cours/misc/ensembles-fonctions/ensembles/#suites) de bits $(b\_i)\_{i \geq 1}$ :
+Si les entiers s'écrivent en base 2 avec des suites **finies** de bits, les réels nécessitent des suites **infinies** de bits. On note, pour une [suite](/cours/misc/mathématiques/ensembles-fonctions/ensembles/#suites) de bits $(b\_i)\_{i \geq 1}$ :
 
 <div>
 $$
@@ -156,7 +156,7 @@ Les deux suites ayant les mêmes bits avant $k$ et $b\_k = 0$, on en déduit $(0
 - $b\_i \coloneqq \lfloor 2 x\_{i-1} \rfloor$, qui vaut $0$ ou $1$ puisque $2 x\_{i-1} \in [0, 2[$,
 - $x\_i \coloneqq 2 x\_{i-1} - b\_i \in [0, 1[$.
 
-C'est la multiplication par 2 de la partie après la virgule : on multiplie par 2 et le bit est la partie entière du résultat. Une [récurrence](/cours/misc/récurrence/#récurrence-simple) immédiate donne, pour tout $n \geq 0$ et tout $m \geq 0$ :
+C'est la multiplication par 2 de la partie après la virgule : on multiplie par 2 et le bit est la partie entière du résultat. Une [récurrence](/cours/misc/mathématiques/récurrence/#récurrence-simple) immédiate donne, pour tout $n \geq 0$ et tout $m \geq 0$ :
 
 <div>
 $$
@@ -389,7 +389,7 @@ print(division_posée_binaire(1, 3, 8))  # 01010101
 
 La ligne `r = 2 * r`{.language-} correspond au 0 que l'on abaisse et le test `r ≥ q`{.language-} au nombre de fois où le diviseur tient dans le nouveau nombre. Le reste $r$ est toujours strictement plus petit que $q$ au début de chaque itération : il n'y a jamais besoin de soustraire $q$ plus d'une fois.
 
-Par exemple, pour $\frac{1}{3}$ les restes successifs valent $1, 2, 1, 2, \dots$ et les bits $0, 1, 0, 1, \dots$ : on a $\frac{1}{3} = (0.010101\dots)\_2$. Le développement se répète : la suite de ses bits est [ultimement périodique](/cours/misc/ensembles-fonctions/ensembles/#suites-périodiques), c'est-à-dire qu'à partir d'un certain rang, le même motif de bits se répète indéfiniment.
+Par exemple, pour $\frac{1}{3}$ les restes successifs valent $1, 2, 1, 2, \dots$ et les bits $0, 1, 0, 1, \dots$ : on a $\frac{1}{3} = (0.010101\dots)\_2$. Le développement se répète : la suite de ses bits est [ultimement périodique](/cours/misc/mathématiques/ensembles-fonctions/ensembles/#suites-périodiques), c'est-à-dire qu'à partir d'un certain rang, le même motif de bits se répète indéfiniment.
 
 ### Calculabilité des rationnels
 
@@ -508,7 +508,7 @@ Tous les réels ne sont cependant pas calculables. Ceci est dû au résultat sui
 Il existe strictement plus de nombres réels dans l'intervalle $]0, 1[$ que de nombres entiers.
 {% endproposition %}
 {% details "preuve", "open" %}
-C'est le [théorème de Cantor sur les réels](/cours/misc/ensembles-fonctions/cardinaux/#diagonale-réels), démontré avec l'argument de la diagonale.
+C'est le [théorème de Cantor sur les réels](/cours/misc/mathématiques/ensembles-fonctions/cardinaux/#diagonale-réels), démontré avec l'argument de la diagonale.
 {% enddetails %}
 
 On en déduit immédiatement :
@@ -519,13 +519,13 @@ Il existe des réels non calculables.
 
 {% endproposition %}
 {% details "preuve", "open" %}
-On a vu que [l'ensemble des programmes](../../programmes-données/#proposition-nb-dénombrable-algorithmes) est [dénombrable](/cours/misc/ensembles-fonctions/cardinaux/#dénombrable) : il y a au plus autant de programmes que de nombres entiers. Il ne peut y avoir d'[injection](/cours/misc/ensembles-fonctions/fonctions/#injection) associant à chaque réel son algorithme.
+On a vu que [l'ensemble des programmes](../../programmes-données/#proposition-nb-dénombrable-algorithmes) est [dénombrable](/cours/misc/mathématiques/ensembles-fonctions/cardinaux/#dénombrable) : il y a au plus autant de programmes que de nombres entiers. Il ne peut y avoir d'[injection](/cours/misc/mathématiques/ensembles-fonctions/fonctions/#injection) associant à chaque réel son algorithme.
 {% enddetails %}
 
 Le fait qu'il y ait des infinis plus ou moins gros est un résultat que l'on doit à Cantor et qui est très profond.
 
 {% info %}
-Pour une introduction en douceur sur ces sujets, consulter [cette émission d'Arte](https://www.arte.tv/fr/videos/097454-005-A/voyages-au-pays-des-maths/), très bien faite. Et si vous en voulez plus, lisez [le cours sur les ensembles](/cours/misc/ensembles-fonctions/) dont nous avons déjà pioché quelques résultats.
+Pour une introduction en douceur sur ces sujets, consulter [cette émission d'Arte](https://www.arte.tv/fr/videos/097454-005-A/voyages-au-pays-des-maths/), très bien faite. Et si vous en voulez plus, lisez [le cours sur les ensembles](/cours/misc/mathématiques/ensembles-fonctions/) dont nous avons déjà pioché quelques résultats.
 {% endinfo %}
 
 Trouver de tels nombres est compliqué, car pour y penser il faut le décrire et donc en proposer un algorithme... Mais ils existent : nous en verrons un exemple plus tard.
@@ -601,7 +601,7 @@ Un réel $x \in [0, 1[$ est rationnel si et seulement si son développement bina
 {% details "preuve", "open" %}
 On vient de voir qu'un développement ultimement périodique donne un rationnel.
 
-Réciproquement, si $x = \frac{r_0}{q}$ avec $0 \leq r_0 < q$, notons $b\_i$ le bit ajouté et $r\_i$ la valeur de `r`{.language-} à la fin de la $i$-ème itération de [`division-posée-binaire`](#division-posée) appelé avec $r\_0$ et $q$. Le bit $b\_i$ et le reste $r\_i$ ne dépendent que du reste précédent $r\_{i-1}$, qui ne peut prendre que $q$ valeurs : d'après le [principe des tiroirs](/cours/misc/ensembles-fonctions/cardinaux/#principe-tiroirs), il existe donc deux indices $n\_0 < n\_0 + p$ tels que $r\_{n\_0} = r\_{n\_0 + p}$ et, à partir de là, les bits et les restes se répètent avec une période $p$.
+Réciproquement, si $x = \frac{r_0}{q}$ avec $0 \leq r_0 < q$, notons $b\_i$ le bit ajouté et $r\_i$ la valeur de `r`{.language-} à la fin de la $i$-ème itération de [`division-posée-binaire`](#division-posée) appelé avec $r\_0$ et $q$. Le bit $b\_i$ et le reste $r\_i$ ne dépendent que du reste précédent $r\_{i-1}$, qui ne peut prendre que $q$ valeurs : d'après le [principe des tiroirs](/cours/misc/mathématiques/ensembles-fonctions/cardinaux/#principe-tiroirs), il existe donc deux indices $n\_0 < n\_0 + p$ tels que $r\_{n\_0} = r\_{n\_0 + p}$ et, à partir de là, les bits et les restes se répètent avec une période $p$.
 {% enddetails %}
 {% retenir %}
 Les rationnels sont exactement les réels dont le développement binaire de la partie fractionnaire est ultimement périodique. Les irrationnels sont donc bien les réels qui ne s'écrivent pas $\frac{p}{q}$ avec $p$ et $q$ entiers.
@@ -631,7 +631,7 @@ Quel est le rationnel dont le développement binaire est $(0.1\\,011\\,011\\,011
 Le début est $1$ et le motif $011$ : $n\_0 = 1$, $a = (1)\_2 = 1$, $p = 3$ et $m = (011)\_2 = 3$. On a donc $x = \frac{1}{2} + \frac{3}{2 \cdot 7} = \frac{5}{7}$.
 {% enddetails %}
 
-Deux rationnels différents ont des développements différents et donc des descriptions différentes : on obtient une injection des rationnels positifs dans l'ensemble des triplets de mots binaires. Comme [un triplet de mots peut être encodé par un unique mot](../../définition/#proposition-cartésien) et que [l'ensemble des mots binaires est dénombrable](/cours/misc/ensembles-fonctions/cardinaux/#exercice-mots-dénombrable), on retrouve le fait que les rationnels forment un ensemble [dénombrable](/cours/misc/ensembles-fonctions/cardinaux/#exercice-rationnels).
+Deux rationnels différents ont des développements différents et donc des descriptions différentes : on obtient une injection des rationnels positifs dans l'ensemble des triplets de mots binaires. Comme [un triplet de mots peut être encodé par un unique mot](../../définition/#proposition-cartésien) et que [l'ensemble des mots binaires est dénombrable](/cours/misc/mathématiques/ensembles-fonctions/cardinaux/#exercice-mots-dénombrable), on retrouve le fait que les rationnels forment un ensemble [dénombrable](/cours/misc/mathématiques/ensembles-fonctions/cardinaux/#exercice-rationnels).
 
 En revanche, ça s'arrête là : un réel quelconque a un développement binaire qui n'est pas forcément ultimement périodique, et ne peut pas toujours se décrire par un nombre fini de bits.
 

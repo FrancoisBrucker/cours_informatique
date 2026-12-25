@@ -11,7 +11,7 @@ eleventyComputed:
 ---
 
 
-
+> TBD dire que si  les LCG sot juste des permutations c'est pas grave on passe en [0, 1] pour que ce soit uniforme.
 > TBD cherche à être uniforme
 > xorshift
 

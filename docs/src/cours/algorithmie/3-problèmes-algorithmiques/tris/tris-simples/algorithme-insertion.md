@@ -171,7 +171,7 @@ $$
 {% endproposition %}
 {% details "preuve", "open" %}
 
-Comme $K_i$ prend ses valeurs dans $\mathbb{N}$, [on a](/cours/misc/aléatoire/probabilités/#espérance-N) :
+Comme $K_i$ prend ses valeurs dans $\mathbb{N}$, [on a](/cours/misc/mathématiques/aléatoire/probabilités/#espérance-N) :
 
 <div>
 $$

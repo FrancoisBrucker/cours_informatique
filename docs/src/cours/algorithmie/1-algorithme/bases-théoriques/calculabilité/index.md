@@ -9,7 +9,7 @@ eleventyComputed:
     parent: "{{ '../' | siteUrl(page.url) }}"
 ---
 
-On va s'intéresser ici à deux types de choses que peut (ou ne peut pas) calculer un algorithme : des [fonctions](/cours/misc/ensembles-fonctions/fonctions/) et des nombres. Cette introduction à ce que l'on appelle [calculabilité](https://fr.wikipedia.org/wiki/Th%C3%A9orie_de_la_calculabilit%C3%A9) en informatique théorique doit vous permettre de comprendre qu'un algorithme ne peut pas tout faire.
+On va s'intéresser ici à deux types de choses que peut (ou ne peut pas) calculer un algorithme : des [fonctions](/cours/misc/mathématiques/ensembles-fonctions/fonctions/) et des nombres. Cette introduction à ce que l'on appelle [calculabilité](https://fr.wikipedia.org/wiki/Th%C3%A9orie_de_la_calculabilit%C3%A9) en informatique théorique doit vous permettre de comprendre qu'un algorithme ne peut pas tout faire.
 
 {% definition "Calculabilité" %}
 Un objet mathématique est **_calculable_** s'il existe un algorithme permettant de le calculer.

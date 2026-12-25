@@ -7,6 +7,7 @@ eleventyComputed:
     key: "{{ page.url }}"
     title: "{{ title | safe }}"
     parent: "{{ '../' | siteUrl(page.url) }}"
+    partie: 3
 ---
 
 On utilise les [fonctions](../fonctions/) pour mesurer la taille d'un ensemble, fini ou infini. Deux ensembles sont [équipotents](../fonctions/#équipotence) s'ils sont en bijection, et l'équipotence est une relation d'équivalence qui répartit les ensembles en classes.
